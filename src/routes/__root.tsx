@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { PageActionsHost } from "@/components/erp/PageActionsHost";
+import { AssistantPanel } from "@/components/erp/AssistantPanel";
 import { WidgetManager } from "@/widgets/components/WidgetCustomizer";
 import { GlobalFiltersProvider } from "@/hooks/useGlobalFilters";
 import { FavoritesProvider } from "@/hooks/useFavorites";
@@ -155,6 +156,7 @@ function RootComponent() {
             <Outlet />
             <Toaster />
             <PageActionsHost />
+            <AssistantPanel />
           </WidgetManager>
         </FavoritesProvider>
       </GlobalFiltersProvider>

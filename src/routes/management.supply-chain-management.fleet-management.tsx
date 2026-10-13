@@ -136,7 +136,8 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
-import { discardPageChanges, savePageForm, logPageAction, openPageForm, openPageViewer } from "@/lib/pageActions";
+import { discardPageChanges, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
+import { openAssistant } from "@/lib/assistant";
 
 export const Route = createFileRoute("/management/supply-chain-management/fleet-management")({
   head: () => ({
@@ -338,7 +339,7 @@ function FleetPage() {
                   <CheckSquare className="h-3.5 w-3.5 mr-2 text-emerald-500" />
                   Record Inspection
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => void logPageAction("AI fleet diagnostics requested")}>
+                <DropdownMenuItem onClick={() => openAssistant({ prompt: "Review this vehicle's details on screen and list maintenance, compliance and efficiency issues with a recommended action for each.", send: true })}>
                   <Sparkles className="h-3.5 w-3.5 mr-2 text-indigo-500" />
                   AI Predictive Health
                 </DropdownMenuItem>

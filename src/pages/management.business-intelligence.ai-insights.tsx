@@ -61,6 +61,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
+import { askInline } from "@/lib/assistant";
 const AI_TABS = [
   "Dashboard",
   "Use Cases",
@@ -172,26 +173,10 @@ export function AiInsightsPage({
     const q = queryToUse || nlQuery;
     if (!q.trim()) return;
     setIsAnalyzing(true);
-    setTimeout(() => {
+    void askInline(q).then((reply) => {
       setIsAnalyzing(false);
-      if (q.toLowerCase().includes("revenue") || q.toLowerCase().includes("sales")) {
-        setActiveAnswer(
-          "Analysis: Sales declined primarily by 4.2% in Tier-2 districts due to supply shipment delays from Chennai port. Inventory buffer resolved this week; Q4 recovery forecast is +18.4%."
-        );
-      } else if (q.toLowerCase().includes("charging") || q.toLowerCase().includes("ev")) {
-        setActiveAnswer(
-          "Analysis: EV charging demand is forecasted to surge 28% starting Oct 1st along NH-44 highway due to festive transit. Recommended action: Pre-dispatch mobile fast-charging units."
-        );
-      } else if (q.toLowerCase().includes("risk") || q.toLowerCase().includes("supplier")) {
-        setActiveAnswer(
-          "Analysis: 2 semiconductor Tier-1 vendors exhibit high supply delay probability. Multi-sourcing allocation recommended to prevent line stoppages."
-        );
-      } else {
-        setActiveAnswer(
-          `Analysis for "${q}": Correlation identified across Operations and Supply Chain. Recommended action generated with 92.4% statistical confidence.`
-        );
-      }
-    }, 400);
+      setActiveAnswer(reply);
+    });
   };
 
   // Stacked Bar Data: Insights Trend (Jan-Sep)

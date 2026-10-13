@@ -368,6 +368,8 @@ export const PAGE_FORMS = {
     { name: "drop", label: "Drop", required: true },
     { name: "date", label: "Date", type: "date", required: true },
     { name: "time", label: "Time", placeholder: "e.g. 07:45 AM" },
+    { name: "invoice", label: "Receipt / invoice number" },
+    { name: "amount", label: "Amount (₹)", type: "number" },
   ],
   flight: [
     { name: "from", label: "From", required: true },
@@ -375,12 +377,19 @@ export const PAGE_FORMS = {
     { name: "date", label: "Travel date", type: "date", required: true },
     { name: "flight", label: "Airline / flight no." },
     { name: "class", label: "Class", type: "select", options: ["Economy", "Premium Economy", "Business"] },
+    { name: "invoice", label: "Ticket / invoice number" },
+    { name: "pnr", label: "PNR" },
+    { name: "amount", label: "Amount (₹)", type: "number" },
+    { name: "gst", label: "GST (₹)", type: "number" },
   ],
   hotel: [
     { name: "city", label: "City", required: true },
     { name: "hotel", label: "Hotel" },
     { name: "checkIn", label: "Check-in", type: "date", required: true },
     { name: "checkOut", label: "Check-out", type: "date", required: true },
+    { name: "invoice", label: "Invoice number" },
+    { name: "amount", label: "Amount (₹)", type: "number" },
+    { name: "gst", label: "GST (₹)", type: "number" },
   ],
   template: [
     { name: "name", label: "Template name", required: true },

@@ -54,7 +54,8 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type { WidgetContentProps, WidgetDefinition } from "../../types";
 import { bdOverviewOptions } from "../../data/bdQueries";
-import { logPageAction } from "@/lib/pageActions";
+
+import { openAssistant } from "@/lib/assistant";
 
 /* ===========================================================================
    1. Pipeline Trend & Commercial Revenue Horizon (2 of 3 cols - size "xl")
@@ -672,7 +673,7 @@ export const BdAiIntelligenceWidget = memo(function BdAiIntelligenceWidget() {
           </strong>
           <button
             type="button"
-            onClick={() => void logPageAction("Autonomous Growth Multipliers requested")}
+            onClick={() => openAssistant({ prompt: "Summarize the key numbers on this dashboard and recommend the top 3 actions, with a one-line reason each.", send: true })}
             className="rounded bg-primary px-2.5 py-1 text-[11px] font-bold text-primary-foreground hover:bg-primary/90 transition cursor-pointer"
           >
             Execute Autonomous Growth Actions

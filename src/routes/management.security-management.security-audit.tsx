@@ -65,7 +65,8 @@ import { useModuleDataset } from "@/services/moduleDatasetService";
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/erp/SubmissionsPanel";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
-import { openQuickActions, openPageForm, logPageAction } from "@/lib/pageActions";
+import { openQuickActions, openPageForm } from "@/lib/pageActions";
+import { openAssistant } from "@/lib/assistant";
 export const Route = createFileRoute(
   "/management/security-management/security-audit"
 )({
@@ -166,11 +167,11 @@ function SecurityAuditPage() {
   const handleAskAI = (e: React.FormEvent) => {
     e.preventDefault();
     if (!aiQuestion.trim()) return;
-    toast.info(`AI Security Audit Assistant analyzing: "${aiQuestion}"...`);
+    openAssistant({ prompt: aiQuestion, send: true });
     setAiQuestion("");
   };
 
-  const handleGenerateFinding = () => { void logPageAction("AI draft finding requested: Access Review Overdue (ISO 27001 A.9.2.5)"); };
+  const handleGenerateFinding = () => { openAssistant({ prompt: "Draft an audit finding from this audit's details on screen: title, criteria (ISO 27001 clause), condition, risk rating and recommendation.", send: true }); };
 
   const handleCreateAudit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -141,7 +141,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { discardPageChanges, savePageForm, logPageAction, openPageForm, openPageViewer } from "@/lib/pageActions";
+import { discardPageChanges, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
+import { openAssistant } from "@/lib/assistant";
 
 export const Route = createFileRoute("/management/supply-chain-management/packaging-management")({
   head: () => ({
@@ -383,7 +384,7 @@ function PackagingPage() {
                   <ShieldCheck className="h-3.5 w-3.5 mr-2 text-emerald-600" />
                   QA Audit & Stamp
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => void logPageAction("AI Eco-Packaging Optimization requested")}>
+                <DropdownMenuItem onClick={() => openAssistant({ prompt: "Suggest ways to make the packaging on screen more sustainable and cheaper, with the expected impact of each.", send: true })}>
                   <Sparkles className="h-3.5 w-3.5 mr-2 text-indigo-500" />
                   AI Packaging Design
                 </DropdownMenuItem>

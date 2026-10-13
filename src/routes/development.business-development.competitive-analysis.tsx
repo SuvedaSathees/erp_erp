@@ -48,6 +48,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
+import { openAssistant } from "@/lib/assistant";
 
 export const Route = createFileRoute(
   "/development/business-development/competitive-analysis",
@@ -1210,7 +1211,7 @@ function CompetitiveAnalysisPageForm() {
             <div className="pt-2 flex justify-end">
               <button
                 type="button"
-                onClick={() => setIsAiDrawerOpen(true)}
+                onClick={() => openAssistant({ prompt: "Analyse this record on screen: key strengths, risks and gaps, and the 3 most useful next steps.", send: true })}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-primary/90 transition-all cursor-pointer"
               >
                 <Sparkles className="h-3.5 w-3.5" /> Open Interactive AI Competitive Intelligence Workbench

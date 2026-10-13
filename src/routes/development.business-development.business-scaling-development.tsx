@@ -59,6 +59,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
+import { openAssistant } from "@/lib/assistant";
 
 export const Route = createFileRoute(
   "/development/business-development/business-scaling-development",
@@ -504,7 +505,7 @@ function BusinessScalingDevelopmentPageForm() {
 
               <button
                 type="button"
-                onClick={() => setIsAiDrawerOpen(true)}
+                onClick={() => openAssistant({ prompt: "Analyse this record on screen: key strengths, risks and gaps, and the 3 most useful next steps.", send: true })}
                 className="inline-flex items-center gap-1.5 h-9 rounded-lg border border-primary/30 bg-primary/10 px-3.5 text-xs font-semibold text-primary shadow-2xs hover:bg-primary/20 transition-all active:scale-[0.98] cursor-pointer"
               >
                 <Sparkles className="h-3.5 w-3.5" /> AI Analysis

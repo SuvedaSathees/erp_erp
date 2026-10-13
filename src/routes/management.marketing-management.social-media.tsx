@@ -20,7 +20,8 @@ import { MarketingManagementTabBar } from "@/components/erp/MarketingManagementT
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { openPageForm, logPageAction } from "@/lib/pageActions";
+import { openPageForm } from "@/lib/pageActions";
+import { openAssistant } from "@/lib/assistant";
 
 export const Route = createFileRoute(
   "/management/marketing-management/social-media"
@@ -81,7 +82,7 @@ function SocialMediaManagementPage() {
 
   const handleSchedulePost = () => { openPageForm("Schedule Post", "schedule", "Schedule"); };
 
-  const handleGenerateAI = () => { void logPageAction("AI creative generation requested"); };
+  const handleGenerateAI = () => { openAssistant({ prompt: "Suggest 5 social media posts for what's on this page: hook, caption, hashtags and the best platform for each.", send: true }); };
 
   return (
     <AppShell

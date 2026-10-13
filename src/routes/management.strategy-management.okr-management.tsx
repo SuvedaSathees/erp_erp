@@ -44,6 +44,7 @@ import { cn } from "@/lib/utils";
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { QuickCreateDialog } from "@/components/erp/QuickCreateDialog";
 import { TOP_OKRS } from "@/services/strategyManagementService";
+import { openAssistant } from "@/lib/assistant";
 export const Route = createFileRoute("/management/strategy-management/okr-management")({
   head: () => ({
     meta: [
@@ -110,7 +111,7 @@ function OkrManagementPage() {
   const handleAskAI = (promptText?: string) => {
     const text = promptText || aiQuery;
     if (!text.trim()) return;
-    toast.success(`AI OKR Assistant analyzing: "${text}"`);
+    openAssistant({ prompt: text, send: true });
     setAiQuery("");
   };
 

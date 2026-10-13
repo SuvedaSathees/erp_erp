@@ -51,7 +51,8 @@ import { cn } from "@/lib/utils";
 import { chartColor } from "@/lib/chartColors";
 import type { WidgetContentProps, WidgetDefinition } from "../../types";
 import { PRODUCT_DEVELOPMENT_TABS, PRODUCT_DEV_MODULE_META } from "@/components/erp/ProductDevelopmentTabBar";
-import { logPageAction } from "@/lib/pageActions";
+
+import { openAssistant } from "@/lib/assistant";
 
 /* ===========================================================================
    1. Sprint Velocity & Engineering Story Points Delivered (2 of 3 cols - size "xl")
@@ -724,7 +725,7 @@ export const PdAiIntelligenceWidget = memo(function PdAiIntelligenceWidget() {
           </strong>
           <button
             type="button"
-            onClick={() => void logPageAction("Autonomous Verification Actions requested")}
+            onClick={() => openAssistant({ prompt: "Summarize the key numbers on this dashboard and recommend the top 3 actions, with a one-line reason each.", send: true })}
             className="rounded bg-primary px-2.5 py-1 text-[11px] font-bold text-primary-foreground hover:bg-primary/90 transition cursor-pointer"
           >
             Synchronize Digital Thread Actions

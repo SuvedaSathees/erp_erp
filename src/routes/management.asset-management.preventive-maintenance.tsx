@@ -59,8 +59,9 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { logPageAction, openPageViewer } from "@/lib/pageActions";
+import { openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { openAssistant } from "@/lib/assistant";
 // HMR verified: all Lucide icons defined
 
 export const Route = createFileRoute("/management/asset-management/preventive-maintenance")({
@@ -356,7 +357,7 @@ function PreventiveMaintenanceFormPage() {
                   <DropdownMenuItem onClick={() => setIsWOOpen(true)}>
                     Generate PM Work Order
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => void logPageAction("AI PM Interval Optimization Engine requested")}>
+                  <DropdownMenuItem onClick={() => openAssistant({ prompt: "From the maintenance schedules on screen, suggest better PM intervals and which assets need attention first.", send: true })}>
                     AI Interval Optimization
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => { window.print(); }}>

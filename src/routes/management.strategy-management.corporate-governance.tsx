@@ -35,6 +35,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
+import { askInline } from "@/lib/assistant";
 export const Route = createFileRoute("/management/strategy-management/corporate-governance")({
   head: () => ({
     meta: [
@@ -116,13 +117,14 @@ function CorporateGovernancePage() {
     setAiChatMessages((prev) => [...prev, { sender: "user", text: q }]);
     setAiQuery("");
 
-    setTimeout(() => {
-      let reply = `Governance Score is currently at 92% (Exemplary). Board independence ratio is 37.5%, fulfilling all Companies Act and SEBI LODR requirements.`;
-      if (q.toLowerCase().includes("risk")) {
-        reply = `Governance Risk Heatmap shows 1 critical compliance item due: Statutory Audit for FY 2026-27. Next Audit Committee meets on 22 Oct 2026.`;
-      }
-      setAiChatMessages((prev) => [...prev, { sender: "ai", text: reply }]);
-    }, 600);
+    setAiChatMessages((prev) => [...prev, { sender: "ai", text: "Thinking…" }]);
+    void askInline(q).then((reply) =>
+      setAiChatMessages((prev) => {
+        const i = prev.map((m) => m.text).lastIndexOf("Thinking…");
+        const msg = { sender: "ai" as const, text: reply };
+        return i < 0 ? [...prev, msg] : [...prev.slice(0, i), msg, ...prev.slice(i + 1)];
+      }),
+    );
   };
 
   return (

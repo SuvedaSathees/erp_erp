@@ -9,6 +9,7 @@ import {
   Menu,
   X,
   RefreshCw,
+  Sparkles,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -66,6 +67,7 @@ import {
   Binary,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { openAssistant } from "@/lib/assistant";
 import { company } from "@/lib/companyConfig";
 import { useGlobalFilters } from "@/hooks/useGlobalFilters";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -1774,6 +1776,14 @@ function Topbar({
             onChange={(v) => setCompanyFilter(v as typeof companyFilter)}
           />
           {actions}
+          <button
+            type="button"
+            onClick={() => openAssistant()}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 cursor-pointer"
+            aria-label="Ask AI"
+          >
+            <Sparkles className="h-4 w-4" /> Ask AI
+          </button>
           {title && pathname !== "/" && (
             <button
               onClick={() => toggleFavorite({ to: pathname, label: title, section: breadcrumb ?? "" })}

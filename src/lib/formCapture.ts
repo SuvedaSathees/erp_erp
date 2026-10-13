@@ -71,7 +71,7 @@ export function captureFields(container: HTMLElement): SavedField[] {
   return out;
 }
 
-function setNativeValue(el: Field, value: string) {
+export function setNativeValue(el: Field, value: string) {
   const proto =
     el instanceof HTMLTextAreaElement
       ? HTMLTextAreaElement.prototype

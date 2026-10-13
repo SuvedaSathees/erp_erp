@@ -42,6 +42,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { QuickCreateDialog } from "@/components/erp/QuickCreateDialog";
+import { openAssistant } from "@/lib/assistant";
 export const Route = createFileRoute("/management/strategy-management/strategic-initiatives")({
   head: () => ({
     meta: [
@@ -121,7 +122,7 @@ function StrategicInitiativesPage() {
   const handleAskAI = (promptText?: string) => {
     const text = promptText || aiQuery;
     if (!text.trim()) return;
-    toast.success(`AI Strategic Initiative Assistant analyzing: "${text}"`);
+    openAssistant({ prompt: text, send: true });
     setAiQuery("");
   };
 

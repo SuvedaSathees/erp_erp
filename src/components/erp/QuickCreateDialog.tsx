@@ -4,6 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { Paperclip } from "lucide-react";
+import { ACCEPTED_FILES, fillFormFromDocument } from "@/lib/assistant";
 
 export type QuickField = {
   name: string;
@@ -66,6 +68,21 @@ export function QuickCreateDialog({ open, onOpenChange, title, description, fiel
             <DialogTitle>{title}</DialogTitle>
             {description ? <DialogDescription>{description}</DialogDescription> : null}
           </DialogHeader>
+          <label className="flex w-fit cursor-pointer items-center gap-1.5 rounded-md border border-dashed border-border px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-muted">
+            <Paperclip className="h-3.5 w-3.5" /> Fill from a bill or document (PDF / photo)
+            <input
+              type="file"
+              accept={ACCEPTED_FILES}
+              className="hidden"
+              data-no-autofill
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                const dialog = e.currentTarget.closest('[role="dialog"]') as HTMLElement | null;
+                e.target.value = "";
+                if (f) void fillFormFromDocument(f, dialog);
+              }}
+            />
+          </label>
           <div className="grid gap-3 sm:grid-cols-2">
             {fields.map((f) => {
               const id = `qc-${f.name}`;

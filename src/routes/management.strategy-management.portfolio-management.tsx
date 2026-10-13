@@ -58,6 +58,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { openPageViewer } from "@/lib/pageActions";
+import { askInline } from "@/lib/assistant";
 export const Route = createFileRoute("/management/strategy-management/portfolio-management")({
   head: () => ({
     meta: [
@@ -213,17 +214,14 @@ function PortfolioManagementPage() {
     setAiChatMessages((prev) => [...prev, { sender: "user", text: q }]);
     setAiQuery("");
 
-    setTimeout(() => {
-      let reply = `Portfolio ${formData.code} has 28 total investments with ₹120 Cr allocated and ₹185 Cr expected benefits. Portfolio Health score is 78 (Healthy).`;
-      if (q.toLowerCase().includes("risk")) {
-        reply = `Identified 6 at-risk investments. Highest priority risk is 'Supply chain constraints' (High Impact, 50% Prob). Recommend buffering supplier contracts.`;
-      } else if (q.toLowerCase().includes("rebalance")) {
-        reply = `Rebalancing signal: Capital concentration in Infrastructure (38%) is high. Suggest reallocating 5% to Digital Platform & IoT to increase ROI to 25%.`;
-      } else if (q.toLowerCase().includes("roi")) {
-        reply = `Expected overall Portfolio ROI is 22%, driven by Digital Platform (32% ROI) and Autonomous Charging Stations (28% ROI).`;
-      }
-      setAiChatMessages((prev) => [...prev, { sender: "ai", text: reply }]);
-    }, 600);
+    setAiChatMessages((prev) => [...prev, { sender: "ai", text: "Thinking…" }]);
+    void askInline(q).then((reply) =>
+      setAiChatMessages((prev) => {
+        const i = prev.map((m) => m.text).lastIndexOf("Thinking…");
+        const msg = { sender: "ai" as const, text: reply };
+        return i < 0 ? [...prev, msg] : [...prev.slice(0, i), msg, ...prev.slice(i + 1)];
+      }),
+    );
   };
 
   return (

@@ -58,6 +58,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { EXEC_ACTIONS, EXEC_DECISIONS } from "@/services/executiveManagementService";
+import { askInline } from "@/lib/assistant";
 export const Route = createFileRoute("/management/executive-management/executive-review")({
   head: () => ({
     meta: [
@@ -189,15 +190,14 @@ function ExecutiveReviewPage() {
     setAiChatMessages((prev) => [...prev, { sender: "user", text: q }]);
     setAiQuery("");
 
-    setTimeout(() => {
-      let reply = `Executive Review Highlights: Q3 Revenue reached ₹12.8 Cr (+18% vs Q2), EBITDA reached ₹2.9 Cr (+25%). Active projects count is 28 with 2 flagged as delayed.`;
-      if (q.toLowerCase().includes("risk")) {
-        reply = `Risk Review: 3 high risks detected (Supply chain bottlenecks, regulatory certification for high-voltage hubs). Risk exposure has decreased by 25% since last quarter.`;
-      } else if (q.toLowerCase().includes("decision")) {
-        reply = `Recommended decisions: 1. Authorize procurement buffer for battery management ICs, 2. Fast-track franchise expansion in Western corridor.`;
-      }
-      setAiChatMessages((prev) => [...prev, { sender: "ai", text: reply }]);
-    }, 600);
+    setAiChatMessages((prev) => [...prev, { sender: "ai", text: "Thinking…" }]);
+    void askInline(q).then((reply) =>
+      setAiChatMessages((prev) => {
+        const i = prev.map((m) => m.text).lastIndexOf("Thinking…");
+        const msg = { sender: "ai" as const, text: reply };
+        return i < 0 ? [...prev, msg] : [...prev.slice(0, i), msg, ...prev.slice(i + 1)];
+      }),
+    );
   };
 
   return (

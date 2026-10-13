@@ -38,6 +38,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { QuickCreateDialog } from "@/components/erp/QuickCreateDialog";
+import { openAssistant } from "@/lib/assistant";
 export const Route = createFileRoute("/management/strategy-management/balanced-scorecard")({
   head: () => ({
     meta: [
@@ -95,7 +96,7 @@ function BalancedScorecardPage() {
 
   const handleAskAI = () => {
     if (!aiQuery.trim()) return;
-    toast.success(`AI Strategy Assistant analyzing: "${aiQuery}"`);
+    openAssistant({ prompt: aiQuery, send: true });
     setAiQuery("");
   };
 

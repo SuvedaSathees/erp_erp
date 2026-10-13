@@ -59,6 +59,7 @@ import {
   YAxis,
 } from "recharts";
 import { logPageAction } from "@/lib/pageActions";
+import { openAssistant } from "@/lib/assistant";
 
 export const Route = createFileRoute("/management/procurement-management/overview")({
   head: () => ({
@@ -624,7 +625,7 @@ function ProcurementOverviewPage() {
 
             <button
               type="button"
-              onClick={() => void logPageAction("AI procurement optimization recommendations accepted")}
+              onClick={() => openAssistant({ prompt: "From the procurement data on screen, give the top 5 cost-saving or risk-reduction recommendations.", send: true })}
               className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary py-2 text-xs font-bold text-primary-foreground shadow-xs hover:bg-primary/90 transition-all cursor-pointer mt-2"
             >
               <Zap className="h-3.5 w-3.5" /> Execute AI Savings (₹ 18.4L)

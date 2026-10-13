@@ -53,6 +53,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
+import { askInline } from "@/lib/assistant";
 export const Route = createFileRoute("/management/strategy-management/business-planning")({
   head: () => ({
     meta: [
@@ -212,15 +213,14 @@ function BusinessPlanningPage() {
     setAiChatMessages((prev) => [...prev, userMsg]);
     setAiQuery("");
 
-    setTimeout(() => {
-      let reply = `Based on the FY 2026-27 Business Plan, your revenue target of ₹120 Cr represents a 150% growth. Current CAPEX allocation of ₹35 Cr is on track with 5,000 charging station targets.`;
-      if (q.toLowerCase().includes("risk")) {
-        reply = `Top critical risks identified: 1. Regulatory approval delay (60% prob), 2. Supply chain constraints (50% prob). Recommend prioritizing pre-approvals for highway corridors.`;
-      } else if (q.toLowerCase().includes("growth") || q.toLowerCase().includes("strategy")) {
-        reply = `Growth trajectory hinges on Franchise Expansion (₹12 Cr budget) and High-Speed Highway Networks. Unit economics show positive gross margin within 14 months of deployment.`;
-      }
-      setAiChatMessages((prev) => [...prev, { sender: "ai", text: reply }]);
-    }, 600);
+    setAiChatMessages((prev) => [...prev, { sender: "ai", text: "Thinking…" }]);
+    void askInline(q).then((reply) =>
+      setAiChatMessages((prev) => {
+        const i = prev.map((m) => m.text).lastIndexOf("Thinking…");
+        const msg = { sender: "ai" as const, text: reply };
+        return i < 0 ? [...prev, msg] : [...prev.slice(0, i), msg, ...prev.slice(i + 1)];
+      }),
+    );
   };
 
   return (

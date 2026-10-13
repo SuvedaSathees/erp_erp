@@ -54,7 +54,8 @@ import {
   Legend,
 } from "recharts";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageForm, refreshPageData, logPageAction, savePageState } from "@/lib/pageActions";
+import { openPageForm, refreshPageData, savePageState } from "@/lib/pageActions";
+import { openAssistant } from "@/lib/assistant";
 
 export const Route = createFileRoute("/management/sales-management/sales-planning")({
   head: () => ({
@@ -1044,7 +1045,7 @@ function SalesPlanningPage() {
                 <p className="text-xs text-muted-foreground">Machine learning & statistical models combined with CRM Pipeline and Customer Forecasts.</p>
               </div>
               <button
-                onClick={() => void logPageAction("AI Forecast recalculation requested")}
+                onClick={() => openAssistant({ prompt: "Check the sales plan on screen: are the targets realistic against the pipeline and history shown? Point out gaps and risks.", send: true })}
                 className="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary/90 flex items-center gap-1.5 cursor-pointer"
               >
                 <Sparkles className="h-3.5 w-3.5" /> Re-run AI Forecast

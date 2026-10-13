@@ -4,7 +4,11 @@ import { prisma } from "./prisma.server";
 import { ERP_PAGES } from "./erpPageIndex";
 
 /*
- * Magnertia ERP assistant (Claude). The API key stays on the server (ANTHROPIC_API_KEY).
+ * Magnertia ERP assistant. The API key stays on the server:
+ * - ANTHROPIC_API_KEY: Claude (paid). Used whenever it is set.
+ * - GEMINI_API_KEY: Google Gemini free tier, for testing. Used when there is no Claude key.
+ *   The free tier lets Google use what is sent to improve its products.
+ *
  * - askAssistantFn: chat that can search ERP records, find/open pages and fill the form on screen.
  *   Searching is read-only; opening pages and filling forms run in the browser, and filling never
  *   saves - the user reviews the highlighted fields and clicks the page's own Save.
@@ -14,16 +18,23 @@ import { ERP_PAGES } from "./erpPageIndex";
 
 const MODEL = "claude-sonnet-5-5";
 const BETAS: Anthropic.Beta.AnthropicBeta[] = ["server-side-fallback-2026-07-01"];
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const MAX_TOOL_ROUNDS = 8;
+
+type Provider = "claude" | "gemini";
+function activeProvider(): Provider | null {
+  if (process.env.ANTHROPIC_API_KEY) return "claude";
+  if (process.env.GEMINI_API_KEY) return "gemini";
+  return null;
+}
 
 let client: Anthropic | null = null;
 function getClient() {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
   return (client ??= new Anthropic());
 }
 
 const NOT_CONFIGURED =
-  "The AI assistant isn't connected yet. Add ANTHROPIC_API_KEY to the server settings (.env locally, Railway variables in production).";
+  "The AI assistant isn't connected yet. Add GEMINI_API_KEY (free, for testing) or ANTHROPIC_API_KEY to the server settings (.env locally, Railway variables in production).";
 
 const SYSTEM = `You are the Magnertia ERP assistant, built into the company's ERP. Magnertia makes EV chargers and EV products in India. You help the internal team in every module: finance, procurement, HR, sales, CRM, quality, manufacturing, R&D, strategy, security and more.
 
@@ -237,11 +248,87 @@ async function runTool(name: string, input: Record<string, unknown>, actions: As
 }
 
 /* ------------------------------------------------------------------------------------------ */
+/* Gemini (REST generateContent)                                                               */
+/* ------------------------------------------------------------------------------------------ */
+
+type GeminiPart = {
+  text?: string;
+  thought?: boolean;
+  thoughtSignature?: string;
+  inlineData?: { mimeType: string; data: string };
+  functionCall?: { id?: string; name: string; args?: Record<string, unknown> };
+  functionResponse?: { id?: string; name: string; response: Record<string, unknown> };
+};
+type GeminiContent = { role: "user" | "model"; parts: GeminiPart[] };
+type GeminiResponse = {
+  candidates?: { content?: GeminiContent; finishReason?: string }[];
+  promptFeedback?: { blockReason?: string };
+  usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
+};
+
+class GeminiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+async function gemini(body: Record<string, unknown>): Promise<GeminiResponse> {
+  let res: Response;
+  try {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(120_000),
+    });
+  } catch (e) {
+    throw new GeminiError(0, (e as Error).message);
+  }
+  if (!res.ok) {
+    const err = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+    throw new GeminiError(res.status, err?.error?.message ?? res.statusText);
+  }
+  return (await res.json()) as GeminiResponse;
+}
+
+function geminiErrorMessage(e: GeminiError) {
+  console.error(`[assistant] Gemini error ${e.status}: ${e.message}`);
+  if (e.status === 429) return "The free AI limit is used up for now. Please try again in a minute (or tomorrow if today's limit is reached).";
+  if (e.status === 401 || e.status === 403 || /api key/i.test(e.message)) return "The AI API key isn't valid. Please check GEMINI_API_KEY.";
+  if (e.status === 0) return "Couldn't reach the AI. Please check the internet connection and try again.";
+  return `AI request failed (${e.status}). Please try again.`;
+}
+
+const geminiText = (parts: GeminiPart[]) =>
+  parts
+    .filter((p) => p.text && !p.thought)
+    .map((p) => p.text)
+    .join("")
+    .trim();
+
+/** The browser sends text + document/image blocks; Gemini takes the same as text and inline data. */
+function toGeminiParts(blocks: Anthropic.Beta.BetaContentBlockParam[]): GeminiPart[] {
+  return blocks.flatMap((b): GeminiPart[] => {
+    if (b.type === "text") return [{ text: b.text }];
+    if ((b.type === "document" || b.type === "image") && b.source.type === "base64")
+      return [{ inlineData: { mimeType: b.source.media_type, data: b.source.data } }];
+    return [];
+  });
+}
+
+const GEMINI_TOOLS = [
+  { functionDeclarations: TOOLS.map((t) => ({ name: t.name, description: t.description, parametersJsonSchema: t.input_schema })) },
+];
+
+/* ------------------------------------------------------------------------------------------ */
 /* Chat                                                                                        */
 /* ------------------------------------------------------------------------------------------ */
 
 type ChatInput = {
-  /** JSON of the conversation so far (Anthropic message params, returned by the previous call). */
+  /** JSON of the conversation so far, returned by the previous call ("[]" to start). */
   history: string;
   /** The user's new message content blocks (text, plus an optional document/image), as JSON. */
   content: string;
@@ -254,62 +341,117 @@ export type ChatResult =
 export const askAssistantFn = createServerFn({ method: "POST" })
   .validator((d: ChatInput) => d)
   .handler(async ({ data }): Promise<ChatResult> => {
-    const anthropic = getClient();
-    if (!anthropic) return { ok: false, error: NOT_CONFIGURED };
-    const messages = JSON.parse(data.history || "[]") as Anthropic.Beta.BetaMessageParam[];
+    const provider = activeProvider();
+    if (!provider) return { ok: false, error: NOT_CONFIGURED };
     const content = JSON.parse(data.content) as Anthropic.Beta.BetaContentBlockParam[];
-    const hasDocument = content.some((b) => b.type === "document" || b.type === "image");
-    messages.push({ role: "user", content });
-    const actions: AssistantAction[] = [];
-    try {
-      for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
-        const response = await anthropic.beta.messages.create({
-          model: MODEL,
-          max_tokens: 8000,
-          system: SYSTEM,
-          tools: TOOLS,
-          messages,
-          cache_control: { type: "ephemeral" },
-          output_config: { effort: hasDocument ? "medium" : "low" },
-          betas: BETAS,
-          fallbacks: "default",
-        });
-        console.log(
-          `[assistant] round ${round + 1} ${response.stop_reason} in=${response.usage.input_tokens} cached=${response.usage.cache_read_input_tokens ?? 0} out=${response.usage.output_tokens}`,
-        );
-        messages.push({ role: "assistant", content: response.content as Anthropic.Beta.BetaContentBlockParam[] });
-        if (response.stop_reason === "refusal") {
-          return { ok: true, history: JSON.stringify(messages), reply: "I can't help with that request.", actions };
-        }
-        if (response.stop_reason === "pause_turn") continue;
-        const toolUses = response.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use");
-        if (response.stop_reason !== "tool_use" || !toolUses.length) {
-          const reply = response.content
-            .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
-            .map((b) => b.text)
-            .join("\n")
-            .trim();
-          return { ok: true, history: JSON.stringify(messages), reply: reply || "Done.", actions };
-        }
-        const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
-        for (const tu of toolUses) {
-          try {
-            const out = await runTool(tu.name, tu.input as Record<string, unknown>, actions);
-            results.push({ type: "tool_result", tool_use_id: tu.id, content: JSON.stringify(out) });
-          } catch (e) {
-            results.push({ type: "tool_result", tool_use_id: tu.id, content: `Error: ${(e as Error).message}`, is_error: true });
-          }
-        }
-        messages.push({ role: "user", content: results });
-      }
-      return { ok: true, history: JSON.stringify(messages), reply: "I ran out of steps for this request. Please try a simpler question.", actions };
-    } catch (e) {
-      if (e instanceof Anthropic.AuthenticationError) return { ok: false, error: "The AI API key isn't valid. Please check ANTHROPIC_API_KEY." };
-      if (e instanceof Anthropic.RateLimitError) return { ok: false, error: "The AI is busy right now. Please try again in a minute." };
-      if (e instanceof Anthropic.APIError) return { ok: false, error: `AI request failed (${e.status ?? "network"}). Please try again.` };
-      throw e;
-    }
+    const history = JSON.parse(data.history || "[]") as unknown;
+    return provider === "gemini" ? askGemini(history, content) : askClaude(history, content);
   });
+
+/** Gemini history is kept as { gemini: contents }; anything else (e.g. a Claude chat) starts fresh. */
+async function askGemini(history: unknown, content: Anthropic.Beta.BetaContentBlockParam[]): Promise<ChatResult> {
+  const previous = (history as { gemini?: GeminiContent[] })?.gemini ?? [];
+  const contents: GeminiContent[] = [...previous, { role: "user", parts: toGeminiParts(content) }];
+  const hasDocument = content.some((b) => b.type === "document" || b.type === "image");
+  const actions: AssistantAction[] = [];
+  const save = () => JSON.stringify({ gemini: contents });
+  try {
+    for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
+      const response = await gemini({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents,
+        tools: GEMINI_TOOLS,
+        generationConfig: { maxOutputTokens: 8000, thinkingConfig: { thinkingLevel: hasDocument ? "MEDIUM" : "LOW" } },
+      });
+      const candidate = response.candidates?.[0];
+      const parts = candidate?.content?.parts ?? [];
+      const usage = response.usageMetadata;
+      console.log(
+        `[assistant] gemini round ${round + 1} ${candidate?.finishReason ?? response.promptFeedback?.blockReason} in=${usage?.promptTokenCount ?? 0} out=${usage?.candidatesTokenCount ?? 0} thinking=${usage?.thoughtsTokenCount ?? 0}`,
+      );
+      if (!parts.length) {
+        if (candidate?.finishReason === "MALFORMED_FUNCTION_CALL") continue;
+        // Nothing usable came back (blocked or empty): keep the earlier conversation as it was.
+        return { ok: true, history: JSON.stringify({ gemini: previous }), reply: "I can't help with that request. Please try asking in a different way.", actions };
+      }
+      // Model turns go back exactly as received: they carry Gemini's thought signatures.
+      contents.push({ role: "model", parts });
+      const calls = parts.filter((p) => p.functionCall);
+      if (!calls.length) return { ok: true, history: save(), reply: geminiText(parts) || "Done.", actions };
+      const results: GeminiPart[] = [];
+      for (const { functionCall: call } of calls) {
+        let response: Record<string, unknown>;
+        try {
+          response = { output: await runTool(call!.name, call!.args ?? {}, actions) };
+        } catch (e) {
+          response = { error: (e as Error).message };
+        }
+        results.push({ functionResponse: { ...(call!.id ? { id: call!.id } : {}), name: call!.name, response } });
+      }
+      contents.push({ role: "user", parts: results });
+    }
+    return { ok: true, history: save(), reply: "I ran out of steps for this request. Please try a simpler question.", actions };
+  } catch (e) {
+    if (e instanceof GeminiError) return { ok: false, error: geminiErrorMessage(e) };
+    throw e;
+  }
+}
+
+async function askClaude(history: unknown, content: Anthropic.Beta.BetaContentBlockParam[]): Promise<ChatResult> {
+  const anthropic = getClient();
+  const messages = Array.isArray(history) ? (history as Anthropic.Beta.BetaMessageParam[]) : [];
+  const hasDocument = content.some((b) => b.type === "document" || b.type === "image");
+  messages.push({ role: "user", content });
+  const actions: AssistantAction[] = [];
+  try {
+    for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
+      const response = await anthropic.beta.messages.create({
+        model: MODEL,
+        max_tokens: 8000,
+        system: SYSTEM,
+        tools: TOOLS,
+        messages,
+        cache_control: { type: "ephemeral" },
+        output_config: { effort: hasDocument ? "medium" : "low" },
+        betas: BETAS,
+        fallbacks: "default",
+      });
+      console.log(
+        `[assistant] round ${round + 1} ${response.stop_reason} in=${response.usage.input_tokens} cached=${response.usage.cache_read_input_tokens ?? 0} out=${response.usage.output_tokens}`,
+      );
+      messages.push({ role: "assistant", content: response.content as Anthropic.Beta.BetaContentBlockParam[] });
+      if (response.stop_reason === "refusal") {
+        return { ok: true, history: JSON.stringify(messages), reply: "I can't help with that request.", actions };
+      }
+      if (response.stop_reason === "pause_turn") continue;
+      const toolUses = response.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use");
+      if (response.stop_reason !== "tool_use" || !toolUses.length) {
+        const reply = response.content
+          .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
+          .map((b) => b.text)
+          .join("\n")
+          .trim();
+        return { ok: true, history: JSON.stringify(messages), reply: reply || "Done.", actions };
+      }
+      const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
+      for (const tu of toolUses) {
+        try {
+          const out = await runTool(tu.name, tu.input as Record<string, unknown>, actions);
+          results.push({ type: "tool_result", tool_use_id: tu.id, content: JSON.stringify(out) });
+        } catch (e) {
+          results.push({ type: "tool_result", tool_use_id: tu.id, content: `Error: ${(e as Error).message}`, is_error: true });
+        }
+      }
+      messages.push({ role: "user", content: results });
+    }
+    return { ok: true, history: JSON.stringify(messages), reply: "I ran out of steps for this request. Please try a simpler question.", actions };
+  } catch (e) {
+    if (e instanceof Anthropic.AuthenticationError) return { ok: false, error: "The AI API key isn't valid. Please check ANTHROPIC_API_KEY." };
+    if (e instanceof Anthropic.RateLimitError) return { ok: false, error: "The AI is busy right now. Please try again in a minute." };
+    if (e instanceof Anthropic.APIError) return { ok: false, error: `AI request failed (${e.status ?? "network"}). Please try again.` };
+    throw e;
+  }
+}
 
 /* ------------------------------------------------------------------------------------------ */
 /* Fill a form from an attached document                                                      */
@@ -336,34 +478,9 @@ const FILL_SCHEMA = {
   additionalProperties: false,
 };
 
-const IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"] as const;
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
-export const fillFromDocumentFn = createServerFn({ method: "POST" })
-  .validator((d: FillInput) => d)
-  .handler(async ({ data }): Promise<FillResult> => {
-    const anthropic = getClient();
-    if (!anthropic) return { ok: false, error: NOT_CONFIGURED };
-    const isPdf = data.mediaType === "application/pdf";
-    const imageType = IMAGE_TYPES.find((t) => t === data.mediaType);
-    if (!isPdf && !imageType) return { ok: false, error: "Only PDF files and photos (JPG, PNG, WEBP) can be read." };
-    const doc: Anthropic.Beta.BetaContentBlockParam = isPdf
-      ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: data.data }, title: data.fileName }
-      : { type: "image", source: { type: "base64", media_type: imageType!, data: data.data } };
-    try {
-      const response = await anthropic.beta.messages.create({
-        model: MODEL,
-        max_tokens: 4000,
-        output_config: { effort: "medium", format: { type: "json_schema", schema: FILL_SCHEMA } },
-        betas: BETAS,
-        fallbacks: "default",
-        messages: [
-          {
-            role: "user",
-            content: [
-              doc,
-              {
-                type: "text",
-                text: `The user attached "${data.fileName}" on the ERP page "${data.pageTitle}". Read it and fill the form fields below with what the document says.
+const fillInstructions = (data: FillInput) => `The user attached "${data.fileName}" on the ERP page "${data.pageTitle}". Read it and fill the form fields below with what the document says.
 
 Rules:
 - Use only keys from the list. Leave out fields the document doesn't answer, and don't overwrite a field that already has a value unless the document clearly gives a different one.
@@ -372,25 +489,77 @@ Rules:
 - In "summary", say in one or two short sentences what the document is and list important details that had no matching field.
 
 Form fields (JSON):
-${data.fields}`,
-              },
-            ],
-          },
-        ],
-      });
-      console.log(`[assistant] fill ${response.stop_reason} in=${response.usage.input_tokens} out=${response.usage.output_tokens}`);
-      if (response.stop_reason === "refusal") return { ok: false, error: "The AI couldn't read this document." };
-      const text = response.content
-        .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
-        .map((b) => b.text)
-        .join("");
-      const parsed = JSON.parse(text) as { fills: { key: string; value: string }[]; summary: string };
-      return { ok: true, fills: parsed.fills ?? [], summary: parsed.summary ?? "" };
+${data.fields}`;
+
+const parseFill = (text: string): FillResult => {
+  const parsed = JSON.parse(text) as { fills?: { key: string; value: string }[]; summary?: string };
+  return { ok: true, fills: parsed.fills ?? [], summary: parsed.summary ?? "" };
+};
+
+export const fillFromDocumentFn = createServerFn({ method: "POST" })
+  .validator((d: FillInput) => d)
+  .handler(async ({ data }): Promise<FillResult> => {
+    const provider = activeProvider();
+    if (!provider) return { ok: false, error: NOT_CONFIGURED };
+    const isPdf = data.mediaType === "application/pdf";
+    const imageType = IMAGE_TYPES.find((t) => t === data.mediaType);
+    if (!isPdf && !imageType) return { ok: false, error: "Only PDF files and photos (JPG, PNG, WEBP) can be read." };
+    try {
+      return provider === "gemini" ? await fillWithGemini(data) : await fillWithClaude(data, imageType);
     } catch (e) {
-      if (e instanceof Anthropic.AuthenticationError) return { ok: false, error: "The AI API key isn't valid. Please check ANTHROPIC_API_KEY." };
-      if (e instanceof Anthropic.RateLimitError) return { ok: false, error: "The AI is busy right now. Please try again in a minute." };
-      if (e instanceof Anthropic.APIError) return { ok: false, error: `AI request failed (${e.status ?? "network"}). Please try again.` };
       if (e instanceof SyntaxError) return { ok: false, error: "The AI's answer couldn't be read. Please try again." };
       throw e;
     }
   });
+
+async function fillWithGemini(data: FillInput): Promise<FillResult> {
+  try {
+    const response = await gemini({
+      contents: [{ role: "user", parts: [{ inlineData: { mimeType: data.mediaType, data: data.data } }, { text: fillInstructions(data) }] }],
+      generationConfig: {
+        maxOutputTokens: 8000,
+        responseMimeType: "application/json",
+        responseJsonSchema: FILL_SCHEMA,
+        thinkingConfig: { thinkingLevel: "MEDIUM" },
+      },
+    });
+    const candidate = response.candidates?.[0];
+    const usage = response.usageMetadata;
+    console.log(`[assistant] gemini fill ${candidate?.finishReason} in=${usage?.promptTokenCount ?? 0} out=${usage?.candidatesTokenCount ?? 0}`);
+    const text = geminiText(candidate?.content?.parts ?? []);
+    if (!text) return { ok: false, error: "The AI couldn't read this document." };
+    return parseFill(text);
+  } catch (e) {
+    if (e instanceof GeminiError) return { ok: false, error: geminiErrorMessage(e) };
+    throw e;
+  }
+}
+
+async function fillWithClaude(data: FillInput, imageType: (typeof IMAGE_TYPES)[number] | undefined): Promise<FillResult> {
+  const doc: Anthropic.Beta.BetaContentBlockParam = imageType
+    ? { type: "image", source: { type: "base64", media_type: imageType, data: data.data } }
+    : { type: "document", source: { type: "base64", media_type: "application/pdf", data: data.data }, title: data.fileName };
+  try {
+    const response = await getClient().beta.messages.create({
+      model: MODEL,
+      max_tokens: 4000,
+      output_config: { effort: "medium", format: { type: "json_schema", schema: FILL_SCHEMA } },
+      betas: BETAS,
+      fallbacks: "default",
+      messages: [{ role: "user", content: [doc, { type: "text", text: fillInstructions(data) }] }],
+    });
+    console.log(`[assistant] fill ${response.stop_reason} in=${response.usage.input_tokens} out=${response.usage.output_tokens}`);
+    if (response.stop_reason === "refusal") return { ok: false, error: "The AI couldn't read this document." };
+    return parseFill(
+      response.content
+        .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
+        .map((b) => b.text)
+        .join(""),
+    );
+  } catch (e) {
+    if (e instanceof Anthropic.AuthenticationError) return { ok: false, error: "The AI API key isn't valid. Please check ANTHROPIC_API_KEY." };
+    if (e instanceof Anthropic.RateLimitError) return { ok: false, error: "The AI is busy right now. Please try again in a minute." };
+    if (e instanceof Anthropic.APIError) return { ok: false, error: `AI request failed (${e.status ?? "network"}). Please try again.` };
+    throw e;
+  }
+}

@@ -48,6 +48,8 @@ import {
   Target,
   ShoppingCart,
   Map,
+  MapPin,
+  Globe,
   Box,
   Cloud,
   Wifi,
@@ -64,12 +66,17 @@ import {
   Leaf,
   BarChart3,
   Binary,
+  Receipt,
+  Gift,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { company } from "@/lib/companyConfig";
 import { useGlobalFilters } from "@/hooks/useGlobalFilters";
 import { useFavorites } from "@/hooks/useFavorites";
 import { Logo } from "./Logo";
+import { STATE_GOVERNMENT_TABS } from "@/components/erp/StateGovernmentTabBar";
+import { CENTRAL_GOVERNMENT_TABS } from "@/components/erp/CentralGovernmentTabBar";
+import { PROFESSIONAL_FIRMS_TABS } from "@/components/erp/ProfessionalFirmsTabBar";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -529,6 +536,8 @@ const NAV_GROUPS: GroupItem[] = [
               { to: "/management/risk-management/legal-register", label: "Legal Register" },
               { to: "/management/risk-management/audit-compliance", label: "Audit Compliance" },
               { to: "/management/risk-management/compliance-reporting", label: "Statutory Filings" },
+              { to: "/grc/internal-audit/audit-management", label: "Internal Audit" },
+              { to: "/grc/license-permit-management/registration-renewal", label: "License & Permit Management" },
               { to: "/management/risk-management/compliance-reports", label: "Report" },
             ],
           },
@@ -563,6 +572,7 @@ const NAV_GROUPS: GroupItem[] = [
               { to: "/management/quality-management/overview", label: "Overview" },
               { to: "/management/quality-management/quality-planning", label: "Quality Planning" },
               { to: "/management/quality-management/incoming-inspection", label: "Incoming Inspection" },
+              { to: "/operations/quality-management/inspection-management", label: "Inspection Management" },
               { to: "/management/quality-management/in-process-inspection", label: "In-Process Inspection" },
               { to: "/management/quality-management/final-inspection", label: "Final Inspection" },
               { to: "/management/quality-management/ncr-management", label: "NCR Management" },
@@ -691,6 +701,48 @@ const NAV_GROUPS: GroupItem[] = [
           },
         ],
       },
+      {
+        kind: "group",
+        label: "Central",
+        icon: Globe,
+        children: [
+          {
+            kind: "leaf",
+            to: "/central/central-government/ministries",
+            matchPrefix: "/central",
+            label: "Central Government",
+            icon: Building2,
+          },
+        ],
+      },
+      {
+        kind: "group",
+        label: "State",
+        icon: MapPin,
+        children: [
+          {
+            kind: "leaf",
+            to: "/state/state-government/secretariat",
+            matchPrefix: "/state",
+            label: "State Government",
+            icon: Landmark,
+          },
+        ],
+      },
+      {
+        kind: "group",
+        label: "Professionals",
+        icon: Briefcase,
+        children: [
+          {
+            kind: "leaf",
+            to: "/professionals/professional-firms/overview",
+            matchPrefix: "/professionals",
+            label: "Professional Firms",
+            icon: Users,
+          },
+        ],
+      },
     ],
   },
 ];
@@ -747,6 +799,13 @@ function renderFlyoutChildren(
   pathname: string,
   onNavigate?: () => void,
 ): React.ReactNode {
+  if (children.length === 0) {
+    return (
+      <li className="px-2.5 py-1.5 text-xs text-white/40 italic">
+        No sub-modules added yet
+      </li>
+    );
+  }
   return children.map((child) => {
     if (child.kind === "group") {
       return (
@@ -756,7 +815,13 @@ function renderFlyoutChildren(
             <span className="ml-1">{child.label}</span>
           </div>
           <ul className="pl-2.5 mt-0.5 space-y-1">
-            {renderFlyoutChildren(child.children, pathname, onNavigate)}
+            {child.children.length === 0 ? (
+              <li className="px-2.5 py-1 text-xs text-white/40 italic">
+                No sub-modules added yet
+              </li>
+            ) : (
+              renderFlyoutChildren(child.children, pathname, onNavigate)
+            )}
           </ul>
         </div>
       );
@@ -795,39 +860,58 @@ function renderFlyoutChildren(
             )}
           </Link>
           {child.subItems && child.subItems.length > 0 && (
-            <ul className="pl-5 mt-0.5 space-y-1">
-              {child.subItems.map((sub) => {
-                const isSubActive = pathname.startsWith(sub.to);
-                return (
-                  <li key={sub.to}>
-                    <Link
-                      to={sub.to}
-                      onClick={onNavigate}
-                      className={cn(
-                        "flex items-center justify-between rounded-lg px-2 py-1.5 text-[12px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                        isSubActive ? "text-white font-bold" : "text-white/50 hover:text-white",
-                      )}
-                    >
-                      <span className="truncate">{sub.label}</span>
-                      {sub.badge && (
-                        <span
-                          className={cn(
-                            "text-[9px] px-1 py-0.5 rounded-full font-bold leading-none shrink-0",
-                            sub.badgeType === "error"
-                              ? "bg-destructive text-white"
-                              : sub.badgeType === "warning"
-                                ? "bg-amber-500 text-white"
-                                : "bg-primary text-white",
-                          )}
-                        >
-                          {sub.badge}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="relative mt-1">
+              {child.subItems.length > 8 && (
+                <div className="flex items-center justify-between px-3 py-1 text-[10px] font-semibold text-white/50 uppercase tracking-wider">
+                  <span>Submodules ({child.subItems.length})</span>
+                  <span className="flex items-center gap-0.5 text-[9.5px] text-white/40 lowercase font-normal">
+                    scroll <ChevronDown className="h-3 w-3" />
+                  </span>
+                </div>
+              )}
+              <ul
+                className={cn(
+                  "pl-3 space-y-0.5",
+                  child.subItems.length > 8
+                    ? "max-h-[380px] overflow-y-auto pr-1.5 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent hover:scrollbar-thumb-white/40 overscroll-contain"
+                    : ""
+                )}
+              >
+                {child.subItems.map((sub, sIdx) => {
+                  const isSubActive = pathname === sub.to || pathname.startsWith(sub.to + "/");
+                  return (
+                    <li key={sub.to + sIdx}>
+                      <Link
+                        to={sub.to}
+                        onClick={onNavigate}
+                        className={cn(
+                          "flex items-center justify-between rounded-md px-2 py-1 text-[11.5px] font-medium transition-colors focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none",
+                          isSubActive
+                            ? "bg-primary/25 text-white font-bold border-l-2 border-primary pl-2"
+                            : "text-white/60 hover:text-white hover:bg-white/5",
+                        )}
+                      >
+                        <span className="truncate">{sub.label}</span>
+                        {sub.badge && (
+                          <span
+                            className={cn(
+                              "text-[9px] px-1 py-0.5 rounded-full font-bold leading-none shrink-0",
+                              sub.badgeType === "error"
+                                ? "bg-destructive text-white"
+                                : sub.badgeType === "warning"
+                                  ? "bg-amber-500 text-white"
+                                  : "bg-primary text-white",
+                            )}
+                          >
+                            {sub.badge}
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           )}
         </li>
       );
@@ -863,6 +947,14 @@ function NavLeaf({
   const Icon = item.icon;
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [popoverOpen, setPopoverOpen] = useState(false);
+  const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
+  const [isExpanded, setIsExpanded] = useState(active);
+
+  useEffect(() => {
+    if (active) {
+      setIsExpanded(true);
+    }
+  }, [active]);
 
   if (isCollapsed) {
     const hasSubItems = item.subItems && item.subItems.length > 0;
@@ -895,10 +987,20 @@ function NavLeaf({
               align="start"
               className="w-64 bg-[#06101e] border border-white/10 text-white p-3 rounded-xl shadow-2xl z-50 animate-in fade-in slide-in-from-left-2 duration-150"
             >
-              <div className="text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2 px-2.5 pb-1.5 border-b border-white/5">
-                {item.label}
+              <div className="text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2 px-2.5 pb-1.5 border-b border-white/5 flex items-center justify-between">
+                <span>{item.label}</span>
+                {item.subItems!.length > 8 && (
+                  <span className="text-[10px] text-white/40 font-normal lowercase">
+                    {item.subItems!.length} items (scroll)
+                  </span>
+                )}
               </div>
-              <ul className="space-y-1">
+              <ul
+                className={cn(
+                  "space-y-1",
+                  item.subItems!.length > 8 && "max-h-[380px] overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent"
+                )}
+              >
                 {item.subItems!.map((sub) => {
                   const isSubActive = pathname.startsWith(sub.to);
                   return (
@@ -967,36 +1069,115 @@ function NavLeaf({
 
   return (
     <li>
-      <Link
-        to={item.to}
-        onClick={onNavigate}
-        className={cn(
-          "group flex items-center justify-between rounded-lg px-3 py-2.5 text-[13px] font-medium transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-          INDENT_CLASS[depth],
-          active
-            ? "bg-primary text-white shadow-[0_4px_12px_-2px_rgba(10,60,117,0.4)]"
-            : "text-white/70 hover:bg-white/[0.06] hover:text-white",
-        )}
-      >
-        <div className="flex items-center gap-3 truncate">
-          <Icon className="h-[18px] w-[18px] shrink-0" />
-          <span className="truncate">{item.label}</span>
-        </div>
-        {item.badge && (
-          <span
+      <div className="flex items-center">
+        <Link
+          to={item.to}
+          onClick={onNavigate}
+          className={cn(
+            "group flex flex-1 items-center justify-between rounded-lg px-3 py-2.5 text-[13px] font-medium transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+            INDENT_CLASS[depth],
+            active
+              ? "bg-primary text-white shadow-[0_4px_12px_-2px_rgba(10,60,117,0.4)]"
+              : "text-white/70 hover:bg-white/[0.06] hover:text-white",
+          )}
+        >
+          <div className="flex items-center gap-3 truncate">
+            <Icon className="h-[18px] w-[18px] shrink-0" />
+            <span className="truncate">{item.label}</span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {item.badge && (
+              <span
+                className={cn(
+                  "text-[10px] px-1.5 py-0.5 rounded-full font-bold leading-none shrink-0",
+                  item.badgeType === "error"
+                    ? "bg-destructive text-white"
+                    : item.badgeType === "warning"
+                      ? "bg-amber-500 text-white"
+                      : "bg-primary text-white",
+                )}
+              >
+                {item.badge}
+              </span>
+            )}
+            {hasSubItems && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setIsExpanded((v) => !v);
+                }}
+                className="p-1 rounded hover:bg-white/10 text-white/60 hover:text-white transition-colors"
+                aria-label="Toggle submodules"
+              >
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 transition-transform duration-200",
+                    isExpanded ? "rotate-180" : ""
+                  )}
+                />
+              </button>
+            )}
+          </div>
+        </Link>
+      </div>
+
+      {hasSubItems && isExpanded && (
+        <div className="relative mt-1">
+          {item.subItems!.length > 8 && (
+            <div className="flex items-center justify-between px-3 py-1 text-[10px] font-semibold text-white/50 uppercase tracking-wider pl-8">
+              <span>Submodules ({item.subItems!.length})</span>
+              <span className="flex items-center gap-0.5 text-[9.5px] text-white/40 lowercase font-normal">
+                scroll <ChevronDown className="h-3 w-3" />
+              </span>
+            </div>
+          )}
+          <ul
             className={cn(
-              "text-[10px] px-1.5 py-0.5 rounded-full font-bold leading-none shrink-0",
-              item.badgeType === "error"
-                ? "bg-destructive text-white"
-                : item.badgeType === "warning"
-                  ? "bg-amber-500 text-white"
-                  : "bg-primary text-white",
+              "pl-8 space-y-0.5",
+              item.subItems!.length > 8
+                ? "max-h-[360px] overflow-y-auto pr-1.5 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent hover:scrollbar-thumb-white/40 overscroll-contain"
+                : ""
             )}
           >
-            {item.badge}
-          </span>
-        )}
-      </Link>
+            {item.subItems!.map((sub, sIdx) => {
+              const cleanSubTo = sub.to.replace(/\/+$/, "");
+              const isSubActive = pathname === cleanSubTo || pathname.startsWith(cleanSubTo + "/");
+              return (
+                <li key={sub.to + sIdx}>
+                  <Link
+                    to={sub.to}
+                    onClick={onNavigate}
+                    className={cn(
+                      "flex items-center justify-between rounded-md px-2.5 py-1 text-[11.5px] font-medium transition-colors focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none",
+                      isSubActive
+                        ? "bg-primary/25 text-white font-bold border-l-2 border-primary pl-2"
+                        : "text-white/60 hover:text-white hover:bg-white/5",
+                    )}
+                  >
+                    <span className="truncate">{sub.label}</span>
+                    {sub.badge && (
+                      <span
+                        className={cn(
+                          "text-[9px] px-1 py-0.5 rounded-full font-bold leading-none shrink-0",
+                          sub.badgeType === "error"
+                            ? "bg-destructive text-white"
+                            : sub.badgeType === "warning"
+                              ? "bg-amber-500 text-white"
+                              : "bg-primary text-white",
+                        )}
+                      >
+                        {sub.badge}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </li>
   );
 }
@@ -1190,7 +1371,17 @@ function NavGroup({
         </CollapsibleTrigger>
         <CollapsibleContent className="transition-all duration-200 overflow-hidden">
           <ul className="mt-1 space-y-1">
-            {group.children.map((child) => {
+            {group.children.length === 0 ? (
+              <li
+                className={cn(
+                  "px-3 py-1.5 text-xs text-white/40 italic",
+                  INDENT_CLASS[depth + 1],
+                )}
+              >
+                No sub-modules added yet
+              </li>
+            ) : (
+              group.children.map((child) => {
               if (child.kind === "group") {
                 return (
                   <NavGroup
@@ -1223,7 +1414,7 @@ function NavGroup({
                   depth={depth + 1}
                 />
               );
-            })}
+            }))}
           </ul>
         </CollapsibleContent>
       </Collapsible>
@@ -1302,6 +1493,36 @@ function getSearchTargets(): SearchTarget[] {
 
   NAV_GROUPS.forEach((group) => {
     traverseGroup(group, []);
+  });
+
+  // Include Central Government submodules in global search
+  CENTRAL_GOVERNMENT_TABS.forEach((tab) => {
+    list.push({
+      label: tab.label,
+      to: tab.to,
+      breadcrumbs: ["Central", "Central Government"],
+      icon: Building2,
+    });
+  });
+
+  // Include State Government submodules in global search
+  STATE_GOVERNMENT_TABS.forEach((tab) => {
+    list.push({
+      label: tab.label,
+      to: tab.to,
+      breadcrumbs: ["State", "State Government"],
+      icon: Landmark,
+    });
+  });
+
+  // Include Professional Firms submodules in global search
+  PROFESSIONAL_FIRMS_TABS.forEach((tab) => {
+    list.push({
+      label: tab.label,
+      to: tab.to,
+      breadcrumbs: ["Professionals", "Professional Firms"],
+      icon: Briefcase,
+    });
   });
 
   list.push({
@@ -1815,6 +2036,7 @@ export function AppShell({
   children,
   title,
   breadcrumb,
+  breadcrumbs,
   description,
   topbarActions,
   tabs,
@@ -1824,6 +2046,7 @@ export function AppShell({
   children: ReactNode;
   title?: string;
   breadcrumb?: string;
+  breadcrumbs?: Array<{ label: string; href?: string }> | string;
   description?: string;
   topbarActions?: ReactNode;
   tabs?: ReactNode;
@@ -1832,6 +2055,14 @@ export function AppShell({
 }) {
   const routerState = useRouterState();
   const rawPathname = (routerState?.location?.pathname ?? "").replace(/\/+$/, "");
+
+  const resolvedBreadcrumb =
+    breadcrumb ||
+    (Array.isArray(breadcrumbs)
+      ? breadcrumbs.map((b) => (typeof b === "string" ? b : b.label)).join(" > ")
+      : typeof breadcrumbs === "string"
+      ? breadcrumbs
+      : undefined);
 
   // Check if current route belongs to one of the 9 Management modules from the user's list:
   // 1. Organization (/management/administration-management)
@@ -2051,11 +2282,11 @@ export function AppShell({
             isCollapsed ? "lg:pl-[72px]" : "lg:pl-[280px]",
           )}
         >
-          {(title || breadcrumb || tabs) && (
+          {(title || resolvedBreadcrumb || tabs) && (
             <Topbar
               onMenuClick={() => setMobileOpen(true)}
               title={title}
-              breadcrumb={breadcrumb}
+              breadcrumb={resolvedBreadcrumb}
               description={description}
               actions={topbarActions}
               tabs={tabs}

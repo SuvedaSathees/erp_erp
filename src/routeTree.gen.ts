@@ -25,6 +25,8 @@ import { Route as DevelopmentResearchInnovationRouteImport } from './routes/deve
 import { Route as DevelopmentProductDevelopmentRouteImport } from './routes/development.product-development'
 import { Route as DevelopmentManufacturingDevelopmentRouteImport } from './routes/development.manufacturing-development'
 import { Route as DevelopmentBusinessDevelopmentRouteImport } from './routes/development.business-development'
+import { Route as StateStateGovernmentIndexRouteImport } from './routes/state.state-government.index'
+import { Route as ProfessionalsProfessionalFirmsIndexRouteImport } from './routes/professionals.professional-firms.index'
 import { Route as ManufacturingDevelopmentRoboticsIntegrationIndexRouteImport } from './routes/manufacturing-development.robotics-integration.index'
 import { Route as ManufacturingDevelopmentPilotProductionIndexRouteImport } from './routes/manufacturing-development.pilot-production.index'
 import { Route as ManufacturingDevelopmentMassProductionReadinessIndexRouteImport } from './routes/manufacturing-development.mass-production-readiness.index'
@@ -42,6 +44,89 @@ import { Route as DevelopmentProductDevelopmentIndexRouteImport } from './routes
 import { Route as DevelopmentManufacturingDevelopmentIndexRouteImport } from './routes/development.manufacturing-development.index'
 import { Route as DevelopmentDigitalDevelopmentIndexRouteImport } from './routes/development.digital-development.index'
 import { Route as DevelopmentBusinessDevelopmentIndexRouteImport } from './routes/development.business-development.index'
+import { Route as CentralCentralGovernmentIndexRouteImport } from './routes/central.central-government.index'
+import { Route as StateStateGovernmentWaterSupplySewerageConnectionRouteImport } from './routes/state.state-government.water-supply-sewerage-connection'
+import { Route as StateStateGovernmentVillagePanchayatsRouteImport } from './routes/state.state-government.village-panchayats'
+import { Route as StateStateGovernmentTownPanchayatsRouteImport } from './routes/state.state-government.town-panchayats'
+import { Route as StateStateGovernmentTimelineTrackerRouteImport } from './routes/state.state-government.timeline-tracker'
+import { Route as StateStateGovernmentTalukOfficesRouteImport } from './routes/state.state-government.taluk-offices'
+import { Route as StateStateGovernmentSubsidyManagementRouteImport } from './routes/state.state-government.subsidy-management'
+import { Route as StateStateGovernmentStateStartupMissionRouteImport } from './routes/state.state-government.state-startup-mission'
+import { Route as StateStateGovernmentStatePsusRouteImport } from './routes/state.state-government.state-psus'
+import { Route as StateStateGovernmentStateProcurementRouteImport } from './routes/state.state-government.state-procurement'
+import { Route as StateStateGovernmentStateMasterRegisterRouteImport } from './routes/state.state-government.state-master-register'
+import { Route as StateStateGovernmentStateGovernmentWorkflowAutomationRouteImport } from './routes/state.state-government.state-government-workflow-automation'
+import { Route as StateStateGovernmentStateFinancialInstitutionsRouteImport } from './routes/state.state-government.state-financial-institutions'
+import { Route as StateStateGovernmentSkillDevelopmentRouteImport } from './routes/state.state-government.skill-development'
+import { Route as StateStateGovernmentSingleWindowClearanceRouteImport } from './routes/state.state-government.single-window-clearance'
+import { Route as StateStateGovernmentSecretariatRouteImport } from './routes/state.state-government.secretariat'
+import { Route as StateStateGovernmentSchemeDiscoveryRouteImport } from './routes/state.state-government.scheme-discovery'
+import { Route as StateStateGovernmentRtiManagementRouteImport } from './routes/state.state-government.rti-management'
+import { Route as StateStateGovernmentReportingReturnsRouteImport } from './routes/state.state-government.reporting-returns'
+import { Route as StateStateGovernmentRenewalManagementRouteImport } from './routes/state.state-government.renewal-management'
+import { Route as StateStateGovernmentRegistrationManagementRouteImport } from './routes/state.state-government.registration-management'
+import { Route as StateStateGovernmentRegionalOfficesRouteImport } from './routes/state.state-government.regional-offices'
+import { Route as StateStateGovernmentPublicGrievancesRouteImport } from './routes/state.state-government.public-grievances'
+import { Route as StateStateGovernmentPolicyMonitoringRouteImport } from './routes/state.state-government.policy-monitoring'
+import { Route as StateStateGovernmentPermitManagementRouteImport } from './routes/state.state-government.permit-management'
+import { Route as StateStateGovernmentMunicipalitiesRouteImport } from './routes/state.state-government.municipalities'
+import { Route as StateStateGovernmentMunicipalCorporationsRouteImport } from './routes/state.state-government.municipal-corporations'
+import { Route as StateStateGovernmentMissionsRouteImport } from './routes/state.state-government.missions'
+import { Route as StateStateGovernmentMinistriesRouteImport } from './routes/state.state-government.ministries'
+import { Route as StateStateGovernmentMeetingsVisitsRouteImport } from './routes/state.state-government.meetings-visits'
+import { Route as StateStateGovernmentLocalBodyRegistrationsRouteImport } from './routes/state.state-government.local-body-registrations'
+import { Route as StateStateGovernmentLocalBodiesRouteImport } from './routes/state.state-government.local-bodies'
+import { Route as StateStateGovernmentLitigationTrackingRouteImport } from './routes/state.state-government.litigation-tracking'
+import { Route as StateStateGovernmentLicensePermitManagementRouteImport } from './routes/state.state-government.license-permit-management'
+import { Route as StateStateGovernmentLegalNoticesRouteImport } from './routes/state.state-government.legal-notices'
+import { Route as StateStateGovernmentLandAllotmentRouteImport } from './routes/state.state-government.land-allotment'
+import { Route as StateStateGovernmentInvestmentPromotionAgenciesRouteImport } from './routes/state.state-government.investment-promotion-agencies'
+import { Route as StateStateGovernmentInspectionManagementRouteImport } from './routes/state.state-government.inspection-management'
+import { Route as StateStateGovernmentIndustrialPromotionAgenciesRouteImport } from './routes/state.state-government.industrial-promotion-agencies'
+import { Route as StateStateGovernmentGrantsManagementRouteImport } from './routes/state.state-government.grants-management'
+import { Route as StateStateGovernmentGovernmentCorrespondenceRouteImport } from './routes/state.state-government.government-correspondence'
+import { Route as StateStateGovernmentGazetteNotificationsRouteImport } from './routes/state.state-government.gazette-notifications'
+import { Route as StateStateGovernmentFireNocRouteImport } from './routes/state.state-government.fire-noc'
+import { Route as StateStateGovernmentFactoryApprovalRouteImport } from './routes/state.state-government.factory-approval'
+import { Route as StateStateGovernmentEnvironmentalClearanceRouteImport } from './routes/state.state-government.environmental-clearance'
+import { Route as StateStateGovernmentElectricityServiceConnectionRouteImport } from './routes/state.state-government.electricity-service-connection'
+import { Route as StateStateGovernmentETenderManagementRouteImport } from './routes/state.state-government.e-tender-management'
+import { Route as StateStateGovernmentDocumentRepositoryRouteImport } from './routes/state.state-government.document-repository'
+import { Route as StateStateGovernmentDistrictOfficesRouteImport } from './routes/state.state-government.district-offices'
+import { Route as StateStateGovernmentDirectoratesRouteImport } from './routes/state.state-government.directorates'
+import { Route as StateStateGovernmentDevelopmentAuthoritiesRouteImport } from './routes/state.state-government.development-authorities'
+import { Route as StateStateGovernmentDepartmentsRouteImport } from './routes/state.state-government.departments'
+import { Route as StateStateGovernmentDashboardAnalyticsRouteImport } from './routes/state.state-government.dashboard-analytics'
+import { Route as StateStateGovernmentCouncilsRouteImport } from './routes/state.state-government.councils'
+import { Route as StateStateGovernmentCorporationsRouteImport } from './routes/state.state-government.corporations'
+import { Route as StateStateGovernmentContactDirectoryRouteImport } from './routes/state.state-government.contact-directory'
+import { Route as StateStateGovernmentCommitteesRouteImport } from './routes/state.state-government.committees'
+import { Route as StateStateGovernmentCommissionsRouteImport } from './routes/state.state-government.commissions'
+import { Route as StateStateGovernmentCommissioneratesRouteImport } from './routes/state.state-government.commissionerates'
+import { Route as StateStateGovernmentCollectoratesRouteImport } from './routes/state.state-government.collectorates'
+import { Route as StateStateGovernmentBuildingApprovalRouteImport } from './routes/state.state-government.building-approval'
+import { Route as StateStateGovernmentBoardsRouteImport } from './routes/state.state-government.boards'
+import { Route as StateStateGovernmentAuthoritiesRouteImport } from './routes/state.state-government.authorities'
+import { Route as StateStateGovernmentAuditManagementRouteImport } from './routes/state.state-government.audit-management'
+import { Route as StateStateGovernmentAlertsNotificationsRouteImport } from './routes/state.state-government.alerts-notifications'
+import { Route as StateStateGovernmentAiAssistantRouteImport } from './routes/state.state-government.ai-assistant'
+import { Route as StateStateGovernmentAgenciesRouteImport } from './routes/state.state-government.agencies'
+import { Route as ProfessionalsProfessionalFirmsTrainingPartnersRouteImport } from './routes/professionals.professional-firms.training-partners'
+import { Route as ProfessionalsProfessionalFirmsTechnologyPartnersRouteImport } from './routes/professionals.professional-firms.technology-partners'
+import { Route as ProfessionalsProfessionalFirmsServiceProvidersRouteImport } from './routes/professionals.professional-firms.service-providers'
+import { Route as ProfessionalsProfessionalFirmsResearchPartnersRouteImport } from './routes/professionals.professional-firms.research-partners'
+import { Route as ProfessionalsProfessionalFirmsReportsRouteImport } from './routes/professionals.professional-firms.reports'
+import { Route as ProfessionalsProfessionalFirmsProfessionalFirmsRouteImport } from './routes/professionals.professional-firms.professional-firms'
+import { Route as ProfessionalsProfessionalFirmsOverviewRouteImport } from './routes/professionals.professional-firms.overview'
+import { Route as ProfessionalsProfessionalFirmsOutsourcingPartnersRouteImport } from './routes/professionals.professional-firms.outsourcing-partners'
+import { Route as ProfessionalsProfessionalFirmsMediaPartnersRouteImport } from './routes/professionals.professional-firms.media-partners'
+import { Route as ProfessionalsProfessionalFirmsMarketResearchPartnersRouteImport } from './routes/professionals.professional-firms.market-research-partners'
+import { Route as ProfessionalsProfessionalFirmsFinancialPartnersRouteImport } from './routes/professionals.professional-firms.financial-partners'
+import { Route as ProfessionalsProfessionalFirmsConsultantFirmsRouteImport } from './routes/professionals.professional-firms.consultant-firms'
+import { Route as ProfessionalsProfessionalFirmsCertificationBodiesRouteImport } from './routes/professionals.professional-firms.certification-bodies'
+import { Route as ProfessionalsProfessionalFirmsAgenciesRouteImport } from './routes/professionals.professional-firms.agencies'
+import { Route as ProfessionalsProfessionalFirmsAdvisorsFirmsRouteImport } from './routes/professionals.professional-firms.advisors-firms'
+import { Route as OperationsQualityManagementInspectionManagementRouteImport } from './routes/operations.quality-management.inspection-management'
 import { Route as ManufacturingDevelopmentRoboticsIntegrationNewRouteImport } from './routes/manufacturing-development.robotics-integration.new'
 import { Route as ManufacturingDevelopmentRoboticsIntegrationIdRouteImport } from './routes/manufacturing-development.robotics-integration.$id'
 import { Route as ManufacturingDevelopmentPilotProductionNewRouteImport } from './routes/manufacturing-development.pilot-production.new'
@@ -293,6 +378,8 @@ import { Route as ManagementAdministrationManagementDepartmentManagementRouteImp
 import { Route as ManagementAdministrationManagementBranchManagementRouteImport } from './routes/management.administration-management.branch-management'
 import { Route as ManagementAdministrationManagementAuditManagementRouteImport } from './routes/management.administration-management.audit-management'
 import { Route as ManagementAdministrationManagementApprovalMatrixManagementRouteImport } from './routes/management.administration-management.approval-matrix-management'
+import { Route as GrcLicensePermitManagementRegistrationRenewalRouteImport } from './routes/grc.license-permit-management.registration-renewal'
+import { Route as GrcInternalAuditAuditManagementRouteImport } from './routes/grc.internal-audit.audit-management'
 import { Route as DevelopmentResearchInnovationReportsRouteImport } from './routes/development.research-innovation.reports'
 import { Route as DevelopmentResearchInnovationProductReleaseManagementRouteImport } from './routes/development.research-innovation.product-release-management'
 import { Route as DevelopmentResearchInnovationProductLifecycleManagementRouteImport } from './routes/development.research-innovation.product-lifecycle-management'
@@ -353,6 +440,61 @@ import { Route as DevelopmentBusinessDevelopmentCompetitiveAnalysisRouteImport }
 import { Route as DevelopmentBusinessDevelopmentBusinessTransformationDevelopmentRouteImport } from './routes/development.business-development.business-transformation-development'
 import { Route as DevelopmentBusinessDevelopmentBusinessScalingDevelopmentRouteImport } from './routes/development.business-development.business-scaling-development'
 import { Route as DevelopmentBusinessDevelopmentBusinessModelDevelopmentRouteImport } from './routes/development.business-development.business-model-development'
+import { Route as CentralCentralGovernmentWorkflowAutomationRouteImport } from './routes/central.central-government.workflow-automation'
+import { Route as CentralCentralGovernmentTimelineTrackerRouteImport } from './routes/central.central-government.timeline-tracker'
+import { Route as CentralCentralGovernmentTendersProcurementRouteImport } from './routes/central.central-government.tenders-procurement'
+import { Route as CentralCentralGovernmentStatutoryBodiesRouteImport } from './routes/central.central-government.statutory-bodies'
+import { Route as CentralCentralGovernmentStartupEcosystemRouteImport } from './routes/central.central-government.startup-ecosystem'
+import { Route as CentralCentralGovernmentStandardsCertificationBodiesRouteImport } from './routes/central.central-government.standards-certification-bodies'
+import { Route as CentralCentralGovernmentSpecialEconomicZonesRouteImport } from './routes/central.central-government.special-economic-zones'
+import { Route as CentralCentralGovernmentSmartCitiesMissionRouteImport } from './routes/central.central-government.smart-cities-mission'
+import { Route as CentralCentralGovernmentSkillDevelopmentRouteImport } from './routes/central.central-government.skill-development'
+import { Route as CentralCentralGovernmentSecretariatRouteImport } from './routes/central.central-government.secretariat'
+import { Route as CentralCentralGovernmentRtiManagementRouteImport } from './routes/central.central-government.rti-management'
+import { Route as CentralCentralGovernmentReportingReturnsRouteImport } from './routes/central.central-government.reporting-returns'
+import { Route as CentralCentralGovernmentRenewalManagementRouteImport } from './routes/central.central-government.renewal-management'
+import { Route as CentralCentralGovernmentRegulatoryAuthoritiesRouteImport } from './routes/central.central-government.regulatory-authorities'
+import { Route as CentralCentralGovernmentRegistrationManagementRouteImport } from './routes/central.central-government.registration-management'
+import { Route as CentralCentralGovernmentPublicConsultationRouteImport } from './routes/central.central-government.public-consultation'
+import { Route as CentralCentralGovernmentPsusRouteImport } from './routes/central.central-government.psus'
+import { Route as CentralCentralGovernmentPolicyMonitoringRouteImport } from './routes/central.central-government.policy-monitoring'
+import { Route as CentralCentralGovernmentPermitManagementRouteImport } from './routes/central.central-government.permit-management'
+import { Route as CentralCentralGovernmentParliamentaryAffairsRouteImport } from './routes/central.central-government.parliamentary-affairs'
+import { Route as CentralCentralGovernmentMsmeEcosystemRouteImport } from './routes/central.central-government.msme-ecosystem'
+import { Route as CentralCentralGovernmentMissionsRouteImport } from './routes/central.central-government.missions'
+import { Route as CentralCentralGovernmentMinistriesRouteImport } from './routes/central.central-government.ministries'
+import { Route as CentralCentralGovernmentMeetingManagementRouteImport } from './routes/central.central-government.meeting-management'
+import { Route as CentralCentralGovernmentLitigationTrackingRouteImport } from './routes/central.central-government.litigation-tracking'
+import { Route as CentralCentralGovernmentLicenseManagementRouteImport } from './routes/central.central-government.license-management'
+import { Route as CentralCentralGovernmentLegalNoticesRouteImport } from './routes/central.central-government.legal-notices'
+import { Route as CentralCentralGovernmentInstitutesRouteImport } from './routes/central.central-government.institutes'
+import { Route as CentralCentralGovernmentInspectionManagementRouteImport } from './routes/central.central-government.inspection-management'
+import { Route as CentralCentralGovernmentIndustrialCorridorsRouteImport } from './routes/central.central-government.industrial-corridors'
+import { Route as CentralCentralGovernmentIncentiveSchemesRouteImport } from './routes/central.central-government.incentive-schemes'
+import { Route as CentralCentralGovernmentGrantsSubsidiesRouteImport } from './routes/central.central-government.grants-subsidies'
+import { Route as CentralCentralGovernmentGovernmentCorrespondenceRouteImport } from './routes/central.central-government.government-correspondence'
+import { Route as CentralCentralGovernmentGazetteNotificationsRouteImport } from './routes/central.central-government.gazette-notifications'
+import { Route as CentralCentralGovernmentFinancialInstitutionsRouteImport } from './routes/central.central-government.financial-institutions'
+import { Route as CentralCentralGovernmentExportPromotionCouncilsRouteImport } from './routes/central.central-government.export-promotion-councils'
+import { Route as CentralCentralGovernmentDocumentRepositoryRouteImport } from './routes/central.central-government.document-repository'
+import { Route as CentralCentralGovernmentDirectoratesRouteImport } from './routes/central.central-government.directorates'
+import { Route as CentralCentralGovernmentDigitalGovernmentServicesRouteImport } from './routes/central.central-government.digital-government-services'
+import { Route as CentralCentralGovernmentDevelopmentCorporationsRouteImport } from './routes/central.central-government.development-corporations'
+import { Route as CentralCentralGovernmentDepartmentsRouteImport } from './routes/central.central-government.departments'
+import { Route as CentralCentralGovernmentDashboardAnalyticsRouteImport } from './routes/central.central-government.dashboard-analytics'
+import { Route as CentralCentralGovernmentCouncilsRouteImport } from './routes/central.central-government.councils'
+import { Route as CentralCentralGovernmentContactDirectoryRouteImport } from './routes/central.central-government.contact-directory'
+import { Route as CentralCentralGovernmentComplianceMonitoringRouteImport } from './routes/central.central-government.compliance-monitoring'
+import { Route as CentralCentralGovernmentCommissionsRouteImport } from './routes/central.central-government.commissions'
+import { Route as CentralCentralGovernmentBureausRouteImport } from './routes/central.central-government.bureaus'
+import { Route as CentralCentralGovernmentBoardsRouteImport } from './routes/central.central-government.boards'
+import { Route as CentralCentralGovernmentAutonomousBodiesRouteImport } from './routes/central.central-government.autonomous-bodies'
+import { Route as CentralCentralGovernmentAuditManagementRouteImport } from './routes/central.central-government.audit-management'
+import { Route as CentralCentralGovernmentAttachedOfficesRouteImport } from './routes/central.central-government.attached-offices'
+import { Route as CentralCentralGovernmentApprovalManagementRouteImport } from './routes/central.central-government.approval-management'
+import { Route as CentralCentralGovernmentAlertsNotificationsRouteImport } from './routes/central.central-government.alerts-notifications'
+import { Route as CentralCentralGovernmentAiAssistantRouteImport } from './routes/central.central-government.ai-assistant'
+import { Route as CentralCentralGovernmentAgenciesRouteImport } from './routes/central.central-government.agencies'
 import { Route as AdministrationHomeUsersRouteImport } from './routes/administration.home.users'
 import { Route as AdministrationHomeRolesRouteImport } from './routes/administration.home.roles'
 import { Route as AdministrationHomeOverviewRouteImport } from './routes/administration.home.overview'
@@ -589,6 +731,18 @@ const DevelopmentBusinessDevelopmentRoute =
     path: '/business-development',
     getParentRoute: () => DevelopmentRoute,
   } as any)
+const StateStateGovernmentIndexRoute =
+  StateStateGovernmentIndexRouteImport.update({
+    id: '/state/state-government/',
+    path: '/state/state-government/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsIndexRoute =
+  ProfessionalsProfessionalFirmsIndexRouteImport.update({
+    id: '/professionals/professional-firms/',
+    path: '/professionals/professional-firms/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ManufacturingDevelopmentRoboticsIntegrationIndexRoute =
   ManufacturingDevelopmentRoboticsIntegrationIndexRouteImport.update({
     id: '/manufacturing-development/robotics-integration/',
@@ -690,6 +844,504 @@ const DevelopmentBusinessDevelopmentIndexRoute =
     id: '/',
     path: '/',
     getParentRoute: () => DevelopmentBusinessDevelopmentRoute,
+  } as any)
+const CentralCentralGovernmentIndexRoute =
+  CentralCentralGovernmentIndexRouteImport.update({
+    id: '/central/central-government/',
+    path: '/central/central-government/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentWaterSupplySewerageConnectionRoute =
+  StateStateGovernmentWaterSupplySewerageConnectionRouteImport.update({
+    id: '/state/state-government/water-supply-sewerage-connection',
+    path: '/state/state-government/water-supply-sewerage-connection',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentVillagePanchayatsRoute =
+  StateStateGovernmentVillagePanchayatsRouteImport.update({
+    id: '/state/state-government/village-panchayats',
+    path: '/state/state-government/village-panchayats',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentTownPanchayatsRoute =
+  StateStateGovernmentTownPanchayatsRouteImport.update({
+    id: '/state/state-government/town-panchayats',
+    path: '/state/state-government/town-panchayats',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentTimelineTrackerRoute =
+  StateStateGovernmentTimelineTrackerRouteImport.update({
+    id: '/state/state-government/timeline-tracker',
+    path: '/state/state-government/timeline-tracker',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentTalukOfficesRoute =
+  StateStateGovernmentTalukOfficesRouteImport.update({
+    id: '/state/state-government/taluk-offices',
+    path: '/state/state-government/taluk-offices',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentSubsidyManagementRoute =
+  StateStateGovernmentSubsidyManagementRouteImport.update({
+    id: '/state/state-government/subsidy-management',
+    path: '/state/state-government/subsidy-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentStateStartupMissionRoute =
+  StateStateGovernmentStateStartupMissionRouteImport.update({
+    id: '/state/state-government/state-startup-mission',
+    path: '/state/state-government/state-startup-mission',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentStatePsusRoute =
+  StateStateGovernmentStatePsusRouteImport.update({
+    id: '/state/state-government/state-psus',
+    path: '/state/state-government/state-psus',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentStateProcurementRoute =
+  StateStateGovernmentStateProcurementRouteImport.update({
+    id: '/state/state-government/state-procurement',
+    path: '/state/state-government/state-procurement',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentStateMasterRegisterRoute =
+  StateStateGovernmentStateMasterRegisterRouteImport.update({
+    id: '/state/state-government/state-master-register',
+    path: '/state/state-government/state-master-register',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentStateGovernmentWorkflowAutomationRoute =
+  StateStateGovernmentStateGovernmentWorkflowAutomationRouteImport.update({
+    id: '/state/state-government/state-government-workflow-automation',
+    path: '/state/state-government/state-government-workflow-automation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentStateFinancialInstitutionsRoute =
+  StateStateGovernmentStateFinancialInstitutionsRouteImport.update({
+    id: '/state/state-government/state-financial-institutions',
+    path: '/state/state-government/state-financial-institutions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentSkillDevelopmentRoute =
+  StateStateGovernmentSkillDevelopmentRouteImport.update({
+    id: '/state/state-government/skill-development',
+    path: '/state/state-government/skill-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentSingleWindowClearanceRoute =
+  StateStateGovernmentSingleWindowClearanceRouteImport.update({
+    id: '/state/state-government/single-window-clearance',
+    path: '/state/state-government/single-window-clearance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentSecretariatRoute =
+  StateStateGovernmentSecretariatRouteImport.update({
+    id: '/state/state-government/secretariat',
+    path: '/state/state-government/secretariat',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentSchemeDiscoveryRoute =
+  StateStateGovernmentSchemeDiscoveryRouteImport.update({
+    id: '/state/state-government/scheme-discovery',
+    path: '/state/state-government/scheme-discovery',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentRtiManagementRoute =
+  StateStateGovernmentRtiManagementRouteImport.update({
+    id: '/state/state-government/rti-management',
+    path: '/state/state-government/rti-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentReportingReturnsRoute =
+  StateStateGovernmentReportingReturnsRouteImport.update({
+    id: '/state/state-government/reporting-returns',
+    path: '/state/state-government/reporting-returns',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentRenewalManagementRoute =
+  StateStateGovernmentRenewalManagementRouteImport.update({
+    id: '/state/state-government/renewal-management',
+    path: '/state/state-government/renewal-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentRegistrationManagementRoute =
+  StateStateGovernmentRegistrationManagementRouteImport.update({
+    id: '/state/state-government/registration-management',
+    path: '/state/state-government/registration-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentRegionalOfficesRoute =
+  StateStateGovernmentRegionalOfficesRouteImport.update({
+    id: '/state/state-government/regional-offices',
+    path: '/state/state-government/regional-offices',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentPublicGrievancesRoute =
+  StateStateGovernmentPublicGrievancesRouteImport.update({
+    id: '/state/state-government/public-grievances',
+    path: '/state/state-government/public-grievances',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentPolicyMonitoringRoute =
+  StateStateGovernmentPolicyMonitoringRouteImport.update({
+    id: '/state/state-government/policy-monitoring',
+    path: '/state/state-government/policy-monitoring',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentPermitManagementRoute =
+  StateStateGovernmentPermitManagementRouteImport.update({
+    id: '/state/state-government/permit-management',
+    path: '/state/state-government/permit-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentMunicipalitiesRoute =
+  StateStateGovernmentMunicipalitiesRouteImport.update({
+    id: '/state/state-government/municipalities',
+    path: '/state/state-government/municipalities',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentMunicipalCorporationsRoute =
+  StateStateGovernmentMunicipalCorporationsRouteImport.update({
+    id: '/state/state-government/municipal-corporations',
+    path: '/state/state-government/municipal-corporations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentMissionsRoute =
+  StateStateGovernmentMissionsRouteImport.update({
+    id: '/state/state-government/missions',
+    path: '/state/state-government/missions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentMinistriesRoute =
+  StateStateGovernmentMinistriesRouteImport.update({
+    id: '/state/state-government/ministries',
+    path: '/state/state-government/ministries',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentMeetingsVisitsRoute =
+  StateStateGovernmentMeetingsVisitsRouteImport.update({
+    id: '/state/state-government/meetings-visits',
+    path: '/state/state-government/meetings-visits',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentLocalBodyRegistrationsRoute =
+  StateStateGovernmentLocalBodyRegistrationsRouteImport.update({
+    id: '/state/state-government/local-body-registrations',
+    path: '/state/state-government/local-body-registrations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentLocalBodiesRoute =
+  StateStateGovernmentLocalBodiesRouteImport.update({
+    id: '/state/state-government/local-bodies',
+    path: '/state/state-government/local-bodies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentLitigationTrackingRoute =
+  StateStateGovernmentLitigationTrackingRouteImport.update({
+    id: '/state/state-government/litigation-tracking',
+    path: '/state/state-government/litigation-tracking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentLicensePermitManagementRoute =
+  StateStateGovernmentLicensePermitManagementRouteImport.update({
+    id: '/state/state-government/license-permit-management',
+    path: '/state/state-government/license-permit-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentLegalNoticesRoute =
+  StateStateGovernmentLegalNoticesRouteImport.update({
+    id: '/state/state-government/legal-notices',
+    path: '/state/state-government/legal-notices',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentLandAllotmentRoute =
+  StateStateGovernmentLandAllotmentRouteImport.update({
+    id: '/state/state-government/land-allotment',
+    path: '/state/state-government/land-allotment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentInvestmentPromotionAgenciesRoute =
+  StateStateGovernmentInvestmentPromotionAgenciesRouteImport.update({
+    id: '/state/state-government/investment-promotion-agencies',
+    path: '/state/state-government/investment-promotion-agencies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentInspectionManagementRoute =
+  StateStateGovernmentInspectionManagementRouteImport.update({
+    id: '/state/state-government/inspection-management',
+    path: '/state/state-government/inspection-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentIndustrialPromotionAgenciesRoute =
+  StateStateGovernmentIndustrialPromotionAgenciesRouteImport.update({
+    id: '/state/state-government/industrial-promotion-agencies',
+    path: '/state/state-government/industrial-promotion-agencies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentGrantsManagementRoute =
+  StateStateGovernmentGrantsManagementRouteImport.update({
+    id: '/state/state-government/grants-management',
+    path: '/state/state-government/grants-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentGovernmentCorrespondenceRoute =
+  StateStateGovernmentGovernmentCorrespondenceRouteImport.update({
+    id: '/state/state-government/government-correspondence',
+    path: '/state/state-government/government-correspondence',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentGazetteNotificationsRoute =
+  StateStateGovernmentGazetteNotificationsRouteImport.update({
+    id: '/state/state-government/gazette-notifications',
+    path: '/state/state-government/gazette-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentFireNocRoute =
+  StateStateGovernmentFireNocRouteImport.update({
+    id: '/state/state-government/fire-noc',
+    path: '/state/state-government/fire-noc',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentFactoryApprovalRoute =
+  StateStateGovernmentFactoryApprovalRouteImport.update({
+    id: '/state/state-government/factory-approval',
+    path: '/state/state-government/factory-approval',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentEnvironmentalClearanceRoute =
+  StateStateGovernmentEnvironmentalClearanceRouteImport.update({
+    id: '/state/state-government/environmental-clearance',
+    path: '/state/state-government/environmental-clearance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentElectricityServiceConnectionRoute =
+  StateStateGovernmentElectricityServiceConnectionRouteImport.update({
+    id: '/state/state-government/electricity-service-connection',
+    path: '/state/state-government/electricity-service-connection',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentETenderManagementRoute =
+  StateStateGovernmentETenderManagementRouteImport.update({
+    id: '/state/state-government/e-tender-management',
+    path: '/state/state-government/e-tender-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentDocumentRepositoryRoute =
+  StateStateGovernmentDocumentRepositoryRouteImport.update({
+    id: '/state/state-government/document-repository',
+    path: '/state/state-government/document-repository',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentDistrictOfficesRoute =
+  StateStateGovernmentDistrictOfficesRouteImport.update({
+    id: '/state/state-government/district-offices',
+    path: '/state/state-government/district-offices',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentDirectoratesRoute =
+  StateStateGovernmentDirectoratesRouteImport.update({
+    id: '/state/state-government/directorates',
+    path: '/state/state-government/directorates',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentDevelopmentAuthoritiesRoute =
+  StateStateGovernmentDevelopmentAuthoritiesRouteImport.update({
+    id: '/state/state-government/development-authorities',
+    path: '/state/state-government/development-authorities',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentDepartmentsRoute =
+  StateStateGovernmentDepartmentsRouteImport.update({
+    id: '/state/state-government/departments',
+    path: '/state/state-government/departments',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentDashboardAnalyticsRoute =
+  StateStateGovernmentDashboardAnalyticsRouteImport.update({
+    id: '/state/state-government/dashboard-analytics',
+    path: '/state/state-government/dashboard-analytics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentCouncilsRoute =
+  StateStateGovernmentCouncilsRouteImport.update({
+    id: '/state/state-government/councils',
+    path: '/state/state-government/councils',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentCorporationsRoute =
+  StateStateGovernmentCorporationsRouteImport.update({
+    id: '/state/state-government/corporations',
+    path: '/state/state-government/corporations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentContactDirectoryRoute =
+  StateStateGovernmentContactDirectoryRouteImport.update({
+    id: '/state/state-government/contact-directory',
+    path: '/state/state-government/contact-directory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentCommitteesRoute =
+  StateStateGovernmentCommitteesRouteImport.update({
+    id: '/state/state-government/committees',
+    path: '/state/state-government/committees',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentCommissionsRoute =
+  StateStateGovernmentCommissionsRouteImport.update({
+    id: '/state/state-government/commissions',
+    path: '/state/state-government/commissions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentCommissioneratesRoute =
+  StateStateGovernmentCommissioneratesRouteImport.update({
+    id: '/state/state-government/commissionerates',
+    path: '/state/state-government/commissionerates',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentCollectoratesRoute =
+  StateStateGovernmentCollectoratesRouteImport.update({
+    id: '/state/state-government/collectorates',
+    path: '/state/state-government/collectorates',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentBuildingApprovalRoute =
+  StateStateGovernmentBuildingApprovalRouteImport.update({
+    id: '/state/state-government/building-approval',
+    path: '/state/state-government/building-approval',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentBoardsRoute =
+  StateStateGovernmentBoardsRouteImport.update({
+    id: '/state/state-government/boards',
+    path: '/state/state-government/boards',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentAuthoritiesRoute =
+  StateStateGovernmentAuthoritiesRouteImport.update({
+    id: '/state/state-government/authorities',
+    path: '/state/state-government/authorities',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentAuditManagementRoute =
+  StateStateGovernmentAuditManagementRouteImport.update({
+    id: '/state/state-government/audit-management',
+    path: '/state/state-government/audit-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentAlertsNotificationsRoute =
+  StateStateGovernmentAlertsNotificationsRouteImport.update({
+    id: '/state/state-government/alerts-notifications',
+    path: '/state/state-government/alerts-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentAiAssistantRoute =
+  StateStateGovernmentAiAssistantRouteImport.update({
+    id: '/state/state-government/ai-assistant',
+    path: '/state/state-government/ai-assistant',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StateStateGovernmentAgenciesRoute =
+  StateStateGovernmentAgenciesRouteImport.update({
+    id: '/state/state-government/agencies',
+    path: '/state/state-government/agencies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsTrainingPartnersRoute =
+  ProfessionalsProfessionalFirmsTrainingPartnersRouteImport.update({
+    id: '/professionals/professional-firms/training-partners',
+    path: '/professionals/professional-firms/training-partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsTechnologyPartnersRoute =
+  ProfessionalsProfessionalFirmsTechnologyPartnersRouteImport.update({
+    id: '/professionals/professional-firms/technology-partners',
+    path: '/professionals/professional-firms/technology-partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsServiceProvidersRoute =
+  ProfessionalsProfessionalFirmsServiceProvidersRouteImport.update({
+    id: '/professionals/professional-firms/service-providers',
+    path: '/professionals/professional-firms/service-providers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsResearchPartnersRoute =
+  ProfessionalsProfessionalFirmsResearchPartnersRouteImport.update({
+    id: '/professionals/professional-firms/research-partners',
+    path: '/professionals/professional-firms/research-partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsReportsRoute =
+  ProfessionalsProfessionalFirmsReportsRouteImport.update({
+    id: '/professionals/professional-firms/reports',
+    path: '/professionals/professional-firms/reports',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsProfessionalFirmsRoute =
+  ProfessionalsProfessionalFirmsProfessionalFirmsRouteImport.update({
+    id: '/professionals/professional-firms/professional-firms',
+    path: '/professionals/professional-firms/professional-firms',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsOverviewRoute =
+  ProfessionalsProfessionalFirmsOverviewRouteImport.update({
+    id: '/professionals/professional-firms/overview',
+    path: '/professionals/professional-firms/overview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsOutsourcingPartnersRoute =
+  ProfessionalsProfessionalFirmsOutsourcingPartnersRouteImport.update({
+    id: '/professionals/professional-firms/outsourcing-partners',
+    path: '/professionals/professional-firms/outsourcing-partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsMediaPartnersRoute =
+  ProfessionalsProfessionalFirmsMediaPartnersRouteImport.update({
+    id: '/professionals/professional-firms/media-partners',
+    path: '/professionals/professional-firms/media-partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsMarketResearchPartnersRoute =
+  ProfessionalsProfessionalFirmsMarketResearchPartnersRouteImport.update({
+    id: '/professionals/professional-firms/market-research-partners',
+    path: '/professionals/professional-firms/market-research-partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsFinancialPartnersRoute =
+  ProfessionalsProfessionalFirmsFinancialPartnersRouteImport.update({
+    id: '/professionals/professional-firms/financial-partners',
+    path: '/professionals/professional-firms/financial-partners',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsConsultantFirmsRoute =
+  ProfessionalsProfessionalFirmsConsultantFirmsRouteImport.update({
+    id: '/professionals/professional-firms/consultant-firms',
+    path: '/professionals/professional-firms/consultant-firms',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsCertificationBodiesRoute =
+  ProfessionalsProfessionalFirmsCertificationBodiesRouteImport.update({
+    id: '/professionals/professional-firms/certification-bodies',
+    path: '/professionals/professional-firms/certification-bodies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsAgenciesRoute =
+  ProfessionalsProfessionalFirmsAgenciesRouteImport.update({
+    id: '/professionals/professional-firms/agencies',
+    path: '/professionals/professional-firms/agencies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfessionalsProfessionalFirmsAdvisorsFirmsRoute =
+  ProfessionalsProfessionalFirmsAdvisorsFirmsRouteImport.update({
+    id: '/professionals/professional-firms/advisors-firms',
+    path: '/professionals/professional-firms/advisors-firms',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OperationsQualityManagementInspectionManagementRoute =
+  OperationsQualityManagementInspectionManagementRouteImport.update({
+    id: '/operations/quality-management/inspection-management',
+    path: '/operations/quality-management/inspection-management',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const ManufacturingDevelopmentRoboticsIntegrationNewRoute =
   ManufacturingDevelopmentRoboticsIntegrationNewRouteImport.update({
@@ -2194,6 +2846,18 @@ const ManagementAdministrationManagementApprovalMatrixManagementRoute =
     path: '/management/administration-management/approval-matrix-management',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GrcLicensePermitManagementRegistrationRenewalRoute =
+  GrcLicensePermitManagementRegistrationRenewalRouteImport.update({
+    id: '/grc/license-permit-management/registration-renewal',
+    path: '/grc/license-permit-management/registration-renewal',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GrcInternalAuditAuditManagementRoute =
+  GrcInternalAuditAuditManagementRouteImport.update({
+    id: '/grc/internal-audit/audit-management',
+    path: '/grc/internal-audit/audit-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DevelopmentResearchInnovationReportsRoute =
   DevelopmentResearchInnovationReportsRouteImport.update({
     id: '/reports',
@@ -2557,6 +3221,336 @@ const DevelopmentBusinessDevelopmentBusinessModelDevelopmentRoute =
     id: '/business-model-development',
     path: '/business-model-development',
     getParentRoute: () => DevelopmentBusinessDevelopmentRoute,
+  } as any)
+const CentralCentralGovernmentWorkflowAutomationRoute =
+  CentralCentralGovernmentWorkflowAutomationRouteImport.update({
+    id: '/central/central-government/workflow-automation',
+    path: '/central/central-government/workflow-automation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentTimelineTrackerRoute =
+  CentralCentralGovernmentTimelineTrackerRouteImport.update({
+    id: '/central/central-government/timeline-tracker',
+    path: '/central/central-government/timeline-tracker',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentTendersProcurementRoute =
+  CentralCentralGovernmentTendersProcurementRouteImport.update({
+    id: '/central/central-government/tenders-procurement',
+    path: '/central/central-government/tenders-procurement',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentStatutoryBodiesRoute =
+  CentralCentralGovernmentStatutoryBodiesRouteImport.update({
+    id: '/central/central-government/statutory-bodies',
+    path: '/central/central-government/statutory-bodies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentStartupEcosystemRoute =
+  CentralCentralGovernmentStartupEcosystemRouteImport.update({
+    id: '/central/central-government/startup-ecosystem',
+    path: '/central/central-government/startup-ecosystem',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentStandardsCertificationBodiesRoute =
+  CentralCentralGovernmentStandardsCertificationBodiesRouteImport.update({
+    id: '/central/central-government/standards-certification-bodies',
+    path: '/central/central-government/standards-certification-bodies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentSpecialEconomicZonesRoute =
+  CentralCentralGovernmentSpecialEconomicZonesRouteImport.update({
+    id: '/central/central-government/special-economic-zones',
+    path: '/central/central-government/special-economic-zones',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentSmartCitiesMissionRoute =
+  CentralCentralGovernmentSmartCitiesMissionRouteImport.update({
+    id: '/central/central-government/smart-cities-mission',
+    path: '/central/central-government/smart-cities-mission',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentSkillDevelopmentRoute =
+  CentralCentralGovernmentSkillDevelopmentRouteImport.update({
+    id: '/central/central-government/skill-development',
+    path: '/central/central-government/skill-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentSecretariatRoute =
+  CentralCentralGovernmentSecretariatRouteImport.update({
+    id: '/central/central-government/secretariat',
+    path: '/central/central-government/secretariat',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentRtiManagementRoute =
+  CentralCentralGovernmentRtiManagementRouteImport.update({
+    id: '/central/central-government/rti-management',
+    path: '/central/central-government/rti-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentReportingReturnsRoute =
+  CentralCentralGovernmentReportingReturnsRouteImport.update({
+    id: '/central/central-government/reporting-returns',
+    path: '/central/central-government/reporting-returns',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentRenewalManagementRoute =
+  CentralCentralGovernmentRenewalManagementRouteImport.update({
+    id: '/central/central-government/renewal-management',
+    path: '/central/central-government/renewal-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentRegulatoryAuthoritiesRoute =
+  CentralCentralGovernmentRegulatoryAuthoritiesRouteImport.update({
+    id: '/central/central-government/regulatory-authorities',
+    path: '/central/central-government/regulatory-authorities',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentRegistrationManagementRoute =
+  CentralCentralGovernmentRegistrationManagementRouteImport.update({
+    id: '/central/central-government/registration-management',
+    path: '/central/central-government/registration-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentPublicConsultationRoute =
+  CentralCentralGovernmentPublicConsultationRouteImport.update({
+    id: '/central/central-government/public-consultation',
+    path: '/central/central-government/public-consultation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentPsusRoute =
+  CentralCentralGovernmentPsusRouteImport.update({
+    id: '/central/central-government/psus',
+    path: '/central/central-government/psus',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentPolicyMonitoringRoute =
+  CentralCentralGovernmentPolicyMonitoringRouteImport.update({
+    id: '/central/central-government/policy-monitoring',
+    path: '/central/central-government/policy-monitoring',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentPermitManagementRoute =
+  CentralCentralGovernmentPermitManagementRouteImport.update({
+    id: '/central/central-government/permit-management',
+    path: '/central/central-government/permit-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentParliamentaryAffairsRoute =
+  CentralCentralGovernmentParliamentaryAffairsRouteImport.update({
+    id: '/central/central-government/parliamentary-affairs',
+    path: '/central/central-government/parliamentary-affairs',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentMsmeEcosystemRoute =
+  CentralCentralGovernmentMsmeEcosystemRouteImport.update({
+    id: '/central/central-government/msme-ecosystem',
+    path: '/central/central-government/msme-ecosystem',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentMissionsRoute =
+  CentralCentralGovernmentMissionsRouteImport.update({
+    id: '/central/central-government/missions',
+    path: '/central/central-government/missions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentMinistriesRoute =
+  CentralCentralGovernmentMinistriesRouteImport.update({
+    id: '/central/central-government/ministries',
+    path: '/central/central-government/ministries',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentMeetingManagementRoute =
+  CentralCentralGovernmentMeetingManagementRouteImport.update({
+    id: '/central/central-government/meeting-management',
+    path: '/central/central-government/meeting-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentLitigationTrackingRoute =
+  CentralCentralGovernmentLitigationTrackingRouteImport.update({
+    id: '/central/central-government/litigation-tracking',
+    path: '/central/central-government/litigation-tracking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentLicenseManagementRoute =
+  CentralCentralGovernmentLicenseManagementRouteImport.update({
+    id: '/central/central-government/license-management',
+    path: '/central/central-government/license-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentLegalNoticesRoute =
+  CentralCentralGovernmentLegalNoticesRouteImport.update({
+    id: '/central/central-government/legal-notices',
+    path: '/central/central-government/legal-notices',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentInstitutesRoute =
+  CentralCentralGovernmentInstitutesRouteImport.update({
+    id: '/central/central-government/institutes',
+    path: '/central/central-government/institutes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentInspectionManagementRoute =
+  CentralCentralGovernmentInspectionManagementRouteImport.update({
+    id: '/central/central-government/inspection-management',
+    path: '/central/central-government/inspection-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentIndustrialCorridorsRoute =
+  CentralCentralGovernmentIndustrialCorridorsRouteImport.update({
+    id: '/central/central-government/industrial-corridors',
+    path: '/central/central-government/industrial-corridors',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentIncentiveSchemesRoute =
+  CentralCentralGovernmentIncentiveSchemesRouteImport.update({
+    id: '/central/central-government/incentive-schemes',
+    path: '/central/central-government/incentive-schemes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentGrantsSubsidiesRoute =
+  CentralCentralGovernmentGrantsSubsidiesRouteImport.update({
+    id: '/central/central-government/grants-subsidies',
+    path: '/central/central-government/grants-subsidies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentGovernmentCorrespondenceRoute =
+  CentralCentralGovernmentGovernmentCorrespondenceRouteImport.update({
+    id: '/central/central-government/government-correspondence',
+    path: '/central/central-government/government-correspondence',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentGazetteNotificationsRoute =
+  CentralCentralGovernmentGazetteNotificationsRouteImport.update({
+    id: '/central/central-government/gazette-notifications',
+    path: '/central/central-government/gazette-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentFinancialInstitutionsRoute =
+  CentralCentralGovernmentFinancialInstitutionsRouteImport.update({
+    id: '/central/central-government/financial-institutions',
+    path: '/central/central-government/financial-institutions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentExportPromotionCouncilsRoute =
+  CentralCentralGovernmentExportPromotionCouncilsRouteImport.update({
+    id: '/central/central-government/export-promotion-councils',
+    path: '/central/central-government/export-promotion-councils',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentDocumentRepositoryRoute =
+  CentralCentralGovernmentDocumentRepositoryRouteImport.update({
+    id: '/central/central-government/document-repository',
+    path: '/central/central-government/document-repository',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentDirectoratesRoute =
+  CentralCentralGovernmentDirectoratesRouteImport.update({
+    id: '/central/central-government/directorates',
+    path: '/central/central-government/directorates',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentDigitalGovernmentServicesRoute =
+  CentralCentralGovernmentDigitalGovernmentServicesRouteImport.update({
+    id: '/central/central-government/digital-government-services',
+    path: '/central/central-government/digital-government-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentDevelopmentCorporationsRoute =
+  CentralCentralGovernmentDevelopmentCorporationsRouteImport.update({
+    id: '/central/central-government/development-corporations',
+    path: '/central/central-government/development-corporations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentDepartmentsRoute =
+  CentralCentralGovernmentDepartmentsRouteImport.update({
+    id: '/central/central-government/departments',
+    path: '/central/central-government/departments',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentDashboardAnalyticsRoute =
+  CentralCentralGovernmentDashboardAnalyticsRouteImport.update({
+    id: '/central/central-government/dashboard-analytics',
+    path: '/central/central-government/dashboard-analytics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentCouncilsRoute =
+  CentralCentralGovernmentCouncilsRouteImport.update({
+    id: '/central/central-government/councils',
+    path: '/central/central-government/councils',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentContactDirectoryRoute =
+  CentralCentralGovernmentContactDirectoryRouteImport.update({
+    id: '/central/central-government/contact-directory',
+    path: '/central/central-government/contact-directory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentComplianceMonitoringRoute =
+  CentralCentralGovernmentComplianceMonitoringRouteImport.update({
+    id: '/central/central-government/compliance-monitoring',
+    path: '/central/central-government/compliance-monitoring',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentCommissionsRoute =
+  CentralCentralGovernmentCommissionsRouteImport.update({
+    id: '/central/central-government/commissions',
+    path: '/central/central-government/commissions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentBureausRoute =
+  CentralCentralGovernmentBureausRouteImport.update({
+    id: '/central/central-government/bureaus',
+    path: '/central/central-government/bureaus',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentBoardsRoute =
+  CentralCentralGovernmentBoardsRouteImport.update({
+    id: '/central/central-government/boards',
+    path: '/central/central-government/boards',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentAutonomousBodiesRoute =
+  CentralCentralGovernmentAutonomousBodiesRouteImport.update({
+    id: '/central/central-government/autonomous-bodies',
+    path: '/central/central-government/autonomous-bodies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentAuditManagementRoute =
+  CentralCentralGovernmentAuditManagementRouteImport.update({
+    id: '/central/central-government/audit-management',
+    path: '/central/central-government/audit-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentAttachedOfficesRoute =
+  CentralCentralGovernmentAttachedOfficesRouteImport.update({
+    id: '/central/central-government/attached-offices',
+    path: '/central/central-government/attached-offices',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentApprovalManagementRoute =
+  CentralCentralGovernmentApprovalManagementRouteImport.update({
+    id: '/central/central-government/approval-management',
+    path: '/central/central-government/approval-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentAlertsNotificationsRoute =
+  CentralCentralGovernmentAlertsNotificationsRouteImport.update({
+    id: '/central/central-government/alerts-notifications',
+    path: '/central/central-government/alerts-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentAiAssistantRoute =
+  CentralCentralGovernmentAiAssistantRouteImport.update({
+    id: '/central/central-government/ai-assistant',
+    path: '/central/central-government/ai-assistant',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CentralCentralGovernmentAgenciesRoute =
+  CentralCentralGovernmentAgenciesRouteImport.update({
+    id: '/central/central-government/agencies',
+    path: '/central/central-government/agencies',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const AdministrationHomeUsersRoute = AdministrationHomeUsersRouteImport.update({
   id: '/administration/home/users',
@@ -3518,6 +4512,61 @@ export interface FileRoutesByFullPath {
   '/administration/home/overview': typeof AdministrationHomeOverviewRoute
   '/administration/home/roles': typeof AdministrationHomeRolesRoute
   '/administration/home/users': typeof AdministrationHomeUsersRoute
+  '/central/central-government/agencies': typeof CentralCentralGovernmentAgenciesRoute
+  '/central/central-government/ai-assistant': typeof CentralCentralGovernmentAiAssistantRoute
+  '/central/central-government/alerts-notifications': typeof CentralCentralGovernmentAlertsNotificationsRoute
+  '/central/central-government/approval-management': typeof CentralCentralGovernmentApprovalManagementRoute
+  '/central/central-government/attached-offices': typeof CentralCentralGovernmentAttachedOfficesRoute
+  '/central/central-government/audit-management': typeof CentralCentralGovernmentAuditManagementRoute
+  '/central/central-government/autonomous-bodies': typeof CentralCentralGovernmentAutonomousBodiesRoute
+  '/central/central-government/boards': typeof CentralCentralGovernmentBoardsRoute
+  '/central/central-government/bureaus': typeof CentralCentralGovernmentBureausRoute
+  '/central/central-government/commissions': typeof CentralCentralGovernmentCommissionsRoute
+  '/central/central-government/compliance-monitoring': typeof CentralCentralGovernmentComplianceMonitoringRoute
+  '/central/central-government/contact-directory': typeof CentralCentralGovernmentContactDirectoryRoute
+  '/central/central-government/councils': typeof CentralCentralGovernmentCouncilsRoute
+  '/central/central-government/dashboard-analytics': typeof CentralCentralGovernmentDashboardAnalyticsRoute
+  '/central/central-government/departments': typeof CentralCentralGovernmentDepartmentsRoute
+  '/central/central-government/development-corporations': typeof CentralCentralGovernmentDevelopmentCorporationsRoute
+  '/central/central-government/digital-government-services': typeof CentralCentralGovernmentDigitalGovernmentServicesRoute
+  '/central/central-government/directorates': typeof CentralCentralGovernmentDirectoratesRoute
+  '/central/central-government/document-repository': typeof CentralCentralGovernmentDocumentRepositoryRoute
+  '/central/central-government/export-promotion-councils': typeof CentralCentralGovernmentExportPromotionCouncilsRoute
+  '/central/central-government/financial-institutions': typeof CentralCentralGovernmentFinancialInstitutionsRoute
+  '/central/central-government/gazette-notifications': typeof CentralCentralGovernmentGazetteNotificationsRoute
+  '/central/central-government/government-correspondence': typeof CentralCentralGovernmentGovernmentCorrespondenceRoute
+  '/central/central-government/grants-subsidies': typeof CentralCentralGovernmentGrantsSubsidiesRoute
+  '/central/central-government/incentive-schemes': typeof CentralCentralGovernmentIncentiveSchemesRoute
+  '/central/central-government/industrial-corridors': typeof CentralCentralGovernmentIndustrialCorridorsRoute
+  '/central/central-government/inspection-management': typeof CentralCentralGovernmentInspectionManagementRoute
+  '/central/central-government/institutes': typeof CentralCentralGovernmentInstitutesRoute
+  '/central/central-government/legal-notices': typeof CentralCentralGovernmentLegalNoticesRoute
+  '/central/central-government/license-management': typeof CentralCentralGovernmentLicenseManagementRoute
+  '/central/central-government/litigation-tracking': typeof CentralCentralGovernmentLitigationTrackingRoute
+  '/central/central-government/meeting-management': typeof CentralCentralGovernmentMeetingManagementRoute
+  '/central/central-government/ministries': typeof CentralCentralGovernmentMinistriesRoute
+  '/central/central-government/missions': typeof CentralCentralGovernmentMissionsRoute
+  '/central/central-government/msme-ecosystem': typeof CentralCentralGovernmentMsmeEcosystemRoute
+  '/central/central-government/parliamentary-affairs': typeof CentralCentralGovernmentParliamentaryAffairsRoute
+  '/central/central-government/permit-management': typeof CentralCentralGovernmentPermitManagementRoute
+  '/central/central-government/policy-monitoring': typeof CentralCentralGovernmentPolicyMonitoringRoute
+  '/central/central-government/psus': typeof CentralCentralGovernmentPsusRoute
+  '/central/central-government/public-consultation': typeof CentralCentralGovernmentPublicConsultationRoute
+  '/central/central-government/registration-management': typeof CentralCentralGovernmentRegistrationManagementRoute
+  '/central/central-government/regulatory-authorities': typeof CentralCentralGovernmentRegulatoryAuthoritiesRoute
+  '/central/central-government/renewal-management': typeof CentralCentralGovernmentRenewalManagementRoute
+  '/central/central-government/reporting-returns': typeof CentralCentralGovernmentReportingReturnsRoute
+  '/central/central-government/rti-management': typeof CentralCentralGovernmentRtiManagementRoute
+  '/central/central-government/secretariat': typeof CentralCentralGovernmentSecretariatRoute
+  '/central/central-government/skill-development': typeof CentralCentralGovernmentSkillDevelopmentRoute
+  '/central/central-government/smart-cities-mission': typeof CentralCentralGovernmentSmartCitiesMissionRoute
+  '/central/central-government/special-economic-zones': typeof CentralCentralGovernmentSpecialEconomicZonesRoute
+  '/central/central-government/standards-certification-bodies': typeof CentralCentralGovernmentStandardsCertificationBodiesRoute
+  '/central/central-government/startup-ecosystem': typeof CentralCentralGovernmentStartupEcosystemRoute
+  '/central/central-government/statutory-bodies': typeof CentralCentralGovernmentStatutoryBodiesRoute
+  '/central/central-government/tenders-procurement': typeof CentralCentralGovernmentTendersProcurementRoute
+  '/central/central-government/timeline-tracker': typeof CentralCentralGovernmentTimelineTrackerRoute
+  '/central/central-government/workflow-automation': typeof CentralCentralGovernmentWorkflowAutomationRoute
   '/development/business-development/business-model-development': typeof DevelopmentBusinessDevelopmentBusinessModelDevelopmentRoute
   '/development/business-development/business-scaling-development': typeof DevelopmentBusinessDevelopmentBusinessScalingDevelopmentRoute
   '/development/business-development/business-transformation-development': typeof DevelopmentBusinessDevelopmentBusinessTransformationDevelopmentRoute
@@ -3578,6 +4627,8 @@ export interface FileRoutesByFullPath {
   '/development/research-innovation/product-lifecycle-management': typeof DevelopmentResearchInnovationProductLifecycleManagementRouteWithChildren
   '/development/research-innovation/product-release-management': typeof DevelopmentResearchInnovationProductReleaseManagementRouteWithChildren
   '/development/research-innovation/reports': typeof DevelopmentResearchInnovationReportsRoute
+  '/grc/internal-audit/audit-management': typeof GrcInternalAuditAuditManagementRoute
+  '/grc/license-permit-management/registration-renewal': typeof GrcLicensePermitManagementRegistrationRenewalRoute
   '/management/administration-management/approval-matrix-management': typeof ManagementAdministrationManagementApprovalMatrixManagementRoute
   '/management/administration-management/audit-management': typeof ManagementAdministrationManagementAuditManagementRoute
   '/management/administration-management/branch-management': typeof ManagementAdministrationManagementBranchManagementRoute
@@ -3829,6 +4880,89 @@ export interface FileRoutesByFullPath {
   '/manufacturing-development/pilot-production/new': typeof ManufacturingDevelopmentPilotProductionNewRoute
   '/manufacturing-development/robotics-integration/$id': typeof ManufacturingDevelopmentRoboticsIntegrationIdRoute
   '/manufacturing-development/robotics-integration/new': typeof ManufacturingDevelopmentRoboticsIntegrationNewRoute
+  '/operations/quality-management/inspection-management': typeof OperationsQualityManagementInspectionManagementRoute
+  '/professionals/professional-firms/advisors-firms': typeof ProfessionalsProfessionalFirmsAdvisorsFirmsRoute
+  '/professionals/professional-firms/agencies': typeof ProfessionalsProfessionalFirmsAgenciesRoute
+  '/professionals/professional-firms/certification-bodies': typeof ProfessionalsProfessionalFirmsCertificationBodiesRoute
+  '/professionals/professional-firms/consultant-firms': typeof ProfessionalsProfessionalFirmsConsultantFirmsRoute
+  '/professionals/professional-firms/financial-partners': typeof ProfessionalsProfessionalFirmsFinancialPartnersRoute
+  '/professionals/professional-firms/market-research-partners': typeof ProfessionalsProfessionalFirmsMarketResearchPartnersRoute
+  '/professionals/professional-firms/media-partners': typeof ProfessionalsProfessionalFirmsMediaPartnersRoute
+  '/professionals/professional-firms/outsourcing-partners': typeof ProfessionalsProfessionalFirmsOutsourcingPartnersRoute
+  '/professionals/professional-firms/overview': typeof ProfessionalsProfessionalFirmsOverviewRoute
+  '/professionals/professional-firms/professional-firms': typeof ProfessionalsProfessionalFirmsProfessionalFirmsRoute
+  '/professionals/professional-firms/reports': typeof ProfessionalsProfessionalFirmsReportsRoute
+  '/professionals/professional-firms/research-partners': typeof ProfessionalsProfessionalFirmsResearchPartnersRoute
+  '/professionals/professional-firms/service-providers': typeof ProfessionalsProfessionalFirmsServiceProvidersRoute
+  '/professionals/professional-firms/technology-partners': typeof ProfessionalsProfessionalFirmsTechnologyPartnersRoute
+  '/professionals/professional-firms/training-partners': typeof ProfessionalsProfessionalFirmsTrainingPartnersRoute
+  '/state/state-government/agencies': typeof StateStateGovernmentAgenciesRoute
+  '/state/state-government/ai-assistant': typeof StateStateGovernmentAiAssistantRoute
+  '/state/state-government/alerts-notifications': typeof StateStateGovernmentAlertsNotificationsRoute
+  '/state/state-government/audit-management': typeof StateStateGovernmentAuditManagementRoute
+  '/state/state-government/authorities': typeof StateStateGovernmentAuthoritiesRoute
+  '/state/state-government/boards': typeof StateStateGovernmentBoardsRoute
+  '/state/state-government/building-approval': typeof StateStateGovernmentBuildingApprovalRoute
+  '/state/state-government/collectorates': typeof StateStateGovernmentCollectoratesRoute
+  '/state/state-government/commissionerates': typeof StateStateGovernmentCommissioneratesRoute
+  '/state/state-government/commissions': typeof StateStateGovernmentCommissionsRoute
+  '/state/state-government/committees': typeof StateStateGovernmentCommitteesRoute
+  '/state/state-government/contact-directory': typeof StateStateGovernmentContactDirectoryRoute
+  '/state/state-government/corporations': typeof StateStateGovernmentCorporationsRoute
+  '/state/state-government/councils': typeof StateStateGovernmentCouncilsRoute
+  '/state/state-government/dashboard-analytics': typeof StateStateGovernmentDashboardAnalyticsRoute
+  '/state/state-government/departments': typeof StateStateGovernmentDepartmentsRoute
+  '/state/state-government/development-authorities': typeof StateStateGovernmentDevelopmentAuthoritiesRoute
+  '/state/state-government/directorates': typeof StateStateGovernmentDirectoratesRoute
+  '/state/state-government/district-offices': typeof StateStateGovernmentDistrictOfficesRoute
+  '/state/state-government/document-repository': typeof StateStateGovernmentDocumentRepositoryRoute
+  '/state/state-government/e-tender-management': typeof StateStateGovernmentETenderManagementRoute
+  '/state/state-government/electricity-service-connection': typeof StateStateGovernmentElectricityServiceConnectionRoute
+  '/state/state-government/environmental-clearance': typeof StateStateGovernmentEnvironmentalClearanceRoute
+  '/state/state-government/factory-approval': typeof StateStateGovernmentFactoryApprovalRoute
+  '/state/state-government/fire-noc': typeof StateStateGovernmentFireNocRoute
+  '/state/state-government/gazette-notifications': typeof StateStateGovernmentGazetteNotificationsRoute
+  '/state/state-government/government-correspondence': typeof StateStateGovernmentGovernmentCorrespondenceRoute
+  '/state/state-government/grants-management': typeof StateStateGovernmentGrantsManagementRoute
+  '/state/state-government/industrial-promotion-agencies': typeof StateStateGovernmentIndustrialPromotionAgenciesRoute
+  '/state/state-government/inspection-management': typeof StateStateGovernmentInspectionManagementRoute
+  '/state/state-government/investment-promotion-agencies': typeof StateStateGovernmentInvestmentPromotionAgenciesRoute
+  '/state/state-government/land-allotment': typeof StateStateGovernmentLandAllotmentRoute
+  '/state/state-government/legal-notices': typeof StateStateGovernmentLegalNoticesRoute
+  '/state/state-government/license-permit-management': typeof StateStateGovernmentLicensePermitManagementRoute
+  '/state/state-government/litigation-tracking': typeof StateStateGovernmentLitigationTrackingRoute
+  '/state/state-government/local-bodies': typeof StateStateGovernmentLocalBodiesRoute
+  '/state/state-government/local-body-registrations': typeof StateStateGovernmentLocalBodyRegistrationsRoute
+  '/state/state-government/meetings-visits': typeof StateStateGovernmentMeetingsVisitsRoute
+  '/state/state-government/ministries': typeof StateStateGovernmentMinistriesRoute
+  '/state/state-government/missions': typeof StateStateGovernmentMissionsRoute
+  '/state/state-government/municipal-corporations': typeof StateStateGovernmentMunicipalCorporationsRoute
+  '/state/state-government/municipalities': typeof StateStateGovernmentMunicipalitiesRoute
+  '/state/state-government/permit-management': typeof StateStateGovernmentPermitManagementRoute
+  '/state/state-government/policy-monitoring': typeof StateStateGovernmentPolicyMonitoringRoute
+  '/state/state-government/public-grievances': typeof StateStateGovernmentPublicGrievancesRoute
+  '/state/state-government/regional-offices': typeof StateStateGovernmentRegionalOfficesRoute
+  '/state/state-government/registration-management': typeof StateStateGovernmentRegistrationManagementRoute
+  '/state/state-government/renewal-management': typeof StateStateGovernmentRenewalManagementRoute
+  '/state/state-government/reporting-returns': typeof StateStateGovernmentReportingReturnsRoute
+  '/state/state-government/rti-management': typeof StateStateGovernmentRtiManagementRoute
+  '/state/state-government/scheme-discovery': typeof StateStateGovernmentSchemeDiscoveryRoute
+  '/state/state-government/secretariat': typeof StateStateGovernmentSecretariatRoute
+  '/state/state-government/single-window-clearance': typeof StateStateGovernmentSingleWindowClearanceRoute
+  '/state/state-government/skill-development': typeof StateStateGovernmentSkillDevelopmentRoute
+  '/state/state-government/state-financial-institutions': typeof StateStateGovernmentStateFinancialInstitutionsRoute
+  '/state/state-government/state-government-workflow-automation': typeof StateStateGovernmentStateGovernmentWorkflowAutomationRoute
+  '/state/state-government/state-master-register': typeof StateStateGovernmentStateMasterRegisterRoute
+  '/state/state-government/state-procurement': typeof StateStateGovernmentStateProcurementRoute
+  '/state/state-government/state-psus': typeof StateStateGovernmentStatePsusRoute
+  '/state/state-government/state-startup-mission': typeof StateStateGovernmentStateStartupMissionRoute
+  '/state/state-government/subsidy-management': typeof StateStateGovernmentSubsidyManagementRoute
+  '/state/state-government/taluk-offices': typeof StateStateGovernmentTalukOfficesRoute
+  '/state/state-government/timeline-tracker': typeof StateStateGovernmentTimelineTrackerRoute
+  '/state/state-government/town-panchayats': typeof StateStateGovernmentTownPanchayatsRoute
+  '/state/state-government/village-panchayats': typeof StateStateGovernmentVillagePanchayatsRoute
+  '/state/state-government/water-supply-sewerage-connection': typeof StateStateGovernmentWaterSupplySewerageConnectionRoute
+  '/central/central-government/': typeof CentralCentralGovernmentIndexRoute
   '/development/business-development/': typeof DevelopmentBusinessDevelopmentIndexRoute
   '/development/digital-development/': typeof DevelopmentDigitalDevelopmentIndexRoute
   '/development/manufacturing-development/': typeof DevelopmentManufacturingDevelopmentIndexRoute
@@ -3846,6 +4980,8 @@ export interface FileRoutesByFullPath {
   '/manufacturing-development/mass-production-readiness/': typeof ManufacturingDevelopmentMassProductionReadinessIndexRoute
   '/manufacturing-development/pilot-production/': typeof ManufacturingDevelopmentPilotProductionIndexRoute
   '/manufacturing-development/robotics-integration/': typeof ManufacturingDevelopmentRoboticsIntegrationIndexRoute
+  '/professionals/professional-firms/': typeof ProfessionalsProfessionalFirmsIndexRoute
+  '/state/state-government/': typeof StateStateGovernmentIndexRoute
   '/development/ip-development/patent-management/new': typeof DevelopmentIpDevelopmentPatentManagementNewRoute
   '/development/research-innovation/ai-model-development/new': typeof DevelopmentResearchInnovationAiModelDevelopmentNewRoute
   '/development/research-innovation/api-development/new': typeof DevelopmentResearchInnovationApiDevelopmentNewRoute
@@ -4010,6 +5146,61 @@ export interface FileRoutesByTo {
   '/administration/home/overview': typeof AdministrationHomeOverviewRoute
   '/administration/home/roles': typeof AdministrationHomeRolesRoute
   '/administration/home/users': typeof AdministrationHomeUsersRoute
+  '/central/central-government/agencies': typeof CentralCentralGovernmentAgenciesRoute
+  '/central/central-government/ai-assistant': typeof CentralCentralGovernmentAiAssistantRoute
+  '/central/central-government/alerts-notifications': typeof CentralCentralGovernmentAlertsNotificationsRoute
+  '/central/central-government/approval-management': typeof CentralCentralGovernmentApprovalManagementRoute
+  '/central/central-government/attached-offices': typeof CentralCentralGovernmentAttachedOfficesRoute
+  '/central/central-government/audit-management': typeof CentralCentralGovernmentAuditManagementRoute
+  '/central/central-government/autonomous-bodies': typeof CentralCentralGovernmentAutonomousBodiesRoute
+  '/central/central-government/boards': typeof CentralCentralGovernmentBoardsRoute
+  '/central/central-government/bureaus': typeof CentralCentralGovernmentBureausRoute
+  '/central/central-government/commissions': typeof CentralCentralGovernmentCommissionsRoute
+  '/central/central-government/compliance-monitoring': typeof CentralCentralGovernmentComplianceMonitoringRoute
+  '/central/central-government/contact-directory': typeof CentralCentralGovernmentContactDirectoryRoute
+  '/central/central-government/councils': typeof CentralCentralGovernmentCouncilsRoute
+  '/central/central-government/dashboard-analytics': typeof CentralCentralGovernmentDashboardAnalyticsRoute
+  '/central/central-government/departments': typeof CentralCentralGovernmentDepartmentsRoute
+  '/central/central-government/development-corporations': typeof CentralCentralGovernmentDevelopmentCorporationsRoute
+  '/central/central-government/digital-government-services': typeof CentralCentralGovernmentDigitalGovernmentServicesRoute
+  '/central/central-government/directorates': typeof CentralCentralGovernmentDirectoratesRoute
+  '/central/central-government/document-repository': typeof CentralCentralGovernmentDocumentRepositoryRoute
+  '/central/central-government/export-promotion-councils': typeof CentralCentralGovernmentExportPromotionCouncilsRoute
+  '/central/central-government/financial-institutions': typeof CentralCentralGovernmentFinancialInstitutionsRoute
+  '/central/central-government/gazette-notifications': typeof CentralCentralGovernmentGazetteNotificationsRoute
+  '/central/central-government/government-correspondence': typeof CentralCentralGovernmentGovernmentCorrespondenceRoute
+  '/central/central-government/grants-subsidies': typeof CentralCentralGovernmentGrantsSubsidiesRoute
+  '/central/central-government/incentive-schemes': typeof CentralCentralGovernmentIncentiveSchemesRoute
+  '/central/central-government/industrial-corridors': typeof CentralCentralGovernmentIndustrialCorridorsRoute
+  '/central/central-government/inspection-management': typeof CentralCentralGovernmentInspectionManagementRoute
+  '/central/central-government/institutes': typeof CentralCentralGovernmentInstitutesRoute
+  '/central/central-government/legal-notices': typeof CentralCentralGovernmentLegalNoticesRoute
+  '/central/central-government/license-management': typeof CentralCentralGovernmentLicenseManagementRoute
+  '/central/central-government/litigation-tracking': typeof CentralCentralGovernmentLitigationTrackingRoute
+  '/central/central-government/meeting-management': typeof CentralCentralGovernmentMeetingManagementRoute
+  '/central/central-government/ministries': typeof CentralCentralGovernmentMinistriesRoute
+  '/central/central-government/missions': typeof CentralCentralGovernmentMissionsRoute
+  '/central/central-government/msme-ecosystem': typeof CentralCentralGovernmentMsmeEcosystemRoute
+  '/central/central-government/parliamentary-affairs': typeof CentralCentralGovernmentParliamentaryAffairsRoute
+  '/central/central-government/permit-management': typeof CentralCentralGovernmentPermitManagementRoute
+  '/central/central-government/policy-monitoring': typeof CentralCentralGovernmentPolicyMonitoringRoute
+  '/central/central-government/psus': typeof CentralCentralGovernmentPsusRoute
+  '/central/central-government/public-consultation': typeof CentralCentralGovernmentPublicConsultationRoute
+  '/central/central-government/registration-management': typeof CentralCentralGovernmentRegistrationManagementRoute
+  '/central/central-government/regulatory-authorities': typeof CentralCentralGovernmentRegulatoryAuthoritiesRoute
+  '/central/central-government/renewal-management': typeof CentralCentralGovernmentRenewalManagementRoute
+  '/central/central-government/reporting-returns': typeof CentralCentralGovernmentReportingReturnsRoute
+  '/central/central-government/rti-management': typeof CentralCentralGovernmentRtiManagementRoute
+  '/central/central-government/secretariat': typeof CentralCentralGovernmentSecretariatRoute
+  '/central/central-government/skill-development': typeof CentralCentralGovernmentSkillDevelopmentRoute
+  '/central/central-government/smart-cities-mission': typeof CentralCentralGovernmentSmartCitiesMissionRoute
+  '/central/central-government/special-economic-zones': typeof CentralCentralGovernmentSpecialEconomicZonesRoute
+  '/central/central-government/standards-certification-bodies': typeof CentralCentralGovernmentStandardsCertificationBodiesRoute
+  '/central/central-government/startup-ecosystem': typeof CentralCentralGovernmentStartupEcosystemRoute
+  '/central/central-government/statutory-bodies': typeof CentralCentralGovernmentStatutoryBodiesRoute
+  '/central/central-government/tenders-procurement': typeof CentralCentralGovernmentTendersProcurementRoute
+  '/central/central-government/timeline-tracker': typeof CentralCentralGovernmentTimelineTrackerRoute
+  '/central/central-government/workflow-automation': typeof CentralCentralGovernmentWorkflowAutomationRoute
   '/development/business-development/business-model-development': typeof DevelopmentBusinessDevelopmentBusinessModelDevelopmentRoute
   '/development/business-development/business-scaling-development': typeof DevelopmentBusinessDevelopmentBusinessScalingDevelopmentRoute
   '/development/business-development/business-transformation-development': typeof DevelopmentBusinessDevelopmentBusinessTransformationDevelopmentRoute
@@ -4068,6 +5259,8 @@ export interface FileRoutesByTo {
   '/development/product-development/ui-ux-development': typeof DevelopmentProductDevelopmentUiUxDevelopmentRoute
   '/development/research-innovation/overview': typeof DevelopmentResearchInnovationOverviewRoute
   '/development/research-innovation/reports': typeof DevelopmentResearchInnovationReportsRoute
+  '/grc/internal-audit/audit-management': typeof GrcInternalAuditAuditManagementRoute
+  '/grc/license-permit-management/registration-renewal': typeof GrcLicensePermitManagementRegistrationRenewalRoute
   '/management/administration-management/approval-matrix-management': typeof ManagementAdministrationManagementApprovalMatrixManagementRoute
   '/management/administration-management/audit-management': typeof ManagementAdministrationManagementAuditManagementRoute
   '/management/administration-management/branch-management': typeof ManagementAdministrationManagementBranchManagementRoute
@@ -4319,6 +5512,89 @@ export interface FileRoutesByTo {
   '/manufacturing-development/pilot-production/new': typeof ManufacturingDevelopmentPilotProductionNewRoute
   '/manufacturing-development/robotics-integration/$id': typeof ManufacturingDevelopmentRoboticsIntegrationIdRoute
   '/manufacturing-development/robotics-integration/new': typeof ManufacturingDevelopmentRoboticsIntegrationNewRoute
+  '/operations/quality-management/inspection-management': typeof OperationsQualityManagementInspectionManagementRoute
+  '/professionals/professional-firms/advisors-firms': typeof ProfessionalsProfessionalFirmsAdvisorsFirmsRoute
+  '/professionals/professional-firms/agencies': typeof ProfessionalsProfessionalFirmsAgenciesRoute
+  '/professionals/professional-firms/certification-bodies': typeof ProfessionalsProfessionalFirmsCertificationBodiesRoute
+  '/professionals/professional-firms/consultant-firms': typeof ProfessionalsProfessionalFirmsConsultantFirmsRoute
+  '/professionals/professional-firms/financial-partners': typeof ProfessionalsProfessionalFirmsFinancialPartnersRoute
+  '/professionals/professional-firms/market-research-partners': typeof ProfessionalsProfessionalFirmsMarketResearchPartnersRoute
+  '/professionals/professional-firms/media-partners': typeof ProfessionalsProfessionalFirmsMediaPartnersRoute
+  '/professionals/professional-firms/outsourcing-partners': typeof ProfessionalsProfessionalFirmsOutsourcingPartnersRoute
+  '/professionals/professional-firms/overview': typeof ProfessionalsProfessionalFirmsOverviewRoute
+  '/professionals/professional-firms/professional-firms': typeof ProfessionalsProfessionalFirmsProfessionalFirmsRoute
+  '/professionals/professional-firms/reports': typeof ProfessionalsProfessionalFirmsReportsRoute
+  '/professionals/professional-firms/research-partners': typeof ProfessionalsProfessionalFirmsResearchPartnersRoute
+  '/professionals/professional-firms/service-providers': typeof ProfessionalsProfessionalFirmsServiceProvidersRoute
+  '/professionals/professional-firms/technology-partners': typeof ProfessionalsProfessionalFirmsTechnologyPartnersRoute
+  '/professionals/professional-firms/training-partners': typeof ProfessionalsProfessionalFirmsTrainingPartnersRoute
+  '/state/state-government/agencies': typeof StateStateGovernmentAgenciesRoute
+  '/state/state-government/ai-assistant': typeof StateStateGovernmentAiAssistantRoute
+  '/state/state-government/alerts-notifications': typeof StateStateGovernmentAlertsNotificationsRoute
+  '/state/state-government/audit-management': typeof StateStateGovernmentAuditManagementRoute
+  '/state/state-government/authorities': typeof StateStateGovernmentAuthoritiesRoute
+  '/state/state-government/boards': typeof StateStateGovernmentBoardsRoute
+  '/state/state-government/building-approval': typeof StateStateGovernmentBuildingApprovalRoute
+  '/state/state-government/collectorates': typeof StateStateGovernmentCollectoratesRoute
+  '/state/state-government/commissionerates': typeof StateStateGovernmentCommissioneratesRoute
+  '/state/state-government/commissions': typeof StateStateGovernmentCommissionsRoute
+  '/state/state-government/committees': typeof StateStateGovernmentCommitteesRoute
+  '/state/state-government/contact-directory': typeof StateStateGovernmentContactDirectoryRoute
+  '/state/state-government/corporations': typeof StateStateGovernmentCorporationsRoute
+  '/state/state-government/councils': typeof StateStateGovernmentCouncilsRoute
+  '/state/state-government/dashboard-analytics': typeof StateStateGovernmentDashboardAnalyticsRoute
+  '/state/state-government/departments': typeof StateStateGovernmentDepartmentsRoute
+  '/state/state-government/development-authorities': typeof StateStateGovernmentDevelopmentAuthoritiesRoute
+  '/state/state-government/directorates': typeof StateStateGovernmentDirectoratesRoute
+  '/state/state-government/district-offices': typeof StateStateGovernmentDistrictOfficesRoute
+  '/state/state-government/document-repository': typeof StateStateGovernmentDocumentRepositoryRoute
+  '/state/state-government/e-tender-management': typeof StateStateGovernmentETenderManagementRoute
+  '/state/state-government/electricity-service-connection': typeof StateStateGovernmentElectricityServiceConnectionRoute
+  '/state/state-government/environmental-clearance': typeof StateStateGovernmentEnvironmentalClearanceRoute
+  '/state/state-government/factory-approval': typeof StateStateGovernmentFactoryApprovalRoute
+  '/state/state-government/fire-noc': typeof StateStateGovernmentFireNocRoute
+  '/state/state-government/gazette-notifications': typeof StateStateGovernmentGazetteNotificationsRoute
+  '/state/state-government/government-correspondence': typeof StateStateGovernmentGovernmentCorrespondenceRoute
+  '/state/state-government/grants-management': typeof StateStateGovernmentGrantsManagementRoute
+  '/state/state-government/industrial-promotion-agencies': typeof StateStateGovernmentIndustrialPromotionAgenciesRoute
+  '/state/state-government/inspection-management': typeof StateStateGovernmentInspectionManagementRoute
+  '/state/state-government/investment-promotion-agencies': typeof StateStateGovernmentInvestmentPromotionAgenciesRoute
+  '/state/state-government/land-allotment': typeof StateStateGovernmentLandAllotmentRoute
+  '/state/state-government/legal-notices': typeof StateStateGovernmentLegalNoticesRoute
+  '/state/state-government/license-permit-management': typeof StateStateGovernmentLicensePermitManagementRoute
+  '/state/state-government/litigation-tracking': typeof StateStateGovernmentLitigationTrackingRoute
+  '/state/state-government/local-bodies': typeof StateStateGovernmentLocalBodiesRoute
+  '/state/state-government/local-body-registrations': typeof StateStateGovernmentLocalBodyRegistrationsRoute
+  '/state/state-government/meetings-visits': typeof StateStateGovernmentMeetingsVisitsRoute
+  '/state/state-government/ministries': typeof StateStateGovernmentMinistriesRoute
+  '/state/state-government/missions': typeof StateStateGovernmentMissionsRoute
+  '/state/state-government/municipal-corporations': typeof StateStateGovernmentMunicipalCorporationsRoute
+  '/state/state-government/municipalities': typeof StateStateGovernmentMunicipalitiesRoute
+  '/state/state-government/permit-management': typeof StateStateGovernmentPermitManagementRoute
+  '/state/state-government/policy-monitoring': typeof StateStateGovernmentPolicyMonitoringRoute
+  '/state/state-government/public-grievances': typeof StateStateGovernmentPublicGrievancesRoute
+  '/state/state-government/regional-offices': typeof StateStateGovernmentRegionalOfficesRoute
+  '/state/state-government/registration-management': typeof StateStateGovernmentRegistrationManagementRoute
+  '/state/state-government/renewal-management': typeof StateStateGovernmentRenewalManagementRoute
+  '/state/state-government/reporting-returns': typeof StateStateGovernmentReportingReturnsRoute
+  '/state/state-government/rti-management': typeof StateStateGovernmentRtiManagementRoute
+  '/state/state-government/scheme-discovery': typeof StateStateGovernmentSchemeDiscoveryRoute
+  '/state/state-government/secretariat': typeof StateStateGovernmentSecretariatRoute
+  '/state/state-government/single-window-clearance': typeof StateStateGovernmentSingleWindowClearanceRoute
+  '/state/state-government/skill-development': typeof StateStateGovernmentSkillDevelopmentRoute
+  '/state/state-government/state-financial-institutions': typeof StateStateGovernmentStateFinancialInstitutionsRoute
+  '/state/state-government/state-government-workflow-automation': typeof StateStateGovernmentStateGovernmentWorkflowAutomationRoute
+  '/state/state-government/state-master-register': typeof StateStateGovernmentStateMasterRegisterRoute
+  '/state/state-government/state-procurement': typeof StateStateGovernmentStateProcurementRoute
+  '/state/state-government/state-psus': typeof StateStateGovernmentStatePsusRoute
+  '/state/state-government/state-startup-mission': typeof StateStateGovernmentStateStartupMissionRoute
+  '/state/state-government/subsidy-management': typeof StateStateGovernmentSubsidyManagementRoute
+  '/state/state-government/taluk-offices': typeof StateStateGovernmentTalukOfficesRoute
+  '/state/state-government/timeline-tracker': typeof StateStateGovernmentTimelineTrackerRoute
+  '/state/state-government/town-panchayats': typeof StateStateGovernmentTownPanchayatsRoute
+  '/state/state-government/village-panchayats': typeof StateStateGovernmentVillagePanchayatsRoute
+  '/state/state-government/water-supply-sewerage-connection': typeof StateStateGovernmentWaterSupplySewerageConnectionRoute
+  '/central/central-government': typeof CentralCentralGovernmentIndexRoute
   '/development/business-development': typeof DevelopmentBusinessDevelopmentIndexRoute
   '/development/digital-development': typeof DevelopmentDigitalDevelopmentIndexRoute
   '/development/manufacturing-development': typeof DevelopmentManufacturingDevelopmentIndexRoute
@@ -4336,6 +5612,8 @@ export interface FileRoutesByTo {
   '/manufacturing-development/mass-production-readiness': typeof ManufacturingDevelopmentMassProductionReadinessIndexRoute
   '/manufacturing-development/pilot-production': typeof ManufacturingDevelopmentPilotProductionIndexRoute
   '/manufacturing-development/robotics-integration': typeof ManufacturingDevelopmentRoboticsIntegrationIndexRoute
+  '/professionals/professional-firms': typeof ProfessionalsProfessionalFirmsIndexRoute
+  '/state/state-government': typeof StateStateGovernmentIndexRoute
   '/development/ip-development/patent-management/new': typeof DevelopmentIpDevelopmentPatentManagementNewRoute
   '/development/research-innovation/ai-model-development/new': typeof DevelopmentResearchInnovationAiModelDevelopmentNewRoute
   '/development/research-innovation/api-development/new': typeof DevelopmentResearchInnovationApiDevelopmentNewRoute
@@ -4506,6 +5784,61 @@ export interface FileRoutesById {
   '/administration/home/overview': typeof AdministrationHomeOverviewRoute
   '/administration/home/roles': typeof AdministrationHomeRolesRoute
   '/administration/home/users': typeof AdministrationHomeUsersRoute
+  '/central/central-government/agencies': typeof CentralCentralGovernmentAgenciesRoute
+  '/central/central-government/ai-assistant': typeof CentralCentralGovernmentAiAssistantRoute
+  '/central/central-government/alerts-notifications': typeof CentralCentralGovernmentAlertsNotificationsRoute
+  '/central/central-government/approval-management': typeof CentralCentralGovernmentApprovalManagementRoute
+  '/central/central-government/attached-offices': typeof CentralCentralGovernmentAttachedOfficesRoute
+  '/central/central-government/audit-management': typeof CentralCentralGovernmentAuditManagementRoute
+  '/central/central-government/autonomous-bodies': typeof CentralCentralGovernmentAutonomousBodiesRoute
+  '/central/central-government/boards': typeof CentralCentralGovernmentBoardsRoute
+  '/central/central-government/bureaus': typeof CentralCentralGovernmentBureausRoute
+  '/central/central-government/commissions': typeof CentralCentralGovernmentCommissionsRoute
+  '/central/central-government/compliance-monitoring': typeof CentralCentralGovernmentComplianceMonitoringRoute
+  '/central/central-government/contact-directory': typeof CentralCentralGovernmentContactDirectoryRoute
+  '/central/central-government/councils': typeof CentralCentralGovernmentCouncilsRoute
+  '/central/central-government/dashboard-analytics': typeof CentralCentralGovernmentDashboardAnalyticsRoute
+  '/central/central-government/departments': typeof CentralCentralGovernmentDepartmentsRoute
+  '/central/central-government/development-corporations': typeof CentralCentralGovernmentDevelopmentCorporationsRoute
+  '/central/central-government/digital-government-services': typeof CentralCentralGovernmentDigitalGovernmentServicesRoute
+  '/central/central-government/directorates': typeof CentralCentralGovernmentDirectoratesRoute
+  '/central/central-government/document-repository': typeof CentralCentralGovernmentDocumentRepositoryRoute
+  '/central/central-government/export-promotion-councils': typeof CentralCentralGovernmentExportPromotionCouncilsRoute
+  '/central/central-government/financial-institutions': typeof CentralCentralGovernmentFinancialInstitutionsRoute
+  '/central/central-government/gazette-notifications': typeof CentralCentralGovernmentGazetteNotificationsRoute
+  '/central/central-government/government-correspondence': typeof CentralCentralGovernmentGovernmentCorrespondenceRoute
+  '/central/central-government/grants-subsidies': typeof CentralCentralGovernmentGrantsSubsidiesRoute
+  '/central/central-government/incentive-schemes': typeof CentralCentralGovernmentIncentiveSchemesRoute
+  '/central/central-government/industrial-corridors': typeof CentralCentralGovernmentIndustrialCorridorsRoute
+  '/central/central-government/inspection-management': typeof CentralCentralGovernmentInspectionManagementRoute
+  '/central/central-government/institutes': typeof CentralCentralGovernmentInstitutesRoute
+  '/central/central-government/legal-notices': typeof CentralCentralGovernmentLegalNoticesRoute
+  '/central/central-government/license-management': typeof CentralCentralGovernmentLicenseManagementRoute
+  '/central/central-government/litigation-tracking': typeof CentralCentralGovernmentLitigationTrackingRoute
+  '/central/central-government/meeting-management': typeof CentralCentralGovernmentMeetingManagementRoute
+  '/central/central-government/ministries': typeof CentralCentralGovernmentMinistriesRoute
+  '/central/central-government/missions': typeof CentralCentralGovernmentMissionsRoute
+  '/central/central-government/msme-ecosystem': typeof CentralCentralGovernmentMsmeEcosystemRoute
+  '/central/central-government/parliamentary-affairs': typeof CentralCentralGovernmentParliamentaryAffairsRoute
+  '/central/central-government/permit-management': typeof CentralCentralGovernmentPermitManagementRoute
+  '/central/central-government/policy-monitoring': typeof CentralCentralGovernmentPolicyMonitoringRoute
+  '/central/central-government/psus': typeof CentralCentralGovernmentPsusRoute
+  '/central/central-government/public-consultation': typeof CentralCentralGovernmentPublicConsultationRoute
+  '/central/central-government/registration-management': typeof CentralCentralGovernmentRegistrationManagementRoute
+  '/central/central-government/regulatory-authorities': typeof CentralCentralGovernmentRegulatoryAuthoritiesRoute
+  '/central/central-government/renewal-management': typeof CentralCentralGovernmentRenewalManagementRoute
+  '/central/central-government/reporting-returns': typeof CentralCentralGovernmentReportingReturnsRoute
+  '/central/central-government/rti-management': typeof CentralCentralGovernmentRtiManagementRoute
+  '/central/central-government/secretariat': typeof CentralCentralGovernmentSecretariatRoute
+  '/central/central-government/skill-development': typeof CentralCentralGovernmentSkillDevelopmentRoute
+  '/central/central-government/smart-cities-mission': typeof CentralCentralGovernmentSmartCitiesMissionRoute
+  '/central/central-government/special-economic-zones': typeof CentralCentralGovernmentSpecialEconomicZonesRoute
+  '/central/central-government/standards-certification-bodies': typeof CentralCentralGovernmentStandardsCertificationBodiesRoute
+  '/central/central-government/startup-ecosystem': typeof CentralCentralGovernmentStartupEcosystemRoute
+  '/central/central-government/statutory-bodies': typeof CentralCentralGovernmentStatutoryBodiesRoute
+  '/central/central-government/tenders-procurement': typeof CentralCentralGovernmentTendersProcurementRoute
+  '/central/central-government/timeline-tracker': typeof CentralCentralGovernmentTimelineTrackerRoute
+  '/central/central-government/workflow-automation': typeof CentralCentralGovernmentWorkflowAutomationRoute
   '/development/business-development/business-model-development': typeof DevelopmentBusinessDevelopmentBusinessModelDevelopmentRoute
   '/development/business-development/business-scaling-development': typeof DevelopmentBusinessDevelopmentBusinessScalingDevelopmentRoute
   '/development/business-development/business-transformation-development': typeof DevelopmentBusinessDevelopmentBusinessTransformationDevelopmentRoute
@@ -4566,6 +5899,8 @@ export interface FileRoutesById {
   '/development/research-innovation/product-lifecycle-management': typeof DevelopmentResearchInnovationProductLifecycleManagementRouteWithChildren
   '/development/research-innovation/product-release-management': typeof DevelopmentResearchInnovationProductReleaseManagementRouteWithChildren
   '/development/research-innovation/reports': typeof DevelopmentResearchInnovationReportsRoute
+  '/grc/internal-audit/audit-management': typeof GrcInternalAuditAuditManagementRoute
+  '/grc/license-permit-management/registration-renewal': typeof GrcLicensePermitManagementRegistrationRenewalRoute
   '/management/administration-management/approval-matrix-management': typeof ManagementAdministrationManagementApprovalMatrixManagementRoute
   '/management/administration-management/audit-management': typeof ManagementAdministrationManagementAuditManagementRoute
   '/management/administration-management/branch-management': typeof ManagementAdministrationManagementBranchManagementRoute
@@ -4817,6 +6152,89 @@ export interface FileRoutesById {
   '/manufacturing-development/pilot-production/new': typeof ManufacturingDevelopmentPilotProductionNewRoute
   '/manufacturing-development/robotics-integration/$id': typeof ManufacturingDevelopmentRoboticsIntegrationIdRoute
   '/manufacturing-development/robotics-integration/new': typeof ManufacturingDevelopmentRoboticsIntegrationNewRoute
+  '/operations/quality-management/inspection-management': typeof OperationsQualityManagementInspectionManagementRoute
+  '/professionals/professional-firms/advisors-firms': typeof ProfessionalsProfessionalFirmsAdvisorsFirmsRoute
+  '/professionals/professional-firms/agencies': typeof ProfessionalsProfessionalFirmsAgenciesRoute
+  '/professionals/professional-firms/certification-bodies': typeof ProfessionalsProfessionalFirmsCertificationBodiesRoute
+  '/professionals/professional-firms/consultant-firms': typeof ProfessionalsProfessionalFirmsConsultantFirmsRoute
+  '/professionals/professional-firms/financial-partners': typeof ProfessionalsProfessionalFirmsFinancialPartnersRoute
+  '/professionals/professional-firms/market-research-partners': typeof ProfessionalsProfessionalFirmsMarketResearchPartnersRoute
+  '/professionals/professional-firms/media-partners': typeof ProfessionalsProfessionalFirmsMediaPartnersRoute
+  '/professionals/professional-firms/outsourcing-partners': typeof ProfessionalsProfessionalFirmsOutsourcingPartnersRoute
+  '/professionals/professional-firms/overview': typeof ProfessionalsProfessionalFirmsOverviewRoute
+  '/professionals/professional-firms/professional-firms': typeof ProfessionalsProfessionalFirmsProfessionalFirmsRoute
+  '/professionals/professional-firms/reports': typeof ProfessionalsProfessionalFirmsReportsRoute
+  '/professionals/professional-firms/research-partners': typeof ProfessionalsProfessionalFirmsResearchPartnersRoute
+  '/professionals/professional-firms/service-providers': typeof ProfessionalsProfessionalFirmsServiceProvidersRoute
+  '/professionals/professional-firms/technology-partners': typeof ProfessionalsProfessionalFirmsTechnologyPartnersRoute
+  '/professionals/professional-firms/training-partners': typeof ProfessionalsProfessionalFirmsTrainingPartnersRoute
+  '/state/state-government/agencies': typeof StateStateGovernmentAgenciesRoute
+  '/state/state-government/ai-assistant': typeof StateStateGovernmentAiAssistantRoute
+  '/state/state-government/alerts-notifications': typeof StateStateGovernmentAlertsNotificationsRoute
+  '/state/state-government/audit-management': typeof StateStateGovernmentAuditManagementRoute
+  '/state/state-government/authorities': typeof StateStateGovernmentAuthoritiesRoute
+  '/state/state-government/boards': typeof StateStateGovernmentBoardsRoute
+  '/state/state-government/building-approval': typeof StateStateGovernmentBuildingApprovalRoute
+  '/state/state-government/collectorates': typeof StateStateGovernmentCollectoratesRoute
+  '/state/state-government/commissionerates': typeof StateStateGovernmentCommissioneratesRoute
+  '/state/state-government/commissions': typeof StateStateGovernmentCommissionsRoute
+  '/state/state-government/committees': typeof StateStateGovernmentCommitteesRoute
+  '/state/state-government/contact-directory': typeof StateStateGovernmentContactDirectoryRoute
+  '/state/state-government/corporations': typeof StateStateGovernmentCorporationsRoute
+  '/state/state-government/councils': typeof StateStateGovernmentCouncilsRoute
+  '/state/state-government/dashboard-analytics': typeof StateStateGovernmentDashboardAnalyticsRoute
+  '/state/state-government/departments': typeof StateStateGovernmentDepartmentsRoute
+  '/state/state-government/development-authorities': typeof StateStateGovernmentDevelopmentAuthoritiesRoute
+  '/state/state-government/directorates': typeof StateStateGovernmentDirectoratesRoute
+  '/state/state-government/district-offices': typeof StateStateGovernmentDistrictOfficesRoute
+  '/state/state-government/document-repository': typeof StateStateGovernmentDocumentRepositoryRoute
+  '/state/state-government/e-tender-management': typeof StateStateGovernmentETenderManagementRoute
+  '/state/state-government/electricity-service-connection': typeof StateStateGovernmentElectricityServiceConnectionRoute
+  '/state/state-government/environmental-clearance': typeof StateStateGovernmentEnvironmentalClearanceRoute
+  '/state/state-government/factory-approval': typeof StateStateGovernmentFactoryApprovalRoute
+  '/state/state-government/fire-noc': typeof StateStateGovernmentFireNocRoute
+  '/state/state-government/gazette-notifications': typeof StateStateGovernmentGazetteNotificationsRoute
+  '/state/state-government/government-correspondence': typeof StateStateGovernmentGovernmentCorrespondenceRoute
+  '/state/state-government/grants-management': typeof StateStateGovernmentGrantsManagementRoute
+  '/state/state-government/industrial-promotion-agencies': typeof StateStateGovernmentIndustrialPromotionAgenciesRoute
+  '/state/state-government/inspection-management': typeof StateStateGovernmentInspectionManagementRoute
+  '/state/state-government/investment-promotion-agencies': typeof StateStateGovernmentInvestmentPromotionAgenciesRoute
+  '/state/state-government/land-allotment': typeof StateStateGovernmentLandAllotmentRoute
+  '/state/state-government/legal-notices': typeof StateStateGovernmentLegalNoticesRoute
+  '/state/state-government/license-permit-management': typeof StateStateGovernmentLicensePermitManagementRoute
+  '/state/state-government/litigation-tracking': typeof StateStateGovernmentLitigationTrackingRoute
+  '/state/state-government/local-bodies': typeof StateStateGovernmentLocalBodiesRoute
+  '/state/state-government/local-body-registrations': typeof StateStateGovernmentLocalBodyRegistrationsRoute
+  '/state/state-government/meetings-visits': typeof StateStateGovernmentMeetingsVisitsRoute
+  '/state/state-government/ministries': typeof StateStateGovernmentMinistriesRoute
+  '/state/state-government/missions': typeof StateStateGovernmentMissionsRoute
+  '/state/state-government/municipal-corporations': typeof StateStateGovernmentMunicipalCorporationsRoute
+  '/state/state-government/municipalities': typeof StateStateGovernmentMunicipalitiesRoute
+  '/state/state-government/permit-management': typeof StateStateGovernmentPermitManagementRoute
+  '/state/state-government/policy-monitoring': typeof StateStateGovernmentPolicyMonitoringRoute
+  '/state/state-government/public-grievances': typeof StateStateGovernmentPublicGrievancesRoute
+  '/state/state-government/regional-offices': typeof StateStateGovernmentRegionalOfficesRoute
+  '/state/state-government/registration-management': typeof StateStateGovernmentRegistrationManagementRoute
+  '/state/state-government/renewal-management': typeof StateStateGovernmentRenewalManagementRoute
+  '/state/state-government/reporting-returns': typeof StateStateGovernmentReportingReturnsRoute
+  '/state/state-government/rti-management': typeof StateStateGovernmentRtiManagementRoute
+  '/state/state-government/scheme-discovery': typeof StateStateGovernmentSchemeDiscoveryRoute
+  '/state/state-government/secretariat': typeof StateStateGovernmentSecretariatRoute
+  '/state/state-government/single-window-clearance': typeof StateStateGovernmentSingleWindowClearanceRoute
+  '/state/state-government/skill-development': typeof StateStateGovernmentSkillDevelopmentRoute
+  '/state/state-government/state-financial-institutions': typeof StateStateGovernmentStateFinancialInstitutionsRoute
+  '/state/state-government/state-government-workflow-automation': typeof StateStateGovernmentStateGovernmentWorkflowAutomationRoute
+  '/state/state-government/state-master-register': typeof StateStateGovernmentStateMasterRegisterRoute
+  '/state/state-government/state-procurement': typeof StateStateGovernmentStateProcurementRoute
+  '/state/state-government/state-psus': typeof StateStateGovernmentStatePsusRoute
+  '/state/state-government/state-startup-mission': typeof StateStateGovernmentStateStartupMissionRoute
+  '/state/state-government/subsidy-management': typeof StateStateGovernmentSubsidyManagementRoute
+  '/state/state-government/taluk-offices': typeof StateStateGovernmentTalukOfficesRoute
+  '/state/state-government/timeline-tracker': typeof StateStateGovernmentTimelineTrackerRoute
+  '/state/state-government/town-panchayats': typeof StateStateGovernmentTownPanchayatsRoute
+  '/state/state-government/village-panchayats': typeof StateStateGovernmentVillagePanchayatsRoute
+  '/state/state-government/water-supply-sewerage-connection': typeof StateStateGovernmentWaterSupplySewerageConnectionRoute
+  '/central/central-government/': typeof CentralCentralGovernmentIndexRoute
   '/development/business-development/': typeof DevelopmentBusinessDevelopmentIndexRoute
   '/development/digital-development/': typeof DevelopmentDigitalDevelopmentIndexRoute
   '/development/manufacturing-development/': typeof DevelopmentManufacturingDevelopmentIndexRoute
@@ -4834,6 +6252,8 @@ export interface FileRoutesById {
   '/manufacturing-development/mass-production-readiness/': typeof ManufacturingDevelopmentMassProductionReadinessIndexRoute
   '/manufacturing-development/pilot-production/': typeof ManufacturingDevelopmentPilotProductionIndexRoute
   '/manufacturing-development/robotics-integration/': typeof ManufacturingDevelopmentRoboticsIntegrationIndexRoute
+  '/professionals/professional-firms/': typeof ProfessionalsProfessionalFirmsIndexRoute
+  '/state/state-government/': typeof StateStateGovernmentIndexRoute
   '/development/ip-development/patent-management/new': typeof DevelopmentIpDevelopmentPatentManagementNewRoute
   '/development/research-innovation/ai-model-development/new': typeof DevelopmentResearchInnovationAiModelDevelopmentNewRoute
   '/development/research-innovation/api-development/new': typeof DevelopmentResearchInnovationApiDevelopmentNewRoute
@@ -5005,6 +6425,61 @@ export interface FileRouteTypes {
     | '/administration/home/overview'
     | '/administration/home/roles'
     | '/administration/home/users'
+    | '/central/central-government/agencies'
+    | '/central/central-government/ai-assistant'
+    | '/central/central-government/alerts-notifications'
+    | '/central/central-government/approval-management'
+    | '/central/central-government/attached-offices'
+    | '/central/central-government/audit-management'
+    | '/central/central-government/autonomous-bodies'
+    | '/central/central-government/boards'
+    | '/central/central-government/bureaus'
+    | '/central/central-government/commissions'
+    | '/central/central-government/compliance-monitoring'
+    | '/central/central-government/contact-directory'
+    | '/central/central-government/councils'
+    | '/central/central-government/dashboard-analytics'
+    | '/central/central-government/departments'
+    | '/central/central-government/development-corporations'
+    | '/central/central-government/digital-government-services'
+    | '/central/central-government/directorates'
+    | '/central/central-government/document-repository'
+    | '/central/central-government/export-promotion-councils'
+    | '/central/central-government/financial-institutions'
+    | '/central/central-government/gazette-notifications'
+    | '/central/central-government/government-correspondence'
+    | '/central/central-government/grants-subsidies'
+    | '/central/central-government/incentive-schemes'
+    | '/central/central-government/industrial-corridors'
+    | '/central/central-government/inspection-management'
+    | '/central/central-government/institutes'
+    | '/central/central-government/legal-notices'
+    | '/central/central-government/license-management'
+    | '/central/central-government/litigation-tracking'
+    | '/central/central-government/meeting-management'
+    | '/central/central-government/ministries'
+    | '/central/central-government/missions'
+    | '/central/central-government/msme-ecosystem'
+    | '/central/central-government/parliamentary-affairs'
+    | '/central/central-government/permit-management'
+    | '/central/central-government/policy-monitoring'
+    | '/central/central-government/psus'
+    | '/central/central-government/public-consultation'
+    | '/central/central-government/registration-management'
+    | '/central/central-government/regulatory-authorities'
+    | '/central/central-government/renewal-management'
+    | '/central/central-government/reporting-returns'
+    | '/central/central-government/rti-management'
+    | '/central/central-government/secretariat'
+    | '/central/central-government/skill-development'
+    | '/central/central-government/smart-cities-mission'
+    | '/central/central-government/special-economic-zones'
+    | '/central/central-government/standards-certification-bodies'
+    | '/central/central-government/startup-ecosystem'
+    | '/central/central-government/statutory-bodies'
+    | '/central/central-government/tenders-procurement'
+    | '/central/central-government/timeline-tracker'
+    | '/central/central-government/workflow-automation'
     | '/development/business-development/business-model-development'
     | '/development/business-development/business-scaling-development'
     | '/development/business-development/business-transformation-development'
@@ -5065,6 +6540,8 @@ export interface FileRouteTypes {
     | '/development/research-innovation/product-lifecycle-management'
     | '/development/research-innovation/product-release-management'
     | '/development/research-innovation/reports'
+    | '/grc/internal-audit/audit-management'
+    | '/grc/license-permit-management/registration-renewal'
     | '/management/administration-management/approval-matrix-management'
     | '/management/administration-management/audit-management'
     | '/management/administration-management/branch-management'
@@ -5316,6 +6793,89 @@ export interface FileRouteTypes {
     | '/manufacturing-development/pilot-production/new'
     | '/manufacturing-development/robotics-integration/$id'
     | '/manufacturing-development/robotics-integration/new'
+    | '/operations/quality-management/inspection-management'
+    | '/professionals/professional-firms/advisors-firms'
+    | '/professionals/professional-firms/agencies'
+    | '/professionals/professional-firms/certification-bodies'
+    | '/professionals/professional-firms/consultant-firms'
+    | '/professionals/professional-firms/financial-partners'
+    | '/professionals/professional-firms/market-research-partners'
+    | '/professionals/professional-firms/media-partners'
+    | '/professionals/professional-firms/outsourcing-partners'
+    | '/professionals/professional-firms/overview'
+    | '/professionals/professional-firms/professional-firms'
+    | '/professionals/professional-firms/reports'
+    | '/professionals/professional-firms/research-partners'
+    | '/professionals/professional-firms/service-providers'
+    | '/professionals/professional-firms/technology-partners'
+    | '/professionals/professional-firms/training-partners'
+    | '/state/state-government/agencies'
+    | '/state/state-government/ai-assistant'
+    | '/state/state-government/alerts-notifications'
+    | '/state/state-government/audit-management'
+    | '/state/state-government/authorities'
+    | '/state/state-government/boards'
+    | '/state/state-government/building-approval'
+    | '/state/state-government/collectorates'
+    | '/state/state-government/commissionerates'
+    | '/state/state-government/commissions'
+    | '/state/state-government/committees'
+    | '/state/state-government/contact-directory'
+    | '/state/state-government/corporations'
+    | '/state/state-government/councils'
+    | '/state/state-government/dashboard-analytics'
+    | '/state/state-government/departments'
+    | '/state/state-government/development-authorities'
+    | '/state/state-government/directorates'
+    | '/state/state-government/district-offices'
+    | '/state/state-government/document-repository'
+    | '/state/state-government/e-tender-management'
+    | '/state/state-government/electricity-service-connection'
+    | '/state/state-government/environmental-clearance'
+    | '/state/state-government/factory-approval'
+    | '/state/state-government/fire-noc'
+    | '/state/state-government/gazette-notifications'
+    | '/state/state-government/government-correspondence'
+    | '/state/state-government/grants-management'
+    | '/state/state-government/industrial-promotion-agencies'
+    | '/state/state-government/inspection-management'
+    | '/state/state-government/investment-promotion-agencies'
+    | '/state/state-government/land-allotment'
+    | '/state/state-government/legal-notices'
+    | '/state/state-government/license-permit-management'
+    | '/state/state-government/litigation-tracking'
+    | '/state/state-government/local-bodies'
+    | '/state/state-government/local-body-registrations'
+    | '/state/state-government/meetings-visits'
+    | '/state/state-government/ministries'
+    | '/state/state-government/missions'
+    | '/state/state-government/municipal-corporations'
+    | '/state/state-government/municipalities'
+    | '/state/state-government/permit-management'
+    | '/state/state-government/policy-monitoring'
+    | '/state/state-government/public-grievances'
+    | '/state/state-government/regional-offices'
+    | '/state/state-government/registration-management'
+    | '/state/state-government/renewal-management'
+    | '/state/state-government/reporting-returns'
+    | '/state/state-government/rti-management'
+    | '/state/state-government/scheme-discovery'
+    | '/state/state-government/secretariat'
+    | '/state/state-government/single-window-clearance'
+    | '/state/state-government/skill-development'
+    | '/state/state-government/state-financial-institutions'
+    | '/state/state-government/state-government-workflow-automation'
+    | '/state/state-government/state-master-register'
+    | '/state/state-government/state-procurement'
+    | '/state/state-government/state-psus'
+    | '/state/state-government/state-startup-mission'
+    | '/state/state-government/subsidy-management'
+    | '/state/state-government/taluk-offices'
+    | '/state/state-government/timeline-tracker'
+    | '/state/state-government/town-panchayats'
+    | '/state/state-government/village-panchayats'
+    | '/state/state-government/water-supply-sewerage-connection'
+    | '/central/central-government/'
     | '/development/business-development/'
     | '/development/digital-development/'
     | '/development/manufacturing-development/'
@@ -5333,6 +6893,8 @@ export interface FileRouteTypes {
     | '/manufacturing-development/mass-production-readiness/'
     | '/manufacturing-development/pilot-production/'
     | '/manufacturing-development/robotics-integration/'
+    | '/professionals/professional-firms/'
+    | '/state/state-government/'
     | '/development/ip-development/patent-management/new'
     | '/development/research-innovation/ai-model-development/new'
     | '/development/research-innovation/api-development/new'
@@ -5497,6 +7059,61 @@ export interface FileRouteTypes {
     | '/administration/home/overview'
     | '/administration/home/roles'
     | '/administration/home/users'
+    | '/central/central-government/agencies'
+    | '/central/central-government/ai-assistant'
+    | '/central/central-government/alerts-notifications'
+    | '/central/central-government/approval-management'
+    | '/central/central-government/attached-offices'
+    | '/central/central-government/audit-management'
+    | '/central/central-government/autonomous-bodies'
+    | '/central/central-government/boards'
+    | '/central/central-government/bureaus'
+    | '/central/central-government/commissions'
+    | '/central/central-government/compliance-monitoring'
+    | '/central/central-government/contact-directory'
+    | '/central/central-government/councils'
+    | '/central/central-government/dashboard-analytics'
+    | '/central/central-government/departments'
+    | '/central/central-government/development-corporations'
+    | '/central/central-government/digital-government-services'
+    | '/central/central-government/directorates'
+    | '/central/central-government/document-repository'
+    | '/central/central-government/export-promotion-councils'
+    | '/central/central-government/financial-institutions'
+    | '/central/central-government/gazette-notifications'
+    | '/central/central-government/government-correspondence'
+    | '/central/central-government/grants-subsidies'
+    | '/central/central-government/incentive-schemes'
+    | '/central/central-government/industrial-corridors'
+    | '/central/central-government/inspection-management'
+    | '/central/central-government/institutes'
+    | '/central/central-government/legal-notices'
+    | '/central/central-government/license-management'
+    | '/central/central-government/litigation-tracking'
+    | '/central/central-government/meeting-management'
+    | '/central/central-government/ministries'
+    | '/central/central-government/missions'
+    | '/central/central-government/msme-ecosystem'
+    | '/central/central-government/parliamentary-affairs'
+    | '/central/central-government/permit-management'
+    | '/central/central-government/policy-monitoring'
+    | '/central/central-government/psus'
+    | '/central/central-government/public-consultation'
+    | '/central/central-government/registration-management'
+    | '/central/central-government/regulatory-authorities'
+    | '/central/central-government/renewal-management'
+    | '/central/central-government/reporting-returns'
+    | '/central/central-government/rti-management'
+    | '/central/central-government/secretariat'
+    | '/central/central-government/skill-development'
+    | '/central/central-government/smart-cities-mission'
+    | '/central/central-government/special-economic-zones'
+    | '/central/central-government/standards-certification-bodies'
+    | '/central/central-government/startup-ecosystem'
+    | '/central/central-government/statutory-bodies'
+    | '/central/central-government/tenders-procurement'
+    | '/central/central-government/timeline-tracker'
+    | '/central/central-government/workflow-automation'
     | '/development/business-development/business-model-development'
     | '/development/business-development/business-scaling-development'
     | '/development/business-development/business-transformation-development'
@@ -5555,6 +7172,8 @@ export interface FileRouteTypes {
     | '/development/product-development/ui-ux-development'
     | '/development/research-innovation/overview'
     | '/development/research-innovation/reports'
+    | '/grc/internal-audit/audit-management'
+    | '/grc/license-permit-management/registration-renewal'
     | '/management/administration-management/approval-matrix-management'
     | '/management/administration-management/audit-management'
     | '/management/administration-management/branch-management'
@@ -5806,6 +7425,89 @@ export interface FileRouteTypes {
     | '/manufacturing-development/pilot-production/new'
     | '/manufacturing-development/robotics-integration/$id'
     | '/manufacturing-development/robotics-integration/new'
+    | '/operations/quality-management/inspection-management'
+    | '/professionals/professional-firms/advisors-firms'
+    | '/professionals/professional-firms/agencies'
+    | '/professionals/professional-firms/certification-bodies'
+    | '/professionals/professional-firms/consultant-firms'
+    | '/professionals/professional-firms/financial-partners'
+    | '/professionals/professional-firms/market-research-partners'
+    | '/professionals/professional-firms/media-partners'
+    | '/professionals/professional-firms/outsourcing-partners'
+    | '/professionals/professional-firms/overview'
+    | '/professionals/professional-firms/professional-firms'
+    | '/professionals/professional-firms/reports'
+    | '/professionals/professional-firms/research-partners'
+    | '/professionals/professional-firms/service-providers'
+    | '/professionals/professional-firms/technology-partners'
+    | '/professionals/professional-firms/training-partners'
+    | '/state/state-government/agencies'
+    | '/state/state-government/ai-assistant'
+    | '/state/state-government/alerts-notifications'
+    | '/state/state-government/audit-management'
+    | '/state/state-government/authorities'
+    | '/state/state-government/boards'
+    | '/state/state-government/building-approval'
+    | '/state/state-government/collectorates'
+    | '/state/state-government/commissionerates'
+    | '/state/state-government/commissions'
+    | '/state/state-government/committees'
+    | '/state/state-government/contact-directory'
+    | '/state/state-government/corporations'
+    | '/state/state-government/councils'
+    | '/state/state-government/dashboard-analytics'
+    | '/state/state-government/departments'
+    | '/state/state-government/development-authorities'
+    | '/state/state-government/directorates'
+    | '/state/state-government/district-offices'
+    | '/state/state-government/document-repository'
+    | '/state/state-government/e-tender-management'
+    | '/state/state-government/electricity-service-connection'
+    | '/state/state-government/environmental-clearance'
+    | '/state/state-government/factory-approval'
+    | '/state/state-government/fire-noc'
+    | '/state/state-government/gazette-notifications'
+    | '/state/state-government/government-correspondence'
+    | '/state/state-government/grants-management'
+    | '/state/state-government/industrial-promotion-agencies'
+    | '/state/state-government/inspection-management'
+    | '/state/state-government/investment-promotion-agencies'
+    | '/state/state-government/land-allotment'
+    | '/state/state-government/legal-notices'
+    | '/state/state-government/license-permit-management'
+    | '/state/state-government/litigation-tracking'
+    | '/state/state-government/local-bodies'
+    | '/state/state-government/local-body-registrations'
+    | '/state/state-government/meetings-visits'
+    | '/state/state-government/ministries'
+    | '/state/state-government/missions'
+    | '/state/state-government/municipal-corporations'
+    | '/state/state-government/municipalities'
+    | '/state/state-government/permit-management'
+    | '/state/state-government/policy-monitoring'
+    | '/state/state-government/public-grievances'
+    | '/state/state-government/regional-offices'
+    | '/state/state-government/registration-management'
+    | '/state/state-government/renewal-management'
+    | '/state/state-government/reporting-returns'
+    | '/state/state-government/rti-management'
+    | '/state/state-government/scheme-discovery'
+    | '/state/state-government/secretariat'
+    | '/state/state-government/single-window-clearance'
+    | '/state/state-government/skill-development'
+    | '/state/state-government/state-financial-institutions'
+    | '/state/state-government/state-government-workflow-automation'
+    | '/state/state-government/state-master-register'
+    | '/state/state-government/state-procurement'
+    | '/state/state-government/state-psus'
+    | '/state/state-government/state-startup-mission'
+    | '/state/state-government/subsidy-management'
+    | '/state/state-government/taluk-offices'
+    | '/state/state-government/timeline-tracker'
+    | '/state/state-government/town-panchayats'
+    | '/state/state-government/village-panchayats'
+    | '/state/state-government/water-supply-sewerage-connection'
+    | '/central/central-government'
     | '/development/business-development'
     | '/development/digital-development'
     | '/development/manufacturing-development'
@@ -5823,6 +7525,8 @@ export interface FileRouteTypes {
     | '/manufacturing-development/mass-production-readiness'
     | '/manufacturing-development/pilot-production'
     | '/manufacturing-development/robotics-integration'
+    | '/professionals/professional-firms'
+    | '/state/state-government'
     | '/development/ip-development/patent-management/new'
     | '/development/research-innovation/ai-model-development/new'
     | '/development/research-innovation/api-development/new'
@@ -5992,6 +7696,61 @@ export interface FileRouteTypes {
     | '/administration/home/overview'
     | '/administration/home/roles'
     | '/administration/home/users'
+    | '/central/central-government/agencies'
+    | '/central/central-government/ai-assistant'
+    | '/central/central-government/alerts-notifications'
+    | '/central/central-government/approval-management'
+    | '/central/central-government/attached-offices'
+    | '/central/central-government/audit-management'
+    | '/central/central-government/autonomous-bodies'
+    | '/central/central-government/boards'
+    | '/central/central-government/bureaus'
+    | '/central/central-government/commissions'
+    | '/central/central-government/compliance-monitoring'
+    | '/central/central-government/contact-directory'
+    | '/central/central-government/councils'
+    | '/central/central-government/dashboard-analytics'
+    | '/central/central-government/departments'
+    | '/central/central-government/development-corporations'
+    | '/central/central-government/digital-government-services'
+    | '/central/central-government/directorates'
+    | '/central/central-government/document-repository'
+    | '/central/central-government/export-promotion-councils'
+    | '/central/central-government/financial-institutions'
+    | '/central/central-government/gazette-notifications'
+    | '/central/central-government/government-correspondence'
+    | '/central/central-government/grants-subsidies'
+    | '/central/central-government/incentive-schemes'
+    | '/central/central-government/industrial-corridors'
+    | '/central/central-government/inspection-management'
+    | '/central/central-government/institutes'
+    | '/central/central-government/legal-notices'
+    | '/central/central-government/license-management'
+    | '/central/central-government/litigation-tracking'
+    | '/central/central-government/meeting-management'
+    | '/central/central-government/ministries'
+    | '/central/central-government/missions'
+    | '/central/central-government/msme-ecosystem'
+    | '/central/central-government/parliamentary-affairs'
+    | '/central/central-government/permit-management'
+    | '/central/central-government/policy-monitoring'
+    | '/central/central-government/psus'
+    | '/central/central-government/public-consultation'
+    | '/central/central-government/registration-management'
+    | '/central/central-government/regulatory-authorities'
+    | '/central/central-government/renewal-management'
+    | '/central/central-government/reporting-returns'
+    | '/central/central-government/rti-management'
+    | '/central/central-government/secretariat'
+    | '/central/central-government/skill-development'
+    | '/central/central-government/smart-cities-mission'
+    | '/central/central-government/special-economic-zones'
+    | '/central/central-government/standards-certification-bodies'
+    | '/central/central-government/startup-ecosystem'
+    | '/central/central-government/statutory-bodies'
+    | '/central/central-government/tenders-procurement'
+    | '/central/central-government/timeline-tracker'
+    | '/central/central-government/workflow-automation'
     | '/development/business-development/business-model-development'
     | '/development/business-development/business-scaling-development'
     | '/development/business-development/business-transformation-development'
@@ -6052,6 +7811,8 @@ export interface FileRouteTypes {
     | '/development/research-innovation/product-lifecycle-management'
     | '/development/research-innovation/product-release-management'
     | '/development/research-innovation/reports'
+    | '/grc/internal-audit/audit-management'
+    | '/grc/license-permit-management/registration-renewal'
     | '/management/administration-management/approval-matrix-management'
     | '/management/administration-management/audit-management'
     | '/management/administration-management/branch-management'
@@ -6303,6 +8064,89 @@ export interface FileRouteTypes {
     | '/manufacturing-development/pilot-production/new'
     | '/manufacturing-development/robotics-integration/$id'
     | '/manufacturing-development/robotics-integration/new'
+    | '/operations/quality-management/inspection-management'
+    | '/professionals/professional-firms/advisors-firms'
+    | '/professionals/professional-firms/agencies'
+    | '/professionals/professional-firms/certification-bodies'
+    | '/professionals/professional-firms/consultant-firms'
+    | '/professionals/professional-firms/financial-partners'
+    | '/professionals/professional-firms/market-research-partners'
+    | '/professionals/professional-firms/media-partners'
+    | '/professionals/professional-firms/outsourcing-partners'
+    | '/professionals/professional-firms/overview'
+    | '/professionals/professional-firms/professional-firms'
+    | '/professionals/professional-firms/reports'
+    | '/professionals/professional-firms/research-partners'
+    | '/professionals/professional-firms/service-providers'
+    | '/professionals/professional-firms/technology-partners'
+    | '/professionals/professional-firms/training-partners'
+    | '/state/state-government/agencies'
+    | '/state/state-government/ai-assistant'
+    | '/state/state-government/alerts-notifications'
+    | '/state/state-government/audit-management'
+    | '/state/state-government/authorities'
+    | '/state/state-government/boards'
+    | '/state/state-government/building-approval'
+    | '/state/state-government/collectorates'
+    | '/state/state-government/commissionerates'
+    | '/state/state-government/commissions'
+    | '/state/state-government/committees'
+    | '/state/state-government/contact-directory'
+    | '/state/state-government/corporations'
+    | '/state/state-government/councils'
+    | '/state/state-government/dashboard-analytics'
+    | '/state/state-government/departments'
+    | '/state/state-government/development-authorities'
+    | '/state/state-government/directorates'
+    | '/state/state-government/district-offices'
+    | '/state/state-government/document-repository'
+    | '/state/state-government/e-tender-management'
+    | '/state/state-government/electricity-service-connection'
+    | '/state/state-government/environmental-clearance'
+    | '/state/state-government/factory-approval'
+    | '/state/state-government/fire-noc'
+    | '/state/state-government/gazette-notifications'
+    | '/state/state-government/government-correspondence'
+    | '/state/state-government/grants-management'
+    | '/state/state-government/industrial-promotion-agencies'
+    | '/state/state-government/inspection-management'
+    | '/state/state-government/investment-promotion-agencies'
+    | '/state/state-government/land-allotment'
+    | '/state/state-government/legal-notices'
+    | '/state/state-government/license-permit-management'
+    | '/state/state-government/litigation-tracking'
+    | '/state/state-government/local-bodies'
+    | '/state/state-government/local-body-registrations'
+    | '/state/state-government/meetings-visits'
+    | '/state/state-government/ministries'
+    | '/state/state-government/missions'
+    | '/state/state-government/municipal-corporations'
+    | '/state/state-government/municipalities'
+    | '/state/state-government/permit-management'
+    | '/state/state-government/policy-monitoring'
+    | '/state/state-government/public-grievances'
+    | '/state/state-government/regional-offices'
+    | '/state/state-government/registration-management'
+    | '/state/state-government/renewal-management'
+    | '/state/state-government/reporting-returns'
+    | '/state/state-government/rti-management'
+    | '/state/state-government/scheme-discovery'
+    | '/state/state-government/secretariat'
+    | '/state/state-government/single-window-clearance'
+    | '/state/state-government/skill-development'
+    | '/state/state-government/state-financial-institutions'
+    | '/state/state-government/state-government-workflow-automation'
+    | '/state/state-government/state-master-register'
+    | '/state/state-government/state-procurement'
+    | '/state/state-government/state-psus'
+    | '/state/state-government/state-startup-mission'
+    | '/state/state-government/subsidy-management'
+    | '/state/state-government/taluk-offices'
+    | '/state/state-government/timeline-tracker'
+    | '/state/state-government/town-panchayats'
+    | '/state/state-government/village-panchayats'
+    | '/state/state-government/water-supply-sewerage-connection'
+    | '/central/central-government/'
     | '/development/business-development/'
     | '/development/digital-development/'
     | '/development/manufacturing-development/'
@@ -6320,6 +8164,8 @@ export interface FileRouteTypes {
     | '/manufacturing-development/mass-production-readiness/'
     | '/manufacturing-development/pilot-production/'
     | '/manufacturing-development/robotics-integration/'
+    | '/professionals/professional-firms/'
+    | '/state/state-government/'
     | '/development/ip-development/patent-management/new'
     | '/development/research-innovation/ai-model-development/new'
     | '/development/research-innovation/api-development/new'
@@ -6485,6 +8331,63 @@ export interface RootRouteChildren {
   AdministrationHomeOverviewRoute: typeof AdministrationHomeOverviewRoute
   AdministrationHomeRolesRoute: typeof AdministrationHomeRolesRoute
   AdministrationHomeUsersRoute: typeof AdministrationHomeUsersRoute
+  CentralCentralGovernmentAgenciesRoute: typeof CentralCentralGovernmentAgenciesRoute
+  CentralCentralGovernmentAiAssistantRoute: typeof CentralCentralGovernmentAiAssistantRoute
+  CentralCentralGovernmentAlertsNotificationsRoute: typeof CentralCentralGovernmentAlertsNotificationsRoute
+  CentralCentralGovernmentApprovalManagementRoute: typeof CentralCentralGovernmentApprovalManagementRoute
+  CentralCentralGovernmentAttachedOfficesRoute: typeof CentralCentralGovernmentAttachedOfficesRoute
+  CentralCentralGovernmentAuditManagementRoute: typeof CentralCentralGovernmentAuditManagementRoute
+  CentralCentralGovernmentAutonomousBodiesRoute: typeof CentralCentralGovernmentAutonomousBodiesRoute
+  CentralCentralGovernmentBoardsRoute: typeof CentralCentralGovernmentBoardsRoute
+  CentralCentralGovernmentBureausRoute: typeof CentralCentralGovernmentBureausRoute
+  CentralCentralGovernmentCommissionsRoute: typeof CentralCentralGovernmentCommissionsRoute
+  CentralCentralGovernmentComplianceMonitoringRoute: typeof CentralCentralGovernmentComplianceMonitoringRoute
+  CentralCentralGovernmentContactDirectoryRoute: typeof CentralCentralGovernmentContactDirectoryRoute
+  CentralCentralGovernmentCouncilsRoute: typeof CentralCentralGovernmentCouncilsRoute
+  CentralCentralGovernmentDashboardAnalyticsRoute: typeof CentralCentralGovernmentDashboardAnalyticsRoute
+  CentralCentralGovernmentDepartmentsRoute: typeof CentralCentralGovernmentDepartmentsRoute
+  CentralCentralGovernmentDevelopmentCorporationsRoute: typeof CentralCentralGovernmentDevelopmentCorporationsRoute
+  CentralCentralGovernmentDigitalGovernmentServicesRoute: typeof CentralCentralGovernmentDigitalGovernmentServicesRoute
+  CentralCentralGovernmentDirectoratesRoute: typeof CentralCentralGovernmentDirectoratesRoute
+  CentralCentralGovernmentDocumentRepositoryRoute: typeof CentralCentralGovernmentDocumentRepositoryRoute
+  CentralCentralGovernmentExportPromotionCouncilsRoute: typeof CentralCentralGovernmentExportPromotionCouncilsRoute
+  CentralCentralGovernmentFinancialInstitutionsRoute: typeof CentralCentralGovernmentFinancialInstitutionsRoute
+  CentralCentralGovernmentGazetteNotificationsRoute: typeof CentralCentralGovernmentGazetteNotificationsRoute
+  CentralCentralGovernmentGovernmentCorrespondenceRoute: typeof CentralCentralGovernmentGovernmentCorrespondenceRoute
+  CentralCentralGovernmentGrantsSubsidiesRoute: typeof CentralCentralGovernmentGrantsSubsidiesRoute
+  CentralCentralGovernmentIncentiveSchemesRoute: typeof CentralCentralGovernmentIncentiveSchemesRoute
+  CentralCentralGovernmentIndustrialCorridorsRoute: typeof CentralCentralGovernmentIndustrialCorridorsRoute
+  CentralCentralGovernmentInspectionManagementRoute: typeof CentralCentralGovernmentInspectionManagementRoute
+  CentralCentralGovernmentInstitutesRoute: typeof CentralCentralGovernmentInstitutesRoute
+  CentralCentralGovernmentLegalNoticesRoute: typeof CentralCentralGovernmentLegalNoticesRoute
+  CentralCentralGovernmentLicenseManagementRoute: typeof CentralCentralGovernmentLicenseManagementRoute
+  CentralCentralGovernmentLitigationTrackingRoute: typeof CentralCentralGovernmentLitigationTrackingRoute
+  CentralCentralGovernmentMeetingManagementRoute: typeof CentralCentralGovernmentMeetingManagementRoute
+  CentralCentralGovernmentMinistriesRoute: typeof CentralCentralGovernmentMinistriesRoute
+  CentralCentralGovernmentMissionsRoute: typeof CentralCentralGovernmentMissionsRoute
+  CentralCentralGovernmentMsmeEcosystemRoute: typeof CentralCentralGovernmentMsmeEcosystemRoute
+  CentralCentralGovernmentParliamentaryAffairsRoute: typeof CentralCentralGovernmentParliamentaryAffairsRoute
+  CentralCentralGovernmentPermitManagementRoute: typeof CentralCentralGovernmentPermitManagementRoute
+  CentralCentralGovernmentPolicyMonitoringRoute: typeof CentralCentralGovernmentPolicyMonitoringRoute
+  CentralCentralGovernmentPsusRoute: typeof CentralCentralGovernmentPsusRoute
+  CentralCentralGovernmentPublicConsultationRoute: typeof CentralCentralGovernmentPublicConsultationRoute
+  CentralCentralGovernmentRegistrationManagementRoute: typeof CentralCentralGovernmentRegistrationManagementRoute
+  CentralCentralGovernmentRegulatoryAuthoritiesRoute: typeof CentralCentralGovernmentRegulatoryAuthoritiesRoute
+  CentralCentralGovernmentRenewalManagementRoute: typeof CentralCentralGovernmentRenewalManagementRoute
+  CentralCentralGovernmentReportingReturnsRoute: typeof CentralCentralGovernmentReportingReturnsRoute
+  CentralCentralGovernmentRtiManagementRoute: typeof CentralCentralGovernmentRtiManagementRoute
+  CentralCentralGovernmentSecretariatRoute: typeof CentralCentralGovernmentSecretariatRoute
+  CentralCentralGovernmentSkillDevelopmentRoute: typeof CentralCentralGovernmentSkillDevelopmentRoute
+  CentralCentralGovernmentSmartCitiesMissionRoute: typeof CentralCentralGovernmentSmartCitiesMissionRoute
+  CentralCentralGovernmentSpecialEconomicZonesRoute: typeof CentralCentralGovernmentSpecialEconomicZonesRoute
+  CentralCentralGovernmentStandardsCertificationBodiesRoute: typeof CentralCentralGovernmentStandardsCertificationBodiesRoute
+  CentralCentralGovernmentStartupEcosystemRoute: typeof CentralCentralGovernmentStartupEcosystemRoute
+  CentralCentralGovernmentStatutoryBodiesRoute: typeof CentralCentralGovernmentStatutoryBodiesRoute
+  CentralCentralGovernmentTendersProcurementRoute: typeof CentralCentralGovernmentTendersProcurementRoute
+  CentralCentralGovernmentTimelineTrackerRoute: typeof CentralCentralGovernmentTimelineTrackerRoute
+  CentralCentralGovernmentWorkflowAutomationRoute: typeof CentralCentralGovernmentWorkflowAutomationRoute
+  GrcInternalAuditAuditManagementRoute: typeof GrcInternalAuditAuditManagementRoute
+  GrcLicensePermitManagementRegistrationRenewalRoute: typeof GrcLicensePermitManagementRegistrationRenewalRoute
   ManagementAdministrationManagementApprovalMatrixManagementRoute: typeof ManagementAdministrationManagementApprovalMatrixManagementRoute
   ManagementAdministrationManagementAuditManagementRoute: typeof ManagementAdministrationManagementAuditManagementRoute
   ManagementAdministrationManagementBranchManagementRoute: typeof ManagementAdministrationManagementBranchManagementRoute
@@ -6736,6 +8639,89 @@ export interface RootRouteChildren {
   ManufacturingDevelopmentPilotProductionNewRoute: typeof ManufacturingDevelopmentPilotProductionNewRoute
   ManufacturingDevelopmentRoboticsIntegrationIdRoute: typeof ManufacturingDevelopmentRoboticsIntegrationIdRoute
   ManufacturingDevelopmentRoboticsIntegrationNewRoute: typeof ManufacturingDevelopmentRoboticsIntegrationNewRoute
+  OperationsQualityManagementInspectionManagementRoute: typeof OperationsQualityManagementInspectionManagementRoute
+  ProfessionalsProfessionalFirmsAdvisorsFirmsRoute: typeof ProfessionalsProfessionalFirmsAdvisorsFirmsRoute
+  ProfessionalsProfessionalFirmsAgenciesRoute: typeof ProfessionalsProfessionalFirmsAgenciesRoute
+  ProfessionalsProfessionalFirmsCertificationBodiesRoute: typeof ProfessionalsProfessionalFirmsCertificationBodiesRoute
+  ProfessionalsProfessionalFirmsConsultantFirmsRoute: typeof ProfessionalsProfessionalFirmsConsultantFirmsRoute
+  ProfessionalsProfessionalFirmsFinancialPartnersRoute: typeof ProfessionalsProfessionalFirmsFinancialPartnersRoute
+  ProfessionalsProfessionalFirmsMarketResearchPartnersRoute: typeof ProfessionalsProfessionalFirmsMarketResearchPartnersRoute
+  ProfessionalsProfessionalFirmsMediaPartnersRoute: typeof ProfessionalsProfessionalFirmsMediaPartnersRoute
+  ProfessionalsProfessionalFirmsOutsourcingPartnersRoute: typeof ProfessionalsProfessionalFirmsOutsourcingPartnersRoute
+  ProfessionalsProfessionalFirmsOverviewRoute: typeof ProfessionalsProfessionalFirmsOverviewRoute
+  ProfessionalsProfessionalFirmsProfessionalFirmsRoute: typeof ProfessionalsProfessionalFirmsProfessionalFirmsRoute
+  ProfessionalsProfessionalFirmsReportsRoute: typeof ProfessionalsProfessionalFirmsReportsRoute
+  ProfessionalsProfessionalFirmsResearchPartnersRoute: typeof ProfessionalsProfessionalFirmsResearchPartnersRoute
+  ProfessionalsProfessionalFirmsServiceProvidersRoute: typeof ProfessionalsProfessionalFirmsServiceProvidersRoute
+  ProfessionalsProfessionalFirmsTechnologyPartnersRoute: typeof ProfessionalsProfessionalFirmsTechnologyPartnersRoute
+  ProfessionalsProfessionalFirmsTrainingPartnersRoute: typeof ProfessionalsProfessionalFirmsTrainingPartnersRoute
+  StateStateGovernmentAgenciesRoute: typeof StateStateGovernmentAgenciesRoute
+  StateStateGovernmentAiAssistantRoute: typeof StateStateGovernmentAiAssistantRoute
+  StateStateGovernmentAlertsNotificationsRoute: typeof StateStateGovernmentAlertsNotificationsRoute
+  StateStateGovernmentAuditManagementRoute: typeof StateStateGovernmentAuditManagementRoute
+  StateStateGovernmentAuthoritiesRoute: typeof StateStateGovernmentAuthoritiesRoute
+  StateStateGovernmentBoardsRoute: typeof StateStateGovernmentBoardsRoute
+  StateStateGovernmentBuildingApprovalRoute: typeof StateStateGovernmentBuildingApprovalRoute
+  StateStateGovernmentCollectoratesRoute: typeof StateStateGovernmentCollectoratesRoute
+  StateStateGovernmentCommissioneratesRoute: typeof StateStateGovernmentCommissioneratesRoute
+  StateStateGovernmentCommissionsRoute: typeof StateStateGovernmentCommissionsRoute
+  StateStateGovernmentCommitteesRoute: typeof StateStateGovernmentCommitteesRoute
+  StateStateGovernmentContactDirectoryRoute: typeof StateStateGovernmentContactDirectoryRoute
+  StateStateGovernmentCorporationsRoute: typeof StateStateGovernmentCorporationsRoute
+  StateStateGovernmentCouncilsRoute: typeof StateStateGovernmentCouncilsRoute
+  StateStateGovernmentDashboardAnalyticsRoute: typeof StateStateGovernmentDashboardAnalyticsRoute
+  StateStateGovernmentDepartmentsRoute: typeof StateStateGovernmentDepartmentsRoute
+  StateStateGovernmentDevelopmentAuthoritiesRoute: typeof StateStateGovernmentDevelopmentAuthoritiesRoute
+  StateStateGovernmentDirectoratesRoute: typeof StateStateGovernmentDirectoratesRoute
+  StateStateGovernmentDistrictOfficesRoute: typeof StateStateGovernmentDistrictOfficesRoute
+  StateStateGovernmentDocumentRepositoryRoute: typeof StateStateGovernmentDocumentRepositoryRoute
+  StateStateGovernmentETenderManagementRoute: typeof StateStateGovernmentETenderManagementRoute
+  StateStateGovernmentElectricityServiceConnectionRoute: typeof StateStateGovernmentElectricityServiceConnectionRoute
+  StateStateGovernmentEnvironmentalClearanceRoute: typeof StateStateGovernmentEnvironmentalClearanceRoute
+  StateStateGovernmentFactoryApprovalRoute: typeof StateStateGovernmentFactoryApprovalRoute
+  StateStateGovernmentFireNocRoute: typeof StateStateGovernmentFireNocRoute
+  StateStateGovernmentGazetteNotificationsRoute: typeof StateStateGovernmentGazetteNotificationsRoute
+  StateStateGovernmentGovernmentCorrespondenceRoute: typeof StateStateGovernmentGovernmentCorrespondenceRoute
+  StateStateGovernmentGrantsManagementRoute: typeof StateStateGovernmentGrantsManagementRoute
+  StateStateGovernmentIndustrialPromotionAgenciesRoute: typeof StateStateGovernmentIndustrialPromotionAgenciesRoute
+  StateStateGovernmentInspectionManagementRoute: typeof StateStateGovernmentInspectionManagementRoute
+  StateStateGovernmentInvestmentPromotionAgenciesRoute: typeof StateStateGovernmentInvestmentPromotionAgenciesRoute
+  StateStateGovernmentLandAllotmentRoute: typeof StateStateGovernmentLandAllotmentRoute
+  StateStateGovernmentLegalNoticesRoute: typeof StateStateGovernmentLegalNoticesRoute
+  StateStateGovernmentLicensePermitManagementRoute: typeof StateStateGovernmentLicensePermitManagementRoute
+  StateStateGovernmentLitigationTrackingRoute: typeof StateStateGovernmentLitigationTrackingRoute
+  StateStateGovernmentLocalBodiesRoute: typeof StateStateGovernmentLocalBodiesRoute
+  StateStateGovernmentLocalBodyRegistrationsRoute: typeof StateStateGovernmentLocalBodyRegistrationsRoute
+  StateStateGovernmentMeetingsVisitsRoute: typeof StateStateGovernmentMeetingsVisitsRoute
+  StateStateGovernmentMinistriesRoute: typeof StateStateGovernmentMinistriesRoute
+  StateStateGovernmentMissionsRoute: typeof StateStateGovernmentMissionsRoute
+  StateStateGovernmentMunicipalCorporationsRoute: typeof StateStateGovernmentMunicipalCorporationsRoute
+  StateStateGovernmentMunicipalitiesRoute: typeof StateStateGovernmentMunicipalitiesRoute
+  StateStateGovernmentPermitManagementRoute: typeof StateStateGovernmentPermitManagementRoute
+  StateStateGovernmentPolicyMonitoringRoute: typeof StateStateGovernmentPolicyMonitoringRoute
+  StateStateGovernmentPublicGrievancesRoute: typeof StateStateGovernmentPublicGrievancesRoute
+  StateStateGovernmentRegionalOfficesRoute: typeof StateStateGovernmentRegionalOfficesRoute
+  StateStateGovernmentRegistrationManagementRoute: typeof StateStateGovernmentRegistrationManagementRoute
+  StateStateGovernmentRenewalManagementRoute: typeof StateStateGovernmentRenewalManagementRoute
+  StateStateGovernmentReportingReturnsRoute: typeof StateStateGovernmentReportingReturnsRoute
+  StateStateGovernmentRtiManagementRoute: typeof StateStateGovernmentRtiManagementRoute
+  StateStateGovernmentSchemeDiscoveryRoute: typeof StateStateGovernmentSchemeDiscoveryRoute
+  StateStateGovernmentSecretariatRoute: typeof StateStateGovernmentSecretariatRoute
+  StateStateGovernmentSingleWindowClearanceRoute: typeof StateStateGovernmentSingleWindowClearanceRoute
+  StateStateGovernmentSkillDevelopmentRoute: typeof StateStateGovernmentSkillDevelopmentRoute
+  StateStateGovernmentStateFinancialInstitutionsRoute: typeof StateStateGovernmentStateFinancialInstitutionsRoute
+  StateStateGovernmentStateGovernmentWorkflowAutomationRoute: typeof StateStateGovernmentStateGovernmentWorkflowAutomationRoute
+  StateStateGovernmentStateMasterRegisterRoute: typeof StateStateGovernmentStateMasterRegisterRoute
+  StateStateGovernmentStateProcurementRoute: typeof StateStateGovernmentStateProcurementRoute
+  StateStateGovernmentStatePsusRoute: typeof StateStateGovernmentStatePsusRoute
+  StateStateGovernmentStateStartupMissionRoute: typeof StateStateGovernmentStateStartupMissionRoute
+  StateStateGovernmentSubsidyManagementRoute: typeof StateStateGovernmentSubsidyManagementRoute
+  StateStateGovernmentTalukOfficesRoute: typeof StateStateGovernmentTalukOfficesRoute
+  StateStateGovernmentTimelineTrackerRoute: typeof StateStateGovernmentTimelineTrackerRoute
+  StateStateGovernmentTownPanchayatsRoute: typeof StateStateGovernmentTownPanchayatsRoute
+  StateStateGovernmentVillagePanchayatsRoute: typeof StateStateGovernmentVillagePanchayatsRoute
+  StateStateGovernmentWaterSupplySewerageConnectionRoute: typeof StateStateGovernmentWaterSupplySewerageConnectionRoute
+  CentralCentralGovernmentIndexRoute: typeof CentralCentralGovernmentIndexRoute
   ManagementBusinessIntelligenceIndexRoute: typeof ManagementBusinessIntelligenceIndexRoute
   ManagementCommunicationManagementIndexRoute: typeof ManagementCommunicationManagementIndexRoute
   ManagementKnowledgeManagementIndexRoute: typeof ManagementKnowledgeManagementIndexRoute
@@ -6748,6 +8734,8 @@ export interface RootRouteChildren {
   ManufacturingDevelopmentMassProductionReadinessIndexRoute: typeof ManufacturingDevelopmentMassProductionReadinessIndexRoute
   ManufacturingDevelopmentPilotProductionIndexRoute: typeof ManufacturingDevelopmentPilotProductionIndexRoute
   ManufacturingDevelopmentRoboticsIntegrationIndexRoute: typeof ManufacturingDevelopmentRoboticsIntegrationIndexRoute
+  ProfessionalsProfessionalFirmsIndexRoute: typeof ProfessionalsProfessionalFirmsIndexRoute
+  StateStateGovernmentIndexRoute: typeof StateStateGovernmentIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -6863,6 +8851,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/development/business-development'
       preLoaderRoute: typeof DevelopmentBusinessDevelopmentRouteImport
       parentRoute: typeof DevelopmentRoute
+    }
+    '/state/state-government/': {
+      id: '/state/state-government/'
+      path: '/state/state-government'
+      fullPath: '/state/state-government/'
+      preLoaderRoute: typeof StateStateGovernmentIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/': {
+      id: '/professionals/professional-firms/'
+      path: '/professionals/professional-firms'
+      fullPath: '/professionals/professional-firms/'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/manufacturing-development/robotics-integration/': {
       id: '/manufacturing-development/robotics-integration/'
@@ -6982,6 +8984,587 @@ declare module '@tanstack/react-router' {
       fullPath: '/development/business-development/'
       preLoaderRoute: typeof DevelopmentBusinessDevelopmentIndexRouteImport
       parentRoute: typeof DevelopmentBusinessDevelopmentRoute
+    }
+    '/central/central-government/': {
+      id: '/central/central-government/'
+      path: '/central/central-government'
+      fullPath: '/central/central-government/'
+      preLoaderRoute: typeof CentralCentralGovernmentIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/water-supply-sewerage-connection': {
+      id: '/state/state-government/water-supply-sewerage-connection'
+      path: '/state/state-government/water-supply-sewerage-connection'
+      fullPath: '/state/state-government/water-supply-sewerage-connection'
+      preLoaderRoute: typeof StateStateGovernmentWaterSupplySewerageConnectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/village-panchayats': {
+      id: '/state/state-government/village-panchayats'
+      path: '/state/state-government/village-panchayats'
+      fullPath: '/state/state-government/village-panchayats'
+      preLoaderRoute: typeof StateStateGovernmentVillagePanchayatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/town-panchayats': {
+      id: '/state/state-government/town-panchayats'
+      path: '/state/state-government/town-panchayats'
+      fullPath: '/state/state-government/town-panchayats'
+      preLoaderRoute: typeof StateStateGovernmentTownPanchayatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/timeline-tracker': {
+      id: '/state/state-government/timeline-tracker'
+      path: '/state/state-government/timeline-tracker'
+      fullPath: '/state/state-government/timeline-tracker'
+      preLoaderRoute: typeof StateStateGovernmentTimelineTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/taluk-offices': {
+      id: '/state/state-government/taluk-offices'
+      path: '/state/state-government/taluk-offices'
+      fullPath: '/state/state-government/taluk-offices'
+      preLoaderRoute: typeof StateStateGovernmentTalukOfficesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/subsidy-management': {
+      id: '/state/state-government/subsidy-management'
+      path: '/state/state-government/subsidy-management'
+      fullPath: '/state/state-government/subsidy-management'
+      preLoaderRoute: typeof StateStateGovernmentSubsidyManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/state-startup-mission': {
+      id: '/state/state-government/state-startup-mission'
+      path: '/state/state-government/state-startup-mission'
+      fullPath: '/state/state-government/state-startup-mission'
+      preLoaderRoute: typeof StateStateGovernmentStateStartupMissionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/state-psus': {
+      id: '/state/state-government/state-psus'
+      path: '/state/state-government/state-psus'
+      fullPath: '/state/state-government/state-psus'
+      preLoaderRoute: typeof StateStateGovernmentStatePsusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/state-procurement': {
+      id: '/state/state-government/state-procurement'
+      path: '/state/state-government/state-procurement'
+      fullPath: '/state/state-government/state-procurement'
+      preLoaderRoute: typeof StateStateGovernmentStateProcurementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/state-master-register': {
+      id: '/state/state-government/state-master-register'
+      path: '/state/state-government/state-master-register'
+      fullPath: '/state/state-government/state-master-register'
+      preLoaderRoute: typeof StateStateGovernmentStateMasterRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/state-government-workflow-automation': {
+      id: '/state/state-government/state-government-workflow-automation'
+      path: '/state/state-government/state-government-workflow-automation'
+      fullPath: '/state/state-government/state-government-workflow-automation'
+      preLoaderRoute: typeof StateStateGovernmentStateGovernmentWorkflowAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/state-financial-institutions': {
+      id: '/state/state-government/state-financial-institutions'
+      path: '/state/state-government/state-financial-institutions'
+      fullPath: '/state/state-government/state-financial-institutions'
+      preLoaderRoute: typeof StateStateGovernmentStateFinancialInstitutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/skill-development': {
+      id: '/state/state-government/skill-development'
+      path: '/state/state-government/skill-development'
+      fullPath: '/state/state-government/skill-development'
+      preLoaderRoute: typeof StateStateGovernmentSkillDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/single-window-clearance': {
+      id: '/state/state-government/single-window-clearance'
+      path: '/state/state-government/single-window-clearance'
+      fullPath: '/state/state-government/single-window-clearance'
+      preLoaderRoute: typeof StateStateGovernmentSingleWindowClearanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/secretariat': {
+      id: '/state/state-government/secretariat'
+      path: '/state/state-government/secretariat'
+      fullPath: '/state/state-government/secretariat'
+      preLoaderRoute: typeof StateStateGovernmentSecretariatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/scheme-discovery': {
+      id: '/state/state-government/scheme-discovery'
+      path: '/state/state-government/scheme-discovery'
+      fullPath: '/state/state-government/scheme-discovery'
+      preLoaderRoute: typeof StateStateGovernmentSchemeDiscoveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/rti-management': {
+      id: '/state/state-government/rti-management'
+      path: '/state/state-government/rti-management'
+      fullPath: '/state/state-government/rti-management'
+      preLoaderRoute: typeof StateStateGovernmentRtiManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/reporting-returns': {
+      id: '/state/state-government/reporting-returns'
+      path: '/state/state-government/reporting-returns'
+      fullPath: '/state/state-government/reporting-returns'
+      preLoaderRoute: typeof StateStateGovernmentReportingReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/renewal-management': {
+      id: '/state/state-government/renewal-management'
+      path: '/state/state-government/renewal-management'
+      fullPath: '/state/state-government/renewal-management'
+      preLoaderRoute: typeof StateStateGovernmentRenewalManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/registration-management': {
+      id: '/state/state-government/registration-management'
+      path: '/state/state-government/registration-management'
+      fullPath: '/state/state-government/registration-management'
+      preLoaderRoute: typeof StateStateGovernmentRegistrationManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/regional-offices': {
+      id: '/state/state-government/regional-offices'
+      path: '/state/state-government/regional-offices'
+      fullPath: '/state/state-government/regional-offices'
+      preLoaderRoute: typeof StateStateGovernmentRegionalOfficesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/public-grievances': {
+      id: '/state/state-government/public-grievances'
+      path: '/state/state-government/public-grievances'
+      fullPath: '/state/state-government/public-grievances'
+      preLoaderRoute: typeof StateStateGovernmentPublicGrievancesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/policy-monitoring': {
+      id: '/state/state-government/policy-monitoring'
+      path: '/state/state-government/policy-monitoring'
+      fullPath: '/state/state-government/policy-monitoring'
+      preLoaderRoute: typeof StateStateGovernmentPolicyMonitoringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/permit-management': {
+      id: '/state/state-government/permit-management'
+      path: '/state/state-government/permit-management'
+      fullPath: '/state/state-government/permit-management'
+      preLoaderRoute: typeof StateStateGovernmentPermitManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/municipalities': {
+      id: '/state/state-government/municipalities'
+      path: '/state/state-government/municipalities'
+      fullPath: '/state/state-government/municipalities'
+      preLoaderRoute: typeof StateStateGovernmentMunicipalitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/municipal-corporations': {
+      id: '/state/state-government/municipal-corporations'
+      path: '/state/state-government/municipal-corporations'
+      fullPath: '/state/state-government/municipal-corporations'
+      preLoaderRoute: typeof StateStateGovernmentMunicipalCorporationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/missions': {
+      id: '/state/state-government/missions'
+      path: '/state/state-government/missions'
+      fullPath: '/state/state-government/missions'
+      preLoaderRoute: typeof StateStateGovernmentMissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/ministries': {
+      id: '/state/state-government/ministries'
+      path: '/state/state-government/ministries'
+      fullPath: '/state/state-government/ministries'
+      preLoaderRoute: typeof StateStateGovernmentMinistriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/meetings-visits': {
+      id: '/state/state-government/meetings-visits'
+      path: '/state/state-government/meetings-visits'
+      fullPath: '/state/state-government/meetings-visits'
+      preLoaderRoute: typeof StateStateGovernmentMeetingsVisitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/local-body-registrations': {
+      id: '/state/state-government/local-body-registrations'
+      path: '/state/state-government/local-body-registrations'
+      fullPath: '/state/state-government/local-body-registrations'
+      preLoaderRoute: typeof StateStateGovernmentLocalBodyRegistrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/local-bodies': {
+      id: '/state/state-government/local-bodies'
+      path: '/state/state-government/local-bodies'
+      fullPath: '/state/state-government/local-bodies'
+      preLoaderRoute: typeof StateStateGovernmentLocalBodiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/litigation-tracking': {
+      id: '/state/state-government/litigation-tracking'
+      path: '/state/state-government/litigation-tracking'
+      fullPath: '/state/state-government/litigation-tracking'
+      preLoaderRoute: typeof StateStateGovernmentLitigationTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/license-permit-management': {
+      id: '/state/state-government/license-permit-management'
+      path: '/state/state-government/license-permit-management'
+      fullPath: '/state/state-government/license-permit-management'
+      preLoaderRoute: typeof StateStateGovernmentLicensePermitManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/legal-notices': {
+      id: '/state/state-government/legal-notices'
+      path: '/state/state-government/legal-notices'
+      fullPath: '/state/state-government/legal-notices'
+      preLoaderRoute: typeof StateStateGovernmentLegalNoticesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/land-allotment': {
+      id: '/state/state-government/land-allotment'
+      path: '/state/state-government/land-allotment'
+      fullPath: '/state/state-government/land-allotment'
+      preLoaderRoute: typeof StateStateGovernmentLandAllotmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/investment-promotion-agencies': {
+      id: '/state/state-government/investment-promotion-agencies'
+      path: '/state/state-government/investment-promotion-agencies'
+      fullPath: '/state/state-government/investment-promotion-agencies'
+      preLoaderRoute: typeof StateStateGovernmentInvestmentPromotionAgenciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/inspection-management': {
+      id: '/state/state-government/inspection-management'
+      path: '/state/state-government/inspection-management'
+      fullPath: '/state/state-government/inspection-management'
+      preLoaderRoute: typeof StateStateGovernmentInspectionManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/industrial-promotion-agencies': {
+      id: '/state/state-government/industrial-promotion-agencies'
+      path: '/state/state-government/industrial-promotion-agencies'
+      fullPath: '/state/state-government/industrial-promotion-agencies'
+      preLoaderRoute: typeof StateStateGovernmentIndustrialPromotionAgenciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/grants-management': {
+      id: '/state/state-government/grants-management'
+      path: '/state/state-government/grants-management'
+      fullPath: '/state/state-government/grants-management'
+      preLoaderRoute: typeof StateStateGovernmentGrantsManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/government-correspondence': {
+      id: '/state/state-government/government-correspondence'
+      path: '/state/state-government/government-correspondence'
+      fullPath: '/state/state-government/government-correspondence'
+      preLoaderRoute: typeof StateStateGovernmentGovernmentCorrespondenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/gazette-notifications': {
+      id: '/state/state-government/gazette-notifications'
+      path: '/state/state-government/gazette-notifications'
+      fullPath: '/state/state-government/gazette-notifications'
+      preLoaderRoute: typeof StateStateGovernmentGazetteNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/fire-noc': {
+      id: '/state/state-government/fire-noc'
+      path: '/state/state-government/fire-noc'
+      fullPath: '/state/state-government/fire-noc'
+      preLoaderRoute: typeof StateStateGovernmentFireNocRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/factory-approval': {
+      id: '/state/state-government/factory-approval'
+      path: '/state/state-government/factory-approval'
+      fullPath: '/state/state-government/factory-approval'
+      preLoaderRoute: typeof StateStateGovernmentFactoryApprovalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/environmental-clearance': {
+      id: '/state/state-government/environmental-clearance'
+      path: '/state/state-government/environmental-clearance'
+      fullPath: '/state/state-government/environmental-clearance'
+      preLoaderRoute: typeof StateStateGovernmentEnvironmentalClearanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/electricity-service-connection': {
+      id: '/state/state-government/electricity-service-connection'
+      path: '/state/state-government/electricity-service-connection'
+      fullPath: '/state/state-government/electricity-service-connection'
+      preLoaderRoute: typeof StateStateGovernmentElectricityServiceConnectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/e-tender-management': {
+      id: '/state/state-government/e-tender-management'
+      path: '/state/state-government/e-tender-management'
+      fullPath: '/state/state-government/e-tender-management'
+      preLoaderRoute: typeof StateStateGovernmentETenderManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/document-repository': {
+      id: '/state/state-government/document-repository'
+      path: '/state/state-government/document-repository'
+      fullPath: '/state/state-government/document-repository'
+      preLoaderRoute: typeof StateStateGovernmentDocumentRepositoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/district-offices': {
+      id: '/state/state-government/district-offices'
+      path: '/state/state-government/district-offices'
+      fullPath: '/state/state-government/district-offices'
+      preLoaderRoute: typeof StateStateGovernmentDistrictOfficesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/directorates': {
+      id: '/state/state-government/directorates'
+      path: '/state/state-government/directorates'
+      fullPath: '/state/state-government/directorates'
+      preLoaderRoute: typeof StateStateGovernmentDirectoratesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/development-authorities': {
+      id: '/state/state-government/development-authorities'
+      path: '/state/state-government/development-authorities'
+      fullPath: '/state/state-government/development-authorities'
+      preLoaderRoute: typeof StateStateGovernmentDevelopmentAuthoritiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/departments': {
+      id: '/state/state-government/departments'
+      path: '/state/state-government/departments'
+      fullPath: '/state/state-government/departments'
+      preLoaderRoute: typeof StateStateGovernmentDepartmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/dashboard-analytics': {
+      id: '/state/state-government/dashboard-analytics'
+      path: '/state/state-government/dashboard-analytics'
+      fullPath: '/state/state-government/dashboard-analytics'
+      preLoaderRoute: typeof StateStateGovernmentDashboardAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/councils': {
+      id: '/state/state-government/councils'
+      path: '/state/state-government/councils'
+      fullPath: '/state/state-government/councils'
+      preLoaderRoute: typeof StateStateGovernmentCouncilsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/corporations': {
+      id: '/state/state-government/corporations'
+      path: '/state/state-government/corporations'
+      fullPath: '/state/state-government/corporations'
+      preLoaderRoute: typeof StateStateGovernmentCorporationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/contact-directory': {
+      id: '/state/state-government/contact-directory'
+      path: '/state/state-government/contact-directory'
+      fullPath: '/state/state-government/contact-directory'
+      preLoaderRoute: typeof StateStateGovernmentContactDirectoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/committees': {
+      id: '/state/state-government/committees'
+      path: '/state/state-government/committees'
+      fullPath: '/state/state-government/committees'
+      preLoaderRoute: typeof StateStateGovernmentCommitteesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/commissions': {
+      id: '/state/state-government/commissions'
+      path: '/state/state-government/commissions'
+      fullPath: '/state/state-government/commissions'
+      preLoaderRoute: typeof StateStateGovernmentCommissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/commissionerates': {
+      id: '/state/state-government/commissionerates'
+      path: '/state/state-government/commissionerates'
+      fullPath: '/state/state-government/commissionerates'
+      preLoaderRoute: typeof StateStateGovernmentCommissioneratesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/collectorates': {
+      id: '/state/state-government/collectorates'
+      path: '/state/state-government/collectorates'
+      fullPath: '/state/state-government/collectorates'
+      preLoaderRoute: typeof StateStateGovernmentCollectoratesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/building-approval': {
+      id: '/state/state-government/building-approval'
+      path: '/state/state-government/building-approval'
+      fullPath: '/state/state-government/building-approval'
+      preLoaderRoute: typeof StateStateGovernmentBuildingApprovalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/boards': {
+      id: '/state/state-government/boards'
+      path: '/state/state-government/boards'
+      fullPath: '/state/state-government/boards'
+      preLoaderRoute: typeof StateStateGovernmentBoardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/authorities': {
+      id: '/state/state-government/authorities'
+      path: '/state/state-government/authorities'
+      fullPath: '/state/state-government/authorities'
+      preLoaderRoute: typeof StateStateGovernmentAuthoritiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/audit-management': {
+      id: '/state/state-government/audit-management'
+      path: '/state/state-government/audit-management'
+      fullPath: '/state/state-government/audit-management'
+      preLoaderRoute: typeof StateStateGovernmentAuditManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/alerts-notifications': {
+      id: '/state/state-government/alerts-notifications'
+      path: '/state/state-government/alerts-notifications'
+      fullPath: '/state/state-government/alerts-notifications'
+      preLoaderRoute: typeof StateStateGovernmentAlertsNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/ai-assistant': {
+      id: '/state/state-government/ai-assistant'
+      path: '/state/state-government/ai-assistant'
+      fullPath: '/state/state-government/ai-assistant'
+      preLoaderRoute: typeof StateStateGovernmentAiAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/state/state-government/agencies': {
+      id: '/state/state-government/agencies'
+      path: '/state/state-government/agencies'
+      fullPath: '/state/state-government/agencies'
+      preLoaderRoute: typeof StateStateGovernmentAgenciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/training-partners': {
+      id: '/professionals/professional-firms/training-partners'
+      path: '/professionals/professional-firms/training-partners'
+      fullPath: '/professionals/professional-firms/training-partners'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsTrainingPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/technology-partners': {
+      id: '/professionals/professional-firms/technology-partners'
+      path: '/professionals/professional-firms/technology-partners'
+      fullPath: '/professionals/professional-firms/technology-partners'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsTechnologyPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/service-providers': {
+      id: '/professionals/professional-firms/service-providers'
+      path: '/professionals/professional-firms/service-providers'
+      fullPath: '/professionals/professional-firms/service-providers'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsServiceProvidersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/research-partners': {
+      id: '/professionals/professional-firms/research-partners'
+      path: '/professionals/professional-firms/research-partners'
+      fullPath: '/professionals/professional-firms/research-partners'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsResearchPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/reports': {
+      id: '/professionals/professional-firms/reports'
+      path: '/professionals/professional-firms/reports'
+      fullPath: '/professionals/professional-firms/reports'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/professional-firms': {
+      id: '/professionals/professional-firms/professional-firms'
+      path: '/professionals/professional-firms/professional-firms'
+      fullPath: '/professionals/professional-firms/professional-firms'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsProfessionalFirmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/overview': {
+      id: '/professionals/professional-firms/overview'
+      path: '/professionals/professional-firms/overview'
+      fullPath: '/professionals/professional-firms/overview'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/outsourcing-partners': {
+      id: '/professionals/professional-firms/outsourcing-partners'
+      path: '/professionals/professional-firms/outsourcing-partners'
+      fullPath: '/professionals/professional-firms/outsourcing-partners'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsOutsourcingPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/media-partners': {
+      id: '/professionals/professional-firms/media-partners'
+      path: '/professionals/professional-firms/media-partners'
+      fullPath: '/professionals/professional-firms/media-partners'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsMediaPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/market-research-partners': {
+      id: '/professionals/professional-firms/market-research-partners'
+      path: '/professionals/professional-firms/market-research-partners'
+      fullPath: '/professionals/professional-firms/market-research-partners'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsMarketResearchPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/financial-partners': {
+      id: '/professionals/professional-firms/financial-partners'
+      path: '/professionals/professional-firms/financial-partners'
+      fullPath: '/professionals/professional-firms/financial-partners'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsFinancialPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/consultant-firms': {
+      id: '/professionals/professional-firms/consultant-firms'
+      path: '/professionals/professional-firms/consultant-firms'
+      fullPath: '/professionals/professional-firms/consultant-firms'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsConsultantFirmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/certification-bodies': {
+      id: '/professionals/professional-firms/certification-bodies'
+      path: '/professionals/professional-firms/certification-bodies'
+      fullPath: '/professionals/professional-firms/certification-bodies'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsCertificationBodiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/agencies': {
+      id: '/professionals/professional-firms/agencies'
+      path: '/professionals/professional-firms/agencies'
+      fullPath: '/professionals/professional-firms/agencies'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsAgenciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionals/professional-firms/advisors-firms': {
+      id: '/professionals/professional-firms/advisors-firms'
+      path: '/professionals/professional-firms/advisors-firms'
+      fullPath: '/professionals/professional-firms/advisors-firms'
+      preLoaderRoute: typeof ProfessionalsProfessionalFirmsAdvisorsFirmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/operations/quality-management/inspection-management': {
+      id: '/operations/quality-management/inspection-management'
+      path: '/operations/quality-management/inspection-management'
+      fullPath: '/operations/quality-management/inspection-management'
+      preLoaderRoute: typeof OperationsQualityManagementInspectionManagementRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/manufacturing-development/robotics-integration/new': {
       id: '/manufacturing-development/robotics-integration/new'
@@ -8740,6 +11323,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ManagementAdministrationManagementApprovalMatrixManagementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/grc/license-permit-management/registration-renewal': {
+      id: '/grc/license-permit-management/registration-renewal'
+      path: '/grc/license-permit-management/registration-renewal'
+      fullPath: '/grc/license-permit-management/registration-renewal'
+      preLoaderRoute: typeof GrcLicensePermitManagementRegistrationRenewalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grc/internal-audit/audit-management': {
+      id: '/grc/internal-audit/audit-management'
+      path: '/grc/internal-audit/audit-management'
+      fullPath: '/grc/internal-audit/audit-management'
+      preLoaderRoute: typeof GrcInternalAuditAuditManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/development/research-innovation/reports': {
       id: '/development/research-innovation/reports'
       path: '/reports'
@@ -9159,6 +11756,391 @@ declare module '@tanstack/react-router' {
       fullPath: '/development/business-development/business-model-development'
       preLoaderRoute: typeof DevelopmentBusinessDevelopmentBusinessModelDevelopmentRouteImport
       parentRoute: typeof DevelopmentBusinessDevelopmentRoute
+    }
+    '/central/central-government/workflow-automation': {
+      id: '/central/central-government/workflow-automation'
+      path: '/central/central-government/workflow-automation'
+      fullPath: '/central/central-government/workflow-automation'
+      preLoaderRoute: typeof CentralCentralGovernmentWorkflowAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/timeline-tracker': {
+      id: '/central/central-government/timeline-tracker'
+      path: '/central/central-government/timeline-tracker'
+      fullPath: '/central/central-government/timeline-tracker'
+      preLoaderRoute: typeof CentralCentralGovernmentTimelineTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/tenders-procurement': {
+      id: '/central/central-government/tenders-procurement'
+      path: '/central/central-government/tenders-procurement'
+      fullPath: '/central/central-government/tenders-procurement'
+      preLoaderRoute: typeof CentralCentralGovernmentTendersProcurementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/statutory-bodies': {
+      id: '/central/central-government/statutory-bodies'
+      path: '/central/central-government/statutory-bodies'
+      fullPath: '/central/central-government/statutory-bodies'
+      preLoaderRoute: typeof CentralCentralGovernmentStatutoryBodiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/startup-ecosystem': {
+      id: '/central/central-government/startup-ecosystem'
+      path: '/central/central-government/startup-ecosystem'
+      fullPath: '/central/central-government/startup-ecosystem'
+      preLoaderRoute: typeof CentralCentralGovernmentStartupEcosystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/standards-certification-bodies': {
+      id: '/central/central-government/standards-certification-bodies'
+      path: '/central/central-government/standards-certification-bodies'
+      fullPath: '/central/central-government/standards-certification-bodies'
+      preLoaderRoute: typeof CentralCentralGovernmentStandardsCertificationBodiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/special-economic-zones': {
+      id: '/central/central-government/special-economic-zones'
+      path: '/central/central-government/special-economic-zones'
+      fullPath: '/central/central-government/special-economic-zones'
+      preLoaderRoute: typeof CentralCentralGovernmentSpecialEconomicZonesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/smart-cities-mission': {
+      id: '/central/central-government/smart-cities-mission'
+      path: '/central/central-government/smart-cities-mission'
+      fullPath: '/central/central-government/smart-cities-mission'
+      preLoaderRoute: typeof CentralCentralGovernmentSmartCitiesMissionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/skill-development': {
+      id: '/central/central-government/skill-development'
+      path: '/central/central-government/skill-development'
+      fullPath: '/central/central-government/skill-development'
+      preLoaderRoute: typeof CentralCentralGovernmentSkillDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/secretariat': {
+      id: '/central/central-government/secretariat'
+      path: '/central/central-government/secretariat'
+      fullPath: '/central/central-government/secretariat'
+      preLoaderRoute: typeof CentralCentralGovernmentSecretariatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/rti-management': {
+      id: '/central/central-government/rti-management'
+      path: '/central/central-government/rti-management'
+      fullPath: '/central/central-government/rti-management'
+      preLoaderRoute: typeof CentralCentralGovernmentRtiManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/reporting-returns': {
+      id: '/central/central-government/reporting-returns'
+      path: '/central/central-government/reporting-returns'
+      fullPath: '/central/central-government/reporting-returns'
+      preLoaderRoute: typeof CentralCentralGovernmentReportingReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/renewal-management': {
+      id: '/central/central-government/renewal-management'
+      path: '/central/central-government/renewal-management'
+      fullPath: '/central/central-government/renewal-management'
+      preLoaderRoute: typeof CentralCentralGovernmentRenewalManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/regulatory-authorities': {
+      id: '/central/central-government/regulatory-authorities'
+      path: '/central/central-government/regulatory-authorities'
+      fullPath: '/central/central-government/regulatory-authorities'
+      preLoaderRoute: typeof CentralCentralGovernmentRegulatoryAuthoritiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/registration-management': {
+      id: '/central/central-government/registration-management'
+      path: '/central/central-government/registration-management'
+      fullPath: '/central/central-government/registration-management'
+      preLoaderRoute: typeof CentralCentralGovernmentRegistrationManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/public-consultation': {
+      id: '/central/central-government/public-consultation'
+      path: '/central/central-government/public-consultation'
+      fullPath: '/central/central-government/public-consultation'
+      preLoaderRoute: typeof CentralCentralGovernmentPublicConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/psus': {
+      id: '/central/central-government/psus'
+      path: '/central/central-government/psus'
+      fullPath: '/central/central-government/psus'
+      preLoaderRoute: typeof CentralCentralGovernmentPsusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/policy-monitoring': {
+      id: '/central/central-government/policy-monitoring'
+      path: '/central/central-government/policy-monitoring'
+      fullPath: '/central/central-government/policy-monitoring'
+      preLoaderRoute: typeof CentralCentralGovernmentPolicyMonitoringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/permit-management': {
+      id: '/central/central-government/permit-management'
+      path: '/central/central-government/permit-management'
+      fullPath: '/central/central-government/permit-management'
+      preLoaderRoute: typeof CentralCentralGovernmentPermitManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/parliamentary-affairs': {
+      id: '/central/central-government/parliamentary-affairs'
+      path: '/central/central-government/parliamentary-affairs'
+      fullPath: '/central/central-government/parliamentary-affairs'
+      preLoaderRoute: typeof CentralCentralGovernmentParliamentaryAffairsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/msme-ecosystem': {
+      id: '/central/central-government/msme-ecosystem'
+      path: '/central/central-government/msme-ecosystem'
+      fullPath: '/central/central-government/msme-ecosystem'
+      preLoaderRoute: typeof CentralCentralGovernmentMsmeEcosystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/missions': {
+      id: '/central/central-government/missions'
+      path: '/central/central-government/missions'
+      fullPath: '/central/central-government/missions'
+      preLoaderRoute: typeof CentralCentralGovernmentMissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/ministries': {
+      id: '/central/central-government/ministries'
+      path: '/central/central-government/ministries'
+      fullPath: '/central/central-government/ministries'
+      preLoaderRoute: typeof CentralCentralGovernmentMinistriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/meeting-management': {
+      id: '/central/central-government/meeting-management'
+      path: '/central/central-government/meeting-management'
+      fullPath: '/central/central-government/meeting-management'
+      preLoaderRoute: typeof CentralCentralGovernmentMeetingManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/litigation-tracking': {
+      id: '/central/central-government/litigation-tracking'
+      path: '/central/central-government/litigation-tracking'
+      fullPath: '/central/central-government/litigation-tracking'
+      preLoaderRoute: typeof CentralCentralGovernmentLitigationTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/license-management': {
+      id: '/central/central-government/license-management'
+      path: '/central/central-government/license-management'
+      fullPath: '/central/central-government/license-management'
+      preLoaderRoute: typeof CentralCentralGovernmentLicenseManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/legal-notices': {
+      id: '/central/central-government/legal-notices'
+      path: '/central/central-government/legal-notices'
+      fullPath: '/central/central-government/legal-notices'
+      preLoaderRoute: typeof CentralCentralGovernmentLegalNoticesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/institutes': {
+      id: '/central/central-government/institutes'
+      path: '/central/central-government/institutes'
+      fullPath: '/central/central-government/institutes'
+      preLoaderRoute: typeof CentralCentralGovernmentInstitutesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/inspection-management': {
+      id: '/central/central-government/inspection-management'
+      path: '/central/central-government/inspection-management'
+      fullPath: '/central/central-government/inspection-management'
+      preLoaderRoute: typeof CentralCentralGovernmentInspectionManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/industrial-corridors': {
+      id: '/central/central-government/industrial-corridors'
+      path: '/central/central-government/industrial-corridors'
+      fullPath: '/central/central-government/industrial-corridors'
+      preLoaderRoute: typeof CentralCentralGovernmentIndustrialCorridorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/incentive-schemes': {
+      id: '/central/central-government/incentive-schemes'
+      path: '/central/central-government/incentive-schemes'
+      fullPath: '/central/central-government/incentive-schemes'
+      preLoaderRoute: typeof CentralCentralGovernmentIncentiveSchemesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/grants-subsidies': {
+      id: '/central/central-government/grants-subsidies'
+      path: '/central/central-government/grants-subsidies'
+      fullPath: '/central/central-government/grants-subsidies'
+      preLoaderRoute: typeof CentralCentralGovernmentGrantsSubsidiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/government-correspondence': {
+      id: '/central/central-government/government-correspondence'
+      path: '/central/central-government/government-correspondence'
+      fullPath: '/central/central-government/government-correspondence'
+      preLoaderRoute: typeof CentralCentralGovernmentGovernmentCorrespondenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/gazette-notifications': {
+      id: '/central/central-government/gazette-notifications'
+      path: '/central/central-government/gazette-notifications'
+      fullPath: '/central/central-government/gazette-notifications'
+      preLoaderRoute: typeof CentralCentralGovernmentGazetteNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/financial-institutions': {
+      id: '/central/central-government/financial-institutions'
+      path: '/central/central-government/financial-institutions'
+      fullPath: '/central/central-government/financial-institutions'
+      preLoaderRoute: typeof CentralCentralGovernmentFinancialInstitutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/export-promotion-councils': {
+      id: '/central/central-government/export-promotion-councils'
+      path: '/central/central-government/export-promotion-councils'
+      fullPath: '/central/central-government/export-promotion-councils'
+      preLoaderRoute: typeof CentralCentralGovernmentExportPromotionCouncilsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/document-repository': {
+      id: '/central/central-government/document-repository'
+      path: '/central/central-government/document-repository'
+      fullPath: '/central/central-government/document-repository'
+      preLoaderRoute: typeof CentralCentralGovernmentDocumentRepositoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/directorates': {
+      id: '/central/central-government/directorates'
+      path: '/central/central-government/directorates'
+      fullPath: '/central/central-government/directorates'
+      preLoaderRoute: typeof CentralCentralGovernmentDirectoratesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/digital-government-services': {
+      id: '/central/central-government/digital-government-services'
+      path: '/central/central-government/digital-government-services'
+      fullPath: '/central/central-government/digital-government-services'
+      preLoaderRoute: typeof CentralCentralGovernmentDigitalGovernmentServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/development-corporations': {
+      id: '/central/central-government/development-corporations'
+      path: '/central/central-government/development-corporations'
+      fullPath: '/central/central-government/development-corporations'
+      preLoaderRoute: typeof CentralCentralGovernmentDevelopmentCorporationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/departments': {
+      id: '/central/central-government/departments'
+      path: '/central/central-government/departments'
+      fullPath: '/central/central-government/departments'
+      preLoaderRoute: typeof CentralCentralGovernmentDepartmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/dashboard-analytics': {
+      id: '/central/central-government/dashboard-analytics'
+      path: '/central/central-government/dashboard-analytics'
+      fullPath: '/central/central-government/dashboard-analytics'
+      preLoaderRoute: typeof CentralCentralGovernmentDashboardAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/councils': {
+      id: '/central/central-government/councils'
+      path: '/central/central-government/councils'
+      fullPath: '/central/central-government/councils'
+      preLoaderRoute: typeof CentralCentralGovernmentCouncilsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/contact-directory': {
+      id: '/central/central-government/contact-directory'
+      path: '/central/central-government/contact-directory'
+      fullPath: '/central/central-government/contact-directory'
+      preLoaderRoute: typeof CentralCentralGovernmentContactDirectoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/compliance-monitoring': {
+      id: '/central/central-government/compliance-monitoring'
+      path: '/central/central-government/compliance-monitoring'
+      fullPath: '/central/central-government/compliance-monitoring'
+      preLoaderRoute: typeof CentralCentralGovernmentComplianceMonitoringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/commissions': {
+      id: '/central/central-government/commissions'
+      path: '/central/central-government/commissions'
+      fullPath: '/central/central-government/commissions'
+      preLoaderRoute: typeof CentralCentralGovernmentCommissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/bureaus': {
+      id: '/central/central-government/bureaus'
+      path: '/central/central-government/bureaus'
+      fullPath: '/central/central-government/bureaus'
+      preLoaderRoute: typeof CentralCentralGovernmentBureausRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/boards': {
+      id: '/central/central-government/boards'
+      path: '/central/central-government/boards'
+      fullPath: '/central/central-government/boards'
+      preLoaderRoute: typeof CentralCentralGovernmentBoardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/autonomous-bodies': {
+      id: '/central/central-government/autonomous-bodies'
+      path: '/central/central-government/autonomous-bodies'
+      fullPath: '/central/central-government/autonomous-bodies'
+      preLoaderRoute: typeof CentralCentralGovernmentAutonomousBodiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/audit-management': {
+      id: '/central/central-government/audit-management'
+      path: '/central/central-government/audit-management'
+      fullPath: '/central/central-government/audit-management'
+      preLoaderRoute: typeof CentralCentralGovernmentAuditManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/attached-offices': {
+      id: '/central/central-government/attached-offices'
+      path: '/central/central-government/attached-offices'
+      fullPath: '/central/central-government/attached-offices'
+      preLoaderRoute: typeof CentralCentralGovernmentAttachedOfficesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/approval-management': {
+      id: '/central/central-government/approval-management'
+      path: '/central/central-government/approval-management'
+      fullPath: '/central/central-government/approval-management'
+      preLoaderRoute: typeof CentralCentralGovernmentApprovalManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/alerts-notifications': {
+      id: '/central/central-government/alerts-notifications'
+      path: '/central/central-government/alerts-notifications'
+      fullPath: '/central/central-government/alerts-notifications'
+      preLoaderRoute: typeof CentralCentralGovernmentAlertsNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/ai-assistant': {
+      id: '/central/central-government/ai-assistant'
+      path: '/central/central-government/ai-assistant'
+      fullPath: '/central/central-government/ai-assistant'
+      preLoaderRoute: typeof CentralCentralGovernmentAiAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/central/central-government/agencies': {
+      id: '/central/central-government/agencies'
+      path: '/central/central-government/agencies'
+      fullPath: '/central/central-government/agencies'
+      preLoaderRoute: typeof CentralCentralGovernmentAgenciesRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/administration/home/users': {
       id: '/administration/home/users'
@@ -10988,6 +13970,113 @@ const rootRouteChildren: RootRouteChildren = {
   AdministrationHomeOverviewRoute: AdministrationHomeOverviewRoute,
   AdministrationHomeRolesRoute: AdministrationHomeRolesRoute,
   AdministrationHomeUsersRoute: AdministrationHomeUsersRoute,
+  CentralCentralGovernmentAgenciesRoute: CentralCentralGovernmentAgenciesRoute,
+  CentralCentralGovernmentAiAssistantRoute:
+    CentralCentralGovernmentAiAssistantRoute,
+  CentralCentralGovernmentAlertsNotificationsRoute:
+    CentralCentralGovernmentAlertsNotificationsRoute,
+  CentralCentralGovernmentApprovalManagementRoute:
+    CentralCentralGovernmentApprovalManagementRoute,
+  CentralCentralGovernmentAttachedOfficesRoute:
+    CentralCentralGovernmentAttachedOfficesRoute,
+  CentralCentralGovernmentAuditManagementRoute:
+    CentralCentralGovernmentAuditManagementRoute,
+  CentralCentralGovernmentAutonomousBodiesRoute:
+    CentralCentralGovernmentAutonomousBodiesRoute,
+  CentralCentralGovernmentBoardsRoute: CentralCentralGovernmentBoardsRoute,
+  CentralCentralGovernmentBureausRoute: CentralCentralGovernmentBureausRoute,
+  CentralCentralGovernmentCommissionsRoute:
+    CentralCentralGovernmentCommissionsRoute,
+  CentralCentralGovernmentComplianceMonitoringRoute:
+    CentralCentralGovernmentComplianceMonitoringRoute,
+  CentralCentralGovernmentContactDirectoryRoute:
+    CentralCentralGovernmentContactDirectoryRoute,
+  CentralCentralGovernmentCouncilsRoute: CentralCentralGovernmentCouncilsRoute,
+  CentralCentralGovernmentDashboardAnalyticsRoute:
+    CentralCentralGovernmentDashboardAnalyticsRoute,
+  CentralCentralGovernmentDepartmentsRoute:
+    CentralCentralGovernmentDepartmentsRoute,
+  CentralCentralGovernmentDevelopmentCorporationsRoute:
+    CentralCentralGovernmentDevelopmentCorporationsRoute,
+  CentralCentralGovernmentDigitalGovernmentServicesRoute:
+    CentralCentralGovernmentDigitalGovernmentServicesRoute,
+  CentralCentralGovernmentDirectoratesRoute:
+    CentralCentralGovernmentDirectoratesRoute,
+  CentralCentralGovernmentDocumentRepositoryRoute:
+    CentralCentralGovernmentDocumentRepositoryRoute,
+  CentralCentralGovernmentExportPromotionCouncilsRoute:
+    CentralCentralGovernmentExportPromotionCouncilsRoute,
+  CentralCentralGovernmentFinancialInstitutionsRoute:
+    CentralCentralGovernmentFinancialInstitutionsRoute,
+  CentralCentralGovernmentGazetteNotificationsRoute:
+    CentralCentralGovernmentGazetteNotificationsRoute,
+  CentralCentralGovernmentGovernmentCorrespondenceRoute:
+    CentralCentralGovernmentGovernmentCorrespondenceRoute,
+  CentralCentralGovernmentGrantsSubsidiesRoute:
+    CentralCentralGovernmentGrantsSubsidiesRoute,
+  CentralCentralGovernmentIncentiveSchemesRoute:
+    CentralCentralGovernmentIncentiveSchemesRoute,
+  CentralCentralGovernmentIndustrialCorridorsRoute:
+    CentralCentralGovernmentIndustrialCorridorsRoute,
+  CentralCentralGovernmentInspectionManagementRoute:
+    CentralCentralGovernmentInspectionManagementRoute,
+  CentralCentralGovernmentInstitutesRoute:
+    CentralCentralGovernmentInstitutesRoute,
+  CentralCentralGovernmentLegalNoticesRoute:
+    CentralCentralGovernmentLegalNoticesRoute,
+  CentralCentralGovernmentLicenseManagementRoute:
+    CentralCentralGovernmentLicenseManagementRoute,
+  CentralCentralGovernmentLitigationTrackingRoute:
+    CentralCentralGovernmentLitigationTrackingRoute,
+  CentralCentralGovernmentMeetingManagementRoute:
+    CentralCentralGovernmentMeetingManagementRoute,
+  CentralCentralGovernmentMinistriesRoute:
+    CentralCentralGovernmentMinistriesRoute,
+  CentralCentralGovernmentMissionsRoute: CentralCentralGovernmentMissionsRoute,
+  CentralCentralGovernmentMsmeEcosystemRoute:
+    CentralCentralGovernmentMsmeEcosystemRoute,
+  CentralCentralGovernmentParliamentaryAffairsRoute:
+    CentralCentralGovernmentParliamentaryAffairsRoute,
+  CentralCentralGovernmentPermitManagementRoute:
+    CentralCentralGovernmentPermitManagementRoute,
+  CentralCentralGovernmentPolicyMonitoringRoute:
+    CentralCentralGovernmentPolicyMonitoringRoute,
+  CentralCentralGovernmentPsusRoute: CentralCentralGovernmentPsusRoute,
+  CentralCentralGovernmentPublicConsultationRoute:
+    CentralCentralGovernmentPublicConsultationRoute,
+  CentralCentralGovernmentRegistrationManagementRoute:
+    CentralCentralGovernmentRegistrationManagementRoute,
+  CentralCentralGovernmentRegulatoryAuthoritiesRoute:
+    CentralCentralGovernmentRegulatoryAuthoritiesRoute,
+  CentralCentralGovernmentRenewalManagementRoute:
+    CentralCentralGovernmentRenewalManagementRoute,
+  CentralCentralGovernmentReportingReturnsRoute:
+    CentralCentralGovernmentReportingReturnsRoute,
+  CentralCentralGovernmentRtiManagementRoute:
+    CentralCentralGovernmentRtiManagementRoute,
+  CentralCentralGovernmentSecretariatRoute:
+    CentralCentralGovernmentSecretariatRoute,
+  CentralCentralGovernmentSkillDevelopmentRoute:
+    CentralCentralGovernmentSkillDevelopmentRoute,
+  CentralCentralGovernmentSmartCitiesMissionRoute:
+    CentralCentralGovernmentSmartCitiesMissionRoute,
+  CentralCentralGovernmentSpecialEconomicZonesRoute:
+    CentralCentralGovernmentSpecialEconomicZonesRoute,
+  CentralCentralGovernmentStandardsCertificationBodiesRoute:
+    CentralCentralGovernmentStandardsCertificationBodiesRoute,
+  CentralCentralGovernmentStartupEcosystemRoute:
+    CentralCentralGovernmentStartupEcosystemRoute,
+  CentralCentralGovernmentStatutoryBodiesRoute:
+    CentralCentralGovernmentStatutoryBodiesRoute,
+  CentralCentralGovernmentTendersProcurementRoute:
+    CentralCentralGovernmentTendersProcurementRoute,
+  CentralCentralGovernmentTimelineTrackerRoute:
+    CentralCentralGovernmentTimelineTrackerRoute,
+  CentralCentralGovernmentWorkflowAutomationRoute:
+    CentralCentralGovernmentWorkflowAutomationRoute,
+  GrcInternalAuditAuditManagementRoute: GrcInternalAuditAuditManagementRoute,
+  GrcLicensePermitManagementRegistrationRenewalRoute:
+    GrcLicensePermitManagementRegistrationRenewalRoute,
   ManagementAdministrationManagementApprovalMatrixManagementRoute:
     ManagementAdministrationManagementApprovalMatrixManagementRoute,
   ManagementAdministrationManagementAuditManagementRoute:
@@ -11463,6 +14552,153 @@ const rootRouteChildren: RootRouteChildren = {
     ManufacturingDevelopmentRoboticsIntegrationIdRoute,
   ManufacturingDevelopmentRoboticsIntegrationNewRoute:
     ManufacturingDevelopmentRoboticsIntegrationNewRoute,
+  OperationsQualityManagementInspectionManagementRoute:
+    OperationsQualityManagementInspectionManagementRoute,
+  ProfessionalsProfessionalFirmsAdvisorsFirmsRoute:
+    ProfessionalsProfessionalFirmsAdvisorsFirmsRoute,
+  ProfessionalsProfessionalFirmsAgenciesRoute:
+    ProfessionalsProfessionalFirmsAgenciesRoute,
+  ProfessionalsProfessionalFirmsCertificationBodiesRoute:
+    ProfessionalsProfessionalFirmsCertificationBodiesRoute,
+  ProfessionalsProfessionalFirmsConsultantFirmsRoute:
+    ProfessionalsProfessionalFirmsConsultantFirmsRoute,
+  ProfessionalsProfessionalFirmsFinancialPartnersRoute:
+    ProfessionalsProfessionalFirmsFinancialPartnersRoute,
+  ProfessionalsProfessionalFirmsMarketResearchPartnersRoute:
+    ProfessionalsProfessionalFirmsMarketResearchPartnersRoute,
+  ProfessionalsProfessionalFirmsMediaPartnersRoute:
+    ProfessionalsProfessionalFirmsMediaPartnersRoute,
+  ProfessionalsProfessionalFirmsOutsourcingPartnersRoute:
+    ProfessionalsProfessionalFirmsOutsourcingPartnersRoute,
+  ProfessionalsProfessionalFirmsOverviewRoute:
+    ProfessionalsProfessionalFirmsOverviewRoute,
+  ProfessionalsProfessionalFirmsProfessionalFirmsRoute:
+    ProfessionalsProfessionalFirmsProfessionalFirmsRoute,
+  ProfessionalsProfessionalFirmsReportsRoute:
+    ProfessionalsProfessionalFirmsReportsRoute,
+  ProfessionalsProfessionalFirmsResearchPartnersRoute:
+    ProfessionalsProfessionalFirmsResearchPartnersRoute,
+  ProfessionalsProfessionalFirmsServiceProvidersRoute:
+    ProfessionalsProfessionalFirmsServiceProvidersRoute,
+  ProfessionalsProfessionalFirmsTechnologyPartnersRoute:
+    ProfessionalsProfessionalFirmsTechnologyPartnersRoute,
+  ProfessionalsProfessionalFirmsTrainingPartnersRoute:
+    ProfessionalsProfessionalFirmsTrainingPartnersRoute,
+  StateStateGovernmentAgenciesRoute: StateStateGovernmentAgenciesRoute,
+  StateStateGovernmentAiAssistantRoute: StateStateGovernmentAiAssistantRoute,
+  StateStateGovernmentAlertsNotificationsRoute:
+    StateStateGovernmentAlertsNotificationsRoute,
+  StateStateGovernmentAuditManagementRoute:
+    StateStateGovernmentAuditManagementRoute,
+  StateStateGovernmentAuthoritiesRoute: StateStateGovernmentAuthoritiesRoute,
+  StateStateGovernmentBoardsRoute: StateStateGovernmentBoardsRoute,
+  StateStateGovernmentBuildingApprovalRoute:
+    StateStateGovernmentBuildingApprovalRoute,
+  StateStateGovernmentCollectoratesRoute:
+    StateStateGovernmentCollectoratesRoute,
+  StateStateGovernmentCommissioneratesRoute:
+    StateStateGovernmentCommissioneratesRoute,
+  StateStateGovernmentCommissionsRoute: StateStateGovernmentCommissionsRoute,
+  StateStateGovernmentCommitteesRoute: StateStateGovernmentCommitteesRoute,
+  StateStateGovernmentContactDirectoryRoute:
+    StateStateGovernmentContactDirectoryRoute,
+  StateStateGovernmentCorporationsRoute: StateStateGovernmentCorporationsRoute,
+  StateStateGovernmentCouncilsRoute: StateStateGovernmentCouncilsRoute,
+  StateStateGovernmentDashboardAnalyticsRoute:
+    StateStateGovernmentDashboardAnalyticsRoute,
+  StateStateGovernmentDepartmentsRoute: StateStateGovernmentDepartmentsRoute,
+  StateStateGovernmentDevelopmentAuthoritiesRoute:
+    StateStateGovernmentDevelopmentAuthoritiesRoute,
+  StateStateGovernmentDirectoratesRoute: StateStateGovernmentDirectoratesRoute,
+  StateStateGovernmentDistrictOfficesRoute:
+    StateStateGovernmentDistrictOfficesRoute,
+  StateStateGovernmentDocumentRepositoryRoute:
+    StateStateGovernmentDocumentRepositoryRoute,
+  StateStateGovernmentETenderManagementRoute:
+    StateStateGovernmentETenderManagementRoute,
+  StateStateGovernmentElectricityServiceConnectionRoute:
+    StateStateGovernmentElectricityServiceConnectionRoute,
+  StateStateGovernmentEnvironmentalClearanceRoute:
+    StateStateGovernmentEnvironmentalClearanceRoute,
+  StateStateGovernmentFactoryApprovalRoute:
+    StateStateGovernmentFactoryApprovalRoute,
+  StateStateGovernmentFireNocRoute: StateStateGovernmentFireNocRoute,
+  StateStateGovernmentGazetteNotificationsRoute:
+    StateStateGovernmentGazetteNotificationsRoute,
+  StateStateGovernmentGovernmentCorrespondenceRoute:
+    StateStateGovernmentGovernmentCorrespondenceRoute,
+  StateStateGovernmentGrantsManagementRoute:
+    StateStateGovernmentGrantsManagementRoute,
+  StateStateGovernmentIndustrialPromotionAgenciesRoute:
+    StateStateGovernmentIndustrialPromotionAgenciesRoute,
+  StateStateGovernmentInspectionManagementRoute:
+    StateStateGovernmentInspectionManagementRoute,
+  StateStateGovernmentInvestmentPromotionAgenciesRoute:
+    StateStateGovernmentInvestmentPromotionAgenciesRoute,
+  StateStateGovernmentLandAllotmentRoute:
+    StateStateGovernmentLandAllotmentRoute,
+  StateStateGovernmentLegalNoticesRoute: StateStateGovernmentLegalNoticesRoute,
+  StateStateGovernmentLicensePermitManagementRoute:
+    StateStateGovernmentLicensePermitManagementRoute,
+  StateStateGovernmentLitigationTrackingRoute:
+    StateStateGovernmentLitigationTrackingRoute,
+  StateStateGovernmentLocalBodiesRoute: StateStateGovernmentLocalBodiesRoute,
+  StateStateGovernmentLocalBodyRegistrationsRoute:
+    StateStateGovernmentLocalBodyRegistrationsRoute,
+  StateStateGovernmentMeetingsVisitsRoute:
+    StateStateGovernmentMeetingsVisitsRoute,
+  StateStateGovernmentMinistriesRoute: StateStateGovernmentMinistriesRoute,
+  StateStateGovernmentMissionsRoute: StateStateGovernmentMissionsRoute,
+  StateStateGovernmentMunicipalCorporationsRoute:
+    StateStateGovernmentMunicipalCorporationsRoute,
+  StateStateGovernmentMunicipalitiesRoute:
+    StateStateGovernmentMunicipalitiesRoute,
+  StateStateGovernmentPermitManagementRoute:
+    StateStateGovernmentPermitManagementRoute,
+  StateStateGovernmentPolicyMonitoringRoute:
+    StateStateGovernmentPolicyMonitoringRoute,
+  StateStateGovernmentPublicGrievancesRoute:
+    StateStateGovernmentPublicGrievancesRoute,
+  StateStateGovernmentRegionalOfficesRoute:
+    StateStateGovernmentRegionalOfficesRoute,
+  StateStateGovernmentRegistrationManagementRoute:
+    StateStateGovernmentRegistrationManagementRoute,
+  StateStateGovernmentRenewalManagementRoute:
+    StateStateGovernmentRenewalManagementRoute,
+  StateStateGovernmentReportingReturnsRoute:
+    StateStateGovernmentReportingReturnsRoute,
+  StateStateGovernmentRtiManagementRoute:
+    StateStateGovernmentRtiManagementRoute,
+  StateStateGovernmentSchemeDiscoveryRoute:
+    StateStateGovernmentSchemeDiscoveryRoute,
+  StateStateGovernmentSecretariatRoute: StateStateGovernmentSecretariatRoute,
+  StateStateGovernmentSingleWindowClearanceRoute:
+    StateStateGovernmentSingleWindowClearanceRoute,
+  StateStateGovernmentSkillDevelopmentRoute:
+    StateStateGovernmentSkillDevelopmentRoute,
+  StateStateGovernmentStateFinancialInstitutionsRoute:
+    StateStateGovernmentStateFinancialInstitutionsRoute,
+  StateStateGovernmentStateGovernmentWorkflowAutomationRoute:
+    StateStateGovernmentStateGovernmentWorkflowAutomationRoute,
+  StateStateGovernmentStateMasterRegisterRoute:
+    StateStateGovernmentStateMasterRegisterRoute,
+  StateStateGovernmentStateProcurementRoute:
+    StateStateGovernmentStateProcurementRoute,
+  StateStateGovernmentStatePsusRoute: StateStateGovernmentStatePsusRoute,
+  StateStateGovernmentStateStartupMissionRoute:
+    StateStateGovernmentStateStartupMissionRoute,
+  StateStateGovernmentSubsidyManagementRoute:
+    StateStateGovernmentSubsidyManagementRoute,
+  StateStateGovernmentTalukOfficesRoute: StateStateGovernmentTalukOfficesRoute,
+  StateStateGovernmentTimelineTrackerRoute:
+    StateStateGovernmentTimelineTrackerRoute,
+  StateStateGovernmentTownPanchayatsRoute:
+    StateStateGovernmentTownPanchayatsRoute,
+  StateStateGovernmentVillagePanchayatsRoute:
+    StateStateGovernmentVillagePanchayatsRoute,
+  StateStateGovernmentWaterSupplySewerageConnectionRoute:
+    StateStateGovernmentWaterSupplySewerageConnectionRoute,
+  CentralCentralGovernmentIndexRoute: CentralCentralGovernmentIndexRoute,
   ManagementBusinessIntelligenceIndexRoute:
     ManagementBusinessIntelligenceIndexRoute,
   ManagementCommunicationManagementIndexRoute:
@@ -11486,6 +14722,9 @@ const rootRouteChildren: RootRouteChildren = {
     ManufacturingDevelopmentPilotProductionIndexRoute,
   ManufacturingDevelopmentRoboticsIntegrationIndexRoute:
     ManufacturingDevelopmentRoboticsIntegrationIndexRoute,
+  ProfessionalsProfessionalFirmsIndexRoute:
+    ProfessionalsProfessionalFirmsIndexRoute,
+  StateStateGovernmentIndexRoute: StateStateGovernmentIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

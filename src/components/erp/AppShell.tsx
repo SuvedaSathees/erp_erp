@@ -72,6 +72,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { openAssistant } from "@/lib/assistant";
+import { refreshPageData } from "@/lib/pageActions";
 import { company } from "@/lib/companyConfig";
 import { useGlobalFilters } from "@/hooks/useGlobalFilters";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -2022,6 +2023,7 @@ function Topbar({
           )}
           <button
             className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm hover:bg-muted/50 cursor-pointer"
+            onClick={() => void refreshPageData()}
             aria-label="Refresh"
           >
             <RefreshCw className="h-4 w-4" />

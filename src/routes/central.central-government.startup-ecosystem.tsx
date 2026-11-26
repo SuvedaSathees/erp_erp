@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/startup-ecosystem")({
   head: () => ({
@@ -200,7 +201,7 @@ export function StartupEcosystemPage() {
   };
 
   const handleSave = () => {
-    toast.success("Startup ecosystem master record saved successfully!");
+    void savePageState("Save startup ecosystem master record");
   };
 
   const filteredPrograms = SAMPLE_PROGRAMS.filter(

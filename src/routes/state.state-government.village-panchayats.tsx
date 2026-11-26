@@ -148,7 +148,10 @@ function VillagePanchayatsPage() {
   const validationCount = Object.values(validationChecked).filter(Boolean).length;
 
   const handleAddNote = () => {
-    if (!newNoteText.trim()) return;
+    if (!newNoteText.trim()) {
+      toast.error("Type a note first.");
+      return;
+    }
     const today = new Date().toISOString().split("T")[0];
     const newEntry = {
       id: `note-${Date.now()}`,
@@ -944,10 +947,10 @@ function VillagePanchayatsPage() {
                 <div>
                   <strong>Suggested next module:</strong>{" "}
                   <Link
-                    to="/state/state-government/panchayat-unions"
+                    to="/state/state-government/local-bodies"
                     className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                   >
-                    Government Affairs → State Government → Panchayat Unions / Block Panchayats
+                    Government Affairs → State Government → Local Bodies
                     <ArrowRight className="h-3 w-3" />
                   </Link>{" "}
                   — maintain block-level local government records, parent–village panchayat relationships, rural development schemes, infrastructure coordination, and follow-up activities.

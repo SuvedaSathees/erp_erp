@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/policy-monitoring")({
   head: () => ({
@@ -197,7 +198,7 @@ export function PolicyMonitoringPage() {
   };
 
   const handleSave = () => {
-    toast.success("Policy assessment record saved successfully!");
+    void savePageState("Save policy assessment record");
   };
 
   const filteredPolicies = SAMPLE_POLICIES.filter(

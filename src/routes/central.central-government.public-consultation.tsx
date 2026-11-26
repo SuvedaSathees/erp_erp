@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/public-consultation")({
   head: () => ({
@@ -188,7 +189,7 @@ export function PublicConsultationPage() {
   };
 
   const handleSave = () => {
-    toast.success("Consultation response saved successfully!");
+    void savePageState("Save consultation response");
   };
 
   const filteredConsultations = SAMPLE_CONSULTATIONS.filter(

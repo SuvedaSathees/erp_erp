@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/operations/quality-management/inspection-management")({
   head: () => ({
@@ -200,7 +201,7 @@ export function InspectionManagementPage() {
   };
 
   const handleLogActivity = () => {
-    toast.success("Activity logged in quality inspection log.");
+    void savePageState("Log activity", { message: "Activity logged in quality inspection log." });
   };
 
   const qty = Number(formData.quantityToInspect) || 0;

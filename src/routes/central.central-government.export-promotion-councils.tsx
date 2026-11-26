@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/export-promotion-councils")({
   head: () => ({
@@ -205,7 +206,7 @@ export function ExportPromotionCouncilsPage() {
   };
 
   const handleSave = () => {
-    toast.success("Export Promotion Council master record saved successfully!");
+    void savePageState("Save export Promotion Council master record");
   };
 
   const filteredEpcs = SAMPLE_EPCS.filter(

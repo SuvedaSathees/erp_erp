@@ -151,7 +151,10 @@ function DevelopmentAuthoritiesPage() {
   const validationCount = Object.values(validationChecked).filter(Boolean).length;
 
   const handleAddNote = () => {
-    if (!newNoteText.trim()) return;
+    if (!newNoteText.trim()) {
+      toast.error("Type a note first.");
+      return;
+    }
     const today = new Date().toISOString().split("T")[0];
     const newEntry = {
       id: `note-${Date.now()}`,
@@ -1000,10 +1003,10 @@ function DevelopmentAuthoritiesPage() {
                 <div>
                   <strong>Suggested next module:</strong>{" "}
                   <Link
-                    to="/state/state-government/town-country-planning"
+                    to="/state/state-government/building-approval"
                     className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                   >
-                    Government Affairs → State Government → Town & Country Planning Offices
+                    Government Affairs → State Government → Building Approval
                     <ArrowRight className="h-3 w-3" />
                   </Link>{" "}
                   — maintain planning office directories, notified planning areas, master plan references, land-use enquiries, and development application coordination.

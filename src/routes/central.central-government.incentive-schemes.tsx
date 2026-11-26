@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/incentive-schemes")({
   head: () => ({
@@ -188,7 +189,7 @@ export function IncentiveSchemesPage() {
   };
 
   const handleSave = () => {
-    toast.success("Incentive scheme master record saved successfully!");
+    void savePageState("Save incentive scheme master record");
   };
 
   const filteredIncentives = SAMPLE_INCENTIVES.filter(

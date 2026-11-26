@@ -101,7 +101,10 @@ function SecretariatPage() {
   const validationCount = Object.values(validationChecked).filter(Boolean).length;
 
   const handleAddNote = () => {
-    if (!newNoteText.trim()) return;
+    if (!newNoteText.trim()) {
+      toast.error("Type a note first.");
+      return;
+    }
     const today = new Date().toISOString().split("T")[0];
     setNotesList([{ date: today, text: newNoteText.trim() }, ...notesList]);
     setNewNoteText("");

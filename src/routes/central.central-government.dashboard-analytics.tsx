@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { logPageAction } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/dashboard-analytics")({
   head: () => ({
@@ -1015,7 +1016,7 @@ function DashboardAnalyticsPage() {
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => toast.success("Template created for Dashboard Register")}
+                    onClick={() => void logPageAction("Create template for Dashboard Register", { kind: "request" })}
                     className="flex-1 rounded-lg border border-input bg-background py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     Create Register Template

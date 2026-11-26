@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/smart-cities-mission")({
   head: () => ({
@@ -225,7 +226,7 @@ export function SmartCitiesMissionPage() {
   };
 
   const handleSave = () => {
-    toast.success("Smart Cities Mission project record saved successfully!");
+    void savePageState("Save smart Cities Mission project record");
   };
 
   const filteredProjects = SAMPLE_PROJECTS.filter(

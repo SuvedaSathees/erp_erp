@@ -30,6 +30,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/state/state-government/license-permit-management")({
   head: () => ({
@@ -174,7 +175,7 @@ export function LicenseManagementPage() {
   };
 
   const handleLogActivity = () => {
-    toast.success("Activity logged in license audit history.");
+    void savePageState("Log activity", { message: "Activity logged in license audit history." });
   };
 
   const handleAddToRegister = () => {

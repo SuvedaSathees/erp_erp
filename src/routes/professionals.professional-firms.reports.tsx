@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { ProfessionalFirmsTabBar } from "@/components/erp/ProfessionalFirmsTabBar";
 import { cn } from "@/lib/utils";
+import { refreshPageData, logPageAction } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/professionals/professional-firms/reports")({
   head: () => ({
@@ -132,10 +133,10 @@ export function ProfessionalFirmsReportsPage() {
       title="Professional Firms Reports & Analytics"
       breadcrumb="Professionals > Professionals Firms"
       description="Comprehensive reports, spend analytics, empanelment statuses, performance evaluations and compliance audits across all external partner firms."
-      actions={
+      topbarActions={
         <div className="flex items-center gap-2">
           <button
-            onClick={() => toast.info("Refreshing partner analytics data...")}
+            onClick={() => void refreshPageData("Partner analytics")}
             className="p-2 text-xs font-medium rounded-lg border bg-background hover:bg-muted transition-colors flex items-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5 text-muted-foreground" />
@@ -459,7 +460,7 @@ export function ProfessionalFirmsReportsPage() {
                     </td>
                     <td className="p-2.5 text-right">
                       <button
-                        onClick={() => toast.success(`Renewal initiated for ${r.partner}`)}
+                        onClick={() => void logPageAction(`Start renewal for ${r.partner}`, { kind: "request" })}
                         className="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 text-white hover:bg-blue-700 transition-colors"
                       >
                         Initiate Renewal

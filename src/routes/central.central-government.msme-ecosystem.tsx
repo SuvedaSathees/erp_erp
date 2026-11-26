@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/msme-ecosystem")({
   head: () => ({
@@ -221,7 +222,7 @@ export function MSMEEcosystemPage() {
   };
 
   const handleSave = () => {
-    toast.success("MSME record saved successfully!");
+    void savePageState("Save mSME record");
   };
 
   const filteredSchemes = SAMPLE_MSME_SCHEMES.filter(

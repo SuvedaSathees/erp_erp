@@ -36,6 +36,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { askAssistant } from "@/lib/assistant";
 
 export const Route = createFileRoute("/state/state-government/ai-assistant")({
   head: () => ({
@@ -167,6 +168,34 @@ export function StateAiAssistantPage() {
   const handleCopyRegister = () => {
     navigator.clipboard.writeText(JSON.stringify(register, null, 2));
     toast.success("Active AI query register copied as JSON");
+  };
+
+  const [asking, setAsking] = useState(false);
+  const handleAskAi = async () => {
+    if (!form.primaryQuestion.trim()) {
+      toast.error("Please enter the primary question first.");
+      return;
+    }
+    setAsking(true);
+    try {
+      const res = await askAssistant(
+        "[]",
+        `Answer this state government query for ${form.companyApplicant || "our company"} (${form.jurisdiction}). Task: ${form.aiTaskType}. Department: ${form.relevantDepartment}. Topic: ${form.businessTopic}.
+Question: ${form.primaryQuestion}
+Desired outcome: ${form.desiredOutcome}
+Context: ${form.businessContext}
+Answer as ${form.outputFormat}, ${form.levelOfDetail}, in ${form.responseLanguage}. Separate verified facts from assumptions and say what to confirm on the official portal. Don't fill any form fields.`,
+      );
+      if (!res.ok) toast.error(res.error);
+      else {
+        setForm((f) => ({ ...f, aiFindings: res.reply }));
+        toast.success("AI findings added — please review them before saving.");
+      }
+    } catch {
+      toast.error("Couldn't reach the AI. Please try again.");
+    } finally {
+      setAsking(false);
+    }
   };
 
   const handleReset = () => {
@@ -418,7 +447,17 @@ export function StateAiAssistantPage() {
                 4. AI Findings & Task Governance
               </h2>
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">AI Response / Research Findings</label>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label className="text-xs font-medium text-muted-foreground block">AI Response / Research Findings</label>
+                  <button
+                    type="button"
+                    onClick={handleAskAi}
+                    disabled={asking}
+                    className="rounded-lg bg-primary/10 px-3 py-1 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors disabled:opacity-60"
+                  >
+                    {asking ? "Asking AI…" : "Get AI findings"}
+                  </button>
+                </div>
                 <textarea
                   rows={5}
                   value={form.aiFindings}

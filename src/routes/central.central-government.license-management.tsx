@@ -29,6 +29,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/license-management")({
   head: () => ({
@@ -189,7 +190,7 @@ export function LicenseManagementPage() {
   };
 
   const handleSave = () => {
-    toast.success("Licence record saved successfully!");
+    void savePageState("Save licence record");
   };
 
   const filteredLicences = SAMPLE_LICENSES.filter(

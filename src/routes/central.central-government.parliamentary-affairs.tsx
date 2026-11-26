@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/parliamentary-affairs")({
   head: () => ({
@@ -191,7 +192,7 @@ export function ParliamentaryAffairsPage() {
   };
 
   const handleSave = () => {
-    toast.success("Parliamentary record saved successfully!");
+    void savePageState("Save parliamentary record");
   };
 
   const filteredRecords = SAMPLE_PARLIAMENT.filter(

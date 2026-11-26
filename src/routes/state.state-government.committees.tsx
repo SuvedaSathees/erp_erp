@@ -395,6 +395,25 @@ export function CommitteesPage() {
                   </button>
                 </div>
 
+                {isPreviewOpen && (
+                  <div className="p-3 bg-muted/60 rounded-lg border text-xs space-y-2">
+                    <div className="font-semibold text-foreground flex items-center justify-between">
+                      <span>Committee Record Preview</span>
+                      <button
+                        type="button"
+                        onClick={() => setIsPreviewOpen(false)}
+                        className="text-muted-foreground hover:text-foreground"
+                        aria-label="Close preview"
+                      >
+                        &times;
+                      </button>
+                    </div>
+                    <pre className="max-h-48 overflow-y-auto text-[11px] bg-background p-2 rounded border">
+                      {JSON.stringify({ formData, documentsChecked: Object.values(checkedDocs).filter(Boolean).length, reviewItemsChecked: Object.values(checkedReview).filter(Boolean).length }, null, 2)}
+                    </pre>
+                  </div>
+                )}
+
                 <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
                   <div className="font-semibold flex items-center gap-1.5 mb-1">
                     <AlertCircle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />

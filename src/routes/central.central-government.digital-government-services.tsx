@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/digital-government-services")({
   head: () => ({
@@ -202,7 +203,7 @@ export function DigitalGovernmentServicesPage() {
   };
 
   const handleSave = () => {
-    toast.success("Digital government service record saved successfully!");
+    void savePageState("Save digital government service record");
   };
 
   const filteredServices = SAMPLE_SERVICES.filter(

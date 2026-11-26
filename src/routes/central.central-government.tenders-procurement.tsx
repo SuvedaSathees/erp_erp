@@ -29,6 +29,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/tenders-procurement")({
   head: () => ({
@@ -212,7 +213,7 @@ export function TendersProcurementPage() {
   };
 
   const handleSave = () => {
-    toast.success("Tender record saved successfully!");
+    void savePageState("Save tender record");
   };
 
   const filteredTenders = SAMPLE_TENDERS.filter(

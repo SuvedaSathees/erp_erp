@@ -154,7 +154,10 @@ function CouncilsPage() {
   const validationCount = Object.values(validationChecked).filter(Boolean).length;
 
   const handleAddAction = () => {
-    if (!newActionText.trim()) return;
+    if (!newActionText.trim()) {
+      toast.error("Type a note first.");
+      return;
+    }
     const today = new Date().toISOString().split("T")[0];
     const newEntry = {
       id: `action-${Date.now()}`,

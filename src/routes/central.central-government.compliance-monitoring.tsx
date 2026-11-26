@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/compliance-monitoring")({
   head: () => ({
@@ -199,7 +200,7 @@ export function ComplianceMonitoringPage() {
   };
 
   const handleSave = () => {
-    toast.success("Compliance obligation record saved successfully!");
+    void savePageState("Save compliance obligation record");
   };
 
   const filteredCompliances = SAMPLE_COMPLIANCES.filter(

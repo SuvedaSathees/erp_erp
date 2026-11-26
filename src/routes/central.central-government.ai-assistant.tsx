@@ -26,6 +26,8 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { openAssistant } from "@/lib/assistant";
+import { logPageAction } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/ai-assistant")({
   head: () => ({
@@ -241,6 +243,24 @@ function AIGovernmentAssistantPage() {
     };
     navigator.clipboard.writeText(JSON.stringify(config, null, 2));
     toast.success("AI Assistant Configuration copied to clipboard!");
+  };
+
+  const handleAskAi = () => {
+    if (!question.trim()) {
+      toast.error("Type your question first.");
+      return;
+    }
+    const asks = [
+      includeCitations && "Name the official sources to check.",
+      identifyMissingFacts && "List any facts you need from us.",
+      includeDisclaimer && "Add a short disclaimer for legal or eligibility points.",
+    ].filter(Boolean);
+    openAssistant({
+      prompt: `${question.trim()}
+
+Context: ${queryCategory} for ${jurisdiction}${authority ? `, authority: ${authority}` : ""}. Goal: ${intendedOutcome}. Answer as ${answerFormat}, ${detailLevel.toLowerCase()}, in ${language}.${currentAsOf ? ` Information should be current as of ${currentAsOf}.` : ""} ${asks.join(" ")}${restrictions ? ` Restrictions: ${restrictions}` : ""}`,
+      send: true,
+    });
   };
 
   const handleReset = () => {
@@ -492,10 +512,10 @@ function AIGovernmentAssistantPage() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => toast.success("Request preview prepared with context")}
+                  onClick={handleAskAi}
                   className="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors"
                 >
-                  Prepare Request Preview
+                  Ask Magnertia AI
                 </button>
               </div>
             </div>
@@ -883,7 +903,7 @@ function AIGovernmentAssistantPage() {
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => toast.success("Template created for AI Assistant Register")}
+                    onClick={() => void logPageAction("Create template for AI Assistant Register", { kind: "request" })}
                     className="flex-1 rounded-lg border border-input bg-background py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     Create Register Template

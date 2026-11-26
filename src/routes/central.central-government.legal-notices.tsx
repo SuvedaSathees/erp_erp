@@ -29,6 +29,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/legal-notices")({
   head: () => ({
@@ -198,7 +199,7 @@ export function LegalNoticesPage() {
   };
 
   const handleSave = () => {
-    toast.success("Legal notice record saved successfully!");
+    void savePageState("Save legal notice record");
   };
 
   const filteredNotices = SAMPLE_NOTICES.filter(

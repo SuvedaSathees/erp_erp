@@ -152,7 +152,10 @@ function CorporationsPage() {
   const validationCount = Object.values(validationChecked).filter(Boolean).length;
 
   const handleAddNote = () => {
-    if (!newNoteText.trim()) return;
+    if (!newNoteText.trim()) {
+      toast.error("Type a note first.");
+      return;
+    }
     const today = new Date().toISOString().split("T")[0];
     const newEntry = {
       id: `note-${Date.now()}`,
@@ -974,10 +977,10 @@ function CorporationsPage() {
                 <div>
                   <strong>Suggested next module:</strong>{" "}
                   <Link
-                    to="/state/state-government/public-sector-enterprises"
+                    to="/state/state-government/state-psus"
                     className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                   >
-                    Government Affairs → State Government → Government Undertakings / Public Sector Enterprises
+                    Government Affairs → State Government → State PSUs
                     <ArrowRight className="h-3 w-3" />
                   </Link>{" "}
                   — track state-owned enterprises, ownership and reporting structures, vendor registration, tenders, and potential EV infrastructure contracts.

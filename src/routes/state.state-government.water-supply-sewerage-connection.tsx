@@ -137,7 +137,10 @@ function WaterSupplyConnectionPage() {
   const readinessCheckedCount = Object.values(readinessChecked).filter(Boolean).length;
 
   const handleAddActivity = () => {
-    if (!newActivityNote.trim()) return;
+    if (!newActivityNote.trim()) {
+      toast.error("Type a note first.");
+      return;
+    }
     const item = {
       id: Date.now().toString(),
       date: new Date().toISOString().split("T")[0],

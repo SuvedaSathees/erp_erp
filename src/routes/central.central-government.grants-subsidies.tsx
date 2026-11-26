@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/grants-subsidies")({
   head: () => ({
@@ -190,7 +191,7 @@ export function GrantsSubsidiesPage() {
   };
 
   const handleSave = () => {
-    toast.success("Grant & subsidy master record saved successfully!");
+    void savePageState("Save grant & subsidy master record");
   };
 
   const filteredGrants = SAMPLE_GRANTS.filter(

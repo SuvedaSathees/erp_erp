@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/central/central-government/industrial-corridors")({
   head: () => ({
@@ -198,7 +199,7 @@ export function IndustrialCorridorsPage() {
   };
 
   const handleSave = () => {
-    toast.success("Corridor opportunity record saved successfully!");
+    void savePageState("Save corridor opportunity record");
   };
 
   const filteredCorridors = SAMPLE_CORRIDORS.filter(

@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/grc/internal-audit/audit-management")({
   head: () => ({
@@ -196,7 +197,7 @@ export function AuditManagementPage() {
   };
 
   const handleLogActivity = () => {
-    toast.success("Activity logged in internal audit engagement log.");
+    void savePageState("Log activity", { message: "Activity logged in internal audit engagement log." });
   };
 
   return (

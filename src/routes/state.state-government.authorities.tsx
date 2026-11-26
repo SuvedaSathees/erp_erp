@@ -157,7 +157,10 @@ function AuthoritiesPage() {
   const validationCount = Object.values(validationChecked).filter(Boolean).length;
 
   const handleAddNote = () => {
-    if (!newNoteText.trim()) return;
+    if (!newNoteText.trim()) {
+      toast.error("Type a note first.");
+      return;
+    }
     const today = new Date().toISOString().split("T")[0];
     const newEntry = {
       id: `note-${Date.now()}`,
@@ -962,10 +965,10 @@ function AuthoritiesPage() {
                 <div>
                   <strong>Suggested next module:</strong>{" "}
                   <Link
-                    to="/state/state-government/regulatory-compliance-tracker"
+                    to="/state/state-government/license-permit-management"
                     className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                   >
-                    Government Affairs → State Government → Regulatory Compliance Tracker
+                    Government Affairs → State Government → License & Permit Management
                     <ArrowRight className="h-3 w-3" />
                   </Link>
                   .

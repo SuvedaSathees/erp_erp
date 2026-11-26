@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { savePageState } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/state/state-government/state-procurement")({
   head: () => ({
@@ -212,7 +213,7 @@ export function StateProcurementPage() {
   };
 
   const handleLogActivity = () => {
-    toast.success("Activity logged in procurement tracking timeline.");
+    void savePageState("Log activity", { message: "Activity logged in procurement tracking timeline." });
   };
 
   const estimatedVal = Number(formData.estimatedTenderValue) || 0;

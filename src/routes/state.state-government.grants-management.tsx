@@ -141,7 +141,10 @@ function GrantsManagementPage() {
   const unspentBalance = Math.max(0, numReceived - numSpent);
 
   const handleAddActivity = () => {
-    if (!newActivityNote.trim()) return;
+    if (!newActivityNote.trim()) {
+      toast.error("Type a note first.");
+      return;
+    }
     const item = {
       id: Date.now().toString(),
       date: new Date().toISOString().split("T")[0],

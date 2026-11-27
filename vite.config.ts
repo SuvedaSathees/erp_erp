@@ -110,6 +110,12 @@ export default defineConfig({
     resolve: {
       dedupe: ["react", "react-dom"],
     },
+    // Two zod versions live side by side: the app's forms use zod 3, better-auth (Google sign-in) needs zod 4.
+    // Bundling zod in the server build makes each import resolve to its own copy; left external, Nitro would
+    // hand zod 3 to better-auth and every request would fail.
+    ssr: {
+      noExternal: ["zod"],
+    },
     optimizeDeps: {
       exclude: ["mongodb"],
       holdUntilCrawlEnd: false,

@@ -301,6 +301,14 @@ Magnertia ERP features a modular, role-tailored Executive Widget Engine:
 
 ---
 
+### 7.3 Sign-in & Department Access (Google, better-auth)
+*   **Who gets in**: active people on the `ErpAccess` list, plus anyone with a verified Google account on `AUTH_ALLOWED_DOMAIN` (default `magnertia.in`). Domain people are added on first sign-in with **no modules** until an admin ticks some. Admins manage this on **Users & Access** (`/access`).
+*   **Modules**: `src/lib/modules.ts` maps URL prefixes to department modules (`ruleForPath`, `canOpenPath`, `homeFor`). New route prefixes must be added there, or the page is open to every signed-in person.
+*   **Enforcement**: `src/start.ts` checks every page request (redirects to `/login` or `/no-access`) and every server function call (401 signed out / 403 wrong module or not admin). `__root.tsx` `beforeLoad` repeats the page check for in-app navigation and puts the person in router context (`useViewer()`).
+*   **Data locks**: `scripts/gen-access-map.ts` runs before `dev` and `build` and writes `src/lib/serverFnAccess.gen.ts`: a `*Fns.server.ts` file used only by one module's pages is locked to that module. Don't edit the generated file.
+*   **Settings**: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (see `.env.example`). Without them `npm run dev` signs you in as a local admin; the built server stays locked.
+*   **Tables**: `AuthUser`, `AuthSession`, `AuthAccount`, `AuthVerification` (better-auth, named `Auth*` because the ledger owns `Account`) and `ErpAccess`.
+
 ## 8. Development & Workflow Guidelines
 
 ### 8.1 Scripts & Commands

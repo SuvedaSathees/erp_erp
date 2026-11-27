@@ -16,9 +16,12 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as RevenueRouteImport } from './routes/revenue'
 import { Route as ProductDevelopmentRouteImport } from './routes/product-development'
 import { Route as OverviewRouteImport } from './routes/overview'
+import { Route as NoAccessRouteImport } from './routes/no-access'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as LedgerRouteImport } from './routes/ledger'
 import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as DevelopmentRouteImport } from './routes/development'
+import { Route as AccessRouteImport } from './routes/access'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DevelopmentIndexRouteImport } from './routes/development.index'
 import { Route as DevelopmentResearchInnovationRouteImport } from './routes/development.research-innovation'
@@ -495,6 +498,7 @@ import { Route as CentralCentralGovernmentApprovalManagementRouteImport } from '
 import { Route as CentralCentralGovernmentAlertsNotificationsRouteImport } from './routes/central.central-government.alerts-notifications'
 import { Route as CentralCentralGovernmentAiAssistantRouteImport } from './routes/central.central-government.ai-assistant'
 import { Route as CentralCentralGovernmentAgenciesRouteImport } from './routes/central.central-government.agencies'
+import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as AdministrationHomeUsersRouteImport } from './routes/administration.home.users'
 import { Route as AdministrationHomeRolesRouteImport } from './routes/administration.home.roles'
 import { Route as AdministrationHomeOverviewRouteImport } from './routes/administration.home.overview'
@@ -682,6 +686,16 @@ const OverviewRoute = OverviewRouteImport.update({
   path: '/overview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NoAccessRoute = NoAccessRouteImport.update({
+  id: '/no-access',
+  path: '/no-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LedgerRoute = LedgerRouteImport.update({
   id: '/ledger',
   path: '/ledger',
@@ -695,6 +709,11 @@ const ExpensesRoute = ExpensesRouteImport.update({
 const DevelopmentRoute = DevelopmentRouteImport.update({
   id: '/development',
   path: '/development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessRoute = AccessRouteImport.update({
+  id: '/access',
+  path: '/access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -3552,6 +3571,11 @@ const CentralCentralGovernmentAgenciesRoute =
     path: '/central/central-government/agencies',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdministrationHomeUsersRoute = AdministrationHomeUsersRouteImport.update({
   id: '/administration/home/users',
   path: '/administration/home/users',
@@ -4491,9 +4515,12 @@ const DevelopmentIpDevelopmentPatentManagementNewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/access': typeof AccessRoute
   '/development': typeof DevelopmentRouteWithChildren
   '/expenses': typeof ExpensesRoute
   '/ledger': typeof LedgerRoute
+  '/login': typeof LoginRoute
+  '/no-access': typeof NoAccessRoute
   '/overview': typeof OverviewRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/revenue': typeof RevenueRoute
@@ -4512,6 +4539,7 @@ export interface FileRoutesByFullPath {
   '/administration/home/overview': typeof AdministrationHomeOverviewRoute
   '/administration/home/roles': typeof AdministrationHomeRolesRoute
   '/administration/home/users': typeof AdministrationHomeUsersRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/central/central-government/agencies': typeof CentralCentralGovernmentAgenciesRoute
   '/central/central-government/ai-assistant': typeof CentralCentralGovernmentAiAssistantRoute
   '/central/central-government/alerts-notifications': typeof CentralCentralGovernmentAlertsNotificationsRoute
@@ -5130,8 +5158,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/access': typeof AccessRoute
   '/expenses': typeof ExpensesRoute
   '/ledger': typeof LedgerRoute
+  '/login': typeof LoginRoute
+  '/no-access': typeof NoAccessRoute
   '/overview': typeof OverviewRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/revenue': typeof RevenueRoute
@@ -5146,6 +5177,7 @@ export interface FileRoutesByTo {
   '/administration/home/overview': typeof AdministrationHomeOverviewRoute
   '/administration/home/roles': typeof AdministrationHomeRolesRoute
   '/administration/home/users': typeof AdministrationHomeUsersRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/central/central-government/agencies': typeof CentralCentralGovernmentAgenciesRoute
   '/central/central-government/ai-assistant': typeof CentralCentralGovernmentAiAssistantRoute
   '/central/central-government/alerts-notifications': typeof CentralCentralGovernmentAlertsNotificationsRoute
@@ -5763,9 +5795,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/access': typeof AccessRoute
   '/development': typeof DevelopmentRouteWithChildren
   '/expenses': typeof ExpensesRoute
   '/ledger': typeof LedgerRoute
+  '/login': typeof LoginRoute
+  '/no-access': typeof NoAccessRoute
   '/overview': typeof OverviewRoute
   '/product-development': typeof ProductDevelopmentRoute
   '/revenue': typeof RevenueRoute
@@ -5784,6 +5819,7 @@ export interface FileRoutesById {
   '/administration/home/overview': typeof AdministrationHomeOverviewRoute
   '/administration/home/roles': typeof AdministrationHomeRolesRoute
   '/administration/home/users': typeof AdministrationHomeUsersRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/central/central-government/agencies': typeof CentralCentralGovernmentAgenciesRoute
   '/central/central-government/ai-assistant': typeof CentralCentralGovernmentAiAssistantRoute
   '/central/central-government/alerts-notifications': typeof CentralCentralGovernmentAlertsNotificationsRoute
@@ -6404,9 +6440,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/access'
     | '/development'
     | '/expenses'
     | '/ledger'
+    | '/login'
+    | '/no-access'
     | '/overview'
     | '/product-development'
     | '/revenue'
@@ -6425,6 +6464,7 @@ export interface FileRouteTypes {
     | '/administration/home/overview'
     | '/administration/home/roles'
     | '/administration/home/users'
+    | '/api/auth/$'
     | '/central/central-government/agencies'
     | '/central/central-government/ai-assistant'
     | '/central/central-government/alerts-notifications'
@@ -7043,8 +7083,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/access'
     | '/expenses'
     | '/ledger'
+    | '/login'
+    | '/no-access'
     | '/overview'
     | '/product-development'
     | '/revenue'
@@ -7059,6 +7102,7 @@ export interface FileRouteTypes {
     | '/administration/home/overview'
     | '/administration/home/roles'
     | '/administration/home/users'
+    | '/api/auth/$'
     | '/central/central-government/agencies'
     | '/central/central-government/ai-assistant'
     | '/central/central-government/alerts-notifications'
@@ -7675,9 +7719,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/access'
     | '/development'
     | '/expenses'
     | '/ledger'
+    | '/login'
+    | '/no-access'
     | '/overview'
     | '/product-development'
     | '/revenue'
@@ -7696,6 +7743,7 @@ export interface FileRouteTypes {
     | '/administration/home/overview'
     | '/administration/home/roles'
     | '/administration/home/users'
+    | '/api/auth/$'
     | '/central/central-government/agencies'
     | '/central/central-government/ai-assistant'
     | '/central/central-government/alerts-notifications'
@@ -8315,9 +8363,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccessRoute: typeof AccessRoute
   DevelopmentRoute: typeof DevelopmentRouteWithChildren
   ExpensesRoute: typeof ExpensesRoute
   LedgerRoute: typeof LedgerRoute
+  LoginRoute: typeof LoginRoute
+  NoAccessRoute: typeof NoAccessRoute
   OverviewRoute: typeof OverviewRoute
   ProductDevelopmentRoute: typeof ProductDevelopmentRoute
   RevenueRoute: typeof RevenueRoute
@@ -8331,6 +8382,7 @@ export interface RootRouteChildren {
   AdministrationHomeOverviewRoute: typeof AdministrationHomeOverviewRoute
   AdministrationHomeRolesRoute: typeof AdministrationHomeRolesRoute
   AdministrationHomeUsersRoute: typeof AdministrationHomeUsersRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   CentralCentralGovernmentAgenciesRoute: typeof CentralCentralGovernmentAgenciesRoute
   CentralCentralGovernmentAiAssistantRoute: typeof CentralCentralGovernmentAiAssistantRoute
   CentralCentralGovernmentAlertsNotificationsRoute: typeof CentralCentralGovernmentAlertsNotificationsRoute
@@ -8789,6 +8841,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OverviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/no-access': {
+      id: '/no-access'
+      path: '/no-access'
+      fullPath: '/no-access'
+      preLoaderRoute: typeof NoAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ledger': {
       id: '/ledger'
       path: '/ledger'
@@ -8808,6 +8874,13 @@ declare module '@tanstack/react-router' {
       path: '/development'
       fullPath: '/development'
       preLoaderRoute: typeof DevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/access': {
+      id: '/access'
+      path: '/access'
+      fullPath: '/access'
+      preLoaderRoute: typeof AccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -12142,6 +12215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CentralCentralGovernmentAgenciesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/administration/home/users': {
       id: '/administration/home/users'
       path: '/administration/home/users'
@@ -13954,9 +14034,12 @@ const ManagementHrmManagementPerformanceManagementRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccessRoute: AccessRoute,
   DevelopmentRoute: DevelopmentRouteWithChildren,
   ExpensesRoute: ExpensesRoute,
   LedgerRoute: LedgerRoute,
+  LoginRoute: LoginRoute,
+  NoAccessRoute: NoAccessRoute,
   OverviewRoute: OverviewRoute,
   ProductDevelopmentRoute: ProductDevelopmentRoute,
   RevenueRoute: RevenueRoute,
@@ -13970,6 +14053,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdministrationHomeOverviewRoute: AdministrationHomeOverviewRoute,
   AdministrationHomeRolesRoute: AdministrationHomeRolesRoute,
   AdministrationHomeUsersRoute: AdministrationHomeUsersRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
   CentralCentralGovernmentAgenciesRoute: CentralCentralGovernmentAgenciesRoute,
   CentralCentralGovernmentAiAssistantRoute:
     CentralCentralGovernmentAiAssistantRoute,

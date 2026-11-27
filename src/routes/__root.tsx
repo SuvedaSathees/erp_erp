@@ -4,8 +4,10 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
+  redirect,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -17,6 +19,8 @@ import { AssistantPanel } from "@/components/erp/AssistantPanel";
 import { WidgetManager } from "@/widgets/components/WidgetCustomizer";
 import { GlobalFiltersProvider } from "@/hooks/useGlobalFilters";
 import { FavoritesProvider } from "@/hooks/useFavorites";
+import { canOpenPath, ruleForPath, type Viewer } from "@/lib/modules";
+import { viewerQuery } from "@/lib/viewer";
 
 function NotFoundComponent() {
   return (
@@ -85,6 +89,16 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Sign-in and department access for in-app navigation (the server checks direct visits and data requests).
+  beforeLoad: async ({ context, location }) => {
+    if (ruleForPath(location.pathname).kind === "public") return { viewer: null as Viewer | null };
+    const { viewer } = await context.queryClient.ensureQueryData(viewerQuery);
+    if (!viewer) throw redirect({ href: `/login?next=${encodeURIComponent(location.href)}` });
+    if (!canOpenPath(viewer, location.pathname)) {
+      throw redirect({ href: `/no-access?from=${encodeURIComponent(location.pathname)}` });
+    }
+    return { viewer: viewer as Viewer | null };
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -148,6 +162,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // The sign-in page gets a bare shell: nothing on it may load ERP data before sign-in.
+  if (ruleForPath(pathname).kind === "public") {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+        <Toaster />
+      </QueryClientProvider>
+    );
+  }
   return (
     <QueryClientProvider client={queryClient}>
       <GlobalFiltersProvider>

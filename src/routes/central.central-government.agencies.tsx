@@ -56,17 +56,17 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function AgenciesPage() {
-  const [agencyName, setAgencyName] = useState("National Highways Authority of India (NHAI)");
-  const [code, setCode] = useState("NHAI");
+  const [agencyName, setAgencyName] = useState("");
+  const [code, setCode] = useState("");
   const [category, setCategory] = useState("Implementation & Infrastructure Agency");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Road Transport and Highways");
-  const [headquarters, setHeadquarters] = useState("G 5&6, Sector-10, Dwarka, New Delhi");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [headquarters, setHeadquarters] = useState("");
   const [website, setWebsite] = useState("https://nhai.gov.in");
   const [sourceUrl, setSourceUrl] = useState("https://morth.nic.in");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "Development, maintenance and management of National Highways, wayside amenities, EV charging station rights-of-way, and fast-charging wayside infrastructure.",
+    "",
   );
 
   const handleCopyDraft = () => {

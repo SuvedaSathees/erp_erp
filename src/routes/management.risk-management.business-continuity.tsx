@@ -167,7 +167,7 @@ function BusinessContinuityPage() {
     criticality: "Critical",
     availability: "Yes",
     alternate: "",
-    recoveryTimeHours: 4,
+    recoveryTimeHours: 0,
   });
 
   // Business Impact Summary Chart Data
@@ -404,13 +404,10 @@ function BusinessContinuityPage() {
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">12</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     BCP Plans
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 20%
-                  </span>
                 </div>
               </Card>
 
@@ -420,7 +417,7 @@ function BusinessContinuityPage() {
                   <AlertTriangle className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">3</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Critical Processes
                   </div>
@@ -433,13 +430,10 @@ function BusinessContinuityPage() {
                   <AlertCircle className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">2</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Plans Due for Review
                   </div>
-                  <span className="text-[10px] font-bold text-red-600">
-                    ↑ 100%
-                  </span>
                 </div>
               </Card>
 
@@ -449,13 +443,10 @@ function BusinessContinuityPage() {
                   <CheckCircle className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">8</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Tests Completed
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 33%
-                  </span>
                 </div>
               </Card>
 
@@ -465,13 +456,10 @@ function BusinessContinuityPage() {
                   <Wrench className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">5</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Open Actions
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↓ 29%
-                  </span>
                 </div>
               </Card>
 
@@ -481,13 +469,10 @@ function BusinessContinuityPage() {
                   <Shield className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">98%</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Recovery Readiness
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 12%
-                  </span>
                 </div>
               </Card>
             </div>

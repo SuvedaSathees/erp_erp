@@ -50,6 +50,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/pricing-strategy-development",
 )({
@@ -152,7 +153,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -578,12 +579,12 @@ function PricingStrategyDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <ScoreGauge label="Overall Pricing Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Cost Score" score={formData.costCompetitivenessScore} sub="Good" size="normal" />
-          <ScoreGauge label="Competitive Score" score={formData.competitivePricingScore} sub="Good" size="normal" />
-          <ScoreGauge label="Financial Score" score={formData.financialScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Risk Score" score={formData.riskScore} sub="Fair" size="normal" />
-          <ScoreGauge label="AI Pricing Score" score={formData.aiPricingScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Pricing Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Cost Score" score={formData.costCompetitivenessScore} size="normal" />
+          <ScoreGauge label="Competitive Score" score={formData.competitivePricingScore} size="normal" />
+          <ScoreGauge label="Financial Score" score={formData.financialScore} size="normal" />
+          <ScoreGauge label="Risk Score" score={formData.riskScore} size="normal" />
+          <ScoreGauge label="AI Pricing Score" score={formData.aiPricingScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -741,48 +742,48 @@ function PricingStrategyDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Material Cost <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 18,500.00</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Manufacturing Cost <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 7,200.00</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Logistics Cost <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 2,300.00</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Marketing Cost <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 3,000.00</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Sales Cost <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 2,800.00</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Overhead Cost <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 3,100.00</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="sm:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-center">
                     <span className="text-[11px] font-semibold text-emerald-600 block">Total Cost <MAICWBadge type="C" /></span>
-                    <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 36,900.00</span>
+                    <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                   </div>
 
                   <div className="rounded-lg border border-border bg-muted/30 p-3 text-center">
                     <span className="text-[11px] font-semibold text-muted-foreground block">Target Margin (%) <MAICWBadge type="C" /></span>
-                    <span className="text-base font-bold text-foreground font-mono mt-0.5 block">25 %</span>
+                    <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                   </div>
 
                   <div className="rounded-lg border border-blue-500/30 bg-blue-500/10 p-3 text-center">
                     <span className="text-[11px] font-semibold text-blue-600 block">Break-even Price <MAICWBadge type="C" /></span>
-                    <span className="text-base font-bold text-blue-600 font-mono mt-0.5 block">₹ 49,200.00</span>
+                    <span className="text-base font-bold text-blue-600 font-mono mt-0.5 block">—</span>
                   </div>
                 </div>
               </div>
@@ -802,17 +803,17 @@ function PricingStrategyDevelopmentPageForm() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="rounded-lg border border-border bg-muted/20 p-3 text-center">
                   <span className="text-[11px] font-semibold text-muted-foreground block">Market Average Price <MAICWBadge type="C" /></span>
-                  <span className="mt-1 text-base font-bold text-foreground font-mono">₹ 56,500.00</span>
+                  <span className="mt-1 text-base font-bold text-foreground font-mono">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-3 text-center">
                   <span className="text-[11px] font-semibold text-muted-foreground block">Lowest Competitor Price <MAICWBadge type="C" /></span>
-                  <span className="mt-1 text-base font-bold text-foreground font-mono">₹ 45,000.00</span>
+                  <span className="mt-1 text-base font-bold text-foreground font-mono">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-3 text-center">
                   <span className="text-[11px] font-semibold text-muted-foreground block">Highest Competitor Price <MAICWBadge type="C" /></span>
-                  <span className="mt-1 text-base font-bold text-foreground font-mono">₹ 72,000.00</span>
+                  <span className="mt-1 text-base font-bold text-foreground font-mono">—</span>
                 </div>
 
                 <div>
@@ -963,32 +964,32 @@ function PricingStrategyDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Revenue Forecast <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 26.8 Cr</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Gross Margin (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">25.4 %</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Net Margin (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">18.7 %</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">ROI (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">31.2 %</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Contribution Margin <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">₹ 15.08 Cr</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Payback Period <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">18 Months</span>
+                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -1266,11 +1267,11 @@ function PricingStrategyDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Target Selling Price</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 59,900.00</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Gross Margin</span>
-                <span className="text-lg font-bold text-foreground font-mono">25.4 %</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1281,17 +1282,17 @@ function PricingStrategyDevelopmentPageForm() {
             <div className="space-y-4 text-xs">
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Cost Breakdown & Break-even Structure</h4>
-                <p className="text-muted-foreground"><strong>Total Cost:</strong> ₹ 36,900.00 | <strong>Break-even Price:</strong> ₹ 49,200.00 | <strong>Target Margin:</strong> 25%</p>
+                <p className="text-muted-foreground"><strong>Total Cost:</strong> ₹ 36,900.00 | <strong>Break-even Price:</strong> ₹ 49,200.00 | <strong>Target Margin:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">2. Market & Competitor Benchmarking</h4>
-                <p className="text-muted-foreground"><strong>Market Avg:</strong> ₹ 56,500 | <strong>Range:</strong> ₹ 45,000 - ₹ 72,000 | <strong>Customer Willingness-to-Pay:</strong> ₹ 60,000</p>
+                <p className="text-muted-foreground"><strong>Market Avg:</strong> ₹ 56,500 | <strong>Range:</strong> ₹ 45,000 - ₹ 72,000 | <strong>Customer Willingness-to-Pay:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">3. Financial Impact & Revenue Forecast</h4>
-                <p className="text-muted-foreground"><strong>Revenue Forecast:</strong> ₹ 26.8 Cr | <strong>Net Margin:</strong> 18.7% | <strong>Payback:</strong> 18 Months | <strong>ROI:</strong> 31.2%</p>
+                <p className="text-muted-foreground"><strong>Revenue Forecast:</strong> ₹ 26.8 Cr | <strong>Net Margin:</strong> 18.7% | <strong>Payback:</strong> 18 Months | <strong>ROI:</strong> —</p>
               </div>
             </div>
 

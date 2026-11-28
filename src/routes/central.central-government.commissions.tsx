@@ -56,19 +56,19 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function CommissionsPage() {
-  const [commName, setCommName] = useState("Competition Commission of India (CCI)");
-  const [commCode, setCommCode] = useState("CCI");
+  const [commName, setCommName] = useState("");
+  const [commCode, setCommCode] = useState("");
   const [commType, setCommType] = useState("Statutory commission");
   const [legalStatus, setLegalStatus] = useState("Competition Act, 2002");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Corporate Affairs");
-  const [functionalDomain, setFunctionalDomain] = useState("Competition & Market Oversight");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [functionalDomain, setFunctionalDomain] = useState("");
   const [website, setWebsite] = useState("https://www.cci.gov.in");
   const [sourceUrl, setSourceUrl] = useState("https://www.mca.gov.in");
-  const [headquarters, setHeadquarters] = useState("NBCC Square, Jasola, New Delhi");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [headquarters, setHeadquarters] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [objectives, setObjectives] = useState(
-    "Prevent practices having adverse effect on competition, promote and sustain competition in markets, protect consumer interests, and ensure freedom of trade in EV charging networks.",
+    "",
   );
 
   const handleCopyDraft = () => {

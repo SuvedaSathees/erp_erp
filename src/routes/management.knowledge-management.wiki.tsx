@@ -973,7 +973,7 @@ function WikiManagementPage() {
                     <Check className="h-3.5 w-3.5" />
                   </div>
                   <span className="text-[10px] font-semibold text-slate-800 mt-1">Draft</span>
-                  <span className="text-[9px] text-slate-400">15-Sep-2026</span>
+                  <span className="text-[9px] text-slate-400">—</span>
                 </div>
 
                 <div className="flex-1 h-0.5 bg-blue-200 mx-1 mb-5"></div>

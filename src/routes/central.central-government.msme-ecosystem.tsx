@@ -63,78 +63,33 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_MSME_SCHEMES = [
-  {
-    id: "MSME-2026-0001",
-    name: "Udyam Registration Master",
-    category: "Udyam Registration",
-    authority: "Ministry of MSME, Govt of India",
-    refNo: "UDYAM-TN-20-0084912",
-    status: "Verified & Active",
-    supportType: "Small Enterprise Statutory Recognition",
-    amount: "Statutory",
-    website: "https://udyamregistration.gov.in",
-  },
-  {
-    id: "MSME-2026-0002",
-    name: "CGTMSE Collateral-Free Credit Scheme",
-    category: "Credit & Loan Support",
-    authority: "Credit Guarantee Fund Trust for Micro & Small Enterprises",
-    refNo: "CGTMSE/SIDBI/2026/891",
-    status: "Sanctioned",
-    supportType: "Working Capital & Term Loan Guarantee",
-    amount: "₹5.00 Cr",
-    website: "https://www.cgtmse.in",
-  },
-  {
-    id: "MSME-2026-0003",
-    name: "MSME Sustainable (ZED) Gold Certification",
-    category: "Quality & Productivity",
-    authority: "Quality Council of India (QCI) / MoMSME",
-    refNo: "ZED-2026-GOLD-441",
-    status: "Audit Scheduled",
-    supportType: "80% Subsidy on Certification & Testing",
-    amount: "₹10.00 Lakhs",
-    website: "https://zed.msme.gov.in",
-  },
-  {
-    id: "MSME-2026-0004",
-    name: "RAMP Technology & Cluster Upgrade Program",
-    category: "Technology Upgradation",
-    authority: "World Bank / Ministry of MSME",
-    refNo: "RAMP/TECH/TN/012",
-    status: "Application Submitted",
-    supportType: "Industry 4.0 Robotics & Assembly Grant",
-    amount: "₹25.00 Lakhs",
-    website: "https://ramp.msme.gov.in",
-  },
-];
+const SAMPLE_MSME_SCHEMES: Array<{ id: string; name: string; category: string; authority: string; refNo: string; status: string; supportType: string; amount: string; website: string }> = [];
 
 export function MSMEEcosystemPage() {
-  const [selectedScheme, setSelectedScheme] = useState(SAMPLE_MSME_SCHEMES[0]);
+  const [selectedScheme, setSelectedScheme] = useState<(typeof SAMPLE_MSME_SCHEMES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [recordId, setRecordId] = useState("MSME-2026-0001");
+  const [recordId, setRecordId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
-  const [cinNumber, setCinNumber] = useState("U29308TN2024PTC168921");
-  const [udyamNumber, setUdyamNumber] = useState("UDYAM-TN-20-0084912");
-  const [industrySector, setIndustrySector] = useState("EV Technology & Clean Mobility");
+  const [cinNumber, setCinNumber] = useState("");
+  const [udyamNumber, setUdyamNumber] = useState("");
+  const [industrySector, setIndustrySector] = useState("");
   const [businessStage, setBusinessStage] = useState("Product Launch Stage");
   const [stateUt, setStateUt] = useState("Tamil Nadu");
-  const [cityDistrict, setCityDistrict] = useState("Namakkal");
-  const [plantMachineryInvestment, setPlantMachineryInvestment] = useState("8,50,00,000");
-  const [annualTurnover, setAnnualTurnover] = useState("18,20,00,000");
+  const [cityDistrict, setCityDistrict] = useState("");
+  const [plantMachineryInvestment, setPlantMachineryInvestment] = useState("");
+  const [annualTurnover, setAnnualTurnover] = useState("");
   const [programCategory, setProgramCategory] = useState("Credit & Loan Support");
-  const [schemeName, setSchemeName] = useState(SAMPLE_MSME_SCHEMES[0].name);
-  const [nodalAuthority, setNodalAuthority] = useState(SAMPLE_MSME_SCHEMES[0].authority);
-  const [applicationNumber, setApplicationNumber] = useState(SAMPLE_MSME_SCHEMES[0].refNo);
-  const [applicationStatus, setApplicationStatus] = useState("Verified & Active");
+  const [schemeName, setSchemeName] = useState("");
+  const [nodalAuthority, setNodalAuthority] = useState("");
+  const [applicationNumber, setApplicationNumber] = useState("");
+  const [applicationStatus, setApplicationStatus] = useState("Draft");
   const [fundingInstrument, setFundingInstrument] = useState("Subsidy / Grant");
-  const [amountRequested, setAmountRequested] = useState("5,00,00,000");
-  const [website, setWebsite] = useState(SAMPLE_MSME_SCHEMES[0].website);
+  const [amountRequested, setAmountRequested] = useState("");
+  const [website, setWebsite] = useState("");
   const [notes, setNotes] = useState(
-    "Small Enterprise classification verified on Udyam Portal. Investment in SMT line, robotic wireless testing rig and automated coil winding machine qualified under Credit Linked Capital Subsidy."
+    ""
   );
 
   // Pursued Opportunities Checklist
@@ -158,18 +113,18 @@ export function MSMEEcosystemPage() {
 
   // Due Diligence Checklist
   const [docsChecklist, setDocsChecklist] = useState({
-    incorporationCert: true,
-    panCard: true,
-    udyamCert: true,
-    kycDocuments: true,
-    gstRegistration: true,
-    bankStatements: true,
-    auditedFinancials: true,
-    itrRecords: true,
-    projectReportDPR: true,
-    machineryQuotes: true,
-    financialProjections: true,
-    zedSelfAssessment: true,
+    incorporationCert: false,
+    panCard: false,
+    udyamCert: false,
+    kycDocuments: false,
+    gstRegistration: false,
+    bankStatements: false,
+    auditedFinancials: false,
+    itrRecords: false,
+    projectReportDPR: false,
+    machineryQuotes: false,
+    financialProjections: false,
+    zedSelfAssessment: false,
   });
 
   const toggleOpportunity = (k: keyof typeof opportunities) => {
@@ -299,7 +254,7 @@ export function MSMEEcosystemPage() {
               <span>CGTMSE Credit Line</span>
               <DollarSign className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹5.00 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Collateral-Free Facility</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -693,7 +648,7 @@ export function MSMEEcosystemPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedScheme.id === item.id && "bg-primary/5 font-semibold"
+                      selectedScheme?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

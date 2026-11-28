@@ -56,18 +56,18 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function BureausPage() {
-  const [bureauName, setBureauName] = useState("Bureau of Energy Efficiency (BEE)");
-  const [bureauCode, setBureauCode] = useState("BEE");
+  const [bureauName, setBureauName] = useState("");
+  const [bureauCode, setBureauCode] = useState("");
   const [category, setCategory] = useState("Standards & Technical Regulatory Bureau");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Power");
-  const [parentDept, setParentDept] = useState("Department of Power");
-  const [headquarters, setHeadquarters] = useState("Sewa Bhawan, R.K. Puram, New Delhi");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
+  const [headquarters, setHeadquarters] = useState("");
   const [website, setWebsite] = useState("https://beeindia.gov.in");
   const [sourceUrl, setSourceUrl] = useState("https://powermin.gov.in");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "Development of energy efficiency standards, star labeling programmes, EV charging station energy metrics, and demand side management under Energy Conservation Act, 2001.",
+    "",
   );
 
   const handleCopyDraft = () => {

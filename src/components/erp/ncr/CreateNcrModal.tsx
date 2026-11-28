@@ -34,25 +34,25 @@ export function CreateNcrModal({
   onCreated,
 }: CreateNcrModalProps) {
   const [ncrNumber, setNcrNumber] = useState(`NCR-2026-${Math.floor(1000 + Math.random() * 9000)}`);
-  const [title, setTitle] = useState("Surface scratch on charging connector housing");
-  const [product, setProduct] = useState("Autonomous W-EVSE 7kW");
-  const [productCode, setProductCode] = useState("EVSE-7KW-001");
-  const [partComponent, setPartComponent] = useState("Charging Connector");
+  const [title, setTitle] = useState("");
+  const [product, setProduct] = useState("");
+  const [productCode, setProductCode] = useState("");
+  const [partComponent, setPartComponent] = useState("");
   const [ncrSource, setNcrSource] = useState<NcrSource>("In-Process Inspection");
-  const [sourceRef, setSourceRef] = useState("IPQC-2026-00358");
+  const [sourceRef, setSourceRef] = useState("");
   const [priority, setPriority] = useState<NcrPriority>("High");
   const [severity, setSeverity] = useState<"Critical" | "Major" | "Minor">("Major");
   const [defectCategory, setDefectCategory] = useState<DefectCategory>("Visual");
   const [problemDescription, setProblemDescription] = useState(
-    "Multiple units show visible surface scratches on the charging connector housing."
+    ""
   );
-  const [affectedQty, setAffectedQty] = useState(50);
-  const [defectQty, setDefectQty] = useState(2);
-  const [plant, setPlant] = useState("Chennai Plant");
+  const [affectedQty, setAffectedQty] = useState(0);
+  const [defectQty, setDefectQty] = useState(0);
+  const [plant, setPlant] = useState("");
   const [department, setDepartment] = useState("Production");
   const [reportedBy, setReportedBy] = useState("");
   const [responsibleOwner, setResponsibleOwner] = useState("");
-  const [dueDate, setDueDate] = useState("20-Sep-2026");
+  const [dueDate, setDueDate] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

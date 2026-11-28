@@ -242,8 +242,7 @@ function KpiMonitoringPage() {
                 <Target className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">186</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 12% vs last quarter</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
 
           {/* 2. On Target */}
@@ -254,7 +253,7 @@ function KpiMonitoringPage() {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">142</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">76.3% achievement</span>
           </div>
 
@@ -266,7 +265,7 @@ function KpiMonitoringPage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">24</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">12.9% needs attention</span>
           </div>
 
@@ -278,7 +277,7 @@ function KpiMonitoringPage() {
                 <AlertOctagon className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">8</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">4.3% immediate action</span>
           </div>
 
@@ -290,7 +289,7 @@ function KpiMonitoringPage() {
                 <Clock className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">17</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↓ 6 this week</span>
           </div>
 
@@ -302,7 +301,7 @@ function KpiMonitoringPage() {
                 <Database className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">5</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <span className="text-[11px] font-medium text-cyan-600 dark:text-cyan-400">2 require correction</span>
           </div>
 
@@ -314,8 +313,7 @@ function KpiMonitoringPage() {
                 <FileCheck2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">11</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↓ 27% vs last month</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
 
           {/* 8. Overall Achievement */}
@@ -326,8 +324,7 @@ function KpiMonitoringPage() {
                 <Award className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">94.2%</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 6.8% vs last quarter</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
         </div>
 
@@ -387,7 +384,7 @@ function KpiMonitoringPage() {
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                 <span className="text-[10px] text-muted-foreground">Total</span>
-                <span className="text-sm font-bold text-foreground">186</span>
+                <span className="text-sm font-bold text-foreground">—</span>
               </div>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-1 text-[11px]">
@@ -699,7 +696,7 @@ function KpiMonitoringPage() {
                 </div>
                 <div>
                   <span className="text-muted-foreground">Last Audited</span>
-                  <div className="font-semibold text-foreground mt-0.5">15 Sep 2026</div>
+                  <div className="font-semibold text-foreground mt-0.5">—</div>
                 </div>
               </div>
 

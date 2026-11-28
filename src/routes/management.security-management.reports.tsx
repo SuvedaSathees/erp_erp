@@ -485,37 +485,10 @@ function SecurityReportsPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 text-slate-700">
-                        <tr className="hover:bg-slate-50/50">
-                          <td className="px-3 py-2 font-mono text-slate-600">SEC-REC-001</td>
-                          <td className="px-3 py-2 font-medium">John Mathew (EMP-1024)</td>
-                          <td className="px-3 py-2">Production Manager</td>
-                          <td className="px-3 py-2 text-emerald-600 font-semibold">Verified Active</td>
-                          <td className="px-3 py-2 text-slate-500">2026-09-28 10:24</td>
-                          <td className="px-3 py-2 text-emerald-700">MFA + JML Compliant</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50/50">
-                          <td className="px-3 py-2 font-mono text-slate-600">SEC-REC-002</td>
-                          <td className="px-3 py-2 font-medium">EVSE Controller Firmware (PCS-02)</td>
-                          <td className="px-3 py-2">IoT / EVSE Asset</td>
-                          <td className="px-3 py-2 text-blue-600 font-semibold">Signed & Monitored</td>
-                          <td className="px-3 py-2 text-slate-500">2026-09-28 09:15</td>
-                          <td className="px-3 py-2 text-emerald-700">OCPP TLS 1.3 OK</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50/50">
-                          <td className="px-3 py-2 font-mono text-slate-600">SEC-REC-003</td>
-                          <td className="px-3 py-2 font-medium">Admin01 (Root Session)</td>
-                          <td className="px-3 py-2">PAM System Admin</td>
-                          <td className="px-3 py-2 text-purple-600 font-semibold">JIT Elevation Active</td>
-                          <td className="px-3 py-2 text-slate-500">2026-09-28 08:12</td>
-                          <td className="px-3 py-2 text-amber-700">Expires in 118 min</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50/50">
-                          <td className="px-3 py-2 font-mono text-slate-600">SEC-REC-004</td>
-                          <td className="px-3 py-2 font-medium">Ramesh S / Anil Verma</td>
-                          <td className="px-3 py-2">SoD Rule: SOD-001</td>
-                          <td className="px-3 py-2 text-emerald-600 font-semibold">Mitigated Control</td>
-                          <td className="px-3 py-2 text-slate-500">2026-09-27 16:30</td>
-                          <td className="px-3 py-2 text-emerald-700">Dual Authorization Active</td>
+                        <tr>
+                          <td colSpan={6} className="py-6 text-center text-xs text-muted-foreground">
+                            Nothing recorded yet
+                          </td>
                         </tr>
                       </tbody>
                     </table>

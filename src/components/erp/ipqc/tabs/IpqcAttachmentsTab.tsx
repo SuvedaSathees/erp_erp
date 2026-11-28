@@ -12,40 +12,7 @@ interface AttachmentItem {
 }
 
 export const IpqcAttachmentsTab: React.FC = () => {
-  const [attachments, setAttachments] = useState<AttachmentItem[]>([
-    {
-      id: "att-01",
-      name: "DRW-EVSE-003_Cable_Assembly.pdf",
-      type: "PDF Document",
-      size: "2.4 MB",
-      uploadedBy: "Engineering Team",
-      date: "01-Sep-2026",
-    },
-    {
-      id: "att-02",
-      name: "WI-ASM-030_Work_Instruction.pdf",
-      type: "PDF Document",
-      size: "1.8 MB",
-      uploadedBy: "Manufacturing Eng",
-      date: "02-Sep-2026",
-    },
-    {
-      id: "att-03",
-      name: "VTT-02_Calibration_Certificate.pdf",
-      type: "PDF Document",
-      size: "0.9 MB",
-      uploadedBy: "Calibration Lab",
-      date: "15-Aug-2026",
-    },
-    {
-      id: "att-04",
-      name: "First_Piece_Setup_Photo.jpg",
-      type: "Image JPEG",
-      size: "3.2 MB",
-      uploadedBy: "",
-      date: "06-Sep-2026",
-    },
-  ]);
+  const [attachments, setAttachments] = useState<AttachmentItem[]>([]);
 
   const handleDelete = (id: string) => {
     setAttachments(attachments.filter((a) => a.id !== id));

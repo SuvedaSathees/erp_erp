@@ -78,7 +78,7 @@ export function SupplierQualityTableCard({
         </div>
         <div className="p-2.5 border-t border-border/40 text-[11px] text-muted-foreground flex items-center justify-between px-4 bg-muted/10">
           <span>Supplier Average Quality Score:</span>
-          <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400">94.4%</span>
+          <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400">—</span>
         </div>
       </CardContent>
     </Card>

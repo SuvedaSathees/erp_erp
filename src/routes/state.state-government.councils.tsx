@@ -101,7 +101,7 @@ function CouncilsPage() {
   const [councilName, setCouncilName] = useState("");
   const [department, setDepartment] = useState("");
   const [parentBody, setParentBody] = useState("");
-  const [jurisdiction, setJurisdiction] = useState("State");
+  const [jurisdiction, setJurisdiction] = useState("");
   const [sectorFocus, setSectorFocus] = useState("EV Charging Infrastructure");
   const [mandate, setMandate] = useState("");
   const [enablingAct, setEnablingAct] = useState("");
@@ -121,7 +121,7 @@ function CouncilsPage() {
   const [selectedTags, setSelectedTags] = useState<string[]>([
     "EV Charging Infrastructure",
   ]);
-  const [purpose, setPurpose] = useState("Industry Consultation");
+  const [purpose, setPurpose] = useState("");
   const [subject, setSubject] = useState("");
 
   // 4. Meetings & Action Tracking

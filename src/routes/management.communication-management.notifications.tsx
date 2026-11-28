@@ -84,30 +84,11 @@ export const Route = createFileRoute("/management/communication-management/notif
   component: NotificationsManagementPage,
 });
 
-const TYPE_DISTRIBUTION = [
-  { name: "Reminder", value: 28, color: "#f59e0b" },
-  { name: "Approval", value: 22, color: "#2563eb" },
-  { name: "Alert", value: 15, color: "#ef4444" },
-  { name: "System", value: 12, color: "#10b981" },
-  { name: "Transactional", value: 10, color: "#8b5cf6" },
-  { name: "Compliance", value: 8, color: "#06b6d4" },
-  { name: "Others", value: 5, color: "#64748b" },
-];
+const TYPE_DISTRIBUTION = [] as Array<{ name: string; value: number; color: string }>;
 
-const DELIVERY_STATUS_DATA = [
-  { name: "Delivered", value: 79, color: "#10b981" },
-  { name: "Read", value: 57, color: "#2563eb" },
-  { name: "Pending", value: 13, color: "#f59e0b" },
-  { name: "Failed", value: 4, color: "#ef4444" },
-  { name: "Bounced", value: 2, color: "#94a3b8" },
-];
+const DELIVERY_STATUS_DATA = [] as Array<{ name: string; value: number; color: string }>;
 
-const NOTIFICATIONS_TREND = [
-  { date: "13 Sep", sent: 120, delivered: 110, read: 80 },
-  { date: "15 Sep", sent: 165, delivered: 155, read: 120 },
-  { date: "17 Sep", sent: 140, delivered: 130, read: 95 },
-  { date: "19 Sep", sent: 196, delivered: 188, read: 142 },
-];
+const NOTIFICATIONS_TREND = [] as Array<{ date: string; sent: number; delivered: number; read: number }>;
 
 function NotificationsManagementPage() {
   const { data: dbRecord } = useQuery({
@@ -187,11 +168,8 @@ function NotificationsManagementPage() {
                 <Mail className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">248</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Total Notifications</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 18%
-                </div>
               </div>
             </div>
 
@@ -201,11 +179,8 @@ function NotificationsManagementPage() {
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">196</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Delivered</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 22%
-                </div>
               </div>
             </div>
 
@@ -215,11 +190,8 @@ function NotificationsManagementPage() {
                 <Eye className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">142</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Read</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 15%
-                </div>
               </div>
             </div>
 
@@ -229,11 +201,8 @@ function NotificationsManagementPage() {
                 <Clock className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">32</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Pending Action</div>
-                <div className="text-[10px] font-bold text-rose-600 flex items-center gap-0.5">
-                  ↓ 20%
-                </div>
               </div>
             </div>
 
@@ -243,11 +212,8 @@ function NotificationsManagementPage() {
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">8</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Escalated</div>
-                <div className="text-[10px] font-bold text-rose-600 flex items-center gap-0.5">
-                  ↓ 11%
-                </div>
               </div>
             </div>
 
@@ -257,11 +223,8 @@ function NotificationsManagementPage() {
                 <Calendar className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">12</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Scheduled</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 33%
-                </div>
               </div>
             </div>
           </div>

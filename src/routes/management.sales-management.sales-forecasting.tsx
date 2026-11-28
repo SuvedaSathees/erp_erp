@@ -61,42 +61,13 @@ export const Route = createFileRoute("/management/sales-management/sales-forecas
   component: SalesForecastingPage,
 });
 
-const REVENUE_TREND_DATA = [
-  { month: "Apr", historical: 0.6, forecast: 0.8, actual: 0.82 },
-  { month: "May", historical: 0.65, forecast: 0.9, actual: 0.95 },
-  { month: "Jun", historical: 0.7, forecast: 1.0, actual: 1.05 },
-  { month: "Jul", historical: 0.75, forecast: 1.1, actual: 1.15 },
-  { month: "Aug", historical: 0.85, forecast: 1.2, actual: 1.25 },
-  { month: "Sep", historical: 0.9, forecast: 1.3, actual: 1.35 },
-  { month: "Oct", historical: 0.95, forecast: 1.35, actual: 1.4 },
-  { month: "Nov", historical: 1.0, forecast: 1.4, actual: 1.45 },
-  { month: "Dec", historical: 1.1, forecast: 1.5, actual: 1.5 },
-  { month: "Jan", historical: 1.2, forecast: 1.55, actual: 1.6 },
-  { month: "Feb", historical: 1.35, forecast: 1.65, actual: 1.7 },
-  { month: "Mar", historical: 1.5, forecast: 1.8, actual: null },
-];
+const REVENUE_TREND_DATA = [] as Array<{ month: string; historical: number; forecast: number; actual: any }>;
 
-const SALES_BY_PRODUCT_DATA = [
-  { product: "W-EVSE 7kW", lastYear: 1.2, forecast: 1.9 },
-  { product: "W-EVSE 11kW", lastYear: 0.8, forecast: 1.7 },
-  { product: "Installation", lastYear: 0.3, forecast: 0.5 },
-  { product: "AMC", lastYear: 0.2, forecast: 0.4 },
-];
+const SALES_BY_PRODUCT_DATA = [] as Array<{ product: string; lastYear: number; forecast: number }>;
 
-const TERRITORY_FORECAST_DATA = [
-  { name: "Tamil Nadu", value: 45, color: "#2563EB" },
-  { name: "Karnataka", value: 22, color: "#0EA5E9" },
-  { name: "Kerala", value: 12, color: "#10B981" },
-  { name: "Telangana", value: 10, color: "#0A3C75" },
-  { name: "Others", value: 11, color: "#F59E0B" },
-];
+const TERRITORY_FORECAST_DATA = [] as Array<{ name: string; value: number; color: string }>;
 
-const FORECAST_ACCURACY_DATA = [
-  { quarter: "Q1", variance: 4, accuracy: 88 },
-  { quarter: "Q2", variance: 5, accuracy: 91 },
-  { quarter: "Q3", variance: -8, accuracy: 89 },
-  { quarter: "Q4", variance: -3, accuracy: 92 },
-];
+const FORECAST_ACCURACY_DATA = [] as Array<{ quarter: string; variance: number; accuracy: number }>;
 
 const STEPPER_STAGES = [
   { id: 1, name: "Data Collection", status: "Complete" },
@@ -118,14 +89,14 @@ function SalesForecastingPage() {
   const [isAddLineOpen, setIsAddLineOpen] = useState(false);
   const [isApprovalOpen, setIsApprovalOpen] = useState(false);
   const [newLine, setNewLine] = useState({
-    product: "W-EVSE 22kW Fast Charger",
+    product: "",
     territory: "Karnataka",
     channel: "Direct",
-    histSales: "₹40.0 L",
-    pipeline: "₹65.0 L",
-    aiForecast: "₹95.0 L",
-    finalForecast: "₹1.05 Cr",
-    confidence: "89%",
+    histSales: "",
+    pipeline: "",
+    aiForecast: "",
+    finalForecast: "",
+    confidence: "",
   });
 
   const handleCalculateForecast = () => {
@@ -206,7 +177,7 @@ function SalesForecastingPage() {
                   {status}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20">
-                  SF-2026-09-001
+                  —
                 </span>
                 <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                   v1.2
@@ -302,7 +273,7 @@ function SalesForecastingPage() {
                     <div className="relative">
                       <input
                         type="text"
-                        defaultValue="Apr-2026 to Mar-2027"
+                        
                         className="w-full text-xs font-medium p-1.5 border rounded-lg pr-6"
                       />
                       <Calendar className="h-3 w-3 text-muted-foreground absolute right-2 top-2.5" />
@@ -331,7 +302,7 @@ function SalesForecastingPage() {
                     <label className="text-[11px] text-muted-foreground block mb-1">Confidence</label>
                     <div className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 w-full justify-center">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-                      88%
+                      —
                     </div>
                   </div>
                   <div>
@@ -401,23 +372,21 @@ function SalesForecastingPage() {
                   <div className="p-2.5 rounded-lg bg-blue-50/50 border border-blue-100 flex items-center justify-between">
                     <div>
                       <p className="text-[11px] text-muted-foreground">Forecast Revenue</p>
-                      <p className="text-base font-bold text-slate-900 tabular">₹4.50 Cr</p>
+                      <p className="text-base font-bold text-slate-900 tabular">—</p>
                     </div>
                     <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">↑ 18% YoY</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
                     <div>
                       <p className="text-[11px] text-muted-foreground">Forecast Units</p>
-                      <p className="text-base font-bold text-slate-900 tabular">295 Units</p>
+                      <p className="text-base font-bold text-slate-900 tabular">—</p>
                     </div>
-                    <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">↑ 22%</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
                     <div>
                       <p className="text-[11px] text-muted-foreground">New Customers</p>
-                      <p className="text-base font-bold text-slate-900 tabular">90 Accounts</p>
+                      <p className="text-base font-bold text-slate-900 tabular">—</p>
                     </div>
-                    <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">↑ 25%</span>
                   </div>
                 </div>
                 <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
@@ -496,7 +465,7 @@ function SalesForecastingPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-xs font-bold font-display text-slate-900">₹4.50 Cr</span>
+                      <span className="text-xs font-bold font-display text-slate-900">—</span>
                       <span className="text-[9px] text-muted-foreground font-medium">Total</span>
                     </div>
                   </div>
@@ -639,7 +608,7 @@ function SalesForecastingPage() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-600">Customer Forecasts</span>
-                      <span className="font-semibold text-slate-800">₹0.90 Cr</span>
+                      <span className="font-semibold text-slate-800">—</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-600">Seasonality</span>
@@ -698,34 +667,9 @@ function SalesForecastingPage() {
                   </thead>
                   <tbody className="divide-y divide-border/40">
                     <tr>
-                      <td className="py-1 font-medium">Q1</td>
-                      <td className="py-1 text-right tabular font-semibold">85,00,000</td>
-                      <td className="py-1 text-right tabular text-muted-foreground">85,00,000</td>
-                      <td className="py-1 text-right text-emerald-600 font-bold">100%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-medium">Q2</td>
-                      <td className="py-1 text-right tabular font-semibold">1,05,00,000</td>
-                      <td className="py-1 text-right tabular text-muted-foreground">1,00,00,000</td>
-                      <td className="py-1 text-right text-emerald-600 font-bold">105%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-medium">Q3</td>
-                      <td className="py-1 text-right tabular font-semibold">1,15,00,000</td>
-                      <td className="py-1 text-right tabular text-muted-foreground">1,25,00,000</td>
-                      <td className="py-1 text-right text-rose-600 font-bold">92%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1 font-medium">Q4</td>
-                      <td className="py-1 text-right tabular font-semibold">1,45,00,000</td>
-                      <td className="py-1 text-right tabular text-muted-foreground">1,50,00,000</td>
-                      <td className="py-1 text-right text-amber-600 font-bold">97%</td>
-                    </tr>
-                    <tr className="font-bold text-primary bg-primary/5">
-                      <td className="py-1">Annual</td>
-                      <td className="py-1 text-right tabular">4,50,00,000</td>
-                      <td className="py-1 text-right tabular">4,50,00,000</td>
-                      <td className="py-1 text-right font-bold">100%</td>
+                      <td colSpan={4} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -896,7 +840,7 @@ function SalesForecastingPage() {
                 </button>
               </div>
               <p className="text-xs text-slate-600">
-                Are you sure you want to approve and lock Sales Forecast <span className="font-bold font-mono text-primary">SF-2026-09-001</span>? This will advance consensus targets to active execution status.
+                Are you sure you want to approve and lock Sales Forecast <span className="font-bold font-mono text-primary">—</span>? This will advance consensus targets to active execution status.
               </p>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs space-y-1">
                 <p className="font-semibold text-slate-800">Forecast Metrics:</p>

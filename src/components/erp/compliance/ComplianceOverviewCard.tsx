@@ -28,9 +28,6 @@ export function ComplianceOverviewCard({ record }: ComplianceOverviewCardProps) 
               <span className="text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
                 {score}%
               </span>
-              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center">
-                <ArrowUpRight className="w-3.5 h-3.5" /> +2.4%
-              </span>
             </div>
             <p className="text-[11px] text-muted-foreground mt-0.5">
               Target threshold: 90% (Audit Ready)
@@ -70,7 +67,7 @@ export function ComplianceOverviewCard({ record }: ComplianceOverviewCardProps) 
               Compliant
             </span>
             <span className="text-lg font-bold text-emerald-700 dark:text-emerald-300 font-mono">
-              45
+              —
             </span>
           </div>
 
@@ -79,7 +76,7 @@ export function ComplianceOverviewCard({ record }: ComplianceOverviewCardProps) 
               Minor Gaps
             </span>
             <span className="text-lg font-bold text-amber-700 dark:text-amber-300 font-mono">
-              3
+              —
             </span>
           </div>
 

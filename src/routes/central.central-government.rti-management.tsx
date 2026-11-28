@@ -64,85 +64,45 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_RTIS = [
-  {
-    id: "RTI-2026-0001",
-    regNo: "DPOWR/R/E/26/01492",
-    subject: "Substation Allocation Criteria & Open Access HT Connectivity for Highway EV Hubs",
-    authority: "Central Electricity Authority (CEA)",
-    ministry: "Ministry of Power",
-    cpio: "Director (Grid Interconnection & RTI CPIO)",
-    filingDate: "2026-10-02",
-    deadline: "2026-11-01",
-    status: "Response Received & Analyzed",
-    appealStatus: "No Appeal Required",
-    website: "https://rtionline.gov.in",
-  },
-  {
-    id: "RTI-2026-0002",
-    regNo: "NHAI/R/2026/09214",
-    subject: "Right of Way (RoW) Clearance Timelines & Concession Fees for Charging Stations",
-    authority: "National Highways Authority of India (NHAI)",
-    ministry: "Ministry of Road Transport and Highways (MoRTH)",
-    cpio: "General Manager (Land & Legal / CPIO)",
-    filingDate: "2026-10-18",
-    deadline: "2026-11-17",
-    status: "Under CPIO Processing",
-    appealStatus: "Pending Reply",
-    website: "https://rtionline.gov.in",
-  },
-  {
-    id: "RTI-2026-0003",
-    regNo: "MHI/R/E/26/00341",
-    subject: "Disbursement Schedule of PM E-DRIVE Capital Subsidy Tranches for FY 2026-27",
-    authority: "Ministry of Heavy Industries (MHI)",
-    ministry: "Ministry of Heavy Industries",
-    cpio: "Under Secretary (Auto / CPIO)",
-    filingDate: "2026-08-10",
-    deadline: "2026-09-09",
-    status: "First Appeal Filed",
-    appealStatus: "First Appeal Hearing Scheduled",
-    website: "https://rtionline.gov.in",
-  },
-];
+const SAMPLE_RTIS: Array<{ id: string; regNo: string; subject: string; authority: string; ministry: string; cpio: string; filingDate: string; deadline: string; status: string; appealStatus: string; website: string }> = [];
 
 export function RTIManagementPage() {
-  const [selectedRti, setSelectedRti] = useState(SAMPLE_RTIS[0]);
+  const [selectedRti, setSelectedRti] = useState<(typeof SAMPLE_RTIS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [rtiId, setRtiId] = useState("RTI-2026-0001");
+  const [rtiId, setRtiId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [workflowType, setWorkflowType] = useState("RTI Application Filed by Company");
-  const [authorityName, setAuthorityName] = useState(SAMPLE_RTIS[0].authority);
-  const [ministryDept, setMinistryDept] = useState(SAMPLE_RTIS[0].ministry);
-  const [cpioName, setCpioName] = useState(SAMPLE_RTIS[0].cpio);
-  const [regNumber, setRegNumber] = useState(SAMPLE_RTIS[0].regNo);
+  const [authorityName, setAuthorityName] = useState("");
+  const [ministryDept, setMinistryDept] = useState("");
+  const [cpioName, setCpioName] = useState("");
+  const [regNumber, setRegNumber] = useState("");
   const [filingMode, setFilingMode] = useState("RTI Online Portal");
-  const [filingDate, setFilingDate] = useState(SAMPLE_RTIS[0].filingDate);
-  const [deadline, setDeadline] = useState(SAMPLE_RTIS[0].deadline);
+  const [filingDate, setFilingDate] = useState("");
+  const [deadline, setDeadline] = useState("");
   const [currentStatus, setCurrentStatus] = useState("Response Received & Analyzed");
   const [appealStatus, setAppealStatus] = useState("No Appeal Required");
-  const [subjectTitle, setSubjectTitle] = useState(SAMPLE_RTIS[0].subject);
+  const [subjectTitle, setSubjectTitle] = useState("");
   const [questionsSummary, setQuestionsSummary] = useState(
-    "1. Certified guidelines for 11kV/22kV dedicated EV substation feeders. 2. Time-bound energization norms under Electricity Rights of Consumers Rules. 3. List of state Discom exemptions on open access cross-subsidy charges."
+    ""
   );
   const [responseSummary, setResponseSummary] = useState(
-    "CPIO provided Gazette Order No. 441 confirming 15-day maximum time limit for EVSE energization and clarifying that no wheeling charges apply for green open access up to 1 MW."
+    ""
   );
-  const [officialUrl, setOfficialUrl] = useState(SAMPLE_RTIS[0].website);
-  const [responsibleOwner, setResponsibleOwner] = useState("Legal & Regulatory Affairs Associate");
+  const [officialUrl, setOfficialUrl] = useState("");
+  const [responsibleOwner, setResponsibleOwner] = useState("");
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    rtiFeeChallanSaved: true,
-    applicationAcknowledgmentSaved: true,
-    cpioTrackingActive: true,
-    officialReplyLogged: true,
-    legalAssessmentDone: true,
-    appealDeadlineMonitored: true,
+    rtiFeeChallanSaved: false,
+    applicationAcknowledgmentSaved: false,
+    cpioTrackingActive: false,
+    officialReplyLogged: false,
+    legalAssessmentDone: false,
+    appealDeadlineMonitored: false,
     firstAppealDraftPrepared: false,
-    cicRegistryCrossChecked: true,
+    cicRegistryCrossChecked: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -559,7 +519,7 @@ export function RTIManagementPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedRti.id === item.id && "bg-primary/5 font-semibold"
+                      selectedRti?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

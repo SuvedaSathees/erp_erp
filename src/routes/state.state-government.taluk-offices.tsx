@@ -84,15 +84,15 @@ function TalukOfficesPage() {
   const [officeName, setOfficeName] = useState("");
   const [officeType, setOfficeType] = useState("Taluk Office");
   const [jurisdiction, setJurisdiction] = useState("Taluk");
-  const [parentDepartment, setParentDepartment] = useState("Revenue Department");
+  const [parentDepartment, setParentDepartment] = useState("");
   const [parentDistrictOffice, setParentDistrictOffice] = useState("");
-  const [businessRelevance, setBusinessRelevance] = useState("EV charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
   const [internalCode, setInternalCode] = useState("");
   const [website, setWebsite] = useState("");
 
   // Section 2: Office Address & Official Contacts
   const [contactName, setContactName] = useState("");
-  const [designation, setDesignation] = useState("Tahsildar & Taluk Executive Magistrate");
+  const [designation, setDesignation] = useState("");
   const [email, setEmail] = useState("");
   const [telephone, setTelephone] = useState("");
   const [address, setAddress] = useState("");
@@ -106,7 +106,7 @@ function TalukOfficesPage() {
   ]);
 
   // Section 4: Local Matter & Follow-up Tracking
-  const [matter, setMatter] = useState("Local project and site coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"Low" | "Normal" | "High" | "Urgent">("High");
   const [objective, setObjective] = useState("");
@@ -120,14 +120,7 @@ function TalukOfficesPage() {
   const [validationChecked, setValidationChecked] = useState<Record<number, boolean>>({});
 
   // Follow-up Notes
-  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([
-    {
-      id: "1",
-      date: "2026-11-06",
-      author: "Land Affairs Coordinator",
-      text: "Conducted preliminary revenue field boundary inspection with Taluk Revenue Inspector.",
-    },
-  ]);
+  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([]);
   const [newNoteText, setNewNoteText] = useState("");
 
   const toggleTag = (tag: string) => {

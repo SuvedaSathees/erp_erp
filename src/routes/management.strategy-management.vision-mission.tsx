@@ -267,7 +267,7 @@ function VisionMissionPage() {
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-2xl font-extrabold text-foreground">72%</span>
+                <span className="text-2xl font-extrabold text-foreground">—</span>
                 <span className="text-[10px] text-muted-foreground font-semibold">Alignment Score</span>
               </div>
             </div>
@@ -348,7 +348,7 @@ function VisionMissionPage() {
 
             <div className="pt-2 border-t text-[11px] text-muted-foreground flex items-center justify-between">
               <span>Average Alignment</span>
-              <span className="font-bold text-foreground">72.6%</span>
+              <span className="font-bold text-foreground">—</span>
             </div>
           </div>
 
@@ -543,39 +543,9 @@ function VisionMissionPage() {
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     <tr>
-                      <td className="py-2 px-2 text-muted-foreground">1</td>
-                      <td className="py-2 px-2 font-semibold text-foreground">Highway Charging Network</td>
-                      <td className="py-2 px-2 text-muted-foreground">Market Expansion</td>
-                      <td className="py-2 px-2 font-bold text-blue-600">75%</td>
-                      <td className="py-2 px-2 text-emerald-600 font-semibold">In Progress</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-2 text-muted-foreground">2</td>
-                      <td className="py-2 px-2 font-semibold text-foreground">Autonomous W-EVSE R&D</td>
-                      <td className="py-2 px-2 text-muted-foreground">Innovation</td>
-                      <td className="py-2 px-2 font-bold text-blue-600">60%</td>
-                      <td className="py-2 px-2 text-emerald-600 font-semibold">In Progress</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-2 text-muted-foreground">3</td>
-                      <td className="py-2 px-2 font-semibold text-foreground">Franchise Partner Network</td>
-                      <td className="py-2 px-2 text-muted-foreground">Growth</td>
-                      <td className="py-2 px-2 font-bold text-amber-600">45%</td>
-                      <td className="py-2 px-2 text-amber-600 font-semibold">Planning</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-2 text-muted-foreground">4</td>
-                      <td className="py-2 px-2 font-semibold text-foreground">Manufacturing Scale-up</td>
-                      <td className="py-2 px-2 text-muted-foreground">Operations</td>
-                      <td className="py-2 px-2 font-bold text-blue-600">65%</td>
-                      <td className="py-2 px-2 text-emerald-600 font-semibold">In Progress</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-2 text-muted-foreground">5</td>
-                      <td className="py-2 px-2 font-semibold text-foreground">Green Energy Integration</td>
-                      <td className="py-2 px-2 text-muted-foreground">Sustainability</td>
-                      <td className="py-2 px-2 font-bold text-amber-600">40%</td>
-                      <td className="py-2 px-2 text-amber-600 font-semibold">Planning</td>
+                      <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -616,7 +586,7 @@ function VisionMissionPage() {
                 <div className="flex items-start gap-2.5 p-2 rounded bg-card/80 border">
                   <span className="h-2 w-2 rounded-full bg-amber-500 mt-1.5 shrink-0" />
                   <p className="text-foreground/90">
-                    Renewable energy integration can reduce operational cost by <strong>22%</strong>.
+                    Renewable energy integration can reduce operational cost by <strong>—</strong>.
                   </p>
                 </div>
               </div>

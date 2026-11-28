@@ -140,7 +140,7 @@ export function PilotProductionListPage({
                 <span className="text-2xl font-black text-purple-600 dark:text-purple-400 font-mono">
                   {kpis.avgOee}%
                 </span>
-                <span className="text-xs text-muted-foreground font-medium">Target: 80%</span>
+                <span className="text-xs text-muted-foreground font-medium">Target: —</span>
               </div>
               <span className="text-[11px] text-purple-600 dark:text-purple-400 font-semibold block">
                 Line Utilization & Speed
@@ -158,7 +158,7 @@ export function PilotProductionListPage({
                 <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
                   {kpis.avgFpy}%
                 </span>
-                <span className="text-xs text-muted-foreground font-medium">Target: 95%</span>
+                <span className="text-xs text-muted-foreground font-medium">Target: —</span>
               </div>
               <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold block">
                 High Quality Conformance

@@ -150,7 +150,7 @@ export function UiUxDevelopmentNewPage({
 
   const [isReviewDecisionOpen, setIsReviewDecisionOpen] = useState(false);
   const [reviewDecision, setReviewDecision] = useState<UiUxDevelopmentApprovalDecision>("Approved");
-  const [reviewCommentInput, setReviewCommentInput] = useState("Executive design system and persona alignment gates approved.");
+  const [reviewCommentInput, setReviewCommentInput] = useState("");
 
   const [previewDoc, setPreviewDoc] = useState<{ label: string; filename: string; size?: string } | null>(null);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
@@ -187,7 +187,7 @@ export function UiUxDevelopmentNewPage({
   const [isPrototypeModalOpen, setIsPrototypeModalOpen] = useState(false);
   const [showAddReviewerModal, setShowAddReviewerModal] = useState(false);
   const [newReviewerName, setNewReviewerName] = useState("");
-  const [newReviewerRole, setNewReviewerRole] = useState("UI/UX Designer");
+  const [newReviewerRole, setNewReviewerRole] = useState("");
 
   // Mutations
   const saveDraftMutation = useMutation({
@@ -1978,14 +1978,14 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                       <span className="font-bold text-foreground block">v2.0.0</span>
                       <span className="text-[10px] text-muted-foreground">Hi-fi wireframe baselines</span>
                     </div>
-                    <span className="text-[10px] text-muted-foreground font-mono">18 Jun 2024</span>
+                    <span className="text-[10px] text-muted-foreground font-mono">—</span>
                   </div>
                   <div className="p-2.5 rounded-lg border bg-muted/40 flex justify-between items-center">
                     <div>
                       <span className="font-bold text-foreground block">v1.0.0</span>
                       <span className="text-[10px] text-muted-foreground">Initial low-fi & personas</span>
                     </div>
-                    <span className="text-[10px] text-muted-foreground font-mono">01 Jun 2024</span>
+                    <span className="text-[10px] text-muted-foreground font-mono">—</span>
                   </div>
                 </CardContent>
               </Card>
@@ -2510,15 +2510,15 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
               <div className="grid grid-cols-3 gap-2 text-xs pt-2">
                 <div className="p-2 rounded bg-slate-900 border border-slate-800">
                   <span className="text-slate-400 block text-[10px]">State of Charge</span>
-                  <span className="text-white font-bold text-sm font-mono">78%</span>
+                  <span className="text-white font-bold text-sm font-mono">—</span>
                 </div>
                 <div className="p-2 rounded bg-slate-900 border border-slate-800">
                   <span className="text-slate-400 block text-[10px]">Energy Delivered</span>
-                  <span className="text-white font-bold text-sm font-mono">14.6 kWh</span>
+                  <span className="text-white font-bold text-sm font-mono">—</span>
                 </div>
                 <div className="p-2 rounded bg-slate-900 border border-slate-800">
                   <span className="text-slate-400 block text-[10px]">Est. Time Remaining</span>
-                  <span className="text-white font-bold text-sm font-mono">22 mins</span>
+                  <span className="text-white font-bold text-sm font-mono">—</span>
                 </div>
               </div>
             </div>

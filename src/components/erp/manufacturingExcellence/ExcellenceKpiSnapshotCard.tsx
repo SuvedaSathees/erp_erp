@@ -89,7 +89,7 @@ export const ExcellenceKpiSnapshotCard: React.FC<ExcellenceKpiSnapshotCardProps>
 
           <div className="flex flex-col rounded-lg border border-border/60 bg-muted/20 p-2 text-center">
             <span className="text-[10px] font-bold text-muted-foreground">Cost Saving (₹)</span>
-            <span className="my-0.5 text-xs font-black text-emerald-600 dark:text-emerald-400">18.75 L</span>
+            <span className="my-0.5 text-xs font-black text-emerald-600 dark:text-emerald-400">—</span>
             <div className="flex justify-center">{renderSparkline([5, 8, 12, 15, 18.75], "#10b981")}</div>
           </div>
         </div>

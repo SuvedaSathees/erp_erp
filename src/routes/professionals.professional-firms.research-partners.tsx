@@ -127,38 +127,7 @@ export function ResearchPartnersPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "RES-2026-0001",
-      partnerName: "IIT Madras - Centre for Battery Engineering & EVs (C-BEEV)",
-      category: "University / Academic Institution",
-      specialisation: "High-Frequency Wireless Resonant Magnetics & Thermal Modelling",
-      contactPerson: "Prof. Ashok Jhunjhunwala",
-      phone: "+91 44 2257 8890",
-      email: "ashok@ee.iitm.ac.in",
-      status: "Active Project",
-      engagementType: "Joint R&D Project",
-      contractValue: "₹28,00,000",
-      checklistScore: "10/10",
-      rating: "5.0 / 5.0",
-      validTill: "31 Dec 2027",
-    },
-    {
-      id: "RES-2026-0002",
-      partnerName: "CSIR - Central Electrochemical Research Institute (CECRI)",
-      category: "R&D Institute (CSIR / DRDO / ISRO / National Lab)",
-      specialisation: "Solid-state cell impedance & fast wireless charging cycling",
-      contactPerson: "Dr. N. Kalaiselvi",
-      phone: "+91 4565 227777",
-      email: "director@cecri.res.in",
-      status: "MoU Signed",
-      engagementType: "Sponsored Research",
-      contractValue: "₹15,00,000",
-      checklistScore: "9/10",
-      rating: "4.8 / 5.0",
-      validTill: "30 Jun 2027",
-    },
-  ]);
+  const [register, setRegister] = useState<any[]>([]);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

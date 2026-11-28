@@ -97,15 +97,15 @@ function BuildingApprovalPage() {
   // 1. Applicant & Site Identification
   const [applicantEntity, setApplicantEntity] = useState("Magnertia Private Limited");
   const [stateName, setStateName] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [localBodyArea, setLocalBodyArea] = useState("");
   const [approvalAuthority, setApprovalAuthority] = useState("");
-  const [siteAddress, setSiteAddress] = useState("Namakkal, Tamil Nadu");
+  const [siteAddress, setSiteAddress] = useState("");
   const [surveyPlotNo, setSurveyPlotNo] = useState("");
   const [proposedProject, setProposedProject] = useState(
-    "Autonomous robotic wireless EV charging equipment manufacturing and R&D facility"
+    ""
   );
-  const [landOwnership, setLandOwnership] = useState("Owned / leased — to be confirmed");
+  const [landOwnership, setLandOwnership] = useState("");
   const [permittedLandUse, setPermittedLandUse] = useState("Industrial — confirmation pending");
 
   // 2. Building Classification & Design Parameters

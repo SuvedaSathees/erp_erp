@@ -179,21 +179,21 @@ function VendorComparisonPage() {
   // New Comparison Form State
   const [newComparisonForm, setNewComparisonForm] = useState({
     sourceType: "RFQ",
-    sourceNumber: "RFQ-2026-000412",
-    requirementTitle: "Smart EV Charging Infrastructure Equipment",
+    sourceNumber: "",
+    requirementTitle: "",
     evaluationMethod: "Multi-Criteria Weighted Scoring (QCBS)",
-    estimatedValue: 4850000,
+    estimatedValue: 0,
     evaluator: "",
   });
 
   // Recommend Award Form State
   const [recommendForm, setRecommendForm] = useState({
-    winner: "VoltTech Engineers (Vendor C)",
-    agreedValue: 5510000,
-    sanctionAuthority: "Vikas Jain (VP Procurement)",
+    winner: "",
+    agreedValue: 0,
+    sanctionAuthority: "",
     sanctionType: "Executive Committee Sanction",
-    targetPoDate: "2026-05-25",
-    remarks: "Unanimously approved for Purchase Order and Contract issuance based on QCBS score of 91.5 and superior SLA terms.",
+    targetPoDate: "",
+    remarks: "",
   });
 
   // Document Upload Form
@@ -646,7 +646,7 @@ function VendorComparisonPage() {
               <div className="grid gap-4 sm:grid-cols-3 text-xs">
                 <div className="p-3.5 rounded-lg border border-border/80 bg-card space-y-1">
                   <span className="text-muted-foreground">Evaluated Landed Cost:</span>
-                  <div className="text-base font-black text-foreground font-mono">₹ 55,20,000.00</div>
+                  <div className="text-base font-black text-foreground font-mono">—</div>
                   <p className="text-[11px] text-muted-foreground">Within approved budget head ceiling</p>
                 </div>
 
@@ -1136,7 +1136,7 @@ function VendorComparisonPage() {
                   </div>
                   <div>
                     <span className="text-muted-foreground text-[10px]">Evaluated Landed Value</span>
-                    <div className="font-bold text-foreground mt-0.5">₹ 55,10,000.00</div>
+                    <div className="font-bold text-foreground mt-0.5">—</div>
                   </div>
                 </div>
 

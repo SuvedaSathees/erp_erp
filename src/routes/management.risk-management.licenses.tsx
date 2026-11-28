@@ -145,16 +145,16 @@ function LicensesManagementPage() {
   // New Document modal input state
   const [newDocName, setNewDocName] = useState("");
   const [newDocType, setNewDocType] = useState<LinkedDocument["type"]>("License");
-  const [newDocExpiry, setNewDocExpiry] = useState("31-Dec-2027");
+  const [newDocExpiry, setNewDocExpiry] = useState("");
 
   // New Inspection modal input state
-  const [newInspInspector, setNewInspInspector] = useState("Municipal Health & Fire Officer");
-  const [newInspFindings, setNewInspFindings] = useState("Routine annual premises compliance check completed.");
+  const [newInspInspector, setNewInspInspector] = useState("");
+  const [newInspFindings, setNewInspFindings] = useState("");
 
   // New Action modal input state
   const [newActionTitle, setNewActionTitle] = useState("");
   const [newActionOwner, setNewActionOwner] = useState("");
-  const [newActionDate, setNewActionDate] = useState("15-Oct-2026");
+  const [newActionDate, setNewActionDate] = useState("");
 
   // Filtered reports
   const filteredReports = useMemo(() => {
@@ -249,7 +249,7 @@ function LicensesManagementPage() {
                     Active
                   </span>
                   <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-900">
-                    LIC-2026-001
+                    —
                   </span>
                   <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
                     v1.0
@@ -362,15 +362,12 @@ function LicensesManagementPage() {
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">28</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Total Licenses
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 12%
-            </span>
           </div>
 
           {/* 2. Active Licenses */}
@@ -380,15 +377,12 @@ function LicensesManagementPage() {
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">22</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Active Licenses
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 10%
-            </span>
           </div>
 
           {/* 3. Renewal Due */}
@@ -398,15 +392,12 @@ function LicensesManagementPage() {
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">4</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Renewal Due
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 rounded">
-              ↑ 33%
-            </span>
           </div>
 
           {/* 4. Expired Licenses */}
@@ -416,15 +407,12 @@ function LicensesManagementPage() {
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">2</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Expired Licenses
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 px-1.5 py-0.5 rounded">
-              ↓ 50%
-            </span>
           </div>
 
           {/* 5. Applications in Progress */}
@@ -434,15 +422,12 @@ function LicensesManagementPage() {
                 <FileCheck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">3</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Applications in Progress
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
-              ↓ 0%
-            </span>
           </div>
 
           {/* 6. License Compliance */}
@@ -452,15 +437,12 @@ function LicensesManagementPage() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">96%</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   License Compliance
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 8%
-            </span>
           </div>
         </div>
 
@@ -1480,7 +1462,7 @@ function LicensesManagementPage() {
                                 <span className="tabular-nums font-bold">{score}</span>
                                 {isCurrent && (
                                   <span className="text-[9px] uppercase tracking-wider font-extrabold bg-blue-700 text-white px-1 rounded">
-                                    LIC-001
+                                    —
                                   </span>
                                 )}
                               </div>
@@ -1868,7 +1850,7 @@ function LicensesManagementPage() {
                     Statutory Filing ID
                   </span>
                   <span className="text-base font-bold font-mono text-slate-900 dark:text-white mt-1 block">
-                    ARN-CMC-2024-8891
+                    —
                   </span>
                   <span className="text-xs text-emerald-600 font-semibold mt-1 inline-flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Formal Filing Acknowledged
@@ -1879,7 +1861,7 @@ function LicensesManagementPage() {
                     Application Fee Paid
                   </span>
                   <span className="text-base font-bold font-mono text-slate-900 dark:text-white mt-1 block">
-                    ₹ 18,500.00
+                    —
                   </span>
                   <span className="text-xs text-slate-500 mt-1 block">Treasury Challan: CH-99014</span>
                 </div>
@@ -2082,17 +2064,17 @@ function LicensesManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
                 <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
                   <span className="text-slate-500 block">Current License Expiry</span>
-                  <span className="text-base font-bold text-slate-900 dark:text-white mt-1 block">31-Dec-2026</span>
+                  <span className="text-base font-bold text-slate-900 dark:text-white mt-1 block">—</span>
                   <span className="text-emerald-600 font-semibold text-[11px]">828 Days Remaining</span>
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
                   <span className="text-slate-500 block">Early Filing Threshold</span>
-                  <span className="text-base font-bold text-slate-900 dark:text-white mt-1 block">02-Oct-2026</span>
+                  <span className="text-base font-bold text-slate-900 dark:text-white mt-1 block">—</span>
                   <span className="text-slate-500 text-[11px]">90-Day Window Alert</span>
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
                   <span className="text-slate-500 block">Projected Renewal Fee</span>
-                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white mt-1 block">₹ 18,500</span>
+                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white mt-1 block">—</span>
                   <span className="text-slate-500 text-[11px]">Budget Approved</span>
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
@@ -2379,7 +2361,7 @@ function LicensesManagementPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="30-Sep-2026"
+                  
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                 />
               </div>
@@ -2389,7 +2371,7 @@ function LicensesManagementPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="Ramesh S (Operations / Administration)"
+                  
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                 />
               </div>
@@ -2600,7 +2582,7 @@ function LicensesManagementPage() {
                 </div>
                 <div className="text-right">
                   <span className="text-slate-500 block">Date of Issue:</span>
-                  <span className="font-bold text-slate-900 dark:text-white">01-Jan-2024</span>
+                  <span className="font-bold text-slate-900 dark:text-white">—</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block">License Holder:</span>

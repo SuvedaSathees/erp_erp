@@ -955,7 +955,7 @@ Review Notes: ${form.reviewComments || "Executive committee launch review."}
                         </div>
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Market Readiness</span>
-                          <span className="font-bold text-emerald-600">88/100</span>
+                          <span className="font-bold text-emerald-600">—</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Financial Feasibility</span>
@@ -1041,11 +1041,11 @@ Review Notes: ${form.reviewComments || "Executive committee launch review."}
           <div className="space-y-3 text-xs py-2">
             <div>
               <label className="font-semibold block mb-1">Select Date:</label>
-              <Input type="date" defaultValue="2024-11-01" className="text-xs" />
+              <Input type="date" className="text-xs" />
             </div>
             <div>
               <label className="font-semibold block mb-1">Participants:</label>
-              <Input defaultValue="Rahul Verma (Manager), Ananya Iyer (VP), GTM Lead" className="text-xs" />
+              <Input className="text-xs" />
             </div>
           </div>
           <DialogFooter>

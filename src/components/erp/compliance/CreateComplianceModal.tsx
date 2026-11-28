@@ -32,14 +32,14 @@ export function CreateComplianceModal({
   onOpenChange,
   onRecordCreated,
 }: CreateComplianceModalProps) {
-  const [title, setTitle] = useState("IATF 16949:2016 Clause 8.3 - Design and Development of Products");
-  const [standardRef, setStandardRef] = useState("IATF 16949:2016");
-  const [clauseRef, setClauseRef] = useState("Clause 8.3.1 - 8.3.6");
+  const [title, setTitle] = useState("");
+  const [standardRef, setStandardRef] = useState("");
+  const [clauseRef, setClauseRef] = useState("");
   const [category, setCategory] = useState<ComplianceCategory>("ISO Standard");
   const [complianceType, setComplianceType] = useState<ComplianceType>("Mandatory");
   const [riskLevel, setRiskLevel] = useState<RiskLevel>("High");
   const [responsibleOwner, setResponsibleOwner] = useState("");
-  const [department, setDepartment] = useState("Quality Assurance & Operations");
+  const [department, setDepartment] = useState("");
   const [scope, setScope] = useState("Applies to automotive electrical drives, firmware controllers, and assembly facilities.");
   const [isLoading, setIsLoading] = useState(false);
 

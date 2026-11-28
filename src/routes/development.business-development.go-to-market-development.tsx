@@ -50,6 +50,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/go-to-market-development",
 )({
@@ -152,7 +153,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -580,13 +581,13 @@ function GtmDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          <ScoreGauge label="Overall GTM Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Market Readiness" score={formData.marketReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Sales Readiness" score={formData.salesReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Marketing Readiness" score={formData.marketingReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Launch Readiness" score={formData.launchReadinessScore} sub="Excellent" size="normal" />
-          <ScoreGauge label="AI GTM Score" score={formData.aiGtmScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall GTM Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Market Readiness" score={formData.marketReadinessScore} size="normal" />
+          <ScoreGauge label="Sales Readiness" score={formData.salesReadinessScore} size="normal" />
+          <ScoreGauge label="Marketing Readiness" score={formData.marketingReadinessScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialScore} size="normal" />
+          <ScoreGauge label="Launch Readiness" score={formData.launchReadinessScore} size="normal" />
+          <ScoreGauge label="AI GTM Score" score={formData.aiGtmScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1373,7 +1374,7 @@ function GtmDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Revenue Forecast</span>
-                <span className="text-lg font-bold text-foreground font-mono">₹ 25.00 Cr</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Launch Readiness</span>
@@ -1395,7 +1396,7 @@ function GtmDevelopmentPageForm() {
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">2. Sales & Marketing Commercial Strategy</h4>
                 <p className="text-muted-foreground"><strong>USP:</strong> {formData.usp}</p>
-                <p className="text-muted-foreground mt-1"><strong>Marketing Budget:</strong> ₹ 1.25 Cr | <strong>Sales Targets:</strong> ₹ 25.00 Cr | <strong>Gross Margin:</strong> 42%</p>
+                <p className="text-muted-foreground mt-1"><strong>Marketing Budget:</strong> ₹ 1.25 Cr | <strong>Sales Targets:</strong> ₹ 25.00 Cr | <strong>Gross Margin:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">

@@ -116,10 +116,10 @@ export function WorkflowAutomationPage() {
 
   const [form, setForm] = useState(initialForm);
   const [steps, setSteps] = useState([
-    { id: 1, name: "Validate mandatory statutory documents", type: "Validation", executor: "System Rule", enabled: true },
-    { id: 2, name: "Generate technical review task for engineering team", type: "Task Creation", executor: "Engineering Lead", enabled: true },
-    { id: 3, name: "Send high-priority notification to legal counsel", type: "Notification", executor: "Notification Bot", enabled: true },
-    { id: 4, name: "Write immutable event record to compliance audit log", type: "Audit Log", executor: "Audit Daemon", enabled: true },
+    { id: 1, name: "Validate mandatory statutory documents", type: "Validation", executor: "", enabled: true },
+    { id: 2, name: "Generate technical review task for engineering team", type: "Task Creation", executor: "", enabled: true },
+    { id: 3, name: "Send high-priority notification to legal counsel", type: "Notification", executor: "", enabled: true },
+    { id: 4, name: "Write immutable event record to compliance audit log", type: "Audit Log", executor: "", enabled: true },
   ]);
 
   const [checkedItems, setCheckedItems] = useState<Record<number, boolean>>({});

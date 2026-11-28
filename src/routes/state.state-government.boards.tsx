@@ -99,7 +99,7 @@ function BoardsPage() {
   const [legalStatus, setLegalStatus] = useState("To be verified");
   const [enablingAct, setEnablingAct] = useState("");
   const [code, setCode] = useState("");
-  const [jurisdiction, setJurisdiction] = useState("To be verified");
+  const [jurisdiction, setJurisdiction] = useState("");
   const [parentDepartment, setParentDepartment] = useState("");
   const [reportingAuthority, setReportingAuthority] = useState("");
   const [mandate, setMandate] = useState("");
@@ -121,7 +121,7 @@ function BoardsPage() {
   ]);
 
   // 4. Government Programme & Engagement Tracking
-  const [matter, setMatter] = useState("Government board engagement and infrastructure coordination");
+  const [matter, setMatter] = useState("");
   const [schemeReference, setSchemeReference] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"High" | "Urgent" | "Normal" | "Low">("High");

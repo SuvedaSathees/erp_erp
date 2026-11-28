@@ -168,7 +168,7 @@ function IssueManagementFormPage() {
   const [itemsPerPage, setItemsPerPage] = useState(8);
 
   // Filters
-  const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
+  const [filterProject, setFilterProject] = useState("");
   const [filterWbs, setFilterWbs] = useState("All WBS");
   const [filterCategory, setFilterCategory] = useState("All Categories");
   const [filterStatus, setFilterStatus] = useState("All Status");
@@ -193,12 +193,12 @@ function IssueManagementFormPage() {
   const [newCategory, setNewCategory] = useState<IssueItem["category"]>("Procurement");
   const [newPriority, setNewPriority] = useState<IssueItem["priority"]>("Critical");
   const [newSeverity, setNewSeverity] = useState<IssueItem["severity"]>("Severe");
-  const [newOwner, setNewOwner] = useState("Procurement Manager");
+  const [newOwner, setNewOwner] = useState("");
   const [newReportedBy, setNewReportedBy] = useState("Project Manager");
-  const [newDueDate, setNewDueDate] = useState("08 Sep 2026");
+  const [newDueDate, setNewDueDate] = useState("");
   const [newDescription, setNewDescription] = useState("");
-  const [newCostImpact, setNewCostImpact] = useState("₹ 4.50 L");
-  const [newScheduleImpact, setNewScheduleImpact] = useState("+12 Days");
+  const [newCostImpact, setNewCostImpact] = useState("");
+  const [newScheduleImpact, setNewScheduleImpact] = useState("");
 
   const handleClearFilters = () => {
     setFilterWbs("All WBS");
@@ -414,7 +414,7 @@ ${issues
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -494,9 +494,7 @@ ${issues
                   onChange={(e) => setFilterProject(e.target.value)}
                   className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>Smart EV Charging Infrastructure</option>
-                  <option>Solar Energy Plant Phase 2</option>
-                  <option>Industrial Automation Hub</option>
+                  <option value="">All projects</option>
                 </select>
               </div>
 
@@ -505,7 +503,7 @@ ${issues
                   Project Code
                 </span>
                 <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  PRJ-2026-0195
+                  —
                 </div>
               </div>
 
@@ -688,7 +686,7 @@ ${issues
                   Total Issues
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  47
+                  —
                 </span>
                 <span className="text-[10px] text-primary font-semibold block mt-1">
                   View All Issues →
@@ -715,10 +713,10 @@ ${issues
                   Critical Issues
                 </span>
                 <span className="text-xl font-bold font-mono text-rose-600 mt-0.5 block">
-                  4
+                  —
                 </span>
                 <span className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold block mt-1">
-                  8.5% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 flex items-center justify-center shrink-0">
@@ -742,10 +740,10 @@ ${issues
                   High Issues
                 </span>
                 <span className="text-xl font-bold font-mono text-amber-600 mt-0.5 block">
-                  11
+                  —
                 </span>
                 <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold block mt-1">
-                  23.4% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -769,10 +767,10 @@ ${issues
                   Medium Issues
                 </span>
                 <span className="text-xl font-bold font-mono text-yellow-600 mt-0.5 block">
-                  18
+                  —
                 </span>
                 <span className="text-[10px] text-yellow-600 dark:text-yellow-400 font-semibold block mt-1">
-                  38.3% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-yellow-500/10 text-yellow-600 dark:bg-yellow-500/20 dark:text-yellow-400 flex items-center justify-center shrink-0">
@@ -796,10 +794,10 @@ ${issues
                   Low Issues
                 </span>
                 <span className="text-xl font-bold font-mono text-emerald-600 mt-0.5 block">
-                  14
+                  —
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
-                  29.8% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -823,10 +821,10 @@ ${issues
                   Overdue Actions
                 </span>
                 <span className="text-xl font-bold font-mono text-primary mt-0.5 block">
-                  6
+                  —
                 </span>
                 <span className="text-[10px] text-primary dark:text-blue-400 font-semibold block mt-1">
-                  12.8% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary dark:bg-blue-500/20 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -902,12 +900,7 @@ ${issues
                 </Badge>
               </CardHeader>
               <CardContent className="p-3 space-y-3">
-                {[
-                  { label: "Critical", count: "4 (8.5%)", pct: 15, barColor: "bg-rose-600", priority: "Critical" },
-                  { label: "High", count: "11 (23.4%)", pct: 40, barColor: "bg-orange-500", priority: "High" },
-                  { label: "Medium", count: "18 (38.3%)", pct: 75, barColor: "bg-amber-400", priority: "Medium" },
-                  { label: "Low", count: "14 (29.8%)", pct: 55, barColor: "bg-emerald-500", priority: "Low" },
-                ].map((p) => (
+                {([] as Array<{ label: string; count: string; pct: number; barColor: string; priority: string }>).map((p) => (
                   <div
                     key={p.label}
                     onClick={() => {
@@ -940,14 +933,7 @@ ${issues
                 </Badge>
               </CardHeader>
               <CardContent className="p-3 space-y-2">
-                {[
-                  { cat: "Procurement", val: "12 (25.5%)", pct: 85, color: "bg-blue-600" },
-                  { cat: "Technical", val: "9 (19.1%)", pct: 65, color: "bg-orange-500" },
-                  { cat: "Quality", val: "7 (14.9%)", pct: 50, color: "bg-teal-500" },
-                  { cat: "Resource", val: "6 (12.8%)", pct: 42, color: "bg-blue-500" },
-                  { cat: "Schedule", val: "5 (10.6%)", pct: 35, color: "bg-cyan-500" },
-                  { cat: "Others", val: "8 (17.0%)", pct: 58, color: "bg-slate-500" },
-                ].map((row) => (
+                {([] as Array<{ cat: string; val: string; pct: number; color: string }>).map((row) => (
                   <div
                     key={row.cat}
                     onClick={() => {
@@ -1202,7 +1188,6 @@ ${issues
                   </select>
                 </div>
               </div>
-            
             </CardContent>
           </Card>
 
@@ -1393,11 +1378,11 @@ ${issues
                     <text x="10" y="114" fontSize="7" fill="#94a3b8">0</text>
 
                     {/* Opened Line (Blue) */}
-                    <polyline fill="none" stroke="#2563eb" strokeWidth="1.5" points="35,65 75,58 115,48 155,62 195,68 245,55" />
+                    <polyline fill="none" stroke="#2563eb" strokeWidth="1.5" points="" />
                     {/* Resolved Line (Green) */}
-                    <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="35,80 75,76 115,70 155,66 195,60 245,58" />
+                    <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="" />
                     {/* Closed Line (Navy) */}
-                    <polyline fill="none" stroke="#0A3C75" strokeWidth="1.5" points="35,95 75,90 115,86 155,80 195,74 245,70" />
+                    <polyline fill="none" stroke="#0A3C75" strokeWidth="1.5" points="" />
 
                     <circle cx="245" cy="55" r="2.5" fill="#2563eb" />
                     <circle cx="245" cy="58" r="2.5" fill="#10b981" />
@@ -1476,7 +1461,7 @@ ${issues
                     <circle cx="50" cy="50" r="38" stroke="#94a3b8" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="227" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">41</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Total Actions</span>
                   </div>
                 </div>
@@ -1518,13 +1503,7 @@ ${issues
                 <span className="text-[10px] text-muted-foreground font-semibold">Amount (₹)</span>
               </CardHeader>
               <CardContent className="p-3 text-xs space-y-2">
-                {[
-                  { id: "I-001", title: "Controller delivery delayed", amt: "4.50 L" },
-                  { id: "I-009", title: "Cable harness breakdown", amt: "3.10 L" },
-                  { id: "I-016", title: "Site civil excavation hit utility", amt: "2.75 L" },
-                  { id: "I-003", title: "Material rejection in QC", amt: "2.20 L" },
-                  { id: "I-010", title: "Transformer earthing failure", amt: "1.80 L" },
-                ].map((item) => (
+                {([] as Array<{ id: string; title: string; amt: string }>).map((item) => (
                   <div
                     key={item.id}
                     onClick={() => {
@@ -1865,7 +1844,7 @@ ${issues
             <div className="space-y-3 text-xs">
               <div>
                 <label className="font-bold block mb-1">Corrective Action:</label>
-                <Input defaultValue="Activate Alternate Supplier & Place Backup Order" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
@@ -1874,12 +1853,12 @@ ${issues
                 </div>
                 <div>
                   <label className="font-bold block mb-1">Target Date:</label>
-                  <Input defaultValue="08-Sep-2026" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
               <div>
                 <label className="font-bold block mb-1">Expected Deliverable:</label>
-                <Input defaultValue="Restore controller supply without delaying M-004" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
             </div>
             <DialogFooter className="gap-2">
@@ -1948,7 +1927,7 @@ ${issues
               <div className="grid grid-cols-2 gap-2 text-center p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border">
                 <div>
                   <span className="text-[10px] text-muted-foreground block">On-Time Turnaround</span>
-                  <span className="font-mono font-bold text-emerald-600 text-base">68.3%</span>
+                  <span className="font-mono font-bold text-emerald-600 text-base">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Overdue Breaches</span>
@@ -2046,7 +2025,7 @@ ${issues
               <div>
                 <label className="font-bold block mb-1">Process Improvement / Standard Update:</label>
                 <textarea
-                  defaultValue="Mandate capacity reservation contracts with tier-1 component vendors during procurement kickoff."
+                  
                   className="w-full h-16 p-2 rounded-md border border-input text-xs bg-slate-50 dark:bg-slate-800"
                 />
               </div>

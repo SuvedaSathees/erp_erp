@@ -773,10 +773,7 @@ function CashBankPage() {
                             {formatCurrency(8_945_320)}
                           </span>
                           <span className="w-full truncate text-[10px] font-semibold text-[#22C55E] mt-1 flex items-center justify-center">
-                            ▲ 15.67%{" "}
-                            <span className="truncate text-muted-foreground font-normal ml-0.5">
-                              vs. Last Month
-                            </span>
+                            {" "}
                           </span>
                         </div>
 
@@ -798,10 +795,7 @@ function CashBankPage() {
                             {formatCurrency(6_781_240)}
                           </span>
                           <span className="w-full truncate text-[10px] font-semibold text-[#22C55E] mt-1 flex items-center justify-center">
-                            ▲ 9.18%{" "}
-                            <span className="truncate text-muted-foreground font-normal ml-0.5">
-                              vs. Last Month
-                            </span>
+                            {" "}
                           </span>
                         </div>
 
@@ -1549,7 +1543,7 @@ function CashBankPage() {
                         {data.reconciliationSummary.reconciledCount} (
                         {(
                           (data.reconciliationSummary.reconciledCount /
-                            data.reconciliationSummary.totalAccounts) *
+                            (data.reconciliationSummary.totalAccounts || 1)) *
                           100
                         ).toFixed(1)}
                         %)
@@ -1564,7 +1558,7 @@ function CashBankPage() {
                         {data.reconciliationSummary.partiallyReconciledCount} (
                         {(
                           (data.reconciliationSummary.partiallyReconciledCount /
-                            data.reconciliationSummary.totalAccounts) *
+                            (data.reconciliationSummary.totalAccounts || 1)) *
                           100
                         ).toFixed(1)}
                         %)
@@ -1579,7 +1573,7 @@ function CashBankPage() {
                         {data.reconciliationSummary.notReconciledCount} (
                         {(
                           (data.reconciliationSummary.notReconciledCount /
-                            data.reconciliationSummary.totalAccounts) *
+                            (data.reconciliationSummary.totalAccounts || 1)) *
                           100
                         ).toFixed(1)}
                         %)

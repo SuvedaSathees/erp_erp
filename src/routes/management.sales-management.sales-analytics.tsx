@@ -172,27 +172,9 @@ const analyticsPeriodDatasets: Record<string, {
   },
 };
 
-const monthlyPerformance = [
-  { month: "Apr", actual: 28, target: 35, forecast: 30 },
-  { month: "May", actual: 32, target: 35, forecast: 33 },
-  { month: "Jun", actual: 36, target: 38, forecast: 35 },
-  { month: "Jul", actual: 34, target: 38, forecast: 36 },
-  { month: "Aug", actual: 40, target: 40, forecast: 39 },
-  { month: "Sep", actual: 42, target: 42, forecast: 41 },
-  { month: "Oct", actual: 0, target: 42, forecast: 44 },
-  { month: "Nov", actual: 0, target: 45, forecast: 46 },
-  { month: "Dec", actual: 0, target: 45, forecast: 48 },
-  { month: "Jan", actual: 0, target: 45, forecast: 47 },
-  { month: "Feb", actual: 0, target: 42, forecast: 45 },
-  { month: "Mar", actual: 0, target: 43, forecast: 48 },
-];
+const monthlyPerformance = [] as Array<{ month: string; actual: number; target: number; forecast: number }>;
 
-const productDistribution = [
-  { name: "W-EVSE 7kW AC", value: 171, color: "#0A3C75", share: "45%" },
-  { name: "W-EVSE 11kW AC", value: 114, color: "#22C55E", share: "30%" },
-  { name: "DC Fast Charger 30kW", value: 57, color: "#0284C7", share: "15%" },
-  { name: "Installation & AMC", value: 38, color: "#F59E0B", share: "10%" },
-];
+const productDistribution = [] as Array<{ name: string; value: number; color: string; share: string }>;
 
 const pipelineStages = [
   { stage: "Leads Generated", count: 250, value: "₹28.4 Cr", drop: "44% conv." },
@@ -202,26 +184,11 @@ const pipelineStages = [
   { stage: "Closed Won", count: 28, value: "₹3.8 Cr", drop: "Final" },
 ];
 
-const territoryData = [
-  { territory: "Tamil Nadu", region: "South", revenue: "₹1.82 Cr", target: "₹2.00 Cr", ach: "91.0%", growth: "+14.2%" },
-  { territory: "Karnataka", region: "South", revenue: "₹0.95 Cr", target: "₹1.10 Cr", ach: "86.4%", growth: "+8.5%" },
-  { territory: "Maharashtra", region: "West", revenue: "₹0.65 Cr", target: "₹0.85 Cr", ach: "76.5%", growth: "+12.1%" },
-  { territory: "Telangana & AP", region: "South", revenue: "₹0.38 Cr", target: "₹0.55 Cr", ach: "69.1%", growth: "+5.4%" },
-];
+const territoryData = [] as Array<{ territory: string; region: string; revenue: string; target: string; ach: string; growth: string }>;
 
-const channelData = [
-  { channel: "Dealer Network", orders: 112, revenue: "₹1.52 Cr", contribution: "40.0%", margin: "26.5%" },
-  { channel: "Direct Corporate", orders: 48, revenue: "₹1.14 Cr", contribution: "30.0%", margin: "31.2%" },
-  { channel: "Distributors", orders: 64, revenue: "₹0.76 Cr", contribution: "20.0%", margin: "24.8%" },
-  { channel: "Govt / GeM Portal", orders: 16, revenue: "₹0.38 Cr", contribution: "10.0%", margin: "34.0%" },
-];
+const channelData = [] as Array<{ channel: string; orders: number; revenue: string; contribution: string; margin: string }>;
 
-const topCustomers = [
-  { name: "Apex Logistics Corridors", segment: "Inter-City Fleet CPO", revenue: "₹54.2 L", units: 38, status: "Active" },
-  { name: "BlueDart EV Express Hubs", segment: "Express Logistics", revenue: "₹42.8 L", units: 30, status: "Active" },
-  { name: "Zomato Hyperlocal Parks", segment: "Last-Mile Delivery Hubs", revenue: "₹31.5 L", units: 24, status: "Active" },
-  { name: "KSRTC Electric Depot Phase-1", segment: "State Transit Undertaking", revenue: "₹28.0 L", units: 18, status: "Pending PO" },
-];
+const topCustomers = [] as Array<{ name: string; segment: string; revenue: string; units: number; status: string }>;
 
 function SalesAnalyticsComponent() {
   const [filterPeriod, setFilterPeriod] = useState("FY 2026-27");
@@ -236,7 +203,7 @@ function SalesAnalyticsComponent() {
 
   // Report Form
   const [reportConfig, setReportConfig] = useState({
-    title: "Executive Board Sales & Margins Pack",
+    title: "",
     format: "Executive PDF Dossier",
     includeForecast: true,
   });
@@ -301,7 +268,7 @@ function SalesAnalyticsComponent() {
                     {analyticsStatus}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
-                    ANL-2026-09-01
+                    —
                   </span>
                   <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                     {version}
@@ -452,7 +419,7 @@ function SalesAnalyticsComponent() {
             </div>
             <div className="text-xl font-bold text-slate-900 tabular-nums">{periodData.margin}</div>
             <div className="text-[11px] text-slate-400 mt-1 flex items-center justify-between">
-              <span>Target: 30.0%</span>
+              <span>Target: —</span>
               <span className={cn("font-semibold flex items-center", periodData.marginDelta.startsWith("+") ? "text-emerald-600" : "text-amber-600")}>
                 {periodData.marginDelta.startsWith("+") ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />} {periodData.marginDelta}
               </span>
@@ -467,7 +434,7 @@ function SalesAnalyticsComponent() {
             </div>
             <div className="text-xl font-bold text-slate-900 tabular-nums">{periodData.forecastAcc}</div>
             <div className="text-[11px] text-slate-400 mt-1 flex items-center justify-between">
-              <span>Target: 90%</span>
+              <span>Target: —</span>
               <span className="text-emerald-600 font-semibold flex items-center">
                 <ArrowUpRight className="w-3 h-3" /> Exceeding
               </span>
@@ -482,7 +449,7 @@ function SalesAnalyticsComponent() {
             </div>
             <div className="text-xl font-bold text-slate-900 tabular-nums">{periodData.winRate}</div>
             <div className="text-[11px] text-slate-400 mt-1 flex items-center justify-between">
-              <span>Target: 35%</span>
+              <span>Target: —</span>
               <span className="text-emerald-600 font-semibold flex items-center">
                 <ArrowUpRight className="w-3 h-3" /> Healthy
               </span>
@@ -498,9 +465,6 @@ function SalesAnalyticsComponent() {
             <div className="text-xl font-bold text-slate-900 tabular-nums">{periodData.avgDeal}</div>
             <div className="text-[11px] text-slate-400 mt-1 flex items-center justify-between">
               <span>QoQ Gain</span>
-              <span className="text-emerald-600 font-semibold flex items-center">
-                <ArrowUpRight className="w-3 h-3" /> +8.4%
-              </span>
             </div>
           </div>
         </div>

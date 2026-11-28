@@ -330,9 +330,6 @@ function ProjectRiskPage() {
                     <ClipboardList className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↑ 12%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-blue-300 rounded-t h-1.5" />
                       <span className="w-1 bg-blue-400 rounded-t h-2" />
@@ -342,7 +339,7 @@ function ProjectRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">28</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Total Project Risks
                   </div>
@@ -356,9 +353,6 @@ function ProjectRiskPage() {
                     <AlertTriangle className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-red-600 block">
-                      ↑ 50%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-red-300 rounded-t h-1" />
                       <span className="w-1 bg-red-400 rounded-t h-2" />
@@ -368,7 +362,7 @@ function ProjectRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">6</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Critical Risks
                   </div>
@@ -382,9 +376,6 @@ function ProjectRiskPage() {
                     <AlertOctagon className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↓ 18%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-orange-400 rounded-t h-3" />
                       <span className="w-1 bg-orange-400 rounded-t h-2.5" />
@@ -394,7 +385,7 @@ function ProjectRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">9</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     High Risks
                   </div>
@@ -420,7 +411,7 @@ function ProjectRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">8</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Medium Risks
                   </div>
@@ -434,9 +425,6 @@ function ProjectRiskPage() {
                     <CheckCircle2 className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↓ 29%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-emerald-400 rounded-t h-3" />
                       <span className="w-1 bg-emerald-400 rounded-t h-2" />
@@ -446,7 +434,7 @@ function ProjectRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">5</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Low Risks
                   </div>
@@ -460,9 +448,6 @@ function ProjectRiskPage() {
                     <Target className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-red-600 block">
-                      ↑ 33%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-purple-300 rounded-t h-1" />
                       <span className="w-1 bg-purple-400 rounded-t h-2" />
@@ -472,7 +457,7 @@ function ProjectRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">12</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Open Actions
                   </div>
@@ -913,7 +898,7 @@ function ProjectRiskPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-base font-black text-foreground">28</span>
+                      <span className="text-base font-black text-foreground">—</span>
                       <span className="text-[9px] font-bold text-muted-foreground">Total Risks</span>
                     </div>
                   </div>
@@ -1797,7 +1782,7 @@ function ProjectRiskPage() {
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="text-[11px] font-semibold text-muted-foreground">Category</label>
-                <Input id="new-prj-category" defaultValue="Technical Risk" className="h-8 text-xs mt-1" />
+                <Input id="new-prj-category" className="h-8 text-xs mt-1" />
               </div>
               <div>
                 <label className="text-[11px] font-semibold text-muted-foreground">Priority</label>

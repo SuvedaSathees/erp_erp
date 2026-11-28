@@ -33,13 +33,13 @@ export function CreateRcaModal({
   onCreated,
 }: CreateRcaModalProps) {
   const [rcaNumber, setRcaNumber] = useState(`RCA-2026-${Math.floor(1000 + Math.random() * 9000)}`);
-  const [title, setTitle] = useState("Micro-Solder Bridging on Fine-Pitch IC Packages");
+  const [title, setTitle] = useState("");
   const [rcaType, setRcaType] = useState<RcaType>("Process Failure");
   const [rcaSource, setRcaSource] = useState<RcaSource>("Non-Conformance Report (NCR)");
-  const [sourceRef, setSourceRef] = useState("NCR-2026-0089");
+  const [sourceRef, setSourceRef] = useState("");
   const [methodology, setMethodology] = useState<RcaMethodology>("5-Why + Fishbone");
-  const [leadInvestigator, setLeadInvestigator] = useState("Marcus Chen");
-  const [targetDate, setTargetDate] = useState("20-Sep-2026");
+  const [leadInvestigator, setLeadInvestigator] = useState("");
+  const [targetDate, setTargetDate] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

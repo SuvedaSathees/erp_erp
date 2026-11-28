@@ -33,17 +33,17 @@ export function CreateCapaModal({
   onCreated,
 }: CreateCapaModalProps) {
   const [capaNumber, setCapaNumber] = useState(`CAPA-2026-${Math.floor(1000 + Math.random() * 9000)}`);
-  const [title, setTitle] = useState("Wave Solder Bridging & Solder Ball Defect Prevention");
+  const [title, setTitle] = useState("");
   const [capaType, setCapaType] = useState<CapaType>("Corrective + Preventive");
   const [source, setSource] = useState<CapaSource>("Non-Conformance Report (NCR)");
-  const [sourceRef, setSourceRef] = useState("NCR-2026-0089");
+  const [sourceRef, setSourceRef] = useState("");
   const [severity, setSeverity] = useState<CapaSeverity>("Major");
-  const [owner, setOwner] = useState("Marcus Chen");
-  const [department, setDepartment] = useState("Quality Assurance & Manufacturing");
-  const [productName, setProductName] = useState("Power Inverter PCB Assembly 400W");
-  const [partNumber, setPartNumber] = useState("PCB-PWR-400W");
-  const [productionLine, setProductionLine] = useState("SMT Assembly Line 2");
-  const [targetDate, setTargetDate] = useState("25-Sep-2026");
+  const [owner, setOwner] = useState("");
+  const [department, setDepartment] = useState("");
+  const [productName, setProductName] = useState("");
+  const [partNumber, setPartNumber] = useState("");
+  const [productionLine, setProductionLine] = useState("");
+  const [targetDate, setTargetDate] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

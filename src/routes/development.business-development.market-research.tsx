@@ -47,6 +47,7 @@ import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 import { openAssistant } from "@/lib/assistant";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/market-research",
 )({
@@ -149,7 +150,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -576,12 +577,12 @@ function MarketResearchPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          <ScoreGauge label="Overall Research Score" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Market Attractiveness" score={formData.marketAttractivenessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Customer Research" score={formData.customerResearchScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Competition Score" score={formData.competitiveIntelligenceScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialViabilityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="AI Intelligence Score" score={formData.aiIntelligenceScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Research Score" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Market Attractiveness" score={formData.marketAttractivenessScore} size="normal" />
+          <ScoreGauge label="Customer Research" score={formData.customerResearchScore} size="normal" />
+          <ScoreGauge label="Competition Score" score={formData.competitiveIntelligenceScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialViabilityScore} size="normal" />
+          <ScoreGauge label="AI Intelligence Score" score={formData.aiIntelligenceScore} size="normal" />
           <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card p-3 shadow-xs text-center transition-all hover:border-primary/30">
             <div className="rounded-full bg-emerald-500/10 p-2 text-emerald-600">
               <TrendingUp className="h-6 w-6" />
@@ -994,7 +995,7 @@ function MarketResearchPageForm() {
                   <Sparkles className="h-4 w-4 text-primary" /> AI Market Intelligence
                 </h3>
                 <span className="text-xs font-bold text-primary flex items-center gap-1.5">
-                  AI Intelligence Score: <strong className="font-mono">91/100</strong>
+                  AI Intelligence Score: <strong className="font-mono">—</strong>
                 </span>
               </div>
 
@@ -1269,11 +1270,11 @@ function MarketResearchPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Total Addressable Market (TAM)</span>
-                <span className="text-lg font-bold text-foreground font-mono">₹ 48,500 Cr</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Revenue Opportunity</span>
-                <span className="text-lg font-bold text-foreground font-mono">₹ 2,480 Cr</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1290,7 +1291,7 @@ function MarketResearchPageForm() {
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">Market Size & Growth Projections</h4>
-                <p className="text-muted-foreground"><strong>TAM:</strong> ₹ 48,500 Cr | <strong>SAM:</strong> ₹ 12,800 Cr | <strong>SOM:</strong> ₹ 2,350 Cr</p>
+                <p className="text-muted-foreground"><strong>TAM:</strong> ₹ 48,500 Cr | <strong>SAM:</strong> ₹ 12,800 Cr | <strong>SOM:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Market Growth Rate:</strong> {formData.marketGrowthRate}% CAGR (Growth Stage)</p>
               </div>
 

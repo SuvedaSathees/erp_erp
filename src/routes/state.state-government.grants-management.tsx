@@ -73,10 +73,10 @@ function GrantsManagementPage() {
   // 1. Applicant & Project Profile
   const [applicantLegalName, setApplicantLegalName] = useState("Magnertia Private Limited");
   const [projectTitle, setProjectTitle] = useState(
-    "Autonomous robotic wireless EV charging system"
+    ""
   );
   const [projectDescription, setProjectDescription] = useState("");
-  const [projectLocation, setProjectLocation] = useState("Namakkal, Tamil Nadu");
+  const [projectLocation, setProjectLocation] = useState("");
   const [businessStage, setBusinessStage] = useState("Product launch / commercialisation");
   const [grantProjectOwner, setGrantProjectOwner] = useState("");
 
@@ -91,7 +91,7 @@ function GrantsManagementPage() {
   const [openDate, setOpenDate] = useState("");
   const [deadline, setDeadline] = useState("");
   const [submissionDate, setSubmissionDate] = useState("");
-  const [projectDuration, setProjectDuration] = useState("18 Months");
+  const [projectDuration, setProjectDuration] = useState("");
   const [applicationRefNo, setApplicationRefNo] = useState("");
 
   // 3. Grant Budget & Funding Plan

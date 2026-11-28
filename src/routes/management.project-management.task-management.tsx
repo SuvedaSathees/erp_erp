@@ -206,7 +206,7 @@ function TaskManagementFormPage() {
   >("overview");
 
   // Filter Bar State
-  const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
+  const [filterProject, setFilterProject] = useState("");
   const [filterWbs, setFilterWbs] = useState("All");
   const [filterActivity, setFilterActivity] = useState("All");
   const [filterMilestone, setFilterMilestone] = useState("All");
@@ -218,7 +218,7 @@ function TaskManagementFormPage() {
   // Selection for bulk operations
   const [selectedTaskIds, setSelectedTaskIds] = useState<Set<string>>(new Set());
   const [bulkStatus, setBulkStatus] = useState("In Progress");
-  const [bulkAssignee, setBulkAssignee] = useState("Keep Existing Assignee");
+  const [bulkAssignee, setBulkAssignee] = useState("");
 
   // Sorting and Pagination
   const [sortField, setSortField] = useState<"finish" | "priority" | "progress" | "name">("finish");
@@ -238,19 +238,15 @@ function TaskManagementFormPage() {
   const [newTaskName, setNewTaskName] = useState("");
   const [newTaskType, setNewTaskType] = useState<ProjectTaskItem["type"]>("Task");
   const [newTaskPriority, setNewTaskPriority] = useState<ProjectTaskItem["priority"]>("High");
-  const [newTaskOwner, setNewTaskOwner] = useState("Mechanical Lead");
+  const [newTaskOwner, setNewTaskOwner] = useState("");
   const [newTaskAssigned, setNewTaskAssigned] = useState("ME-01");
-  const [newPlannedStart, setNewPlannedStart] = useState("10 Sep 2026");
-  const [newPlannedFinish, setNewPlannedFinish] = useState("12 Sep 2026");
+  const [newPlannedStart, setNewPlannedStart] = useState("");
+  const [newPlannedFinish, setNewPlannedFinish] = useState("");
   const [newEstimatedHrs, setNewEstimatedHrs] = useState(24);
-  const [newDescription, setNewDescription] = useState("Finalize manufacturing-ready mechanical drawing and submit for review.");
+  const [newDescription, setNewDescription] = useState("");
 
   // Comments inside task
-  const [comments, setComments] = useState<{ author: string; time: string; text: string }[]>([
-    { author: "Arun", time: "09:30 AM", text: "Drawing dimensions updated as per design review." },
-    { author: "Meena", time: "10:15 AM", text: "Please verify mounting-hole tolerance before release." },
-    { author: "Arun", time: "11:20 AM", text: "Verification completed. Report attached." },
-  ]);
+  const [comments, setComments] = useState<{ author: string; time: string; text: string }[]>([]);
   const [newCommentText, setNewCommentText] = useState("");
 
   // Filtered and Sorted Tasks
@@ -597,7 +593,7 @@ ${tasks
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -686,9 +682,7 @@ ${tasks
                   onChange={(e) => setFilterProject(e.target.value)}
                   className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>Smart EV Charging Infrastructure</option>
-                  <option>Solar Energy Plant Phase 2</option>
-                  <option>Industrial Automation Hub</option>
+                  <option value="">All projects</option>
                 </select>
               </div>
 
@@ -697,7 +691,7 @@ ${tasks
                   Project Code
                 </span>
                 <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  PRJ-2026-0195
+                  —
                 </div>
               </div>
 
@@ -1596,7 +1590,7 @@ ${tasks
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border flex items-center justify-between">
                           <span className="truncate">{selectedTask.code}-01 Prepare Draft</span>
-                          <Badge variant="outline" className="text-[9px] bg-emerald-50 text-emerald-700 shrink-0">100%</Badge>
+                          <Badge variant="outline" className="text-[9px] bg-emerald-50 text-emerald-700 shrink-0">—</Badge>
                         </div>
                         <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border flex items-center justify-between">
                           <span className="truncate">{selectedTask.code}-02 Tech Verification</span>
@@ -1628,7 +1622,7 @@ ${tasks
                     <div className="grid grid-cols-3 gap-3 text-[11px]">
                       <div className="p-2.5 rounded-lg border">
                         <span className="text-muted-foreground block text-[10px]">ERP Work Order:</span>
-                        <span className="font-mono font-bold">WO-2026-089</span>
+                        <span className="font-mono font-bold">—</span>
                       </div>
                       <div className="p-2.5 rounded-lg border">
                         <span className="text-muted-foreground block text-[10px]">Calendar:</span>
@@ -1656,12 +1650,7 @@ ${tasks
                         <Plus className="h-3 w-3" /> Add Subtask
                       </Button>
                     </div>
-                    {[
-                      { code: `${selectedTask.code}-01`, name: "Prepare Initial Draft", pct: 100, status: "Complete" },
-                      { code: `${selectedTask.code}-02`, name: "Technical Verification", pct: selectedTask.progressPct, status: selectedTask.status },
-                      { code: `${selectedTask.code}-03`, name: "Peer Engineering Review", pct: 40, status: "In Progress" },
-                      { code: `${selectedTask.code}-04`, name: "Formal QA Sign-off", pct: 0, status: "Not Started" },
-                    ].map((s) => (
+                    {([] as Array<{ code: string; name: string; pct: any; status: any }>).map((s) => (
                       <div key={s.code} className="p-2.5 border rounded-lg flex items-center justify-between hover:bg-muted/20 transition-colors">
                         <div>
                           <span className="font-mono font-bold text-primary mr-2 text-[11px]">{s.code}</span>
@@ -1840,7 +1829,6 @@ ${tasks
                     ))}
                   </div>
                 )}
-              
             </CardContent>
           </Card>
 
@@ -1859,7 +1847,7 @@ ${tasks
               <CardContent className="p-3 space-y-2.5 text-xs">
                 <div className="p-2 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/60 flex items-center justify-between">
                   <span className="text-[11px] font-medium text-emerald-800 dark:text-emerald-300">On-Time Delivery Rate:</span>
-                  <span className="font-mono font-bold text-emerald-700 text-sm">94.2%</span>
+                  <span className="font-mono font-bold text-emerald-700 text-sm">—</span>
                 </div>
                 <div className="space-y-1.5 text-[11px]">
                   <div className="flex justify-between">
@@ -1868,11 +1856,11 @@ ${tasks
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Critical Path Zero Float:</span>
-                    <span className="font-mono font-bold text-primary">8 Tasks</span>
+                    <span className="font-mono font-bold text-primary">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Average Task Turnaround:</span>
-                    <span className="font-mono font-bold text-slate-800 dark:text-slate-200">3.4 Days</span>
+                    <span className="font-mono font-bold text-slate-800 dark:text-slate-200">—</span>
                   </div>
                 </div>
                 <button
@@ -1930,13 +1918,7 @@ ${tasks
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-3 text-xs space-y-2">
-                {[
-                  { due: "Today", taskCode: "T-028", task: "RFQ Preparation", pct: "70%", color: "bg-amber-100 text-amber-800" },
-                  { due: "Tomorrow", taskCode: "T-024", task: "Verify Dimensions", pct: "50%", color: "bg-amber-100 text-amber-800" },
-                  { due: "11 Sep", taskCode: "T-025", task: "Internal Design Review", pct: "20%", color: "bg-rose-100 text-rose-800" },
-                  { due: "12 Sep", taskCode: "T-023", task: "Finalize Mechanical Drawing", pct: "80%", color: "bg-emerald-100 text-emerald-800" },
-                  { due: "14 Sep", taskCode: "T-027", task: "Update BOM", pct: "0%", color: "bg-slate-100 text-slate-700" },
-                ].map((item, idx) => (
+                {([] as Array<{ due: string; taskCode: string; task: string; pct: string; color: string }>).map((item, idx) => (
                   <div
                     key={idx}
                     onClick={() => {

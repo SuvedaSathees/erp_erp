@@ -131,19 +131,13 @@ function PortfolioManagementPage() {
   const [investments, setInvestments] = usePersistentState("strategy-management.portfolio-management", "Portfolio Management", "investments", PORTFOLIO_INVESTMENTS);
 
   // Risks Live Table
-  const [risks] = useState([
-    { id: 1, risk: "Supply chain constraints", impact: "High", prob: "50%", status: "Open" },
-    { id: 2, risk: "Regulatory approval delay", impact: "High", prob: "40%", status: "Mitigation" },
-    { id: 3, risk: "High capital requirement", impact: "Medium", prob: "50%", status: "Open" },
-    { id: 4, risk: "Market demand lower than forecast", impact: "Medium", prob: "30%", status: "Monitoring" },
-    { id: 5, risk: "Technology integration risk", impact: "Medium", prob: "40%", status: "Mitigation" },
-  ]);
+  const [risks] = useState([] as Array<{ id: number; risk: string; impact: string; prob: string; status: string }>);
 
   // Modal State
   const [isInvestModalOpen, setIsInvestModalOpen] = useState(false);
   const [newInvestName, setNewInvestName] = useState("");
   const [newInvestType, setNewInvestType] = useState("Initiative");
-  const [newInvestAmount, setNewInvestAmount] = useState<number>(10);
+  const [newInvestAmount, setNewInvestAmount] = useState<number>(0);
   const [newInvestBenefit, setNewInvestBenefit] = useState<number>(20);
 
   // AI Assistant Chat State

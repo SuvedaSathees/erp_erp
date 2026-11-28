@@ -99,18 +99,18 @@ function FactoryApprovalPage() {
 
   // 2. Factory Premises & Jurisdiction
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [factoryAddress, setFactoryAddress] = useState("");
   const [surveyPlotNo, setSurveyPlotNo] = useState("");
-  const [premisesOwnership, setPremisesOwnership] = useState("To be confirmed");
+  const [premisesOwnership, setPremisesOwnership] = useState("");
   const [licensingAuthority, setLicensingAuthority] = useState("To be confirmed");
 
   // 3. Manufacturing Activity & Factory Details
   const [manufacturingActivity, setManufacturingActivity] = useState(
-    "EV charging equipment manufacturing and R&D"
+    ""
   );
   const [processDescription, setProcessDescription] = useState(
-    "Electrical assembly, power electronics integration, coil winding, testing, and robotic mechanism assembly"
+    ""
   );
   const [factoryCategory, setFactoryCategory] = useState("Manufacturing / assembly unit");
   const [landArea, setLandArea] = useState("");

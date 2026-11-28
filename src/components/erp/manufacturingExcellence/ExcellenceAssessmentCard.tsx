@@ -49,7 +49,7 @@ export const ExcellenceAssessmentCard: React.FC<ExcellenceAssessmentCardProps> =
             <label className="text-xs font-bold text-foreground">OEE (%)</label>
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-black text-blue-600 dark:text-blue-400 font-mono">{record.oeePercentage}%</span>
-              <span className="text-[11px] font-semibold text-muted-foreground">Target: 85.00%</span>
+              <span className="text-[11px] font-semibold text-muted-foreground">Target: —</span>
             </div>
           </div>
 

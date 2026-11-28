@@ -73,11 +73,11 @@ function ElectricityServiceConnectionPage() {
   // 1. Applicant & Service Location
   const [applicant, setApplicant] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [serviceAddress, setServiceAddress] = useState("");
   const [sectionOffice, setSectionOffice] = useState("");
   const [distributionUtility, setDistributionUtility] = useState(
-    "TANGEDCO / successor distribution utility — confirm"
+    ""
   );
   const [consumerCategory, setConsumerCategory] = useState("Industrial");
   const [connectionRequest, setConnectionRequest] = useState("New Connection");
@@ -86,16 +86,16 @@ function ElectricityServiceConnectionPage() {
   const [officialEmail, setOfficialEmail] = useState("");
 
   // 2. Electrical Load & Supply Requirements
-  const [connectedLoad, setConnectedLoad] = useState("100");
+  const [connectedLoad, setConnectedLoad] = useState("");
   const [loadUnit, setLoadUnit] = useState("kW");
   const [contractDemand, setContractDemand] = useState("");
   const [supplyPhase, setSupplyPhase] = useState("Three-phase");
   const [supplyVoltage, setSupplyVoltage] = useState("To be confirmed");
   const [dailyHours, setDailyHours] = useState("");
   const [powerFactor, setPowerFactor] = useState("");
-  const [natureOfOperations, setNatureOfOperations] = useState("Manufacturing + R&D");
+  const [natureOfOperations, setNatureOfOperations] = useState("");
   const [majorEquipment, setMajorEquipment] = useState(
-    "Power electronics test benches, coil winding, assembly equipment, HVAC, lighting, and laboratory loads"
+    ""
   );
   const [motorLoads, setMotorLoads] = useState("");
 

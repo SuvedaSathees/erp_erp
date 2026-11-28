@@ -103,10 +103,10 @@ export function PredictiveAnalyticsPage({
   const [showAlertsModal, setShowAlertsModal] = useState(false);
 
   const [params, setParams] = useState({
-    dateFrom: "01 Sep 2026",
-    dateTo: "30 Sep 2026",
+    dateFrom: "",
+    dateTo: "",
     bu: "All Business Units",
-    model: "EV Demand Model",
+    model: "",
     horizon: "30 Days",
     frequency: "Daily",
   });
@@ -115,7 +115,7 @@ export function PredictiveAnalyticsPage({
     name: "",
     domain: "Operations",
     modelType: "Time-Series",
-    target: "EV Charging Demand",
+    target: "",
     horizon: "30 Days",
   });
 
@@ -201,7 +201,6 @@ export function PredictiveAnalyticsPage({
               </div>
             </div>
             <div className="mt-2 text-xl font-bold text-foreground">{useCases.length}</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 25% vs last quarter</span>
           </div>
 
           {/* 2. Models Deployed */}
@@ -219,7 +218,6 @@ export function PredictiveAnalyticsPage({
               </div>
             </div>
             <div className="mt-2 text-xl font-bold text-foreground">6</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 50%</span>
           </div>
 
           {/* 3. Avg Model Accuracy */}
@@ -236,8 +234,7 @@ export function PredictiveAnalyticsPage({
                 <CheckCircle className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">92.3%</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 4.8% vs last month</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
 
           {/* 4. Predictions Generated */}
@@ -254,8 +251,7 @@ export function PredictiveAnalyticsPage({
                 <Database className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">1.8M</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 32%</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
 
           {/* 5. Active Alerts */}
@@ -270,7 +266,6 @@ export function PredictiveAnalyticsPage({
               </div>
             </div>
             <div className="mt-2 text-xl font-bold text-foreground">{alerts.length}</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↓ 20%</span>
           </div>
 
           {/* 6. Model Drift Detected */}
@@ -288,7 +283,6 @@ export function PredictiveAnalyticsPage({
               </div>
             </div>
             <div className="mt-2 text-xl font-bold text-foreground">2</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↓ 50%</span>
           </div>
 
           {/* 7. Estimated Value */}
@@ -299,8 +293,7 @@ export function PredictiveAnalyticsPage({
                 <TrendingUp className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">₹3.6 Cr</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 28% vs last quarter</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
         </div>
 
@@ -361,33 +354,33 @@ export function PredictiveAnalyticsPage({
             <div className="grid grid-cols-2 gap-2 text-center text-xs">
               <div className="rounded-lg border border-border bg-muted/20 p-2">
                 <span className="text-[10px] text-muted-foreground">Accuracy</span>
-                <div className="text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">92.3%</div>
+                <div className="text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">—</div>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-2">
                 <span className="text-[10px] text-muted-foreground">Precision</span>
-                <div className="text-base font-bold text-foreground mt-0.5">91.6%</div>
+                <div className="text-base font-bold text-foreground mt-0.5">—</div>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-2">
                 <span className="text-[10px] text-muted-foreground">Recall</span>
-                <div className="text-base font-bold text-foreground mt-0.5">90.8%</div>
+                <div className="text-base font-bold text-foreground mt-0.5">—</div>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-2">
                 <span className="text-[10px] text-muted-foreground">MAE (kWh)</span>
-                <div className="text-base font-bold text-foreground mt-0.5">0.12</div>
+                <div className="text-base font-bold text-foreground mt-0.5">—</div>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-2">
                 <span className="text-[10px] text-muted-foreground">RMSE (kWh)</span>
-                <div className="text-base font-bold text-foreground mt-0.5">0.18</div>
+                <div className="text-base font-bold text-foreground mt-0.5">—</div>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-2">
                 <span className="text-[10px] text-muted-foreground">R² Score</span>
-                <div className="text-base font-bold text-foreground mt-0.5">0.94</div>
+                <div className="text-base font-bold text-foreground mt-0.5">—</div>
               </div>
             </div>
 
             <div className="mt-3 flex items-center justify-between rounded-lg bg-primary/10 p-2.5 text-xs">
               <span className="font-semibold text-foreground">Prediction Confidence</span>
-              <span className="font-bold text-primary">96.1%</span>
+              <span className="font-bold text-primary">—</span>
             </div>
           </div>
 
@@ -467,17 +460,17 @@ export function PredictiveAnalyticsPage({
             <div className="grid grid-cols-3 gap-2 text-center pt-2">
               <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                 <span className="text-[10px] text-muted-foreground">Data Drift</span>
-                <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">0.12</div>
+                <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">—</div>
                 <span className="text-[10px] font-semibold text-emerald-600">Low</span>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                 <span className="text-[10px] text-muted-foreground">Feature Drift</span>
-                <div className="text-lg font-bold text-amber-600 dark:text-amber-400 mt-1">0.28</div>
+                <div className="text-lg font-bold text-amber-600 dark:text-amber-400 mt-1">—</div>
                 <span className="text-[10px] font-semibold text-amber-600">Medium</span>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                 <span className="text-[10px] text-muted-foreground">Prediction Drift</span>
-                <div className="text-lg font-bold text-rose-600 dark:text-rose-400 mt-1">0.65</div>
+                <div className="text-lg font-bold text-rose-600 dark:text-rose-400 mt-1">—</div>
                 <span className="text-[10px] font-semibold text-rose-600">High</span>
               </div>
             </div>

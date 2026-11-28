@@ -57,18 +57,18 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function DevelopmentCorporationsPage() {
-  const [corpName, setCorpName] = useState("National Industrial Corridor Development Corporation (NICDC)");
-  const [corpCode, setCorpCode] = useState("NICDC");
+  const [corpName, setCorpName] = useState("");
+  const [corpCode, setCorpCode] = useState("");
   const [corpType, setCorpType] = useState("Special Purpose Development Company");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Commerce and Industry");
-  const [parentDept, setParentDept] = useState("Department for Promotion of Industry and Internal Trade (DPIIT)");
-  const [primarySector, setPrimarySector] = useState("Industrial Corridors & Smart City Node Development");
-  const [headquarters, setHeadquarters] = useState("8th Floor, Tower-1, LIC Jeevan Bharti Building, New Delhi");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
+  const [primarySector, setPrimarySector] = useState("");
+  const [headquarters, setHeadquarters] = useState("");
   const [website, setWebsite] = useState("https://www.nicdc.in");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "Development of futuristic industrial smart cities, multimodal logistics hubs, EV manufacturing cluster infrastructure, and plug-and-play land allotment.",
+    "",
   );
 
   const handleCopyDraft = () => {

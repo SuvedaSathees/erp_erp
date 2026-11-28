@@ -1135,19 +1135,19 @@ export function ProductStrategyFormPage({
                           <td className="px-3 py-3"><StatusBadge status={record.status} /></td>
                         </tr>
                         <tr className="hover:bg-muted/20">
-                          <td className="px-3 py-3 font-mono font-bold text-primary">PS-2024-0012</td>
+                          <td className="px-3 py-3 font-mono font-bold text-primary">—</td>
                           <td className="px-3 py-3 font-bold text-foreground">Heavy-Duty Telemetry Inverter 120kW</td>
                           <td className="px-3 py-3 text-muted-foreground">Power Electronics</td>
                           <td className="px-3 py-3 text-foreground">Industrial Inverters</td>
-                          <td className="px-3 py-3 font-mono font-bold">₹ 42,00,00,000</td>
+                          <td className="px-3 py-3 font-mono font-bold">—</td>
                           <td className="px-3 py-3"><StatusBadge status="approved" /></td>
                         </tr>
                         <tr className="hover:bg-muted/20">
-                          <td className="px-3 py-3 font-mono font-bold text-primary">PS-2024-0008</td>
+                          <td className="px-3 py-3 font-mono font-bold text-primary">—</td>
                           <td className="px-3 py-3 font-bold text-foreground">Next-Gen BMS Modular Firmware Stack</td>
                           <td className="px-3 py-3 text-muted-foreground">Energy Storage Systems</td>
                           <td className="px-3 py-3 text-foreground">Battery Management</td>
-                          <td className="px-3 py-3 font-mono font-bold">₹ 85,00,00,000</td>
+                          <td className="px-3 py-3 font-mono font-bold">—</td>
                           <td className="px-3 py-3"><StatusBadge status="approved" /></td>
                         </tr>
                       </tbody>

@@ -128,13 +128,7 @@ const EMPTY_PREDICTION: PredictionItem = {
   action: "Inspect",
 };
 
-const HIGH_RISK_LIST = [
-  { asset: "CNC VMC-850", id: "EQ-CNC-00241", mode: "Spindle Bearing", prob: "72%", rul: "126 Hrs", color: "bg-rose-50 text-rose-700 border-rose-200" },
-  { asset: "Compressor 75kW", id: "EQ-CMP-00073", mode: "Bearing Failure", prob: "68%", rul: "94 Hrs", color: "bg-rose-50 text-rose-700 border-rose-200" },
-  { asset: "Generator 125kVA", id: "EQ-GEN-00125", mode: "Cooling System", prob: "51%", rul: "18 Days", color: "bg-amber-50 text-amber-700 border-amber-200" },
-  { asset: "EV Charger 60kW", id: "EQ-EVC-00012", mode: "Fan Degradation", prob: "43%", rul: "21 Days", color: "bg-amber-50 text-amber-700 border-amber-200" },
-  { asset: "Hydraulic Press 200T", id: "EQ-PRS-00021", mode: "Hydraulic Leak", prob: "35%", rul: "26 Days", color: "bg-yellow-50 text-yellow-700 border-yellow-200" },
-];
+const HIGH_RISK_LIST = [] as Array<{ asset: string; id: string; mode: string; prob: string; rul: string; color: string }>;
 
 function PredictiveMaintenanceFormPage() {
   const [predictions, setPredictions] = usePersistentState<PredictionItem[]>("asset-management.predictive-maintenance", "Predictive Maintenance Form", "predictions", []);
@@ -378,7 +372,7 @@ function PredictiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">1,248</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Assets</span>
             </div>
           </div>
@@ -392,9 +386,9 @@ function PredictiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">386</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                30.9% of Total
+                —
               </span>
             </div>
           </div>
@@ -408,7 +402,7 @@ function PredictiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-amber-600">64</span>
+              <span className="text-2xl font-bold font-mono text-amber-600">—</span>
               <span className="block text-[10px] text-amber-700 dark:text-amber-400 font-medium">
                 This Month
               </span>
@@ -424,7 +418,7 @@ function PredictiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">14</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
                 3.6% of Monitored
               </span>
@@ -440,7 +434,7 @@ function PredictiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">3</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
                 0.8% of Monitored
               </span>
@@ -456,7 +450,7 @@ function PredictiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">92%</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
                 Model Confidence
               </span>
@@ -485,7 +479,7 @@ function PredictiveMaintenanceFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#ef4444" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="236.8" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">386</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Assets</span>
                   </div>
                 </div>
@@ -493,15 +487,15 @@ function PredictiveMaintenanceFormPage() {
                 <div className="flex-1 space-y-1 text-[10px]">
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Healthy</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">318</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Watch</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">54</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> High Risk</span>
-                    <span className="font-mono font-semibold text-amber-600">11</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> Critical</span>
@@ -511,8 +505,8 @@ function PredictiveMaintenanceFormPage() {
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Healthy Fleet: <strong className="text-emerald-600 font-mono">82.4%</strong></span>
-                <span>At Risk: <strong className="text-rose-600 font-mono">3.6%</strong></span>
+                <span>Healthy Fleet: <strong className="text-emerald-600 font-mono">—</strong></span>
+                <span>At Risk: <strong className="text-rose-600 font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -535,14 +529,14 @@ function PredictiveMaintenanceFormPage() {
                   <line x1="15" y1="50" x2="225" y2="50" stroke="currentColor" strokeOpacity="0.08" strokeDasharray="3 3" />
                   <line x1="15" y1="80" x2="225" y2="80" stroke="currentColor" strokeOpacity="0.08" />
 
-                  <polyline points="25,62 65,58 105,52 145,44 185,42 220,36" fill="none" stroke="#10b981" strokeWidth="2" />
+                  <polyline points="" fill="none" stroke="#10b981" strokeWidth="2" />
                   {[
                     { x: 25, y: 62 }, { x: 65, y: 58 }, { x: 105, y: 52 }, { x: 145, y: 44 }, { x: 185, y: 42 }, { x: 220, y: 36 },
                   ].map((pt, i) => (
                     <circle key={i} cx={pt.x} cy={pt.y} r="2" fill="#10b981" />
                   ))}
 
-                  <polyline points="25,85 65,82 105,80 145,74 185,70 220,66" fill="none" stroke="#ef4444" strokeWidth="1.5" />
+                  <polyline points="" fill="none" stroke="#ef4444" strokeWidth="1.5" />
                   {[
                     { x: 25, y: 85 }, { x: 65, y: 82 }, { x: 105, y: 80 }, { x: 145, y: 74 }, { x: 185, y: 70 }, { x: 220, y: 66 },
                   ].map((pt, i) => (
@@ -578,7 +572,7 @@ function PredictiveMaintenanceFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#ef4444" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="227.5" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">64</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Total</span>
                   </div>
                 </div>
@@ -590,22 +584,22 @@ function PredictiveMaintenanceFormPage() {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> High</span>
-                    <span className="font-mono font-semibold text-amber-600">11</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Medium</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">18</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-sky-400" /> Low</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">32</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Model Confidence: <strong className="text-emerald-600 font-mono">92.4%</strong></span>
-                <span>High + Crit: <strong className="text-rose-600 font-mono">14 Assets</strong></span>
+                <span>Model Confidence: <strong className="text-emerald-600 font-mono">—</strong></span>
+                <span>High + Crit: <strong className="text-rose-600 font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -1068,13 +1062,7 @@ function PredictiveMaintenanceFormPage() {
               </button>
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-1.5 text-[10px]">
-              {[
-                { range: "0 - 7 Days", count: 3, w: 25, color: "bg-emerald-800" },
-                { range: "8 - 30 Days", count: 11, w: 55, color: "bg-emerald-600" },
-                { range: "31 - 90 Days", count: 18, w: 85, color: "bg-teal-500" },
-                { range: "91 - 180 Days", count: 12, w: 60, color: "bg-cyan-500" },
-                { range: "> 180 Days", count: 6, w: 35, color: "bg-sky-400" },
-              ].map((item) => (
+              {([] as Array<{ range: string; count: number; w: number; color: string }>).map((item) => (
                 <div key={item.range} className="space-y-0.5">
                   <div className="flex justify-between items-center text-[9.5px]">
                     <span className="text-slate-700 dark:text-slate-300">{item.range}</span>
@@ -1110,20 +1098,13 @@ function PredictiveMaintenanceFormPage() {
                     fill="rgba(139, 92, 246, 0.15)"
                   />
                   <polyline
-                    points="20,70 60,65 100,58 140,50 180,42 220,32"
+                    points=""
                     fill="none"
                     stroke="#0A3C75"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
-                  {[
-                    { x: 20, y: 70, val: "38%" },
-                    { x: 60, y: 65, val: "41%" },
-                    { x: 100, y: 58, val: "46%" },
-                    { x: 140, y: 50, val: "52%" },
-                    { x: 180, y: 42, val: "58%" },
-                    { x: 220, y: 32, val: "66%" },
-                  ].map((pt, i) => (
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="2.5" fill="#ffffff" stroke="#0A3C75" strokeWidth="2" />
                       <text x={pt.x} y={pt.y - 6} fontSize="7.5" fontWeight="bold" textAnchor="middle" fill="#0A3C75">
@@ -1167,7 +1148,7 @@ function PredictiveMaintenanceFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="223.7" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">64</span>
+                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">Models</span>
                 </div>
               </div>
@@ -1175,19 +1156,19 @@ function PredictiveMaintenanceFormPage() {
               <div className="space-y-1 text-[9.5px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Spindle Failure v4.2</span>
-                  <span className="font-mono font-semibold">28 (43.8%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Bearing Health v3.8</span>
-                  <span className="font-mono font-semibold">18 (28.1%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Motor Health v2.5</span>
-                  <span className="font-mono font-semibold">10 (15.6%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Hydraulic Model v1.9</span>
-                  <span className="font-mono font-semibold">6 (9.4%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1233,11 +1214,11 @@ function PredictiveMaintenanceFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Asset / Equipment *</Label>
-                  <Input defaultValue="CNC Vertical Machining Center" required className="h-8 text-xs" />
+                  <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Equipment ID</Label>
-                  <Input defaultValue="EQ-CNC-00241" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1257,29 +1238,29 @@ function PredictiveMaintenanceFormPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Prediction Horizon</Label>
-                  <Input defaultValue="30 Days" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Vibration Warning (mm/s)</Label>
-                  <Input defaultValue="4.5" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Vibration Critical (mm/s)</Label>
-                  <Input defaultValue="7.0" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Temperature Warning (°C)</Label>
-                  <Input defaultValue="75" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Temperature Critical (°C)</Label>
-                  <Input defaultValue="90" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1329,11 +1310,11 @@ function PredictiveMaintenanceFormPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Anomaly Score:</span>
-                  <span className="font-mono font-bold text-amber-600">68%</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Failure Probability:</span>
-                  <span className="font-mono font-bold text-rose-600">72%</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
               </div>
 

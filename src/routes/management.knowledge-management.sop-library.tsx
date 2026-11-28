@@ -619,7 +619,7 @@ function SOPLibraryPage() {
                     </div>
                     <div className="flex justify-between">
                       <span>Uploaded On</span>
-                      <span className="font-semibold text-foreground">28-Aug-2026</span>
+                      <span className="font-semibold text-foreground">—</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Uploaded By</span>
@@ -684,7 +684,7 @@ function SOPLibraryPage() {
                         </PieChart>
                       </ResponsiveContainer>
                       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                        <span className="text-xs font-bold text-foreground">92%</span>
+                        <span className="text-xs font-bold text-foreground">—</span>
                         <span className="text-[8px] text-muted-foreground">Ack</span>
                       </div>
                     </div>
@@ -693,12 +693,12 @@ function SOPLibraryPage() {
                       <div className="flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-500" />
                         <span className="text-muted-foreground text-[11px]">Acknowledged:</span>
-                        <span className="font-bold text-foreground">184</span>
+                        <span className="font-bold text-foreground">—</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-amber-500" />
                         <span className="text-muted-foreground text-[11px]">Pending:</span>
-                        <span className="font-bold text-foreground">12</span>
+                        <span className="font-bold text-foreground">—</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-red-500" />
@@ -760,7 +760,7 @@ function SOPLibraryPage() {
                         </span>
                         <span className="text-muted-foreground">Published on</span>
                       </div>
-                      <span className="font-semibold text-foreground text-[11px]">01-Sep-2026</span>
+                      <span className="font-semibold text-foreground text-[11px]">—</span>
                     </div>
                   </div>
 

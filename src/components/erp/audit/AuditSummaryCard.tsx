@@ -28,9 +28,6 @@ export function AuditSummaryCard({ record }: AuditSummaryCardProps) {
               <span className="text-3xl font-black text-blue-600 dark:text-blue-400 font-mono">
                 {rate}%
               </span>
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center">
-                <ArrowUpRight className="w-3.5 h-3.5" /> +3.5%
-              </span>
             </div>
             <p className="text-[11px] text-muted-foreground mt-0.5">
               Benchmark Target: &gt;85.0%

@@ -139,13 +139,13 @@ function ProjectMilestonesFormPage() {
   const [isImpactOpen, setIsImpactOpen] = useState(false);
 
   // New Milestone Form State
-  const [newCode, setNewCode] = useState("M-025");
+  const [newCode, setNewCode] = useState("");
   const [newName, setNewName] = useState("");
   const [newWbs, setNewWbs] = useState("2.2");
   const [newType, setNewType] = useState("Deliverable");
   const [newOwner, setNewOwner] = useState("");
   const [newPriority, setNewPriority] = useState<ProjectMilestone["priority"]>("High");
-  const [newDate, setNewDate] = useState("26 Sep 2026");
+  const [newDate, setNewDate] = useState("");
   const [newCritical, setNewCritical] = useState(true);
 
   const selectedMilestone = useMemo(() => {
@@ -349,7 +349,7 @@ ${milestones
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -765,7 +765,7 @@ ${milestones
                   {completedCount}
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
-                  {((completedCount / milestones.length) * 100).toFixed(1)}% of Total
+                  {((completedCount / (milestones.length || 1)) * 100).toFixed(1)}% of Total
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -789,7 +789,7 @@ ${milestones
                   {upcomingCount}
                 </span>
                 <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold block mt-1">
-                  {((upcomingCount / milestones.length) * 100).toFixed(1)}% of Total
+                  {((upcomingCount / (milestones.length || 1)) * 100).toFixed(1)}% of Total
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -813,7 +813,7 @@ ${milestones
                   {atRiskCount}
                 </span>
                 <span className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold block mt-1">
-                  {((atRiskCount / milestones.length) * 100).toFixed(1)}% of Total
+                  {((atRiskCount / (milestones.length || 1)) * 100).toFixed(1)}% of Total
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 flex items-center justify-center shrink-0">
@@ -829,7 +829,7 @@ ${milestones
               <div>
                 <span className="text-[11px] text-muted-foreground font-medium block">Avg Delay</span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  1.6 Days
+                  —
                 </span>
                 <span className="text-[10px] text-muted-foreground font-medium block mt-1">
                   For delayed milestones
@@ -853,7 +853,7 @@ ${milestones
               <div>
                 <span className="text-[11px] text-muted-foreground font-medium block">On-Time Rate</span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  88.9%
+                  —
                 </span>
                 <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-semibold block mt-1">
                   8 of 9 completed on time
@@ -1042,13 +1042,7 @@ ${milestones
                   </Button>
                 </CardHeader>
                 <CardContent className="p-3.5 space-y-2 text-xs">
-                  {[
-                    { code: "M-002", date: "07", month: "SEP", name: "Requirements Freeze", wbs: "WBS: 2.1 Requirements", status: "On Track", badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-300" },
-                    { code: "M-003", date: "20", month: "SEP", name: "Design Freeze", wbs: "WBS: 2.2 Design", status: "On Track", badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-300" },
-                    { code: "M-004", date: "25", month: "SEP", name: "Procurement Complete", wbs: "WBS: 3.0 Procurement", status: "At Risk", badgeColor: "bg-rose-50 text-rose-700 border-rose-300" },
-                    { code: "M-005", date: "15", month: "OCT", name: "Production Complete", wbs: "WBS: 4.0 Production", status: "Planned", badgeColor: "bg-blue-50 text-blue-700 border-blue-300" },
-                    { code: "M-006", date: "20", month: "OCT", name: "FAT Complete", wbs: "WBS: 4.4 Testing", status: "Planned", badgeColor: "bg-blue-50 text-blue-700 border-blue-300" },
-                  ].map((item) => {
+                  {([] as Array<{ code: string; date: string; month: string; name: string; wbs: string; status: string; badgeColor: string }>).map((item) => {
                     const isSelected = selectedMilestoneCode === item.code;
                     return (
                       <div
@@ -1108,7 +1102,7 @@ ${milestones
                   </div>
                   <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border">
                     <span className="text-[10px] text-muted-foreground block">Schedule Buffer</span>
-                    <span className="font-bold text-blue-600 font-mono">4.2 Days</span>
+                    <span className="font-bold text-blue-600 font-mono">—</span>
                   </div>
                   <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border">
                     <span className="text-[10px] text-muted-foreground block">Critical Gates</span>
@@ -1116,7 +1110,7 @@ ${milestones
                   </div>
                   <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border">
                     <span className="text-[10px] text-muted-foreground block">Max Variance</span>
-                    <span className="font-bold text-rose-600 font-mono">+3 Days</span>
+                    <span className="font-bold text-rose-600 font-mono">—</span>
                   </div>
                 </div>
               </div>
@@ -1148,12 +1142,12 @@ ${milestones
                     <button type="button" onClick={() => handleSelectMilestone("M-001")} className={cn("p-1 rounded-full bg-emerald-600 text-white font-bold h-6 w-6 mx-auto flex items-center justify-center cursor-pointer", selectedMilestoneCode === "M-001" && "ring-2 ring-emerald-400 ring-offset-2")}>1</button>
                     <div className="p-1">2</div><div className="p-1">3</div><div className="p-1">4</div><div className="p-1">5</div><div className="p-1">6</div>
                     <button type="button" onClick={() => handleSelectMilestone("M-002")} className={cn("p-1 rounded-full bg-emerald-600 text-white font-bold h-6 w-6 mx-auto flex items-center justify-center cursor-pointer", selectedMilestoneCode === "M-002" && "ring-2 ring-emerald-400 ring-offset-2")}>7</button>
-                    <div className="p-1">8</div><div className="p-1">9</div><div className="p-1">10</div><div className="p-1">11</div><div className="p-1">12</div><div className="p-1">13</div><div className="p-1">14</div>
-                    <div className="p-1">15</div><div className="p-1">16</div><div className="p-1">17</div><div className="p-1">18</div><div className="p-1">19</div>
+                    <div className="p-1">8</div><div className="p-1">9</div><div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div>
+                    <div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div>
                     <button type="button" onClick={() => handleSelectMilestone("M-003")} className={cn("p-1 rounded-full bg-blue-600 text-white font-bold h-6 w-6 mx-auto flex items-center justify-center cursor-pointer", selectedMilestoneCode === "M-003" && "ring-2 ring-blue-400 ring-offset-2")}>20</button>
-                    <div className="p-1">21</div><div className="p-1">22</div><div className="p-1">23</div><div className="p-1">24</div>
+                    <div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div>
                     <button type="button" onClick={() => handleSelectMilestone("M-004")} className={cn("p-1 rounded-full bg-amber-500 text-white font-bold h-6 w-6 mx-auto flex items-center justify-center cursor-pointer", selectedMilestoneCode === "M-004" && "ring-2 ring-amber-400 ring-offset-2")}>25</button>
-                    <div className="p-1">26</div><div className="p-1">27</div><div className="p-1">28</div><div className="p-1">29</div><div className="p-1">30</div>
+                    <div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div><div className="p-1">—</div>
                   </div>
                 </CardContent>
               </div>
@@ -1545,11 +1539,11 @@ ${milestones
               <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border rounded-lg space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Original Production Date:</span>
-                  <span className="font-mono font-bold">15 Oct 2026</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Forecast With +2 Day Shift:</span>
-                  <span className="font-mono font-bold text-amber-600">17 Oct 2026</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">FAT Testing (M-006) Float:</span>

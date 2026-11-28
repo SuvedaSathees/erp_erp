@@ -64,88 +64,39 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_LICENSES = [
-  {
-    id: "LIC-2026-0001",
-    licenceName: "Factory Manufacturing Licence under Factories Act 1948",
-    category: "Manufacturing & Factory Operations",
-    authority: "Directorate of Industrial Safety and Health (DISH Tamil Nadu)",
-    licenceNo: "DISH/NMKL/FACT/2024/491",
-    site: "Namakkal Main Manufacturing Facility",
-    issueDate: "2024-04-01",
-    expiryDate: "2029-03-31",
-    status: "Active & Operating",
-    renewalWindow: "60 Days Prior",
-  },
-  {
-    id: "LIC-2026-0002",
-    licenceName: "WPC Equipment Type Approval (ETA) for 85 kHz Wireless EV Charging",
-    category: "Wireless & Telecommunications",
-    authority: "Wireless Planning & Coordination Wing (WPC / DoT)",
-    licenceNo: "ETA-SD-2026040819",
-    site: "All India Commercial Product Authorisation",
-    issueDate: "2026-05-12",
-    expiryDate: "2031-05-11",
-    status: "Issued & Active",
-    renewalWindow: "Perpetual Model Approval",
-  },
-  {
-    id: "LIC-2026-0003",
-    licenceName: "Bureau of Indian Standards (BIS) Product Certification Mark",
-    category: "Product Approval & Quality Mark",
-    authority: "Bureau of Indian Standards (BIS / Ministry of Consumer Affairs)",
-    licenceNo: "CM/L-8941209",
-    site: "Commercial EVSE Production Line",
-    issueDate: "2025-08-15",
-    expiryDate: "2027-08-14",
-    status: "Active (Surveillance Paid)",
-    renewalWindow: "90 Days Prior",
-  },
-  {
-    id: "LIC-2026-0004",
-    licenceName: "Chief Electrical Inspectorate HT Electrical Installation Licence",
-    category: "Electrical & High Voltage Operations",
-    authority: "Electrical Inspectorate Department (Tamil Nadu CEI)",
-    licenceNo: "CEI/HT/NMKL/2026/04",
-    site: "33kV Testing Substation & Charging Testing Bench",
-    issueDate: "2026-02-10",
-    expiryDate: "2027-02-09",
-    status: "Active & Certified",
-    renewalWindow: "30 Days Prior",
-  },
-];
+const SAMPLE_LICENSES: Array<{ id: string; licenceName: string; category: string; authority: string; licenceNo: string; site: string; issueDate: string; expiryDate: string; status: string; renewalWindow: string }> = [];
 
 export function LicenseManagementPage() {
-  const [selectedLic, setSelectedLic] = useState(SAMPLE_LICENSES[0]);
+  const [selectedLic, setSelectedLic] = useState<(typeof SAMPLE_LICENSES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [licenceId, setLicenceId] = useState("LIC-2026-0001");
+  const [licenceId, setLicenceId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
-  const [licenceName, setLicenceName] = useState(SAMPLE_LICENSES[0].licenceName);
+  const [licenceName, setLicenceName] = useState("");
   const [category, setCategory] = useState("Manufacturing & Factory Operations");
-  const [authority, setAuthority] = useState(SAMPLE_LICENSES[0].authority);
-  const [licenceNo, setLicenceNo] = useState(SAMPLE_LICENSES[0].licenceNo);
-  const [siteLocation, setSiteLocation] = useState(SAMPLE_LICENSES[0].site);
-  const [issueDate, setIssueDate] = useState(SAMPLE_LICENSES[0].issueDate);
-  const [expiryDate, setExpiryDate] = useState(SAMPLE_LICENSES[0].expiryDate);
+  const [authority, setAuthority] = useState("");
+  const [licenceNo, setLicenceNo] = useState("");
+  const [siteLocation, setSiteLocation] = useState("");
+  const [issueDate, setIssueDate] = useState("");
+  const [expiryDate, setExpiryDate] = useState("");
   const [status, setStatus] = useState("Active & Operating");
-  const [renewalFee, setRenewalFee] = useState("₹25,000");
-  const [assignedOwner, setAssignedOwner] = useState("Plant General Manager & Regulatory Secretary");
+  const [renewalFee, setRenewalFee] = useState("");
+  const [assignedOwner, setAssignedOwner] = useState("");
   const [conditions, setConditions] = useState(
-    "1. Factory capacity capped at 30,000 units/year without prior expansion clearance. 2. Periodic hazardous waste and noise pollution monitoring reports submitted to District Inspector."
+    ""
   );
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    originalCertificateFramed: true,
-    annualSurveillanceAuditPassed: true,
-    renewalAlertsConfigured: true,
-    challanReceiptLogged: true,
-    buildingPlanEndorsementAttached: true,
-    fireSafetyNocValid: true,
-    inspectorateInspectionBookMaintained: true,
-    statutoryRegisterFormBUpdated: true,
+    originalCertificateFramed: false,
+    annualSurveillanceAuditPassed: false,
+    renewalAlertsConfigured: false,
+    challanReceiptLogged: false,
+    buildingPlanEndorsementAttached: false,
+    fireSafetyNocValid: false,
+    inspectorateInspectionBookMaintained: false,
+    statutoryRegisterFormBUpdated: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -557,7 +508,7 @@ export function LicenseManagementPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedLic.id === item.id && "bg-primary/5 font-semibold"
+                      selectedLic?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

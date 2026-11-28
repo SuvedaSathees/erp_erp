@@ -358,7 +358,7 @@ function AssetTrackingDashboardPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">428</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Assets</span>
             </div>
           </div>
@@ -372,9 +372,9 @@ function AssetTrackingDashboardPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">396</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                92.52% of Total
+                —
               </span>
             </div>
           </div>
@@ -388,9 +388,9 @@ function AssetTrackingDashboardPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-amber-600">8</span>
+              <span className="text-2xl font-bold font-mono text-amber-600">—</span>
               <span className="block text-[10px] text-amber-700 dark:text-amber-400 font-medium">
-                1.87% of Total
+                —
               </span>
             </div>
           </div>
@@ -404,9 +404,9 @@ function AssetTrackingDashboardPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">24</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
-                5.61% of Total
+                —
               </span>
             </div>
           </div>
@@ -420,9 +420,9 @@ function AssetTrackingDashboardPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">6</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
-                1.40% of Total
+                —
               </span>
             </div>
           </div>
@@ -436,7 +436,7 @@ function AssetTrackingDashboardPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">96%</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
                 This Month
               </span>
@@ -472,7 +472,7 @@ function AssetTrackingDashboardPage() {
                   <circle cx="50" cy="50" r="38" stroke="#64748b" strokeWidth="11" fill="transparent" strokeDasharray="238.76" strokeDashoffset="235.9" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">428</span>
+                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[9px] text-muted-foreground uppercase font-semibold">Total Assets</span>
                 </div>
               </div>
@@ -482,37 +482,37 @@ function AssetTrackingDashboardPage() {
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-blue-600" /> Plant 01
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">268 (62.62%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-emerald-500" /> Plant 02
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">94 (21.96%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-amber-500" /> Warehouse
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">31 (7.24%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-blue-500" /> Project Sites
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">22 (5.14%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-rose-500" /> In Transit
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">8 (1.87%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-slate-500" /> Unknown / Gap
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">5 (1.17%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
               </div>
             </CardContent>
@@ -541,7 +541,7 @@ function AssetTrackingDashboardPage() {
 
                   {/* Relocations (Green Line) */}
                   <polyline
-                    points="25,55 65,52 105,48 145,44 185,38 220,30"
+                    points=""
                     fill="none"
                     stroke="#10b981"
                     strokeWidth="2"
@@ -552,7 +552,7 @@ function AssetTrackingDashboardPage() {
 
                   {/* Transfers (Blue Line) */}
                   <polyline
-                    points="25,78 65,75 105,73 145,71 185,67 220,62"
+                    points=""
                     fill="none"
                     stroke="#2563eb"
                     strokeWidth="2"
@@ -563,7 +563,7 @@ function AssetTrackingDashboardPage() {
 
                   {/* Issues (Orange Line) */}
                   <polyline
-                    points="25,88 65,86 105,85 145,84 185,82 220,80"
+                    points=""
                     fill="none"
                     stroke="#f59e0b"
                     strokeWidth="1.5"
@@ -603,7 +603,7 @@ function AssetTrackingDashboardPage() {
                   <circle cx="50" cy="50" r="38" stroke="#f59e0b" strokeWidth="11" fill="transparent" strokeDasharray="238.76" strokeDashoffset="231" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">428</span>
+                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[9px] text-muted-foreground uppercase font-semibold">Total Assets</span>
                 </div>
               </div>
@@ -613,31 +613,31 @@ function AssetTrackingDashboardPage() {
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-blue-600" /> Operational
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">346 (80.84%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-emerald-500" /> Under Maintenance
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">22 (5.14%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-rose-500" /> In Transit
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">8 (1.87%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-blue-500" /> Idle
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">38 (8.88%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-amber-500" /> Other
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">14 (3.27%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
               </div>
             </CardContent>
@@ -696,7 +696,7 @@ function AssetTrackingDashboardPage() {
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> Verification Due
                   </span>
                   <Badge variant="outline" className="font-mono bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px]">
-                    18
+                    —
                   </Badge>
                 </div>
               </div>
@@ -1079,7 +1079,7 @@ function AssetTrackingDashboardPage() {
               <div className="space-y-2 text-[10px]">
                 <div className="flex items-center justify-between border-b border-border/30 pb-1.5">
                   <div>
-                    <span className="font-mono font-bold text-primary block">FA-PLT-00245</span>
+                    <span className="font-mono font-bold text-primary block">—</span>
                     <span className="text-muted-foreground">Project Site Alpha &rarr; Plant 02</span>
                   </div>
                   <div className="text-right">
@@ -1090,7 +1090,7 @@ function AssetTrackingDashboardPage() {
 
                 <div className="flex items-center justify-between border-b border-border/30 pb-1.5">
                   <div>
-                    <span className="font-mono font-bold text-primary block">FA-PLT-00241</span>
+                    <span className="font-mono font-bold text-primary block">—</span>
                     <span className="text-muted-foreground">Warehouse A &rarr; Plant 01</span>
                   </div>
                   <div className="text-right">
@@ -1101,7 +1101,7 @@ function AssetTrackingDashboardPage() {
 
                 <div className="flex items-center justify-between border-b border-border/30 pb-1.5">
                   <div>
-                    <span className="font-mono font-bold text-primary block">FA-PLT-00247</span>
+                    <span className="font-mono font-bold text-primary block">—</span>
                     <span className="text-muted-foreground">Plant 01 • Bay 02 &rarr; Bay 03</span>
                   </div>
                   <div className="text-right">
@@ -1112,7 +1112,7 @@ function AssetTrackingDashboardPage() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="font-mono font-bold text-primary block">FA-PLT-00246</span>
+                    <span className="font-mono font-bold text-primary block">—</span>
                     <span className="text-muted-foreground">Machine Shop &rarr; Maintenance</span>
                   </div>
                   <div className="text-right">
@@ -1207,50 +1207,50 @@ function AssetTrackingDashboardPage() {
               <div className="space-y-1">
                 <div className="flex justify-between">
                   <span>Production</span>
-                  <span className="font-mono font-semibold">182 (42.5%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: "42.5%" }} />
+                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
 
               <div className="space-y-1">
                 <div className="flex justify-between">
                   <span>Maintenance</span>
-                  <span className="font-mono font-semibold">54 (12.6%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-sky-500 h-1.5 rounded-full" style={{ width: "12.6%" }} />
+                  <div className="bg-sky-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
 
               <div className="space-y-1">
                 <div className="flex justify-between">
                   <span>Projects</span>
-                  <span className="font-mono font-semibold">62 (14.5%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-blue-500 h-1.5 rounded-full" style={{ width: "14.5%" }} />
+                  <div className="bg-blue-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
 
               <div className="space-y-1">
                 <div className="flex justify-between">
                   <span>Logistics</span>
-                  <span className="font-mono font-semibold">46 (10.7%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-amber-500 h-1.5 rounded-full" style={{ width: "10.7%" }} />
+                  <div className="bg-amber-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
 
               <div className="space-y-1">
                 <div className="flex justify-between">
                   <span>IT</span>
-                  <span className="font-mono font-semibold">38 (8.9%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-teal-500 h-1.5 rounded-full" style={{ width: "8.9%" }} />
+                  <div className="bg-teal-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
             </CardContent>
@@ -1370,7 +1370,7 @@ function AssetTrackingDashboardPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">New Custodian</Label>
-                  <Input defaultValue="Plant Manager" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 
@@ -1390,7 +1390,7 @@ function AssetTrackingDashboardPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Transfer Reason</Label>
-                  <Input defaultValue="Capacity Rebalancing" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 

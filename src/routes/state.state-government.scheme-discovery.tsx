@@ -79,9 +79,9 @@ function SchemeDiscoveryPage() {
   // 1. Applicant & Startup Profile
   const [legalEntity, setLegalEntity] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [businessSector, setBusinessSector] = useState(
-    "EV charging infrastructure / power electronics"
+    ""
   );
   const [businessStage, setBusinessStage] = useState("Product launch / commercialisation");
   const [proposedProject, setProposedProject] = useState("");

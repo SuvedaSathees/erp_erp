@@ -170,26 +170,11 @@ export const Route = createFileRoute("/management/supply-chain-management/supply
 });
 
 // --- CHART & DASHBOARD DATA (EXACT MOCKUP VALUES) ---
-const DEMAND_SUPPLY_TREND = [
-  { month: "Nov 2025", demand: 22.1, supply: 21.0, gap: 1.1 },
-  { month: "Dec 2025", demand: 24.3, supply: 23.1, gap: 1.2 },
-  { month: "Jan 2026", demand: 26.7, supply: 25.9, gap: 0.8 },
-  { month: "Feb 2026", demand: 24.8, supply: 24.1, gap: 0.7 },
-  { month: "Mar 2026", demand: 23.9, supply: 22.6, gap: 1.3 },
-  { month: "Apr 2026", demand: 22.4, supply: 21.1, gap: 1.3 },
-];
+const DEMAND_SUPPLY_TREND = [] as Array<{ month: string; demand: number; supply: number; gap: number }>;
 
-const SUPPLY_HEALTH_DATA = [
-  { name: "Healthy", value: 72, count: 64, color: "#10b981" },
-  { name: "At Risk", value: 19, count: 17, color: "#f59e0b" },
-  { name: "Critical", value: 9, count: 8, color: "#ef4444" },
-];
+const SUPPLY_HEALTH_DATA = [] as Array<{ name: string; value: number; count: number; color: string }>;
 
-const INVENTORY_HEALTH_DATA = [
-  { name: "Healthy", value: 63.2, pct: "48%", color: "#10b981" },
-  { name: "At Risk", value: 42.1, pct: "32%", color: "#f59e0b" },
-  { name: "Excess / Obsolete", value: 27.1, pct: "20%", color: "#ef4444" },
-];
+const INVENTORY_HEALTH_DATA = [] as Array<{ name: string; value: number; pct: string; color: string }>;
 
 const LEAD_TIME_TREND = [
   { month: "Nov 2025", days: 9.6 },
@@ -200,51 +185,9 @@ const LEAD_TIME_TREND = [
   { month: "Apr 2026", days: 8.4 },
 ];
 
-const SUPPLY_BY_CATEGORY = [
-  { category: "Electrical", value: 6.25, pct: "33%", color: "#3b82f6" },
-  { category: "Mechanical", value: 5.15, pct: "27%", color: "#06b6d4" },
-  { category: "Electronics", value: 3.60, pct: "19%", color: "#8b5cf6" },
-  { category: "Civil", value: 2.75, pct: "15%", color: "#10b981" },
-  { category: "Others", value: 0.90, pct: "6%", color: "#94a3b8" },
-];
+const SUPPLY_BY_CATEGORY = [] as Array<{ category: string; value: number; pct: string; color: string }>;
 
-const TOP_SUPPLY_RISKS = [
-  {
-    risk: "Material Shortage",
-    probability: "High",
-    impact: "High",
-    score: 9,
-    level: "Critical",
-  },
-  {
-    risk: "Supplier Delivery Delay",
-    probability: "High",
-    impact: "High",
-    score: 9,
-    level: "Critical",
-  },
-  {
-    risk: "Price Volatility",
-    probability: "Medium",
-    impact: "High",
-    score: 6,
-    level: "High",
-  },
-  {
-    risk: "Transport Disruption",
-    probability: "Medium",
-    impact: "Medium",
-    score: 5,
-    level: "Moderate",
-  },
-  {
-    risk: "Quality Failure",
-    probability: "Low",
-    impact: "High",
-    score: 4,
-    level: "Moderate",
-  },
-];
+const TOP_SUPPLY_RISKS = [] as Array<{ risk: string; probability: string; impact: string; score: number; level: string }>;
 
 const SUPPLY_GAP_MATERIALS = [
   {
@@ -284,53 +227,7 @@ const SUPPLY_GAP_MATERIALS = [
   },
 ];
 
-const SUPPLIER_PERFORMANCE_TOP5 = [
-  {
-    supplier: "Supplier A",
-    quality: "96%",
-    delivery: "94%",
-    cost: "91%",
-    leadTime: "89%",
-    overall: 93,
-    status: "Healthy",
-  },
-  {
-    supplier: "Supplier B",
-    quality: "92%",
-    delivery: "86%",
-    cost: "95%",
-    leadTime: "82%",
-    overall: 88,
-    status: "Healthy",
-  },
-  {
-    supplier: "Supplier C",
-    quality: "88%",
-    delivery: "78%",
-    cost: "90%",
-    leadTime: "76%",
-    overall: 82,
-    status: "Moderate",
-  },
-  {
-    supplier: "Supplier D",
-    quality: "86%",
-    delivery: "72%",
-    cost: "87%",
-    leadTime: "70%",
-    overall: 78,
-    status: "Moderate",
-  },
-  {
-    supplier: "Supplier E",
-    quality: "82%",
-    delivery: "68%",
-    cost: "85%",
-    leadTime: "64%",
-    overall: 72,
-    status: "High Risk",
-  },
-];
+const SUPPLIER_PERFORMANCE_TOP5 = [] as Array<{ supplier: string; quality: string; delivery: string; cost: string; leadTime: string; overall: number; status: string }>;
 
 const AI_RECOMMENDATIONS_LIST = [
   {
@@ -369,8 +266,8 @@ const AI_RECOMMENDATIONS_LIST = [
 
 function SupplyAnalyticsPage() {
   // Filters State
-  const [analyticsId] = useState("SA-2026-004821");
-  const [analysisName, setAnalysisName] = useState("Monthly Supply Overview");
+  const [analyticsId] = useState("");
+  const [analysisName, setAnalysisName] = useState("");
   const [period, setPeriod] = useState("01 Apr 2026 - 30 Apr 2026");
   const [businessUnit, setBusinessUnit] = useState("Magnertia Manufacturing");
   const [analysisType, setAnalysisType] = useState("Supply Overview");
@@ -378,8 +275,8 @@ function SupplyAnalyticsPage() {
   const [warehouse, setWarehouse] = useState("Main WH, Regional WH");
   const [productCat, setProductCat] = useState("All Categories");
   const [supplier, setSupplier] = useState("All Suppliers");
-  const [generatedBy] = useState("Vikramaditya Singhania (VP Global SCM)");
-  const [refreshTime, setRefreshTime] = useState("26 Apr 2026 05:30 PM");
+  const [generatedBy] = useState("");
+  const [refreshTime, setRefreshTime] = useState("");
 
   // Modals
   const [showAnalysisModal, setShowAnalysisModal] = useState(false);
@@ -595,10 +492,7 @@ function SupplyAnalyticsPage() {
               </div>
               <div>
                 <span className="text-[11px] text-muted-foreground block font-medium">Supply Score</span>
-                <strong className="text-lg font-extrabold text-foreground font-mono block">87.6%</strong>
-                <span className="text-[10px] text-emerald-600 font-medium flex items-center">
-                  ▲ 4.8% vs Mar 2026
-                </span>
+                <strong className="text-lg font-extrabold text-foreground font-mono block">—</strong>
               </div>
             </div>
 
@@ -609,10 +503,7 @@ function SupplyAnalyticsPage() {
               </div>
               <div>
                 <span className="text-[11px] text-muted-foreground block font-medium">Fill Rate</span>
-                <strong className="text-lg font-extrabold text-foreground font-mono block">94.2%</strong>
-                <span className="text-[10px] text-emerald-600 font-medium flex items-center">
-                  ▲ 3.1% vs Mar 2026
-                </span>
+                <strong className="text-lg font-extrabold text-foreground font-mono block">—</strong>
               </div>
             </div>
 
@@ -623,7 +514,7 @@ function SupplyAnalyticsPage() {
               </div>
               <div>
                 <span className="text-[11px] text-muted-foreground block font-medium">Avg Lead Time</span>
-                <strong className="text-lg font-extrabold text-foreground font-mono block">8.4 Days</strong>
+                <strong className="text-lg font-extrabold text-foreground font-mono block">—</strong>
                 <span className="text-[10px] text-emerald-600 font-medium flex items-center">
                   ▼ 1.2 Days vs Mar 2026
                 </span>
@@ -637,10 +528,7 @@ function SupplyAnalyticsPage() {
               </div>
               <div>
                 <span className="text-[11px] text-muted-foreground block font-medium">Total Supply Value</span>
-                <strong className="text-lg font-extrabold text-foreground font-mono block">₹18.65 Cr</strong>
-                <span className="text-[10px] text-emerald-600 font-medium flex items-center">
-                  ▲ 12.6% vs Mar 2026
-                </span>
+                <strong className="text-lg font-extrabold text-foreground font-mono block">—</strong>
               </div>
             </div>
 
@@ -651,10 +539,7 @@ function SupplyAnalyticsPage() {
               </div>
               <div>
                 <span className="text-[11px] text-muted-foreground block font-medium">On-Time Supply Rate</span>
-                <strong className="text-lg font-extrabold text-foreground font-mono block">89.1%</strong>
-                <span className="text-[10px] text-emerald-600 font-medium flex items-center">
-                  ▲ 2.7% vs Mar 2026
-                </span>
+                <strong className="text-lg font-extrabold text-foreground font-mono block">—</strong>
               </div>
             </div>
 
@@ -665,10 +550,7 @@ function SupplyAnalyticsPage() {
               </div>
               <div>
                 <span className="text-[11px] text-muted-foreground block font-medium">Supply Risk (High)</span>
-                <strong className="text-lg font-extrabold text-rose-600 font-mono block">9</strong>
-                <span className="text-[10px] text-rose-500 font-medium flex items-center">
-                  ▲ 2 vs Mar 2026
-                </span>
+                <strong className="text-lg font-extrabold text-rose-600 font-mono block">—</strong>
               </div>
             </div>
           </div>
@@ -757,7 +639,7 @@ function SupplyAnalyticsPage() {
                           </PieChart>
                         </ResponsiveContainer>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                          <span className="text-sm font-extrabold text-foreground">87.6%</span>
+                          <span className="text-sm font-extrabold text-foreground">—</span>
                           <span className="text-[9px] text-muted-foreground">Supply Score</span>
                         </div>
                       </div>
@@ -975,7 +857,7 @@ function SupplyAnalyticsPage() {
                           </PieChart>
                         </ResponsiveContainer>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                          <span className="text-[11px] font-extrabold text-foreground">₹132.4 Cr</span>
+                          <span className="text-[11px] font-extrabold text-foreground">—</span>
                           <span className="text-[8px] text-muted-foreground">Total Inventory</span>
                         </div>
                       </div>
@@ -1126,36 +1008,31 @@ function SupplyAnalyticsPage() {
                       <div className="flex justify-between py-0.5 border-b border-border/40 font-semibold">
                         <span className="text-[11px]">Total Supply Cost</span>
                         <div className="text-right">
-                          <span className="font-mono font-bold text-foreground">₹18.65 Cr</span>
-                          <span className="text-[9px] text-emerald-600 block">▼ 5.8%</span>
+                          <span className="font-mono font-bold text-foreground">—</span>
                         </div>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40 text-[11px]">
                         <span className="text-muted-foreground">Material Cost</span>
                         <div className="text-right">
-                          <span className="font-mono font-medium text-foreground">₹13.45 Cr</span>
-                          <span className="text-[9px] text-emerald-600 block">▼ 6.2%</span>
+                          <span className="font-mono font-medium text-foreground">—</span>
                         </div>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40 text-[11px]">
                         <span className="text-muted-foreground">Transportation Cost</span>
                         <div className="text-right">
-                          <span className="font-mono font-medium text-foreground">₹2.45 Cr</span>
-                          <span className="text-[9px] text-emerald-600 block">▼ 3.1%</span>
+                          <span className="font-mono font-medium text-foreground">—</span>
                         </div>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40 text-[11px]">
                         <span className="text-muted-foreground">Handling Cost</span>
                         <div className="text-right">
-                          <span className="font-mono font-medium text-foreground">₹1.25 Cr</span>
-                          <span className="text-[9px] text-rose-500 block">▲ 1.6%</span>
+                          <span className="font-mono font-medium text-foreground">—</span>
                         </div>
                       </div>
                       <div className="flex justify-between py-0.5 text-[11px]">
                         <span className="text-muted-foreground">Inventory Carrying Cost</span>
                         <div className="text-right">
-                          <span className="font-mono font-medium text-foreground">₹1.50 Cr</span>
-                          <span className="text-[9px] text-emerald-600 block">▼ 7.4%</span>
+                          <span className="font-mono font-medium text-foreground">—</span>
                         </div>
                       </div>
                     </div>
@@ -1253,7 +1130,7 @@ function SupplyAnalyticsPage() {
           <div className="space-y-3 py-2 text-xs">
             <div>
               <Label>Analysis Title</Label>
-              <Input placeholder="e.g. Q2 Raw Materials Bottleneck Analysis" defaultValue="Q2 Raw Materials Bottleneck Analysis" className="h-8" />
+              <Input placeholder="e.g. Q2 Raw Materials Bottleneck Analysis" className="h-8" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>

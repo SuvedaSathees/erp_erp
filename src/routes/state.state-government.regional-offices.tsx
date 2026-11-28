@@ -104,7 +104,7 @@ function RegionalOfficesPage() {
   ]);
 
   // Section 4: Government Engagement & Follow-up
-  const [matter, setMatter] = useState("Regional project coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"Low" | "Normal" | "High" | "Urgent">("High");
   const [objective, setObjective] = useState("");
@@ -118,14 +118,7 @@ function RegionalOfficesPage() {
   const [validationChecked, setValidationChecked] = useState<Record<number, boolean>>({});
 
   // Follow-up Notes
-  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([
-    {
-      id: "1",
-      date: "2026-11-06",
-      author: "Regional Project Coordinator",
-      text: "Conducted preliminary site synchronization with regional power distribution engineering wing.",
-    },
-  ]);
+  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([]);
   const [newNoteText, setNewNoteText] = useState("");
 
   const toggleTag = (tag: string) => {

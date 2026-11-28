@@ -64,85 +64,45 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_CASES = [
-  {
-    id: "LIT-2026-0001",
-    caseNo: "W.P. No. 24891/2026",
-    parties: "Magnertia Private Limited vs. State Electricity Regulatory Commission (TNERC) & TANGEDCO",
-    forum: "High Court of Judicature at Madras (Writ Jurisdiction)",
-    type: "Writ Petition (Civil)",
-    direction: "Case Filed by Company",
-    nextHearing: "2026-11-26",
-    stage: "Final Hearing / Arguments",
-    exposure: "₹0 (Favorable Tariff Relief Claimed: ₹4.80 Cr)",
-    priority: "High",
-    status: "Active / Stay In Force",
-  },
-  {
-    id: "LIT-2026-0002",
-    caseNo: "ARB/COMM/2026/04",
-    parties: "Magnertia Private Limited vs. Highway EPC Infra Consortium Ltd",
-    forum: "Arbitration Tribunal (Indian Council of Arbitration, New Delhi)",
-    type: "Commercial Arbitration",
-    direction: "Claimant (Filed by Company)",
-    nextHearing: "2026-12-14",
-    stage: "Claimant Evidence & Cross Examination",
-    exposure: "₹3.20 Cr Counter-claim Defended",
-    priority: "High",
-    status: "In Progress",
-  },
-  {
-    id: "LIT-2026-0003",
-    caseNo: "APPEAL No. 112/2026",
-    parties: "Magnertia Private Limited vs. Central Electricity Regulatory Commission (CERC)",
-    forum: "Appellate Tribunal for Electricity (APTEL, New Delhi)",
-    type: "Statutory Appeal",
-    direction: "Appellant",
-    nextHearing: "2027-01-18",
-    stage: "Admission & Interim Relief",
-    exposure: "₹0 (Policy Harmonization Appeal)",
-    priority: "Medium",
-    status: "Admitted",
-  },
-];
+const SAMPLE_CASES: Array<{ id: string; caseNo: string; parties: string; forum: string; type: string; direction: string; nextHearing: string; stage: string; exposure: string; priority: string; status: string }> = [];
 
 export function LitigationTrackingPage() {
-  const [selectedCase, setSelectedCase] = useState(SAMPLE_CASES[0]);
+  const [selectedCase, setSelectedCase] = useState<(typeof SAMPLE_CASES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [caseId, setCaseId] = useState("LIT-2026-0001");
+  const [caseId, setCaseId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [direction, setDirection] = useState("Case Filed by Company");
   const [caseType, setCaseType] = useState("Writ Petition (Civil)");
   const [stage, setStage] = useState("Final Hearing / Arguments");
-  const [parties, setParties] = useState(SAMPLE_CASES[0].parties);
-  const [caseNumber, setCaseNumber] = useState(SAMPLE_CASES[0].caseNo);
-  const [forum, setForum] = useState(SAMPLE_CASES[0].forum);
-  const [jurisdiction, setJurisdiction] = useState("India / Tamil Nadu");
-  const [filingDate, setFilingDate] = useState("2026-02-14");
-  const [nextHearing, setNextHearing] = useState(SAMPLE_CASES[0].nextHearing);
-  const [hearingPurpose, setHearingPurpose] = useState("Final arguments on exemption of cross-subsidy surcharge");
+  const [parties, setParties] = useState("");
+  const [caseNumber, setCaseNumber] = useState("");
+  const [forum, setForum] = useState("");
+  const [jurisdiction, setJurisdiction] = useState("");
+  const [filingDate, setFilingDate] = useState("");
+  const [nextHearing, setNextHearing] = useState("");
+  const [hearingPurpose, setHearingPurpose] = useState("");
   const [priority, setPriority] = useState("High");
   const [status, setStatus] = useState("Active / Stay In Force");
-  const [financialExposure, setFinancialExposure] = useState("0");
-  const [riskLevel, setRiskLevel] = useState("Low (Strong Statutory Precedents under Electricity Act Sec 43)");
-  const [leadCounsel, setLeadCounsel] = useState("Senior Counsel V. Lakshmi Narayanan, High Court of Madras");
-  const [internalOwner, setInternalOwner] = useState("General Counsel & Head of Legal");
+  const [financialExposure, setFinancialExposure] = useState("");
+  const [riskLevel, setRiskLevel] = useState("");
+  const [leadCounsel, setLeadCounsel] = useState("");
+  const [internalOwner, setInternalOwner] = useState("");
   const [disputeSummary, setDisputeSummary] = useState(
-    "Challenge against Discom demand levying parallel operation charges and cross-subsidy surcharge on green captive open access solar power supplied directly to highway wireless EV charging stations."
+    ""
   );
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    certifiedPetitionArchived: true,
-    vakalatnamaFiled: true,
-    interimStayOrderSecured: true,
-    dailyOrderSheetsDownloaded: true,
-    counterAffidavitVetted: true,
-    rejoinderFiled: true,
-    counselBriefingConferenceCompleted: true,
-    contingentLiabilityFootnoteRecorded: true,
+    certifiedPetitionArchived: false,
+    vakalatnamaFiled: false,
+    interimStayOrderSecured: false,
+    dailyOrderSheetsDownloaded: false,
+    counterAffidavitVetted: false,
+    rejoinderFiled: false,
+    counselBriefingConferenceCompleted: false,
+    contingentLiabilityFootnoteRecorded: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -271,7 +231,7 @@ export function LitigationTrackingPage() {
               <span>Upcoming Hearing</span>
               <Calendar className="h-4 w-4 text-blue-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">26 Nov 2026</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Madras High Court (W.P. 24891)</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -600,7 +560,7 @@ export function LitigationTrackingPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedCase.id === item.id && "bg-primary/5 font-semibold"
+                      selectedCase?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

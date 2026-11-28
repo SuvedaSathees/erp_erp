@@ -272,7 +272,7 @@ function RecruitmentManagementPage() {
   const [newCanName, setNewCanName] = useState("");
   const [newCanEmail, setNewCanEmail] = useState("");
   const [newCanPhone, setNewCanPhone] = useState("");
-  const [newCanExp, setNewCanExp] = useState("4 Years");
+  const [newCanExp, setNewCanExp] = useState("");
   const [newCanSource, setNewCanSource] = useState("LinkedIn");
 
   const handleSaveRecruitment = () => { void savePageState(`Recruitment Record ${master.recruitmentNumber} saved`, { message: `Recruitment Record ${master.recruitmentNumber} saved.` }); };
@@ -717,7 +717,7 @@ function RecruitmentManagementPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200/80">
                 <div className="text-[10px] text-muted-foreground font-semibold">Requisition ID</div>
-                <div className="text-sm font-bold font-mono text-primary">REQ-2024-00124</div>
+                <div className="text-sm font-bold font-mono text-primary">—</div>
               </div>
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200/80">
                 <div className="text-[10px] text-muted-foreground font-semibold">Hiring Reason</div>
@@ -819,12 +819,7 @@ function RecruitmentManagementPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-              {[
-                { channel: "Careers Website", applicants: 14, status: "Active", views: 420 },
-                { channel: "LinkedIn Jobs", applicants: 11, status: "Active", views: 680 },
-                { channel: "Naukri.com", applicants: 5, status: "Active", views: 310 },
-                { channel: "Employee Referral", applicants: 2, status: "Active", views: 45 },
-              ].map((src) => (
+              {([] as Array<{ channel: string; applicants: number; status: string; views: number }>).map((src) => (
                 <div key={src.channel} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-900">{src.channel}</span>
@@ -1029,19 +1024,19 @@ function RecruitmentManagementPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-white p-3 rounded-lg border border-slate-200">
                 <div>
                   <div className="text-[10px] text-muted-foreground">Offered Total CTC</div>
-                  <div className="font-mono font-bold text-slate-900 text-sm">₹ 22,50,000</div>
+                  <div className="font-mono font-bold text-slate-900 text-sm">—</div>
                 </div>
                 <div>
                   <div className="text-[10px] text-muted-foreground">Basic Salary</div>
-                  <div className="font-mono font-bold text-slate-800">₹ 11,25,000</div>
+                  <div className="font-mono font-bold text-slate-800">—</div>
                 </div>
                 <div>
                   <div className="text-[10px] text-muted-foreground">Joining Date</div>
-                  <div className="font-mono font-bold text-slate-800">15 Jun 2024</div>
+                  <div className="font-mono font-bold text-slate-800">—</div>
                 </div>
                 <div>
                   <div className="text-[10px] text-muted-foreground">Offer Valid Until</div>
-                  <div className="font-mono font-bold text-rose-600">22 Apr 2024</div>
+                  <div className="font-mono font-bold text-rose-600">—</div>
                 </div>
               </div>
             </div>

@@ -600,7 +600,7 @@ function InternalSocialNetworkPage() {
                     </div>
                     <div className="flex items-center gap-2 text-[10px]">
                       <span className="bg-rose-100 text-rose-700 font-bold px-1.5 rounded">High Priority</span>
-                      <span className="text-slate-400">20 Sep 2026</span>
+                      <span className="text-slate-400">—</span>
                     </div>
                     <p className="text-[10px] text-slate-500">Revised procedure is effective from 20 Sep 2026.</p>
                   </div>
@@ -609,7 +609,7 @@ function InternalSocialNetworkPage() {
                     <div className="font-bold text-slate-800 text-[11px] leading-tight">
                       Office Closed for Ayudha Pooja
                     </div>
-                    <div className="text-[10px] text-slate-400">18 Sep 2026</div>
+                    <div className="text-[10px] text-slate-400">—</div>
                     <p className="text-[10px] text-slate-500">Our office will remain closed on 22 Sep 2026.</p>
                   </div>
 
@@ -617,7 +617,7 @@ function InternalSocialNetworkPage() {
                     <div className="font-bold text-slate-800 text-[11px] leading-tight">
                       TANSEED 8.0 Shortlist Announcement
                     </div>
-                    <div className="text-[10px] text-slate-400">15 Sep 2026</div>
+                    <div className="text-[10px] text-slate-400">—</div>
                     <p className="text-[10px] text-slate-500">Magnertia has been shortlisted for TANSEED 8.0!</p>
                   </div>
 
@@ -627,7 +627,7 @@ function InternalSocialNetworkPage() {
                     </div>
                     <div className="flex items-center gap-2 text-[10px]">
                       <span className="bg-amber-100 text-amber-800 font-bold px-1.5 rounded">Action Required</span>
-                      <span className="text-slate-400">12 Sep 2026</span>
+                      <span className="text-slate-400">—</span>
                     </div>
                     <p className="text-[10px] text-slate-500">Complete by 30 Sep 2026.</p>
                   </div>

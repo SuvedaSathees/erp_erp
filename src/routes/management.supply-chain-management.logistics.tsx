@@ -152,29 +152,22 @@ interface ShipmentItem {
   status: "Delivered" | "Loaded" | "Picked" | "Pending";
 }
 
-const SHIPMENT_ITEMS: ShipmentItem[] = [
-  { code: "MAT-1001", name: "Steel Sheet 2mm", qty: 2000, uom: "Kg", weight: 2000.0, volume: 6.4, status: "Delivered" },
-  { code: "MAT-1002", name: "Copper Cable 6mm", qty: 1500, uom: "M", weight: 450.0, volume: 1.2, status: "Delivered" },
-  { code: "MAT-1003", name: "Power Module 60KW", qty: 20, uom: "Nos", weight: 700.0, volume: 3.5, status: "Loaded" },
-  { code: "MAT-1004", name: "Enclosure Box", qty: 25, uom: "Nos", weight: 600.0, volume: 2.75, status: "Loaded" },
-  { code: "MAT-1005", name: "Cooling Fan", qty: 30, uom: "Nos", weight: 300.0, volume: 1.25, status: "Loaded" },
-  { code: "MAT-1006", name: "Control Panel", qty: 10, uom: "Nos", weight: 800.0, volume: 3.5, status: "Loaded" },
-];
+const SHIPMENT_ITEMS: ShipmentItem[] = [];
 
 function LogisticsPage() {
   // Shipment Details State
-  const [shipmentNumber, setShipmentNumber] = useState("SHP-2026-001248");
+  const [shipmentNumber, setShipmentNumber] = useState("");
   const [logisticsType, setLogisticsType] = useState("Outbound Logistics");
   const [shipmentMode, setShipmentMode] = useState("Road");
   const [priority, setPriority] = useState("High");
-  const [shipmentDate, setShipmentDate] = useState("26 Apr 2026");
-  const [dispatchDate, setDispatchDate] = useState("26 Apr 2026 10:00 AM");
-  const [expectedDeliveryDate, setExpectedDeliveryDate] = useState("29 Apr 2026 07:30 PM");
+  const [shipmentDate, setShipmentDate] = useState("");
+  const [dispatchDate, setDispatchDate] = useState("");
+  const [expectedDeliveryDate, setExpectedDeliveryDate] = useState("");
   const [actualDeliveryDate, setActualDeliveryDate] = useState("");
   const [sourceWarehouse, setSourceWarehouse] = useState("Main Warehouse - Chennai");
   const [destination, setDestination] = useState("ABC Industries - Bengaluru");
-  const [customerProject, setCustomerProject] = useState("ABC Industries");
-  const [referenceOrder, setReferenceOrder] = useState("SO-2026-004587");
+  const [customerProject, setCustomerProject] = useState("");
+  const [referenceOrder, setReferenceOrder] = useState("");
   const [shipmentStatus, setShipmentStatus] = useState("In Transit");
 
   const totalPackages = 12;
@@ -182,18 +175,18 @@ function LogisticsPage() {
   const totalVolume = "18.60 CBM";
 
   // Transporter & Vehicle details
-  const [transporter, setTransporter] = useState("VRL Express Logistics Ltd.");
-  const [vehicleNumber, setVehicleNumber] = useState("NL-01-AF-7720");
+  const [transporter, setTransporter] = useState("");
+  const [vehicleNumber, setVehicleNumber] = useState("");
   const [vehicleType, setVehicleType] = useState("Ashok Leyland 2820 (Multi-Axle)");
-  const [driverName, setDriverName] = useState("Santosh Shinde");
-  const [driverMobile, setDriverMobile] = useState("+91 97654 32189");
-  const [routeInfo, setRouteInfo] = useState("Chennai - Bengaluru (NH-44)");
+  const [driverName, setDriverName] = useState("");
+  const [driverMobile, setDriverMobile] = useState("");
+  const [routeInfo, setRouteInfo] = useState("");
   const [distanceKm, setDistanceKm] = useState(385);
   const [distanceCoveredKm, setDistanceCoveredKm] = useState(242);
   const [remainingDistanceKm, setRemainingDistanceKm] = useState(143);
   const [avgSpeed, setAvgSpeed] = useState(58);
-  const [etaTime, setEtaTime] = useState("29 Apr 2026 07:30 PM");
-  const [tollCost, setTollCost] = useState("₹ 1,200.00");
+  const [etaTime, setEtaTime] = useState("");
+  const [tollCost, setTollCost] = useState("");
 
   // Freight Details
   const baseFreight = 18000;
@@ -568,7 +561,7 @@ function LogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <h4 className="font-semibold text-sm text-foreground">4. Shipment Items</h4>
-                    <span className="text-xs text-muted-foreground font-mono">6 SKUs</span>
+                    <span className="text-xs text-muted-foreground font-mono">—</span>
                   </div>
 
                   <div
@@ -614,10 +607,10 @@ function LogisticsPage() {
                       <tfoot className="border-t font-semibold bg-muted/10 text-foreground">
                         <tr>
                           <td className="py-2 px-2" colSpan={2}>Total</td>
-                          <td className="py-2 px-2 text-right font-mono">3,585</td>
+                          <td className="py-2 px-2 text-right font-mono">—</td>
                           <td />
-                          <td className="py-2 px-2 text-right font-mono">4,850.00</td>
-                          <td className="py-2 px-2 text-right font-mono">18.60</td>
+                          <td className="py-2 px-2 text-right font-mono">—</td>
+                          <td className="py-2 px-2 text-right font-mono">—</td>
                           <td />
                         </tr>
                       </tfoot>
@@ -722,7 +715,7 @@ function LogisticsPage() {
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] text-muted-foreground block font-medium">Transporter</span>
                         <span className="flex items-center text-[10px] text-amber-500 font-bold">
-                          <Star className="h-3 w-3 fill-amber-500 text-amber-500 mr-0.5" /> 4.6
+                          <Star className="h-3 w-3 fill-amber-500 text-amber-500 mr-0.5" /> —
                         </span>
                       </div>
                       <span className="font-semibold text-foreground text-xs">{transporter}</span>
@@ -756,7 +749,7 @@ function LogisticsPage() {
                       <div className="grid grid-cols-3 gap-1 text-[10px]">
                         <div><span className="text-muted-foreground block">Est. Dist:</span><strong>385 Km</strong></div>
                         <div><span className="text-muted-foreground block">Est. Time:</span><strong>7h 30m</strong></div>
-                        <div><span className="text-muted-foreground block">Toll Cost:</span><strong>₹ 1,200</strong></div>
+                        <div><span className="text-muted-foreground block">Toll Cost:</span><strong>—</strong></div>
                       </div>
                       <div className="text-[10px] text-muted-foreground mt-1">Route Type: <strong className="text-primary">Fastest Route</strong></div>
                     </div>
@@ -772,27 +765,27 @@ function LogisticsPage() {
               <div className="grid gap-3 sm:grid-cols-5 text-xs">
                 <div className="p-3 rounded-lg border bg-muted/20">
                   <span className="text-[10px] text-muted-foreground block font-medium">Base Freight</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-0.5">₹ 18,000.00</div>
+                  <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                 </div>
 
                 <div className="p-3 rounded-lg border bg-muted/20">
                   <span className="text-[10px] text-muted-foreground block font-medium">Fuel Surcharge</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-0.5">₹ 2,700.00</div>
+                  <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                 </div>
 
                 <div className="p-3 rounded-lg border bg-muted/20">
                   <span className="text-[10px] text-muted-foreground block font-medium">Toll Charges</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-0.5">₹ 1,200.00</div>
+                  <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                 </div>
 
                 <div className="p-3 rounded-lg border bg-muted/20">
                   <span className="text-[10px] text-muted-foreground block font-medium">Other Charges</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-0.5">₹ 600.00</div>
+                  <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                 </div>
 
                 <div className="p-3 rounded-lg border bg-blue-50/50 dark:bg-blue-950/20 border-blue-200">
                   <span className="text-[10px] text-blue-800 dark:text-blue-300 block font-semibold">Total Freight</span>
-                  <div className="text-base font-bold font-mono text-blue-600 mt-0.5">₹ 22,500.00</div>
+                  <div className="text-base font-bold font-mono text-blue-600 mt-0.5">—</div>
                 </div>
               </div>
 
@@ -828,43 +821,41 @@ function LogisticsPage() {
                 {/* 1. Total Shipments */}
                 <div className="p-3 rounded-lg border bg-card">
                   <span className="text-[10px] text-muted-foreground block font-medium">Total Shipments</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-1">128</div>
-                  <span className="text-[10px] text-emerald-600 font-medium">↑ 18% vs last month</span>
+                  <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
                 </div>
 
                 {/* 2. On-Time Delivery */}
                 <div className="p-3 rounded-lg border bg-card">
                   <span className="text-[10px] text-muted-foreground block font-medium">On-Time Delivery</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-1">78%</div>
-                  <span className="text-[10px] text-muted-foreground">Target: 85%</span>
+                  <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
+                  <span className="text-[10px] text-muted-foreground">Target: —</span>
                 </div>
 
                 {/* 3. In Transit */}
                 <div className="p-3 rounded-lg border bg-card">
                   <span className="text-[10px] text-muted-foreground block font-medium">In Transit</span>
-                  <div className="text-base font-bold font-mono text-blue-600 mt-1">74</div>
+                  <div className="text-base font-bold font-mono text-blue-600 mt-1">—</div>
                   <span className="text-[10px] text-muted-foreground">Shipments</span>
                 </div>
 
                 {/* 4. Delivered Today */}
                 <div className="p-3 rounded-lg border bg-card">
                   <span className="text-[10px] text-muted-foreground block font-medium">Delivered Today</span>
-                  <div className="text-base font-bold font-mono text-emerald-600 mt-1">46</div>
+                  <div className="text-base font-bold font-mono text-emerald-600 mt-1">—</div>
                   <span className="text-[10px] text-muted-foreground">Shipments</span>
                 </div>
 
                 {/* 5. Avg. Delivery Time */}
                 <div className="p-3 rounded-lg border bg-card">
                   <span className="text-[10px] text-muted-foreground block font-medium">Avg. Delivery Time</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-1">2.8 Days</div>
-                  <span className="text-[10px] text-muted-foreground">Target: 2.5 Days</span>
+                  <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
+                  <span className="text-[10px] text-muted-foreground">Target: —</span>
                 </div>
 
                 {/* 6. Freight Cost */}
                 <div className="p-3 rounded-lg border bg-card">
                   <span className="text-[10px] text-muted-foreground block font-medium">Freight Cost</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-1">₹ 18.6 Lakh</div>
-                  <span className="text-[10px] text-emerald-600 font-medium">↓ 6% vs last month</span>
+                  <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
                 </div>
 
                 {/* 7. POD Pending */}
@@ -877,7 +868,7 @@ function LogisticsPage() {
                 {/* 8. Vehicles in Use */}
                 <div className="p-3 rounded-lg border bg-card">
                   <span className="text-[10px] text-muted-foreground block font-medium">Vehicles in Use</span>
-                  <div className="text-base font-bold font-mono text-foreground mt-1">23 / 35</div>
+                  <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
                   <span className="text-[10px] text-muted-foreground">Fleet Capacity</span>
                 </div>
               </div>
@@ -903,7 +894,7 @@ function LogisticsPage() {
           <div className="space-y-3 text-xs py-2">
             <div>
               <Label className="text-xs">Sales Order / Transfer Order Reference</Label>
-              <Input defaultValue="SO-2026-004588" className="mt-1 font-mono text-xs" />
+              <Input className="mt-1 font-mono text-xs" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -915,7 +906,7 @@ function LogisticsPage() {
               </div>
               <div>
                 <Label className="text-xs">Destination Location</Label>
-                <Input defaultValue="Bengaluru Tech Park Hub" className="mt-1 text-xs" />
+                <Input className="mt-1 text-xs" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -1013,11 +1004,11 @@ function LogisticsPage() {
             </div>
             <div>
               <Label className="text-xs">Vehicle Plate Number</Label>
-              <Input defaultValue="NL-01-AF-7720 (20 Ton)" className="mt-1 font-mono text-xs" />
+              <Input className="mt-1 font-mono text-xs" />
             </div>
             <div>
               <Label className="text-xs">Assigned Driver</Label>
-              <Input defaultValue="Santosh Shinde (+91 98450 11209)" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
           </div>
           <DialogFooter>
@@ -1051,7 +1042,7 @@ function LogisticsPage() {
             </div>
             <div>
               <Label className="text-xs">Delivered / Accepted Quantity</Label>
-              <Input defaultValue="3,585 Units (100% Accepted)" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
             <div className="p-3 border-2 border-dashed rounded-lg text-center bg-muted/10 cursor-pointer hover:bg-muted/20">
               <Camera className="h-6 w-6 text-muted-foreground mx-auto mb-1" />
@@ -1109,10 +1100,10 @@ function LogisticsPage() {
           </DialogHeader>
           <div className="space-y-3 text-xs py-2">
             <div className="p-3 rounded-lg border bg-muted/20 space-y-1 font-mono text-xs">
-              <div className="flex justify-between"><span>Base Freight:</span><span>₹ 18,000.00</span></div>
-              <div className="flex justify-between"><span>Fuel + Toll Surcharges:</span><span>₹ 3,900.00</span></div>
-              <div className="flex justify-between"><span>Handling:</span><span>₹ 600.00</span></div>
-              <div className="flex justify-between border-t pt-1 font-bold"><span>Total Approved:</span><span className="text-blue-600">₹ 22,500.00</span></div>
+              <div className="flex justify-between"><span>Base Freight:</span><span>—</span></div>
+              <div className="flex justify-between"><span>Fuel + Toll Surcharges:</span><span>—</span></div>
+              <div className="flex justify-between"><span>Handling:</span><span>—</span></div>
+              <div className="flex justify-between border-t pt-1 font-bold"><span>Total Approved:</span><span className="text-blue-600">—</span></div>
             </div>
           </div>
           <DialogFooter>

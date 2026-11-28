@@ -52,6 +52,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/distributor-development",
 )({
@@ -154,7 +155,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -582,14 +583,14 @@ function DistributorDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Capability Score" score={formData.distributorCapabilityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Qualification Score" score={formData.qualificationScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Operations Score" score={formData.operationalReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Training Score" score={formData.trainingScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Performance Score" score={formData.performanceScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="AI Distributor Score" score={formData.aiDistributorScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Capability Score" score={formData.distributorCapabilityScore} size="normal" />
+          <ScoreGauge label="Qualification Score" score={formData.qualificationScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialScore} size="normal" />
+          <ScoreGauge label="Operations Score" score={formData.operationalReadinessScore} size="normal" />
+          <ScoreGauge label="Training Score" score={formData.trainingScore} size="normal" />
+          <ScoreGauge label="Performance Score" score={formData.performanceScore} size="normal" />
+          <ScoreGauge label="AI Distributor Score" score={formData.aiDistributorScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1008,7 +1009,7 @@ function DistributorDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Inventory Allocation <MAICWBadge type="C" /></span>
-                  <span className="text-xs font-bold text-foreground font-mono block mt-0.5">₹ 1,00,00,000</span>
+                  <span className="text-xs font-bold text-foreground font-mono block mt-0.5">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
@@ -1076,32 +1077,32 @@ function DistributorDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Monthly Sales Target <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 1,00,00,000</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">On-Time Delivery (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">95 %</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Revenue Achievement (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">92 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Order Fulfillment Rate <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">96 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Customer Satisfaction <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">4.5 / 5</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Distribution Coverage (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">78 %</span>
+                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -1331,11 +1332,11 @@ function DistributorDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Projected Revenue</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 15.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Annual Sales Target</span>
-                <span className="text-lg font-bold text-foreground font-mono">₹ 12.00 Cr</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1346,7 +1347,7 @@ function DistributorDevelopmentPageForm() {
             <div className="space-y-4 text-xs">
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Distributor Profile & Supply Chain</h4>
-                <p className="text-muted-foreground"><strong>Distributor:</strong> GreenRide Distributors Pvt. Ltd. | <strong>Warehouses:</strong> 4 | <strong>Fleet:</strong> 28 Vehicles</p>
+                <p className="text-muted-foreground"><strong>Distributor:</strong> GreenRide Distributors Pvt. Ltd. | <strong>Warehouses:</strong> 4 | <strong>Fleet:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Capability:</strong> 82/100 | <strong>Logistics Readiness:</strong> 83/100 (15-Day Safety Stock)</p>
               </div>
 
@@ -1358,7 +1359,7 @@ function DistributorDevelopmentPageForm() {
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">3. Performance Metrics & AI Forecast</h4>
-                <p className="text-muted-foreground"><strong>Order Fulfillment:</strong> 96% | <strong>On-Time Delivery:</strong> 95% | <strong>Turnover:</strong> 7.2</p>
+                <p className="text-muted-foreground"><strong>Order Fulfillment:</strong> 96% | <strong>On-Time Delivery:</strong> 95% | <strong>Turnover:</strong> —</p>
               </div>
             </div>
 

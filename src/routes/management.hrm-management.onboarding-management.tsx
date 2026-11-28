@@ -756,7 +756,7 @@ function OnboardingManagementPage() {
                     Completed
                   </span>
                 </div>
-                <div className="text-slate-600 text-[11px]">Score: <strong className="font-mono text-emerald-700">4.5 / 5.0</strong></div>
+                <div className="text-slate-600 text-[11px]">Score: <strong className="font-mono text-emerald-700">—</strong></div>
                 <p className="text-slate-500 text-[10px]">Candidate has integrated smoothly into the core firmware team and completed all mandatory safety courses.</p>
               </div>
 
@@ -767,7 +767,7 @@ function OnboardingManagementPage() {
                     Scheduled
                   </span>
                 </div>
-                <div className="text-slate-600 text-[11px]">Due Date: <strong className="font-mono text-slate-800">20 Jul 2024</strong></div>
+                <div className="text-slate-600 text-[11px]">Due Date: <strong className="font-mono text-slate-800">—</strong></div>
                 <p className="text-slate-500 text-[10px]">Mid-probation milestone assessment covering code quality, project throughput, and peer collaboration.</p>
               </div>
 
@@ -778,7 +778,7 @@ function OnboardingManagementPage() {
                     Upcoming
                   </span>
                 </div>
-                <div className="text-slate-600 text-[11px]">Due Date: <strong className="font-mono text-slate-800">19 Aug 2024</strong></div>
+                <div className="text-slate-600 text-[11px]">Due Date: <strong className="font-mono text-slate-800">—</strong></div>
                 <p className="text-slate-500 text-[10px]">Manager and HR final appraisal for employment confirmation and regularization sign-off.</p>
               </div>
             </div>

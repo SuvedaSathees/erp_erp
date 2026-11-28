@@ -696,7 +696,7 @@ function TaxManagementPage() {
                             <span className="text-muted-foreground font-semibold">
                               Effective Tax Rate
                             </span>
-                            <span className="font-bold text-primary tabular">24.36%</span>
+                            <span className="font-bold text-primary tabular">—</span>
                           </div>
                         </div>
                       </div>
@@ -1158,7 +1158,7 @@ function TaxManagementPage() {
                     <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
                       <div>
                         <div className="font-display text-[14px] font-bold text-foreground">
-                          ₹1.29Cr
+                          —
                         </div>
                         <div className="text-[9px] text-muted-foreground uppercase tracking-wider">
                           Total Liability

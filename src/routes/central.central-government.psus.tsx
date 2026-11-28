@@ -57,19 +57,19 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function PSUsPage() {
-  const [psuName, setPsuName] = useState("Bharat Heavy Electricals Limited (BHEL)");
-  const [psuCode, setPsuCode] = useState("BHEL");
+  const [psuName, setPsuName] = useState("");
+  const [psuCode, setPsuCode] = useState("");
   const [classification, setClassification] = useState("CPSE / Maharatna Enterprise");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Heavy Industries");
-  const [ownershipShare, setOwnershipShare] = useState("63.17%");
-  const [industry, setIndustry] = useState("Power, Electrical Equipment & EV Fast Charging Infrastructure");
-  const [headquarters, setHeadquarters] = useState("BHEL House, Siri Fort, New Delhi");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [ownershipShare, setOwnershipShare] = useState("");
+  const [industry, setIndustry] = useState("");
+  const [headquarters, setHeadquarters] = useState("");
   const [website, setWebsite] = useState("https://www.bhel.com");
-  const [cin, setCin] = useState("L74899DL1964GOI004281");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [cin, setCin] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [businessProfile, setBusinessProfile] = useState(
-    "Manufacturing heavy electrical equipment, power transmission systems, high-power DC fast-chargers, smart charging network equipment, and defense engineering.",
+    "",
   );
 
   const handleCopyDraft = () => {

@@ -96,9 +96,9 @@ function PolicyManagementPage() {
 
   // Master Form State
   const [policyMaster, setPolicyMaster] = useState({
-    policyId: "POL-2024-00057",
-    policyNumber: "FIN-POL-005",
-    policyTitle: "Travel & Expense Policy",
+    policyId: "",
+    policyNumber: "",
+    policyTitle: "",
     policyType: "Operational Policy",
     policyCategory: "Human Resources",
     module: "Human Capital Management",
@@ -107,12 +107,12 @@ function PolicyManagementPage() {
     policyOwner: "",
     policyAdmin: "",
     policyStatus: "Published",
-    effectiveDate: "2024-04-01",
-    reviewDate: "2025-04-01",
-    expiryDate: "2026-03-31",
-    currentVersion: "v1.2",
-    description: "This policy defines the guidelines and rules for official travel, allowable expenses, reimbursements and related approvals.",
-    objective: "Ensure standardization, cost control and compliance in all employee travel and expense claims.",
+    effectiveDate: "",
+    reviewDate: "",
+    expiryDate: "",
+    currentVersion: "",
+    description: "",
+    objective: "",
   });
 
   const FALLBACK_POLICIES: { id: string; num: string; title: string; type: string; dept: string; ver: string; status: string; owner: string; date: string }[] = [];
@@ -138,7 +138,7 @@ function PolicyManagementPage() {
     title: "",
     type: "Operational Policy",
     dept: "Human Resources",
-    ver: "v1.0",
+    ver: "",
     owner: "",
   });
 
@@ -495,11 +495,11 @@ function PolicyManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Published On</span>
-                  <span className="font-mono text-muted-foreground text-[10px]">15 Apr 2024 10:30 AM</span>
+                  <span className="font-mono text-muted-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Next Review Date</span>
-                  <span className="font-mono text-foreground text-[10px]">01 Apr 2025</span>
+                  <span className="font-mono text-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Total Versions</span>
@@ -538,7 +538,7 @@ function PolicyManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">94%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -660,7 +660,7 @@ function PolicyManagementPage() {
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">Acknowledgement Rate</span>
-                  <div className="text-xl font-bold font-mono text-foreground">94.2%</div>
+                  <div className="text-xl font-bold font-mono text-foreground">—</div>
                   <p className="text-[10px] text-primary font-medium">All active staff</p>
                 </div>
               </div>
@@ -926,7 +926,7 @@ function PolicyManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 Apr 2024 10:30 AM</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
           </div>
         </div>
       </div>

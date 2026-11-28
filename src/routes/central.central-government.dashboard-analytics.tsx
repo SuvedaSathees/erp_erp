@@ -234,17 +234,17 @@ const IMPLEMENTATION_PRIORITIES = [
 
 function DashboardAnalyticsPage() {
   const [company, setCompany] = useState("Magnertia Private Limited");
-  const [dashboardName, setDashboardName] = useState("Government Affairs Overview");
-  const [dashboardCode, setDashboardCode] = useState("GA-DASH-001");
+  const [dashboardName, setDashboardName] = useState("");
+  const [dashboardCode, setDashboardCode] = useState("");
   const [dashboardType, setDashboardType] = useState("Executive Dashboard");
-  const [dashboardOwner, setDashboardOwner] = useState("Director - Government Affairs");
+  const [dashboardOwner, setDashboardOwner] = useState("");
   const [primaryAudience, setPrimaryAudience] = useState("Management");
   const [dashboardScope, setDashboardScope] = useState("All Central Government Activities");
 
   const [reportingPeriod, setReportingPeriod] = useState("Current Month");
   const [comparisonMethod, setComparisonMethod] = useState("Previous Period");
   const [refreshPolicy, setRefreshPolicy] = useState("Manual Refresh");
-  const [department, setDepartment] = useState("Government Affairs");
+  const [department, setDepartment] = useState("");
 
   const [selectedModules, setSelectedModules] = useState<string[]>(DEFAULT_SELECTED_MODULES);
   const [selectedKPIs, setSelectedKPIs] = useState<string[]>(DEFAULT_SELECTED_KPIS);

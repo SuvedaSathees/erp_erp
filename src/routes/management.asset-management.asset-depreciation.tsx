@@ -364,7 +364,7 @@ function AssetDepreciationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">428</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Assets</span>
             </div>
           </div>
@@ -378,9 +378,9 @@ function AssetDepreciationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">396</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                92.5% of Total
+                —
               </span>
             </div>
           </div>
@@ -394,9 +394,9 @@ function AssetDepreciationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">32</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
-                7.5% of Total
+                —
               </span>
             </div>
           </div>
@@ -410,7 +410,7 @@ function AssetDepreciationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-amber-600">₹ 23.45 L</span>
+              <span className="text-2xl font-bold font-mono text-amber-600">—</span>
               <span className="block text-[10px] text-amber-700 dark:text-amber-400 font-medium">
                 This Month
               </span>
@@ -426,7 +426,7 @@ function AssetDepreciationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">₹ 5.40 Cr</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
                 Total till Date
               </span>
@@ -442,7 +442,7 @@ function AssetDepreciationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">₹ 13.20 Cr</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
                 Net Book Value
               </span>
@@ -474,7 +474,7 @@ function AssetDepreciationFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="11" fill="transparent" strokeDasharray="238.76" strokeDashoffset="236" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">428</span>
+                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[9px] text-muted-foreground uppercase font-semibold">Total Assets</span>
                 </div>
               </div>
@@ -484,25 +484,25 @@ function AssetDepreciationFormPage() {
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-blue-600" /> Active (Depreciating)
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">396 (92.5%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-emerald-500" /> Fully Depreciated
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">32 (7.5%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-amber-500" /> Suspended
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">4 (0.9%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-2 w-2 rounded-full bg-blue-500" /> Pending Setup
                   </span>
-                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">18 (4.2%)</span>
+                  <span className="font-mono text-muted-foreground font-semibold text-[10px]">—</span>
                 </div>
               </div>
             </CardContent>
@@ -519,25 +519,25 @@ function AssetDepreciationFormPage() {
               <div className="h-44 flex items-end justify-between gap-3 px-2 pt-4 pb-2 border-b border-border/40">
                 {/* Gross Value: 18.60 */}
                 <div className="flex-1 flex flex-col items-center gap-1">
-                  <span className="text-[10px] font-bold font-mono text-blue-600">18.60</span>
+                  <span className="text-[10px] font-bold font-mono text-blue-600">—</span>
                   <div className="w-full bg-blue-600 rounded-t-sm" style={{ height: "130px" }} />
                   <span className="text-[9px] text-muted-foreground font-medium mt-1 truncate">Gross Value</span>
                 </div>
                 {/* Accum. Depreciation: 5.40 */}
                 <div className="flex-1 flex flex-col items-center gap-1">
-                  <span className="text-[10px] font-bold font-mono text-emerald-600">5.40</span>
+                  <span className="text-[10px] font-bold font-mono text-emerald-600">—</span>
                   <div className="w-full bg-emerald-500 rounded-t-sm" style={{ height: "45px" }} />
                   <span className="text-[9px] text-muted-foreground font-medium mt-1 truncate">Accum. Dep.</span>
                 </div>
                 {/* Net Book: 13.20 */}
                 <div className="flex-1 flex flex-col items-center gap-1">
-                  <span className="text-[10px] font-bold font-mono text-amber-600">13.20</span>
+                  <span className="text-[10px] font-bold font-mono text-amber-600">—</span>
                   <div className="w-full bg-amber-500 rounded-t-sm" style={{ height: "92px" }} />
                   <span className="text-[9px] text-muted-foreground font-medium mt-1 truncate">Net Book</span>
                 </div>
                 {/* Maintenance Cost: 2.10 */}
                 <div className="flex-1 flex flex-col items-center gap-1">
-                  <span className="text-[10px] font-bold font-mono text-primary">2.10</span>
+                  <span className="text-[10px] font-bold font-mono text-primary">—</span>
                   <div className="w-full bg-blue-500 rounded-t-sm" style={{ height: "20px" }} />
                   <span className="text-[9px] text-muted-foreground font-medium mt-1 truncate">Maint. Cost</span>
                 </div>
@@ -566,20 +566,13 @@ function AssetDepreciationFormPage() {
                   <line x1="15" y1="95" x2="225" y2="95" stroke="currentColor" strokeOpacity="0.08" />
 
                   <polyline
-                    points="25,55 65,52 105,48 145,44 185,40 220,38"
+                    points=""
                     fill="none"
                     stroke="#2563eb"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
-                  {[
-                    { x: 25, y: 55, val: "22.10" },
-                    { x: 65, y: 52, val: "22.40" },
-                    { x: 105, y: 48, val: "22.80" },
-                    { x: 145, y: 44, val: "23.00" },
-                    { x: 185, y: 40, val: "23.20" },
-                    { x: 220, y: 38, val: "23.45" },
-                  ].map((pt, i) => (
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="3" fill="#ffffff" stroke="#2563eb" strokeWidth="2" />
                       <text x={pt.x} y={pt.y - 6} fontSize="8" fontWeight="bold" textAnchor="middle" fill="#2563eb">
@@ -621,7 +614,7 @@ function AssetDepreciationFormPage() {
                     <Calendar className="h-3.5 w-3.5 text-blue-600" /> Assets for Depreciation Run
                   </span>
                   <Badge variant="outline" className="font-mono bg-blue-50 text-blue-700 border-blue-200 text-[10px]">
-                    396
+                    —
                   </Badge>
                 </div>
                 <div className="flex justify-between items-center p-1.5 rounded hover:bg-muted/30">
@@ -629,7 +622,7 @@ function AssetDepreciationFormPage() {
                     <Settings className="h-3.5 w-3.5 text-amber-600" /> Depreciation Setup Pending
                   </span>
                   <Badge variant="outline" className="font-mono bg-amber-50 text-amber-700 border-amber-200 text-[10px]">
-                    18
+                    —
                   </Badge>
                 </div>
                 <div className="flex justify-between items-center p-1.5 rounded hover:bg-muted/30">
@@ -1010,19 +1003,19 @@ function AssetDepreciationFormPage() {
               <div className="space-y-2 text-[11.5px]">
                 <div className="flex justify-between items-center p-2 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/50">
                   <span className="text-slate-700 dark:text-slate-300 font-medium">Gross Capital Asset Base</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 18.60 Cr</span>
+                  <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                 </div>
                 <div className="flex justify-between items-center p-2 rounded-lg bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/50">
                   <span className="text-slate-700 dark:text-slate-300 font-medium">Accumulated Depreciation Reserve</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 5.40 Cr</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div className="flex justify-between items-center p-2 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/50">
                   <span className="text-slate-700 dark:text-slate-300 font-medium">Net Carrying Book Value</span>
-                  <span className="font-mono font-bold text-emerald-600">₹ 13.20 Cr</span>
+                  <span className="font-mono font-bold text-emerald-600">—</span>
                 </div>
                 <div className="flex justify-between items-center p-2.5 rounded-lg bg-primary/5 dark:bg-primary/10 border border-primary/20 font-bold text-slate-900 dark:text-white">
                   <span className="text-primary">Annual Depreciation Expense (P&amp;L)</span>
-                  <span className="font-mono text-primary text-sm">₹ 1.86 Cr</span>
+                  <span className="font-mono text-primary text-sm">—</span>
                 </div>
               </div>
 
@@ -1065,7 +1058,7 @@ function AssetDepreciationFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#f43f5e" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="234.9" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">₹ 23.45 L</span>
+                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">This Month</span>
                 </div>
               </div>
@@ -1073,23 +1066,23 @@ function AssetDepreciationFormPage() {
               <div className="space-y-0.5 text-[9.5px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Production Machinery</span>
-                  <span className="font-mono font-bold">₹ 18.20 L (77.6%)</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-sky-400" /> Utility Equipment</span>
-                  <span className="font-mono font-bold">₹ 2.10 L (9.0%)</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Vehicles</span>
-                  <span className="font-mono font-bold">₹ 2.00 L (8.5%)</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-500" /> IT Equipment</span>
-                  <span className="font-mono font-bold">₹ 1.80 L (7.7%)</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> Facilities</span>
-                  <span className="font-mono font-bold">₹ 1.35 L (5.8%)</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1108,13 +1101,13 @@ function AssetDepreciationFormPage() {
                 <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
               </div>
               <div className="grid grid-cols-7 gap-1 text-[9.5px] font-mono">
-                <span className="text-muted-foreground/40">31</span>
+                <span className="text-muted-foreground/40">—</span>
                 <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
-                <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
-                <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
-                <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
-                <span>28</span><span>29</span>
-                <span className="bg-[#0B3B7B] text-white rounded-full font-bold">30</span>
+                <span>7</span><span>8</span><span>9</span><span>—</span><span>—</span><span>—</span><span>—</span>
+                <span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span>
+                <span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span>
+                <span>—</span><span>—</span>
+                <span className="bg-[#0B3B7B] text-white rounded-full font-bold">—</span>
               </div>
               <div className="flex justify-between text-[8px] text-muted-foreground pt-1 border-t border-border/40">
                 <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Dep. Run</span>
@@ -1134,11 +1127,11 @@ function AssetDepreciationFormPage() {
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-1.5 text-[10.5px]">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">YTD Depreciation</span>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 1.98 Cr</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Monthly Average</span>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 23.21 L</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Depreciation Rate</span>
@@ -1150,7 +1143,7 @@ function AssetDepreciationFormPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Assets In Progress</span>
-                <span className="font-mono font-bold text-emerald-600">396</span>
+                <span className="font-mono font-bold text-emerald-600">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Assets Suspended</span>
@@ -1238,22 +1231,22 @@ function AssetDepreciationFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Asset ID *</Label>
-                  <Input defaultValue="FA-PLT-00241" required className="h-8 text-xs font-mono" />
+                  <Input required className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Asset Name</Label>
-                  <Input defaultValue="CNC VMC-850" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Capitalization Date</Label>
-                  <Input defaultValue="01-Sep-2026" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Capitalized Cost (₹)</Label>
-                  <Input defaultValue="30,00,000" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1273,22 +1266,22 @@ function AssetDepreciationFormPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Useful Life (Years)</Label>
-                  <Input defaultValue="10" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Residual Value (₹)</Label>
-                  <Input defaultValue="0" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Depreciation Expense Account</Label>
-                  <Input defaultValue="7010 - Depreciation Expense – Machinery" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Accumulated Depreciation Account</Label>
-                  <Input defaultValue="1810 - Accumulated Depreciation – Machinery" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 
@@ -1326,11 +1319,11 @@ function AssetDepreciationFormPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Assets to Process:</span>
-                  <span className="font-mono font-bold">396 Assets</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Estimated Depreciation:</span>
-                  <span className="font-mono font-bold text-primary">₹ 23,45,000</span>
+                  <span className="font-mono font-bold text-primary">—</span>
                 </div>
               </div>
 
@@ -1385,24 +1378,9 @@ function AssetDepreciationFormPage() {
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono text-[11px]">
                     <tr>
-                      <td className="p-2 font-sans font-medium">Depreciation Expense – Machinery</td>
-                      <td className="p-2 text-right">18,20,000</td>
-                      <td className="p-2 text-right">-</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2 font-sans font-medium">Depreciation Expense – Vehicles</td>
-                      <td className="p-2 text-right">2,10,000</td>
-                      <td className="p-2 text-right">-</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2 font-sans font-medium">Accumulated Dep. – Machinery</td>
-                      <td className="p-2 text-right">-</td>
-                      <td className="p-2 text-right">18,20,000</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2 font-sans font-medium">Accumulated Dep. – Vehicles</td>
-                      <td className="p-2 text-right">-</td>
-                      <td className="p-2 text-right">2,10,000</td>
+                      <td colSpan={3} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>

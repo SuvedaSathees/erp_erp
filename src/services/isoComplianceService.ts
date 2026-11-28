@@ -839,63 +839,7 @@ export const ISO_KPI_MASTER: ISOKPIMetric[] = [
 ];
 
 // Sample Inventory for Live Table View
-export const SAMPLE_ISO_PROGRAMS = [
-  {
-    id: "ISO-2026-001",
-    code: "QC-ISO-001",
-    name: "ISO 9001:2015 Quality Management",
-    standard: "ISO 9001:2015",
-    body: "TÜV SÜD",
-    location: "Coimbatore",
-    reqs: 125,
-    rate: "92%",
-    status: "Partial Compliance",
-  },
-  {
-    id: "ISO-2026-002",
-    code: "ENV-ISO-002",
-    name: "ISO 14001:2015 Environmental Management",
-    standard: "ISO 14001:2015",
-    body: "DNV GL",
-    location: "Coimbatore",
-    reqs: 94,
-    rate: "88%",
-    status: "Partial Compliance",
-  },
-  {
-    id: "ISO-2026-003",
-    code: "SEC-ISO-003",
-    name: "ISO 27001:2022 Information Security",
-    standard: "ISO 27001:2022",
-    body: "BSI Group",
-    location: "Enterprise",
-    reqs: 114,
-    rate: "74%",
-    status: "Gap",
-  },
-  {
-    id: "ISO-2026-004",
-    code: "SAF-ISO-004",
-    name: "ISO 45001:2018 Occupational Health & Safety",
-    standard: "ISO 45001:2018",
-    body: "TÜV Rheinland",
-    location: "Coimbatore",
-    reqs: 88,
-    rate: "95%",
-    status: "Compliant",
-  },
-  {
-    id: "ISO-2026-005",
-    code: "ENR-ISO-005",
-    name: "ISO 50001:2018 Energy Management",
-    standard: "ISO 50001:2018",
-    body: "Bureau Veritas",
-    location: "Coimbatore",
-    reqs: 76,
-    rate: "82%",
-    status: "Partial Compliance",
-  },
-];
+export const SAMPLE_ISO_PROGRAMS = [] as Array<{ id: string; code: string; name: string; standard: string; body: string; location: string; reqs: number; rate: string; status: string }>;
 
 // Related records shown on the "Related Records" tab.
 export const ISO_RELATED_RECORDS = [

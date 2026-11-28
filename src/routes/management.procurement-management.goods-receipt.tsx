@@ -362,7 +362,7 @@ function GoodsReceiptPage() {
             <div className="lg:col-span-3 p-3 rounded-lg border border-border bg-muted/20 flex items-center justify-between text-xs">
               <div>
                 <span className="text-muted-foreground text-[11px]">Receipt Summary:</span>
-                <div className="font-bold text-foreground mt-0.5">Total Items: <strong>6</strong> · Ordered: <strong>426</strong></div>
+                <div className="font-bold text-foreground mt-0.5">Total Items: <strong>6</strong> · Ordered: <strong>—</strong></div>
               </div>
               <div className="flex items-center gap-3 font-mono">
                 <div><span className="text-muted-foreground text-[10px]">Received:</span> <strong className="text-foreground">{header.totalReceivedQty}</strong></div>
@@ -500,37 +500,9 @@ function GoodsReceiptPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60 text-foreground">
-                    <tr className="hover:bg-muted/20">
-                      <td className="py-3 px-3 font-bold">Power Contactor (32A)</td>
-                      <td className="py-3 px-3">Dielectric Strength & Coil Resistance</td>
-                      <td className="py-3 px-3 font-mono text-muted-foreground">2.5kV AC / 50Hz (±2%)</td>
-                      <td className="py-3 px-3 text-right font-bold">10</td>
-                      <td className="py-3 px-3 text-right font-bold text-emerald-600">9</td>
-                      <td className="py-3 px-3 text-right font-bold text-rose-600">1 (Coil Open)</td>
-                      <td className="py-3 px-3 text-center">
-                        <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">Passed</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/20">
-                      <td className="py-3 px-3 font-bold">Energy Meter (3 Phase)</td>
-                      <td className="py-3 px-3">RS485 Modbus Protocol & Accuracy Class</td>
-                      <td className="py-3 px-3 font-mono text-muted-foreground">Class 0.5s (IEC 62053-22)</td>
-                      <td className="py-3 px-3 text-right font-bold">25</td>
-                      <td className="py-3 px-3 text-right font-bold text-emerald-600">24</td>
-                      <td className="py-3 px-3 text-right font-bold text-rose-600">1 (Comms CRC)</td>
-                      <td className="py-3 px-3 text-center">
-                        <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">Passed</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/20">
-                      <td className="py-3 px-3 font-bold">Control Components Kit</td>
-                      <td className="py-3 px-3">Component Completeness & Visual Checklist</td>
-                      <td className="py-3 px-3 font-mono text-muted-foreground">100% Visual Inspection</td>
-                      <td className="py-3 px-3 text-right font-bold">5</td>
-                      <td className="py-3 px-3 text-right font-bold text-emerald-600">5</td>
-                      <td className="py-3 px-3 text-right font-bold text-muted-foreground">0</td>
-                      <td className="py-3 px-3 text-center">
-                        <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">Passed</span>
+                    <tr>
+                      <td colSpan={7} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -562,7 +534,7 @@ function GoodsReceiptPage() {
                   </div>
                   <p className="text-muted-foreground">Allocated for 32A Contactors, MCBs, and Energy Meters</p>
                   <div className="pt-2 border-t border-border flex justify-between font-mono text-[11px]">
-                    <span>Put-away items: <strong>38 Units</strong></span>
+                    <span>Put-away items: <strong>—</strong></span>
                     <span className="text-emerald-600 font-bold">✓ Routed</span>
                   </div>
                 </div>
@@ -586,7 +558,7 @@ function GoodsReceiptPage() {
                   </div>
                   <p className="text-muted-foreground">Held for vendor replacement / Return to Vendor (RTV)</p>
                   <div className="pt-2 border-t border-rose-500/20 flex justify-between font-mono text-[11px]">
-                    <span>Quarantine items: <strong>5 Units</strong></span>
+                    <span>Quarantine items: <strong>—</strong></span>
                     <span className="text-rose-600 font-bold">⚠ On Hold</span>
                   </div>
                 </div>
@@ -693,7 +665,7 @@ function GoodsReceiptPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Purchase Order *</label>
                   <input
                     type="text"
-                    defaultValue="PO-2026-000152"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-primary font-mono font-bold"
                   />
                 </div>
@@ -702,7 +674,7 @@ function GoodsReceiptPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Delivery Challan No *</label>
                   <input
                     type="text"
-                    defaultValue="DC-EM-2026-0482"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-mono font-semibold"
                   />
                 </div>
@@ -720,7 +692,7 @@ function GoodsReceiptPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Vehicle / Transporter LR *</label>
                   <input
                     type="text"
-                    defaultValue="MH12AB1234 (LR-789654321)"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -771,15 +743,15 @@ function GoodsReceiptPage() {
                 <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 space-y-1">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Generated GRN No:</span>
-                    <strong className="font-mono text-primary text-sm">GRN-2026-00084</strong>
+                    <strong className="font-mono text-primary text-sm">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Total Accepted Qty:</span>
-                    <strong className="text-emerald-700 dark:text-emerald-300 font-bold">45 Units</strong>
+                    <strong className="text-emerald-700 dark:text-emerald-300 font-bold">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">GRN Value (After Tax):</span>
-                    <strong className="text-foreground font-black text-sm">₹ 1,50,450.00</strong>
+                    <strong className="text-foreground font-black text-sm">—</strong>
                   </div>
                 </div>
 

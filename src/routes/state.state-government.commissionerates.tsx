@@ -81,7 +81,7 @@ function CommissioneratesPage() {
   const [parentDepartment, setParentDepartment] = useState("");
   const [officeType, setOfficeType] = useState("State Commissionerate");
   const [jurisdiction, setJurisdiction] = useState("State-wide");
-  const [businessRelevance, setBusinessRelevance] = useState("EV manufacturing and charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
   const [internalCode, setInternalCode] = useState("");
   const [website, setWebsite] = useState("");
 
@@ -118,14 +118,7 @@ function CommissioneratesPage() {
   const [validationChecked, setValidationChecked] = useState<Record<number, boolean>>({});
 
   // Follow-up History
-  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([
-    {
-      id: "1",
-      date: "2026-11-06",
-      author: "Tax & Compliance Lead",
-      text: "Verified Commissionerate nodal officer for state industrial tax exemptions.",
-    },
-  ]);
+  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([]);
   const [newNoteText, setNewNoteText] = useState("");
 
   const toggleTag = (tag: string) => {

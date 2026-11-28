@@ -208,14 +208,14 @@ export function PlmPage({
   const [selectedAttachment, setSelectedAttachment] = useState<PlmAttachment | null>(null);
 
   // New ECR / ECO input states
-  const [newEcrTitle, setNewEcrTitle] = useState("Thermal Heat Dissipation Revision");
-  const [newEcrReason, setNewEcrReason] = useState("Upgrade thermal heatsink compound to reduce operating temperature by 6°C under peak EV load.");
-  const [newEcoPlan, setNewEcoPlan] = useState("Update BOM to BOM-7KW-V1.3, update production assembly line SOP.");
+  const [newEcrTitle, setNewEcrTitle] = useState("");
+  const [newEcrReason, setNewEcrReason] = useState("");
+  const [newEcoPlan, setNewEcoPlan] = useState("");
 
   // New file upload state
   const [uploadFileName, setUploadFileName] = useState("");
   const [uploadCategory, setUploadCategory] = useState("Engineering");
-  const [uploadFileSize, setUploadFileSize] = useState("3.2 MB");
+  const [uploadFileSize, setUploadFileSize] = useState("");
 
   // New Reviewer Form State
   const [newReviewerName, setNewReviewerName] = useState("");
@@ -268,10 +268,10 @@ export function PlmPage({
     revisionNumber: "",
     productChangeSummary: "",
     obsolescenceRisk: "Medium",
-    endOfLifePlan: "Planned for FY2031",
+    endOfLifePlan: "",
     approvalDecision: "Approved",
-    reviewComments: "Product lifecycle is aligned and ready to proceed.",
-    approvalDate: "18 Jun 2024",
+    reviewComments: "",
+    approvalDate: "",
     recommendation: "Continue Lifecycle",
   });
 

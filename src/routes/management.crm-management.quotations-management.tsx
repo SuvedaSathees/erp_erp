@@ -226,7 +226,7 @@ function QuotationsManagementPage() {
     return {
       rawSubtotal,
       totalDiscountAmount,
-      discountPct: ((totalDiscountAmount / rawSubtotal) * 100).toFixed(2),
+      discountPct: ((totalDiscountAmount / (rawSubtotal || 1)) * 100).toFixed(2),
       netItemSubtotal,
       grossTotalWithFreight,
       taxableValue,
@@ -652,11 +652,11 @@ function QuotationsManagementPage() {
                           </div>
                           <div className="flex justify-between font-bold">
                             <span className="text-slate-800">Taxable Value</span>
-                            <span className="text-slate-900">₹ 2,94,250.00</span>
+                            <span className="text-slate-900">—</span>
                           </div>
                           <div className="flex justify-between border-t border-slate-200 pt-1 text-sm font-extrabold text-primary">
                             <span>Grand Total</span>
-                            <span>₹ 3,47,215.00</span>
+                            <span>—</span>
                           </div>
                         </div>
                       </div>
@@ -678,28 +678,15 @@ function QuotationsManagementPage() {
                             </thead>
                             <tbody className="divide-y divide-slate-100">
                               <tr>
-                                <td className="py-1 font-semibold text-slate-800">CGST</td>
-                                <td className="py-1">9%</td>
-                                <td className="py-1 text-right font-mono">1,47,125.00</td>
-                                <td className="py-1 text-right font-mono font-semibold">13,241.25</td>
-                              </tr>
-                              <tr>
-                                <td className="py-1 font-semibold text-slate-800">SGST</td>
-                                <td className="py-1">9%</td>
-                                <td className="py-1 text-right font-mono">1,47,125.00</td>
-                                <td className="py-1 text-right font-mono font-semibold">13,241.25</td>
-                              </tr>
-                              <tr>
-                                <td className="py-1 font-semibold text-slate-800">IGST</td>
-                                <td className="py-1">0%</td>
-                                <td className="py-1 text-right font-mono">0.00</td>
-                                <td className="py-1 text-right font-mono font-semibold">0.00</td>
+                                <td colSpan={4} className="py-6 text-center text-xs text-muted-foreground">
+                                  Nothing recorded yet
+                                </td>
                               </tr>
                             </tbody>
                           </table>
                           <div className="flex justify-between border-t border-slate-200 pt-2 font-bold mt-2">
                             <span className="text-blue-700">Total Tax (18%)</span>
-                            <span className="text-blue-900 font-mono">₹ 26,482.50</span>
+                            <span className="text-blue-900 font-mono">—</span>
                           </div>
                         </div>
                       </div>
@@ -857,19 +844,19 @@ function QuotationsManagementPage() {
                         <div className="grid grid-cols-2 gap-2 text-xs">
                           <div className="p-2.5 bg-blue-50/60 rounded-lg border border-blue-200">
                             <div className="text-[10px] text-blue-700 font-medium">Total Quotations</div>
-                            <div className="text-base font-extrabold text-blue-900">24</div>
+                            <div className="text-base font-extrabold text-blue-900">—</div>
                           </div>
                           <div className="p-2.5 bg-emerald-50/60 rounded-lg border border-emerald-200">
                             <div className="text-[10px] text-emerald-700 font-medium">Quotation Value</div>
-                            <div className="text-xs font-extrabold text-emerald-900">₹ 2.48 Cr</div>
+                            <div className="text-xs font-extrabold text-emerald-900">—</div>
                           </div>
                           <div className="p-2.5 bg-blue-50/60 rounded-lg border border-blue-200">
                             <div className="text-[10px] text-primary font-medium">Conversion Rate</div>
-                            <div className="text-base font-extrabold text-blue-900">62%</div>
+                            <div className="text-base font-extrabold text-blue-900">—</div>
                           </div>
                           <div className="p-2.5 bg-amber-50/60 rounded-lg border border-amber-200">
                             <div className="text-[10px] text-amber-700 font-medium">Accepted Value</div>
-                            <div className="text-xs font-extrabold text-amber-900">₹ 1.54 Cr</div>
+                            <div className="text-xs font-extrabold text-amber-900">—</div>
                           </div>
                         </div>
                       </div>
@@ -924,7 +911,7 @@ function QuotationsManagementPage() {
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between">
                         <span className="text-slate-500 font-medium">Subtotal (Excl. Tax)</span>
-                        <span className="font-mono font-bold text-slate-900">₹ 3,15,000.00</span>
+                        <span className="font-mono font-bold text-slate-900">—</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500 font-medium">Discount</span>
@@ -932,25 +919,25 @@ function QuotationsManagementPage() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500 font-medium">Taxable Value</span>
-                        <span className="font-mono font-bold text-slate-900">₹ 2,94,250.00</span>
+                        <span className="font-mono font-bold text-slate-900">—</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500 font-medium">Total Tax</span>
-                        <span className="font-mono font-bold text-blue-700">₹ 52,965.00</span>
+                        <span className="font-mono font-bold text-blue-700">—</span>
                       </div>
 
                       <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-extrabold">
                         <span className="text-slate-900">Grand Total</span>
-                        <span className="text-primary font-mono">₹ 3,47,215.00</span>
+                        <span className="text-primary font-mono">—</span>
                       </div>
 
                       <div className="flex justify-between pt-2 border-t border-slate-100">
                         <span className="text-slate-500 font-medium">Margin</span>
-                        <span className="font-mono font-bold text-emerald-700">₹ 75,250.00</span>
+                        <span className="font-mono font-bold text-emerald-700">—</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500 font-medium">Margin %</span>
-                        <span className="font-bold text-emerald-700">21.66%</span>
+                        <span className="font-bold text-emerald-700">—</span>
                       </div>
                     </div>
                   </div>
@@ -1080,7 +1067,7 @@ function QuotationsManagementPage() {
                 <div className="grid grid-cols-3 gap-3">
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">Quantity *</label>
-                    <input id="add-prod-qty" type="number" defaultValue="1" className="w-full h-8 px-3 border rounded text-xs" />
+                    <input id="add-prod-qty" type="number" className="w-full h-8 px-3 border rounded text-xs" />
                   </div>
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">Unit Price (₹) *</label>
@@ -1088,7 +1075,7 @@ function QuotationsManagementPage() {
                   </div>
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">Discount %</label>
-                    <input id="add-prod-disc" type="number" defaultValue="5" className="w-full h-8 px-3 border rounded text-xs" />
+                    <input id="add-prod-disc" type="number" className="w-full h-8 px-3 border rounded text-xs" />
                   </div>
                 </div>
               </div>

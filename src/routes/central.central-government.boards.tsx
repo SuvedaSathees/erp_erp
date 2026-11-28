@@ -56,19 +56,19 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function BoardsPage() {
-  const [boardName, setBoardName] = useState("Central Pollution Control Board (CPCB)");
-  const [boardCode, setBoardCode] = useState("CPCB");
+  const [boardName, setBoardName] = useState("");
+  const [boardCode, setBoardCode] = useState("");
   const [boardType, setBoardType] = useState("Statutory Board");
-  const [enablingAct, setEnablingAct] = useState("Water (Prevention and Control of Pollution) Act, 1974 & Air Act, 1981");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Environment, Forest and Climate Change");
-  const [functionalDomain, setFunctionalDomain] = useState("Environment & Sustainability");
+  const [enablingAct, setEnablingAct] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [functionalDomain, setFunctionalDomain] = useState("");
   const [website, setWebsite] = useState("https://cpcb.nic.in");
   const [sourceUrl, setSourceUrl] = useState("https://moef.gov.in");
-  const [headquarters, setHeadquarters] = useState("Parivesh Bhawan, East Arjun Nagar, Delhi");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [headquarters, setHeadquarters] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [objectives, setObjectives] = useState(
-    "Promoting cleanliness of streams and wells, improving air quality, battery waste management rules (BWMR) compliance, and EPR registration for EV batteries.",
+    "",
   );
 
   const handleCopyDraft = () => {

@@ -91,48 +91,7 @@ const FINANCIAL_QUARTERLY_DATA: { quarter: string; revenue: number; ebitda: numb
 const REVENUE_SEGMENT_DATA: { name: string; value: number; color: string }[] = [];
 
 // KPI Category Breakdown
-const KPI_CATEGORY_DATA = [
-  {
-    category: "Financial",
-    target: 85,
-    actual: 0,
-  },
-  {
-    category: "Customer",
-    target: 80,
-    actual: 0,
-  },
-  {
-    category: "Operations",
-    target: 80,
-    actual: 0,
-  },
-  {
-    category: "People",
-    target: 75,
-    actual: 0,
-  },
-  {
-    category: "Projects",
-    target: 80,
-    actual: 0,
-  },
-  {
-    category: "Quality",
-    target: 90,
-    actual: 0,
-  },
-  {
-    category: "Compliance",
-    target: 95,
-    actual: 0,
-  },
-  {
-    category: "Sustainability",
-    target: 70,
-    actual: 0,
-  },
-];
+const KPI_CATEGORY_DATA = [] as Array<{ category: string; target: number; actual: number }>;
 
 const PAGE_DATASET = { REVIEW_PROCESS_STAGES, FINANCIAL_QUARTERLY_DATA, REVENUE_SEGMENT_DATA, KPI_CATEGORY_DATA, decisions: EXEC_DECISIONS, actions: EXEC_ACTIONS };
 
@@ -162,7 +121,7 @@ function ExecutiveReviewPage() {
   // Modals
   const [isDecisionModalOpen, setIsDecisionModalOpen] = useState(false);
   const [newDecisionText, setNewDecisionText] = useState("");
-  const [newDecisionOwner, setNewDecisionOwner] = useState("CEO");
+  const [newDecisionOwner, setNewDecisionOwner] = useState("");
   const [isAgendaModalOpen, setIsAgendaModalOpen] = useState(false);
 
   // AI Assistant Chat State
@@ -446,13 +405,7 @@ function ExecutiveReviewPage() {
                 </div>
 
                 <div className="space-y-2 pt-1 text-xs">
-                  {[
-                    { num: 1, title: "Increase Market Share to 15%", pct: 92, color: "bg-emerald-500" },
-                    { num: 2, title: "Launch 3 New Products", pct: 76, color: "bg-blue-500" },
-                    { num: 3, title: "Achieve ₹120 Cr Revenue", pct: 84, color: "bg-indigo-500" },
-                    { num: 4, title: "Establish 3 Manufacturing Hubs", pct: 60, color: "bg-amber-500" },
-                    { num: 5, title: "ESG & Sustainability Targets", pct: 70, color: "bg-cyan-500" },
-                  ].map((obj) => (
+                  {([] as Array<{ num: number; title: string; pct: number; color: string }>).map((obj) => (
                     <div key={obj.num} className="space-y-1">
                       <div className="flex justify-between items-center text-[11px]">
                         <span className="font-medium text-foreground">{obj.num}. {obj.title}</span>
@@ -587,7 +540,7 @@ function ExecutiveReviewPage() {
               <div className="lg:col-span-3 bg-card border rounded-xl p-4 shadow-2xs">
                 <div className="flex items-center justify-between border-b pb-2 mb-2">
                   <h4 className="font-bold text-sm text-foreground">Revenue by Segment</h4>
-                  <span className="text-[11px] text-muted-foreground">₹ 12.8 Cr</span>
+                  <span className="text-[11px] text-muted-foreground">—</span>
                 </div>
                 <div className="h-40 w-full flex items-center">
                   <ResponsiveContainer width="100%" height="100%">

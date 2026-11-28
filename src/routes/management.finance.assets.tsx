@@ -144,7 +144,7 @@ function FixedAssetsPage() {
     purchaseDate: new Date().toISOString().substring(0, 10),
     cost: 0,
     salvageValue: 0,
-    usefulLifeYears: 5,
+    usefulLifeYears: 0,
     depreciationMethod: "Straight Line",
   });
 
@@ -159,14 +159,14 @@ function FixedAssetsPage() {
     assetCode: "",
     disposalDate: new Date().toISOString().substring(0, 10),
     saleProceeds: 0,
-    disposalReason: "Scrapped / Obsolete",
+    disposalReason: "",
   });
 
   const [revalueInput, setRevalueInput] = useState({
     assetCode: "",
     revaluationDate: new Date().toISOString().substring(0, 10),
     newMarketValue: 0,
-    reason: "Market Revaluation Update",
+    reason: "",
   });
 
   const [depInput, setDepInput] = useState({

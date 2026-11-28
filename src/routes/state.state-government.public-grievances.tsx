@@ -136,21 +136,7 @@ export function PublicGrievancesPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<Array<typeof initialForm>>([
-    {
-      ...initialForm,
-      grievanceRefId: "GRV-2026-0001",
-      complainantName: "P. Karthikeyan",
-      contactNumber: "+91 94432 10892",
-      emailAddress: "karthik.p@evuser.in",
-      grievanceDescription:
-        "High-power fast charger at Namakkal Bypass displayed network error and deducted payment without initiating power transfer.",
-      impactConcern: "Vehicle stranded with 8% battery; immediate refund and technician inspection requested.",
-      assignedInvestigator: "N. Sundaram (Lead Field Engineer)",
-      targetResolutionDate: "2026-11-12",
-      grievanceStatus: "Under Investigation",
-    },
-  ]);
+  const [register, setRegister] = useState<Array<typeof initialForm>>([]);
 
   const toggleChecklist = (idx: number) => {
     setChecklist((prev) => ({ ...prev, [idx]: !prev[idx] }));

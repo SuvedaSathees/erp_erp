@@ -184,8 +184,7 @@ export function DataWarehouseDevelopmentPage({
                 <Database className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">14</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 17% vs last quarter</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
 
           {/* 2. Data Pipelines */}
@@ -203,7 +202,6 @@ export function DataWarehouseDevelopmentPage({
               </div>
             </div>
             <div className="mt-2 text-xl font-bold text-foreground">{pipelines.length}</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 21% vs last quarter</span>
           </div>
 
           {/* 3. Total Data Volume */}
@@ -215,7 +213,6 @@ export function DataWarehouseDevelopmentPage({
               </div>
             </div>
             <div className="mt-2 text-xl font-bold text-foreground">12.6 TB</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 32% vs last month</span>
           </div>
 
           {/* 4. Data Quality Score */}
@@ -232,8 +229,7 @@ export function DataWarehouseDevelopmentPage({
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">96.2%</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 4.8% vs last month</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
 
           {/* 5. Avg Query Performance */}
@@ -244,8 +240,7 @@ export function DataWarehouseDevelopmentPage({
                 <Zap className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">1.8 sec</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↓ 18% vs last month</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
 
           {/* 6. BI Users */}
@@ -256,8 +251,7 @@ export function DataWarehouseDevelopmentPage({
                 <Users className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">156</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 12% vs last month</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
 
           {/* 7. Reports / Dashboards */}
@@ -274,8 +268,7 @@ export function DataWarehouseDevelopmentPage({
                 <BarChart3 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">24</div>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">↑ 26% vs last month</span>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
           </div>
         </div>
 
@@ -434,10 +427,10 @@ export function DataWarehouseDevelopmentPage({
               </div>
               <div className="mt-2.5 flex items-center justify-between text-xs">
                 <span className="text-muted-foreground">Overall Completion</span>
-                <span className="font-bold text-foreground">60%</span>
+                <span className="font-bold text-foreground">—</span>
               </div>
               <div className="h-2 w-full rounded-full bg-muted overflow-hidden mt-1">
-                <div className="h-full bg-emerald-500 rounded-full" style={{ width: "60%" }} />
+                <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
               </div>
             </div>
 
@@ -533,7 +526,7 @@ export function DataWarehouseDevelopmentPage({
             <div className="flex items-center gap-2 mt-1">
               <div className="flex flex-col items-center justify-center p-2">
                 <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-emerald-500/20 border-t-emerald-500">
-                  <span className="text-sm font-bold text-foreground">96.2%</span>
+                  <span className="text-sm font-bold text-foreground">—</span>
                 </div>
                 <span className="text-[9px] text-muted-foreground mt-1">Overall Score</span>
               </div>
@@ -593,23 +586,19 @@ export function DataWarehouseDevelopmentPage({
             <div className="grid grid-cols-2 gap-2 mt-1 text-center">
               <div className="rounded border border-border bg-muted/20 p-1.5">
                 <span className="text-[9px] text-muted-foreground">Query Response</span>
-                <div className="text-sm font-bold text-foreground">1.8 sec</div>
-                <span className="text-[9px] text-emerald-600 font-semibold">↓ 18%</span>
+                <div className="text-sm font-bold text-foreground">—</div>
               </div>
               <div className="rounded border border-border bg-muted/20 p-1.5">
                 <span className="text-[9px] text-muted-foreground">Concurrency</span>
-                <div className="text-sm font-bold text-foreground">48</div>
-                <span className="text-[9px] text-emerald-600 font-semibold">↑ 20%</span>
+                <div className="text-sm font-bold text-foreground">—</div>
               </div>
               <div className="rounded border border-border bg-muted/20 p-1.5">
                 <span className="text-[9px] text-muted-foreground">CPU Utilization</span>
-                <div className="text-sm font-bold text-foreground">62%</div>
-                <span className="text-[9px] text-emerald-600 font-semibold">↓ 12%</span>
+                <div className="text-sm font-bold text-foreground">—</div>
               </div>
               <div className="rounded border border-border bg-muted/20 p-1.5">
                 <span className="text-[9px] text-muted-foreground">Storage Util</span>
-                <div className="text-sm font-bold text-foreground">68%</div>
-                <span className="text-[9px] text-amber-600 font-semibold">↑ 6%</span>
+                <div className="text-sm font-bold text-foreground">—</div>
               </div>
             </div>
           </div>

@@ -99,10 +99,10 @@ function CorporationsPage() {
   const [corpType, setCorpType] = useState("State Government Corporation");
   const [legalStatus, setLegalStatus] = useState("To be verified");
   const [cinNumber, setCinNumber] = useState("");
-  const [ownership, setOwnership] = useState("To be verified");
+  const [ownership, setOwnership] = useState("");
   const [parentDepartment, setParentDepartment] = useState("");
   const [holdingCompany, setHoldingCompany] = useState("");
-  const [sector, setSector] = useState("Infrastructure & Energy");
+  const [sector, setSector] = useState("");
   const [website, setWebsite] = useState("");
   const [mandate, setMandate] = useState("");
 
@@ -122,7 +122,7 @@ function CorporationsPage() {
   ]);
 
   // 4. Public-Sector Engagement & Opportunity Tracking
-  const [matter, setMatter] = useState("Public-sector infrastructure partnership");
+  const [matter, setMatter] = useState("");
   const [opportunityType, setOpportunityType] = useState("Infrastructure partnership enquiry");
   const [fileNumber, setFileNumber] = useState("");
   const [priority, setPriority] = useState<"High" | "Urgent" | "Normal" | "Low">("High");

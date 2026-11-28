@@ -394,7 +394,7 @@ function ToolManagementFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">2,458</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Tools</span>
             </div>
           </div>
@@ -408,9 +408,9 @@ function ToolManagementFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">1,856</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                75.58% of Total
+                —
               </span>
             </div>
           </div>
@@ -424,9 +424,9 @@ function ToolManagementFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-amber-600">482</span>
+              <span className="text-2xl font-bold font-mono text-amber-600">—</span>
               <span className="block text-[10px] text-amber-700 dark:text-amber-400 font-medium">
-                19.62% of Total
+                —
               </span>
             </div>
           </div>
@@ -440,9 +440,9 @@ function ToolManagementFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">68</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
-                2.77% of Total
+                —
               </span>
             </div>
           </div>
@@ -456,9 +456,9 @@ function ToolManagementFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">52</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
-                2.12% of Total
+                —
               </span>
             </div>
           </div>
@@ -472,9 +472,9 @@ function ToolManagementFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">23</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
-                0.94% of Total
+                —
               </span>
             </div>
           </div>
@@ -503,20 +503,13 @@ function ToolManagementFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#64748b" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="297.7" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">2,458</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Tools</span>
                   </div>
                 </div>
 
                 <div className="flex-1 space-y-1 text-[10px]">
-                  {[
-                    { name: "Cutting Tools", count: "865", color: "bg-blue-600" },
-                    { name: "Measuring", count: "512", color: "bg-emerald-500" },
-                    { name: "Hand Tools", count: "476", color: "bg-amber-500" },
-                    { name: "Power Tools", count: "298", color: "bg-blue-500" },
-                    { name: "Special Tools", count: "187", color: "bg-cyan-500" },
-                    { name: "Other Tools", count: "120", color: "bg-slate-500" },
-                  ].map((item) => (
+                  {([] as Array<{ name: string; count: string; color: string }>).map((item) => (
                     <div key={item.name} className="flex justify-between items-center">
                       <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 truncate">
                         <div className={cn("h-1.5 w-1.5 rounded-full shrink-0", item.color)} />
@@ -529,7 +522,7 @@ function ToolManagementFormPage() {
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Crib Stock: <strong className="text-emerald-600 font-mono">74.2%</strong></span>
+                <span>Crib Stock: <strong className="text-emerald-600 font-mono">—</strong></span>
                 <span>Calibrated: <strong className="text-primary font-mono">512 Gauges</strong></span>
               </div>
             </CardContent>
@@ -545,27 +538,27 @@ function ToolManagementFormPage() {
             <CardContent className="p-3 space-y-2">
               <div className="h-24 flex items-end justify-between gap-1 px-1 pt-1 pb-1 border-b border-border/30">
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-emerald-600">1,856</span>
+                  <span className="text-[8.5px] font-bold font-mono text-emerald-600">—</span>
                   <div className="w-full bg-emerald-500 rounded-t-sm" style={{ height: "60px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Avail</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-amber-600">482</span>
+                  <span className="text-[8.5px] font-bold font-mono text-amber-600">—</span>
                   <div className="w-full bg-amber-500 rounded-t-sm" style={{ height: "20px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Issued</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-primary">68</span>
+                  <span className="text-[8.5px] font-bold font-mono text-primary">—</span>
                   <div className="w-full bg-blue-500 rounded-t-sm" style={{ height: "8px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Maint</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-rose-600">52</span>
+                  <span className="text-[8.5px] font-bold font-mono text-rose-600">—</span>
                   <div className="w-full bg-rose-500 rounded-t-sm" style={{ height: "7px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Calib</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-slate-600">23</span>
+                  <span className="text-[8.5px] font-bold font-mono text-slate-600">—</span>
                   <div className="w-full bg-slate-600 rounded-t-sm" style={{ height: "4px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Expired</span>
                 </div>
@@ -574,11 +567,11 @@ function ToolManagementFormPage() {
               <div className="grid grid-cols-2 gap-2 pt-1 text-[10px]">
                 <div className="p-1 rounded bg-muted/20 flex justify-between">
                   <span className="text-muted-foreground">In Circulation</span>
-                  <span className="font-mono font-bold text-amber-600">19.6%</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="p-1 rounded bg-muted/20 flex justify-between">
                   <span className="text-muted-foreground">Calibration Health</span>
-                  <span className="font-mono font-bold text-emerald-600">96.9%</span>
+                  <span className="font-mono font-bold text-emerald-600">—</span>
                 </div>
               </div>
             </CardContent>
@@ -600,7 +593,7 @@ function ToolManagementFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#ef4444" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="2.2" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-emerald-600">96.9%</span>
+                    <span className="text-sm font-bold font-mono text-emerald-600">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Valid</span>
                   </div>
                 </div>
@@ -610,26 +603,26 @@ function ToolManagementFormPage() {
                     <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Valid
                     </span>
-                    <span className="font-mono font-semibold text-slate-900 dark:text-white">2,383</span>
+                    <span className="font-mono font-semibold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Due Soon
                     </span>
-                    <span className="font-mono font-semibold text-amber-600">52</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> Expired
                     </span>
-                    <span className="font-mono font-semibold text-rose-600">23</span>
+                    <span className="font-mono font-semibold text-rose-600">—</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
                 <span>Compliance: <strong className="font-mono text-emerald-600">ISO 9001</strong></span>
-                <span>Next Audit: <strong className="font-mono">15 Oct 2026</strong></span>
+                <span>Next Audit: <strong className="font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -644,27 +637,27 @@ function ToolManagementFormPage() {
             <CardContent className="p-3 space-y-1 text-[11px]">
               <div className="flex justify-between items-center py-0.5">
                 <span className="text-muted-foreground">Total Tool Value</span>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 1.24 Cr</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
               </div>
               <div className="flex justify-between items-center py-0.5">
                 <span className="text-muted-foreground">Average Tool Value</span>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 5,051</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
               </div>
               <div className="flex justify-between items-center py-0.5">
                 <span className="text-muted-foreground">Issued This Month</span>
-                <span className="font-mono font-bold text-blue-600">482</span>
+                <span className="font-mono font-bold text-blue-600">—</span>
               </div>
               <div className="flex justify-between items-center py-0.5">
                 <span className="text-muted-foreground">Returned This Month</span>
-                <span className="font-mono font-bold text-emerald-600">465</span>
+                <span className="font-mono font-bold text-emerald-600">—</span>
               </div>
               <div className="flex justify-between items-center py-0.5">
                 <span className="text-muted-foreground">Maintenance Cost</span>
-                <span className="font-mono font-bold text-amber-600">₹ 6.25 L</span>
+                <span className="font-mono font-bold text-amber-600">—</span>
               </div>
               <div className="flex justify-between items-center py-0.5 border-t border-border/30 pt-1">
                 <span className="text-muted-foreground">Tool Loss / Write-off</span>
-                <span className="font-mono font-bold text-rose-600">₹ 38,520</span>
+                <span className="font-mono font-bold text-rose-600">—</span>
               </div>
             </CardContent>
           </Card>
@@ -1067,21 +1060,14 @@ function ToolManagementFormPage() {
                   <line x1="10" y1="50" x2="230" y2="50" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="3 3" />
                   <line x1="10" y1="80" x2="230" y2="80" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="3 3" />
                   <polyline
-                    points="20,74 60,68 100,62 140,54 180,44 220,34"
+                    points=""
                     fill="none"
                     stroke="#2563eb"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {[
-                    { x: 20, y: 74, val: "68%" },
-                    { x: 60, y: 68, val: "72%" },
-                    { x: 100, y: 62, val: "74%" },
-                    { x: 140, y: 54, val: "77%" },
-                    { x: 180, y: 44, val: "83%" },
-                    { x: 220, y: 34, val: "86%" },
-                  ].map((pt, i) => (
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="3.5" fill="#ffffff" stroke="#2563eb" strokeWidth="2" />
                       <text x={pt.x} y={pt.y - 7} fontSize="8.5" fontWeight="bold" textAnchor="middle" fill="currentColor">
@@ -1136,12 +1122,11 @@ function ToolManagementFormPage() {
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-2">
               <div>
                 <span className="text-2xl font-black font-mono text-slate-900 dark:text-white block">
-                  ₹ 6.25 L
+                  —
                 </span>
                 <div className="flex items-center gap-1 text-[10.5px] text-muted-foreground mt-0.5">
-                  <span>vs Last Month ₹ 5.80 L</span>
                   <span className="font-bold text-emerald-600 flex items-center">
-                    <TrendingUp className="h-3 w-3 inline" /> 7.76%
+                    <TrendingUp className="h-3 w-3 inline" /> —
                   </span>
                 </div>
               </div>
@@ -1156,7 +1141,7 @@ function ToolManagementFormPage() {
                     </linearGradient>
                   </defs>
                   <polygon points="10,50 50,45 90,40 130,32 170,25 190,15 190,55 10,55" fill="url(#maintGrad)" />
-                  <polyline points="10,50 50,45 90,40 130,32 170,25 190,15" fill="none" stroke="#0A3C75" strokeWidth="2" />
+                  <polyline points="" fill="none" stroke="#0A3C75" strokeWidth="2" />
                 </svg>
               </div>
 
@@ -1189,7 +1174,7 @@ function ToolManagementFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#06b6d4" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="128" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">52</span>
+                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[8px] text-muted-foreground uppercase font-semibold">Tools</span>
                 </div>
               </div>
@@ -1197,15 +1182,15 @@ function ToolManagementFormPage() {
               <div className="space-y-1 text-[10px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-rose-500" /> 0 - 7 Days</span>
-                  <span className="font-mono font-bold text-rose-600">8 (15.38%)</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-amber-500" /> 8 - 15 Days</span>
-                  <span className="font-mono font-bold text-amber-600">16 (30.77%)</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-cyan-500" /> 16 - 30 Days</span>
-                  <span className="font-mono font-bold text-cyan-600">28 (53.85%)</span>
+                  <span className="font-mono font-bold text-cyan-600">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1296,7 +1281,7 @@ function ToolManagementFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Tool Name *</Label>
-                  <Input defaultValue="Digital Caliper 300mm" required className="h-8 text-xs" />
+                  <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Tool Category *</Label>
@@ -1318,15 +1303,15 @@ function ToolManagementFormPage() {
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Tool Code</Label>
-                  <Input defaultValue="MT-089" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Asset Tag</Label>
-                  <Input defaultValue="TL-MT-000089" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Serial Number</Label>
-                  <Input defaultValue="CD12-CSX-00129" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1337,26 +1322,26 @@ function ToolManagementFormPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Model</Label>
-                  <Input defaultValue="CD-12 CSX Series" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Size / Range</Label>
-                  <Input defaultValue="0-300 mm" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Tool Room Location</Label>
-                  <Input defaultValue="Tool Room - 01" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Rack / Bin</Label>
-                  <Input defaultValue="R-04 / B-12" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Purchase Cost (₹)</Label>
-                  <Input defaultValue="4850" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1403,29 +1388,29 @@ function ToolManagementFormPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Employee ID</Label>
-                  <Input defaultValue="EMP-00421" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Project / WO</Label>
-                  <Input defaultValue="PRJ-2026-0195" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Purpose</Label>
-                  <Input defaultValue="Incoming Inspection" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Issue Date</Label>
-                  <Input type="date" defaultValue="2026-09-18" className="h-8 text-xs font-mono" />
+                  <Input type="date" className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Expected Return</Label>
-                  <Input type="date" defaultValue="2026-09-20" className="h-8 text-xs font-mono" />
+                  <Input type="date" className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1461,7 +1446,7 @@ function ToolManagementFormPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Issue Date:</span>
-                  <span className="font-mono">18 Sep 2026</span>
+                  <span className="font-mono">—</span>
                 </div>
               </div>
 
@@ -1495,7 +1480,7 @@ function ToolManagementFormPage() {
 
               <div className="space-y-1">
                 <Label className="text-[11px]">Remarks</Label>
-                <Input defaultValue="Returned in good working condition with complete case" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
 
               <DialogFooter className="pt-2">
@@ -1532,7 +1517,7 @@ function ToolManagementFormPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Certificate No.</span>
-                  <span className="font-mono font-bold">NABL-CAL-2026-0421</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Observed Deviation</span>

@@ -57,7 +57,7 @@ export function ComplianceCategoryDonutCard() {
             })}
           </svg>
           <div className="absolute text-center">
-            <span className="text-base font-bold font-mono text-foreground">48</span>
+            <span className="text-base font-bold font-mono text-foreground">—</span>
             <span className="block text-[9px] text-muted-foreground uppercase">Total</span>
           </div>
         </div>

@@ -627,7 +627,7 @@ function CustomerOrdersManagementPage() {
                         <div className="space-y-1.5 text-xs">
                           <div className="flex justify-between">
                             <span className="text-slate-600">Total Items (5)</span>
-                            <span className="font-semibold font-mono">₹ 3,24,000.00</span>
+                            <span className="font-semibold font-mono">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-600">Discount</span>
@@ -635,33 +635,33 @@ function CustomerOrdersManagementPage() {
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-600">Taxable Value</span>
-                            <span className="font-semibold font-mono">₹ 2,94,250.00</span>
+                            <span className="font-semibold font-mono">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-600">Total Tax</span>
-                            <span className="font-semibold text-blue-700 font-mono">₹ 52,965.00</span>
+                            <span className="font-semibold text-blue-700 font-mono">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-600">Freight</span>
-                            <span className="font-semibold font-mono">₹ 5,000.00</span>
+                            <span className="font-semibold font-mono">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-600">Installation</span>
-                            <span className="font-semibold font-mono">₹ 25,000.00</span>
+                            <span className="font-semibold font-mono">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-600">Other Charges</span>
-                            <span className="font-semibold font-mono">₹ 3,000.00</span>
+                            <span className="font-semibold font-mono">—</span>
                           </div>
 
                           <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-extrabold text-primary">
                             <span>Grand Total</span>
-                            <span className="font-mono">₹ 3,47,215.00</span>
+                            <span className="font-mono">—</span>
                           </div>
 
                           <div className="flex justify-between pt-1 font-semibold text-[11px]">
                             <span className="text-slate-500">Margin</span>
-                            <span className="text-emerald-700">₹ 75,250.00 (21.66%)</span>
+                            <span className="text-emerald-700">—</span>
                           </div>
                         </div>
                       </div>
@@ -826,7 +826,7 @@ function CustomerOrdersManagementPage() {
                         <div className="text-right">
                           <span className="text-slate-600 mr-2">Total (Excl. Tax):</span>
                           <span className="font-extrabold text-slate-900 text-sm font-mono">
-                            ₹ 3,15,000.00
+                            —
                           </span>
                         </div>
                       </div>
@@ -959,7 +959,7 @@ function CustomerOrdersManagementPage() {
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-slate-500">Grand Total</div>
-                      <div className="text-2xl font-extrabold text-slate-900 font-mono">₹ 3,47,215.00</div>
+                      <div className="text-2xl font-extrabold text-slate-900 font-mono">—</div>
                     </div>
                   </div>
 
@@ -970,23 +970,23 @@ function CustomerOrdersManagementPage() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500 font-medium">Total Quantity</span>
-                      <span className="font-bold text-slate-800">19 Nos</span>
+                      <span className="font-bold text-slate-800">—</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500 font-medium">Order Value</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 3,24,000.00</span>
+                      <span className="font-mono font-bold text-slate-900">—</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500 font-medium">Tax Amount</span>
-                      <span className="font-mono font-bold text-blue-700">₹ 52,965.00</span>
+                      <span className="font-mono font-bold text-blue-700">—</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500 font-medium">Advance Received</span>
-                      <span className="font-mono font-bold text-emerald-700">₹ 69,443.00</span>
+                      <span className="font-mono font-bold text-emerald-700">—</span>
                     </div>
                     <div className="flex justify-between border-t border-slate-200 pt-2 font-extrabold">
                       <span className="text-slate-900">Balance Due</span>
-                      <span className="font-mono text-rose-600">₹ 2,77,772.00</span>
+                      <span className="font-mono text-rose-600">—</span>
                     </div>
                   </div>
                 </div>
@@ -1000,11 +1000,11 @@ function CustomerOrdersManagementPage() {
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
                       <div className="text-[10px] text-slate-500 font-semibold">In Fulfilment</div>
-                      <div className="text-lg font-extrabold text-blue-700">60%</div>
+                      <div className="text-lg font-extrabold text-blue-700">—</div>
                     </div>
                     <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
                       <div className="text-[10px] text-slate-500 font-semibold">On-Time Delivery</div>
-                      <div className="text-lg font-extrabold text-emerald-700">50%</div>
+                      <div className="text-lg font-extrabold text-emerald-700">—</div>
                     </div>
                     <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
                       <div className="text-[10px] text-slate-500 font-semibold">Invoice Status</div>
@@ -1123,7 +1123,7 @@ function CustomerOrdersManagementPage() {
                 </p>
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">Invoice Billing Amount (INR)</label>
-                  <input type="text" defaultValue="₹ 3,47,215.00" className="w-full h-8 border rounded text-xs px-2 font-bold text-emerald-700" />
+                  <input type="text" className="w-full h-8 border rounded text-xs px-2 font-bold text-emerald-700" />
                 </div>
               </div>
               <div className="flex justify-end gap-2 border-t pt-3">
@@ -1160,7 +1160,7 @@ function CustomerOrdersManagementPage() {
               <div className="space-y-3 text-xs">
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">Amount Received (INR) *</label>
-                  <input id="rec-pay-amt" type="number" defaultValue="277772" className="w-full h-8 border rounded text-xs px-2 font-bold text-slate-900" />
+                  <input id="rec-pay-amt" type="number" className="w-full h-8 border rounded text-xs px-2 font-bold text-slate-900" />
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">Payment Method</label>

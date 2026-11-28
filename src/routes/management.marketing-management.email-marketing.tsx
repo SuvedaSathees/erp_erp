@@ -98,8 +98,8 @@ function EmailMarketingManagementPage() {
   const [showComposerModal, setShowComposerModal] = useState(false);
 
   // Form State
-  const [campaignName, setCampaignName] = useState("Future Ready EV Charging - Sept 2026");
-  const [subjectLine, setSubjectLine] = useState("⚡ Introducing Wireless Fleet Charging: 35% Faster Turnaround");
+  const [campaignName, setCampaignName] = useState("");
+  const [subjectLine, setSubjectLine] = useState("");
   const [targetSegment, setTargetSegment] = useState("Enterprise EV Fleet Operators");
   const [campaignType, setCampaignType] = useState("Lead Generation");
   const [productService, setProductService] = useState("Autonomous W-EVSE 150kW");
@@ -130,7 +130,7 @@ function EmailMarketingManagementPage() {
                   Active
                 </Badge>
                 <span className="rounded bg-primary/10 px-2 py-0.5 font-mono text-xs font-bold text-primary border border-primary/20">
-                  EM-2026-001
+                  —
                 </span>
                 <span className="rounded bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground border border-border">
                   v1.0
@@ -235,12 +235,7 @@ function EmailMarketingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    {[
-                      { id: "EMC-2026-001", name: "Future Ready EV Charging", subj: "⚡ Wireless Fleet Charging: 35% Faster Turnaround", seg: "Enterprise EV Fleet Operators", rec: "12,500", open: "34.0%", ctr: "8.2%", status: "Active", statusColor: "bg-emerald-500/15 text-emerald-600 border-emerald-500/30" },
-                      { id: "EMC-2026-002", name: "Smart City Commercial Infra", subj: "Subterranean Inductive Charging for Municipalities", seg: "Smart City & GeM Buyers", rec: "3,500", open: "41.5%", ctr: "11.2%", status: "Scheduled", statusColor: "bg-blue-500/15 text-blue-600 border-blue-500/30" },
-                      { id: "EMC-2026-003", name: "Commercial Mall Parking ROI", subj: "Zero Cable Hazards: Turn Charging into Mall Footfall", seg: "Commercial Mall Developers", rec: "3,800", open: "28.4%", ctr: "6.5%", status: "Sent", statusColor: "bg-purple-500/15 text-purple-600 border-purple-500/30" },
-                      { id: "EMC-2026-004", name: "Q4 OEM Partner Newsletter", subj: "SAE J2954 Receiver Coil Interoperability Benchmark", seg: "OEMs & System Integrators", rec: "2,400", open: "48.2%", ctr: "14.0%", status: "Draft", statusColor: "bg-slate-500/15 text-slate-600 border-slate-500/30" },
-                    ].map((row) => (
+                    {([] as Array<{ id: string; name: string; subj: string; seg: string; rec: string; open: string; ctr: string; status: string; statusColor: string }>).map((row) => (
                       <tr key={row.id} className="hover:bg-muted/30 transition-colors">
                         <td className="py-3 font-mono font-bold text-primary">{row.id}</td>
                         <td className="py-3">
@@ -428,14 +423,7 @@ function EmailMarketingManagementPage() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                {[
-                  { name: "Product Launch Invite", type: "Promotional", ver: "v2.1", open: "34.0%", ctr: "8.2%" },
-                  { name: "Monthly Fleet Newsletter", type: "Newsletter", ver: "v1.4", open: "28.4%", ctr: "6.1%" },
-                  { name: "Executive Webinar Invitation", type: "Event", ver: "v3.0", open: "42.1%", ctr: "10.5%" },
-                  { name: "Technical Case Study Share", type: "Educational", ver: "v1.0", open: "31.0%", ctr: "7.8%" },
-                  { name: "Re-engagement Nudge", type: "Re-engagement", ver: "v2.0", open: "18.0%", ctr: "4.0%" },
-                  { name: "Transactional Order Receipt", type: "Transactional", ver: "v1.2", open: "68.5%", ctr: "14.2%" },
-                ].map((tpl, idx) => (
+                {([] as Array<{ name: string; type: string; ver: string; open: string; ctr: string }>).map((tpl, idx) => (
                   <div key={idx} className="p-4 rounded-xl border border-border/80 bg-card/60 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between">
@@ -469,11 +457,7 @@ function EmailMarketingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    {[
-                      { label: "Request a Demo", url: "https://magnertia.com/demo", utm: "email / broadcast / emc-2026-001", clicks: 520, conv: 140, cr: "26.9%" },
-                      { label: "Download Datasheet", url: "https://magnertia.com/w-evse-pdf", utm: "email / asset / w-evse", clicks: 240, conv: 95, cr: "39.5%" },
-                      { label: "Calculate Fleet ROI", url: "https://magnertia.com/roi-tool", utm: "email / interactive / calculator", clicks: 160, conv: 85, cr: "53.1%" },
-                    ].map((cta, idx) => (
+                    {([] as Array<{ label: string; url: string; utm: string; clicks: number; conv: number; cr: string }>).map((cta, idx) => (
                       <tr key={idx} className="hover:bg-muted/30 transition-colors">
                         <td className="py-2.5 font-sans font-bold text-primary">{cta.label}</td>
                         <td className="py-2.5 text-muted-foreground font-mono">{cta.url}</td>
@@ -519,13 +503,7 @@ function EmailMarketingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    {[
-                      { name: "Enterprise EV Fleet Operators", type: "Commercial B2B", total: "5,200", active: "5,080", sup: "90", unsub: "30", status: "Active" },
-                      { name: "Commercial Mall & Hub Developers", type: "Real Estate Owners", total: "3,800", active: "3,710", sup: "65", unsub: "25", status: "Active" },
-                      { name: "Smart City & GeM Buyers", type: "Government / Municipal", total: "3,500", active: "3,330", sup: "140", unsub: "30", status: "Active" },
-                      { name: "OEMs & System Integrators", type: "Tier-1 Auto Integrators", total: "2,400", active: "2,350", sup: "35", unsub: "15", status: "Active" },
-                      { name: "Certified Dealers & Distributors", type: "Channel Partners", total: "1,800", active: "1,770", sup: "20", unsub: "10", status: "Active" },
-                    ].map((seg, idx) => (
+                    {([] as Array<{ name: string; type: string; total: string; active: string; sup: string; unsub: string; status: string }>).map((seg, idx) => (
                       <tr key={idx} className="hover:bg-muted/30 transition-colors">
                         <td className="py-2.5 font-sans font-semibold text-foreground">{seg.name}</td>
                         <td className="py-2.5 font-sans text-muted-foreground">{seg.type}</td>
@@ -572,7 +550,7 @@ function EmailMarketingManagementPage() {
                     <Clock className="h-4 w-4" /> Sender Score
                   </div>
                   <div className="text-muted-foreground">Global IP reputation rating monitored daily via Return Path and Google Postmaster Tools.</div>
-                  <div className="text-[10px] font-mono text-emerald-600 font-bold mt-1">Score: 98 / 100</div>
+                  <div className="text-[10px] font-mono text-emerald-600 font-bold mt-1">Score: —</div>
                 </div>
               </div>
             </div>

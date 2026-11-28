@@ -310,22 +310,22 @@ Recommendation: ${record.recommendation}
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">Robot Line Balance Efficiency</span>
-                <div className="mt-1 text-xl font-black text-emerald-600">94.2%</div>
+                <div className="mt-1 text-xl font-black text-emerald-600">—</div>
                 <span className="text-[10px] text-muted-foreground">+8.6% gain predicted</span>
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">Digital Twin Model Fidelity</span>
-                <div className="mt-1 text-xl font-black text-blue-600">98.7%</div>
+                <div className="mt-1 text-xl font-black text-blue-600">—</div>
                 <span className="text-[10px] text-muted-foreground">Physics simulation aligned</span>
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">Annual Energy Optimization</span>
-                <div className="mt-1 text-xl font-black text-purple-600">₹ 12.4 Lakhs</div>
+                <div className="mt-1 text-xl font-black text-purple-600">—</div>
                 <span className="text-[10px] text-muted-foreground">Peak shaving active</span>
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">Defect Reduction Potential</span>
-                <div className="mt-1 text-xl font-black text-amber-600">18.4%</div>
+                <div className="mt-1 text-xl font-black text-amber-600">—</div>
                 <span className="text-[10px] text-muted-foreground">Vision AI enabled</span>
               </div>
             </div>

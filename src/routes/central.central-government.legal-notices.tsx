@@ -64,88 +64,45 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_NOTICES = [
-  {
-    id: "NOT-2026-0001",
-    refNo: "CEA/SAFETY/NOTICE/2026/842",
-    subject: "Statutory Inspection Notice on High-Frequency Shielding of Wireless Charging Bench",
-    direction: "Notice Received",
-    type: "Government / Regulatory Notice",
-    sender: "Central Electricity Authority (Chief Electrical Inspectorate)",
-    recipient: "Magnertia Private Limited (Namakkal Plant)",
-    serviceDate: "2026-10-12",
-    deadline: "2026-11-10",
-    exposure: "₹0 (Compliance Verification)",
-    status: "Reply Dispatched",
-    priority: "High",
-  },
-  {
-    id: "NOT-2026-0002",
-    refNo: "MAG/LEGAL/DEMAND/2026/19",
-    subject: "Legal Notice of Demand for Outstanding Payment on GeM Milestone Delivery",
-    direction: "Notice Issued",
-    type: "Commercial Dispute / Demand Notice",
-    sender: "Magnertia Private Limited (Legal Dept)",
-    recipient: "State Smart City Municipal Concessionaire",
-    serviceDate: "2026-10-05",
-    deadline: "2026-10-25",
-    exposure: "₹1.85 Cr Outstanding Receivable",
-    status: "Negotiation / Resolved",
-    priority: "High",
-  },
-  {
-    id: "NOT-2026-0003",
-    refNo: "GST/DRC-01A/2026/9021",
-    subject: "Intimation under Section 73(5) on Inverted Duty Structure Input Tax Credit",
-    direction: "Notice Received",
-    type: "Taxation / Statutory Notice",
-    sender: "Central Board of Indirect Taxes and Customs (CBIC / GST Range IV)",
-    recipient: "Magnertia Private Limited",
-    serviceDate: "2026-09-20",
-    deadline: "2026-10-20",
-    exposure: "₹14.20 Lakhs",
-    status: "Closed / Clarification Accepted",
-    priority: "Medium",
-  },
-];
+const SAMPLE_NOTICES: Array<{ id: string; refNo: string; subject: string; direction: string; type: string; sender: string; recipient: string; serviceDate: string; deadline: string; exposure: string; status: string; priority: string }> = [];
 
 export function LegalNoticesPage() {
-  const [selectedNotice, setSelectedNotice] = useState(SAMPLE_NOTICES[0]);
+  const [selectedNotice, setSelectedNotice] = useState<(typeof SAMPLE_NOTICES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [noticeId, setNoticeId] = useState("NOT-2026-0001");
+  const [noticeId, setNoticeId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [direction, setDirection] = useState("Notice Received");
-  const [subject, setSubject] = useState(SAMPLE_NOTICES[0].subject);
+  const [subject, setSubject] = useState("");
   const [noticeType, setNoticeType] = useState("Government / Regulatory Notice");
-  const [refNumber, setRefNumber] = useState(SAMPLE_NOTICES[0].refNo);
-  const [sender, setSender] = useState(SAMPLE_NOTICES[0].sender);
-  const [recipient, setRecipient] = useState(SAMPLE_NOTICES[0].recipient);
+  const [refNumber, setRefNumber] = useState("");
+  const [sender, setSender] = useState("");
+  const [recipient, setRecipient] = useState("");
   const [modeOfService, setModeOfService] = useState("Speed Post & Official Email");
-  const [serviceDate, setServiceDate] = useState(SAMPLE_NOTICES[0].serviceDate);
-  const [deadline, setDeadline] = useState(SAMPLE_NOTICES[0].deadline);
+  const [serviceDate, setServiceDate] = useState("");
+  const [deadline, setDeadline] = useState("");
   const [priority, setPriority] = useState("High");
   const [status, setStatus] = useState("Reply Dispatched");
-  const [financialExposure, setFinancialExposure] = useState("0");
-  const [assignedCounsel, setAssignedCounsel] = useState("External Counsel: Adv. R. Subramanian (High Court of Madras)");
-  const [internalOwner, setInternalOwner] = useState("VP — Legal, Governance & Risk");
+  const [financialExposure, setFinancialExposure] = useState("");
+  const [assignedCounsel, setAssignedCounsel] = useState("");
+  const [internalOwner, setInternalOwner] = useState("");
   const [allegationsSummary, setAllegationsSummary] = useState(
-    "CEA Chief Electrical Inspectorate requested comprehensive electromagnetic field (EMF) human exposure test reports for our 22kW magnetic resonant wireless charger under CEA Safety Regulations Rule 43."
+    ""
   );
   const [legalStrategy, setLegalStrategy] = useState(
-    "Full technical response dispatched enclosing ICNIRP 2020 compliance certificates issued by ARAI and IIT Madras, confirming magnetic flux leakage is 60% below permissible public exposure thresholds."
+    ""
   );
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    originalNoticeScanned: true,
-    proofOfServiceRecorded: true,
-    limitationPeriodCalculated: true,
-    seniorManagementBriefed: true,
-    externalCounselAppointed: true,
-    draftReplyVetted: true,
-    replyDispatchedProofSaved: true,
+    originalNoticeScanned: false,
+    proofOfServiceRecorded: false,
+    limitationPeriodCalculated: false,
+    seniorManagementBriefed: false,
+    externalCounselAppointed: false,
+    draftReplyVetted: false,
+    replyDispatchedProofSaved: false,
     litigationRegisterLinked: false,
   });
 
@@ -284,7 +241,7 @@ export function LegalNoticesPage() {
               <span>Commercial Dispute Claims</span>
               <DollarSign className="h-4 w-4 text-blue-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹1.85 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">GeM Receivable Recovery Notices</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -623,7 +580,7 @@ export function LegalNoticesPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedNotice.id === item.id && "bg-primary/5 font-semibold"
+                      selectedNotice?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

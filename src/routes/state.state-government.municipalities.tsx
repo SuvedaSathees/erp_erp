@@ -93,11 +93,11 @@ function MunicipalitiesPage() {
   // 1. Identification state
   const [company, setCompany] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [town, setTown] = useState("");
   const [municipalityName, setMunicipalityName] = useState("");
   const [classification, setClassification] = useState("To be verified");
-  const [jurisdiction, setJurisdiction] = useState("Municipal limits");
+  const [jurisdiction, setJurisdiction] = useState("");
   const [wardZone, setWardZone] = useState("");
   const [muniCode, setMuniCode] = useState("");
   const [parentAuthority, setParentAuthority] = useState("");
@@ -119,7 +119,7 @@ function MunicipalitiesPage() {
   ]);
 
   // 4. Government Engagement & Follow-up
-  const [matter, setMatter] = useState("Municipal infrastructure and EV charging site coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"High" | "Urgent" | "Normal" | "Low">("High");
   const [objective, setObjective] = useState("");

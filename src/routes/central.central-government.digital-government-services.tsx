@@ -63,95 +63,42 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_SERVICES = [
-  {
-    id: "DGS-2026-0001",
-    name: "National Single Window System (NSWS)",
-    category: "Business Registration & Single Window",
-    ministry: "Ministry of Commerce and Industry / DPIIT",
-    department: "Invest India / Single Window Division",
-    portalUrl: "https://www.nsws.gov.in",
-    serviceType: "Unified Industrial Approvals",
-    ackNumber: "NSWS/APP/2026/894120",
-    status: "Approved / Active",
-    deadline: "2027-03-31",
-    fee: "₹15,000",
-  },
-  {
-    id: "DGS-2026-0002",
-    name: "MCA21 V3 Corporate Governance Portal",
-    category: "Corporate & Secretarial Filings",
-    ministry: "Ministry of Corporate Affairs (MCA)",
-    department: "Registrar of Companies (RoC Chennai)",
-    portalUrl: "https://www.mca.gov.in",
-    serviceType: "Annual Statutory Filings (MGT-7, AOC-4)",
-    ackNumber: "SRN: F89021489",
-    status: "Submitted / Approved",
-    deadline: "2026-10-30",
-    fee: "₹2,400",
-  },
-  {
-    id: "DGS-2026-0003",
-    name: "DGFT e-IEC & Trade Services Portal",
-    category: "Foreign Trade / DGFT",
-    ministry: "Ministry of Commerce and Industry",
-    department: "Directorate General of Foreign Trade",
-    portalUrl: "https://www.dgft.gov.in",
-    serviceType: "IEC Modification & e-RCMC Linking",
-    ackNumber: "DGFT/IEC/042099",
-    status: "Active / Verified",
-    deadline: "2027-06-30",
-    fee: "₹1,000",
-  },
-  {
-    id: "DGS-2026-0004",
-    name: "Parivesh 2.0 Environmental Clearance Portal",
-    category: "Environmental Clearances",
-    ministry: "Ministry of Environment, Forest & Climate Change",
-    department: "State Environment Impact Assessment Authority (SEIAA)",
-    portalUrl: "https://parivesh.nic.in",
-    serviceType: "Consent to Establish (CTE) Clean Factory",
-    ackNumber: "IA/TN/IND/48201/2026",
-    status: "Pending Review",
-    deadline: "2026-12-15",
-    fee: "₹50,000",
-  },
-];
+const SAMPLE_SERVICES: Array<{ id: string; name: string; category: string; ministry: string; department: string; portalUrl: string; serviceType: string; ackNumber: string; status: string; deadline: string; fee: string }> = [];
 
 export function DigitalGovernmentServicesPage() {
-  const [selectedService, setSelectedService] = useState(SAMPLE_SERVICES[0]);
+  const [selectedService, setSelectedService] = useState<(typeof SAMPLE_SERVICES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [serviceId, setServiceId] = useState("DGS-2026-0001");
+  const [serviceId, setServiceId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
-  const [category, setCategory] = useState(SAMPLE_SERVICES[0].category);
-  const [serviceName, setServiceName] = useState(SAMPLE_SERVICES[0].name);
+  const [category, setCategory] = useState("");
+  const [serviceName, setServiceName] = useState("");
   const [govtLevel, setGovtLevel] = useState("Central Government");
   const [stateUt, setStateUt] = useState("All India / Tamil Nadu");
-  const [ministry, setMinistry] = useState(SAMPLE_SERVICES[0].ministry);
-  const [department, setDepartment] = useState(SAMPLE_SERVICES[0].department);
-  const [portalUrl, setPortalUrl] = useState(SAMPLE_SERVICES[0].portalUrl);
-  const [serviceType, setServiceType] = useState(SAMPLE_SERVICES[0].serviceType);
-  const [applicationStatus, setApplicationStatus] = useState("Approved / Active");
-  const [ackNumber, setAckNumber] = useState(SAMPLE_SERVICES[0].ackNumber);
+  const [ministry, setMinistry] = useState("");
+  const [department, setDepartment] = useState("");
+  const [portalUrl, setPortalUrl] = useState("");
+  const [serviceType, setServiceType] = useState("");
+  const [applicationStatus, setApplicationStatus] = useState("Identified");
+  const [ackNumber, setAckNumber] = useState("");
   const [priority, setPriority] = useState("High");
-  const [submissionDate, setSubmissionDate] = useState("2026-04-15");
-  const [deadline, setDeadline] = useState(SAMPLE_SERVICES[0].deadline);
-  const [renewalDate, setRenewalDate] = useState("2027-03-31");
-  const [govtFee, setGovtFee] = useState(SAMPLE_SERVICES[0].fee);
-  const [responsibleOwner, setResponsibleOwner] = useState("Company Secretary & Compliance Officer");
+  const [submissionDate, setSubmissionDate] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [renewalDate, setRenewalDate] = useState("");
+  const [govtFee, setGovtFee] = useState("");
+  const [responsibleOwner, setResponsibleOwner] = useState("");
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    dscTokenValid: true,
-    authSignatoryKyc: true,
-    boardResolutionAttached: true,
-    challanPaid: true,
-    ackReceiptSaved: true,
-    downloadedCertificateArchived: true,
-    renewalAlertConfigured: true,
-    statutoryRegisterUpdated: true,
+    dscTokenValid: false,
+    authSignatoryKyc: false,
+    boardResolutionAttached: false,
+    challanPaid: false,
+    ackReceiptSaved: false,
+    downloadedCertificateArchived: false,
+    renewalAlertConfigured: false,
+    statutoryRegisterUpdated: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -582,7 +529,7 @@ export function DigitalGovernmentServicesPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedService.id === item.id && "bg-primary/5 font-semibold"
+                      selectedService?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

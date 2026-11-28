@@ -376,7 +376,7 @@ function CalibrationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">684</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Instruments</span>
             </div>
           </div>
@@ -390,9 +390,9 @@ function CalibrationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">612</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                89.47% of Total
+                —
               </span>
             </div>
           </div>
@@ -406,9 +406,9 @@ function CalibrationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-amber-600">48</span>
+              <span className="text-2xl font-bold font-mono text-amber-600">—</span>
               <span className="block text-[10px] text-amber-700 dark:text-amber-400 font-medium">
-                7.02% of Total
+                —
               </span>
             </div>
           </div>
@@ -422,9 +422,9 @@ function CalibrationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">19</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
-                2.78% of Total
+                —
               </span>
             </div>
           </div>
@@ -438,9 +438,9 @@ function CalibrationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">5</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
-                0.73% of Total
+                —
               </span>
             </div>
           </div>
@@ -454,7 +454,7 @@ function CalibrationFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">96%</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
                 Overall Compliance
               </span>
@@ -483,7 +483,7 @@ function CalibrationFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="1.7" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-emerald-600">89.5%</span>
+                    <span className="text-sm font-bold font-mono text-emerald-600">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Valid</span>
                   </div>
                 </div>
@@ -493,19 +493,19 @@ function CalibrationFormPage() {
                     <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Certified
                     </span>
-                    <span className="font-mono font-semibold text-slate-900 dark:text-white">612</span>
+                    <span className="font-mono font-semibold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Due 30 Days
                     </span>
-                    <span className="font-mono font-semibold text-amber-600">48</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> Overdue
                     </span>
-                    <span className="font-mono font-semibold text-rose-600">19</span>
+                    <span className="font-mono font-semibold text-rose-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
@@ -543,15 +543,8 @@ function CalibrationFormPage() {
                   <line x1="15" y1="80" x2="265" y2="80" stroke="currentColor" strokeOpacity="0.08" />
 
                   {/* Calibrated Line (Green) */}
-                  <polyline points="25,38 70,32 115,26 160,22 205,18 250,15" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
-                  {[
-                    { x: 25, y: 38, val: "540" },
-                    { x: 70, y: 32, val: "556" },
-                    { x: 115, y: 26, val: "578" },
-                    { x: 160, y: 22, val: "596" },
-                    { x: 205, y: 18, val: "604" },
-                    { x: 250, y: 15, val: "612" },
-                  ].map((pt, i) => (
+                  <polyline points="" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="2.5" fill="#ffffff" stroke="#10b981" strokeWidth="1.5" />
                       <text x={pt.x} y={pt.y - 5} fontSize="7" fontWeight="bold" textAnchor="middle" fill="#059669">{pt.val}</text>
@@ -559,15 +552,8 @@ function CalibrationFormPage() {
                   ))}
 
                   {/* Due Soon Line (Amber) */}
-                  <polyline points="25,68 70,66 115,64 160,62 205,58 250,56" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" />
-                  {[
-                    { x: 25, y: 68, val: "32" },
-                    { x: 70, y: 66, val: "35" },
-                    { x: 115, y: 64, val: "38" },
-                    { x: 160, y: 62, val: "40" },
-                    { x: 205, y: 58, val: "46" },
-                    { x: 250, y: 56, val: "48" },
-                  ].map((pt, i) => (
+                  <polyline points="" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" />
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="2" fill="#ffffff" stroke="#f59e0b" strokeWidth="1" />
                       <text x={pt.x} y={pt.y - 4} fontSize="6.5" fontWeight="bold" textAnchor="middle" fill="#d97706">{pt.val}</text>
@@ -575,15 +561,8 @@ function CalibrationFormPage() {
                   ))}
 
                   {/* Overdue Line (Red) */}
-                  <polyline points="25,86 70,85 115,84 160,82 205,81 250,79" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" />
-                  {[
-                    { x: 25, y: 86, val: "12" },
-                    { x: 70, y: 85, val: "13" },
-                    { x: 115, y: 84, val: "14" },
-                    { x: 160, y: 82, val: "16" },
-                    { x: 205, y: 81, val: "17" },
-                    { x: 250, y: 79, val: "19" },
-                  ].map((pt, i) => (
+                  <polyline points="" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round" />
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="2" fill="#ffffff" stroke="#ef4444" strokeWidth="1" />
                       <text x={pt.x} y={pt.y + 8} fontSize="6.5" fontWeight="bold" textAnchor="middle" fill="#dc2626">{pt.val}</text>
@@ -617,15 +596,15 @@ function CalibrationFormPage() {
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/40">
                   <span className="text-muted-foreground">Due This Week</span>
-                  <span className="font-mono font-bold text-amber-600">12</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-amber-50/40 dark:bg-amber-950/10 border border-amber-200/30">
                   <span className="text-muted-foreground">Due This Month</span>
-                  <span className="font-mono font-bold text-amber-700">48</span>
+                  <span className="font-mono font-bold text-amber-700">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/40">
                   <span className="text-muted-foreground">Due Next Month</span>
-                  <span className="font-mono font-bold text-blue-600">71</span>
+                  <span className="font-mono font-bold text-blue-600">—</span>
                 </div>
               </div>
 
@@ -1089,7 +1068,7 @@ function CalibrationFormPage() {
                 <div className="absolute inset-x-0 bottom-1 flex flex-col items-center justify-center">
                   <div className="flex items-baseline gap-0.5">
                     <span className="text-3xl font-black font-mono tracking-tight text-slate-900 dark:text-white">
-                      96.0
+                      —
                     </span>
                     <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono">%</span>
                   </div>
@@ -1102,9 +1081,9 @@ function CalibrationFormPage() {
 
               {/* Scale Labels */}
               <div className="flex justify-between w-full text-[8.5px] font-mono text-muted-foreground px-3 -mt-1.5">
-                <span>0%</span>
+                <span>—</span>
                 <span className="text-emerald-600 font-semibold text-[8px]">Target: &ge;95%</span>
-                <span>100%</span>
+                <span>—</span>
               </div>
 
               {/* Status Breakdown with Mini-Bars */}
@@ -1113,19 +1092,19 @@ function CalibrationFormPage() {
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Compliant
                   </span>
-                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">612 (89.5%)</span>
+                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">—</span>
                 </div>
                 <div className="flex justify-between items-center px-1.5 py-0.5 rounded bg-amber-50/60 dark:bg-amber-950/20">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Due Soon
                   </span>
-                  <span className="font-mono font-semibold text-amber-700 dark:text-amber-300">48 (7.0%)</span>
+                  <span className="font-mono font-semibold text-amber-700 dark:text-amber-300">—</span>
                 </div>
                 <div className="flex justify-between items-center px-1.5 py-0.5 rounded bg-rose-50/60 dark:bg-rose-950/20">
                   <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> Overdue
                   </span>
-                  <span className="font-mono font-semibold text-rose-700 dark:text-rose-300">19 (2.8%)</span>
+                  <span className="font-mono font-semibold text-rose-700 dark:text-rose-300">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1139,14 +1118,7 @@ function CalibrationFormPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-1.5 text-[10.5px]">
-              {[
-                { name: "Quality", count: "186 (99%)", max: 250, pct: 74, color: "bg-blue-600" },
-                { name: "Production", count: "214 (98%)", max: 250, pct: 85, color: "bg-teal-500" },
-                { name: "Maintenance", count: "82 (94%)", max: 250, pct: 33, color: "bg-emerald-500" },
-                { name: "Electrical", count: "96 (97%)", max: 250, pct: 38, color: "bg-primary" },
-                { name: "R&D", count: "32 (100%)", max: 250, pct: 13, color: "bg-primary" },
-                { name: "Other", count: "74 (97%)", max: 250, pct: 30, color: "bg-slate-500" },
-              ].map((d) => (
+              {([] as Array<{ name: string; count: string; max: number; pct: number; color: string }>).map((d) => (
                 <div key={d.name} className="space-y-0.5">
                   <div className="flex justify-between items-center text-[10px]">
                     <span className="text-slate-700 dark:text-slate-300">{d.name}</span>
@@ -1170,12 +1142,12 @@ function CalibrationFormPage() {
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-2">
               <div>
                 <span className="text-2xl font-black font-mono text-slate-900 dark:text-white block">
-                  ₹ 1.26 L
+                  —
                 </span>
                 <div className="flex items-center gap-1 text-[10.5px] text-muted-foreground mt-0.5">
-                  <span>₹ 1.15 L</span>
+                  <span>—</span>
                   <span className="font-bold text-emerald-600 flex items-center">
-                    <TrendingUp className="h-3 w-3 inline" /> 9.57%
+                    <TrendingUp className="h-3 w-3 inline" /> —
                   </span>
                 </div>
               </div>
@@ -1190,7 +1162,7 @@ function CalibrationFormPage() {
                     </linearGradient>
                   </defs>
                   <polygon points="10,48 50,44 90,38 130,42 170,36 190,20 190,55 10,55" fill="url(#calibGrad)" />
-                  <polyline points="10,48 50,44 90,38 130,42 170,36 190,20" fill="none" stroke="#0A3C75" strokeWidth="2" />
+                  <polyline points="" fill="none" stroke="#0A3C75" strokeWidth="2" />
                 </svg>
               </div>
 
@@ -1223,7 +1195,7 @@ function CalibrationFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#ef4444" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="3" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">86</span>
+                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[8px] text-muted-foreground uppercase font-semibold">Standards</span>
                 </div>
               </div>
@@ -1231,15 +1203,15 @@ function CalibrationFormPage() {
               <div className="space-y-1 text-[10px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-emerald-500" /> Valid</span>
-                  <span className="font-mono font-bold text-emerald-600">81 (94.19%)</span>
+                  <span className="font-mono font-bold text-emerald-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-amber-500" /> Due Soon</span>
-                  <span className="font-mono font-bold text-amber-600">4 (4.65%)</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-rose-500" /> Expired</span>
-                  <span className="font-mono font-bold text-rose-600">1 (1.16%)</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1324,7 +1296,7 @@ function CalibrationFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Instrument / Tool *</Label>
-                  <Input defaultValue="Digital Caliper 300mm" required className="h-8 text-xs" />
+                  <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Instrument Type</Label>
@@ -1347,15 +1319,15 @@ function CalibrationFormPage() {
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Calibration ID</Label>
-                  <Input defaultValue="CAL-2026-00892" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Instrument ID</Label>
-                  <Input defaultValue="TL-MT-000089" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Serial Number</Label>
-                  <Input defaultValue="CD12-CSX-00129" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1375,22 +1347,22 @@ function CalibrationFormPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Approved Method</Label>
-                  <Input defaultValue="CAL-DIM-004" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Frequency</Label>
-                  <Input defaultValue="6 Months" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Reference Standard</Label>
-                  <Input defaultValue="Gauge Block Set GB-001" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Standard Certificate</Label>
-                  <Input defaultValue="REF-CAL-2026-091" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 

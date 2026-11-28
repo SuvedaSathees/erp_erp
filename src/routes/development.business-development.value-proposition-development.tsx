@@ -45,6 +45,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/value-proposition-development",
 )({
@@ -147,7 +148,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px] group-hover:text-primary transition-colors", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -465,12 +466,12 @@ function ValuePropositionDevelopmentPageForm() {
 
         {/* Scores Gauges */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          <ScoreGauge label="Overall VP Score" score={computedOverallScore} sub="Very Good" />
-          <ScoreGauge label="Customer Value" score={formData.customerValueScore} sub="Excellent" />
-          <ScoreGauge label="Competitive Score" score={formData.competitiveScore} sub="Very Good" />
-          <ScoreGauge label="Validation Score" score={formData.validationScore} sub="Very Good" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialReadinessScore} sub="Very Good" />
-          <ScoreGauge label="AI Score" score={formData.aiValueScore} sub="Excellent" />
+          <ScoreGauge label="Overall VP Score" score={computedOverallScore} />
+          <ScoreGauge label="Customer Value" score={formData.customerValueScore} />
+          <ScoreGauge label="Competitive Score" score={formData.competitiveScore} />
+          <ScoreGauge label="Validation Score" score={formData.validationScore} />
+          <ScoreGauge label="Commercial Score" score={formData.commercialReadinessScore} />
+          <ScoreGauge label="AI Score" score={formData.aiValueScore} />
           <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card p-3 text-center transition-all hover:border-primary/30">
             <TrendingUp className="h-6 w-6 text-emerald-600" />
             <span className="mt-2 text-xs font-bold">Lifecycle Stage</span>
@@ -1102,7 +1103,7 @@ function ValuePropositionDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Estimated Revenue Impact</span>
-                <span className="text-lg font-bold text-foreground font-mono">₹ 25 Cr</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>

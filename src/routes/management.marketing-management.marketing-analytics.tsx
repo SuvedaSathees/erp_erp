@@ -83,11 +83,7 @@ const TABS = [
   { id: "forecasting", label: "Revenue Forecasting & Trends" },
 ];
 
-const REVENUE_MONTHLY_DATA = [
-  { month: "Jul 2026", revenue: 1.2, leads: 800 },
-  { month: "Aug 2026", revenue: 1.6, leads: 1050 },
-  { month: "Sep 2026", revenue: 2.0, leads: 1280 },
-];
+const REVENUE_MONTHLY_DATA = [] as Array<{ month: string; revenue: number; leads: number }>;
 
 function MarketingAnalyticsPage() {
   const [activeTab, setActiveTab] = useState("attribution");
@@ -113,7 +109,7 @@ function MarketingAnalyticsPage() {
                   Active
                 </Badge>
                 <span className="text-sm font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded border border-primary/20 font-mono">
-                  AN-2026-001
+                  —
                 </span>
                 <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded border border-border">
                   v1.0
@@ -256,55 +252,10 @@ function MarketingAnalyticsPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Google Search (SEM)</td>
-                      <td className="py-3 text-right text-muted-foreground">₹6,50,000</td>
-                      <td className="py-3 text-right">380</td>
-                      <td className="py-3 text-right">185</td>
-                      <td className="py-3 text-right text-emerald-600">₹3,513</td>
-                      <td className="py-3 text-right font-bold text-foreground">16</td>
-                      <td className="py-3 text-right font-bold text-primary">₹1,60,00,000</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">24.6x</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Industry Tech Summits & Events</td>
-                      <td className="py-3 text-right text-muted-foreground">₹7,80,000</td>
-                      <td className="py-3 text-right">260</td>
-                      <td className="py-3 text-right">145</td>
-                      <td className="py-3 text-right text-emerald-600">₹5,379</td>
-                      <td className="py-3 text-right font-bold text-foreground">14</td>
-                      <td className="py-3 text-right font-bold text-primary">₹1,40,00,000</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">17.9x</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">LinkedIn Sponsored & ABM</td>
-                      <td className="py-3 text-right text-muted-foreground">₹5,20,000</td>
-                      <td className="py-3 text-right">335</td>
-                      <td className="py-3 text-right">160</td>
-                      <td className="py-3 text-right text-emerald-600">₹3,250</td>
-                      <td className="py-3 text-right font-bold text-foreground">11</td>
-                      <td className="py-3 text-right font-bold text-primary">₹1,10,00,000</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">21.1x</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Organic SEO & Thought Leadership</td>
-                      <td className="py-3 text-right text-muted-foreground">₹1,80,000</td>
-                      <td className="py-3 text-right">180</td>
-                      <td className="py-3 text-right">95</td>
-                      <td className="py-3 text-right text-emerald-600">₹1,894</td>
-                      <td className="py-3 text-right font-bold text-foreground">5</td>
-                      <td className="py-3 text-right font-bold text-primary">₹50,00,000</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">27.7x</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Email Nurture Sequences</td>
-                      <td className="py-3 text-right text-muted-foreground">₹80,000</td>
-                      <td className="py-3 text-right">125</td>
-                      <td className="py-3 text-right">35</td>
-                      <td className="py-3 text-right text-emerald-600">₹2,285</td>
-                      <td className="py-3 text-right font-bold text-foreground">2</td>
-                      <td className="py-3 text-right font-bold text-primary">₹20,00,000</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">25.0x</td>
+                    <tr>
+                      <td colSpan={8} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -327,31 +278,31 @@ function MarketingAnalyticsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
                 <div className="p-4 rounded-xl border border-border/70 bg-card space-y-1">
                   <div className="text-[11px] font-bold text-muted-foreground uppercase">1. Web Visitors</div>
-                  <div className="text-2xl font-black text-foreground font-mono">12,580</div>
+                  <div className="text-2xl font-black text-foreground font-mono">—</div>
                   <div className="text-[10px] text-muted-foreground">Unique Monthly Visitors</div>
                 </div>
 
                 <div className="p-4 rounded-xl border border-border/70 bg-card space-y-1">
                   <div className="text-[11px] font-bold text-blue-600 uppercase">2. Inquiries / Leads</div>
-                  <div className="text-2xl font-black text-blue-600 font-mono">1,280</div>
+                  <div className="text-2xl font-black text-blue-600 font-mono">—</div>
                   <div className="text-[10px] text-emerald-600 font-semibold">10.1% Visitor-to-Lead</div>
                 </div>
 
                 <div className="p-4 rounded-xl border border-border/70 bg-card space-y-1">
                   <div className="text-[11px] font-bold text-cyan-600 uppercase">3. Vetted MQLs</div>
-                  <div className="text-2xl font-black text-cyan-600 font-mono">620</div>
+                  <div className="text-2xl font-black text-cyan-600 font-mono">—</div>
                   <div className="text-[10px] text-emerald-600 font-semibold">48.4% Qualification</div>
                 </div>
 
                 <div className="p-4 rounded-xl border border-border/70 bg-card space-y-1">
                   <div className="text-[11px] font-bold text-purple-600 uppercase">4. Sales Pipeline SQL</div>
-                  <div className="text-2xl font-black text-purple-600 font-mono">240</div>
+                  <div className="text-2xl font-black text-purple-600 font-mono">—</div>
                   <div className="text-[10px] text-emerald-600 font-semibold">38.7% SQL Conversion</div>
                 </div>
 
                 <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 space-y-1">
                   <div className="text-[11px] font-bold text-emerald-600 uppercase">5. Closed Won</div>
-                  <div className="text-2xl font-black text-emerald-600 font-mono">48 Deals</div>
+                  <div className="text-2xl font-black text-emerald-600 font-mono">—</div>
                   <div className="text-[10px] text-emerald-600 font-semibold">20.0% Win Rate</div>
                 </div>
               </div>
@@ -398,12 +349,12 @@ function MarketingAnalyticsPage() {
                   </p>
                   <div className="mt-4 p-3 rounded-lg bg-muted/30 border border-border/60">
                     <div className="text-xs text-muted-foreground">Projected Q4 Pipeline</div>
-                    <div className="text-xl font-black text-primary font-mono mt-0.5">₹6.20 Cr</div>
+                    <div className="text-xl font-black text-primary font-mono mt-0.5">—</div>
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-border/60 text-[11px] text-muted-foreground">
-                  Confidence Interval: <strong>94.2%</strong> based on 12-month historical sales velocity.
+                  Confidence Interval: <strong>—</strong> based on 12-month historical sales velocity.
                 </div>
               </div>
             </div>

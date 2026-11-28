@@ -473,7 +473,7 @@ export function IndustrialDesignNewPage({
                 </h4>
                 <p className="text-xs text-emerald-800 dark:text-emerald-300">
                   Downstream Mechanical Design project{" "}
-                  <span className="font-bold font-mono">MECH-2024-0042</span>{" "}
+                  <span className="font-bold font-mono">—</span>{" "}
                   has been auto-created &amp; linked for 3D CAD modeling.
                 </p>
               </div>

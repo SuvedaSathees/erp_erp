@@ -57,7 +57,7 @@ export function BrandingManagementPage() {
                   Active
                 </Badge>
                 <span className="text-sm font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded border border-primary/20 font-mono">
-                  BR-2026-001
+                  —
                 </span>
                 <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded border border-border">
                   v1.0
@@ -277,58 +277,9 @@ export function BrandingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-mono font-bold text-primary">AST-001</td>
-                      <td className="py-3 font-semibold text-foreground">Magnertia Master Vector Logo Suite</td>
-                      <td className="py-3 font-mono text-muted-foreground">SVG, AI, EPS</td>
-                      <td className="py-3 text-muted-foreground">Visual Identity</td>
-                      <td className="py-3 font-mono">v2.1</td>
-                      <td className="py-3 font-mono text-muted-foreground">14.2 MB</td>
-                      <td className="py-3 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
-                      </td>
-                      <td className="py-3 text-right">
-                        <Button variant="ghost" size="sm" className="h-6 text-[11px] px-2 text-primary gap-1">
-                          <Download className="h-3 w-3" /> Download
-                        </Button>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-mono font-bold text-primary">AST-002</td>
-                      <td className="py-3 font-semibold text-foreground">Autonomous W-EVSE 3D Ground Pad Render</td>
-                      <td className="py-3 font-mono text-muted-foreground">PNG (Alpha, 4K)</td>
-                      <td className="py-3 text-muted-foreground">Product Renders</td>
-                      <td className="py-3 font-mono">v1.4</td>
-                      <td className="py-3 font-mono text-muted-foreground">28.5 MB</td>
-                      <td className="py-3 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
-                      </td>
-                      <td className="py-3 text-right">
-                        <Button variant="ghost" size="sm" className="h-6 text-[11px] px-2 text-primary gap-1">
-                          <Download className="h-3 w-3" /> Download
-                        </Button>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-mono font-bold text-primary">AST-003</td>
-                      <td className="py-3 font-semibold text-foreground">Corporate Presentation Template Master</td>
-                      <td className="py-3 font-mono text-muted-foreground">PPTX, Keynote</td>
-                      <td className="py-3 text-muted-foreground">Marketing Templates</td>
-                      <td className="py-3 font-mono">v3.0</td>
-                      <td className="py-3 font-mono text-muted-foreground">42.1 MB</td>
-                      <td className="py-3 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
-                      </td>
-                      <td className="py-3 text-right">
-                        <Button variant="ghost" size="sm" className="h-6 text-[11px] px-2 text-primary gap-1">
-                          <Download className="h-3 w-3" /> Download
-                        </Button>
+                    <tr>
+                      <td colSpan={8} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -412,30 +363,9 @@ export function BrandingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">MAGNERTIA ®</td>
-                      <td className="py-3 text-muted-foreground">TM-IN-589201</td>
-                      <td className="py-3 font-sans">Class 9 & 37 (EV Chargers & Install)</td>
-                      <td className="py-3 font-sans">India (Controller General of Patents)</td>
-                      <td className="py-3 text-muted-foreground">12-Jan-2024</td>
-                      <td className="py-3 text-muted-foreground">12-Jan-2034</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Registered
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Autonomous W-EVSE ™</td>
-                      <td className="py-3 text-muted-foreground">TM-IN-610442</td>
-                      <td className="py-3 font-sans">Class 9 (Inductive Power Equipment)</td>
-                      <td className="py-3 font-sans">India & WIPO Madrid Protocol</td>
-                      <td className="py-3 text-muted-foreground">18-Aug-2025</td>
-                      <td className="py-3 text-muted-foreground">18-Aug-2035</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-blue-500/15 text-blue-600 px-2 py-0.5 text-[10px] font-semibold border border-blue-500/30">
-                          Examination Passed
-                        </span>
+                    <tr>
+                      <td colSpan={7} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>

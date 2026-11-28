@@ -57,19 +57,19 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function AttachedOfficesPage() {
-  const [officeName, setOfficeName] = useState("Directorate General of Foreign Trade (DGFT)");
-  const [officeCode, setOfficeCode] = useState("DGFT");
+  const [officeName, setOfficeName] = useState("");
+  const [officeCode, setOfficeCode] = useState("");
   const [orgType, setOrgType] = useState("Attached Office");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Commerce and Industry");
-  const [parentDept, setParentDept] = useState("Department of Commerce");
-  const [functionalDomain, setFunctionalDomain] = useState("Industry & Enterprise");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
+  const [functionalDomain, setFunctionalDomain] = useState("");
   const [website, setWebsite] = useState("https://www.dgft.gov.in");
   const [sourceUrl, setSourceUrl] = useState("https://igod.gov.in");
-  const [headquarters, setHeadquarters] = useState("Vanijya Bhawan, New Delhi");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [headquarters, setHeadquarters] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "Formulation and implementation of foreign trade policy, import/export licensing for advanced electronics & capital goods.",
+    "",
   );
 
   const handleCopyDraft = () => {

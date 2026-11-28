@@ -106,7 +106,7 @@ function ResourceAllocationFormPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   // Filter Bar State
-  const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
+  const [filterProject, setFilterProject] = useState("");
   const [filterWbs, setFilterWbs] = useState("All WBS");
   const [filterActivity, setFilterActivity] = useState("All Activities");
   const [filterType, setFilterType] = useState("All Types");
@@ -136,8 +136,8 @@ function ResourceAllocationFormPage() {
   const [newActivity, setNewActivity] = useState("ACT-023 Drawing Preparation");
   const [newResource, setNewResource] = useState("Electrical Engineer - EE01");
   const [newDept, setNewDept] = useState("Engineering");
-  const [newStart, setNewStart] = useState("08 Sep 2026");
-  const [newEnd, setNewEnd] = useState("15 Sep 2026");
+  const [newStart, setNewStart] = useState("");
+  const [newEnd, setNewEnd] = useState("");
   const [newPct, setNewPct] = useState(80);
   const [newHours, setNewHours] = useState(51.2);
   const [newPriority, setNewPriority] = useState<ResourceAllocationItem["priority"]>("Critical");
@@ -377,7 +377,7 @@ ${allocations
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -457,9 +457,7 @@ ${allocations
                   onChange={(e) => setFilterProject(e.target.value)}
                   className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>Smart EV Charging Infrastructure</option>
-                  <option>Solar Energy Plant Phase 2</option>
-                  <option>Industrial Automation Hub</option>
+                  <option value="">All projects</option>
                 </select>
               </div>
 
@@ -468,7 +466,7 @@ ${allocations
                   Project Code
                 </span>
                 <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  PRJ-2026-0195
+                  —
                 </div>
               </div>
 
@@ -610,7 +608,7 @@ ${allocations
                   From Date
                 </span>
                 <div className="h-8 px-2 flex items-center justify-between font-medium text-xs bg-slate-50 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  <span>01 Sep 2026</span>
+                  <span>—</span>
                   <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground" />
                 </div>
               </div>
@@ -620,7 +618,7 @@ ${allocations
                   To Date
                 </span>
                 <div className="h-8 px-2 flex items-center justify-between font-medium text-xs bg-slate-50 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  <span>30 Nov 2026</span>
+                  <span>—</span>
                   <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground" />
                 </div>
               </div>
@@ -675,7 +673,7 @@ ${allocations
                   Total Resources
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  126
+                  —
                 </span>
                 <button
                   type="button"
@@ -709,10 +707,10 @@ ${allocations
                   Allocated Resources
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  98
+                  —
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
-                  77.8% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -734,10 +732,10 @@ ${allocations
               <div>
                 <span className="text-[11px] text-muted-foreground font-medium block">Overloaded</span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  11
+                  —
                 </span>
                 <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold block mt-1">
-                  8.7% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -759,7 +757,7 @@ ${allocations
               <div>
                 <span className="text-[11px] text-muted-foreground font-medium block">Conflicts</span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  7
+                  —
                 </span>
                 <span className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold block mt-1">
                   Active Conflicts
@@ -780,10 +778,10 @@ ${allocations
                   Avg Utilization
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  78.6%
+                  —
                 </span>
                 <span className="text-[10px] text-primary dark:text-blue-400 font-semibold block mt-1">
-                  Target: 85%
+                  Target: —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary dark:bg-blue-500/20 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -807,10 +805,10 @@ ${allocations
                   Available Capacity
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  28
+                  —
                 </span>
                 <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-semibold block mt-1">
-                  22.2% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-cyan-500/10 text-cyan-600 dark:bg-cyan-500/20 dark:text-cyan-400 flex items-center justify-center shrink-0">
@@ -831,14 +829,7 @@ ${allocations
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-4 space-y-3.5 text-xs">
-                {[
-                  { dept: "Engineering", pct: 85, color: "bg-teal-500" },
-                  { dept: "Production", pct: 82, color: "bg-emerald-500" },
-                  { dept: "Procurement", pct: 61, color: "bg-amber-500" },
-                  { dept: "Quality", pct: 72, color: "bg-blue-500" },
-                  { dept: "Installation", pct: 94, color: "bg-rose-500" },
-                  { dept: "Project Mgmt", pct: 65, color: "bg-blue-500" },
-                ].map((item) => (
+                {([] as Array<{ dept: string; pct: number; color: string }>).map((item) => (
                   <div
                     key={item.dept}
                     onClick={() => {
@@ -861,11 +852,11 @@ ${allocations
                   </div>
                 ))}
                 <div className="flex justify-between text-[10px] font-mono text-muted-foreground pt-1 border-t border-border/40">
-                  <span>0%</span>
-                  <span>25%</span>
-                  <span>50%</span>
-                  <span>75%</span>
-                  <span>100%</span>
+                  <span>—</span>
+                  <span>—</span>
+                  <span>—</span>
+                  <span>—</span>
+                  <span>—</span>
                 </div>
               </CardContent>
             </Card>
@@ -1007,7 +998,7 @@ ${allocations
                     <circle cx="50" cy="50" r="38" stroke="#1e3a8a" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="163" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-lg font-bold font-mono text-slate-900 dark:text-white">126</span>
+                    <span className="text-lg font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[9px] text-muted-foreground uppercase font-semibold">Total</span>
                   </div>
                 </div>
@@ -1320,13 +1311,7 @@ ${allocations
                   </div>
 
                   <div className="space-y-1.5">
-                    {[
-                      { name: "Electrical Engineer - EE02", dept: "Engineering", over: "+25%", pct: 125, color: "text-rose-600 font-bold", bar: "bg-rose-500" },
-                      { name: "Installation Team - IT01", dept: "Installation", over: "+18%", pct: 118, color: "text-rose-600 font-bold", bar: "bg-rose-500" },
-                      { name: "QA Engineer - QA01", dept: "Quality", over: "+16%", pct: 116, color: "text-amber-600 font-bold", bar: "bg-amber-500" },
-                      { name: "Embedded SW - ES01", dept: "R&D", over: "+12%", pct: 112, color: "text-amber-600 font-bold", bar: "bg-amber-500" },
-                      { name: "CNC Machine - CNC01", dept: "Manufacturing", over: "+5%", pct: 105, color: "text-amber-600 font-bold", bar: "bg-amber-500" },
-                    ].map((row) => (
+                    {([] as Array<{ name: string; dept: string; over: string; pct: number; color: string; bar: string }>).map((row) => (
                       <div
                         key={row.name}
                         onClick={() => {
@@ -1391,13 +1376,7 @@ ${allocations
                   </div>
 
                   <div className="space-y-1.5">
-                    {[
-                      { name: "EE Team", w1: "95%", w2: "112%", w3: "125%", w4: "108%", c1: "bg-emerald-100 text-emerald-800", c2: "bg-amber-100 text-amber-800", c3: "bg-rose-100 text-rose-800", c4: "bg-amber-100 text-amber-800" },
-                      { name: "ME Team", w1: "78%", w2: "82%", w3: "85%", w4: "86%", c1: "bg-emerald-100 text-emerald-800", c2: "bg-emerald-100 text-emerald-800", c3: "bg-emerald-100 text-emerald-800", c4: "bg-emerald-100 text-emerald-800" },
-                      { name: "Embedded SW", w1: "84%", w2: "102%", w3: "115%", w4: "98%", c1: "bg-emerald-100 text-emerald-800", c2: "bg-amber-100 text-amber-800", c3: "bg-rose-100 text-rose-800", c4: "bg-emerald-100 text-emerald-800" },
-                      { name: "Production", w1: "76%", w2: "81%", w3: "92%", w4: "86%", c1: "bg-emerald-100 text-emerald-800", c2: "bg-emerald-100 text-emerald-800", c3: "bg-amber-100 text-amber-800", c4: "bg-emerald-100 text-emerald-800" },
-                      { name: "Installation", w1: "93%", w2: "98%", w3: "116%", w4: "110%", c1: "bg-emerald-100 text-emerald-800", c2: "bg-emerald-100 text-emerald-800", c3: "bg-rose-100 text-rose-800", c4: "bg-rose-100 text-rose-800" },
-                    ].map((row) => (
+                    {([] as Array<{ name: string; w1: string; w2: string; w3: string; w4: string; c1: string; c2: string; c3: string; c4: string }>).map((row) => (
                       <div
                         key={row.name}
                         onClick={() => {
@@ -1684,7 +1663,7 @@ ${allocations
                 <div className="grid grid-cols-3 gap-2">
                   <div>
                     <span className="text-muted-foreground text-[10px] block">Standard Cap</span>
-                    <span className="font-mono font-bold">64.0 h</span>
+                    <span className="font-mono font-bold">—</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground text-[10px] block">Requested</span>
@@ -1895,12 +1874,7 @@ ${allocations
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-3 text-xs">
-              {[
-                { role: "Electrical Engineering", cap: "320h", dem: "360h", gap: "+40h GAP", isOver: true },
-                { role: "Mechanical Engineering", cap: "320h", dem: "268h", gap: "52h AVAILABLE", isOver: false },
-                { role: "Software Engineering", cap: "320h", dem: "256h", gap: "64h AVAILABLE", isOver: false },
-                { role: "Installation Team", cap: "320h", dem: "378h", gap: "+58h GAP", isOver: true },
-              ].map((c) => (
+              {([] as Array<{ role: string; cap: string; dem: string; gap: string; isOver: boolean }>).map((c) => (
                 <div key={c.role} className="p-3 border rounded-lg space-y-1.5">
                   <div className="flex justify-between items-center font-bold">
                     <span>{c.role}</span>
@@ -1957,31 +1931,31 @@ ${allocations
               <div className="space-y-1 text-center text-xs">
                 <div className="grid grid-cols-5 items-center p-1.5">
                   <span className="text-left font-bold">EE Team</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">95%</span>
-                  <span className="bg-amber-100 text-amber-800 rounded py-0.5">112%</span>
-                  <span className="bg-rose-100 text-rose-800 rounded py-0.5">125%</span>
-                  <span className="bg-amber-100 text-amber-800 rounded py-0.5">108%</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
+                  <span className="bg-amber-100 text-amber-800 rounded py-0.5">—</span>
+                  <span className="bg-rose-100 text-rose-800 rounded py-0.5">—</span>
+                  <span className="bg-amber-100 text-amber-800 rounded py-0.5">—</span>
                 </div>
                 <div className="grid grid-cols-5 items-center p-1.5">
                   <span className="text-left font-bold">ME Team</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">78%</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">82%</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">85%</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">86%</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
                 </div>
                 <div className="grid grid-cols-5 items-center p-1.5">
                   <span className="text-left font-bold">Production</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">76%</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">81%</span>
-                  <span className="bg-amber-100 text-amber-800 rounded py-0.5">92%</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">86%</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
+                  <span className="bg-amber-100 text-amber-800 rounded py-0.5">—</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
                 </div>
                 <div className="grid grid-cols-5 items-center p-1.5">
                   <span className="text-left font-bold">Installation</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">93%</span>
-                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">98%</span>
-                  <span className="bg-rose-100 text-rose-800 rounded py-0.5">116%</span>
-                  <span className="bg-rose-100 text-rose-800 rounded py-0.5">110%</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
+                  <span className="bg-emerald-100 text-emerald-800 rounded py-0.5">—</span>
+                  <span className="bg-rose-100 text-rose-800 rounded py-0.5">—</span>
+                  <span className="bg-rose-100 text-rose-800 rounded py-0.5">—</span>
                 </div>
               </div>
             </div>
@@ -2084,15 +2058,15 @@ ${allocations
               <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border rounded-lg space-y-1.5">
                 <div className="flex justify-between">
                   <span>Human Resources (Engineers, PMs, Staff):</span>
-                  <span className="font-bold font-mono">78</span>
+                  <span className="font-bold font-mono">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Equipment & Production Machines:</span>
-                  <span className="font-bold font-mono">18</span>
+                  <span className="font-bold font-mono">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Multi-disciplinary Gangs & Teams:</span>
-                  <span className="font-bold font-mono">12</span>
+                  <span className="font-bold font-mono">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Specialized Testing Facilities:</span>
@@ -2100,7 +2074,7 @@ ${allocations
                 </div>
                 <div className="flex justify-between">
                   <span>Specialized On-Site Contractors:</span>
-                  <span className="font-bold font-mono">10</span>
+                  <span className="font-bold font-mono">—</span>
                 </div>
               </div>
             </div>

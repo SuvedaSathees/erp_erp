@@ -129,38 +129,7 @@ export function TrainingPartnersPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "TRN-2026-0001",
-      partnerName: "Automotive Skill Academy (ASDC Partner)",
-      category: "Technical Training Institute (EV & Power Electronics)",
-      specialisation: "High-Voltage Safety & EV Assembly line certifications",
-      contactPerson: "Dr. K. Balakrishnan",
-      phone: "+91 94442 88901",
-      email: "director@autoskillacademy.com",
-      status: "Active Batch",
-      engagementType: "Cohort Training (35 engineers)",
-      contractValue: "₹4,50,000",
-      checklistScore: "10/10",
-      rating: "4.9 / 5.0",
-      validTill: "31 Mar 2027",
-    },
-    {
-      id: "TRN-2026-0002",
-      partnerName: "Kaizen Institute India Pvt Ltd",
-      category: "Manufacturing & Operations Training (Lean, TPM)",
-      specialisation: "Lean Manufacturing, 5S Visual Workplace & Poke-Yoke",
-      contactPerson: "Rajiv Narang",
-      phone: "+91 98200 44123",
-      email: "rajiv@kaizen-institute.in",
-      status: "Empaneled",
-      engagementType: "Annual Corporate Retainer",
-      contractValue: "₹6,00,000 / yr",
-      checklistScore: "10/10",
-      rating: "4.8 / 5.0",
-      validTill: "31 Dec 2026",
-    },
-  ]);
+  const [register, setRegister] = useState<any[]>([]);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

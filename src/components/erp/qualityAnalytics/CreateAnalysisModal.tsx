@@ -37,10 +37,10 @@ export function CreateAnalysisModal({
   onOpenChange,
   onAnalysisCreated,
 }: CreateAnalysisModalProps) {
-  const [title, setTitle] = useState("SMT Assembly Automated Optical Inspection (AOI)");
+  const [title, setTitle] = useState("");
   const [process, setProcess] = useState("Assembly");
   const [plant, setPlant] = useState("Plant 1 (SMT Focus)");
-  const [sampleSize, setSampleSize] = useState("120");
+  const [sampleSize, setSampleSize] = useState("");
   const [shift, setShift] = useState("Shift A (Morning)");
   const [standard, setStandard] = useState("ISO 2859-1 (AQL 0.65)");
   const [isLoading, setIsLoading] = useState(false);

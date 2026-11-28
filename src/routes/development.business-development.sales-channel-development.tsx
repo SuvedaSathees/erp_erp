@@ -50,6 +50,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/sales-channel-development",
 )({
@@ -152,7 +153,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -578,13 +579,13 @@ function SalesChannelDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          <ScoreGauge label="Overall Channel Score" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Channel Capacity" score={formData.channelCapacityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Partner Readiness" score={formData.partnerReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Operations Score" score={formData.operationsReadinessScore} sub="Good" size="normal" />
-          <ScoreGauge label="Performance Score" score={formData.performanceScore} sub="Good" size="normal" />
-          <ScoreGauge label="AI Intelligence Score" score={formData.aiSalesIntelligenceScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Channel Score" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Channel Capacity" score={formData.channelCapacityScore} size="normal" />
+          <ScoreGauge label="Partner Readiness" score={formData.partnerReadinessScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialScore} size="normal" />
+          <ScoreGauge label="Operations Score" score={formData.operationsReadinessScore} size="normal" />
+          <ScoreGauge label="Performance Score" score={formData.performanceScore} size="normal" />
+          <ScoreGauge label="AI Intelligence Score" score={formData.aiSalesIntelligenceScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1064,32 +1065,32 @@ function SalesChannelDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Lead Conversion Rate <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">24.5 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Sales Growth (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">32.8 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Partner Performance <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">81 / 100</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Customer Satisfaction <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">4.3 / 5</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Market Coverage (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">68.5 %</span>
+                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Channel Profitability <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 8.75 Cr</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -1319,11 +1320,11 @@ function SalesChannelDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Revenue Forecast</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 52.5 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Market Coverage</span>
-                <span className="text-lg font-bold text-foreground font-mono">68.5 %</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1334,7 +1335,7 @@ function SalesChannelDevelopmentPageForm() {
             <div className="space-y-4 text-xs">
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Channel Strategy & Configuration</h4>
-                <p className="text-muted-foreground"><strong>Type:</strong> Dealer Network | <strong>Sales Model:</strong> B2B | <strong>Target Partners:</strong> 25</p>
+                <p className="text-muted-foreground"><strong>Type:</strong> Dealer Network | <strong>Sales Model:</strong> B2B | <strong>Target Partners:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Geographic Coverage:</strong> North India, Delhi NCR, Punjab, UP, Rajasthan</p>
               </div>
 
@@ -1346,7 +1347,7 @@ function SalesChannelDevelopmentPageForm() {
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">3. Performance Metrics & Channel Profitability</h4>
-                <p className="text-muted-foreground"><strong>Lead Conversion:</strong> 24.5% | <strong>Sales Growth:</strong> 32.8% | <strong>Channel Profitability:</strong> ₹ 8.75 Cr</p>
+                <p className="text-muted-foreground"><strong>Lead Conversion:</strong> 24.5% | <strong>Sales Growth:</strong> 32.8% | <strong>Channel Profitability:</strong> —</p>
               </div>
             </div>
 

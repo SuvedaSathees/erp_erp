@@ -107,8 +107,8 @@ function InvestmentPromotionAgenciesPage() {
   // 1. Company & Agency Identification
   const [companyEntity, setCompanyEntity] = useState("Magnertia Private Limited");
   const [officialAgencyName, setOfficialAgencyName] = useState("");
-  const [country, setCountry] = useState("India");
-  const [stateRegion, setStateRegion] = useState("Tamil Nadu");
+  const [country, setCountry] = useState("");
+  const [stateRegion, setStateRegion] = useState("");
   const [govLevel, setGovLevel] = useState("State");
   const [agencyType, setAgencyType] = useState("Investment Promotion Agency");
   const [parentDepartment, setParentDepartment] = useState("");
@@ -125,14 +125,14 @@ function InvestmentPromotionAgenciesPage() {
   const [verificationStatus, setVerificationStatus] = useState("Pending Verification");
 
   // 3. Investment Opportunity & Project Profile
-  const [targetSector, setTargetSector] = useState("EV Charging Equipment & Clean Mobility");
+  const [targetSector, setTargetSector] = useState("");
   const [engagementObjective, setEngagementObjective] = useState(
     "Manufacturing Investment Facilitation"
   );
   const [projectProposal, setProjectProposal] = useState(
-    "Autonomous robotic wireless EV charging systems and EVSE manufacturing"
+    ""
   );
-  const [preferredLocation, setPreferredLocation] = useState("Namakkal / Coimbatore, Tamil Nadu");
+  const [preferredLocation, setPreferredLocation] = useState("");
   const [proposedInvestment, setProposedInvestment] = useState("");
   const [estimatedEmployment, setEstimatedEmployment] = useState("");
   const [landRequirement, setLandRequirement] = useState("To be assessed");

@@ -160,106 +160,11 @@ export const Route = createFileRoute("/management/supply-chain-management/packag
 });
 
 // --- SAMPLE DATA ---
-const PACKAGING_MATERIALS_LIST = [
-  {
-    name: "Corrugated Box (Large)",
-    type: "Corrugated",
-    required: 250,
-    issued: 250,
-    used: 186,
-    uom: "Nos",
-    status: "In Use",
-  },
-  {
-    name: "Bubble Wrap",
-    type: "Protective",
-    required: 500,
-    issued: 480,
-    used: 356,
-    uom: "Mtr",
-    status: "In Use",
-  },
-  {
-    name: "Foam Sheet",
-    type: "Protective",
-    required: 250,
-    issued: 240,
-    used: 178,
-    uom: "Nos",
-    status: "In Use",
-  },
-  {
-    name: "Stretch Film",
-    type: "Wrapping",
-    required: 50,
-    issued: 50,
-    used: 36,
-    uom: "Rolls",
-    status: "In Use",
-  },
-  {
-    name: "PP Strapping",
-    type: "Strapping",
-    required: 20,
-    issued: 18,
-    used: 12,
-    uom: "Rolls",
-    status: "In Use",
-  },
-  {
-    name: "Adhesive Tape",
-    type: "Sealing",
-    required: 100,
-    issued: 90,
-    used: 64,
-    uom: "Rolls",
-    status: "In Use",
-  },
-];
+const PACKAGING_MATERIALS_LIST = [] as Array<{ name: string; type: string; required: number; issued: number; used: number; uom: string; status: string }>;
 
-const RECENT_TRANSACTIONS = [
-  {
-    id: "PKG-2026-004821",
-    type: "Export Packaging",
-    product: "Industrial Control Panel",
-    qty: 250,
-    date: "26 Apr 2026",
-    status: "Packing In Progress",
-  },
-  {
-    id: "PKG-2026-004820",
-    type: "Secondary Packaging",
-    product: "HV Liquid-Cooled Charging Cable (7.5m)",
-    qty: 1500,
-    date: "25 Apr 2026",
-    status: "Completed",
-  },
-  {
-    id: "PKG-2026-004819",
-    type: "Retail Packaging",
-    product: "Modular Silicon-Carbide Power Stack 120kW",
-    qty: 120,
-    date: "24 Apr 2026",
-    status: "Completed",
-  },
-  {
-    id: "PKG-2026-004818",
-    type: "Protective Packaging",
-    product: "Sensor Unit",
-    qty: 300,
-    date: "24 Apr 2026",
-    status: "Quality Inspection",
-  },
-];
+const RECENT_TRANSACTIONS = [] as Array<{ id: string; type: string; product: string; qty: number; date: string; status: string }>;
 
-const PACKAGING_COST_TREND = [
-  { day: "1 Apr", cost: 58000 },
-  { day: "6 Apr", cost: 64000 },
-  { day: "11 Apr", cost: 60000 },
-  { day: "16 Apr", cost: 68000 },
-  { day: "21 Apr", cost: 62000 },
-  { day: "26 Apr", cost: 66000 },
-];
+const PACKAGING_COST_TREND = [] as Array<{ day: string; cost: number }>;
 
 const QUALITY_INSPECTION_CHECKLIST = [
   { item: "Packaging Material Quality (Bursting Strength)", status: "Pass" },
@@ -276,10 +181,10 @@ function PackagingPage() {
   const viewer = useViewer();
   const signedInName = viewer?.name || viewer?.email || "";
   // Header State
-  const [pkgNumber] = useState("PKG-2026-004821");
-  const [pkgId] = useState("PKGID-0004821");
+  const [pkgNumber] = useState("");
+  const [pkgId] = useState("");
   const [pkgType, setPkgType] = useState("Export Packaging");
-  const [pkgDate, setPkgDate] = useState("2026-04-26");
+  const [pkgDate, setPkgDate] = useState("");
   const [priority, setPriority] = useState("High");
   const [businessUnit, setBusinessUnit] = useState("Magnertia Manufacturing");
   const [sourceWarehouse, setSourceWarehouse] = useState("Main Warehouse - Chennai");
@@ -299,7 +204,7 @@ function PackagingPage() {
   const [showNewPkgModal, setShowNewPkgModal] = useState(false);
 
   // Form inputs for modals
-  const [palletPackages, setPalletPackages] = useState("106");
+  const [palletPackages, setPalletPackages] = useState("");
   const [palletType, setPalletType] = useState("Wooden Pallet (Euro 1200x800)");
 
   const materialTotals = useMemo(() => {
@@ -654,7 +559,7 @@ function PackagingPage() {
                   <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/30 border border-border/80">
                     <span className="text-[10px] text-muted-foreground font-medium block">Quantity</span>
                     <div className="text-xs font-bold text-foreground">
-                      <span className="text-emerald-600 font-mono">186</span> / <span className="font-mono">250</span>
+                      <span className="text-emerald-600 font-mono">—</span> / <span className="font-mono">—</span>
                     </div>
                     <span className="text-[9px] text-muted-foreground block mt-0.5">64 Remaining</span>
                   </div>
@@ -685,7 +590,7 @@ function PackagingPage() {
                         />
                       </svg>
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <span className="text-[11px] font-extrabold font-mono text-foreground">74%</span>
+                        <span className="text-[11px] font-extrabold font-mono text-foreground">—</span>
                       </div>
                     </div>
                     <span className="text-[10px] font-medium text-muted-foreground mt-0.5">Progress</span>
@@ -722,7 +627,7 @@ function PackagingPage() {
                             <Package className="h-4 w-4" />
                           </div>
                           <div className="min-w-0">
-                            <span className="font-mono font-bold text-xs text-foreground block truncate">CTRL-PNL-001</span>
+                            <span className="font-mono font-bold text-xs text-foreground block truncate">—</span>
                             <span className="text-[10px] text-muted-foreground truncate block">Industrial Control Panel</span>
                           </div>
                         </div>
@@ -733,7 +638,7 @@ function PackagingPage() {
                     <div className="space-y-1 text-[11px]">
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Item Code</span>
-                        <strong className="font-mono text-primary font-bold">CTRL-PNL-001</strong>
+                        <strong className="font-mono text-primary font-bold">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Item Name</span>
@@ -749,15 +654,15 @@ function PackagingPage() {
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Quantity</span>
-                        <strong className="font-mono">250 Units</strong>
+                        <strong className="font-mono">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Gross Weight</span>
-                        <span className="font-mono">12,500 Kg</span>
+                        <span className="font-mono">—</span>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Net Weight</span>
-                        <span className="font-mono">11,250 Kg</span>
+                        <span className="font-mono">—</span>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Volume</span>
@@ -821,8 +726,8 @@ function PackagingPage() {
                         <tfoot className="border-t font-bold text-[10px]">
                           <tr>
                             <td className="py-1 px-1">Total</td>
-                            <td className="py-1 px-1 text-right font-mono">1,170</td>
-                            <td className="py-1 px-1 text-right font-mono text-emerald-600">832</td>
+                            <td className="py-1 px-1 text-right font-mono">—</td>
+                            <td className="py-1 px-1 text-right font-mono text-emerald-600">—</td>
                             <td className="py-1 px-1 text-center text-muted-foreground font-normal">--</td>
                           </tr>
                         </tfoot>
@@ -873,7 +778,7 @@ function PackagingPage() {
                           />
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                          <span className="text-sm font-extrabold font-mono text-foreground">73.6%</span>
+                          <span className="text-sm font-extrabold font-mono text-foreground">—</span>
                           <span className="text-[8px] text-muted-foreground font-semibold uppercase">Utilized</span>
                         </div>
                       </div>
@@ -882,15 +787,15 @@ function PackagingPage() {
                     <div className="space-y-1 mt-1 text-[11px]">
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Maximum Capacity</span>
-                        <strong className="font-mono">25,000 Kg</strong>
+                        <strong className="font-mono">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Current Load</span>
-                        <strong className="font-mono text-emerald-600">18,400 Kg</strong>
+                        <strong className="font-mono text-emerald-600">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Available Capacity</span>
-                        <strong className="font-mono text-blue-600">6,600 Kg</strong>
+                        <strong className="font-mono text-blue-600">—</strong>
                       </div>
                       <div className="flex justify-between items-center py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Overload Status</span>
@@ -953,7 +858,7 @@ function PackagingPage() {
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Efficiency</span>
-                        <strong className="font-mono text-foreground">85%</strong>
+                        <strong className="font-mono text-foreground">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5">
                         <span className="text-muted-foreground">Shift Times</span>
@@ -1028,7 +933,7 @@ function PackagingPage() {
                         <span className="font-mono text-xs font-bold text-primary">186 / 250 Units (74.4%)</span>
                       </div>
                       <div className="w-full bg-muted/60 h-2 rounded-full overflow-hidden">
-                        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 h-2 rounded-full transition-all duration-500" style={{ width: "74.4%" }} />
+                        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 h-2 rounded-full transition-all duration-500" style={{ width: "0%" }} />
                       </div>
                     </div>
 
@@ -1036,19 +941,19 @@ function PackagingPage() {
                     <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-border/70 text-center">
                       <div className="p-2 rounded-lg bg-background border border-border/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Start Time</span>
-                        <strong className="text-xs font-mono text-foreground">10:15 AM</strong>
+                        <strong className="text-xs font-mono text-foreground">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-emerald-500/5 border border-emerald-500/20">
                         <span className="text-[10px] text-muted-foreground block font-medium">Packed</span>
-                        <strong className="text-xs font-mono text-emerald-600 font-bold">186 Units</strong>
+                        <strong className="text-xs font-mono text-emerald-600 font-bold">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-amber-500/5 border border-amber-500/20">
                         <span className="text-[10px] text-muted-foreground block font-medium">Remaining</span>
-                        <strong className="text-xs font-mono text-amber-600 font-bold">64 Units</strong>
+                        <strong className="text-xs font-mono text-amber-600 font-bold">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-background border border-border/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Expected</span>
-                        <strong className="text-xs font-mono text-foreground">03:45 PM</strong>
+                        <strong className="text-xs font-mono text-foreground">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-background border border-border/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Line Crew</span>
@@ -1115,7 +1020,7 @@ function PackagingPage() {
                           />
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                          <span className="text-xs font-extrabold font-mono text-foreground leading-none">98.4%</span>
+                          <span className="text-xs font-extrabold font-mono text-foreground leading-none">—</span>
                           <span className="text-[7px] text-muted-foreground font-semibold uppercase mt-0.5">Pass</span>
                         </div>
                       </div>
@@ -1141,8 +1046,8 @@ function PackagingPage() {
                         <span className="font-mono font-medium text-emerald-600">181 / 184 Clean</span>
                       </div>
                       <div className="h-2 w-full rounded-full overflow-hidden flex bg-muted/60">
-                        <div style={{ width: "98.4%" }} className="bg-emerald-500 h-full" title="Passed: 181" />
-                        <div style={{ width: "1.6%" }} className="bg-red-500 h-full" title="Failed: 3" />
+                        <div style={{ width: "0%" }} className="bg-emerald-500 h-full" title="Passed: 181" />
+                        <div style={{ width: "0%" }} className="bg-red-500 h-full" title="Failed: 3" />
                       </div>
                     </div>
 
@@ -1153,7 +1058,7 @@ function PackagingPage() {
                           <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
                           <span className="text-[11px] text-muted-foreground">Passed</span>
                         </div>
-                        <strong className="font-mono text-xs text-emerald-600 font-bold">181</strong>
+                        <strong className="font-mono text-xs text-emerald-600 font-bold">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-background border border-border/50 flex justify-between items-center">
                         <div className="flex items-center gap-1.5">
@@ -1221,7 +1126,7 @@ function PackagingPage() {
                         <strong className="font-mono text-xs font-bold text-emerald-600">82% (Optimal)</strong>
                       </div>
                       <div className="w-full bg-muted/60 h-2 rounded-full overflow-hidden">
-                        <div className="bg-gradient-to-r from-emerald-500 to-teal-400 h-2 rounded-full transition-all duration-500" style={{ width: "82%" }} />
+                        <div className="bg-gradient-to-r from-emerald-500 to-teal-400 h-2 rounded-full transition-all duration-500" style={{ width: "0%" }} />
                       </div>
                     </div>
 
@@ -1229,19 +1134,19 @@ function PackagingPage() {
                     <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border/70 text-xs">
                       <div className="p-2 rounded-lg bg-background border border-border/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Total Packages</span>
-                        <strong className="font-mono text-xs font-semibold text-foreground">106 Units</strong>
+                        <strong className="font-mono text-xs font-semibold text-foreground">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-background border border-border/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Pallets Used</span>
-                        <strong className="font-mono text-xs font-semibold text-foreground">12 Pallets</strong>
+                        <strong className="font-mono text-xs font-semibold text-foreground">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-background border border-border/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Total Weight</span>
-                        <strong className="font-mono text-xs font-semibold text-foreground">11,250 Kg</strong>
+                        <strong className="font-mono text-xs font-semibold text-foreground">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-background border border-border/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Avg Pallet Load</span>
-                        <strong className="font-mono text-xs font-semibold text-foreground">937.5 Kg</strong>
+                        <strong className="font-mono text-xs font-semibold text-foreground">—</strong>
                       </div>
                     </div>
                   </div>
@@ -1256,7 +1161,7 @@ function PackagingPage() {
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/80">
                       <div className="flex items-center gap-2">
                         <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold ring-1 ring-blue-500/20">
-                          10
+                          —
                         </span>
                         <div>
                           <h3 className="font-semibold text-xs tracking-wider text-foreground uppercase">
@@ -1325,7 +1230,7 @@ function PackagingPage() {
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/80">
                       <div className="flex items-center gap-2">
                         <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold ring-1 ring-blue-500/20">
-                          11
+                          —
                         </span>
                         <div>
                           <h3 className="font-semibold text-xs tracking-wider text-foreground uppercase">
@@ -1348,22 +1253,22 @@ function PackagingPage() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
                       <div className="p-2.5 rounded-lg border border-border/70 bg-background/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Material Cost</span>
-                        <div className="text-sm font-bold text-foreground font-mono">₹ 4,80,000</div>
+                        <div className="text-sm font-bold text-foreground font-mono">—</div>
                         <span className="text-[9px] text-emerald-600 font-medium">↓ 5% budget</span>
                       </div>
                       <div className="p-2.5 rounded-lg border border-border/70 bg-background/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Labor Cost</span>
-                        <div className="text-sm font-bold text-foreground font-mono">₹ 1,45,000</div>
+                        <div className="text-sm font-bold text-foreground font-mono">—</div>
                         <span className="text-[9px] text-amber-600 font-medium">↑ 3% overtime</span>
                       </div>
                       <div className="p-2.5 rounded-lg border border-border/70 bg-background/50">
                         <span className="text-[10px] text-muted-foreground block font-medium">Other Ops</span>
-                        <div className="text-sm font-bold text-foreground font-mono">₹ 1,87,500</div>
+                        <div className="text-sm font-bold text-foreground font-mono">—</div>
                         <span className="text-[9px] text-emerald-600 font-medium">↓ 2% savings</span>
                       </div>
                       <div className="p-2.5 rounded-lg border border-blue-500/20 bg-blue-500/5">
                         <span className="text-[10px] text-muted-foreground block font-medium">Total Incurred</span>
-                        <div className="text-sm font-bold text-primary font-mono">₹ 8,12,500</div>
+                        <div className="text-sm font-bold text-primary font-mono">—</div>
                         <span className="text-[9px] text-emerald-600 font-medium">↓ 4% net save</span>
                       </div>
                     </div>
@@ -1372,8 +1277,8 @@ function PackagingPage() {
                     <div className="flex items-center justify-between gap-4 pt-1">
                       <div className="p-3 rounded-lg border border-border/70 bg-muted/20 text-center shrink-0">
                         <span className="text-[10px] text-muted-foreground block font-medium">Cost / Unit</span>
-                        <strong className="text-base font-bold font-mono text-emerald-600">₹ 32.50</strong>
-                        <span className="text-[9px] text-muted-foreground block mt-0.5">Target: ₹ 35</span>
+                        <strong className="text-base font-bold font-mono text-emerald-600">—</strong>
+                        <span className="text-[9px] text-muted-foreground block mt-0.5">Target: —</span>
                       </div>
                       <div className="h-24 flex-1">
                         <ResponsiveContainer width="100%" height="100%">
@@ -1402,7 +1307,7 @@ function PackagingPage() {
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/80">
                   <div className="flex items-center gap-2">
                     <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold ring-1 ring-blue-500/20">
-                      12
+                      —
                     </span>
                     <div>
                       <h3 className="font-semibold text-xs tracking-wider text-foreground uppercase">
@@ -1527,7 +1432,7 @@ function PackagingPage() {
             </div>
             <div>
               <Label className="text-xs">Target Output Quantity</Label>
-              <Input defaultValue="250" className="h-8 text-xs font-mono" />
+              <Input className="h-8 text-xs font-mono" />
             </div>
           </div>
           <DialogFooter>
@@ -1557,7 +1462,7 @@ function PackagingPage() {
             </div>
             <div>
               <Label className="text-xs">Issue Quantity</Label>
-              <Input defaultValue="50" className="h-8 text-xs font-mono" />
+              <Input className="h-8 text-xs font-mono" />
             </div>
           </div>
           <DialogFooter>
@@ -1579,11 +1484,11 @@ function PackagingPage() {
           <div className="space-y-3 py-2 text-xs">
             <div>
               <Label className="text-xs">Units Completed in Batch</Label>
-              <Input defaultValue="25" className="h-8 text-xs font-mono" />
+              <Input className="h-8 text-xs font-mono" />
             </div>
             <div>
               <Label className="text-xs">Operator In-charge</Label>
-              <Input defaultValue="Naveen Swamy" className="h-8 text-xs" />
+              <Input className="h-8 text-xs" />
             </div>
           </div>
           <DialogFooter>
@@ -1613,7 +1518,7 @@ function PackagingPage() {
             </div>
             <div>
               <Label className="text-xs">Number of Labels</Label>
-              <Input defaultValue="50" className="h-8 text-xs font-mono" />
+              <Input className="h-8 text-xs font-mono" />
             </div>
           </div>
           <DialogFooter>
@@ -1709,7 +1614,7 @@ function PackagingPage() {
             </div>
             <div>
               <Label className="text-xs">Amount (₹)</Label>
-              <Input defaultValue="8500" className="h-8 text-xs font-mono" />
+              <Input className="h-8 text-xs font-mono" />
             </div>
           </div>
           <DialogFooter>
@@ -1731,9 +1636,9 @@ function PackagingPage() {
           <div className="space-y-2 text-xs py-2">
             <div className="p-3 rounded border bg-blue-50/20 space-y-1">
               <div className="flex justify-between"><span>Output Rate:</span><strong className="font-mono text-emerald-600">32 Units/Hour</strong></div>
-              <div className="flex justify-between"><span>First-Time Pass:</span><strong className="font-mono text-blue-600">98.4%</strong></div>
+              <div className="flex justify-between"><span>First-Time Pass:</span><strong className="font-mono text-blue-600">—</strong></div>
               <div className="flex justify-between"><span>Cost Variance:</span><strong className="font-mono text-emerald-600">-₹ 37,500 (Savings)</strong></div>
-              <div className="flex justify-between"><span>Eco-Recyclability:</span><strong className="font-mono text-teal-600">94.0%</strong></div>
+              <div className="flex justify-between"><span>Eco-Recyclability:</span><strong className="font-mono text-teal-600">—</strong></div>
             </div>
           </div>
           <DialogFooter>

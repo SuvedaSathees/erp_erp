@@ -56,19 +56,19 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function StatutoryBodiesPage() {
-  const [bodyName, setBodyName] = useState("Bureau of Indian Standards (BIS)");
-  const [bodyCode, setBodyCode] = useState("BIS");
+  const [bodyName, setBodyName] = useState("");
+  const [bodyCode, setBodyCode] = useState("");
   const [bodyType, setBodyType] = useState("Statutory National Standards Body");
-  const [enablingAct, setEnablingAct] = useState("Bureau of Indian Standards Act, 2016");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Consumer Affairs, Food and Public Distribution");
-  const [functionalDomain, setFunctionalDomain] = useState("Standards & Certification");
+  const [enablingAct, setEnablingAct] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [functionalDomain, setFunctionalDomain] = useState("");
   const [website, setWebsite] = useState("https://www.bis.gov.in");
   const [sourceUrl, setSourceUrl] = useState("https://www.indiacode.nic.in");
-  const [headquarters, setHeadquarters] = useState("Manak Bhawan, 9 Bahadur Shah Zafar Marg, New Delhi");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [headquarters, setHeadquarters] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [powersSummary, setPowersSummary] = useState(
-    "Standardization, conformity assessment, product certification marks (ISI), laboratory testing, and technical regulations for EVSE hardware (IS 17017 series).",
+    "",
   );
 
   const handleCopyDraft = () => {

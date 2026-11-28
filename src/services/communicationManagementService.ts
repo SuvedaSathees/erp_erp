@@ -594,63 +594,7 @@ export interface CommunicationReportDef {
   status: string;
 }
 
-export const MOCK_COMMUNICATION_REPORTS: CommunicationReportDef[] = [
-  {
-    id: "rep-1",
-    code: "REP-COMM-001",
-    name: "Enterprise Communication Master Register",
-    category: "Master Register",
-    description: "Full audit trail of all emails, chats, video meetings, and announcements across enterprise units.",
-    frequency: "Daily",
-    format: "PDF, XLSX",
-    lastGenerated: "Today, 06:00 AM",
-    status: "Ready",
-  },
-  {
-    id: "rep-2",
-    code: "REP-COMM-002",
-    name: "Customer Quotation SLA Adherence Report",
-    category: "Performance",
-    description: "Detailed compliance tracking against 4-hour sales email acknowledgement and delivery SLA.",
-    frequency: "Weekly",
-    format: "PDF, XLSX",
-    lastGenerated: "Yesterday, 05:30 PM",
-    status: "Ready",
-  },
-  {
-    id: "rep-3",
-    code: "REP-COMM-003",
-    name: "Video Meeting Attendance & Action Item Log",
-    category: "Governance",
-    description: "Summary of enterprise video meetings, attendee participation rates, and open action item tracking.",
-    frequency: "Weekly",
-    format: "XLSX",
-    lastGenerated: "20-Sep-2026",
-    status: "Ready",
-  },
-  {
-    id: "rep-4",
-    code: "REP-COMM-004",
-    name: "Multi-Channel Broadcast Delivery & Bounce Audit",
-    category: "Technical",
-    description: "Technical delivery audit across Email (SMTP), SMS gateway, In-App push, and WhatsApp Business API.",
-    frequency: "Real-time",
-    format: "CSV, XLSX",
-    lastGenerated: "Today, 09:15 AM",
-    status: "Ready",
-  },
-  {
-    id: "rep-5",
-    code: "REP-COMM-005",
-    name: "Executive Mandatory Announcement Compliance Ledger",
-    category: "Compliance",
-    description: "Controlled signoff status and acknowledgement compliance by plant, business unit, and grade.",
-    frequency: "Monthly",
-    format: "PDF",
-    lastGenerated: "18-Sep-2026",
-    status: "Ready",
-  },
-];
+export const MOCK_COMMUNICATION_REPORTS: CommunicationReportDef[] = [];
 
 // Aliases for Communication Submodules
 export const INITIAL_EMAIL_RECORD = PRIMARY_EMAIL_RECORD;

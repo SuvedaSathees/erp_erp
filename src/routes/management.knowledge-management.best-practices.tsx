@@ -130,12 +130,7 @@ function BestPracticesManagementPage() {
   const [showAddTagInput, setShowAddTagInput] = useState(false);
 
   // Related Documents State
-  const [relatedDocs, setRelatedDocs] = useState([
-    { name: "Docking Alignment SOP", type: "SOP", version: "v1.2", linkedOn: "10-Aug-2026" },
-    { name: "Sensor Calibration Guide", type: "Work Instruction", version: "v1.0", linkedOn: "12-Aug-2026" },
-    { name: "Test Report - Docking Trial", type: "Report", version: "v2.0", linkedOn: "15-Aug-2026" },
-    { name: "EVSE Design Drawing", type: "Drawing", version: "v3.1", linkedOn: "18-Aug-2026" },
-  ]);
+  const [relatedDocs, setRelatedDocs] = useState([] as Array<{ name: string; type: string; version: string; linkedOn: string }>);
 
   // Master register search & filter
   const [searchQuery, setSearchQuery] = useState("");
@@ -1096,17 +1091,17 @@ function BestPracticesManagementPage() {
                 <div className="grid grid-cols-3 gap-2">
                   <div className="bg-emerald-50 border border-emerald-100 rounded-lg p-2 text-center">
                     <FolderKanban className="h-4 w-4 text-emerald-600 mx-auto" />
-                    <div className="text-xs font-bold text-slate-900 mt-1">12</div>
+                    <div className="text-xs font-bold text-slate-900 mt-1">—</div>
                     <div className="text-[10px] text-slate-500">Projects Implemented</div>
                   </div>
                   <div className="bg-purple-50 border border-purple-100 rounded-lg p-2 text-center">
                     <Users className="h-4 w-4 text-purple-600 mx-auto" />
-                    <div className="text-xs font-bold text-slate-900 mt-1">420</div>
+                    <div className="text-xs font-bold text-slate-900 mt-1">—</div>
                     <div className="text-[10px] text-slate-500">Total Reuse Count</div>
                   </div>
                   <div className="bg-cyan-50 border border-cyan-100 rounded-lg p-2 text-center">
                     <BarChart3 className="h-4 w-4 text-cyan-600 mx-auto" />
-                    <div className="text-xs font-bold text-slate-900 mt-1">96%</div>
+                    <div className="text-xs font-bold text-slate-900 mt-1">—</div>
                     <div className="text-[10px] text-slate-500">Success Rate</div>
                   </div>
                 </div>
@@ -1121,19 +1116,19 @@ function BestPracticesManagementPage() {
                   </div>
                   <div className="space-y-1.5 text-xs">
                     <div className="flex items-center justify-between py-1 px-2 bg-slate-50 rounded border border-slate-100">
-                      <span className="font-mono text-slate-500 text-[11px]">PRJ-2026-008</span>
+                      <span className="font-mono text-slate-500 text-[11px]">—</span>
                       <span className="text-slate-800 font-medium">Chennai Airport EV Station</span>
-                      <span className="text-slate-400 text-[11px]">20-Aug-2026</span>
+                      <span className="text-slate-400 text-[11px]">—</span>
                     </div>
                     <div className="flex items-center justify-between py-1 px-2 bg-slate-50 rounded border border-slate-100">
-                      <span className="font-mono text-slate-500 text-[11px]">PRJ-2026-011</span>
+                      <span className="font-mono text-slate-500 text-[11px]">—</span>
                       <span className="text-slate-800 font-medium">Bengaluru Fleet Depot</span>
-                      <span className="text-slate-400 text-[11px]">12-Aug-2026</span>
+                      <span className="text-slate-400 text-[11px]">—</span>
                     </div>
                     <div className="flex items-center justify-between py-1 px-2 bg-slate-50 rounded border border-slate-100">
-                      <span className="font-mono text-slate-500 text-[11px]">PRJ-2026-013</span>
+                      <span className="font-mono text-slate-500 text-[11px]">—</span>
                       <span className="text-slate-800 font-medium">Hyderabad Commercial Hub</span>
-                      <span className="text-slate-400 text-[11px]">05-Aug-2026</span>
+                      <span className="text-slate-400 text-[11px]">—</span>
                     </div>
                   </div>
                 </div>
@@ -1161,7 +1156,7 @@ function BestPracticesManagementPage() {
                         <Check className="h-3.5 w-3.5" />
                       </div>
                       <span className="text-[10px] font-semibold text-slate-800 mt-1">Draft</span>
-                      <span className="text-[9px] text-slate-400">01-Aug-2026</span>
+                      <span className="text-[9px] text-slate-400">—</span>
                     </div>
 
                     <div className="flex-1 h-0.5 bg-emerald-200 mx-1 mb-5"></div>
@@ -1172,7 +1167,7 @@ function BestPracticesManagementPage() {
                         <Check className="h-3.5 w-3.5" />
                       </div>
                       <span className="text-[10px] font-semibold text-slate-800 mt-1">Review</span>
-                      <span className="text-[9px] text-slate-400">10-Aug-2026</span>
+                      <span className="text-[9px] text-slate-400">—</span>
                     </div>
 
                     <div className="flex-1 h-0.5 bg-emerald-200 mx-1 mb-5"></div>
@@ -1183,7 +1178,7 @@ function BestPracticesManagementPage() {
                         <Check className="h-3.5 w-3.5" />
                       </div>
                       <span className="text-[10px] font-semibold text-slate-800 mt-1">Approval</span>
-                      <span className="text-[9px] text-slate-400">18-Aug-2026</span>
+                      <span className="text-[9px] text-slate-400">—</span>
                     </div>
 
                     <div className="flex-1 h-0.5 bg-blue-200 mx-1 mb-5"></div>
@@ -1194,7 +1189,7 @@ function BestPracticesManagementPage() {
                         <Check className="h-3.5 w-3.5" />
                       </div>
                       <span className="text-[10px] font-bold text-blue-700 mt-1">Published</span>
-                      <span className="text-[9px] text-blue-500 font-medium">01-Aug-2026</span>
+                      <span className="text-[9px] text-blue-500 font-medium">—</span>
                     </div>
 
                     <div className="flex-1 h-0.5 bg-slate-200 mx-1 mb-5"></div>
@@ -1205,7 +1200,7 @@ function BestPracticesManagementPage() {
                         <Clock className="h-3.5 w-3.5" />
                       </div>
                       <span className="text-[10px] font-semibold text-slate-600 mt-1">Next Review</span>
-                      <span className="text-[9px] text-slate-400">01-Aug-2027</span>
+                      <span className="text-[9px] text-slate-400">—</span>
                     </div>
                   </div>
                 </div>

@@ -243,7 +243,7 @@ function ComplianceReportsPage() {
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
   const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
   const [shareEmail, setShareEmail] = useState("");
-  const [scheduleFreq, setScheduleFreq] = useState("Weekly");
+  const [scheduleFreq, setScheduleFreq] = useState("");
 
   const selectedReport =
     COMPLIANCE_REPORTS_CATALOG.find((r) => r.id === selectedReportId) ??
@@ -329,7 +329,7 @@ function ComplianceReportsPage() {
             <CardContent className="p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Compliance Index</p>
-                <h3 className="text-2xl font-bold text-foreground mt-0.5">95.4%</h3>
+                <h3 className="text-2xl font-bold text-foreground mt-0.5">—</h3>
                 <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1 mt-0.5">
                   <CheckCircle2 className="h-3 w-3" /> Fully audit-compliant
                 </span>
@@ -344,7 +344,7 @@ function ComplianceReportsPage() {
             <CardContent className="p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Statutory Filings</p>
-                <h3 className="text-2xl font-bold text-foreground mt-0.5">100%</h3>
+                <h3 className="text-2xl font-bold text-foreground mt-0.5">—</h3>
                 <span className="text-[11px] font-semibold text-primary flex items-center gap-1 mt-0.5">
                   Zero overdue returns
                 </span>
@@ -359,7 +359,7 @@ function ComplianceReportsPage() {
             <CardContent className="p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Active Licenses</p>
-                <h3 className="text-2xl font-bold text-foreground mt-0.5">28 / 28</h3>
+                <h3 className="text-2xl font-bold text-foreground mt-0.5">—</h3>
                 <span className="text-[11px] font-semibold text-muted-foreground mt-0.5 block">
                   2 renewals due in 60d
                 </span>
@@ -374,7 +374,7 @@ function ComplianceReportsPage() {
             <CardContent className="p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">CAPA Resolution</p>
-                <h3 className="text-2xl font-bold text-foreground mt-0.5">85.7%</h3>
+                <h3 className="text-2xl font-bold text-foreground mt-0.5">—</h3>
                 <span className="text-[11px] font-semibold text-teal-600 mt-0.5 block">
                   12 of 14 closed
                 </span>
@@ -649,16 +649,7 @@ function ComplianceReportsPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60">
-                    {[
-                      { name: "Regulatory Compliance", focus: "Central & State Acts, MAICW Controls", count: 56, score: 98.4, status: "Compliant", link: "/management/risk-management/regulatory-compliance" },
-                      { name: "Internal Compliance", focus: "Company Policies, Code of Conduct, SOPs", count: 42, score: 95.0, status: "Compliant", link: "/management/risk-management/internal-compliance" },
-                      { name: "Licenses & Permits", focus: "Factory License, PCB, Fire NOC, Weights", count: 28, score: 100, status: "Compliant", link: "/management/risk-management/licenses" },
-                      { name: "Certifications", focus: "Product Certifications (CE, UL, BIS, RoHS)", count: 24, score: 96.5, status: "Compliant", link: "/management/risk-management/certifications" },
-                      { name: "ISO Compliance", focus: "ISO 9001, 14001, 45001, 27001 Clauses", count: 68, score: 97.2, status: "Compliant", link: "/management/risk-management/iso-compliance" },
-                      { name: "Legal Register", focus: "Statutory Gazette Updates, Penalty Matrix", count: 34, score: 94.0, status: "In Review", link: "/management/risk-management/legal-register" },
-                      { name: "Audit Compliance", focus: "Internal Audits, NCRs, CAPA Verification", count: 35, score: 96.0, status: "Compliant", link: "/management/risk-management/audit-compliance" },
-                      { name: "Statutory Filings", focus: "Form 22, PCB Form IV, ROC Returns", count: 42, score: 97.5, status: "Compliant", link: "/management/risk-management/compliance-reporting" },
-                    ].map((row) => (
+                    {([] as Array<{ name: string; focus: string; count: number; score: number; status: string; link: string }>).map((row) => (
                       <tr key={row.name} className="hover:bg-muted/30">
                         <td className="py-2.5 font-semibold text-foreground">{row.name}</td>
                         <td className="py-2.5 text-muted-foreground">{row.focus}</td>

@@ -308,7 +308,7 @@ function CustomerFeedbackPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Promoter Probability</span>
-                  <span className="font-bold text-primary font-mono">92%</span>
+                  <span className="font-bold text-primary font-mono">—</span>
                 </div>
               </div>
             </div>
@@ -333,7 +333,7 @@ function CustomerFeedbackPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">94%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -378,7 +378,6 @@ function CustomerFeedbackPage() {
                 <div className="p-3.5 bg-muted/15 rounded-lg border border-border space-y-1">
                   <span className="text-muted-foreground block text-[11px]">Product Reliability & Quality</span>
                   <div className="text-lg font-bold font-mono text-foreground">4.9 / 5.0 ★</div>
-                  <span className="text-[10px] text-emerald-600">+0.3 vs industry median</span>
                 </div>
                 <div className="p-3.5 bg-muted/15 rounded-lg border border-border space-y-1">
                   <span className="text-muted-foreground block text-[11px]">Technical Support Responsiveness</span>
@@ -409,7 +408,7 @@ function CustomerFeedbackPage() {
                   "{formState.feedbackText}"
                 </p>
                 <div className="flex items-center gap-4 text-[11px] text-muted-foreground pt-1">
-                  <span>AI Sentiment Confidence: <strong className="text-foreground font-mono">98.2%</strong></span>
+                  <span>AI Sentiment Confidence: <strong className="text-foreground font-mono">—</strong></span>
                   <span>Tone: <strong className="text-emerald-600">Enthusiastic Promoter</strong></span>
                 </div>
               </div>
@@ -454,15 +453,15 @@ function CustomerFeedbackPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-lg space-y-1">
                   <span className="text-[11px] text-emerald-700 font-semibold block">Promoters (NPS 9-10)</span>
-                  <span className="text-xl font-bold font-mono text-emerald-700">76%</span>
+                  <span className="text-xl font-bold font-mono text-emerald-700">—</span>
                 </div>
                 <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg space-y-1">
                   <span className="text-[11px] text-blue-700 font-semibold block">Passives (NPS 7-8)</span>
-                  <span className="text-xl font-bold font-mono text-blue-700">19%</span>
+                  <span className="text-xl font-bold font-mono text-blue-700">—</span>
                 </div>
                 <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg space-y-1">
                   <span className="text-[11px] text-rose-700 font-semibold block">Detractors (NPS 0-6)</span>
-                  <span className="text-xl font-bold font-mono text-rose-700">5%</span>
+                  <span className="text-xl font-bold font-mono text-rose-700">—</span>
                 </div>
               </div>
             </div>

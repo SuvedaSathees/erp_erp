@@ -57,18 +57,18 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function StandardsCertificationBodiesPage() {
-  const [orgName, setOrgName] = useState("National Accreditation Board for Testing and Calibration Laboratories (NABL)");
-  const [orgCode, setOrgCode] = useState("NABL");
-  const [orgType, setOrgType] = useState("Accreditation Body / Autonomous Constituent Board of QCI");
-  const [sector, setSector] = useState("Conformity Assessment, Testing & Calibration Accreditation");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Commerce and Industry");
-  const [parentDept, setParentDept] = useState("Quality Council of India (QCI) / DPIIT");
-  const [headquarters, setHeadquarters] = useState("NABL House, Plot No. 45, Sector 44, Gurugram, Haryana");
+  const [orgName, setOrgName] = useState("");
+  const [orgCode, setOrgCode] = useState("");
+  const [orgType, setOrgType] = useState("");
+  const [sector, setSector] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
+  const [headquarters, setHeadquarters] = useState("");
   const [website, setWebsite] = useState("https://nabl-india.org");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [technicalScope, setTechnicalScope] = useState(
-    "Accreditation of EV testing laboratories, electrical test benches, environmental test chambers, and battery reliability testing according to ISO/IEC 17025.",
+    "",
   );
 
   const handleCopyDraft = () => {

@@ -197,15 +197,15 @@ export const IqcInspectionSummaryCard: React.FC<IqcInspectionSummaryCardProps> =
             <div className="grid grid-cols-3 gap-3">
               <div className="bg-muted/30 p-2.5 rounded-lg border border-border text-center">
                 <span className="text-[10px] text-muted-foreground block">30-Day Lots</span>
-                <span className="text-base font-bold text-foreground font-mono">14 Lots</span>
+                <span className="text-base font-bold text-foreground font-mono">—</span>
               </div>
               <div className="bg-muted/30 p-2.5 rounded-lg border border-border text-center">
                 <span className="text-[10px] text-muted-foreground block">Average Pass Rate</span>
-                <span className="text-base font-bold text-emerald-600 font-mono">94.8%</span>
+                <span className="text-base font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div className="bg-muted/30 p-2.5 rounded-lg border border-border text-center">
                 <span className="text-[10px] text-muted-foreground block">Rejection Rate</span>
-                <span className="text-base font-bold text-rose-600 font-mono">5.2%</span>
+                <span className="text-base font-bold text-rose-600 font-mono">—</span>
               </div>
             </div>
 
@@ -216,13 +216,7 @@ export const IqcInspectionSummaryCard: React.FC<IqcInspectionSummaryCardProps> =
                 <span>Target ≥ 90 / 100</span>
               </div>
               <div className="space-y-2">
-                {[
-                  { lot: "LOT-09-014 (Current)", score: record.qualityScore, status: record.overallResult },
-                  { lot: "LOT-09-008", score: 98, status: "Pass" },
-                  { lot: "LOT-08-031", score: 96, status: "Pass" },
-                  { lot: "LOT-08-024", score: 82, status: "Fail" },
-                  { lot: "LOT-08-019", score: 100, status: "Pass" },
-                ].map((item, idx) => (
+                {([] as Array<{ lot: string; score: any; status: any }>).map((item, idx) => (
                   <div key={idx} className="space-y-1">
                     <div className="flex justify-between text-[10px]">
                       <span className="font-mono text-foreground font-medium">{item.lot}</span>

@@ -192,16 +192,16 @@ function InternalCompliancePage() {
 
   const [newAudit, setNewAudit] = useState({
     scope: "Procurement & Delegation of Authority",
-    auditor: "Internal Audit Team",
-    date: "10-Jun-2026",
-    sampleSize: "50 Transactions",
+    auditor: "",
+    date: "",
+    sampleSize: "",
   });
 
   const [newAction, setNewAction] = useState({
     id: `A-00${activeRecord.openActions.length + 1}`,
     description: "",
     owner: activeRecord.controlOwner,
-    dueDate: "30-Apr-2026",
+    dueDate: "",
     status: "Open" as InternalOpenActionItem["status"],
   });
 
@@ -209,8 +209,8 @@ function InternalCompliancePage() {
     reason: "",
     risk: "Medium",
     compensatingControl: "",
-    approver: "Chief Financial Officer",
-    expiryDate: "30-Jun-2026",
+    approver: "",
+    expiryDate: "",
   });
 
   // Selected report object
@@ -521,11 +521,11 @@ function InternalCompliancePage() {
                 <FileText className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 12%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">32</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Total Requirements
               </div>
@@ -539,11 +539,11 @@ function InternalCompliancePage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-red-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 200%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">3</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Non-Compliant
               </div>
@@ -557,11 +557,11 @@ function InternalCompliancePage() {
                 <Clock className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-amber-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 67%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">5</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Due in 30 Days
               </div>
@@ -575,11 +575,11 @@ function InternalCompliancePage() {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 33%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">24</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Compliant
               </div>
@@ -593,11 +593,11 @@ function InternalCompliancePage() {
                 <FileCheck className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
-                <TrendingDown className="h-3 w-3" /> 25%
+                <TrendingDown className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">6</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Open Actions
               </div>
@@ -611,11 +611,11 @@ function InternalCompliancePage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 8%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">92%</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Compliance Readiness
               </div>
@@ -1211,7 +1211,7 @@ function InternalCompliancePage() {
                     <div className="absolute left-6 right-6 top-4.5 h-0.5 bg-muted -translate-y-1/2 z-0" />
                     <div
                       className="absolute left-6 top-4.5 h-0.5 bg-emerald-500 -translate-y-1/2 z-0 transition-all"
-                      style={{ width: "60%" }}
+                      style={{ width: "0%" }}
                     />
 
                     {["Define", "Implement", "Monitor", "Audit", "Close"].map((step, idx) => {

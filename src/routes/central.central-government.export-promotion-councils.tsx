@@ -63,101 +63,40 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_EPCS = [
-  {
-    id: "EPC-2026-0001",
-    name: "Engineering Export Promotion Council (EEPC India)",
-    acronym: "EEPC India",
-    sector: "Engineering & Capital Goods",
-    ministry: "Ministry of Commerce and Industry",
-    dept: "Department of Commerce",
-    rcmcAuthority: true,
-    membershipStatus: "Active Member",
-    membershipNo: "EEPC/MEM/2024/78219",
-    rcmcExpiry: "2027-03-31",
-    website: "https://www.eepcindia.org",
-    headquarters: "Vandhna Building, Tolstoy Marg, New Delhi",
-    coverage: "EV Charging Infrastructure, Electrical Equipment, Robotic Systems",
-  },
-  {
-    id: "EPC-2026-0002",
-    name: "Electronics and Computer Software EPC (ESC India)",
-    acronym: "ESC India",
-    sector: "Electronics, IoT & Software",
-    ministry: "Ministry of Commerce and Industry",
-    dept: "Department of Commerce",
-    rcmcAuthority: true,
-    membershipStatus: "Active Member",
-    membershipNo: "ESC/IND/EV/90214",
-    rcmcExpiry: "2026-12-31",
-    website: "https://www.escindia.in",
-    headquarters: "ESC House, Okhla Industrial Area, New Delhi",
-    coverage: "Power Electronics, Embedded Wireless Chargers, IoT Telematics",
-  },
-  {
-    id: "EPC-2026-0003",
-    name: "Federation of Indian Export Organisations (FIEO)",
-    acronym: "FIEO",
-    sector: "Apex Multi-Sector Trade Facilitation",
-    ministry: "Ministry of Commerce and Industry",
-    dept: "Department of Commerce",
-    rcmcAuthority: true,
-    membershipStatus: "Associate Member",
-    membershipNo: "FIEO/CORP/34120",
-    rcmcExpiry: "2028-06-30",
-    website: "https://www.fieo.org",
-    headquarters: "Niryat Bhawan, Rao Tula Ram Marg, New Delhi",
-    coverage: "Export Licences, Duty Drawback, Trade Delegations, Free Trade Agreements",
-  },
-  {
-    id: "EPC-2026-0004",
-    name: "Telecom Equipment & Services EPC (TEPC)",
-    acronym: "TEPC",
-    sector: "Telecom & Wireless Systems",
-    ministry: "Ministry of Communications / Commerce",
-    dept: "Department of Telecommunications",
-    rcmcAuthority: true,
-    membershipStatus: "Registered Exporter",
-    membershipNo: "TEPC/WPT/11029",
-    rcmcExpiry: "2027-09-30",
-    website: "https://www.telecomepc.in",
-    headquarters: "Khursheed Lal Bhawan, Janpath, New Delhi",
-    coverage: "Wireless Power Transfer RF compliance, 5G/V2G Connected EV Chargers",
-  },
-];
+const SAMPLE_EPCS: Array<{ id: string; name: string; acronym: string; sector: string; ministry: string; dept: string; rcmcAuthority: boolean; membershipStatus: string; membershipNo: string; rcmcExpiry: string; website: string; headquarters: string; coverage: string }> = [];
 
 export function ExportPromotionCouncilsPage() {
-  const [selectedEpc, setSelectedEpc] = useState(SAMPLE_EPCS[0]);
+  const [selectedEpc, setSelectedEpc] = useState<(typeof SAMPLE_EPCS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Master Form State
-  const [councilId, setCouncilId] = useState("EPC-2026-0001");
+  const [councilId, setCouncilId] = useState("");
   const [recordStatus, setRecordStatus] = useState("Active");
-  const [councilName, setCouncilName] = useState(SAMPLE_EPCS[0].name);
-  const [acronym, setAcronym] = useState(SAMPLE_EPCS[0].acronym);
+  const [councilName, setCouncilName] = useState("");
+  const [acronym, setAcronym] = useState("");
   const [orgType, setOrgType] = useState("Export Promotion Council");
-  const [primarySector, setPrimarySector] = useState(SAMPLE_EPCS[0].sector);
-  const [govtRelationship, setGovtRelationship] = useState("Autonomous / Ministry Sponsored");
-  const [legalEntityType, setLegalEntityType] = useState("Section 8 / Non-Profit Company under Companies Act");
-  const [parentMinistry, setParentMinistry] = useState(SAMPLE_EPCS[0].ministry);
-  const [adminDept, setAdminDept] = useState(SAMPLE_EPCS[0].dept);
-  const [headquarters, setHeadquarters] = useState(SAMPLE_EPCS[0].headquarters);
-  const [website, setWebsite] = useState(SAMPLE_EPCS[0].website);
-  const [relationshipOwner, setRelationshipOwner] = useState("Head of International Business & Regulatory Affairs");
-  const [rcmcNumber, setRcmcNumber] = useState(SAMPLE_EPCS[0].membershipNo);
-  const [rcmcExpiry, setRcmcExpiry] = useState(SAMPLE_EPCS[0].rcmcExpiry);
-  const [targetMarkets, setTargetMarkets] = useState("European Union, GCC / Middle East, ASEAN, North America, UK");
-  const [productScope, setProductScope] = useState("Commercial & Fleet EV Charging Stations, Wireless EV Power Receivers, Ultra-Fast DC Chargers");
+  const [primarySector, setPrimarySector] = useState("");
+  const [govtRelationship, setGovtRelationship] = useState("");
+  const [legalEntityType, setLegalEntityType] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [adminDept, setAdminDept] = useState("");
+  const [headquarters, setHeadquarters] = useState("");
+  const [website, setWebsite] = useState("");
+  const [relationshipOwner, setRelationshipOwner] = useState("");
+  const [rcmcNumber, setRcmcNumber] = useState("");
+  const [rcmcExpiry, setRcmcExpiry] = useState("");
+  const [targetMarkets, setTargetMarkets] = useState("");
+  const [productScope, setProductScope] = useState("");
 
   // Checklist state
   const [checklist, setChecklist] = useState({
-    dgftVerified: true,
-    rcmcActive: true,
-    iecLinked: true,
-    maiSchemeEnrolled: true,
+    dgftVerified: false,
+    rcmcActive: false,
+    iecLinked: false,
+    maiSchemeEnrolled: false,
     tradeFairApproved: false,
-    rodtepMapped: true,
-    gstLutFiled: true,
+    rodtepMapped: false,
+    gstLutFiled: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -275,7 +214,7 @@ export function ExportPromotionCouncilsPage() {
               <span>Registered EPCs</span>
               <Building2 className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">37</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">4 Enrolled for Magnertia</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -283,7 +222,7 @@ export function ExportPromotionCouncilsPage() {
               <span>Active RCMC Certificates</span>
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">4 Active</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">DGFT e-RCMC Validated</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -299,7 +238,7 @@ export function ExportPromotionCouncilsPage() {
               <span>Incentives & MAI Grants</span>
               <Award className="h-4 w-4 text-amber-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹2.85 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">RoDTEP & MAI Support Tracked</div>
           </div>
         </div>
@@ -647,7 +586,7 @@ export function ExportPromotionCouncilsPage() {
                     onClick={() => handleSelectEpc(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedEpc.id === item.id && "bg-primary/5 font-semibold"
+                      selectedEpc?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

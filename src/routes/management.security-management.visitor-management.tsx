@@ -122,7 +122,7 @@ function VisitorManagementPage() {
   const [checkInStep, setCheckInStep] = useState<number>(1);
   const [selectedIdType, setSelectedIdType] = useState<string>("Aadhaar Card");
   const [walkinName, setWalkinName] = useState("");
-  const [walkinOrg, setWalkinOrg] = useState("AlphaCorp Tech");
+  const [walkinOrg, setWalkinOrg] = useState("");
   const [walkinPurpose, setWalkinPurpose] = useState("Customer Visit");
   const [walkinHost, setWalkinHost] = useState("");
   const [walkinFacility, setWalkinFacility] = useState("Access Room - Factory Tour");
@@ -247,50 +247,42 @@ function VisitorManagementPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Visitors Today</span>
-            <div className="text-xl font-bold text-slate-900 mt-1">27</div>
-            <span className="text-[10px] text-emerald-600 font-semibold mt-0.5">↑ 12% vs prev day</span>
+            <div className="text-xl font-bold text-slate-900 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Expected</span>
-            <div className="text-xl font-bold text-slate-900 mt-1">31</div>
-            <span className="text-[10px] text-emerald-600 font-semibold mt-0.5">↑ 8% vs prev day</span>
+            <div className="text-xl font-bold text-slate-900 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Checked-In</span>
-            <div className="text-xl font-bold text-emerald-600 mt-1">19</div>
-            <span className="text-[10px] text-emerald-600 font-semibold mt-0.5">↑ 18%</span>
+            <div className="text-xl font-bold text-emerald-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Checked-Out</span>
-            <div className="text-xl font-bold text-slate-700 mt-1">11</div>
-            <span className="text-[10px] text-slate-500 font-semibold mt-0.5">↑ 5%</span>
+            <div className="text-xl font-bold text-slate-700 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Currently On-Site</span>
-            <div className="text-xl font-bold text-blue-600 mt-1">8</div>
-            <span className="text-[10px] text-blue-600 font-semibold mt-0.5">↓ 20%</span>
+            <div className="text-xl font-bold text-blue-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Pending Approvals</span>
-            <div className="text-xl font-bold text-amber-600 mt-1">6</div>
-            <span className="text-[10px] text-amber-600 font-semibold mt-0.5">↓ 25%</span>
+            <div className="text-xl font-bold text-amber-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Overdue Visitors</span>
-            <div className="text-xl font-bold text-rose-600 mt-1">2</div>
-            <span className="text-[10px] text-rose-600 font-semibold mt-0.5">↑ 100%</span>
+            <div className="text-xl font-bold text-rose-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Contractors On-Site</span>
-            <div className="text-xl font-bold text-purple-600 mt-1">18</div>
-            <span className="text-[10px] text-purple-600 font-semibold mt-0.5">↑ 6%</span>
+            <div className="text-xl font-bold text-purple-600 mt-1">—</div>
           </div>
         </div>
 
@@ -364,7 +356,7 @@ function VisitorManagementPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute text-center">
-                      <div className="text-xs font-bold text-slate-900">27</div>
+                      <div className="text-xs font-bold text-slate-900">—</div>
                       <div className="text-[9px] text-slate-500">Today</div>
                     </div>
                   </div>
@@ -421,18 +413,18 @@ function VisitorManagementPage() {
                 <div className="grid grid-cols-2 gap-3 items-center">
                   <div className="text-center p-2 rounded-lg bg-slate-50 border border-slate-100">
                     <div className="text-xs text-slate-500 font-medium">Active Badges</div>
-                    <div className="text-lg font-bold text-slate-900 mt-0.5">486</div>
+                    <div className="text-lg font-bold text-slate-900 mt-0.5">—</div>
                     <div className="text-[10px] text-emerald-600 font-semibold">98.5% Return Rate</div>
                   </div>
                   <div className="text-center p-2 rounded-lg bg-emerald-50/60 border border-emerald-100">
                     <div className="text-xs text-emerald-800 font-medium">Visitor Compliance</div>
-                    <div className="text-lg font-bold text-emerald-700 mt-0.5">97.6%</div>
+                    <div className="text-lg font-bold text-emerald-700 mt-0.5">—</div>
                     <div className="text-[10px] text-emerald-700 font-semibold">NDA + Briefing OK</div>
                   </div>
                 </div>
                 <div className="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
-                  <span>Overstay Rate: <strong className="text-slate-900">1.2%</strong></span>
-                  <span>Escort Adherence: <strong className="text-emerald-700">92.1%</strong></span>
+                  <span>Overstay Rate: <strong className="text-slate-900">—</strong></span>
+                  <span>Escort Adherence: <strong className="text-emerald-700">—</strong></span>
                 </div>
               </div>
             </div>

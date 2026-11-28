@@ -674,13 +674,7 @@ function DecisionSupportPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60">
-                {[
-                  { metric: "Charging Stations", exp: "50", act: "38", var: "-12" },
-                  { metric: "Monthly Sessions", exp: "45,000", act: "48,200", var: "+7.1%" },
-                  { metric: "Annual Revenue", exp: "₹28.5 Cr", act: "₹29.1 Cr", var: "+2.1%" },
-                  { metric: "Payback Period", exp: "3 Years", act: "2.6 Years", var: "+13%" },
-                  { metric: "ROI", exp: "2.4x", act: "2.5x", var: "+4.1%" },
-                ].map((row, idx) => (
+                {([] as Array<{ metric: string; exp: string; act: string; var: string }>).map((row, idx) => (
                   <tr key={idx} className="hover:bg-muted/30">
                     <td className="py-2 text-[11px] font-semibold text-foreground">{row.metric}</td>
                     <td className="py-2 text-[10px] text-muted-foreground">{row.exp}</td>

@@ -125,11 +125,7 @@ function CybersecurityPage() {
                 <Server className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">1,284</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 6%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -139,11 +135,7 @@ function CybersecurityPage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">47</div>
-            <div className="mt-1 flex items-center text-[10px] text-amber-600 font-semibold">
-              <span>↑ 18%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -153,11 +145,7 @@ function CybersecurityPage() {
                 <ShieldAlert className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">5</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↓ 50%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -167,11 +155,7 @@ function CybersecurityPage() {
                 <Radio className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">12</div>
-            <div className="mt-1 flex items-center text-[10px] text-purple-600 font-semibold">
-              <span>↑ 25%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -181,11 +165,7 @@ function CybersecurityPage() {
                 <FileCheck2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">94.6%</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 3%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -195,11 +175,7 @@ function CybersecurityPage() {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">98.2%</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 2%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
         </div>
 
@@ -386,7 +362,7 @@ function CybersecurityPage() {
                 </ResponsiveContainer>
               </div>
               <div className="absolute top-[65px] text-center">
-                <span className="font-display text-lg font-bold text-foreground">1,284</span>
+                <span className="font-display text-lg font-bold text-foreground">—</span>
                 <p className="text-[10px] text-muted-foreground font-semibold">Total Assets</p>
               </div>
             </div>
@@ -428,7 +404,7 @@ function CybersecurityPage() {
                 </ResponsiveContainer>
               </div>
               <div className="absolute top-[60px] text-center">
-                <span className="font-display text-lg font-bold text-foreground">47</span>
+                <span className="font-display text-lg font-bold text-foreground">—</span>
                 <p className="text-[10px] text-muted-foreground font-semibold">Open</p>
               </div>
             </div>
@@ -467,7 +443,7 @@ function CybersecurityPage() {
                 </ResponsiveContainer>
               </div>
               <div className="absolute top-[60px] text-center">
-                <span className="font-display text-lg font-bold text-foreground">12</span>
+                <span className="font-display text-lg font-bold text-foreground">—</span>
                 <p className="text-[10px] text-muted-foreground font-semibold">Incidents</p>
               </div>
             </div>
@@ -646,55 +622,55 @@ function CybersecurityPage() {
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">Access Control</span>
-                  <span className="font-bold text-foreground">96%</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-blue-500 rounded-full" style={{ width: "96%" }} />
+                  <div className="h-full bg-blue-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">Endpoint Security</span>
-                  <span className="font-bold text-foreground">92%</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: "92%" }} />
+                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">Network Security</span>
-                  <span className="font-bold text-foreground">94%</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-purple-500 rounded-full" style={{ width: "94%" }} />
+                  <div className="h-full bg-purple-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">Cloud Security</span>
-                  <span className="font-bold text-foreground">90%</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-sky-500 rounded-full" style={{ width: "90%" }} />
+                  <div className="h-full bg-sky-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">Data Protection</span>
-                  <span className="font-bold text-foreground">93%</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-amber-500 rounded-full" style={{ width: "93%" }} />
+                  <div className="h-full bg-amber-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">Incident Response</span>
-                  <span className="font-bold text-foreground">88%</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-rose-500 rounded-full" style={{ width: "88%" }} />
+                  <div className="h-full bg-rose-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
             </div>
@@ -709,7 +685,7 @@ function CybersecurityPage() {
             <div className="flex items-center justify-center py-3">
               <div className="relative flex items-center justify-center h-28 w-28 rounded-full border-8 border-emerald-500/20 border-t-emerald-500">
                 <div className="text-center">
-                  <span className="font-display text-xl font-bold text-foreground">94.6%</span>
+                  <span className="font-display text-xl font-bold text-foreground">—</span>
                   <p className="text-[10px] font-semibold text-emerald-600">Compliant</p>
                 </div>
               </div>
@@ -718,15 +694,15 @@ function CybersecurityPage() {
             <div className="space-y-1.5 text-xs pt-2 border-t border-border">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Total Patches</span>
-                <span className="font-bold text-foreground">248</span>
+                <span className="font-bold text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Installed</span>
-                <span className="font-bold text-emerald-600">235</span>
+                <span className="font-bold text-emerald-600">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Pending</span>
-                <span className="font-bold text-amber-600">10</span>
+                <span className="font-bold text-amber-600">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Failed</span>
@@ -744,7 +720,7 @@ function CybersecurityPage() {
             <div className="flex items-center justify-center py-3">
               <div className="relative flex items-center justify-center h-28 w-28 rounded-full border-8 border-emerald-500/20 border-t-emerald-500">
                 <div className="text-center">
-                  <span className="font-display text-xl font-bold text-foreground">96.4%</span>
+                  <span className="font-display text-xl font-bold text-foreground">—</span>
                   <p className="text-[10px] font-semibold text-emerald-600">Completed</p>
                 </div>
               </div>
@@ -753,15 +729,15 @@ function CybersecurityPage() {
             <div className="space-y-1.5 text-xs pt-2 border-t border-border">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Total Users</span>
-                <span className="font-bold text-foreground">486</span>
+                <span className="font-bold text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Completed</span>
-                <span className="font-bold text-emerald-600">469</span>
+                <span className="font-bold text-emerald-600">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">In Progress</span>
-                <span className="font-bold text-amber-600">12</span>
+                <span className="font-bold text-amber-600">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Not Started</span>

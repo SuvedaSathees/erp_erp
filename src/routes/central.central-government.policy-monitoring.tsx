@@ -63,91 +63,48 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_POLICIES = [
-  {
-    id: "POL-2026-0001",
-    refNo: "MOP/EVSE-GUIDELINES/2026",
-    title: "Revised Charging Infrastructure for Electric Vehicles — Guidelines & Standards 2026",
-    type: "National Policy Guidelines",
-    ministry: "Ministry of Power (MoP) / Bureau of Energy Efficiency (BEE)",
-    category: "EV & Clean Mobility Infrastructure",
-    pubDate: "2026-01-15",
-    effectiveDate: "2026-04-01",
-    status: "Action Plan Active",
-    priority: "High",
-    impact: "High (Mandates Single-Window Power Connections & Time-of-Day Tariffs)",
-    website: "https://powermin.gov.in",
-  },
-  {
-    id: "POL-2026-0002",
-    refNo: "MHI/PM-EDRIVE/POLICY/2026",
-    title: "PM Electric Drive Revolution in Innovative Vehicle Enhancement (PM E-DRIVE)",
-    type: "Central Sector Incentive Scheme",
-    ministry: "Ministry of Heavy Industries (MHI)",
-    category: "Manufacturing & Fast Charging Subsidies",
-    pubDate: "2026-03-28",
-    effectiveDate: "2026-04-01",
-    status: "Fully Complied & Enrolled",
-    priority: "High",
-    impact: "High (₹2,000 Cr Public Fast Charging Capex Subsidies)",
-    website: "https://heavyindustries.gov.in",
-  },
-  {
-    id: "POL-2026-0003",
-    refNo: "BEE/ENERGY-EFFICIENCY/EV/41",
-    title: "Bureau of Energy Efficiency Star Rating for Commercial EVSE & Wireless Transmitters",
-    type: "Regulatory Energy Standard",
-    ministry: "Ministry of Power / BEE",
-    category: "Energy Efficiency & Standards",
-    pubDate: "2026-05-10",
-    effectiveDate: "2027-01-01",
-    status: "Under Technical Analysis",
-    priority: "Medium",
-    impact: "Medium (5-Star Rating Lab Certification Required by 2027)",
-    website: "https://beeindia.gov.in",
-  },
-];
+const SAMPLE_POLICIES: Array<{ id: string; refNo: string; title: string; type: string; ministry: string; category: string; pubDate: string; effectiveDate: string; status: string; priority: string; impact: string; website: string }> = [];
 
 export function PolicyMonitoringPage() {
-  const [selectedPolicy, setSelectedPolicy] = useState(SAMPLE_POLICIES[0]);
+  const [selectedPolicy, setSelectedPolicy] = useState<(typeof SAMPLE_POLICIES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [policyId, setPolicyId] = useState("POL-2026-0001");
+  const [policyId, setPolicyId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [policyType, setPolicyType] = useState("National Policy Guidelines");
-  const [jurisdiction, setJurisdiction] = useState("Central Government");
+  const [jurisdiction, setJurisdiction] = useState("");
   const [category, setCategory] = useState("EV & Clean Mobility Infrastructure");
-  const [policyTitle, setPolicyTitle] = useState(SAMPLE_POLICIES[0].title);
-  const [issuingAuthority, setIssuingAuthority] = useState(SAMPLE_POLICIES[0].ministry);
-  const [refNumber, setRefNumber] = useState(SAMPLE_POLICIES[0].refNo);
-  const [pubDate, setPubDate] = useState(SAMPLE_POLICIES[0].pubDate);
-  const [effectiveDate, setEffectiveDate] = useState(SAMPLE_POLICIES[0].effectiveDate);
+  const [policyTitle, setPolicyTitle] = useState("");
+  const [issuingAuthority, setIssuingAuthority] = useState("");
+  const [refNumber, setRefNumber] = useState("");
+  const [pubDate, setPubDate] = useState("");
+  const [effectiveDate, setEffectiveDate] = useState("");
   const [status, setStatus] = useState("Action Plan Active");
   const [priority, setPriority] = useState("High");
   const [impactLevel, setImpactLevel] = useState("High");
-  const [officialUrl, setOfficialUrl] = useState(SAMPLE_POLICIES[0].website);
+  const [officialUrl, setOfficialUrl] = useState("");
   const [policySummary, setPolicySummary] = useState(
-    "Ministry of Power mandates that state Discoms must provide electrical connections for public and private EV charging stations within 7 days in metro areas and 15 days in municipal areas, with dedicated single-window portals."
+    ""
   );
   const [businessImplications, setBusinessImplications] = useState(
-    "Eliminates Discom delays for Magnertia charging hub energization. Confirms non-commercial tariff rate for EV power supply and guarantees open access for fast-charging depots."
+    ""
   );
   const [actionItems, setActionItems] = useState(
-    "1. Update our single window site application tracker to enforce the statutory 15-day SLA against state Discoms. 2. Verify all upcoming charging hub designs conform to the mandated time-of-day (ToD) metering standards."
+    ""
   );
-  const [internalOwner, setInternalOwner] = useState("Director — Regulatory Affairs & Government Relations");
+  const [internalOwner, setInternalOwner] = useState("");
 
   // Monitoring Checklist
   const [checklist, setChecklist] = useState({
-    gazettePdfArchived: true,
-    officialMinistrySourceVerified: true,
-    technicalArchitectureVetted: true,
-    discomSlaEnforced: true,
-    businessModelAdapted: true,
-    productRoadmapUpdated: true,
-    boardComplianceNoteCirculated: true,
-    periodicReviewScheduled: true,
+    gazettePdfArchived: false,
+    officialMinistrySourceVerified: false,
+    technicalArchitectureVetted: false,
+    discomSlaEnforced: false,
+    businessModelAdapted: false,
+    productRoadmapUpdated: false,
+    boardComplianceNoteCirculated: false,
+    periodicReviewScheduled: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -609,7 +566,7 @@ export function PolicyMonitoringPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedPolicy.id === item.id && "bg-primary/5 font-semibold"
+                      selectedPolicy?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

@@ -442,17 +442,16 @@ Recommendation: ${safeRecord.recommendation}
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">OEE Gains Potential</span>
-                <div className="mt-1 text-xl font-black text-emerald-600">+12.35%</div>
                 <span className="text-[10px] text-muted-foreground">Target 85.00% achievable</span>
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">Projected Cost Savings</span>
-                <div className="mt-1 text-xl font-black text-blue-600">₹ 18.75 Lakhs</div>
+                <div className="mt-1 text-xl font-black text-blue-600">—</div>
                 <span className="text-[10px] text-muted-foreground">Annualized savings</span>
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">FPY Yield Target</span>
-                <div className="mt-1 text-xl font-black text-cyan-600">98.50%</div>
+                <div className="mt-1 text-xl font-black text-cyan-600">—</div>
                 <span className="text-[10px] text-muted-foreground">Current 96.40%</span>
               </div>
               <div className="rounded-lg border border-border p-3">
@@ -487,13 +486,11 @@ Recommendation: ${safeRecord.recommendation}
               <div className="rounded-lg border border-border bg-card p-3 text-center">
                 <span className="font-bold text-muted-foreground">Current OEE</span>
                 <div className="my-1 text-2xl font-black text-blue-600">{safeRecord.oeePercentage}%</div>
-                <span className="text-[10px] text-emerald-600 font-semibold">+4.2% MoM</span>
               </div>
 
               <div className="rounded-lg border border-border bg-card p-3 text-center">
                 <span className="font-bold text-muted-foreground">First Pass Yield</span>
                 <div className="my-1 text-2xl font-black text-emerald-600">{safeRecord.firstPassYield}%</div>
-                <span className="text-[10px] text-emerald-600 font-semibold">+1.8% MoM</span>
               </div>
 
               <div className="rounded-lg border border-border bg-card p-3 text-center">
@@ -512,16 +509,16 @@ Recommendation: ${safeRecord.recommendation}
                     <span>72.65% (World Class Target: 85%)</span>
                   </div>
                   <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
-                    <div className="h-full bg-blue-600" style={{ width: "72.65%" }} />
+                    <div className="h-full bg-blue-600" style={{ width: "0%" }} />
                   </div>
                 </div>
                 <div>
                   <div className="flex justify-between text-[11px] font-semibold">
                     <span>Audit & ESG Compliance</span>
-                    <span>94.50%</span>
+                    <span>—</span>
                   </div>
                   <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-muted">
-                    <div className="h-full bg-emerald-600" style={{ width: "94.5%" }} />
+                    <div className="h-full bg-emerald-600" style={{ width: "0%" }} />
                   </div>
                 </div>
               </div>

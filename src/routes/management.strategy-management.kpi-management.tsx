@@ -263,7 +263,7 @@ function KpiManagementPage() {
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-xl font-extrabold text-foreground">186</span>
+                <span className="text-xl font-extrabold text-foreground">—</span>
                 <span className="text-[10px] text-muted-foreground font-semibold">KPIs</span>
               </div>
             </div>
@@ -291,18 +291,7 @@ function KpiManagementPage() {
             </div>
 
             <div className="space-y-2 pt-1 text-[11px]">
-              {[
-                { name: "Financial", rate: 92 },
-                { name: "Commercial", rate: 78 },
-                { name: "Operational", rate: 73 },
-                { name: "Customer", rate: 68 },
-                { name: "Manufacturing", rate: 62 },
-                { name: "Quality", rate: 58 },
-                { name: "People (HR)", rate: 55 },
-                { name: "Projects", rate: 48 },
-                { name: "Risk & Compliance", rate: 45 },
-                { name: "Sustainability", rate: 40 },
-              ].map((c, idx) => (
+              {([] as Array<{ name: string; rate: number }>).map((c, idx) => (
                 <div key={idx} className="space-y-0.5">
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">{c.name}</span>
@@ -482,28 +471,28 @@ function KpiManagementPage() {
             <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs">
               <div className="p-2.5 rounded-lg border bg-muted/20 space-y-1">
                 <span className="text-[10px] text-muted-foreground block">Revenue (₹ Cr)</span>
-                <div className="text-base font-bold text-foreground">32.4</div>
+                <div className="text-base font-bold text-foreground">—</div>
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-muted-foreground">Target: 50</span>
-                  <span className="font-bold text-blue-600">65%</span>
+                  <span className="text-muted-foreground">Target: —</span>
+                  <span className="font-bold text-blue-600">—</span>
                 </div>
               </div>
 
               <div className="p-2.5 rounded-lg border bg-muted/20 space-y-1">
                 <span className="text-[10px] text-muted-foreground block">Gross Margin (%)</span>
-                <div className="text-base font-bold text-foreground">28%</div>
+                <div className="text-base font-bold text-foreground">—</div>
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-muted-foreground">Target: 32%</span>
-                  <span className="font-bold text-emerald-600">88%</span>
+                  <span className="text-muted-foreground">Target: —</span>
+                  <span className="font-bold text-emerald-600">—</span>
                 </div>
               </div>
 
               <div className="p-2.5 rounded-lg border bg-muted/20 space-y-1">
                 <span className="text-[10px] text-muted-foreground block">EBITDA (₹ Cr)</span>
-                <div className="text-base font-bold text-foreground">6.8</div>
+                <div className="text-base font-bold text-foreground">—</div>
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-muted-foreground">Target: 10</span>
-                  <span className="font-bold text-blue-600">68%</span>
+                  <span className="text-muted-foreground">Target: —</span>
+                  <span className="font-bold text-blue-600">—</span>
                 </div>
               </div>
 
@@ -512,25 +501,25 @@ function KpiManagementPage() {
                 <div className="text-base font-bold text-foreground">14 Mo</div>
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="text-muted-foreground">Target: 18 Mo</span>
-                  <span className="font-bold text-emerald-600">78%</span>
+                  <span className="font-bold text-emerald-600">—</span>
                 </div>
               </div>
 
               <div className="p-2.5 rounded-lg border bg-muted/20 space-y-1">
                 <span className="text-[10px] text-muted-foreground block">Market Share (%)</span>
-                <div className="text-base font-bold text-foreground">8%</div>
+                <div className="text-base font-bold text-foreground">—</div>
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-muted-foreground">Target: 12%</span>
-                  <span className="font-bold text-blue-600">67%</span>
+                  <span className="text-muted-foreground">Target: —</span>
+                  <span className="font-bold text-blue-600">—</span>
                 </div>
               </div>
 
               <div className="p-2.5 rounded-lg border bg-muted/20 space-y-1">
                 <span className="text-[10px] text-muted-foreground block">Customer NPS</span>
-                <div className="text-base font-bold text-foreground">72</div>
+                <div className="text-base font-bold text-foreground">—</div>
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-muted-foreground">Target: 80</span>
-                  <span className="font-bold text-emerald-600">90%</span>
+                  <span className="text-muted-foreground">Target: —</span>
+                  <span className="font-bold text-emerald-600">—</span>
                 </div>
               </div>
             </div>
@@ -554,15 +543,7 @@ function KpiManagementPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {[
-                    { id: 1, name: "Charging Stations", period: "Sep 2026", act: "78", st: "On Target" },
-                    { id: 2, name: "Charging Sessions", period: "Sep 2026", act: "45,000", st: "On Target" },
-                    { id: 3, name: "Revenue (₹ Cr)", period: "Sep 2026", act: "32.4", st: "At Risk" },
-                    { id: 4, name: "OEE (%)", period: "Sep 2026", act: "68%", st: "At Risk" },
-                    { id: 5, name: "Cost Reduction (%)", period: "Sep 2026", act: "8%", st: "On Target" },
-                    { id: 6, name: "Customer NPS", period: "Sep 2026", act: "72", st: "On Target" },
-                    { id: 7, name: "Project Delivery", period: "Sep 2026", act: "72%", st: "Critical" },
-                  ].map((row) => (
+                  {([] as Array<{ id: number; name: string; period: string; act: string; st: string }>).map((row) => (
                     <tr key={row.id}>
                       <td className="py-1.5 px-2 text-muted-foreground">{row.id}</td>
                       <td className="py-1.5 px-2 font-semibold text-foreground">{row.name}</td>
@@ -598,7 +579,7 @@ function KpiManagementPage() {
 
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
               <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-                <span className="font-bold text-emerald-600 dark:text-emerald-400 block text-base">95%</span>
+                <span className="font-bold text-emerald-600 dark:text-emerald-400 block text-base">—</span>
                 <span className="text-[10px] text-muted-foreground">Data Quality</span>
               </div>
               <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20">

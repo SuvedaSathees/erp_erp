@@ -203,14 +203,14 @@ function CorporateGovernancePage() {
                     </div>
                     <div>
                       <span className="text-[11px] text-muted-foreground">Version</span>
-                      <p className="font-medium font-mono text-foreground">1.0</p>
+                      <p className="font-medium font-mono text-foreground">—</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="pt-2 border-t flex items-center justify-between">
                   <div className="text-xs text-muted-foreground font-medium">Composite Score:</div>
-                  <div className="text-xl font-extrabold text-blue-600">92%</div>
+                  <div className="text-xl font-extrabold text-blue-600">—</div>
                 </div>
               </div>
 
@@ -321,16 +321,10 @@ function CorporateGovernancePage() {
               <div className="lg:col-span-5 bg-card border rounded-xl p-4 shadow-2xs">
                 <div className="flex items-center justify-between border-b pb-2 mb-3">
                   <h4 className="font-bold text-sm text-foreground">Committee Overview</h4>
-                  <span className="text-xs text-muted-foreground">6 Active</span>
+                  <span className="text-xs text-muted-foreground">—</span>
                 </div>
                 <div className="space-y-2 text-xs">
-                  {[
-                    { name: "Audit Committee", chair: "R. Meenakshi", members: 5, freq: "Quarterly" },
-                    { name: "Nomination & Remuneration", chair: "S. Ravi", members: 4, freq: "Quarterly" },
-                    { name: "Risk Committee", chair: "K. Prakash", members: 4, freq: "Quarterly" },
-                    { name: "CSR Committee", chair: "P. Nithya", members: 3, freq: "Half-Yearly" },
-                    { name: "ESG Committee", chair: "M. Prakash", members: 4, freq: "Quarterly" },
-                  ].map((c) => (
+                  {([] as Array<{ name: string; chair: string; members: number; freq: string }>).map((c) => (
                     <div key={c.name} className="p-2 rounded-lg border bg-muted/20 flex items-center justify-between">
                       <div>
                         <div className="font-semibold text-foreground">{c.name}</div>
@@ -351,13 +345,7 @@ function CorporateGovernancePage() {
                   <span className="text-xs text-emerald-600 font-bold">85% Rate</span>
                 </div>
                 <div className="space-y-2 text-xs">
-                  {[
-                    { label: "Statutory Filings", done: 3, total: 4 },
-                    { label: "Board Resolutions", done: 12, total: 15 },
-                    { label: "Policy Reviews", done: 6, total: 8 },
-                    { label: "Disclosures", done: 4, total: 5 },
-                    { label: "Secretarial Records", done: 9, total: 10 },
-                  ].map((item) => (
+                  {([] as Array<{ label: string; done: number; total: number }>).map((item) => (
                     <div key={item.label} className="flex justify-between items-center">
                       <span className="text-muted-foreground">{item.label}</span>
                       <span className="font-semibold text-foreground">{item.done}/{item.total}</span>

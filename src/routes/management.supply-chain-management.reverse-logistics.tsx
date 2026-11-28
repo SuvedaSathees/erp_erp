@@ -166,89 +166,11 @@ export const Route = createFileRoute("/management/supply-chain-management/revers
 });
 
 // --- SAMPLE DATA ---
-const RETURN_ITEMS_LIST = [
-  {
-    code: "CTRL-PNL-001",
-    name: "Control Panel",
-    returnQty: 100,
-    receivedQty: 100,
-    acceptedQty: 90,
-    condition: "B",
-    status: "Under Inspection",
-    reason: "Damaged Product",
-    batch: "BAT-2026-0391",
-    serial: "SN-CP-99014",
-    uom: "Nos",
-  },
-  {
-    code: "PWR-MOD-010",
-    name: "Defective Power Converter Sub-Rack 60kW",
-    returnQty: 120,
-    receivedQty: 110,
-    acceptedQty: 95,
-    condition: "C",
-    status: "Under Inspection",
-    reason: "Warranty Claim",
-    batch: "BAT-2026-0418",
-    serial: "SN-PM-88123",
-    uom: "Nos",
-  },
-  {
-    code: "CBL-6MM-RD",
-    name: "Field-Returned Fast DC Charging Cable 7m",
-    returnQty: 1000,
-    receivedQty: 980,
-    acceptedQty: 960,
-    condition: "A",
-    status: "Inspected",
-    reason: "Excess Material",
-    batch: "BAT-2026-0205",
-    serial: "SN-CBL-4019",
-    uom: "Mtr",
-  },
-  {
-    code: "SWITCH-32A",
-    name: "MCB Switch 32A",
-    returnQty: 200,
-    receivedQty: 200,
-    acceptedQty: 200,
-    condition: "A",
-    status: "Inspected",
-    reason: "Wrong Quantity",
-    batch: "BAT-2026-0512",
-    serial: "SN-SW-77310",
-    uom: "Nos",
-  },
-  {
-    code: "FAN-COOL-220",
-    name: "Cooling Fan",
-    returnQty: 60,
-    receivedQty: 60,
-    acceptedQty: 45,
-    condition: "B",
-    status: "Under Inspection",
-    reason: "Defective Product",
-    batch: "BAT-2026-0199",
-    serial: "SN-FN-30211",
-    uom: "Nos",
-  },
-];
+const RETURN_ITEMS_LIST = [] as Array<{ code: string; name: string; returnQty: number; receivedQty: number; acceptedQty: number; condition: string; status: string; reason: string; batch: string; serial: string; uom: string }>;
 
-const REASON_BREAKDOWN_DATA = [
-  { name: "Damaged Product", value: 20, pct: "42%", color: "#ef4444" },
-  { name: "Warranty Claim", value: 12, pct: "25%", color: "#f97316" },
-  { name: "Defective Product", value: 8, pct: "17%", color: "#eab308" },
-  { name: "Wrong Product", value: 5, pct: "10%", color: "#3b82f6" },
-  { name: "Others", value: 3, pct: "6%", color: "#8b5cf6" },
-];
+const REASON_BREAKDOWN_DATA = [] as Array<{ name: string; value: number; pct: string; color: string }>;
 
-const DISPOSITION_DATA = [
-  { name: "Restock", count: 40, pct: "42%", color: "#10b981", value: "₹ 9,80,000" },
-  { name: "Repair", count: 24, pct: "25%", color: "#3b82f6", value: "₹ 4,35,000" },
-  { name: "Refurbish", count: 16, pct: "17%", color: "#8b5cf6", value: "₹ 2,15,000" },
-  { name: "Recycle", count: 10, pct: "10%", color: "#f59e0b", value: "₹ 1,25,000" },
-  { name: "Dispose", count: 6, pct: "6%", color: "#64748b", value: "₹ 90,200" },
-];
+const DISPOSITION_DATA = [] as Array<{ name: string; count: number; pct: string; color: string; value: string }>;
 
 const RECENT_RETURN_ACTIVITY = [
   {
@@ -306,13 +228,13 @@ function ReverseLogisticsPage() {
   const signedInName = viewer?.name || viewer?.email || "";
   // Header State
   const [returnNumber] = useState("RMA-2026-004821");
-  const [returnDate, setReturnDate] = useState("2026-04-26");
+  const [returnDate, setReturnDate] = useState("");
   const [returnType, setReturnType] = useState("Warranty Return");
   const [priority, setPriority] = useState("High");
   const [businessUnit, setBusinessUnit] = useState("Magnertia Manufacturing");
   const [returnSource, setReturnSource] = useState("Industrial Solutions Pvt Ltd");
   const [returnDestination, setReturnDestination] = useState("Chennai Service Center");
-  const [manager, setManager] = useState("Deepak Chawla");
+  const [manager, setManager] = useState("");
   const [status, setStatus] = useState("Under Inspection");
 
   // Modals
@@ -705,8 +627,8 @@ function ReverseLogisticsPage() {
 
                   <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/30 border border-border/80">
                     <span className="text-[10px] text-muted-foreground font-medium block">Expected Closure</span>
-                    <strong className="text-xs font-bold text-foreground block font-mono">02 May 2026</strong>
-                    <span className="text-[9px] text-muted-foreground block mt-0.5">06:00 PM</span>
+                    <strong className="text-xs font-bold text-foreground block font-mono">—</strong>
+                    <span className="text-[9px] text-muted-foreground block mt-0.5">—</span>
                   </div>
 
                   <div className="flex flex-col items-center justify-center">
@@ -730,7 +652,7 @@ function ReverseLogisticsPage() {
                         </PieChart>
                       </ResponsiveContainer>
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <span className="text-[11px] font-extrabold text-foreground">68%</span>
+                        <span className="text-[11px] font-extrabold text-foreground">—</span>
                       </div>
                     </div>
                     <span className="text-[10px] font-medium text-muted-foreground mt-0.5">Recovery Loop</span>
@@ -761,19 +683,19 @@ function ReverseLogisticsPage() {
                     <div className="grid grid-cols-2 gap-2 text-center mb-3">
                       <div className="p-2 rounded-lg bg-muted/40 border border-border/60">
                         <span className="text-[10px] text-muted-foreground block">Total Items</span>
-                        <strong className="text-base font-extrabold text-foreground">48</strong>
+                        <strong className="text-base font-extrabold text-foreground">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/50 dark:border-blue-900/50">
                         <span className="text-[10px] text-muted-foreground block">Return Quantity</span>
-                        <strong className="text-base font-extrabold text-blue-600 dark:text-blue-400">120 Units</strong>
+                        <strong className="text-base font-extrabold text-blue-600 dark:text-blue-400">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/30 border border-border/60">
                         <span className="text-[10px] text-muted-foreground block">Received Quantity</span>
-                        <strong className="text-base font-extrabold text-foreground">118 Units</strong>
+                        <strong className="text-base font-extrabold text-foreground">—</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/50">
                         <span className="text-[10px] text-muted-foreground block">Accepted Quantity</span>
-                        <strong className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">96 Units</strong>
+                        <strong className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">—</strong>
                       </div>
                     </div>
 
@@ -800,7 +722,7 @@ function ReverseLogisticsPage() {
                             </PieChart>
                           </ResponsiveContainer>
                           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                            <span className="text-[11px] font-bold text-foreground">48</span>
+                            <span className="text-[11px] font-bold text-foreground">—</span>
                             <span className="text-[8px] text-muted-foreground">Items</span>
                           </div>
                         </div>
@@ -890,9 +812,9 @@ function ReverseLogisticsPage() {
                         <tr className="font-bold text-foreground bg-muted/20">
                           <td className="py-1.5">Total</td>
                           <td className="py-1.5">-</td>
-                          <td className="py-1.5 text-right font-mono">1,480</td>
-                          <td className="py-1.5 text-right font-mono">1,450</td>
-                          <td className="py-1.5 text-right font-mono text-emerald-600">1,388</td>
+                          <td className="py-1.5 text-right font-mono">—</td>
+                          <td className="py-1.5 text-right font-mono">—</td>
+                          <td className="py-1.5 text-right font-mono text-emerald-600">—</td>
                           <td className="py-1.5 text-center">-</td>
                           <td className="py-1.5 text-right">-</td>
                         </tr>
@@ -933,7 +855,7 @@ function ReverseLogisticsPage() {
                           </PieChart>
                         </ResponsiveContainer>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                          <span className="text-sm font-extrabold text-foreground">96</span>
+                          <span className="text-sm font-extrabold text-foreground">—</span>
                           <span className="text-[9px] text-muted-foreground">Accepted</span>
                         </div>
                       </div>
@@ -972,7 +894,7 @@ function ReverseLogisticsPage() {
                     <div className="p-2.5 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/50 mb-3 text-center">
                       <span className="text-[10px] text-muted-foreground block font-medium">Total Recovery Value</span>
                       <strong className="text-base sm:text-lg font-black text-emerald-700 dark:text-emerald-400 font-mono block">
-                        ₹ 18,45,200
+                        —
                       </strong>
                     </div>
 
@@ -982,23 +904,23 @@ function ReverseLogisticsPage() {
                       </span>
                       <div className="flex justify-between items-center text-muted-foreground">
                         <span>Restock Value</span>
-                        <strong className="font-mono text-foreground font-semibold">₹ 9,80,000</strong>
+                        <strong className="font-mono text-foreground font-semibold">—</strong>
                       </div>
                       <div className="flex justify-between items-center text-muted-foreground">
                         <span>Repair Value</span>
-                        <strong className="font-mono text-foreground font-semibold">₹ 4,35,000</strong>
+                        <strong className="font-mono text-foreground font-semibold">—</strong>
                       </div>
                       <div className="flex justify-between items-center text-muted-foreground">
                         <span>Refurbish Value</span>
-                        <strong className="font-mono text-foreground font-semibold">₹ 2,15,000</strong>
+                        <strong className="font-mono text-foreground font-semibold">—</strong>
                       </div>
                       <div className="flex justify-between items-center text-muted-foreground">
                         <span>Recycle Value</span>
-                        <strong className="font-mono text-foreground font-semibold">₹ 1,25,000</strong>
+                        <strong className="font-mono text-foreground font-semibold">—</strong>
                       </div>
                       <div className="flex justify-between items-center text-muted-foreground">
                         <span>Scrap Value</span>
-                        <strong className="font-mono text-foreground font-semibold">₹ 90,200</strong>
+                        <strong className="font-mono text-foreground font-semibold">—</strong>
                       </div>
                     </div>
                   </div>
@@ -1026,11 +948,11 @@ function ReverseLogisticsPage() {
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Pickup Plan ID</span>
-                      <span className="font-mono font-semibold text-foreground text-[11px]">PUP-2026-004821</span>
+                      <span className="font-mono font-semibold text-foreground text-[11px]">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Pickup Date</span>
-                      <span className="font-mono font-medium text-foreground text-[11px]">24 Apr 2026</span>
+                      <span className="font-mono font-medium text-foreground text-[11px]">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Pickup Status</span>
@@ -1052,15 +974,15 @@ function ReverseLogisticsPage() {
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">In Transit</span>
-                      <span className="font-mono text-[10px] text-muted-foreground">26 Apr 2026 09:10 AM</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Estimated Arrival</span>
-                      <span className="font-mono text-[10px] text-muted-foreground">26 Apr 2026 05:00 PM</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">—</span>
                     </div>
                     <div className="flex justify-between py-0.5">
                       <span className="text-muted-foreground text-[11px]">Actual Arrival</span>
-                      <span className="font-mono text-[10px] text-emerald-600 font-semibold">26 Apr 2026 04:20 PM</span>
+                      <span className="font-mono text-[10px] text-emerald-600 font-semibold">—</span>
                     </div>
                   </div>
                 </div>
@@ -1081,19 +1003,19 @@ function ReverseLogisticsPage() {
                   <div className="grid grid-cols-4 gap-1.5 text-center mb-3">
                     <div className="p-1.5 rounded bg-muted/40 border border-border/50">
                       <span className="text-[9px] text-muted-foreground block">Total Inspected</span>
-                      <strong className="text-xs font-extrabold text-foreground">118</strong>
+                      <strong className="text-xs font-extrabold text-foreground">—</strong>
                     </div>
                     <div className="p-1.5 rounded bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200">
                       <span className="text-[9px] text-muted-foreground block">Accepted</span>
-                      <strong className="text-xs font-extrabold text-emerald-600">96 (81%)</strong>
+                      <strong className="text-xs font-extrabold text-emerald-600">—</strong>
                     </div>
                     <div className="p-1.5 rounded bg-rose-50 dark:bg-rose-950/20 border border-rose-200">
                       <span className="text-[9px] text-muted-foreground block">Rejected</span>
-                      <strong className="text-xs font-extrabold text-rose-600">22 (19%)</strong>
+                      <strong className="text-xs font-extrabold text-rose-600">—</strong>
                     </div>
                     <div className="p-1.5 rounded bg-blue-50 dark:bg-blue-950/20 border border-blue-200">
                       <span className="text-[9px] text-muted-foreground block">Avg Grade</span>
-                      <strong className="text-xs font-extrabold text-blue-600">2.1</strong>
+                      <strong className="text-xs font-extrabold text-blue-600">—</strong>
                     </div>
                   </div>
 
@@ -1105,50 +1027,50 @@ function ReverseLogisticsPage() {
                     <div>
                       <div className="flex justify-between mb-0.5">
                         <span className="text-muted-foreground">A - New / Resalable</span>
-                        <span className="font-semibold text-foreground">40 (42%)</span>
+                        <span className="font-semibold text-foreground">—</span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5">
-                        <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: "42%" }} />
+                        <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                       </div>
                     </div>
 
                     <div>
                       <div className="flex justify-between mb-0.5">
                         <span className="text-muted-foreground">B - Minor Repair</span>
-                        <span className="font-semibold text-foreground">24 (25%)</span>
+                        <span className="font-semibold text-foreground">—</span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5">
-                        <div className="bg-blue-500 h-1.5 rounded-full" style={{ width: "25%" }} />
+                        <div className="bg-blue-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                       </div>
                     </div>
 
                     <div>
                       <div className="flex justify-between mb-0.5">
                         <span className="text-muted-foreground">C - Refurbishment</span>
-                        <span className="font-semibold text-foreground">16 (17%)</span>
+                        <span className="font-semibold text-foreground">—</span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5">
-                        <div className="bg-purple-500 h-1.5 rounded-full" style={{ width: "17%" }} />
+                        <div className="bg-purple-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                       </div>
                     </div>
 
                     <div>
                       <div className="flex justify-between mb-0.5">
                         <span className="text-muted-foreground">D - Parts Recovery</span>
-                        <span className="font-semibold text-foreground">10 (10%)</span>
+                        <span className="font-semibold text-foreground">—</span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5">
-                        <div className="bg-amber-500 h-1.5 rounded-full" style={{ width: "10%" }} />
+                        <div className="bg-amber-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                       </div>
                     </div>
 
                     <div>
                       <div className="flex justify-between mb-0.5">
                         <span className="text-muted-foreground">E - Scrap / Dispose</span>
-                        <span className="font-semibold text-foreground">6 (6%)</span>
+                        <span className="font-semibold text-foreground">—</span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5">
-                        <div className="bg-rose-500 h-1.5 rounded-full" style={{ width: "6%" }} />
+                        <div className="bg-rose-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                       </div>
                     </div>
                   </div>
@@ -1177,27 +1099,27 @@ function ReverseLogisticsPage() {
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Credit Note Number</span>
-                      <span className="font-mono font-bold text-blue-600 text-[11px]">CN-2026-007512</span>
+                      <span className="font-mono font-bold text-blue-600 text-[11px]">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Settlement Date</span>
-                      <span className="font-mono text-foreground text-[11px]">01 May 2026</span>
+                      <span className="font-mono text-foreground text-[11px]">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Total Credit Amount</span>
-                      <span className="font-mono font-semibold text-foreground text-[11px]">₹ 16,30,000</span>
+                      <span className="font-mono font-semibold text-foreground text-[11px]">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Repair Charges</span>
-                      <span className="font-mono text-rose-600 text-[11px]">₹ 45,200</span>
+                      <span className="font-mono text-rose-600 text-[11px]">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground text-[11px]">Other Deductions</span>
-                      <span className="font-mono text-rose-600 text-[11px]">₹ 1,12,200</span>
+                      <span className="font-mono text-rose-600 text-[11px]">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="font-bold text-[11px]">Net Settlement Amount</span>
-                      <strong className="font-mono font-extrabold text-emerald-600 text-xs">₹ 15,63,200</strong>
+                      <strong className="font-mono font-extrabold text-emerald-600 text-xs">—</strong>
                     </div>
                     <div className="flex justify-between py-0.5 items-center">
                       <span className="text-muted-foreground text-[11px]">Settlement Status</span>
@@ -1213,7 +1135,7 @@ function ReverseLogisticsPage() {
                   <div className="flex items-center justify-between border-b border-border/80 pb-2 mb-3">
                     <div className="flex items-center gap-1.5">
                       <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 text-[10px] font-bold">
-                        10
+                        —
                       </span>
                       <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                         Quick Actions
@@ -1322,7 +1244,7 @@ function ReverseLogisticsPage() {
                   <div className="flex items-center justify-between border-b border-border/80 pb-2 mb-3">
                     <div className="flex items-center gap-1.5">
                       <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 text-[10px] font-bold">
-                        11
+                        —
                       </span>
                       <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                         Recent Return Activity
@@ -1368,7 +1290,7 @@ function ReverseLogisticsPage() {
                     <div className="flex items-center justify-between border-b border-border/80 pb-2 mb-3">
                       <div className="flex items-center gap-1.5">
                         <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 text-[10px] font-bold">
-                          12
+                          —
                         </span>
                         <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                           Documents
@@ -1459,7 +1381,7 @@ function ReverseLogisticsPage() {
             </div>
             <div>
               <Label>Return Reason</Label>
-              <Input placeholder="Enter primary return reason" defaultValue="Damaged Product in transit" className="h-8" />
+              <Input placeholder="Enter primary return reason" className="h-8" />
             </div>
           </div>
           <DialogFooter>
@@ -1488,7 +1410,7 @@ function ReverseLogisticsPage() {
             </div>
             <div>
               <Label>Return Conditions</Label>
-              <Input defaultValue="Return in anti-static protective wrapping" className="h-8" />
+              <Input className="h-8" />
             </div>
           </div>
           <DialogFooter>
@@ -1510,16 +1432,16 @@ function ReverseLogisticsPage() {
           <div className="space-y-3 py-2 text-xs">
             <div>
               <Label>Pickup Location</Label>
-              <Input defaultValue="Plot 42, Electronic City, Bengaluru" className="h-8" />
+              <Input className="h-8" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label>Pickup Date</Label>
-                <Input type="date" defaultValue="2026-04-26" className="h-8" />
+                <Input type="date" className="h-8" />
               </div>
               <div>
                 <Label>Assigned Vehicle</Label>
-                <Input defaultValue="TN-04-AX-8819" className="h-8 font-mono" />
+                <Input className="h-8 font-mono" />
               </div>
             </div>
           </div>
@@ -1547,7 +1469,7 @@ function ReverseLogisticsPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label>Received Quantity</Label>
-                <Input defaultValue="118" className="h-8 font-mono" />
+                <Input className="h-8 font-mono" />
               </div>
               <div>
                 <Label>Outer Condition</Label>
@@ -1588,7 +1510,7 @@ function ReverseLogisticsPage() {
             </div>
             <div>
               <Label>Technical Inspector Notes</Label>
-              <Input defaultValue="Passed insulation resistance; sub-board PWM needs replacement" className="h-8" />
+              <Input className="h-8" />
             </div>
           </div>
           <DialogFooter>
@@ -1619,7 +1541,7 @@ function ReverseLogisticsPage() {
             </div>
             <div>
               <Label>Destination Location</Label>
-              <Input defaultValue="Chennai Service Center Workshop Bay 2" className="h-8" />
+              <Input className="h-8" />
             </div>
           </div>
           <DialogFooter>
@@ -1645,11 +1567,11 @@ function ReverseLogisticsPage() {
             </div>
             <div>
               <Label>Assigned Technician</Label>
-              <Input defaultValue="Suresh Babu (Senior Electrical Tech)" className="h-8" />
+              <Input className="h-8" />
             </div>
             <div>
               <Label>Estimated Repair Cost</Label>
-              <Input defaultValue="₹ 45,200" className="h-8 font-mono" />
+              <Input className="h-8 font-mono" />
             </div>
           </div>
           <DialogFooter>
@@ -1675,7 +1597,7 @@ function ReverseLogisticsPage() {
             </div>
             <div>
               <Label>Net Approved Credit</Label>
-              <Input defaultValue="₹ 15,63,200" readOnly className="h-8 font-mono font-bold text-emerald-600 bg-muted/20" />
+              <Input readOnly className="h-8 font-mono font-bold text-emerald-600 bg-muted/20" />
             </div>
             <div>
               <Label>Customer Ledger Account</Label>
@@ -1699,10 +1621,10 @@ function ReverseLogisticsPage() {
             <DialogDescription>Operational efficiency and recovery metrics.</DialogDescription>
           </DialogHeader>
           <div className="space-y-2 text-xs py-2">
-            <div className="flex justify-between p-2 rounded bg-muted/20"><span>Total Return Value Recovered:</span><strong className="font-mono text-emerald-600">₹ 18,45,200</strong></div>
-            <div className="flex justify-between p-2 rounded bg-muted/20"><span>Net Recovery Rate:</span><strong className="font-mono text-blue-600">92.4%</strong></div>
+            <div className="flex justify-between p-2 rounded bg-muted/20"><span>Total Return Value Recovered:</span><strong className="font-mono text-emerald-600">—</strong></div>
+            <div className="flex justify-between p-2 rounded bg-muted/20"><span>Net Recovery Rate:</span><strong className="font-mono text-blue-600">—</strong></div>
             <div className="flex justify-between p-2 rounded bg-muted/20"><span>Restocking Velocity:</span><strong className="font-mono">42% within 48h</strong></div>
-            <div className="flex justify-between p-2 rounded bg-muted/20"><span>Customer Dispute Rate:</span><strong className="font-mono text-emerald-600">0.2%</strong></div>
+            <div className="flex justify-between p-2 rounded bg-muted/20"><span>Customer Dispute Rate:</span><strong className="font-mono text-emerald-600">—</strong></div>
           </div>
           <DialogFooter>
             <Button size="sm" onClick={() => setShowAnalyticsModal(false)}>Close</Button>

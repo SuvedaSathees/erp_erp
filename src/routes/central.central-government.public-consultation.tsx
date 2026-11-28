@@ -63,83 +63,46 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_CONSULTATIONS = [
-  {
-    id: "CON-2026-0001",
-    refNo: "CEA/GRID/WPT-CONSULT/2026/08",
-    title: "Draft Guidelines for Wireless EV Power Transfer & Grid Harmonic Limits",
-    authority: "Central Electricity Authority (CEA)",
-    ministry: "Ministry of Power",
-    category: "EV / Clean Mobility Technical Standards",
-    impact: "High (Direct Impact on Wireless Hardware Architecture)",
-    deadline: "2026-11-25",
-    status: "Drafting Submission",
-    website: "https://cea.nic.in",
-  },
-  {
-    id: "CON-2026-0002",
-    refNo: "MHI/EVSE-OPEN-PROTOCOL/2026/19",
-    title: "Mandating Open Charging Protocols (OCPP 2.0.1 & OCPI) for Public EVSE",
-    authority: "Ministry of Heavy Industries (MHI)",
-    ministry: "Ministry of Heavy Industries",
-    category: "Software & Interoperability Standards",
-    impact: "Medium (Positive Advantage for Magnertia CMS)",
-    deadline: "2026-12-05",
-    status: "Submitted & Acknowledged",
-    website: "https://heavyindustries.gov.in",
-  },
-  {
-    id: "CON-2026-0003",
-    refNo: "TRAI/CP/M2M-SPECTRUM/2026",
-    title: "Spectrum Allocation for Autonomous Robotic Telematics and V2G Communications",
-    authority: "Telecom Regulatory Authority of India (TRAI)",
-    ministry: "Ministry of Communications",
-    category: "Wireless & Spectrum Allocation",
-    impact: "High (Robotic Charger Cellular/Private 5G Bands)",
-    deadline: "2026-12-20",
-    status: "Under Technical Review",
-    website: "https://trai.gov.in",
-  },
-];
+const SAMPLE_CONSULTATIONS: Array<{ id: string; refNo: string; title: string; authority: string; ministry: string; category: string; impact: string; deadline: string; status: string; website: string }> = [];
 
 export function PublicConsultationPage() {
-  const [selectedCon, setSelectedCon] = useState(SAMPLE_CONSULTATIONS[0]);
+  const [selectedCon, setSelectedCon] = useState<(typeof SAMPLE_CONSULTATIONS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [consultationId, setConsultationId] = useState("CON-2026-0001");
+  const [consultationId, setConsultationId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [govtLevel, setGovtLevel] = useState("Central Government");
-  const [consultationTitle, setConsultationTitle] = useState(SAMPLE_CONSULTATIONS[0].title);
-  const [issuingAuthority, setIssuingAuthority] = useState(SAMPLE_CONSULTATIONS[0].authority);
-  const [ministryDept, setMinistryDept] = useState(SAMPLE_CONSULTATIONS[0].ministry);
-  const [category, setCategory] = useState(SAMPLE_CONSULTATIONS[0].category);
+  const [consultationTitle, setConsultationTitle] = useState("");
+  const [issuingAuthority, setIssuingAuthority] = useState("");
+  const [ministryDept, setMinistryDept] = useState("");
+  const [category, setCategory] = useState("");
   const [consultationType, setConsultationType] = useState("Draft Policy / Technical Guidelines");
-  const [refNumber, setRefNumber] = useState(SAMPLE_CONSULTATIONS[0].refNo);
-  const [officialUrl, setOfficialUrl] = useState(SAMPLE_CONSULTATIONS[0].website);
-  const [affectedProduct, setAffectedProduct] = useState("Autonomous Robotic Wireless EV Charging Systems");
-  const [pubDate, setPubDate] = useState("2026-10-15");
-  const [deadline, setDeadline] = useState(SAMPLE_CONSULTATIONS[0].deadline);
+  const [refNumber, setRefNumber] = useState("");
+  const [officialUrl, setOfficialUrl] = useState("");
+  const [affectedProduct, setAffectedProduct] = useState("");
+  const [pubDate, setPubDate] = useState("");
+  const [deadline, setDeadline] = useState("");
   const [status, setStatus] = useState("Drafting Submission");
   const [priority, setPriority] = useState("High");
-  const [impact, setImpact] = useState("High");
+  const [impact, setImpact] = useState("");
   const [companyPosition, setCompanyPosition] = useState(
     "Magnertia strongly endorses harmonizing wireless power transfer frequencies at 85 kHz (SAE J2954 standard) while recommending flexible power limits up to 50 kW for heavy fleet applications without requiring cumbersome substations."
   );
   const [technicalRationale, setTechnicalRationale] = useState(
-    "Empirical test results from our Namakkal testing bench show 92.4% coil-to-coil efficiency under foreign object detection (FOD) conditions, proving zero thermal risks to municipal infrastructure."
+    ""
   );
 
   // Review & Submission Checklist
   const [checklist, setChecklist] = useState({
-    consultationReadFull: true,
-    crossFunctionalReview: true,
-    rndLabDataAttached: true,
-    legalImpactAssessed: true,
-    formalCoverLetterDrafted: true,
+    consultationReadFull: false,
+    crossFunctionalReview: false,
+    rndLabDataAttached: false,
+    legalImpactAssessed: false,
+    formalCoverLetterDrafted: false,
     signOffByManagement: false,
     portalUploadDone: false,
-    industryBodyEndorsed: true,
+    industryBodyEndorsed: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -258,7 +221,7 @@ export function PublicConsultationPage() {
               <span>Consultations Monitored</span>
               <MessageSquare className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">14 Active</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">CEA, MHI, MeitY, TRAI Notices</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -526,7 +489,7 @@ export function PublicConsultationPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedCon.id === item.id && "bg-primary/5 font-semibold"
+                      selectedCon?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

@@ -120,12 +120,12 @@ function MasterDataManagementPage() {
 
   // Master Form State
   const [masterData, setMasterData] = useState({
-    masterId: "MD-2024-000127",
-    masterCode: "CUST-000245",
-    masterName: "ABC Technologies Pvt. Ltd.",
+    masterId: "",
+    masterCode: "",
+    masterName: "",
     masterType: "CUSTOMER",
     masterCategory: "Customer",
-    description: "Corporate customer for IT hardware and software solutions.",
+    description: "",
     module: "CRM",
     submodule: "Customer Management",
     businessFunction: "Sales & Marketing",
@@ -133,23 +133,14 @@ function MasterDataManagementPage() {
     dataOwner: "",
     dataSteward: "",
     status: "Active",
-    effectiveFrom: "2024-04-01",
+    effectiveFrom: "",
     effectiveTo: "",
     version: "v1.2",
-    tags: ["Corporate", "IT Solutions", "High Value"],
+    tags: [] as string[],
   });
 
   // Dynamic Attributes State
-  const [attributesList, setAttributesList] = useState([
-    { id: "ATT-1", name: "Customer Name", code: "CUST_NAME", type: "Text", mandatory: true, unique: true, status: "Active" },
-    { id: "ATT-2", name: "Legal Entity Name", code: "LEGAL_NAME", type: "Text", mandatory: true, unique: false, status: "Active" },
-    { id: "ATT-3", name: "Customer Type", code: "CUST_TYPE", type: "Dropdown", mandatory: true, unique: false, status: "Active" },
-    { id: "ATT-4", name: "Country Code", code: "COUNTRY", type: "Lookup", mandatory: true, unique: false, status: "Active" },
-    { id: "ATT-5", name: "Billing State", code: "STATE", type: "Lookup", mandatory: false, unique: false, status: "Active" },
-    { id: "ATT-6", name: "Corporate Email", code: "EMAIL", type: "Text", mandatory: false, unique: true, status: "Active" },
-    { id: "ATT-7", name: "Primary Contact Phone", code: "PHONE", type: "Text", mandatory: false, unique: true, status: "Active" },
-    { id: "ATT-8", name: "Tax Identification (GSTIN)", code: "TAX_ID", type: "Text", mandatory: true, unique: true, status: "Active" },
-  ]);
+  const [attributesList, setAttributesList] = useState([] as Array<{ id: string; name: string; code: string; type: string; mandatory: boolean; unique: boolean; status: string }>);
 
   // Dynamic Master Registry Records
   const [masterRegistryList, setMasterRegistryList] = usePersistentState<{ id: string; code: string; name: string; type: string; mod: string; steward: string; ver: string; status: string }[]>("administration-management.master-data-management", "Master Data Management", "masterRegistryList", []);
@@ -537,7 +528,7 @@ function MasterDataManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Created On</span>
-                  <span className="font-mono text-muted-foreground text-[10px]">01 Apr 2024 09:15 AM</span>
+                  <span className="font-mono text-muted-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Created By</span>
@@ -545,7 +536,7 @@ function MasterDataManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Last Updated</span>
-                  <span className="font-mono text-muted-foreground text-[10px]">15 Apr 2024 11:30 AM</span>
+                  <span className="font-mono text-muted-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Updated By</span>
@@ -565,7 +556,7 @@ function MasterDataManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Active References</span>
-                  <span className="font-bold text-primary font-mono">18</span>
+                  <span className="font-bold text-primary font-mono">—</span>
                 </div>
               </div>
             </div>
@@ -590,7 +581,7 @@ function MasterDataManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">95%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -761,7 +752,7 @@ function MasterDataManagementPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">Duplicate Detection Rate</span>
-                  <div className="text-xl font-bold font-mono text-emerald-600">99.8%</div>
+                  <div className="text-xl font-bold font-mono text-emerald-600">—</div>
                   <p className="text-[10px] text-muted-foreground">Automated checksum & fuzzy matching</p>
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
@@ -954,7 +945,7 @@ function MasterDataManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 Apr 2024 11:30 AM</span> by <span className="font-sans font-semibold text-foreground">Neha Kapoor</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Neha Kapoor</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
           </div>
         </div>
       </div>

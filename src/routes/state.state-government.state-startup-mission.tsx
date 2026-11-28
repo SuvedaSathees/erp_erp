@@ -133,13 +133,13 @@ function StateStartupMissionPage() {
   const [dpiitStatus, setDpiitStatus] = useState("Registered — details to verify");
   const [udyamRef, setUdyamRef] = useState("");
   const [businessStage, setBusinessStage] = useState("Product Launch Stage");
-  const [sectorIndustry, setSectorIndustry] = useState("EV / Clean Mobility / Deep Tech");
+  const [sectorIndustry, setSectorIndustry] = useState("");
   const [problemStatement, setProblemStatement] = useState("");
   const [solutionProduct, setSolutionProduct] = useState(
-    "Autonomous robotic wireless EV charging station and EVSE platform"
+    ""
   );
-  const [techReadiness, setTechReadiness] = useState("TRL 7 (Operational prototype validated)");
-  const [iprStatus, setIprStatus] = useState("2 Provisional Patents Filed for WPT magnetic flux steering");
+  const [techReadiness, setTechReadiness] = useState("");
+  const [iprStatus, setIprStatus] = useState("");
 
   // 4. Startup Mission Programmes & Support
   const [selectedSupport, setSelectedSupport] = useState<string[]>([
@@ -154,11 +154,11 @@ function StateStartupMissionPage() {
 
   // 5. Funding Request & Project Plan
   const [grantProposal, setGrantProposal] = useState(
-    "Commercial Pilot and Manufacturing Validation for Automated Robotic Wireless EV Charging Pods"
+    ""
   );
   const [fundingRequested, setFundingRequested] = useState("");
   const [promoterContribution, setPromoterContribution] = useState("");
-  const [projectLocation, setProjectLocation] = useState("Namakkal / Coimbatore, Tamil Nadu");
+  const [projectLocation, setProjectLocation] = useState("");
   const [applicationDate, setApplicationDate] = useState("");
   const [programmeDeadline, setProgrammeDeadline] = useState("");
   const [registrationRef, setRegistrationRef] = useState("");

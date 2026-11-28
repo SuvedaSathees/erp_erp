@@ -126,11 +126,7 @@ function PhysicalSecurityPage() {
                 <Building2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">8</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 14%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs last month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -140,11 +136,7 @@ function PhysicalSecurityPage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">42</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 5%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs last month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -154,11 +146,7 @@ function PhysicalSecurityPage() {
                 <Key className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">486</div>
-            <div className="mt-1 flex items-center text-[10px] text-rose-600 font-semibold truncate">
-              <span>↓ 3%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs last month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -168,9 +156,8 @@ function PhysicalSecurityPage() {
                 <Users className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">27</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 18%</span>
               <span className="ml-1 text-muted-foreground font-normal">verified</span>
             </div>
           </div>
@@ -182,9 +169,8 @@ function PhysicalSecurityPage() {
                 <UserCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">18</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 20%</span>
               <span className="ml-1 text-muted-foreground font-normal">cleared</span>
             </div>
           </div>
@@ -196,9 +182,8 @@ function PhysicalSecurityPage() {
                 <Camera className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">96</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 7%</span>
               <span className="ml-1 text-muted-foreground font-normal">installed</span>
             </div>
           </div>
@@ -210,9 +195,9 @@ function PhysicalSecurityPage() {
                 <Video className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">94</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>97.9%</span>
+              <span>—</span>
               <span className="ml-1 text-muted-foreground font-normal">streaming</span>
             </div>
           </div>
@@ -224,9 +209,8 @@ function PhysicalSecurityPage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">5</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↓ 44%</span>
               <span className="ml-1 text-muted-foreground font-normal">containment</span>
             </div>
           </div>
@@ -377,9 +361,9 @@ function PhysicalSecurityPage() {
               </div>
               <div className="grid grid-cols-5 gap-1.5 items-center text-[10px] text-muted-foreground">
                 <span>Low</span>
-                <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">12</div>
-                <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">10</div>
-                <div className="h-6 rounded bg-emerald-500/15 flex items-center justify-center font-bold">14</div>
+                <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">—</div>
+                <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">—</div>
+                <div className="h-6 rounded bg-emerald-500/15 flex items-center justify-center font-bold">—</div>
                 <div className="h-6 rounded bg-emerald-500/20 flex items-center justify-center font-bold">8</div>
               </div>
             </div>
@@ -406,7 +390,7 @@ function PhysicalSecurityPage() {
             <div className="flex items-center justify-center py-2">
               <div className="relative flex items-center justify-center h-28 w-28 rounded-full border-8 border-emerald-500/20 border-t-emerald-500">
                 <div className="text-center">
-                  <span className="font-display text-xl font-bold text-foreground">96</span>
+                  <span className="font-display text-xl font-bold text-foreground">—</span>
                   <p className="text-[10px] font-semibold text-muted-foreground">Cameras</p>
                 </div>
               </div>

@@ -33,15 +33,15 @@ export function CreateAuditModal({
   onCreated,
 }: CreateAuditModalProps) {
   const [auditNumber, setAuditNumber] = useState(`AUD-2026-${Math.floor(1000 + Math.random() * 9000)}`);
-  const [auditTitle, setAuditTitle] = useState("Internal Quality Management System Surveillance Audit");
+  const [auditTitle, setAuditTitle] = useState("");
   const [auditType, setAuditType] = useState<AuditType>("Internal");
   const [auditCategory, setAuditCategory] = useState<AuditCategory>(
     "Quality Management System (ISO 9001)"
   );
-  const [leadAuditor, setLeadAuditor] = useState("Dr. Anita Desai (Lead Auditor)");
-  const [auditLocation, setAuditLocation] = useState("Plant 1 - Lines 1, 2 & SMT Bay");
-  const [startDate, setStartDate] = useState("10-Sep-2026");
-  const [endDate, setEndDate] = useState("12-Sep-2026");
+  const [leadAuditor, setLeadAuditor] = useState("");
+  const [auditLocation, setAuditLocation] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

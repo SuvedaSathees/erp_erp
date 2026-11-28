@@ -141,12 +141,7 @@ const INITIAL_ACCOUNT: AccountRecord = {
 
 const RECENT_ACTIVITIES: { type: string; title: string; date: string; by: string; icon: any }[] = [];
 
-const CONTRACTS_LIST = [
-  { number: "CT-2024-0001", type: "AMC", start: "01 Jan 2024", end: "31 Dec 2024", value: "₹ 25,00,000", status: "Active" },
-  { number: "CT-2024-0002", type: "Service Agreement", start: "15 Feb 2024", end: "14 Feb 2025", value: "₹ 12,00,000", status: "Active" },
-  { number: "CT-2023-0005", type: "NDA", start: "01 Aug 2023", end: "31 Jul 2026", value: "-", status: "Active" },
-  { number: "CT-2024-0004", type: "SLA", start: "01 Mar 2024", end: "28 Feb 2025", value: "₹ 9,00,000", status: "Active" },
-];
+const CONTRACTS_LIST = [] as Array<{ number: string; type: string; start: string; end: string; value: string; status: string }>;
 
 const KEY_CONTACTS: { name: string; title: string; dept: string; mobile: string; email: string }[] = [];
 
@@ -510,18 +505,18 @@ function AccountManagementPage() {
                           <span className="text-slate-500 dark:text-slate-400 text-[10px] font-medium">Overall Score</span>
                           <div className="flex items-center gap-2">
                             <div className="w-14 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: "82%" }} />
+                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                             </div>
-                            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300 text-[11px] w-7 text-right">82%</span>
+                            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300 text-[11px] w-7 text-right">—</span>
                           </div>
                         </div>
                         <div className="flex items-center justify-between">
                           <span className="text-slate-500 dark:text-slate-400 text-[10px] font-medium">Adoption</span>
                           <div className="flex items-center gap-2">
                             <div className="w-12 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: "80%" }} />
+                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                             </div>
-                            <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-[11px] w-7 text-right">80%</span>
+                            <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-[11px] w-7 text-right">—</span>
                           </div>
                         </div>
 
@@ -529,9 +524,9 @@ function AccountManagementPage() {
                           <span className="text-slate-500 dark:text-slate-400 text-[10px] font-medium">Engagement</span>
                           <div className="flex items-center gap-2">
                             <div className="w-12 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: "85%" }} />
+                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                             </div>
-                            <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-[11px] w-7 text-right">85%</span>
+                            <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-[11px] w-7 text-right">—</span>
                           </div>
                         </div>
 
@@ -539,9 +534,9 @@ function AccountManagementPage() {
                           <span className="text-slate-500 dark:text-slate-400 text-[10px] font-medium">Support</span>
                           <div className="flex items-center gap-2">
                             <div className="w-12 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: "78%" }} />
+                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                             </div>
-                            <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-[11px] w-7 text-right">78%</span>
+                            <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-[11px] w-7 text-right">—</span>
                           </div>
                         </div>
 
@@ -565,28 +560,22 @@ function AccountManagementPage() {
 
                         <div className="bg-slate-50/80 dark:bg-slate-800/50 p-2.5 rounded-lg border border-slate-100 dark:border-slate-800">
                           <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Total Revenue (FY 2023-24)</div>
-                          <div className="text-base font-black text-blue-900 dark:text-blue-400 tracking-tight mt-0.5">₹ 2,48,00,000</div>
+                          <div className="text-base font-black text-blue-900 dark:text-blue-400 tracking-tight mt-0.5">—</div>
                         </div>
 
                         <div className="space-y-2 text-[11px] pt-1">
                           <div className="flex items-start justify-between gap-1">
                             <div>
                               <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">YTD Revenue</div>
-                              <div className="font-bold text-slate-900 dark:text-slate-200 font-mono text-xs">₹ 1,32,50,000</div>
+                              <div className="font-bold text-slate-900 dark:text-slate-200 font-mono text-xs">—</div>
                             </div>
-                            <span className="text-[9px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded font-bold whitespace-nowrap mt-1">
-                              ▲ 18%
-                            </span>
                           </div>
 
                           <div className="flex items-start justify-between gap-1 pt-1 border-t border-slate-100 dark:border-slate-800">
                             <div>
                               <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Potential Revenue</div>
-                              <div className="font-bold text-slate-900 dark:text-slate-200 font-mono text-xs">₹ 76,50,000</div>
+                              <div className="font-bold text-slate-900 dark:text-slate-200 font-mono text-xs">—</div>
                             </div>
-                            <span className="text-[9px] text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded font-bold whitespace-nowrap mt-1">
-                              ▲ 24%
-                            </span>
                           </div>
                         </div>
                       </div>
@@ -618,7 +607,7 @@ function AccountManagementPage() {
 
                       <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] gap-2">
                         <span className="text-slate-500 dark:text-slate-400 text-[10px] font-semibold truncate">Total Pipeline</span>
-                        <span className="text-blue-900 dark:text-blue-400 font-mono font-extrabold text-xs shrink-0">₹ 1,10,00,000</span>
+                        <span className="text-blue-900 dark:text-blue-400 font-mono font-extrabold text-xs shrink-0">—</span>
                       </div>
                     </div>
 
@@ -707,30 +696,30 @@ function AccountManagementPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                       <div className="p-3 bg-slate-50/80 rounded-lg border border-slate-200">
                         <div className="text-[11px] text-slate-500 font-semibold">Total Tickets</div>
-                        <div className="text-xl font-extrabold text-slate-900 mt-1">18</div>
+                        <div className="text-xl font-extrabold text-slate-900 mt-1">—</div>
                       </div>
                       <div className="p-3 bg-amber-50/80 rounded-lg border border-amber-200">
                         <div className="text-[11px] text-amber-700 font-semibold">Open Tickets</div>
-                        <div className="text-xl font-extrabold text-amber-900 mt-1">3</div>
+                        <div className="text-xl font-extrabold text-amber-900 mt-1">—</div>
                       </div>
                       <div className="p-3 bg-emerald-50/80 rounded-lg border border-emerald-200">
                         <div className="text-[11px] text-emerald-700 font-semibold">Closed Tickets</div>
-                        <div className="text-xl font-extrabold text-emerald-900 mt-1">15</div>
+                        <div className="text-xl font-extrabold text-emerald-900 mt-1">—</div>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2 border-t border-slate-100">
                       <div className="text-center p-2 bg-slate-50/50 rounded">
                         <div className="text-[10px] text-slate-500">Avg Response</div>
-                        <div className="font-bold text-slate-800 text-sm mt-0.5">4.6 hrs</div>
+                        <div className="font-bold text-slate-800 text-sm mt-0.5">—</div>
                       </div>
                       <div className="text-center p-2 bg-slate-50/50 rounded">
                         <div className="text-[10px] text-slate-500">Avg Resolution</div>
-                        <div className="font-bold text-slate-800 text-sm mt-0.5">18.3 hrs</div>
+                        <div className="font-bold text-slate-800 text-sm mt-0.5">—</div>
                       </div>
                       <div className="text-center p-2 bg-slate-50/50 rounded">
                         <div className="text-[10px] text-slate-500">CSAT Score</div>
-                        <div className="font-bold text-amber-600 text-sm mt-0.5">4.2 / 5.0</div>
+                        <div className="font-bold text-amber-600 text-sm mt-0.5">—</div>
                       </div>
                     </div>
                   </div>
@@ -827,7 +816,7 @@ function AccountManagementPage() {
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-500">Membership No</span>
-                            <span className="font-mono font-bold text-slate-700">MR-ACME-000125</span>
+                            <span className="font-mono font-bold text-slate-700">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-500">Current Tier</span>
@@ -835,7 +824,7 @@ function AccountManagementPage() {
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-500">Points Balance</span>
-                            <span className="font-bold text-emerald-700">12,450 Points</span>
+                            <span className="font-bold text-emerald-700">—</span>
                           </div>
                         </div>
                       </div>
@@ -861,7 +850,7 @@ function AccountManagementPage() {
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-500">Expansion Potential</span>
-                            <span className="font-mono font-extrabold text-blue-900">₹ 50,00,000</span>
+                            <span className="font-mono font-extrabold text-blue-900">—</span>
                           </div>
                         </div>
                       </div>
@@ -955,7 +944,7 @@ function AccountManagementPage() {
                       <div className="p-2.5 bg-blue-50/60 rounded-lg border border-blue-200 flex justify-between items-center">
                         <div>
                           <div className="text-[10px] text-blue-700 font-semibold">Total Opportunities</div>
-                          <div className="text-lg font-extrabold text-blue-900">8</div>
+                          <div className="text-lg font-extrabold text-blue-900">—</div>
                         </div>
                         <TrendingUp className="h-5 w-5 text-blue-600" />
                       </div>
@@ -971,7 +960,7 @@ function AccountManagementPage() {
                       <div className="p-2.5 bg-emerald-50/60 rounded-lg border border-emerald-200 flex justify-between items-center">
                         <div>
                           <div className="text-[10px] text-emerald-700 font-semibold">Total Revenue (FY 23-24)</div>
-                          <div className="text-base font-extrabold text-emerald-900">₹ 2,48,00,000</div>
+                          <div className="text-base font-extrabold text-emerald-900">—</div>
                         </div>
                         <DollarSign className="h-5 w-5 text-emerald-600" />
                       </div>
@@ -979,7 +968,7 @@ function AccountManagementPage() {
                       <div className="p-2.5 bg-rose-50/60 rounded-lg border border-rose-200 flex justify-between items-center">
                         <div>
                           <div className="text-[10px] text-rose-700 font-semibold">Outstanding Amount</div>
-                          <div className="text-base font-extrabold text-rose-900">₹ 18,75,000</div>
+                          <div className="text-base font-extrabold text-rose-900">—</div>
                         </div>
                         <CreditCard className="h-5 w-5 text-rose-600" />
                       </div>
@@ -1014,7 +1003,7 @@ function AccountManagementPage() {
                               fill="transparent"
                             />
                           </svg>
-                          <span className="absolute text-[9px] font-bold font-mono text-emerald-700">82%</span>
+                          <span className="absolute text-[9px] font-bold font-mono text-emerald-700">—</span>
                         </div>
                       </div>
 

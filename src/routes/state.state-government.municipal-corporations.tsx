@@ -97,12 +97,12 @@ function MunicipalCorporationsPage() {
   const [city, setCity] = useState("");
   const [corporationName, setCorporationName] = useState("");
   const [classification, setClassification] = useState("To be verified");
-  const [jurisdiction, setJurisdiction] = useState("Corporation limits");
+  const [jurisdiction, setJurisdiction] = useState("");
   const [wardZone, setWardZone] = useState("");
   const [corpCode, setCorpCode] = useState("");
   const [parentAuthority, setParentAuthority] = useState("");
   const [website, setWebsite] = useState("");
-  const [businessRelevance, setBusinessRelevance] = useState("EV charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
 
   // 2. Contacts state
   const [contactName, setContactName] = useState("");
@@ -120,7 +120,7 @@ function MunicipalCorporationsPage() {
   ]);
 
   // 4. Project / Representation & Follow-up
-  const [matter, setMatter] = useState("Municipal infrastructure and EV charging site coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"High" | "Urgent" | "Normal" | "Low">("High");
   const [objective, setObjective] = useState("");

@@ -721,62 +721,9 @@ function TenderManagementPage() {
                   </thead>
                   <tbody className="divide-y divide-border/60 text-foreground">
                     <tr>
-                      <td className="py-2.5 px-4 font-semibold text-muted-foreground">Technical Score</td>
-                      <td className="py-2.5 px-4 text-center font-bold border-x border-border text-emerald-600">92%</td>
-                      <td className="py-2.5 px-4 text-center font-bold border-r border-border">89%</td>
-                      <td className="py-2.5 px-4 text-center font-bold text-primary">95%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2.5 px-4 font-semibold text-muted-foreground">Eligibility Result</td>
-                      <td className="py-2.5 px-4 text-center border-x border-border font-bold text-emerald-600">Qualified</td>
-                      <td className="py-2.5 px-4 text-center border-r border-border font-bold text-emerald-600">Qualified</td>
-                      <td className="py-2.5 px-4 text-center font-bold text-emerald-600">Qualified</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2.5 px-4 font-semibold text-muted-foreground">Basic Quoted Bid</td>
-                      <td className="py-2.5 px-4 text-center font-bold border-x border-border">₹ 42,50,000.00</td>
-                      <td className="py-2.5 px-4 text-center font-semibold border-r border-border">₹ 41,80,000.00</td>
-                      <td className="py-2.5 px-4 text-center font-semibold">₹ 44,50,000.00</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2.5 px-4 font-semibold text-muted-foreground">Freight & Logistics</td>
-                      <td className="py-2.5 px-4 text-center border-x border-border">₹ 1,50,000.00</td>
-                      <td className="py-2.5 px-4 text-center border-r border-border">₹ 2,20,000.00</td>
-                      <td className="py-2.5 px-4 text-center">₹ 1,00,000.00</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2.5 px-4 font-semibold text-muted-foreground">Taxes (GST 18%)</td>
-                      <td className="py-2.5 px-4 text-center border-x border-border">₹ 7,92,000.00</td>
-                      <td className="py-2.5 px-4 text-center border-r border-border">₹ 7,92,000.00</td>
-                      <td className="py-2.5 px-4 text-center">₹ 8,20,000.00</td>
-                    </tr>
-                    <tr className="bg-muted/30 font-black text-sm">
-                      <td className="py-3 px-4 text-primary">EVALUATED BID COST</td>
-                      <td className="py-3 px-4 text-center text-emerald-600 dark:text-emerald-400 border-x border-border">
-                        ₹ 51,92,000.00
+                      <td colSpan={4} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
-                      <td className="py-3 px-4 text-center border-r border-border">₹ 51,92,000.00</td>
-                      <td className="py-3 px-4 text-center">₹ 53,70,000.00</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2.5 px-4 font-semibold text-muted-foreground">Delivery Timeline</td>
-                      <td className="py-2.5 px-4 text-center font-bold border-x border-border">21 Days</td>
-                      <td className="py-2.5 px-4 text-center font-bold border-r border-border text-emerald-600">15 Days</td>
-                      <td className="py-2.5 px-4 text-center text-muted-foreground">30 Days</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2.5 px-4 font-semibold text-muted-foreground">Commercial Rank</td>
-                      <td className="py-2.5 px-4 text-center font-black text-emerald-600 border-x border-border">L1</td>
-                      <td className="py-2.5 px-4 text-center font-black text-blue-600 border-r border-border">L1</td>
-                      <td className="py-2.5 px-4 text-center text-muted-foreground">L3</td>
-                    </tr>
-                    <tr className="bg-primary/5 font-extrabold text-sm">
-                      <td className="py-3 px-4 text-foreground">OVERALL EVALUATION RANK</td>
-                      <td className="py-3 px-4 text-center text-primary border-x border-border">
-                        🏆 Rank #1 (Award)
-                      </td>
-                      <td className="py-3 px-4 text-center border-r border-border">Rank #2</td>
-                      <td className="py-3 px-4 text-center">Rank #3</td>
                     </tr>
                   </tbody>
                 </table>
@@ -818,7 +765,7 @@ function TenderManagementPage() {
                     </div>
                     <div className="flex items-center justify-between text-muted-foreground">
                       <span>Evaluated Award Value:</span>
-                      <span className="font-bold text-foreground font-mono">₹ 51,92,000.00</span>
+                      <span className="font-bold text-foreground font-mono">—</span>
                     </div>
                     <div className="flex items-center justify-between text-muted-foreground">
                       <span>QCBS Score:</span>
@@ -956,7 +903,7 @@ function TenderManagementPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Tender Title *</label>
                   <input
                     type="text"
-                    defaultValue="Smart EV Charging Infrastructure Components"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -996,7 +943,7 @@ function TenderManagementPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Bid Submission Deadline *</label>
                   <input
                     type="datetime-local"
-                    defaultValue="2026-05-15T15:00"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer"
                   />
                 </div>
@@ -1051,11 +998,11 @@ function TenderManagementPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Contract Number:</span>
-                    <strong className="font-mono text-primary">CTR-2026-TND-0041</strong>
+                    <strong className="font-mono text-primary">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Total Award Value:</span>
-                    <strong className="text-emerald-700 dark:text-emerald-300 font-black text-sm">₹ 46,20,000.00</strong>
+                    <strong className="text-emerald-700 dark:text-emerald-300 font-black text-sm">—</strong>
                   </div>
                 </div>
 
@@ -1063,7 +1010,7 @@ function TenderManagementPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Contract Start & Commissioning Target</label>
                   <input
                     type="date"
-                    defaultValue="2026-06-01"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>

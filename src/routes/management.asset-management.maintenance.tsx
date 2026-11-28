@@ -378,7 +378,7 @@ function MaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">1,248</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Maintainable Assets</span>
             </div>
           </div>
@@ -392,9 +392,9 @@ function MaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">18</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                1.44% of Total
+                —
               </span>
             </div>
           </div>
@@ -408,9 +408,9 @@ function MaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-amber-600">32</span>
+              <span className="text-2xl font-bold font-mono text-amber-600">—</span>
               <span className="block text-[10px] text-amber-700 dark:text-amber-400 font-medium">
-                2.56% of Total
+                —
               </span>
             </div>
           </div>
@@ -424,9 +424,9 @@ function MaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">24</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
-                1.92% of Total
+                —
               </span>
             </div>
           </div>
@@ -440,7 +440,7 @@ function MaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">7</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
                 Critical Attention
               </span>
@@ -456,7 +456,7 @@ function MaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">91%</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
                 This Month
               </span>
@@ -484,7 +484,7 @@ function MaintenanceFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="200.3" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">1,248</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Total</span>
                   </div>
                 </div>
@@ -492,26 +492,26 @@ function MaintenanceFormPage() {
                 <div className="flex-1 space-y-1 text-[10px]">
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> PM (Prev)</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">682</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Corrective</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">384</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Breakdown</span>
-                    <span className="font-mono font-semibold text-amber-600">96</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Predictive</span>
-                    <span className="font-mono font-semibold text-primary">86</span>
+                    <span className="font-mono font-semibold text-primary">—</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Preventive Ratio: <strong className="text-emerald-600 font-mono">54.6%</strong></span>
-                <span>Breakdowns: <strong className="text-amber-600 font-mono">7.7%</strong></span>
+                <span>Preventive Ratio: <strong className="text-emerald-600 font-mono">—</strong></span>
+                <span>Breakdowns: <strong className="text-amber-600 font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -526,22 +526,22 @@ function MaintenanceFormPage() {
             <CardContent className="p-3 space-y-2">
               <div className="h-24 flex items-end justify-between gap-1 px-1 pt-1 pb-1 border-b border-border/30">
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-emerald-600">865</span>
+                  <span className="text-[8.5px] font-bold font-mono text-emerald-600">—</span>
                   <div className="w-full bg-emerald-500 rounded-t-sm" style={{ height: "60px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Done</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-blue-600">42</span>
+                  <span className="text-[8.5px] font-bold font-mono text-blue-600">—</span>
                   <div className="w-full bg-blue-500 rounded-t-sm" style={{ height: "14px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Open</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-amber-600">24</span>
+                  <span className="text-[8.5px] font-bold font-mono text-amber-600">—</span>
                   <div className="w-full bg-amber-500 rounded-t-sm" style={{ height: "10px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Prog</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[8.5px] font-bold font-mono text-primary">11</span>
+                  <span className="text-[8.5px] font-bold font-mono text-primary">—</span>
                   <div className="w-full bg-blue-500 rounded-t-sm" style={{ height: "7px" }} />
                   <span className="text-[8px] text-muted-foreground font-medium mt-0.5 truncate">Parts</span>
                 </div>
@@ -555,7 +555,7 @@ function MaintenanceFormPage() {
               <div className="grid grid-cols-2 gap-2 pt-1 text-[10px]">
                 <div className="p-1 rounded bg-muted/20 flex justify-between">
                   <span className="text-muted-foreground">Completion</span>
-                  <span className="font-mono font-bold text-emerald-600">91.1%</span>
+                  <span className="font-mono font-bold text-emerald-600">—</span>
                 </div>
                 <div className="p-1 rounded bg-muted/20 flex justify-between">
                   <span className="text-muted-foreground">Active Load</span>
@@ -582,7 +582,7 @@ function MaintenanceFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="225.6" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">₹ 38.5L</span>
+                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">Total Cost</span>
                   </div>
                 </div>
@@ -590,26 +590,26 @@ function MaintenanceFormPage() {
                 <div className="flex-1 space-y-1 text-[10px]">
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Spares</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 15.8L</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Labour</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">₹ 14.2L</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> External</span>
-                    <span className="font-mono font-semibold text-amber-600">₹ 5.3L</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Others</span>
-                    <span className="font-mono font-semibold text-muted-foreground">₹ 3.2L</span>
+                    <span className="font-mono font-semibold text-muted-foreground">—</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Budget Spent: <strong className="font-mono text-emerald-600">76.4%</strong></span>
-                <span>YTD Variance: <strong className="font-mono text-primary">-4.2%</strong></span>
+                <span>Budget Spent: <strong className="font-mono text-emerald-600">—</strong></span>
+                <span>YTD Variance: </span>
               </div>
             </CardContent>
           </Card>
@@ -625,19 +625,19 @@ function MaintenanceFormPage() {
               <div className="space-y-1 text-[10.5px]">
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/40">
                   <span className="text-muted-foreground font-medium">P1 Critical Incidents</span>
-                  <span className="font-mono font-bold text-rose-600">3 Active</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/40">
                   <span className="text-muted-foreground font-medium">Mean Time to Repair</span>
-                  <span className="font-mono font-bold text-amber-600">3.8 hrs</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-blue-50/40 dark:bg-blue-950/10 border border-blue-200/30">
                   <span className="text-muted-foreground font-medium">Technicians Dispatched</span>
-                  <span className="font-mono font-bold text-blue-600">8 / 12</span>
+                  <span className="font-mono font-bold text-blue-600">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/40">
                   <span className="text-muted-foreground font-medium">Critical Spares Ready</span>
-                  <span className="font-mono font-bold text-emerald-600">94.5%</span>
+                  <span className="font-mono font-bold text-emerald-600">—</span>
                 </div>
               </div>
 
@@ -994,21 +994,14 @@ function MaintenanceFormPage() {
                   <line x1="10" y1="50" x2="230" y2="50" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="3 3" />
                   <line x1="10" y1="80" x2="230" y2="80" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="3 3" />
                   <polyline
-                    points="20,25 60,38 100,28 140,46 180,58 220,65"
+                    points=""
                     fill="none"
                     stroke="#2563eb"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {[
-                    { x: 20, y: 25, val: "420" },
-                    { x: 60, y: 38, val: "380" },
-                    { x: 100, y: 28, val: "410" },
-                    { x: 140, y: 46, val: "360" },
-                    { x: 180, y: 58, val: "330" },
-                    { x: 220, y: 65, val: "310" },
-                  ].map((pt, i) => (
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="3" fill="#ffffff" stroke="#2563eb" strokeWidth="2" />
                       <text x={pt.x} y={pt.y - 6} fontSize="7.5" fontWeight="bold" textAnchor="middle" fill="currentColor">
@@ -1037,14 +1030,7 @@ function MaintenanceFormPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-1.5 text-[10px]">
-              {[
-                { name: "Bearing Failure", pct: 28, color: "bg-blue-600" },
-                { name: "Electrical Fault", pct: 22, color: "bg-teal-500" },
-                { name: "Wear & Tear", pct: 18, color: "bg-emerald-500" },
-                { name: "Misalignment", pct: 12, color: "bg-cyan-500" },
-                { name: "Overheating", pct: 10, color: "bg-blue-500" },
-                { name: "Others", pct: 10, color: "bg-slate-500" },
-              ].map((item) => (
+              {([] as Array<{ name: string; pct: number; color: string }>).map((item) => (
                 <div key={item.name} className="space-y-0.5">
                   <div className="flex justify-between items-center text-[10px]">
                     <span className="text-slate-700 dark:text-slate-300 truncate max-w-[120px]">{item.name}</span>
@@ -1071,14 +1057,7 @@ function MaintenanceFormPage() {
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between">
               <div className="h-36 flex items-end justify-between gap-1.5 px-1 pt-2 pb-1 border-b border-border/40">
-                {[
-                  { month: "Apr", mtbf: "540", mttr: "4.8", barH: 70 },
-                  { month: "May", mtbf: "560", mttr: "4.6", barH: 74 },
-                  { month: "Jun", mtbf: "590", mttr: "4.5", barH: 80 },
-                  { month: "Jul", mtbf: "610", mttr: "4.4", barH: 85 },
-                  { month: "Aug", mtbf: "630", mttr: "4.3", barH: 90 },
-                  { month: "Sep", mtbf: "620", mttr: "4.2", barH: 88 },
-                ].map((item) => (
+                {([] as Array<{ month: string; mtbf: string; mttr: string; barH: number }>).map((item) => (
                   <div key={item.month} className="flex-1 flex flex-col items-center gap-1">
                     <span className="text-[8px] font-mono font-bold text-blue-600">{item.mtbf}</span>
                     <div className="w-full bg-blue-500/80 rounded-t-xs" style={{ height: `${item.barH}px` }} />
@@ -1088,8 +1067,8 @@ function MaintenanceFormPage() {
                 ))}
               </div>
               <div className="flex justify-between items-center text-[9.5px] pt-1">
-                <span className="text-muted-foreground">MTBF: 620 h</span>
-                <span className="text-emerald-600 font-bold">MTTR: 4.2 h</span>
+                <span className="text-muted-foreground">MTBF: —</span>
+                <span className="text-emerald-600 font-bold">MTTR: —</span>
               </div>
             </CardContent>
           </Card>
@@ -1114,7 +1093,7 @@ function MaintenanceFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="225.6" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">₹ 38.50 L</span>
+                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">Total</span>
                 </div>
               </div>
@@ -1122,19 +1101,19 @@ function MaintenanceFormPage() {
               <div className="space-y-1 text-[10px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Spare Parts</span>
-                  <span className="font-mono font-bold">41.0%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Labour Cost</span>
-                  <span className="font-mono font-bold">36.9%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> External Service</span>
-                  <span className="font-mono font-bold">13.8%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Others</span>
-                  <span className="font-mono font-bold">8.3%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1219,11 +1198,11 @@ function MaintenanceFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Asset / Equipment *</Label>
-                  <Input defaultValue="CNC Vertical Machining Center" required className="h-8 text-xs" />
+                  <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Equipment ID</Label>
-                  <Input defaultValue="EQ-CNC-00241" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1274,17 +1253,17 @@ function MaintenanceFormPage() {
 
               <div className="space-y-1">
                 <Label className="text-[11px]">Problem Description</Label>
-                <Input defaultValue="Abnormal vibration observed during spindle operation at 8,000 RPM" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Reported By</Label>
-                  <Input defaultValue="Production Supervisor" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Location</Label>
-                  <Input defaultValue="Plant 01 → Machine Shop" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 
@@ -1373,29 +1352,29 @@ function MaintenanceFormPage() {
             >
               <div className="space-y-1">
                 <Label className="text-[11px]">Root Cause</Label>
-                <Input defaultValue="Spindle bearing wear due to extended operating cycles" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
 
               <div className="space-y-1">
                 <Label className="text-[11px]">Corrective Action</Label>
-                <Input defaultValue="Bearing replaced and spindle laser alignment performed" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Parts Cost (₹)</Label>
-                  <Input defaultValue="13700" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Labour Cost (₹)</Label>
-                  <Input defaultValue="2700" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Actual Downtime</Label>
-                  <Input defaultValue="4.5 h" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Functional Test</Label>

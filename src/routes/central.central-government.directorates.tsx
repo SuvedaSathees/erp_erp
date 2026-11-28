@@ -56,18 +56,18 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function DirectoratesPage() {
-  const [directorateName, setDirectorateName] = useState("Directorate General of Hydrocarbons (DGH)");
-  const [code, setCode] = useState("DGH");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Petroleum and Natural Gas");
-  const [parentDept, setParentDept] = useState("Department of Petroleum");
+  const [directorateName, setDirectorateName] = useState("");
+  const [code, setCode] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
   const [category, setCategory] = useState("Technical & Upstream Advisory");
-  const [headquarters, setHeadquarters] = useState("OIDB Bhawan, Sector 73, Noida");
+  const [headquarters, setHeadquarters] = useState("");
   const [website, setWebsite] = useState("https://dghindia.gov.in");
   const [sourceUrl, setSourceUrl] = useState("https://mopng.gov.in");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "Advisory and regulatory oversight of upstream energy, sound management of energy resources, safety, environmental standards, and technical governance.",
+    "",
   );
 
   const handleCopyDraft = () => {

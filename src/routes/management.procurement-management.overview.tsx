@@ -76,14 +76,7 @@ export const Route = createFileRoute("/management/procurement-management/overvie
 });
 
 /* Mock data for Spend & Budget Trend Composed Chart */
-const monthlySpendTrend = [
-  { month: "Nov '25", budget: 1.8, committed: 1.62, actual: 1.48 },
-  { month: "Dec '25", budget: 2.1, committed: 2.05, actual: 1.92 },
-  { month: "Jan '26", budget: 2.4, committed: 2.18, actual: 2.04 },
-  { month: "Feb '26", budget: 2.2, committed: 2.10, actual: 1.88 },
-  { month: "Mar '26", budget: 2.8, committed: 2.72, actual: 2.55 },
-  { month: "Apr '26", budget: 3.2, committed: 2.94, actual: 2.68 },
-];
+const monthlySpendTrend = [] as Array<{ month: string; budget: number; committed: number; actual: number }>;
 
 /* Requisition Lifecycle Pipeline Stages */
 const pipelineStages = [
@@ -267,7 +260,7 @@ function ProcurementOverviewPage() {
           <StatCard
             label="Total Spend (FY 2026-27)"
             value={kpis ? `₹ ${(kpis.totalSpend / 10000000).toFixed(2)} Cr` : "₹ 14.85 Cr"}
-            delta={{ label: "+11.4% vs FY25", direction: "up", tone: "positive" }}
+            
             iconBg="bg-primary/10"
             iconColor="text-primary"
             icon={<DollarSign className="h-5 w-5" />}
@@ -284,8 +277,8 @@ function ProcurementOverviewPage() {
 
           <StatCard
             label="Cost Savings Realized"
-            value="₹ 1.42 Cr"
-            delta={{ label: "14.6% Avg vs Budget", direction: "up", tone: "positive" }}
+            value="—"
+            
             iconBg="bg-teal-500/10"
             iconColor="text-teal-500"
             icon={<TrendingUp className="h-5 w-5" />}
@@ -293,7 +286,7 @@ function ProcurementOverviewPage() {
 
           <StatCard
             label="Supplier Delivery OTIF"
-            value="94.2%"
+            value="—"
             neutralText="Target SLA: 90.0%"
             iconBg="bg-primary/10"
             iconColor="text-blue-600"
@@ -302,7 +295,7 @@ function ProcurementOverviewPage() {
 
           <StatCard
             label="Contract Compliance Rate"
-            value="88.5%"
+            value="—"
             neutralText="₹ 12.2 Cr Blanket Agreements"
             iconBg="bg-cyan-500/10"
             iconColor="text-cyan-500"

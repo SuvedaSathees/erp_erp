@@ -252,23 +252,19 @@ export function DataVisualizationPage({
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-border bg-card p-3 shadow-xs">
                 <span className="text-[11px] text-muted-foreground">Total Charging Sessions</span>
-                <div className="text-lg font-bold text-foreground mt-0.5">24,583</div>
-                <span className="text-[10px] font-semibold text-emerald-600">↑ 28% vs. last period</span>
+                <div className="text-lg font-bold text-foreground mt-0.5">—</div>
               </div>
               <div className="rounded-xl border border-border bg-card p-3 shadow-xs">
                 <span className="text-[11px] text-muted-foreground">Total Energy Delivered</span>
-                <div className="text-lg font-bold text-foreground mt-0.5">485 MWh</div>
-                <span className="text-[10px] font-semibold text-emerald-600">↑ 32% vs. last period</span>
+                <div className="text-lg font-bold text-foreground mt-0.5">—</div>
               </div>
               <div className="rounded-xl border border-border bg-card p-3 shadow-xs">
                 <span className="text-[11px] text-muted-foreground">Total Revenue</span>
-                <div className="text-lg font-bold text-foreground mt-0.5">₹36.8 Lakh</div>
-                <span className="text-[10px] font-semibold text-emerald-600">↑ 24% vs. last period</span>
+                <div className="text-lg font-bold text-foreground mt-0.5">—</div>
               </div>
               <div className="rounded-xl border border-border bg-card p-3 shadow-xs">
                 <span className="text-[11px] text-muted-foreground">Active Stations</span>
-                <div className="text-lg font-bold text-foreground mt-0.5">128</div>
-                <span className="text-[10px] font-semibold text-emerald-600">↑ 12% vs. last period</span>
+                <div className="text-lg font-bold text-foreground mt-0.5">—</div>
               </div>
             </div>
 
@@ -309,15 +305,7 @@ export function DataVisualizationPage({
               <div className="rounded-xl border border-border bg-card p-4 shadow-xs sm:col-span-4">
                 <h3 className="text-xs font-bold text-foreground pb-2">Energy by Region</h3>
                 <div className="space-y-1.5 text-[11px]">
-                  {[
-                    { region: "Tamil Nadu", share: "28%" },
-                    { region: "Karnataka", share: "18%" },
-                    { region: "Maharashtra", share: "15%" },
-                    { region: "Delhi", share: "10%" },
-                    { region: "Telangana", share: "9%" },
-                    { region: "Gujarat", share: "8%" },
-                    { region: "Others", share: "12%" },
-                  ].map((r, i) => (
+                  {([] as Array<{ region: string; share: string }>).map((r, i) => (
                     <div key={i} className="flex justify-between">
                       <span className="text-muted-foreground">{r.region}</span>
                       <span className="font-bold text-foreground">{r.share}</span>
@@ -343,7 +331,7 @@ export function DataVisualizationPage({
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-[10px] font-bold text-foreground">₹36.8 L</span>
+                    <span className="text-[10px] font-bold text-foreground">—</span>
                   </div>
                 </div>
                 <div className="mt-2 space-y-1 text-[10px]">
@@ -480,7 +468,7 @@ export function DataVisualizationPage({
                 <label className="text-[10px] font-medium text-muted-foreground">Subtitle</label>
                 <input
                   type="text"
-                  defaultValue="Monthly charging sessions by charger"
+                  
                   className="mt-0.5 w-full rounded border border-border bg-background px-2 py-1 text-xs"
                 />
               </div>

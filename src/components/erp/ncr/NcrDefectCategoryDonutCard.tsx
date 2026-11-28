@@ -8,13 +8,7 @@ interface DefectSlice {
   count: number;
 }
 
-const DEFECT_SLICES: DefectSlice[] = [
-  { label: "Visual", percentage: 45, color: "#10b981", count: 1 },
-  { label: "Dimensional", percentage: 20, color: "#06b6d4", count: 0 },
-  { label: "Functional", percentage: 15, color: "#f97316", count: 0 },
-  { label: "Material", percentage: 10, color: "#ef4444", count: 1 },
-  { label: "Others", percentage: 10, color: "#0A3C75", count: 0 },
-];
+const DEFECT_SLICES: DefectSlice[] = [];
 
 export function NcrDefectCategoryDonutCard() {
   const totalDefects = 2;

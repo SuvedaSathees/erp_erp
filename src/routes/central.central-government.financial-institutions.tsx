@@ -57,18 +57,18 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function FinancialInstitutionsPage() {
-  const [instName, setInstName] = useState("Indian Renewable Energy Development Agency (IREDA)");
-  const [instCode, setInstCode] = useState("IREDA");
-  const [instType, setInstType] = useState("Development Finance Institution / Navratna CPSE");
-  const [regulator, setRegulator] = useState("Reserve Bank of India (RBI) / NBFC-ND-SI");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of New and Renewable Energy");
-  const [sector, setSector] = useState("Renewable Energy & EV Infrastructure Green Financing");
-  const [headquarters, setHeadquarters] = useState("Core-4A, East Court, India Habitat Centre, Lodhi Road, New Delhi");
+  const [instName, setInstName] = useState("");
+  const [instCode, setInstCode] = useState("");
+  const [instType, setInstType] = useState("");
+  const [regulator, setRegulator] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [sector, setSector] = useState("");
+  const [headquarters, setHeadquarters] = useState("");
   const [website, setWebsite] = useState("https://www.ireda.in");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [offerings, setOfferings] = useState(
-    "Term loans, project financing, credit lines for EV fleet operators, public charging infrastructure (EVSE) rollout, and battery swapping ecosystems.",
+    "",
   );
 
   const handleCopyDraft = () => {

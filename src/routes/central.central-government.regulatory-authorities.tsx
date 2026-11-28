@@ -56,19 +56,19 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function RegulatoryAuthoritiesPage() {
-  const [authName, setAuthName] = useState("Central Electricity Regulatory Commission (CERC)");
-  const [authCode, setAuthCode] = useState("CERC");
+  const [authName, setAuthName] = useState("");
+  const [authCode, setAuthCode] = useState("");
   const [authType, setAuthType] = useState("Statutory regulatory authority");
-  const [enablingAct, setEnablingAct] = useState("Electricity Act, 2003 (Section 76)");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Power");
-  const [sector, setSector] = useState("Energy & Utilities (Electricity & Open Access)");
+  const [enablingAct, setEnablingAct] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [sector, setSector] = useState("");
   const [website, setWebsite] = useState("https://cercind.gov.in");
   const [sourceUrl, setSourceUrl] = useState("https://powermin.gov.in");
-  const [headquarters, setHeadquarters] = useState("Chanderlok Building, Janpath, New Delhi");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [headquarters, setHeadquarters] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "Regulating inter-state transmission of electricity, tariff determination, open access regulations for EV charging hubs, and grid connectivity standards.",
+    "",
   );
 
   const handleCopyDraft = () => {

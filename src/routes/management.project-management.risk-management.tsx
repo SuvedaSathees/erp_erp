@@ -162,7 +162,7 @@ function RiskManagementFormPage() {
   const [itemsPerPage, setItemsPerPage] = useState(8);
 
   // Filters
-  const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
+  const [filterProject, setFilterProject] = useState("");
   const [filterWbs, setFilterWbs] = useState("All WBS");
   const [filterCategory, setFilterCategory] = useState("All Categories");
   const [filterStatus, setFilterStatus] = useState("All");
@@ -185,9 +185,9 @@ function RiskManagementFormPage() {
   const [newCategory, setNewCategory] = useState<RiskItem["category"]>("Procurement");
   const [newP, setNewP] = useState(4);
   const [newI, setNewI] = useState(5);
-  const [newOwner, setNewOwner] = useState("Procurement Manager");
+  const [newOwner, setNewOwner] = useState("");
   const [newStrategy, setNewStrategy] = useState<RiskItem["strategy"]>("Mitigate");
-  const [newTargetDate, setNewTargetDate] = useState("10 Sep 2026");
+  const [newTargetDate, setNewTargetDate] = useState("");
   const [newMitigation, setNewMitigation] = useState("");
 
   const handleClearFilters = () => {
@@ -415,7 +415,7 @@ ${risks
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -495,9 +495,7 @@ ${risks
                   onChange={(e) => setFilterProject(e.target.value)}
                   className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>Smart EV Charging Infrastructure</option>
-                  <option>Solar Energy Plant Phase 2</option>
-                  <option>Industrial Automation Hub</option>
+                  <option value="">All projects</option>
                 </select>
               </div>
 
@@ -506,7 +504,7 @@ ${risks
                   Project Code
                 </span>
                 <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  PRJ-2026-0195
+                  —
                 </div>
               </div>
 
@@ -673,7 +671,7 @@ ${risks
                   Total Risks
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  64
+                  —
                 </span>
                 <span className="text-[10px] text-primary font-semibold block mt-1">
                   View All Risks →
@@ -700,10 +698,10 @@ ${risks
                   Critical Risks
                 </span>
                 <span className="text-xl font-bold font-mono text-rose-600 mt-0.5 block">
-                  5
+                  —
                 </span>
                 <span className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold block mt-1">
-                  7.8% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 flex items-center justify-center shrink-0">
@@ -727,10 +725,10 @@ ${risks
                   High Risks
                 </span>
                 <span className="text-xl font-bold font-mono text-amber-600 mt-0.5 block">
-                  14
+                  —
                 </span>
                 <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold block mt-1">
-                  21.9% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -754,10 +752,10 @@ ${risks
                   Medium Risks
                 </span>
                 <span className="text-xl font-bold font-mono text-yellow-600 mt-0.5 block">
-                  24
+                  —
                 </span>
                 <span className="text-[10px] text-yellow-600 dark:text-yellow-400 font-semibold block mt-1">
-                  37.5% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-yellow-500/10 text-yellow-600 dark:bg-yellow-500/20 dark:text-yellow-400 flex items-center justify-center shrink-0">
@@ -781,10 +779,10 @@ ${risks
                   Low Risks
                 </span>
                 <span className="text-xl font-bold font-mono text-emerald-600 mt-0.5 block">
-                  21
+                  —
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
-                  32.8% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -808,10 +806,10 @@ ${risks
                   Open Risks
                 </span>
                 <span className="text-xl font-bold font-mono text-primary mt-0.5 block">
-                  31
+                  —
                 </span>
                 <span className="text-[10px] text-primary dark:text-blue-400 font-semibold block mt-1">
-                  48.4% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary dark:bg-blue-500/20 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -849,11 +847,11 @@ ${risks
                   {/* Matrix */}
                   <div className="flex-1 space-y-1">
                     {[
-                      { p: 5, label: "Almost Certain", cells: [{ val: 0, c: "bg-amber-300" }, { val: 0, c: "bg-amber-300" }, { val: 1, c: "bg-orange-400 text-white" }, { val: 2, c: "bg-rose-500 text-white" }, { val: 2, c: "bg-rose-600 text-white" }] },
-                      { p: 4, label: "Likely", cells: [{ val: 1, c: "bg-emerald-500 text-white" }, { val: 1, c: "bg-emerald-500 text-white" }, { val: 2, c: "bg-orange-400 text-white" }, { val: 4, c: "bg-orange-400 text-white" }, { val: 3, c: "bg-rose-600 text-white" }] },
-                      { p: 3, label: "Possible", cells: [{ val: 2, c: "bg-emerald-500 text-white" }, { val: 2, c: "bg-emerald-500 text-white" }, { val: 5, c: "bg-amber-300" }, { val: 4, c: "bg-orange-400 text-white" }, { val: 3, c: "bg-orange-400 text-white" }] },
-                      { p: 2, label: "Unlikely", cells: [{ val: 2, c: "bg-emerald-500 text-white" }, { val: 3, c: "bg-emerald-500 text-white" }, { val: 3, c: "bg-amber-300" }, { val: 2, c: "bg-amber-300" }, { val: 1, c: "bg-orange-400 text-white" }] },
-                      { p: 1, label: "Rare", cells: [{ val: 3, c: "bg-emerald-500 text-white" }, { val: 2, c: "bg-emerald-500 text-white" }, { val: 1, c: "bg-emerald-500 text-white" }, { val: 1, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-emerald-500 text-white" }] },
+                      { p: 5, label: "Almost Certain", cells: [{ val: 0, c: "bg-amber-300" }, { val: 0, c: "bg-amber-300" }, { val: 0, c: "bg-orange-400 text-white" }, { val: 0, c: "bg-rose-500 text-white" }, { val: 0, c: "bg-rose-600 text-white" }] },
+                      { p: 4, label: "Likely", cells: [{ val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-orange-400 text-white" }, { val: 0, c: "bg-orange-400 text-white" }, { val: 0, c: "bg-rose-600 text-white" }] },
+                      { p: 3, label: "Possible", cells: [{ val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-amber-300" }, { val: 0, c: "bg-orange-400 text-white" }, { val: 0, c: "bg-orange-400 text-white" }] },
+                      { p: 2, label: "Unlikely", cells: [{ val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-amber-300" }, { val: 0, c: "bg-amber-300" }, { val: 0, c: "bg-orange-400 text-white" }] },
+                      { p: 1, label: "Rare", cells: [{ val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-emerald-500 text-white" }, { val: 0, c: "bg-emerald-500 text-white" }] },
                     ].map((row) => (
                       <div key={row.p} className="flex items-center gap-1">
                         <span className="w-12 text-[9px] text-muted-foreground text-right font-mono font-medium truncate pr-1">
@@ -932,13 +930,7 @@ ${risks
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    {[
-                      { id: "R-001", name: "Supplier Delay", cat: "Procurement", p: 4, i: 5, emv: "3.60 L" },
-                      { id: "R-002", name: "Design Rework", cat: "Technical", p: 4, i: 4, emv: "2.80 L" },
-                      { id: "R-003", name: "Material Price", cat: "Cost", p: 3, i: 4, emv: "1.60 L" },
-                      { id: "R-004", name: "Labour Shortage", cat: "Resource", p: 3, i: 4, emv: "1.20 L" },
-                      { id: "R-005", name: "Testing Failure", cat: "Quality", p: 2, i: 5, emv: "1.00 L" },
-                    ].map((row) => (
+                    {([] as Array<{ id: string; name: string; cat: string; p: number; i: number; emv: string }>).map((row) => (
                       <tr
                         key={row.id}
                         className="hover:bg-muted/30 cursor-pointer"
@@ -966,7 +958,7 @@ ${risks
                 {/* Total Expected Exposure Summary Row */}
                 <div className="pt-2 border-t-2 border-border/60 flex items-center justify-between text-xs font-bold mt-2">
                   <span className="text-slate-900 dark:text-white">Total Expected Exposure</span>
-                  <span className="font-mono text-rose-600 text-sm">₹ 10.20 L</span>
+                  <span className="font-mono text-rose-600 text-sm">—</span>
                 </div>
               </CardContent>
             </Card>
@@ -1073,7 +1065,6 @@ ${risks
             </CardHeader>
             <CardContent className="p-0">
               <div className="w-full overflow-x-auto">
-                
                 <table className="w-full text-xs text-left">
                   <thead>
                     <tr className="border-b bg-muted/20 text-[10px] text-muted-foreground font-semibold">
@@ -1251,7 +1242,6 @@ ${risks
                   </select>
                 </div>
               </div>
-            
             </CardContent>
           </Card>
 
@@ -1683,7 +1673,7 @@ ${risks
             <div className="space-y-3 text-xs">
               <div>
                 <label className="font-bold block mb-1">Action Description:</label>
-                <Input defaultValue="Qualify Alternate Supplier & reserve capacity" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
@@ -1692,17 +1682,17 @@ ${risks
                 </div>
                 <div>
                   <label className="font-bold block mb-1">Target Due Date:</label>
-                  <Input defaultValue="10-Sep-2026" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">Estimated Cost:</label>
-                  <Input defaultValue="₹ 75,000" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">Initial Progress:</label>
-                  <Input defaultValue="60%" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
             </div>
@@ -1742,7 +1732,7 @@ ${risks
                 {selectedRisk.id}: {selectedRisk.title}
               </p>
               <p className="text-[11px] text-muted-foreground pt-1">
-                Will create new Issue ID: <strong>ISS-2026-042</strong> with Critical priority and release contingency budget.
+                Will create new Issue ID: <strong>—</strong> with Critical priority and release contingency budget.
               </p>
             </div>
             <DialogFooter className="gap-2">
@@ -1808,19 +1798,19 @@ ${risks
                 </div>
                 <div className="p-2.5 rounded bg-orange-400 text-white font-bold">
                   <span>High (10-16)</span>
-                  <span className="block text-lg font-mono">14</span>
+                  <span className="block text-lg font-mono">—</span>
                 </div>
                 <div className="p-2.5 rounded bg-amber-300 text-slate-900 font-bold">
                   <span>Medium (5-9)</span>
-                  <span className="block text-lg font-mono">24</span>
+                  <span className="block text-lg font-mono">—</span>
                 </div>
                 <div className="p-2.5 rounded bg-emerald-500 text-white font-bold">
                   <span>Low (1-4)</span>
-                  <span className="block text-lg font-mono">21</span>
+                  <span className="block text-lg font-mono">—</span>
                 </div>
                 <div className="p-2.5 rounded bg-blue-600 text-white font-bold">
                   <span>Total Risks</span>
-                  <span className="block text-lg font-mono">64</span>
+                  <span className="block text-lg font-mono">—</span>
                 </div>
               </div>
             </div>

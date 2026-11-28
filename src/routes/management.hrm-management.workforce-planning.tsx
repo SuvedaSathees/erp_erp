@@ -486,16 +486,16 @@ function WorkforcePlanningPage() {
   const [newHiringDept, setNewHiringDept] = useState("R&D Engineering");
   const [newHiringVacancies, setNewHiringVacancies] = useState(1);
   const [newHiringPriority, setNewHiringPriority] = useState<"High" | "Medium" | "Low">("High");
-  const [newHiringDate, setNewHiringDate] = useState("2024-07-31");
+  const [newHiringDate, setNewHiringDate] = useState("");
 
   // Demand Driver Modal
   const [isDemandModalOpen, setIsDemandModalOpen] = useState(false);
   const [newDemandDept, setNewDemandDept] = useState("R&D Engineering");
   const [newDemandDriver, setNewDemandDriver] = useState("");
   const [newDemandMetric, setNewDemandMetric] = useState("");
-  const [newDemandCurrent, setNewDemandCurrent] = useState("10");
-  const [newDemandForecast, setNewDemandForecast] = useState("15");
-  const [newDemandGrowth, setNewDemandGrowth] = useState("50");
+  const [newDemandCurrent, setNewDemandCurrent] = useState("");
+  const [newDemandForecast, setNewDemandForecast] = useState("");
+  const [newDemandGrowth, setNewDemandGrowth] = useState("");
 
   const handleSavePlan = () => { void savePageState("Workforce Plan WFPL-2024-0001 saved", { message: "Workforce Plan WFPL-2024-0001 saved." }); };
 
@@ -887,7 +887,7 @@ function WorkforcePlanningPage() {
                   <Users className="h-3.5 w-3.5 text-slate-400" />
                   Total Headcount (Current)
                 </span>
-                <span className="font-bold text-slate-900 font-mono">268</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -895,7 +895,7 @@ function WorkforcePlanningPage() {
                   <Target className="h-3.5 w-3.5 text-blue-500" />
                   Planned Headcount
                 </span>
-                <span className="font-bold text-slate-900 font-mono">312</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -903,7 +903,7 @@ function WorkforcePlanningPage() {
                   <AlertCircle className="h-3.5 w-3.5 text-rose-500" />
                   Headcount Gap
                 </span>
-                <span className="font-bold text-rose-600 font-mono">44</span>
+                <span className="font-bold text-rose-600 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -911,7 +911,7 @@ function WorkforcePlanningPage() {
                   <Briefcase className="h-3.5 w-3.5 text-amber-500" />
                   Open Positions
                 </span>
-                <span className="font-bold text-slate-900 font-mono">37</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -919,7 +919,7 @@ function WorkforcePlanningPage() {
                   <UserPlus className="h-3.5 w-3.5 text-emerald-500" />
                   Hiring Requirement
                 </span>
-                <span className="font-bold text-slate-900 font-mono">44</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -927,7 +927,7 @@ function WorkforcePlanningPage() {
                   <TrendingDown className="h-3.5 w-3.5 text-rose-400" />
                   Attrition Rate (Forecast)
                 </span>
-                <span className="font-bold text-slate-900 font-mono">12.5%</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -935,7 +935,7 @@ function WorkforcePlanningPage() {
                   <DollarSign className="h-3.5 w-3.5 text-slate-400" />
                   Total Workforce Cost
                 </span>
-                <span className="font-bold text-slate-900 font-mono">₹ 18,75,00,000</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -943,7 +943,7 @@ function WorkforcePlanningPage() {
                   <Scale className="h-3.5 w-3.5 text-blue-600" />
                   Budgeted Cost
                 </span>
-                <span className="font-bold text-slate-900 font-mono">₹ 20,00,00,000</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -951,7 +951,7 @@ function WorkforcePlanningPage() {
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                   Budget Variance
                 </span>
-                <span className="font-bold text-emerald-600 font-mono">₹ 1,25,00,000</span>
+                <span className="font-bold text-emerald-600 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -959,7 +959,7 @@ function WorkforcePlanningPage() {
                   <Zap className="h-3.5 w-3.5 text-amber-500" />
                   Utilization Rate
                 </span>
-                <span className="font-bold text-slate-900 font-mono">78%</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
 
               <div className="flex items-center justify-between pt-1.5">
@@ -967,7 +967,7 @@ function WorkforcePlanningPage() {
                   <BrainCircuit className="h-3.5 w-3.5 text-blue-600" />
                   Productivity Index
                 </span>
-                <span className="font-bold text-slate-900 font-mono">1.24</span>
+                <span className="font-bold text-slate-900 font-mono">—</span>
               </div>
             </div>
 
@@ -975,7 +975,7 @@ function WorkforcePlanningPage() {
             <div className="pt-2">
               <div className="flex items-center justify-between text-xs mb-1">
                 <span className="font-semibold text-slate-700">Overall Plan Progress</span>
-                <span className="font-bold text-primary font-mono">65%</span>
+                <span className="font-bold text-primary font-mono">—</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                 <div className="bg-primary h-2 rounded-full transition-all duration-500 w-[65%]" />
@@ -1403,17 +1403,17 @@ function WorkforcePlanningPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                 <div className="text-xs text-muted-foreground font-semibold">Total Approved Budget</div>
-                <div className="text-xl font-extrabold text-slate-900 font-mono">₹ 20,00,00,000</div>
+                <div className="text-xl font-extrabold text-slate-900 font-mono">—</div>
                 <div className="text-[11px] text-slate-500">Board Approved for FY2024-25</div>
               </div>
               <div className="p-4 bg-blue-50/50 rounded-xl border border-blue-200 space-y-1">
                 <div className="text-xs text-blue-700 font-semibold">Planned Workforce Cost</div>
-                <div className="text-xl font-extrabold text-blue-900 font-mono">₹ 18,75,00,000</div>
+                <div className="text-xl font-extrabold text-blue-900 font-mono">—</div>
                 <div className="text-[11px] text-blue-600">Committed base + expansion cost</div>
               </div>
               <div className="p-4 bg-emerald-50/50 rounded-xl border border-emerald-200 space-y-1">
                 <div className="text-xs text-emerald-700 font-semibold">Variance & Contingency</div>
-                <div className="text-xl font-extrabold text-emerald-900 font-mono">₹ 1,25,00,000</div>
+                <div className="text-xl font-extrabold text-emerald-900 font-mono">—</div>
                 <div className="text-[11px] text-emerald-600">6.25% safe reserve available</div>
               </div>
             </div>

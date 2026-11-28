@@ -23,14 +23,14 @@ function PilotProductionNewPage() {
 
   // Form State
   const [pvRef, setPvRef] = useState("PV-ENCL-AW-001");
-  const [batchTitle, setBatchTitle] = useState("Autonomous W-EVSE Pilot Production");
-  const [batchNumber, setBatchNumber] = useState("PB-ENCL-AW-002");
-  const [product, setProduct] = useState("Autonomous W-EVSE");
-  const [revision, setRevision] = useState("REV-2.1");
+  const [batchTitle, setBatchTitle] = useState("");
+  const [batchNumber, setBatchNumber] = useState("");
+  const [product, setProduct] = useState("");
+  const [revision, setRevision] = useState("");
   const [line, setLine] = useState("Line-02");
-  const [plannedQty, setPlannedQty] = useState(1000);
-  const [scheduleStart, setScheduleStart] = useState("2024-06-20");
-  const [scheduleEnd, setScheduleEnd] = useState("2024-06-28");
+  const [plannedQty, setPlannedQty] = useState(0);
+  const [scheduleStart, setScheduleStart] = useState("");
+  const [scheduleEnd, setScheduleEnd] = useState("");
 
   const createMutation = useMutation({
     mutationFn: async () => {

@@ -24,17 +24,17 @@ function RoboticsIntegrationNewPage() {
   // Form State
   const [plant, setPlant] = useState("Plant-01");
   const [line, setLine] = useState("Welding Line-03");
-  const [productProcess, setProductProcess] = useState("Chassis Assembly");
-  const [projectTitle, setProjectTitle] = useState("Robotic Welding Cell Integration");
-  const [projectNumber, setProjectNumber] = useState("RW-INT-24-002");
+  const [productProcess, setProductProcess] = useState("");
+  const [projectTitle, setProjectTitle] = useState("");
+  const [projectNumber, setProjectNumber] = useState("");
   const [category, setCategory] = useState<any>("Industrial Robot");
   const [robotModelName, setRobotModelName] = useState("FANUC ARC Mate 120iC");
   const [automationDevId, setAutomationDevId] = useState("APD-2024-00045");
   const [isLinked, setIsLinked] = useState(true);
-  const [objective, setObjective] = useState("Automate chassis welding process to improve productivity, quality and safety.");
+  const [objective, setObjective] = useState("");
   const [roiInr, setRoiInr] = useState(4875000);
-  const [startDate, setStartDate] = useState("2024-05-05");
-  const [targetDeployment, setTargetDeployment] = useState("2024-09-15");
+  const [startDate, setStartDate] = useState("");
+  const [targetDeployment, setTargetDeployment] = useState("");
 
   const createMutation = useMutation({
     mutationFn: async () => {

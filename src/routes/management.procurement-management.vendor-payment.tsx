@@ -183,12 +183,12 @@ function VendorPaymentPage() {
   // New Invoice Allocation Form State
   const [newAllocationForm, setNewAllocationForm] = useState({
     invoiceNumber: "INV-2026-000412",
-    invoiceDate: "2026-05-10",
-    dueDate: "2026-05-30",
-    outstandingAmount: 345000,
-    allocateAmount: 345000,
+    invoiceDate: "",
+    dueDate: "",
+    outstandingAmount: 0,
+    allocateAmount: 0,
     discount: 0,
-    tdsRate: 1.0,
+    tdsRate: 0,
     status: "Full Allocation",
   });
 
@@ -510,17 +510,17 @@ function VendorPaymentPage() {
                 </div>
                 <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                   <span className="text-muted-foreground font-medium">Gross Taxable Base</span>
-                  <div className="text-base font-bold font-mono">₹ 5,02,282.00</div>
+                  <div className="text-base font-bold font-mono">—</div>
                   <span className="text-[10px] text-muted-foreground">Before GST</span>
                 </div>
                 <div className="p-3 rounded-lg border border-rose-500/20 bg-rose-500/5 space-y-1">
                   <span className="text-rose-600 font-medium">TDS Amount Deducted</span>
-                  <div className="text-base font-bold font-mono text-rose-600">₹ 5,023.00</div>
+                  <div className="text-base font-bold font-mono text-rose-600">—</div>
                   <span className="text-[10px] text-muted-foreground">Payable to ITD by 7th next month</span>
                 </div>
                 <div className="p-3 rounded-lg border border-emerald-500/20 bg-emerald-500/5 space-y-1">
                   <span className="text-emerald-700 dark:text-emerald-300 font-medium">Net Settlement to Vendor</span>
-                  <div className="text-base font-bold font-mono text-emerald-600">₹ 4,97,259.00</div>
+                  <div className="text-base font-bold font-mono text-emerald-600">—</div>
                   <span className="text-[10px] text-muted-foreground">Approved for bank release</span>
                 </div>
               </div>
@@ -702,7 +702,7 @@ function VendorPaymentPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Vendor *</label>
                   <input
                     type="text"
-                    defaultValue="ElectroMax Solutions Pvt. Ltd. (VEND-00452)"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -711,7 +711,7 @@ function VendorPaymentPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Invoice Verification Ref *</label>
                   <input
                     type="text"
-                    defaultValue="IV-2026-000218 (INV-EM-2026-0842)"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-primary font-mono font-bold"
                   />
                 </div>
@@ -730,7 +730,7 @@ function VendorPaymentPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Net Disbursement Amount (INR) *</label>
                   <input
                     type="text"
-                    defaultValue="₹ 4,97,259.00"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-emerald-600 font-mono font-black"
                   />
                 </div>
@@ -789,7 +789,7 @@ function VendorPaymentPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Net Payout Amount:</span>
-                    <strong className="text-emerald-700 dark:text-emerald-300 font-black text-sm">₹ 4,97,259.00</strong>
+                    <strong className="text-emerald-700 dark:text-emerald-300 font-black text-sm">—</strong>
                   </div>
                 </div>
 

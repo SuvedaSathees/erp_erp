@@ -59,68 +59,11 @@ const initialStepperStages = [
   { id: 6, title: "Published", status: "pending" },
 ];
 
-const costBreakdownData = [
-  { name: "Raw Materials & Electronics", value: 75000, share: "71.4%", color: "#0A3C75" },
-  { name: "Direct Assembly Labor", value: 10000, share: "9.5%", color: "#22C55E" },
-  { name: "Manufacturing Overhead", value: 8000, share: "7.6%", color: "#0284C7" },
-  { name: "Packaging & Logistics", value: 5000, share: "4.8%", color: "#F59E0B" },
-  { name: "Warranty & Reserves", value: 4000, share: "3.8%", color: "#3B82F6" },
-  { name: "Quality Certification", value: 3000, share: "2.9%", color: "#EC4899" },
-];
+const costBreakdownData = [] as Array<{ name: string; value: number; share: string; color: string }>;
 
-const initialProductPricings = [
-  {
-    id: 1,
-    code: "EV-W-7KW",
-    name: "Autonomous W-EVSE 7kW AC Smart Charger",
-    category: "AC Charging",
-    baseCost: 105000,
-    markup: "42.8%",
-    msrp: 150000,
-    floorPrice: 131250,
-    margin: "30.0%",
-  },
-  {
-    id: 2,
-    code: "EV-W-11KW",
-    name: "Autonomous W-EVSE 11kW AC Dual Port",
-    category: "AC Charging",
-    baseCost: 135000,
-    markup: "44.4%",
-    msrp: 195000,
-    floorPrice: 168750,
-    margin: "30.8%",
-  },
-  {
-    id: 3,
-    code: "SRV-INST-01",
-    name: "Turnkey Site Commissioning & Installation",
-    category: "Services",
-    baseCost: 9000,
-    markup: "66.7%",
-    msrp: 15000,
-    floorPrice: 12000,
-    margin: "40.0%",
-  },
-  {
-    id: 4,
-    code: "ACC-MOUNT-01",
-    name: "Stainless Steel Bollard & RFID Mounting Kit",
-    category: "Accessories",
-    baseCost: 6500,
-    markup: "53.8%",
-    msrp: 10000,
-    floorPrice: 8000,
-    margin: "35.0%",
-  },
-];
+const initialProductPricings = [] as Array<{ id: number; code: string; name: string; category: string; baseCost: number; markup: string; msrp: number; floorPrice: number; margin: string }>;
 
-const channelPricingMatrix = [
-  { channel: "Direct Enterprise / Fleet", discFromMSRP: "0%", unitPrice: "₹1,50,000", partnerMargin: "—" },
-  { channel: "Authorized Dealer", discFromMSRP: "18%", unitPrice: "₹1,23,000", partnerMargin: "18.0%" },
-  { channel: "Master Distributor", discFromMSRP: "25%", unitPrice: "₹1,12,500", partnerMargin: "25.0%" },
-  { channel: "Government / GeM Portal", discFromMSRP: "15%", unitPrice: "₹1,27,500", partnerMargin: "Rate Contract" },
-];
+const channelPricingMatrix = [] as Array<{ channel: string; discFromMSRP: string; unitPrice: string; partnerMargin: string }>;
 
 function PricingComponent() {
   const queryClient = useQueryClient();
@@ -144,10 +87,10 @@ function PricingComponent() {
     code: "",
     name: "",
     category: "AC Charging",
-    baseCost: 120000,
-    markup: "40.0%",
-    msrp: 168000,
-    floorPrice: 145000,
+    baseCost: 0,
+    markup: "",
+    msrp: 0,
+    floorPrice: 0,
   });
 
   const simulationScenarios: Record<string, { price: string; volume: string; revenue: string; margin: string; profit: string }> = {
@@ -241,7 +184,7 @@ function PricingComponent() {
                     {status}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
-                    PL-2026-001
+                    —
                   </span>
                   <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                     {version}
@@ -342,7 +285,7 @@ function PricingComponent() {
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Pricing Code</span>
-                    <span className="font-bold text-slate-800 font-mono">PL-2026-001</span>
+                    <span className="font-bold text-slate-800 font-mono">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Pricing Strategy</span>
@@ -355,11 +298,11 @@ function PricingComponent() {
 
                   <div>
                     <span className="text-slate-400 block text-[11px]">Effective From</span>
-                    <span className="font-bold text-slate-800">01-Apr-2026</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Valid Until</span>
-                    <span className="font-bold text-slate-800">31-Mar-2027</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Floor Margin Protected</span>
@@ -381,22 +324,22 @@ function PricingComponent() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                   <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                     <span className="text-slate-400 block text-[10px] uppercase">Target Revenue</span>
-                    <span className="text-base font-bold text-slate-900 tabular-nums">₹50.00 Cr</span>
+                    <span className="text-base font-bold text-slate-900 tabular-nums">—</span>
                     <span className="text-[10px] text-emerald-600 font-semibold block mt-0.5">Top-line focus</span>
                   </div>
                   <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                     <span className="text-slate-400 block text-[10px] uppercase">Target Gross Margin</span>
-                    <span className="text-base font-bold text-slate-900 tabular-nums">30.0%</span>
+                    <span className="text-base font-bold text-slate-900 tabular-nums">—</span>
                     <span className="text-[10px] text-emerald-600 font-semibold block mt-0.5">Protected bottom-line</span>
                   </div>
                   <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                     <span className="text-slate-400 block text-[10px] uppercase">Volume Target</span>
-                    <span className="text-base font-bold text-slate-900 tabular-nums">3,500 Units</span>
+                    <span className="text-base font-bold text-slate-900 tabular-nums">—</span>
                     <span className="text-[10px] text-slate-500 font-semibold block mt-0.5">AC & DC Chargers</span>
                   </div>
                   <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                     <span className="text-slate-400 block text-[10px] uppercase">Market Share</span>
-                    <span className="text-base font-bold text-slate-900 tabular-nums">10.0%</span>
+                    <span className="text-base font-bold text-slate-900 tabular-nums">—</span>
                     <span className="text-[10px] text-slate-500 font-semibold block mt-0.5">South & West India</span>
                   </div>
                 </div>
@@ -624,7 +567,7 @@ function PricingComponent() {
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-base font-black text-slate-900">₹1.05 L</span>
+                    <span className="text-base font-black text-slate-900">—</span>
                     <span className="text-[10px] text-slate-400 uppercase font-semibold">Mfg Cost</span>
                   </div>
                 </div>

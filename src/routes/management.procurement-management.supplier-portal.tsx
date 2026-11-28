@@ -367,11 +367,11 @@ function SupplierPortalPage() {
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-foreground font-mono">88.5</span>
+                  <span className="text-3xl font-black text-foreground font-mono">—</span>
                   <span className="text-xs text-muted-foreground font-semibold">/ 100 Rating</span>
                 </div>
                 <div className="flex items-center justify-between text-[11px] pt-2 border-t border-border text-muted-foreground">
-                  <span>Quality & SLA: <strong className="text-emerald-600">92%</strong></span>
+                  <span>Quality & SLA: <strong className="text-emerald-600">—</strong></span>
                   <span className="text-emerald-600 font-bold">▲ +2.4% MoM</span>
                 </div>
               </div>
@@ -385,10 +385,10 @@ function SupplierPortalPage() {
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-black text-foreground font-mono">₹ 1.42 Cr</span>
+                  <span className="text-2xl font-black text-foreground font-mono">—</span>
                 </div>
                 <div className="flex items-center justify-between text-[11px] pt-2 border-t border-border text-muted-foreground">
-                  <span>Delivered: <strong className="text-foreground font-mono">₹ 96.00 L (67.6%)</strong></span>
+                  <span>Delivered: <strong className="text-foreground font-mono">—</strong></span>
                   <span className="text-blue-600 font-bold">6 Active POs</span>
                 </div>
               </div>
@@ -402,11 +402,11 @@ function SupplierPortalPage() {
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-foreground font-mono">66.7%</span>
+                  <span className="text-3xl font-black text-foreground font-mono">—</span>
                   <span className="text-xs text-muted-foreground font-semibold">(8 Bids / 6 Won)</span>
                 </div>
                 <div className="flex items-center justify-between text-[11px] pt-2 border-t border-border text-muted-foreground">
-                  <span>Avg Bid Cycle: <strong className="text-foreground">4.2 Days</strong></span>
+                  <span>Avg Bid Cycle: <strong className="text-foreground">—</strong></span>
                   <span className="text-amber-600 font-bold">3 RFQs Open</span>
                 </div>
               </div>
@@ -420,11 +420,11 @@ function SupplierPortalPage() {
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-black text-foreground font-mono">₹ 75.00 L</span>
+                  <span className="text-2xl font-black text-foreground font-mono">—</span>
                   <span className="text-xs text-muted-foreground font-semibold">Cleared</span>
                 </div>
                 <div className="flex items-center justify-between text-[11px] pt-2 border-t border-border text-muted-foreground">
-                  <span>Pending AP: <strong className="text-primary font-mono">₹ 7.50 L</strong></span>
+                  <span>Pending AP: <strong className="text-primary font-mono">—</strong></span>
                   <span className="text-emerald-600 font-bold">Next: 30 Aug</span>
                 </div>
               </div>
@@ -450,27 +450,27 @@ function SupplierPortalPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                   <div className="p-2.5 rounded-lg border border-border/80 bg-muted/20 text-center space-y-1">
                     <span className="text-[10px] text-muted-foreground font-medium">Quality</span>
-                    <div className="text-base font-black text-emerald-600 font-mono">92%</div>
+                    <div className="text-base font-black text-emerald-600 font-mono">—</div>
                     <div className="text-[9px] text-muted-foreground">0 Defect Rate</div>
                   </div>
                   <div className="p-2.5 rounded-lg border border-border/80 bg-muted/20 text-center space-y-1">
                     <span className="text-[10px] text-muted-foreground font-medium">OTIF Delivery</span>
-                    <div className="text-base font-black text-blue-600 font-mono">88%</div>
+                    <div className="text-base font-black text-blue-600 font-mono">—</div>
                     <div className="text-[9px] text-muted-foreground">24/28 On-Time</div>
                   </div>
                   <div className="p-2.5 rounded-lg border border-border/80 bg-muted/20 text-center space-y-1">
                     <span className="text-[10px] text-muted-foreground font-medium">Pricing</span>
-                    <div className="text-base font-black text-amber-600 font-mono">85%</div>
+                    <div className="text-base font-black text-amber-600 font-mono">—</div>
                     <div className="text-[9px] text-muted-foreground">High Win Rate</div>
                   </div>
                   <div className="p-2.5 rounded-lg border border-border/80 bg-muted/20 text-center space-y-1">
                     <span className="text-[10px] text-muted-foreground font-medium">Service & SLA</span>
-                    <div className="text-base font-black text-primary font-mono">90%</div>
+                    <div className="text-base font-black text-primary font-mono">—</div>
                     <div className="text-[9px] text-muted-foreground">3.8h Response</div>
                   </div>
                   <div className="p-2.5 rounded-lg border border-border/80 bg-muted/20 text-center space-y-1 col-span-2 sm:col-span-1">
                     <span className="text-[10px] text-muted-foreground font-medium">Statutory</span>
-                    <div className="text-base font-black text-teal-600 font-mono">94%</div>
+                    <div className="text-base font-black text-teal-600 font-mono">—</div>
                     <div className="text-[9px] text-muted-foreground">100% Tax Compliant</div>
                   </div>
                 </div>
@@ -479,20 +479,20 @@ function SupplierPortalPage() {
                   <div>
                     <div className="flex justify-between text-[11px] mb-0.5">
                       <span className="font-medium text-muted-foreground">Quality & OEM Test Compliance</span>
-                      <strong className="text-emerald-600 font-mono">92%</strong>
+                      <strong className="text-emerald-600 font-mono">—</strong>
                     </div>
                     <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
-                      <div className="h-full bg-emerald-500 rounded-full" style={{ width: "92%" }}></div>
+                      <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }}></div>
                     </div>
                   </div>
 
                   <div>
                     <div className="flex justify-between text-[11px] mb-0.5">
                       <span className="font-medium text-muted-foreground">On-Time In-Full (OTIF) Dispatch</span>
-                      <strong className="text-blue-600 font-mono">88%</strong>
+                      <strong className="text-blue-600 font-mono">—</strong>
                     </div>
                     <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
-                      <div className="h-full bg-blue-500 rounded-full" style={{ width: "88%" }}></div>
+                      <div className="h-full bg-blue-500 rounded-full" style={{ width: "0%" }}></div>
                     </div>
                   </div>
                 </div>
@@ -511,26 +511,26 @@ function SupplierPortalPage() {
                 <div className="grid grid-cols-3 gap-3 text-xs">
                   <div className="p-3 rounded-lg border border-emerald-200/50 dark:border-emerald-900/30 bg-emerald-50/30 dark:bg-emerald-950/10">
                     <span className="text-[10px] text-emerald-700 dark:text-emerald-300 font-bold block mb-1">Delivered & Accepted</span>
-                    <div className="text-base font-black text-foreground font-mono">₹ 96.00 L</div>
+                    <div className="text-base font-black text-foreground font-mono">—</div>
                     <span className="text-[10px] text-muted-foreground">67.6% of committed value</span>
                   </div>
 
                   <div className="p-3 rounded-lg border border-blue-200/50 dark:border-blue-900/30 bg-blue-50/30 dark:bg-blue-950/10">
                     <span className="text-[10px] text-blue-700 dark:text-blue-300 font-bold block mb-1">In-Transit ASN</span>
-                    <div className="text-base font-black text-foreground font-mono">₹ 22.50 L</div>
+                    <div className="text-base font-black text-foreground font-mono">—</div>
                     <span className="text-[10px] text-muted-foreground">4 Active Shipments</span>
                   </div>
 
                   <div className="p-3 rounded-lg border border-amber-200/50 dark:border-amber-900/30 bg-amber-50/30 dark:bg-amber-950/10">
                     <span className="text-[10px] text-amber-700 dark:text-amber-300 font-bold block mb-1">Work In Progress</span>
-                    <div className="text-base font-black text-foreground font-mono">₹ 23.50 L</div>
+                    <div className="text-base font-black text-foreground font-mono">—</div>
                     <span className="text-[10px] text-muted-foreground">Manufacturing backlog</span>
                   </div>
                 </div>
 
                 <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
                   <span className="text-muted-foreground">Total Active Contract Commitment:</span>
-                  <strong className="text-foreground font-mono font-bold text-sm">₹ 1,42,00,000.00</strong>
+                  <strong className="text-foreground font-mono font-bold text-sm">—</strong>
                 </div>
               </div>
             </div>
@@ -612,7 +612,7 @@ function SupplierPortalPage() {
                       <div className="flex items-center gap-2">
                         <span className="rounded bg-blue-500/10 text-blue-600 font-bold px-1.5 py-0.5 text-[9px] font-mono">RFQ</span>
                         <div>
-                          <div className="font-bold text-foreground font-mono text-[11px]">RFQ-2026-00124</div>
+                          <div className="font-bold text-foreground font-mono text-[11px]">—</div>
                           <div className="text-[10px] text-muted-foreground">Power Cables & Connectors</div>
                         </div>
                       </div>
@@ -620,7 +620,7 @@ function SupplierPortalPage() {
                         <div className="text-[11px] font-bold text-emerald-600 flex items-center gap-1 justify-end">
                           Submitted Quotation <Check className="h-3 w-3" />
                         </div>
-                        <div className="text-[10px] text-muted-foreground">25 Aug 2026</div>
+                        <div className="text-[10px] text-muted-foreground">—</div>
                       </div>
                     </div>
 
@@ -628,7 +628,7 @@ function SupplierPortalPage() {
                       <div className="flex items-center gap-2">
                         <span className="rounded bg-amber-500/10 text-amber-600 font-bold px-1.5 py-0.5 text-[9px] font-mono">PO</span>
                         <div>
-                          <div className="font-bold text-foreground font-mono text-[11px]">PO-2026-00421</div>
+                          <div className="font-bold text-foreground font-mono text-[11px]">—</div>
                           <div className="text-[10px] text-muted-foreground">MCB Distribution Panel</div>
                         </div>
                       </div>
@@ -636,7 +636,7 @@ function SupplierPortalPage() {
                         <div className="text-[11px] font-bold text-amber-600 flex items-center gap-1 justify-end">
                           Delivery Due <AlertTriangle className="h-3 w-3" />
                         </div>
-                        <div className="text-[10px] text-muted-foreground">28 Aug 2026</div>
+                        <div className="text-[10px] text-muted-foreground">—</div>
                       </div>
                     </div>
 
@@ -644,7 +644,7 @@ function SupplierPortalPage() {
                       <div className="flex items-center gap-2">
                         <span className="rounded bg-teal-500/10 text-teal-600 font-bold px-1.5 py-0.5 text-[9px] font-mono">INV</span>
                         <div>
-                          <div className="font-bold text-foreground font-mono text-[11px]">INV-2026-00841</div>
+                          <div className="font-bold text-foreground font-mono text-[11px]">—</div>
                           <div className="text-[10px] text-muted-foreground">LED High Bay Lights</div>
                         </div>
                       </div>
@@ -652,7 +652,7 @@ function SupplierPortalPage() {
                         <div className="text-[11px] font-bold text-emerald-600 flex items-center gap-1 justify-end">
                           Payment Scheduled <Check className="h-3 w-3" />
                         </div>
-                        <div className="text-[10px] text-muted-foreground">30 Aug 2026</div>
+                        <div className="text-[10px] text-muted-foreground">—</div>
                       </div>
                     </div>
                   </div>
@@ -824,37 +824,8 @@ function SupplierPortalPage() {
                   </thead>
                   <tbody className="divide-y divide-border/60 text-foreground">
                     <tr>
-                      <td className="p-2.5 font-mono font-bold text-primary">RFQ-2026-00124</td>
-                      <td className="p-2.5 font-semibold">Power Cables & Connectors (1000m)</td>
-                      <td className="p-2.5 text-rose-600 font-bold">29 Aug 2026 (2 Days Left)</td>
-                      <td className="p-2.5 text-center">
-                        <span className="rounded bg-amber-500/10 text-amber-600 px-2 py-0.5 text-[9px] font-bold">Bid Open</span>
-                      </td>
-                      <td className="p-2.5 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setShowRfqModal(true)}
-                          className="rounded bg-primary px-2.5 py-1 text-[10px] font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
-                        >
-                          Submit Quotation
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-mono font-bold text-primary">RFQ-2026-00130</td>
-                      <td className="p-2.5 font-semibold">MCB Distribution Units (50 Units)</td>
-                      <td className="p-2.5 text-muted-foreground">05 Sep 2026</td>
-                      <td className="p-2.5 text-center">
-                        <span className="rounded bg-blue-500/10 text-blue-600 px-2 py-0.5 text-[9px] font-bold">Bid Open</span>
-                      </td>
-                      <td className="p-2.5 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setShowRfqModal(true)}
-                          className="rounded bg-primary px-2.5 py-1 text-[10px] font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
-                        >
-                          Submit Quotation
-                        </button>
+                      <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -896,21 +867,8 @@ function SupplierPortalPage() {
                   </thead>
                   <tbody className="divide-y divide-border/60 text-foreground">
                     <tr>
-                      <td className="p-2.5 font-mono font-bold text-primary">QUOT-2026-00384</td>
-                      <td className="p-2.5 font-mono text-muted-foreground">RFQ-2026-00124</td>
-                      <td className="p-2.5">25 Aug 2026</td>
-                      <td className="p-2.5 text-right font-mono font-bold">₹ 6,76,507.00</td>
-                      <td className="p-2.5 text-center">
-                        <span className="rounded bg-blue-500/10 text-blue-600 px-2 py-0.5 text-[9px] font-bold">Under Technical Review</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-mono font-bold text-primary">QUOT-2026-00360</td>
-                      <td className="p-2.5 font-mono text-muted-foreground">RFQ-2026-00109</td>
-                      <td className="p-2.5">14 Aug 2026</td>
-                      <td className="p-2.5 text-right font-mono font-bold">₹ 24,50,000.00</td>
-                      <td className="p-2.5 text-center">
-                        <span className="rounded bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-[9px] font-bold">Awarded (PO Issued)</span>
+                      <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -1013,21 +971,8 @@ function SupplierPortalPage() {
                   </thead>
                   <tbody className="divide-y divide-border/60 text-foreground">
                     <tr>
-                      <td className="p-2.5 font-mono font-bold text-primary">INV-2026-00841</td>
-                      <td className="p-2.5 font-mono text-muted-foreground">PO-2026-00418</td>
-                      <td className="p-2.5 text-right font-mono font-bold">₹ 11,80,000.00</td>
-                      <td className="p-2.5 text-emerald-600 font-semibold">30 Aug 2026 (Scheduled)</td>
-                      <td className="p-2.5 text-center">
-                        <span className="rounded bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-[9px] font-bold">Matched & Approved</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-mono font-bold text-primary">INV-2026-00875</td>
-                      <td className="p-2.5 font-mono text-muted-foreground">PO-2026-00421</td>
-                      <td className="p-2.5 text-right font-mono font-bold">₹ 5,02,282.00</td>
-                      <td className="p-2.5 text-rose-600 font-semibold">Correction Required</td>
-                      <td className="p-2.5 text-center">
-                        <span className="rounded bg-rose-500/10 text-rose-600 px-2 py-0.5 text-[9px] font-bold">Quantity Variance</span>
+                      <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -1124,7 +1069,7 @@ function SupplierPortalPage() {
                 <label className="text-muted-foreground font-medium block mb-1">Target RFQ *</label>
                 <input
                   type="text"
-                  defaultValue="RFQ-2026-00124 (Power Cables & Connectors)"
+                  
                   className="w-full rounded-lg border border-border bg-background p-2 font-mono text-primary font-bold"
                 />
               </div>
@@ -1133,7 +1078,7 @@ function SupplierPortalPage() {
                 <label className="text-muted-foreground font-medium block mb-1">Quoted Net Value (INR) *</label>
                 <input
                   type="text"
-                  defaultValue="₹ 6,76,507.00"
+                  
                   className="w-full rounded-lg border border-border bg-background p-2 font-mono text-emerald-600 font-bold"
                 />
               </div>
@@ -1185,7 +1130,7 @@ function SupplierPortalPage() {
                 <label className="text-muted-foreground font-medium block mb-1">Purchase Order</label>
                 <input
                   type="text"
-                  defaultValue="PO-2026-00421"
+                  
                   className="w-full rounded-lg border border-border bg-background p-2 font-mono font-bold"
                 />
               </div>
@@ -1194,7 +1139,7 @@ function SupplierPortalPage() {
                 <label className="text-muted-foreground font-medium block mb-1">LR / Consignment Note No.</label>
                 <input
                   type="text"
-                  defaultValue="LR-8899214"
+                  
                   className="w-full rounded-lg border border-border bg-background p-2 font-mono font-semibold"
                 />
               </div>
@@ -1246,7 +1191,7 @@ function SupplierPortalPage() {
                 <label className="text-muted-foreground font-medium block mb-1">Invoice Number</label>
                 <input
                   type="text"
-                  defaultValue="INV-2026-00875-REV"
+                  
                   className="w-full rounded-lg border border-border bg-background p-2 font-mono font-bold"
                 />
               </div>
@@ -1255,7 +1200,7 @@ function SupplierPortalPage() {
                 <label className="text-muted-foreground font-medium block mb-1">Invoice Amount (INR)</label>
                 <input
                   type="text"
-                  defaultValue="₹ 5,02,282.00"
+                  
                   className="w-full rounded-lg border border-border bg-background p-2 font-mono text-emerald-600 font-bold"
                 />
               </div>
@@ -1317,7 +1262,7 @@ function SupplierPortalPage() {
                 <label className="text-muted-foreground font-medium block mb-1">Description *</label>
                 <textarea
                   rows={3}
-                  defaultValue="Requesting expedited release of scheduled payment for INV-2026-00841."
+                  
                   className="w-full rounded-lg border border-border bg-background p-2 text-foreground"
                 />
               </div>

@@ -2067,30 +2067,10 @@ function ReportsPage() {
                           </tr>
                         </thead>
                         <tbody>
-                          <tr className="border-b border-border font-bold bg-secondary/10">
-                            <td className="p-2.5">Gross Benchmark Activity</td>
-                            <td className="p-2.5 text-right tabular">48,753,920.00</td>
-                            <td className="p-2.5 text-right tabular">43,354,210.00</td>
-                          </tr>
-                          <tr className="border-b border-border">
-                            <td className="p-2.5 pl-5 text-muted-foreground">Direct Operational Cost Benchmark</td>
-                            <td className="p-2.5 text-right tabular">(30,508,290.00)</td>
-                            <td className="p-2.5 text-right tabular">(27,100,000.00)</td>
-                          </tr>
-                          <tr className="border-b border-border font-bold bg-muted/40">
-                            <td className="p-2.5 pl-3">Gross Benchmark Margin</td>
-                            <td className="p-2.5 text-right tabular">18,245,630.00</td>
-                            <td className="p-2.5 text-right tabular">16,254,210.00</td>
-                          </tr>
-                          <tr className="border-b border-border">
-                            <td className="p-2.5 pl-5 text-muted-foreground">Overhead & Indirect Allocation</td>
-                            <td className="p-2.5 text-right tabular">(8,254,120.00)</td>
-                            <td className="p-2.5 text-right tabular">(7,354,000.00)</td>
-                          </tr>
-                          <tr className="border-b border-border font-bold bg-primary/10 text-primary">
-                            <td className="p-2.5 pl-3">Net Benchmark Output</td>
-                            <td className="p-2.5 text-right tabular">7,856,410.00</td>
-                            <td className="p-2.5 text-right tabular">7,000,210.00</td>
+                          <tr>
+                            <td colSpan={3} className="py-6 text-center text-xs text-muted-foreground">
+                              Nothing recorded yet
+                            </td>
                           </tr>
                         </tbody>
                       </table>

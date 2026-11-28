@@ -214,7 +214,7 @@ export function IotPage({
   // New file upload state
   const [uploadFileName, setUploadFileName] = useState("");
   const [uploadCategory, setUploadCategory] = useState("Architecture");
-  const [uploadFileSize, setUploadFileSize] = useState("1.8 MB");
+  const [uploadFileSize, setUploadFileSize] = useState("");
 
   // Linked Entity Inspection Modal
   const [linkedEntityModal, setLinkedEntityModal] = useState<{
@@ -248,7 +248,7 @@ export function IotPage({
     businessObjective: "",
     iotUseCase: "",
     deploymentEnvironment: "",
-    targetDevices: ["EV Charger", "Gateway", "Energy Meter"],
+    targetDevices: [] as string[],
     businessOutcome: "",
     developmentStatus: "",
     deviceType: "",
@@ -258,9 +258,9 @@ export function IotPage({
     gatewayType: "",
     deviceFirmwareVersion: "",
     approvalDecision: "Approved with Conditions",
-    reviewComments: "Overall solution is good. Please address the minor security recommendations.",
-    approvalDate: "20 Jun 2024",
-    recommendation: "Proceed to Production",
+    reviewComments: "",
+    approvalDate: "",
+    recommendation: "",
   });
 
   // Keep form data aligned with record
@@ -1146,7 +1146,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                       <CardTitle className="text-sm font-bold">Device Management</CardTitle>
                     </div>
                     <Badge variant="outline" className="text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800">
-                      6 Controls
+                      —
                     </Badge>
                   </div>
                 </CardHeader>
@@ -1939,11 +1939,11 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
           <div className="space-y-4 py-2 text-xs">
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                <span className="text-emerald-700 dark:text-emerald-300 font-bold text-lg block font-mono">1,240</span>
+                <span className="text-emerald-700 dark:text-emerald-300 font-bold text-lg block font-mono">—</span>
                 <span className="text-[11px] text-muted-foreground">Active Nodes</span>
               </div>
               <div className="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-lg border border-blue-200 dark:border-blue-800">
-                <span className="text-blue-700 dark:text-blue-300 font-bold text-lg block font-mono">99.98%</span>
+                <span className="text-blue-700 dark:text-blue-300 font-bold text-lg block font-mono">—</span>
                 <span className="text-[11px] text-muted-foreground">Uptime</span>
               </div>
               <div className="p-3 bg-purple-50 dark:bg-purple-950/40 rounded-lg border border-purple-200 dark:border-purple-800">
@@ -2068,7 +2068,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                 <div>Voltage: <span className="font-mono font-bold text-blue-600">230.4 V</span></div>
                 <div>Current: <span className="font-mono font-bold text-blue-600">31.8 A</span></div>
                 <div>Temp: <span className="font-mono font-bold text-amber-600">38.2 °C</span></div>
-                <div>Health Score: <span className="font-mono font-bold text-emerald-600">98%</span></div>
+                <div>Health Score: <span className="font-mono font-bold text-emerald-600">—</span></div>
               </div>
             </div>
           </div>
@@ -2101,7 +2101,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
           <div className="space-y-3 py-2 text-xs">
             <div>
               <label className="font-semibold block mb-1">Target Firmware Version</label>
-              <Input defaultValue="1.3.6-rc2" className="h-8 text-xs font-mono" />
+              <Input className="h-8 text-xs font-mono" />
             </div>
             <div>
               <label className="font-semibold block mb-1">Rollout Strategy</label>

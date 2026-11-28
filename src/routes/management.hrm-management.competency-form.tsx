@@ -127,41 +127,13 @@ export const Route = createFileRoute("/management/hrm-management/competency-form
 
 // --- Data Models ---
 
-const COMPETENCY_SUMMARY_PIE = [
-  { name: "Expert (5)", value: 15, color: "#10B981" },
-  { name: "Advanced (4)", value: 35, color: "#2563EB" },
-  { name: "Proficient (3)", value: 33, color: "#F59E0B" },
-  { name: "Developing (2)", value: 12, color: "#FB923C" },
-  { name: "Beginner (1)", value: 5, color: "#EF4444" },
-];
+const COMPETENCY_SUMMARY_PIE = [] as Array<{ name: string; value: number; color: string }>;
 
-const CATEGORY_SCORES = [
-  { name: "Technical", score: 4.3, color: "bg-blue-600" },
-  { name: "Problem Solving", score: 4.2, color: "bg-blue-600" },
-  { name: "Functional", score: 4.0, color: "bg-emerald-600" },
-  { name: "Communication", score: 3.6, color: "bg-amber-500" },
-  { name: "Leadership", score: 3.2, color: "bg-orange-500" },
-  { name: "Innovation", score: 4.1, color: "bg-blue-600" },
-];
+const CATEGORY_SCORES = [] as Array<{ name: string; score: number; color: string }>;
 
-const ASSESSMENT_DETAILS = [
-  { name: "Technical Expertise", req: 4, cur: 5, gap: 0, score: "92%", weight: "15%", rating: 5 },
-  { name: "Problem Solving", req: 4, cur: 4, gap: 0, score: "88%", weight: "15%", rating: 4 },
-  { name: "Functional Knowledge", req: 4, cur: 4, gap: 0, score: "85%", weight: "15%", rating: 4 },
-  { name: "Communication", req: 4, cur: 3, gap: 1, score: "72%", weight: "10%", rating: 3 },
-  { name: "Leadership", req: 4, cur: 3, gap: 1, score: "65%", weight: "15%", rating: 3 },
-  { name: "Innovation", req: 4, cur: 4, gap: 0, score: "84%", weight: "10%", rating: 4 },
-  { name: "Collaboration", req: 4, cur: 4, gap: 0, score: "85%", weight: "10%", rating: 4 },
-  { name: "Strategic Thinking", req: 4, cur: 3, gap: 1, score: "66%", weight: "10%", rating: 3 },
-];
+const ASSESSMENT_DETAILS = [] as Array<{ name: string; req: number; cur: number; gap: number; score: string; weight: string; rating: number }>;
 
-const GAP_ANALYSIS = [
-  { competency: "Leadership", gap: 1.0, priority: "High" },
-  { competency: "Strategic Thinking", gap: 1.0, priority: "High" },
-  { competency: "Communication", gap: 1.0, priority: "Medium" },
-  { competency: "Delegation", gap: 0.5, priority: "Medium" },
-  { competency: "Innovation", gap: 0.5, priority: "Medium" },
-];
+const GAP_ANALYSIS = [] as Array<{ competency: string; gap: number; priority: string }>;
 
 const DEVELOPMENT_PLANS = [
   { competency: "Leadership", plan: "Leadership Program", target: "30 Sep 2024", progress: 78, status: "In Progress" },
@@ -260,7 +232,7 @@ function CompetencyFormPage() {
                   Active
                 </span>
               </div>
-              <div className="font-mono text-xs font-semibold text-slate-700">EMP-000125</div>
+              <div className="font-mono text-xs font-semibold text-slate-700">—</div>
               <div className="text-xs text-muted-foreground font-medium">
                 Senior Mechanical Engineer • Engineering Department
               </div>
@@ -275,7 +247,7 @@ function CompetencyFormPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs divide-x divide-slate-100 shrink-0">
               <div className="px-2.5 whitespace-nowrap">
                 <span className="text-[10px] text-muted-foreground">Assessment Number</span>
-                <div className="font-bold text-slate-900 font-mono mt-0.5">CA-2024-00025</div>
+                <div className="font-bold text-slate-900 font-mono mt-0.5">—</div>
               </div>
 
               <div className="px-2.5 whitespace-nowrap">
@@ -303,7 +275,7 @@ function CompetencyFormPage() {
 
               <div className="px-2.5 whitespace-nowrap">
                 <span className="text-[10px] text-muted-foreground">Assessment Date</span>
-                <div className="font-bold text-slate-900 mt-0.5">14 May 2024</div>
+                <div className="font-bold text-slate-900 mt-0.5">—</div>
               </div>
             </div>
           </div>
@@ -317,7 +289,7 @@ function CompetencyFormPage() {
               </div>
               <div>
                 <div className="text-[10px] text-muted-foreground font-semibold">Overall Competency Rating</div>
-                <div className="text-sm font-extrabold text-slate-900 font-mono">4.1 / 5</div>
+                <div className="text-sm font-extrabold text-slate-900 font-mono">—</div>
                 <div className="text-[9px] text-amber-700 font-semibold">Very Good</div>
               </div>
             </div>
@@ -329,7 +301,7 @@ function CompetencyFormPage() {
               </div>
               <div>
                 <div className="text-[10px] text-muted-foreground font-semibold">Overall Score</div>
-                <div className="text-sm font-extrabold text-emerald-700 font-mono">82%</div>
+                <div className="text-sm font-extrabold text-emerald-700 font-mono">—</div>
               </div>
             </div>
 
@@ -340,7 +312,7 @@ function CompetencyFormPage() {
               </div>
               <div>
                 <div className="text-[10px] text-muted-foreground font-semibold">Competency Gap</div>
-                <div className="text-sm font-extrabold text-primary font-mono">0.9</div>
+                <div className="text-sm font-extrabold text-primary font-mono">—</div>
                 <div className="text-[9px] text-primary font-semibold">Moderate</div>
               </div>
             </div>
@@ -374,7 +346,7 @@ function CompetencyFormPage() {
               </div>
               <div>
                 <div className="text-[10px] text-muted-foreground font-semibold">Total Competencies</div>
-                <div className="text-sm font-extrabold text-slate-900 font-mono">12</div>
+                <div className="text-sm font-extrabold text-slate-900 font-mono">—</div>
               </div>
             </div>
           </div>
@@ -440,7 +412,7 @@ function CompetencyFormPage() {
                     </RePieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-base font-extrabold text-slate-900 font-mono">4.1 / 5</span>
+                    <span className="text-base font-extrabold text-slate-900 font-mono">—</span>
                     <span className="text-[8px] text-muted-foreground">Overall Rating</span>
                   </div>
                 </div>
@@ -650,7 +622,7 @@ function CompetencyFormPage() {
                       <div className="font-bold text-slate-900">Manager Evaluation</div>
                       <div className="text-[8px] text-muted-foreground">Arun Kumar (Engineering Manager)</div>
                     </div>
-                    <span className="font-mono font-extrabold text-sm text-slate-900">4.3 / 5</span>
+                    <span className="font-mono font-extrabold text-sm text-slate-900">—</span>
                   </div>
 
                   <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-100">
@@ -658,7 +630,7 @@ function CompetencyFormPage() {
                       <div className="font-bold text-slate-900">Peer Average Rating</div>
                       <div className="text-[8px] text-muted-foreground">3 Peer Reviewers Synthesized</div>
                     </div>
-                    <span className="font-mono font-extrabold text-sm text-blue-700">4.4 / 5</span>
+                    <span className="font-mono font-extrabold text-sm text-blue-700">—</span>
                   </div>
 
                   <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-100">
@@ -666,7 +638,7 @@ function CompetencyFormPage() {
                       <div className="font-bold text-slate-900">Self Assessment Score</div>
                       <div className="text-[8px] text-muted-foreground">Sankar R</div>
                     </div>
-                    <span className="font-mono font-extrabold text-sm text-emerald-700">4.1 / 5</span>
+                    <span className="font-mono font-extrabold text-sm text-emerald-700">—</span>
                   </div>
                 </div>
 

@@ -94,9 +94,9 @@ function DocumentControlManagementPage() {
 
   // Master Form State
   const [docMaster, setDocMaster] = useState({
-    docId: "DOC-2024-000256",
-    docNumber: "SOP-ENG-001",
-    docTitle: "Standard Operating Procedure: Inverter Assembly",
+    docId: "",
+    docNumber: "",
+    docTitle: "",
     docType: "SOP",
     docCategory: "Technical Document",
     module: "Engineering",
@@ -106,10 +106,10 @@ function DocumentControlManagementPage() {
     department: "Plant Production Line A/B",
     branch: "Pune Plant Complex",
     docStatus: "Published",
-    effectiveDate: "2024-04-01",
-    expiryDate: "2026-03-31",
-    currentVersion: "v2.4",
-    description: "Standard operating procedure detailing step-by-step robotic stator insertion, busbar torque parameters (12.5 Nm), dielectric testing, and potting compound curing guidelines.",
+    effectiveDate: "",
+    expiryDate: "",
+    currentVersion: "",
+    description: "",
   });
 
   const FALLBACK_DOCS: { id: string; num: string; name: string; type: string; dept: string; ver: string; status: string; date: string; owner: string }[] = [];
@@ -134,8 +134,8 @@ function DocumentControlManagementPage() {
     num: "",
     name: "",
     type: "SOP",
-    dept: "Plant Production",
-    ver: "v1.0",
+    dept: "",
+    ver: "",
     owner: "",
   });
 
@@ -485,11 +485,11 @@ function DocumentControlManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Published On</span>
-                  <span className="font-mono text-muted-foreground text-[10px]">15 Apr 2024 10:30 AM</span>
+                  <span className="font-mono text-muted-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Next Review Date</span>
-                  <span className="font-mono text-foreground text-[10px]">01 Jan 2025</span>
+                  <span className="font-mono text-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Total Versions</span>
@@ -497,11 +497,11 @@ function DocumentControlManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Total Downloads</span>
-                  <span className="font-bold text-primary font-mono">124</span>
+                  <span className="font-bold text-primary font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Acknowledged Users</span>
-                  <span className="font-bold text-foreground font-mono">86 / 102</span>
+                  <span className="font-bold text-foreground font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Classification</span>
@@ -532,7 +532,7 @@ function DocumentControlManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">96%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -652,7 +652,7 @@ function DocumentControlManagementPage() {
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">Compliance Rating</span>
-                  <div className="text-xl font-bold font-mono text-foreground">98.4%</div>
+                  <div className="text-xl font-bold font-mono text-foreground">—</div>
                   <p className="text-[10px] text-primary font-medium">ISO 9001 / 27001</p>
                 </div>
               </div>
@@ -918,7 +918,7 @@ function DocumentControlManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 Apr 2024 10:30 AM</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
           </div>
         </div>
       </div>

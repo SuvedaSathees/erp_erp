@@ -63,72 +63,32 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_TRAININGS = [
-  {
-    id: "SKL-2026-0001",
-    name: "EVSE & Robotic Wireless Charging Technician Certification",
-    category: "Technical Skill Development",
-    authority: "Automotive Skills Development Council (ASDC) / MSDE",
-    provider: "National Skill Training Institute (NSTI Chennai)",
-    participants: "45 Engineers",
-    hours: "120 Hours",
-    budget: "₹12.50 Lakhs",
-    status: "Active / In Progress",
-    subsidy: "50% NSDC Reimbursed",
-    website: "https://www.msde.gov.in",
-  },
-  {
-    id: "SKL-2026-0002",
-    name: "National Apprenticeship Promotion Scheme (NAPS-2)",
-    category: "Apprenticeship Program",
-    authority: "Ministry of Skill Development & Entrepreneurship (MSDE)",
-    provider: "Magnertia In-House Manufacturing Facility (Namakkal)",
-    participants: "20 Apprentices",
-    hours: "1 Year On-the-Job",
-    budget: "₹18.00 Lakhs",
-    status: "Enrolled & Active",
-    subsidy: "₹1,500/mo Stipend Subsidy per Apprentice",
-    website: "https://www.apprenticeshipindia.gov.in",
-  },
-  {
-    id: "SKL-2026-0003",
-    name: "High-Voltage Power Electronics & WPT Safety Protocol",
-    category: "Workplace Health & Safety",
-    authority: "Central Electricity Authority (CEA) / TNSDC",
-    provider: "TUV Rheinland India Training Academy",
-    participants: "30 Technicians",
-    hours: "40 Hours",
-    budget: "₹8.00 Lakhs",
-    status: "Scheduled",
-    subsidy: "State Skill Mission Co-funded",
-    website: "https://www.tnsdc.tn.gov.in",
-  },
-];
+const SAMPLE_TRAININGS: Array<{ id: string; name: string; category: string; authority: string; provider: string; participants: string; hours: string; budget: string; status: string; subsidy: string; website: string }> = [];
 
 export function SkillDevelopmentPage() {
-  const [selectedItem, setSelectedItem] = useState(SAMPLE_TRAININGS[0]);
+  const [selectedItem, setSelectedItem] = useState<(typeof SAMPLE_TRAININGS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [programId, setProgramId] = useState("SKL-2026-0001");
+  const [programId, setProgramId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [category, setCategory] = useState("Technical Skill Development");
-  const [courseName, setCourseName] = useState(SAMPLE_TRAININGS[0].name);
-  const [nodalAuthority, setNodalAuthority] = useState(SAMPLE_TRAININGS[0].authority);
-  const [trainingProvider, setTrainingProvider] = useState(SAMPLE_TRAININGS[0].provider);
-  const [sector, setSector] = useState("EV Technology & Clean Mobility");
+  const [courseName, setCourseName] = useState("");
+  const [nodalAuthority, setNodalAuthority] = useState("");
+  const [trainingProvider, setTrainingProvider] = useState("");
+  const [sector, setSector] = useState("");
   const [targetParticipants, setTargetParticipants] = useState("Employees");
   const [trainingMode, setTrainingMode] = useState("Hybrid");
   const [certificationOutcome, setCertificationOutcome] = useState("ASDC Level 5 NSQF Certificate");
-  const [startDate, setStartDate] = useState("2026-09-01");
-  const [endDate, setEndDate] = useState("2026-11-30");
-  const [location, setLocation] = useState("Namakkal Headquarters & Virtual LMS");
-  const [participantCount, setParticipantCount] = useState("45");
-  const [totalHours, setTotalHours] = useState("120");
-  const [trainingBudget, setTrainingBudget] = useState("12,50,000");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [location, setLocation] = useState("");
+  const [participantCount, setParticipantCount] = useState("");
+  const [totalHours, setTotalHours] = useState("");
+  const [trainingBudget, setTrainingBudget] = useState("");
   const [sponsorshipType, setSponsorshipType] = useState("Government-Supported (50% NSDC)");
   const [programStatus, setProgramStatus] = useState("Active / In Progress");
-  const [website, setWebsite] = useState(SAMPLE_TRAININGS[0].website);
+  const [website, setWebsite] = useState("");
 
   // Technical Competencies Checklist
   const [competencies, setCompetencies] = useState({
@@ -148,15 +108,15 @@ export function SkillDevelopmentPage() {
 
   // Due Diligence Checklist
   const [dueDiligence, setDueDiligence] = useState({
-    trainingProposalApproved: true,
-    participantListEnrolled: true,
-    trainerAccredited: true,
-    schemeEligibilityVerified: true,
-    budgetSanctioned: true,
-    attendanceRegisterLive: true,
-    assessmentRecordsMapped: true,
+    trainingProposalApproved: false,
+    participantListEnrolled: false,
+    trainerAccredited: false,
+    schemeEligibilityVerified: false,
+    budgetSanctioned: false,
+    attendanceRegisterLive: false,
+    assessmentRecordsMapped: false,
     nsqfCertificatesGenerated: false,
-    stipendClaimsUploaded: true,
+    stipendClaimsUploaded: false,
     completionReportReady: false,
   });
 
@@ -288,7 +248,7 @@ export function SkillDevelopmentPage() {
               <span>NAPS Apprentices</span>
               <GraduationCap className="h-4 w-4 text-blue-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">20 Active</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Direct Benefit Transfer Enabled</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -296,7 +256,7 @@ export function SkillDevelopmentPage() {
               <span>Training Hours Delivered</span>
               <Clock className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">4,200 Hrs</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Classroom, Lab & On-the-Job</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -304,7 +264,7 @@ export function SkillDevelopmentPage() {
               <span>Govt Subsidy Reimbursement</span>
               <DollarSign className="h-4 w-4 text-amber-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹14.80 L</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">MSDE / NSDC Claims Received</div>
           </div>
         </div>
@@ -651,7 +611,7 @@ export function SkillDevelopmentPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedItem.id === item.id && "bg-primary/5 font-semibold"
+                      selectedItem?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

@@ -169,27 +169,27 @@ export function NcrHistoryTab({ record, onChange }: NcrHistoryTabProps) {
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div className="bg-muted/30 p-3 rounded-lg border border-border/60 text-center">
             <span className="text-[11px] text-muted-foreground font-semibold block">Total NCRs</span>
-            <span className="text-lg font-bold font-mono text-foreground">156</span>
+            <span className="text-lg font-bold font-mono text-foreground">—</span>
           </div>
 
           <div className="bg-blue-50/40 dark:bg-blue-950/20 p-3 rounded-lg border border-blue-200 dark:border-blue-900/50 text-center">
             <span className="text-[11px] text-blue-700 dark:text-blue-300 font-semibold block">Open NCRs</span>
-            <span className="text-lg font-bold font-mono text-blue-700 dark:text-blue-300">38</span>
+            <span className="text-lg font-bold font-mono text-blue-700 dark:text-blue-300">—</span>
           </div>
 
           <div className="bg-rose-50/40 dark:bg-rose-950/20 p-3 rounded-lg border border-rose-200 dark:border-rose-900/50 text-center">
             <span className="text-[11px] text-rose-700 dark:text-rose-300 font-semibold block">Critical NCRs</span>
-            <span className="text-lg font-bold font-mono text-rose-700 dark:text-rose-300">4</span>
+            <span className="text-lg font-bold font-mono text-rose-700 dark:text-rose-300">—</span>
           </div>
 
           <div className="bg-amber-50/40 dark:bg-amber-950/20 p-3 rounded-lg border border-amber-200 dark:border-amber-900/50 text-center">
             <span className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold block">Overdue NCRs</span>
-            <span className="text-lg font-bold font-mono text-amber-700 dark:text-amber-300">7</span>
+            <span className="text-lg font-bold font-mono text-amber-700 dark:text-amber-300">—</span>
           </div>
 
           <div className="bg-emerald-50/40 dark:bg-emerald-950/20 p-3 rounded-lg border border-emerald-200 dark:border-emerald-900/50 text-center">
             <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold block">Avg Closure Time</span>
-            <span className="text-lg font-bold font-mono text-emerald-700 dark:text-emerald-300">4.2 Days</span>
+            <span className="text-lg font-bold font-mono text-emerald-700 dark:text-emerald-300">—</span>
           </div>
         </div>
 
@@ -200,26 +200,26 @@ export function NcrHistoryTab({ record, onChange }: NcrHistoryTabProps) {
             <div className="space-y-1.5">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">In-Process Inspection</span>
-                <span className="font-bold font-mono">32%</span>
+                <span className="font-bold font-mono">—</span>
               </div>
               <div className="w-full bg-muted rounded-full h-1.5">
-                <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: "32%" }} />
+                <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: "0%" }} />
               </div>
 
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Incoming Quality (IQC)</span>
-                <span className="font-bold font-mono">27%</span>
+                <span className="font-bold font-mono">—</span>
               </div>
               <div className="w-full bg-muted rounded-full h-1.5">
-                <div className="bg-emerald-600 h-1.5 rounded-full" style={{ width: "27%" }} />
+                <div className="bg-emerald-600 h-1.5 rounded-full" style={{ width: "0%" }} />
               </div>
 
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Final Inspection (FQC)</span>
-                <span className="font-bold font-mono">18%</span>
+                <span className="font-bold font-mono">—</span>
               </div>
               <div className="w-full bg-muted rounded-full h-1.5">
-                <div className="bg-primary h-1.5 rounded-full" style={{ width: "18%" }} />
+                <div className="bg-primary h-1.5 rounded-full" style={{ width: "0%" }} />
               </div>
             </div>
           </div>

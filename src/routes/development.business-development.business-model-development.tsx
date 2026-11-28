@@ -56,6 +56,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/business-model-development",
 )({
@@ -158,7 +159,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -601,12 +602,12 @@ function BusinessModelDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          <ScoreGauge label="Overall Score" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Market Score" score={formData.marketScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Revenue Score" score={formData.revenueScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Profitability" score={formData.profitabilityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Scalability" score={formData.scalabilityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="AI Business Score" score={formData.aiHealthScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Score" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Market Score" score={formData.marketScore} size="normal" />
+          <ScoreGauge label="Revenue Score" score={formData.revenueScore} size="normal" />
+          <ScoreGauge label="Profitability" score={formData.profitabilityScore} size="normal" />
+          <ScoreGauge label="Scalability" score={formData.scalabilityScore} size="normal" />
+          <ScoreGauge label="AI Business Score" score={formData.aiHealthScore} size="normal" />
           <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card p-3 shadow-xs text-center transition-all hover:border-primary/30">
             <div className="rounded-full bg-emerald-500/10 p-2 text-emerald-600">
               <TrendingUp className="h-6 w-6" />

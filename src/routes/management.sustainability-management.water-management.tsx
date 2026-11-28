@@ -116,10 +116,9 @@ function WaterManagementPage() {
                 <Droplet className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">2.48 <span className="text-xs font-normal text-slate-500">ML</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">ML</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-8% vs prev period</span>
             </div>
           </div>
 
@@ -131,10 +130,9 @@ function WaterManagementPage() {
                 <Droplet className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">2.16 <span className="text-xs font-normal text-slate-500">ML</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">ML</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-10% vs prev period</span>
             </div>
           </div>
 
@@ -146,10 +144,9 @@ function WaterManagementPage() {
                 <Recycle className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">38%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+12% vs prev period</span>
             </div>
           </div>
 
@@ -161,10 +158,9 @@ function WaterManagementPage() {
                 <Activity className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">16.8 <span className="text-xs font-normal text-slate-500">L/u</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">L/u</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-14% vs prev period</span>
             </div>
           </div>
 
@@ -176,10 +172,9 @@ function WaterManagementPage() {
                 <DollarSign className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">₹ 12.4 <span className="text-xs font-normal text-slate-500">L</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">L</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-6% vs prev period</span>
             </div>
           </div>
 
@@ -191,7 +186,7 @@ function WaterManagementPage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">100%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-emerald-600 mt-1">0 Open Issues</div>
           </div>
         </div>
@@ -205,7 +200,7 @@ function WaterManagementPage() {
           <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-2 text-xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h3 className="text-sm font-bold text-slate-900">1. Water Management Details</h3>
-              <span className="text-blue-700 font-mono font-semibold">WM-2026-001</span>
+              <span className="text-blue-700 font-mono font-semibold">—</span>
             </div>
 
             <div className="space-y-1.5">
@@ -255,17 +250,7 @@ function WaterManagementPage() {
             </div>
 
             <div className="h-36 flex items-end justify-between gap-2 pt-2 px-1">
-              {[
-                { m: "Jan", fresh: 130, rec: 50 },
-                { m: "Feb", fresh: 125, rec: 55 },
-                { m: "Mar", fresh: 120, rec: 60 },
-                { m: "Apr", fresh: 135, rec: 62 },
-                { m: "May", fresh: 145, rec: 70 },
-                { m: "Jun", fresh: 150, rec: 75 },
-                { m: "Jul", fresh: 140, rec: 78 },
-                { m: "Aug", fresh: 138, rec: 80 },
-                { m: "Sep", fresh: 134, rec: 82 },
-              ].map((p) => (
+              {([] as Array<{ m: string; fresh: number; rec: number }>).map((p) => (
                 <div key={p.m} className="flex-1 flex flex-col items-center gap-1">
                   <div className="w-full flex flex-col justify-end h-28 gap-0.5">
                     <div style={{ height: `${(p.rec / 240) * 100}%` }} className="w-full bg-emerald-500 rounded-t" title={`Recycled: ${p.rec} kL`} />
@@ -291,7 +276,7 @@ function WaterManagementPage() {
                 <div className="text-[9px] text-slate-500">Total Discharge</div>
               </div>
               <div className="p-2 rounded-lg bg-slate-50 border border-slate-100">
-                <div className="font-bold text-emerald-700">100%</div>
+                <div className="font-bold text-emerald-700">—</div>
                 <div className="text-[9px] text-slate-500">Quality Limits</div>
               </div>
             </div>
@@ -302,7 +287,7 @@ function WaterManagementPage() {
             <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">Water Source Mix (FY 2026)</h3>
             <div className="py-2 flex flex-col items-center justify-center">
               <div className="h-24 w-24 rounded-full border-6 border-blue-500 border-t-teal-400 border-r-emerald-500 border-b-purple-500 flex flex-col items-center justify-center">
-                <span className="text-xs font-bold text-slate-900">2.48</span>
+                <span className="text-xs font-bold text-slate-900">—</span>
                 <span className="text-[9px] text-slate-500">ML Intake</span>
               </div>
             </div>
@@ -310,23 +295,23 @@ function WaterManagementPage() {
             <div className="space-y-1 text-xs">
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-blue-500" /> Municipal</span>
-                <strong className="text-slate-900">42%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-teal-500" /> Borewell</span>
-                <strong className="text-slate-900">24%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500" /> Recycled</span>
-                <strong className="text-slate-900">18%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400" /> Rainwater</span>
-                <strong className="text-slate-900">8%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-purple-500" /> Treated WW</span>
-                <strong className="text-slate-900">6%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
             </div>
           </div>
@@ -355,32 +340,9 @@ function WaterManagementPage() {
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 <tr>
-                  <td className="py-2">28 Sep, 10:00</td>
-                  <td className="py-2 font-mono font-semibold text-blue-700">WM-PL-001</td>
-                  <td className="py-2">Intake</td>
-                  <td className="py-2 font-bold text-slate-900">125.4 m³</td>
-                  <td className="py-2 text-slate-500">IoT</td>
-                </tr>
-                <tr>
-                  <td className="py-2">28 Sep, 10:00</td>
-                  <td className="py-2 font-mono font-semibold text-cyan-700">WM-PL-002</td>
-                  <td className="py-2">Consumption</td>
-                  <td className="py-2 font-bold text-slate-900">98.2 m³</td>
-                  <td className="py-2 text-slate-500">SCADA</td>
-                </tr>
-                <tr>
-                  <td className="py-2">28 Sep, 09:00</td>
-                  <td className="py-2 font-mono font-semibold text-emerald-700">WM-RO-001</td>
-                  <td className="py-2">Recycled</td>
-                  <td className="py-2 font-bold text-slate-900">52.1 m³</td>
-                  <td className="py-2 text-slate-500">IoT</td>
-                </tr>
-                <tr>
-                  <td className="py-2">28 Sep, 08:00</td>
-                  <td className="py-2 font-mono font-semibold text-purple-700">WM-ETP-001</td>
-                  <td className="py-2">Discharge</td>
-                  <td className="py-2 font-bold text-slate-900">31.6 m³</td>
-                  <td className="py-2 text-slate-500">EMS</td>
+                  <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                    Nothing recorded yet
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -465,21 +427,21 @@ function WaterManagementPage() {
                   className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-emerald-500 cursor-pointer transition-all"
                 >
                   <div className="text-emerald-700 font-bold">Main Plant</div>
-                  <div className="text-[10px] text-slate-500 font-mono">WM-PL-001</div>
+                  <div className="text-[10px] text-slate-500 font-mono">—</div>
                 </div>
                 <div
                   onClick={() => { setSelectedMeterPin("WM-ETP-001"); showToast("ETP Recycling Unit: 52.1 m3 (Active Recirculation)"); }}
                   className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-blue-500 cursor-pointer transition-all"
                 >
                   <div className="text-blue-700 font-bold">ETP Plant</div>
-                  <div className="text-[10px] text-slate-500 font-mono">WM-ETP-001</div>
+                  <div className="text-[10px] text-slate-500 font-mono">—</div>
                 </div>
                 <div
                   onClick={() => { setSelectedMeterPin("WM-RD-001"); showToast("R&D Block Cooling Loop: 24.8 m3 (Normal)"); }}
                   className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-cyan-500 cursor-pointer transition-all"
                 >
                   <div className="text-cyan-700 font-bold">R&D Block</div>
-                  <div className="text-[10px] text-slate-500 font-mono">WM-RD-001</div>
+                  <div className="text-[10px] text-slate-500 font-mono">—</div>
                 </div>
               </div>
             </div>
@@ -561,7 +523,7 @@ function WaterManagementPage() {
                 </div>
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Source</label>
-                  <input type="text" defaultValue="Smart IoT Flow Meter" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                  <input type="text" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500" />
                 </div>
               </div>
             </div>
@@ -604,7 +566,7 @@ function WaterManagementPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Reporting Period</label>
-                  <input type="month" defaultValue="2026-09" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                  <input type="month" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500" />
                 </div>
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Output Format</label>

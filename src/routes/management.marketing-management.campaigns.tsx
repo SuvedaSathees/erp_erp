@@ -81,18 +81,18 @@ function CampaignsManagementPage() {
   const [activeTab, setActiveTab] = useState("campaign-master");
   const [showMaicwLegend, setShowMaicwLegend] = useState(false);
   const [checklist, setChecklist] = useState<Record<string, boolean>>({
-    chk1: true,
-    chk2: true,
-    chk3: true,
-    chk4: true,
-    chk5: true,
-    chk6: true,
-    chk7: true,
-    chk8: true,
-    chk9: true,
-    chk10: true,
-    chk11: true,
-    chk12: true,
+    chk1: false,
+    chk2: false,
+    chk3: false,
+    chk4: false,
+    chk5: false,
+    chk6: false,
+    chk7: false,
+    chk8: false,
+    chk9: false,
+    chk10: false,
+    chk11: false,
+    chk12: false,
   });
 
   const toggleChecklist = (key: string) => {
@@ -125,7 +125,7 @@ function CampaignsManagementPage() {
                   Active
                 </span>
                 <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-0.5 text-xs font-mono font-bold text-foreground/80 border border-border">
-                  CMP-2026-001
+                  —
                 </span>
                 <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
                   v1.0
@@ -284,7 +284,7 @@ function CampaignsManagementPage() {
               </div>
               <div className="card-soft p-3.5">
                 <div className="text-muted-foreground">Approved Budget</div>
-                <div className="text-base font-bold text-foreground mt-1">₹8,00,000</div>
+                <div className="text-base font-bold text-foreground mt-1">—</div>
                 <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">77.5% Utilized</div>
               </div>
             </div>
@@ -322,59 +322,10 @@ function CampaignsManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">LinkedIn Ads</td>
-                      <td className="py-3 text-right text-muted-foreground">₹2,00,000</td>
-                      <td className="py-3 text-right text-muted-foreground">100K</td>
-                      <td className="py-3 text-right font-bold text-foreground">150</td>
-                      <td className="py-3 text-right text-muted-foreground">60</td>
-                      <td className="py-3 text-right text-muted-foreground">25</td>
-                      <td className="py-3 text-right font-bold text-primary">₹30.0 L</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Google Ads (Search & Display)</td>
-                      <td className="py-3 text-right text-muted-foreground">₹1,50,000</td>
-                      <td className="py-3 text-right text-muted-foreground">150K</td>
-                      <td className="py-3 text-right font-bold text-foreground">180</td>
-                      <td className="py-3 text-right text-muted-foreground">70</td>
-                      <td className="py-3 text-right text-muted-foreground">30</td>
-                      <td className="py-3 text-right font-bold text-primary">₹35.0 L</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Email Marketing & Drips</td>
-                      <td className="py-3 text-right text-muted-foreground">₹50,000</td>
-                      <td className="py-3 text-right text-muted-foreground">25K</td>
-                      <td className="py-3 text-right font-bold text-foreground">100</td>
-                      <td className="py-3 text-right text-muted-foreground">45</td>
-                      <td className="py-3 text-right text-muted-foreground">20</td>
-                      <td className="py-3 text-right font-bold text-primary">₹20.0 L</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Industry Events & Expo</td>
-                      <td className="py-3 text-right text-muted-foreground">₹3,00,000</td>
-                      <td className="py-3 text-right text-muted-foreground">5K</td>
-                      <td className="py-3 text-right font-bold text-foreground">120</td>
-                      <td className="py-3 text-right text-muted-foreground">60</td>
-                      <td className="py-3 text-right text-muted-foreground">35</td>
-                      <td className="py-3 text-right font-bold text-primary">₹50.0 L</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Partner Marketing</td>
-                      <td className="py-3 text-right text-muted-foreground">₹1,00,000</td>
-                      <td className="py-3 text-right text-muted-foreground">20K</td>
-                      <td className="py-3 text-right font-bold text-foreground">80</td>
-                      <td className="py-3 text-right text-muted-foreground">40</td>
-                      <td className="py-3 text-right text-muted-foreground">20</td>
-                      <td className="py-3 text-right font-bold text-primary">₹25.0 L</td>
-                    </tr>
-                    <tr className="bg-muted/40 font-bold">
-                      <td className="py-3 font-sans text-foreground">Total / Portfolio</td>
-                      <td className="py-3 text-right text-foreground">₹8,00,000</td>
-                      <td className="py-3 text-right text-foreground">300K</td>
-                      <td className="py-3 text-right text-foreground">630</td>
-                      <td className="py-3 text-right text-foreground">275</td>
-                      <td className="py-3 text-right text-foreground">130</td>
-                      <td className="py-3 text-right text-emerald-600">₹1.60 Cr</td>
+                    <tr>
+                      <td colSpan={7} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -400,27 +351,27 @@ function CampaignsManagementPage() {
 
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 <div className="card-soft p-3 text-center border-border/70">
-                  <div className="text-base font-extrabold text-foreground font-mono">₹8,00,000</div>
+                  <div className="text-base font-extrabold text-foreground font-mono">—</div>
                   <div className="text-[11px] text-muted-foreground mt-0.5">Approved Budget</div>
                 </div>
                 <div className="card-soft p-3 text-center border-border/70">
-                  <div className="text-base font-extrabold text-foreground font-mono">₹7,50,000</div>
+                  <div className="text-base font-extrabold text-foreground font-mono">—</div>
                   <div className="text-[11px] text-muted-foreground mt-0.5">Planned Spend</div>
                 </div>
                 <div className="card-soft p-3 text-center border-border/70 bg-primary/5">
-                  <div className="text-base font-extrabold text-primary font-mono">₹6,20,000</div>
+                  <div className="text-base font-extrabold text-primary font-mono">—</div>
                   <div className="text-[11px] text-primary font-semibold mt-0.5">Actual Spend</div>
                 </div>
                 <div className="card-soft p-3 text-center border-border/70">
-                  <div className="text-base font-extrabold text-foreground font-mono">₹80,000</div>
+                  <div className="text-base font-extrabold text-foreground font-mono">—</div>
                   <div className="text-[11px] text-muted-foreground mt-0.5">Committed Spend</div>
                 </div>
                 <div className="card-soft p-3 text-center border-border/70 bg-emerald-500/5">
-                  <div className="text-base font-extrabold text-emerald-600 font-mono">₹1,00,000</div>
+                  <div className="text-base font-extrabold text-emerald-600 font-mono">—</div>
                   <div className="text-[11px] text-emerald-600 font-semibold mt-0.5">Available Budget</div>
                 </div>
                 <div className="card-soft p-3 text-center border-border/70 bg-blue-500/5">
-                  <div className="text-base font-extrabold text-blue-600 font-mono">77.5%</div>
+                  <div className="text-base font-extrabold text-blue-600 font-mono">—</div>
                   <div className="text-[11px] text-blue-600 font-semibold mt-0.5">Budget Utilization</div>
                 </div>
               </div>
@@ -433,22 +384,22 @@ function CampaignsManagementPage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                   <div className="p-3 rounded-lg border border-border/70 bg-background/60">
                     <span className="text-muted-foreground block text-[11px]">Cost per Lead (CPL)</span>
-                    <span className="text-base font-bold text-foreground font-mono">₹1,333</span>
+                    <span className="text-base font-bold text-foreground font-mono">—</span>
                     <span className="text-[10px] text-emerald-600 block mt-0.5">Spend ÷ 630 Leads</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border/70 bg-background/60">
                     <span className="text-muted-foreground block text-[11px]">Cost per MQL</span>
-                    <span className="text-base font-bold text-foreground font-mono">₹3,351</span>
+                    <span className="text-base font-bold text-foreground font-mono">—</span>
                     <span className="text-[10px] text-emerald-600 block mt-0.5">Spend ÷ 275 MQLs</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border/70 bg-background/60">
                     <span className="text-muted-foreground block text-[11px]">Customer Acquisition (CAC)</span>
-                    <span className="text-base font-bold text-foreground font-mono">₹36,470</span>
+                    <span className="text-base font-bold text-foreground font-mono">—</span>
                     <span className="text-[10px] text-muted-foreground block mt-0.5">Spend ÷ New Clients</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border/70 bg-background/60">
                     <span className="text-muted-foreground block text-[11px]">Return on Ad Spend (ROAS)</span>
-                    <span className="text-base font-bold text-emerald-600 font-mono">13.7x</span>
+                    <span className="text-base font-bold text-emerald-600 font-mono">—</span>
                     <span className="text-[10px] text-emerald-600 block mt-0.5">Attributed Rev ÷ Spend</span>
                   </div>
                 </div>
@@ -485,59 +436,9 @@ function CampaignsManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 font-mono text-muted-foreground">L1</td>
-                      <td className="py-2.5 font-semibold">Campaign Planner</td>
-                      <td className="py-2.5 text-muted-foreground">Arun Kumar</td>
-                      <td className="py-2.5 font-mono text-muted-foreground">01-Sep-2026</td>
-                      <td className="py-2.5 text-right">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 font-mono text-muted-foreground">L2</td>
-                      <td className="py-2.5 font-semibold">Commercial Review</td>
-                      <td className="py-2.5 text-muted-foreground">Vikram Singh (CSO)</td>
-                      <td className="py-2.5 font-mono text-muted-foreground">04-Sep-2026</td>
-                      <td className="py-2.5 text-right">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 font-mono text-muted-foreground">L3</td>
-                      <td className="py-2.5 font-semibold">Budget Review</td>
-                      <td className="py-2.5 text-muted-foreground">Siddharth Rao (Finance)</td>
-                      <td className="py-2.5 font-mono text-muted-foreground">06-Sep-2026</td>
-                      <td className="py-2.5 text-right">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 font-mono text-muted-foreground">L4</td>
-                      <td className="py-2.5 font-semibold">Brand Review</td>
-                      <td className="py-2.5 text-muted-foreground">Priya S (Brand Head)</td>
-                      <td className="py-2.5 font-mono text-muted-foreground">08-Sep-2026</td>
-                      <td className="py-2.5 text-right">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 font-mono text-muted-foreground">L5</td>
-                      <td className="py-2.5 font-semibold">Executive Authorization</td>
-                      <td className="py-2.5 text-muted-foreground">Managing Director</td>
-                      <td className="py-2.5 font-mono text-muted-foreground">12-Sep-2026</td>
-                      <td className="py-2.5 text-right">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>

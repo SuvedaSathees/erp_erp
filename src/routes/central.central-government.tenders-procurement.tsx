@@ -64,98 +64,55 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_TENDERS = [
-  {
-    id: "TND-2026-0001",
-    refNo: "GEM/2026/B/5891240",
-    title: "Supply, Installation & 5-Yr O&M of 120kW Dual-Gun DC Fast EV Chargers",
-    portal: "Government e-Marketplace (GeM)",
-    buyer: "Convergence Energy Services Limited (CESL)",
-    category: "Electrical / EV Charging Equipment",
-    value: "₹24.50 Cr",
-    emd: "Exempt (DPIIT / MSME)",
-    status: "Bid Submitted",
-    deadline: "2026-11-28",
-    evalStatus: "Technical Bid Under Evaluation",
-    website: "https://gem.gov.in",
-  },
-  {
-    id: "TND-2026-0002",
-    refNo: "CPPP/IOCL/EV/2026/89",
-    title: "Deployment of Robotic Wireless EV Charging Systems at Retail Outlets",
-    portal: "Central Public Procurement Portal (CPPP)",
-    buyer: "Indian Oil Corporation Limited (IOCL)",
-    category: "Robotics & Wireless EVSE",
-    value: "₹18.20 Cr",
-    emd: "₹36.40 Lakhs",
-    status: "Bid Preparation",
-    deadline: "2026-12-10",
-    evalStatus: "Pre-Bid Meeting Completed",
-    website: "https://eprocure.gov.in",
-  },
-  {
-    id: "TND-2026-0003",
-    refNo: "TNSTC/EVSE/2026/04",
-    title: "Depot Charging Infrastructure for 500 Electric City Buses",
-    portal: "Tamil Nadu e-Procurement",
-    buyer: "Tamil Nadu State Transport Corporation (TNSTC)",
-    category: "Fleet Heavy EVSE",
-    value: "₹42.00 Cr",
-    emd: "₹50.00 Lakhs",
-    status: "Awarded / L1",
-    deadline: "2026-08-30",
-    evalStatus: "LOA Issued / Contract Signing",
-    website: "https://tntenders.gov.in",
-  },
-];
+const SAMPLE_TENDERS: Array<{ id: string; refNo: string; title: string; portal: string; buyer: string; category: string; value: string; emd: string; status: string; deadline: string; evalStatus: string; website: string }> = [];
 
 export function TendersProcurementPage() {
-  const [selectedTender, setSelectedTender] = useState(SAMPLE_TENDERS[0]);
+  const [selectedTender, setSelectedTender] = useState<(typeof SAMPLE_TENDERS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [tenderId, setTenderId] = useState("TND-2026-0001");
+  const [tenderId, setTenderId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [portal, setPortal] = useState("Government e-Marketplace (GeM)");
-  const [refNo, setRefNo] = useState(SAMPLE_TENDERS[0].refNo);
-  const [tenderTitle, setTenderTitle] = useState(SAMPLE_TENDERS[0].title);
-  const [buyer, setBuyer] = useState(SAMPLE_TENDERS[0].buyer);
+  const [refNo, setRefNo] = useState("");
+  const [tenderTitle, setTenderTitle] = useState("");
+  const [buyer, setBuyer] = useState("");
   const [deptUnit, setDeptUnit] = useState("Electric Mobility Procurement Division");
   const [category, setCategory] = useState("Electrical / EV Charging Equipment");
   const [tenderType, setTenderType] = useState("Open Tender (Two-Bid Custom)");
-  const [deliveryLocation, setDeliveryLocation] = useState("Multiple Depots (Chennai, Coimbatore, Madurai)");
-  const [officialUrl, setOfficialUrl] = useState(SAMPLE_TENDERS[0].website);
-  const [estimatedValue, setEstimatedValue] = useState("24,50,00,000");
-  const [emdSecurity, setEmdSecurity] = useState("0 (DPIIT Startup Exemption Claimed)");
-  const [tenderFee, setTenderFee] = useState("0");
-  const [duration, setDuration] = useState("12 Months Execution + 5 Years O&M");
-  const [deadline, setDeadline] = useState(SAMPLE_TENDERS[0].deadline);
-  const [tenderStatus, setTenderStatus] = useState("Bid Submitted");
+  const [deliveryLocation, setDeliveryLocation] = useState("");
+  const [officialUrl, setOfficialUrl] = useState("");
+  const [estimatedValue, setEstimatedValue] = useState("");
+  const [emdSecurity, setEmdSecurity] = useState("");
+  const [tenderFee, setTenderFee] = useState("");
+  const [duration, setDuration] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [tenderStatus, setTenderStatus] = useState("Identified");
   const [evalStatus, setEvalStatus] = useState("Technical Bid Under Evaluation");
 
   // Supplier & Costing
-  const [supplierName, setSupplierName] = useState("Magnertia In-House SMT & Ingeteam Component Alliance");
-  const [supplierQuotation, setSupplierQuotation] = useState("16,20,00,000");
-  const [freightLogistics, setFreightLogistics] = useState("85,00,000");
-  const [otherCosts, setOtherCosts] = useState("1,45,00,000");
-  const [plannedBidPrice, setPlannedBidPrice] = useState("22,80,00,000");
-  const [bidOwner, setBidOwner] = useState("Head of Government Procurement & GeM Bidding");
+  const [supplierName, setSupplierName] = useState("");
+  const [supplierQuotation, setSupplierQuotation] = useState("");
+  const [freightLogistics, setFreightLogistics] = useState("");
+  const [otherCosts, setOtherCosts] = useState("");
+  const [plannedBidPrice, setPlannedBidPrice] = useState("");
+  const [bidOwner, setBidOwner] = useState("");
 
   // Readiness Checklist
   const [checklist, setChecklist] = useState({
-    scopeReviewed: true,
-    eligibilityVerified: true,
-    gemSellerActive: true,
-    techSpecsMatched: true,
-    supplierQuoteConfirmed: true,
-    msmeExemptionClaimed: true,
-    landedCostCalculated: true,
-    gstTreatmentVerified: true,
-    deliveryTimelineAssured: true,
-    warrantyTermsAccepted: true,
-    requiredCertificatesUploaded: true,
-    boardApprovalObtained: true,
-    submissionAckSaved: true,
+    scopeReviewed: false,
+    eligibilityVerified: false,
+    gemSellerActive: false,
+    techSpecsMatched: false,
+    supplierQuoteConfirmed: false,
+    msmeExemptionClaimed: false,
+    landedCostCalculated: false,
+    gstTreatmentVerified: false,
+    deliveryTimelineAssured: false,
+    warrantyTermsAccepted: false,
+    requiredCertificatesUploaded: false,
+    boardApprovalObtained: false,
+    submissionAckSaved: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -282,7 +239,7 @@ export function TendersProcurementPage() {
               <span>Active Tender Pipeline</span>
               <Gavel className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹84.70 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">3 High-Value EVSE Bids Live</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -646,7 +603,7 @@ export function TendersProcurementPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedTender.id === item.id && "bg-primary/5 font-semibold"
+                      selectedTender?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

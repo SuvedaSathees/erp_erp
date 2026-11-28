@@ -140,35 +140,11 @@ export const Route = createFileRoute("/management/hrm-management/employee-welfar
 
 // --- Data Models ---
 
-const FINANCIAL_BREAKDOWN_PIE = [
-  { name: "Medical Expenses", value: 32000, percentage: "80%", color: "#2563EB" },
-  { name: "Diagnostics", value: 5000, percentage: "12.5%", color: "#10B981" },
-  { name: "Medicines", value: 2500, percentage: "6.25%", color: "#F59E0B" },
-  { name: "Other", value: 500, percentage: "1.25%", color: "#EC4899" },
-];
+const FINANCIAL_BREAKDOWN_PIE = [] as Array<{ name: string; value: number; percentage: string; color: string }>;
 
-const CATEGORY_DISTRIBUTION_PIE = [
-  { name: "Health & Medical", value: 45, color: "#2563EB" },
-  { name: "Financial Assistance", value: 25, color: "#10B981" },
-  { name: "Insurance", value: 15, color: "#06B6D4" },
-  { name: "Education", value: 10, color: "#0A3C75" },
-  { name: "Other", value: 5, color: "#F59E0B" },
-];
+const CATEGORY_DISTRIBUTION_PIE = [] as Array<{ name: string; value: number; color: string }>;
 
-const UTILIZATION_TREND = [
-  { month: "Apr", amount: 2.5 },
-  { month: "May", amount: 3.8 },
-  { month: "Jun", amount: 4.5 },
-  { month: "Jul", amount: 6.2 },
-  { month: "Aug", amount: 10.2 },
-  { month: "Sep", amount: 8.4 },
-  { month: "Oct", amount: 7.1 },
-  { month: "Nov", amount: 8.9 },
-  { month: "Dec", amount: 9.5 },
-  { month: "Jan", amount: 11.2 },
-  { month: "Feb", amount: 12.4 },
-  { month: "Mar", amount: 14.8 },
-];
+const UTILIZATION_TREND = [] as Array<{ month: string; amount: number }>;
 
 function EmployeeWelfarePage() {
   const [activeTab, setActiveTab] = useState<string>("details");
@@ -251,7 +227,7 @@ function EmployeeWelfarePage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Welfare Number</span>
-              <div className="font-mono font-bold text-slate-900 text-sm truncate">WEL-2024-00521</div>
+              <div className="font-mono font-bold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
@@ -266,7 +242,7 @@ function EmployeeWelfarePage() {
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Request Date</span>
-              <div className="font-mono font-semibold text-slate-900 text-sm truncate">20 May 2024</div>
+              <div className="font-mono font-semibold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
@@ -284,17 +260,17 @@ function EmployeeWelfarePage() {
           <div className="pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <div>
               <div className="text-[10px] text-muted-foreground">Requested Amount</div>
-              <div className="text-base font-extrabold text-slate-900 font-mono">₹ 45,000</div>
+              <div className="text-base font-extrabold text-slate-900 font-mono">—</div>
             </div>
 
             <div>
               <div className="text-[10px] text-muted-foreground">Eligible Amount</div>
-              <div className="text-base font-extrabold text-slate-900 font-mono">₹ 40,000</div>
+              <div className="text-base font-extrabold text-slate-900 font-mono">—</div>
             </div>
 
             <div>
               <div className="text-[10px] text-muted-foreground">Approved Amount</div>
-              <div className="text-base font-extrabold text-emerald-700 font-mono">₹ 40,000</div>
+              <div className="text-base font-extrabold text-emerald-700 font-mono">—</div>
             </div>
 
             <div>
@@ -469,7 +445,7 @@ function EmployeeWelfarePage() {
                         </RePieChart>
                       </ResponsiveContainer>
                       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                        <span className="text-xs font-extrabold text-slate-900 font-mono">₹ 40,000</span>
+                        <span className="text-xs font-extrabold text-slate-900 font-mono">—</span>
                         <span className="text-[7px] text-muted-foreground">Approved</span>
                       </div>
                     </div>
@@ -490,15 +466,15 @@ function EmployeeWelfarePage() {
                   <div className="pt-2 border-t border-slate-100 text-[11px] space-y-1">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Requested Amount</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 45,000.00</span>
+                      <span className="font-mono font-bold text-slate-900">—</span>
                     </div>
                     <div className="flex justify-between font-bold text-emerald-700">
                       <span>Company Approved Grant</span>
-                      <span className="font-mono">₹ 40,000.00</span>
+                      <span className="font-mono">—</span>
                     </div>
                     <div className="flex justify-between text-slate-500">
                       <span>Employee Out-of-Pocket</span>
-                      <span className="font-mono">₹ 5,000.00</span>
+                      <span className="font-mono">—</span>
                     </div>
                   </div>
                 </div>
@@ -512,15 +488,15 @@ function EmployeeWelfarePage() {
                   <div className="space-y-1.5 text-[11px]">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Annual Limit</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 50,000.00</span>
+                      <span className="font-mono font-bold text-slate-900">—</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Used This FY</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 32,000.00</span>
+                      <span className="font-mono font-bold text-slate-900">—</span>
                     </div>
                     <div className="flex justify-between font-bold text-emerald-700 pt-1 border-t border-slate-100">
                       <span>Available Balance</span>
-                      <span className="font-mono">₹ 18,000.00</span>
+                      <span className="font-mono">—</span>
                     </div>
                   </div>
 
@@ -588,7 +564,7 @@ function EmployeeWelfarePage() {
                   <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-semibold uppercase text-slate-500">Lead Assessor</span>
-                      <span className="font-mono text-[10px] text-slate-400">21 May 2024, 11:20 AM</span>
+                      <span className="font-mono text-[10px] text-slate-400">—</span>
                     </div>
                     <div className="font-bold text-slate-900 text-sm">Deepa Nair • Welfare Officer</div>
                     <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -603,7 +579,7 @@ function EmployeeWelfarePage() {
                     </div>
                     <div className="p-3 rounded-lg border border-slate-100 bg-slate-50">
                       <span className="text-slate-400 text-[10px]">Recommended Amount</span>
-                      <div className="font-bold text-slate-900 font-mono mt-0.5">₹ 40,000.00</div>
+                      <div className="font-bold text-slate-900 font-mono mt-0.5">—</div>
                     </div>
                   </div>
 
@@ -692,7 +668,7 @@ function EmployeeWelfarePage() {
                 <div className="space-y-3 text-xs">
                   <div className="flex justify-between py-1.5 border-b border-slate-100">
                     <span className="text-slate-500">Disbursed Amount</span>
-                    <span className="font-mono font-bold text-emerald-700 text-sm">₹ 40,000.00</span>
+                    <span className="font-mono font-bold text-emerald-700 text-sm">—</span>
                   </div>
                   <div className="flex justify-between py-1.5 border-b border-slate-100">
                     <span className="text-slate-500">Payment Method</span>
@@ -704,11 +680,11 @@ function EmployeeWelfarePage() {
                   </div>
                   <div className="flex justify-between py-1.5 border-b border-slate-100">
                     <span className="text-slate-500">Transaction Reference</span>
-                    <span className="font-mono font-bold text-blue-700">NEFT-WELF-2024-88412</span>
+                    <span className="font-mono font-bold text-blue-700">—</span>
                   </div>
                   <div className="flex justify-between py-1.5">
                     <span className="text-slate-500">Disbursed On</span>
-                    <span className="font-mono text-slate-900">24 May 2024, 10:30 AM</span>
+                    <span className="font-mono text-slate-900">—</span>
                   </div>
                 </div>
               </div>
@@ -729,7 +705,7 @@ function EmployeeWelfarePage() {
                   <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
                     <div className="font-bold text-blue-950">Upcoming Medical Follow-Up</div>
                     <p className="text-[11px] text-blue-800">
-                      Scheduled post-op health status check on <strong>07 Jun 2024</strong>.
+                      Scheduled post-op health status check on <strong>—</strong>.
                     </p>
                   </div>
 
@@ -781,7 +757,7 @@ function EmployeeWelfarePage() {
               <div className="lg:col-span-6 bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                   <h4 className="text-xs font-bold text-slate-800">Welfare Category Distribution</h4>
-                  <span className="text-[10px] font-bold text-slate-700 font-mono">Total: ₹ 18.7 L</span>
+                  <span className="text-[10px] font-bold text-slate-700 font-mono">Total: —</span>
                 </div>
 
                 <div className="flex items-center justify-between gap-4 h-40">
@@ -830,11 +806,11 @@ function EmployeeWelfarePage() {
 
                 <div className="grid grid-cols-2 gap-3 text-center">
                   <div className="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                    <div className="font-extrabold text-emerald-700 font-mono text-xl">98</div>
+                    <div className="font-extrabold text-emerald-700 font-mono text-xl">—</div>
                     <div className="text-[10px] text-muted-foreground mt-0.5">Employees Benefited</div>
                   </div>
                   <div className="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                    <div className="font-extrabold text-blue-700 font-mono text-xl">92%</div>
+                    <div className="font-extrabold text-blue-700 font-mono text-xl">—</div>
                     <div className="text-[10px] text-muted-foreground mt-0.5">Satisfaction Rating</div>
                   </div>
                 </div>
@@ -848,7 +824,7 @@ function EmployeeWelfarePage() {
                 <div className="p-3 rounded-lg bg-emerald-50/50 border border-emerald-100 space-y-1 text-xs">
                   <div className="flex justify-between font-bold text-emerald-950">
                     <span>Overall Impact: 4.6 / 5.0 (High Impact)</span>
-                    <span className="text-[10px] font-mono text-emerald-700">24 May 2024</span>
+                    <span className="text-[10px] font-mono text-emerald-700">—</span>
                   </div>
                   <p className="text-[11px] text-emerald-800 leading-relaxed">
                     "Extremely grateful for the swift assistance provided by the HR and Welfare Committee during my mother's surgery. Direct hospital settlement significantly relieved family financial burden."
@@ -922,7 +898,7 @@ function EmployeeWelfarePage() {
                   rows={2}
                   required
                   placeholder="Describe employee medical/welfare need..."
-                  defaultValue="Employee's mother hospitalized for emergency surgery."
+                  
                   className="w-full p-2.5 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden resize-none"
                 />
               </div>
@@ -978,7 +954,7 @@ function EmployeeWelfarePage() {
                 <input
                   type="date"
                   required
-                  defaultValue="2024-06-07"
+                  
                   className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                 />
               </div>
@@ -987,7 +963,7 @@ function EmployeeWelfarePage() {
                 <label className="block font-semibold text-slate-700 mb-1">Objective</label>
                 <input
                   type="text"
-                  defaultValue="Post-hospitalization recovery status and medicine subsidy utilization check."
+                  
                   className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                 />
               </div>

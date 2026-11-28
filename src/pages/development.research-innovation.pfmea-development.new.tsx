@@ -250,7 +250,7 @@ ${record.reviewers.map((r) => `${r.role}: ${r.person} - ${r.status} (${r.date ||
                 </div>
                 <div>
                   <span className="text-muted-foreground block text-[10px]">Top RPN (Before / After)</span>
-                  <span className="font-bold font-mono text-rose-600">384 <span className="text-muted-foreground font-normal">→</span> <span className="text-emerald-600">96</span></span>
+                  <span className="font-bold font-mono text-rose-600">— <span className="text-muted-foreground font-normal">→</span> <span className="text-emerald-600">—</span></span>
                 </div>
                 <div>
                   <span className="text-muted-foreground block text-[10px]">High-Risk Items</span>

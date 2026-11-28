@@ -258,7 +258,7 @@ function StrategicInitiativesPage() {
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-xl font-extrabold text-foreground">26</span>
+                <span className="text-xl font-extrabold text-foreground">—</span>
                 <span className="text-[10px] text-muted-foreground font-semibold">Initiatives</span>
               </div>
             </div>
@@ -435,15 +435,7 @@ function StrategicInitiativesPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-xs">
-              {[
-                { name: "Financial", count: "5 Initiatives", rate: "78%", st: "On Track", color: "text-emerald-600" },
-                { name: "Customer", count: "4 Initiatives", rate: "65%", st: "On Track", color: "text-blue-600" },
-                { name: "Internal Process", count: "5 Initiatives", rate: "60%", st: "At Risk", color: "text-amber-600" },
-                { name: "Learning & Growth", count: "3 Initiatives", rate: "72%", st: "On Track", color: "text-emerald-600" },
-                { name: "Innovation & Tech", count: "4 Initiatives", rate: "58%", st: "At Risk", color: "text-amber-600" },
-                { name: "Risk & Compliance", count: "2 Initiatives", rate: "70%", st: "On Track", color: "text-emerald-600" },
-                { name: "Sustainability & ESG", count: "3 Initiatives", rate: "62%", st: "On Track", color: "text-emerald-600" },
-              ].map((p, idx) => (
+              {([] as Array<{ name: string; count: string; rate: string; st: string; color: string }>).map((p, idx) => (
                 <div key={idx} className="p-2.5 rounded-lg border bg-muted/20 flex flex-col justify-between">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-foreground text-[11px]">{p.name}</span>
@@ -493,7 +485,7 @@ function StrategicInitiativesPage() {
           <div className="lg:col-span-3 rounded-xl border bg-card p-4 shadow-sm flex flex-col justify-between space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm text-foreground">Expected Benefits (₹ Cr)</h3>
-              <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">₹72.3 Cr</span>
+              <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">—</span>
             </div>
 
             <div className="relative h-[130px] w-full flex items-center justify-center">
@@ -514,7 +506,7 @@ function StrategicInitiativesPage() {
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-base font-extrabold text-foreground">72.3</span>
+                <span className="text-base font-extrabold text-foreground">—</span>
                 <span className="text-[9px] text-muted-foreground font-semibold">Cr</span>
               </div>
             </div>
@@ -559,14 +551,7 @@ function StrategicInitiativesPage() {
             </div>
 
             <div className="space-y-3 text-xs pt-1">
-              {[
-                { id: 1, name: "Expand EV Charging Network", startPct: 0, widthPct: 75, color: "bg-blue-500" },
-                { id: 2, name: "W-EVSE R&D", startPct: 30, widthPct: 55, color: "bg-purple-500" },
-                { id: 3, name: "Manufacturing Scale-up", startPct: 15, widthPct: 60, color: "bg-amber-500" },
-                { id: 4, name: "OEM Partnership", startPct: 35, widthPct: 40, color: "bg-rose-500" },
-                { id: 5, name: "Digital Platform & IoT", startPct: 20, widthPct: 50, color: "bg-emerald-500" },
-                { id: 6, name: "Cost Optimization", startPct: 40, widthPct: 35, color: "bg-teal-500" },
-              ].map((g) => (
+              {([] as Array<{ id: number; name: string; startPct: number; widthPct: number; color: string }>).map((g) => (
                 <div key={g.id} className="space-y-1">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-semibold text-foreground">
@@ -637,13 +622,7 @@ function StrategicInitiativesPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60 text-[11px]">
-                  {[
-                    { name: "Revenue (₹ Cr)", tgt: "50", act: "32.4", st: "On Track" },
-                    { name: "OEE (%)", tgt: "85", act: "68", st: "At Risk" },
-                    { name: "Charging Stations", tgt: "100", act: "78", st: "On Track" },
-                    { name: "Customer NPS", tgt: "80", act: "72", st: "On Track" },
-                    { name: "Cost Reduction", tgt: "15%", act: "8%", st: "At Risk" },
-                  ].map((kpi, idx) => (
+                  {([] as Array<{ name: string; tgt: string; act: string; st: string }>).map((kpi, idx) => (
                     <tr key={idx}>
                       <td className="py-1.5 px-2 font-semibold text-foreground truncate">{kpi.name}</td>
                       <td className="py-1.5 px-2 text-muted-foreground">{kpi.tgt}</td>

@@ -143,7 +143,7 @@ function StateFinancialInstitutionsPage() {
 
   // 4. Project & Funding Requirements
   const [projectDescription, setProjectDescription] = useState(
-    "Setup of automated manufacturing and testing line for high-power wireless EV charging pads and EVSE systems"
+    ""
   );
   const [projectStage, setProjectStage] = useState("Product Launch / Manufacturing Scale-up");
   const [requestedFinance, setRequestedFinance] = useState("");

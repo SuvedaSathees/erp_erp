@@ -146,11 +146,8 @@ function EmailManagementPage() {
                 <Send className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">1,248</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Total Emails</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 18%
-                </div>
               </div>
             </div>
 
@@ -160,11 +157,8 @@ function EmailManagementPage() {
                 <CheckCircle className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">1,020</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Sent Emails</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 12%
-                </div>
               </div>
             </div>
 
@@ -174,11 +168,8 @@ function EmailManagementPage() {
                 <Inbox className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">186</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Received Emails</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 25%
-                </div>
               </div>
             </div>
 
@@ -188,11 +179,8 @@ function EmailManagementPage() {
                 <AlertCircle className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">32</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Pending Responses</div>
-                <div className="text-[10px] font-bold text-rose-600 flex items-center gap-0.5">
-                  ↓ 20%
-                </div>
               </div>
             </div>
 
@@ -202,11 +190,8 @@ function EmailManagementPage() {
                 <Users className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">98</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Open Threads</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 15%
-                </div>
               </div>
             </div>
 
@@ -216,11 +201,8 @@ function EmailManagementPage() {
                 <Clock className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">4.2 hrs</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Avg. Response Time</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↓ 30%
-                </div>
               </div>
             </div>
           </div>
@@ -699,7 +681,7 @@ function EmailManagementPage() {
                     <input
                       type="date"
                       disabled={!isScheduled}
-                      defaultValue="2026-09-20"
+                      
                       className="w-full rounded-lg border border-slate-300 p-1.5 text-xs disabled:bg-slate-50 disabled:text-slate-400"
                     />
                   </div>
@@ -708,7 +690,7 @@ function EmailManagementPage() {
                     <input
                       type="time"
                       disabled={!isScheduled}
-                      defaultValue="10:00"
+                      
                       className="w-full rounded-lg border border-slate-300 p-1.5 text-xs disabled:bg-slate-50 disabled:text-slate-400"
                     />
                   </div>
@@ -763,7 +745,7 @@ function EmailManagementPage() {
                       <label className="text-slate-500 block mb-0.5 text-[11px]">Due Date</label>
                       <input
                         type="date"
-                        defaultValue="2026-09-22"
+                        
                         className="w-full rounded-lg border border-slate-300 p-1.5 text-xs"
                       />
                     </div>
@@ -799,7 +781,7 @@ function EmailManagementPage() {
                     <Check className="h-4 w-4" />
                   </div>
                   <span className="text-[11px] font-bold text-slate-800 mt-1">Draft</span>
-                  <span className="text-[10px] text-slate-400">15-Sep-2026</span>
+                  <span className="text-[10px] text-slate-400">—</span>
                 </div>
                 <div className="h-0.5 w-8 bg-blue-300 -mt-5" />
                 <div className="flex flex-col items-center text-center">
@@ -844,16 +826,9 @@ function EmailManagementPage() {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-1.5 font-bold text-blue-600">v1.0</td>
-                      <td className="p-1.5 text-slate-500">15-Sep-2026</td>
-                      <td className="p-1.5 font-medium">Arun Kumar</td>
-                      <td className="p-1.5 text-slate-500">Initial draft</td>
-                    </tr>
-                    <tr>
-                      <td className="p-1.5 font-medium text-slate-700">v0.9</td>
-                      <td className="p-1.5 text-slate-500">14-Sep-2026</td>
-                      <td className="p-1.5 font-medium">Priya Sharma</td>
-                      <td className="p-1.5 text-slate-500">Updated pricing</td>
+                      <td colSpan={4} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>

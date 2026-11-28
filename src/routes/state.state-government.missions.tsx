@@ -141,7 +141,7 @@ function MissionsPage() {
   const [startDate, setStartDate] = useState("");
   const [targetCompletion, setTargetCompletion] = useState("");
   const [currentMilestone, setCurrentMilestone] = useState("");
-  const [progress, setProgress] = useState("0");
+  const [progress, setProgress] = useState("");
   const [priority, setPriority] = useState("High");
   const [internalOwner, setInternalOwner] = useState("");
   const [workflowStatus, setWorkflowStatus] = useState("Identified");

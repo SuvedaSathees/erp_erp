@@ -494,7 +494,7 @@ export function ElectricalDesignNewPage({
                 </h4>
                 <p className="text-xs text-emerald-800 dark:text-emerald-300">
                   Downstream Prototype Manufacturing project{" "}
-                  <span className="font-bold font-mono">PM-2024-0089</span>{" "}
+                  <span className="font-bold font-mono">—</span>{" "}
                   has been auto-created &amp; linked for board assembly.
                 </p>
               </div>

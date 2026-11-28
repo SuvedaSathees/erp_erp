@@ -52,6 +52,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/dealer-network-development",
 )({
@@ -154,7 +155,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -582,14 +583,14 @@ function DealerNetworkDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Capability Score" score={formData.dealerCapabilityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Qualification Score" score={formData.qualificationScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Operational Score" score={formData.operationalReadinessScore} sub="Good" size="normal" />
-          <ScoreGauge label="Training Score" score={formData.trainingScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Performance Score" score={formData.performanceScore} sub="Good" size="normal" />
-          <ScoreGauge label="AI Intelligence Score" score={formData.aiDealerIntelligenceScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Capability Score" score={formData.dealerCapabilityScore} size="normal" />
+          <ScoreGauge label="Qualification Score" score={formData.qualificationScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialScore} size="normal" />
+          <ScoreGauge label="Operational Score" score={formData.operationalReadinessScore} size="normal" />
+          <ScoreGauge label="Training Score" score={formData.trainingScore} size="normal" />
+          <ScoreGauge label="Performance Score" score={formData.performanceScore} size="normal" />
+          <ScoreGauge label="AI Intelligence Score" score={formData.aiDealerIntelligenceScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1001,7 +1002,7 @@ function DealerNetworkDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Inventory Allocation <MAICWBadge type="C" /></span>
-                  <span className="text-xs font-bold text-foreground font-mono block mt-0.5">₹ 50,00,000</span>
+                  <span className="text-xs font-bold text-foreground font-mono block mt-0.5">—</span>
                 </div>
               </div>
             </div>
@@ -1040,7 +1041,7 @@ function DealerNetworkDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Knowledge Assessment <MAICWBadge type="C" /></span>
-                  <span className="text-xs font-bold text-emerald-600 font-mono block mt-0.5">86 / 100</span>
+                  <span className="text-xs font-bold text-emerald-600 font-mono block mt-0.5">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
@@ -1064,27 +1065,27 @@ function DealerNetworkDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Monthly Sales Target <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 85,00,000</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Lead Conversion Rate <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">22.5 %</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Warranty Claim Rate <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">1.8 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Service SLA Achievement <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">96 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Customer Satisfaction <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">4.3 / 5</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
@@ -1319,11 +1320,11 @@ function DealerNetworkDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Projected Revenue</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 12.50 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Annual Sales Target</span>
-                <span className="text-lg font-bold text-foreground">₹ 10.00 Cr</span>
+                <span className="text-lg font-bold text-foreground">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>

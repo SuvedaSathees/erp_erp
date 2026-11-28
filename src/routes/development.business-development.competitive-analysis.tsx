@@ -51,6 +51,7 @@ import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 import { openAssistant } from "@/lib/assistant";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/competitive-analysis",
 )({
@@ -153,7 +154,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -583,12 +584,12 @@ function CompetitiveAnalysisPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          <ScoreGauge label="Overall Competitive Score" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Competitor Score" score={formData.competitorScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Technology Score" score={formData.technologyLeadershipScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialCompetitivenessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Benchmark Score" score={formData.benchmarkScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="AI Intelligence Score" score={formData.aiIntelligenceScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Competitive Score" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Competitor Score" score={formData.competitorScore} size="normal" />
+          <ScoreGauge label="Technology Score" score={formData.technologyLeadershipScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialCompetitivenessScore} size="normal" />
+          <ScoreGauge label="Benchmark Score" score={formData.benchmarkScore} size="normal" />
+          <ScoreGauge label="AI Intelligence Score" score={formData.aiIntelligenceScore} size="normal" />
           <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card p-3 shadow-xs text-center transition-all hover:border-primary/30">
             <div className="rounded-full bg-amber-500/10 p-2 text-amber-600">
               <Crown className="h-6 w-6" />
@@ -1154,7 +1155,7 @@ function CompetitiveAnalysisPageForm() {
                 <Sparkles className="h-4 w-4 text-primary" /> AI Competitive Intelligence
               </h3>
               <span className="text-xs font-bold text-primary flex items-center gap-1.5">
-                AI Intelligence Score: <strong className="font-mono">91/100</strong>
+                AI Intelligence Score: <strong className="font-mono">—</strong>
               </span>
             </div>
 
@@ -1452,7 +1453,7 @@ function CompetitiveAnalysisPageForm() {
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">Competitor Profile & Market Power</h4>
                 <p className="text-muted-foreground"><strong>Competitor:</strong> {formData.competitorName} ({formData.headquarters})</p>
-                <p className="text-muted-foreground mt-1"><strong>Market Share:</strong> {formData.marketShare}% | <strong>Revenue Est:</strong> ₹ 8,250 Cr | <strong>Employees:</strong> 2,100</p>
+                <p className="text-muted-foreground mt-1"><strong>Market Share:</strong> {formData.marketShare}% | <strong>Revenue Est:</strong> ₹ 8,250 Cr | <strong>Employees:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">

@@ -57,12 +57,12 @@ export const IqcCharacteristicsTable: React.FC<IqcCharacteristicsTableProps> = (
   const [newChar, setNewChar] = useState<Omit<IqcCharacteristic, "seq">>({
     characteristic: "",
     specification: "",
-    tolerance: "—",
+    tolerance: "",
     actual: "",
     unit: "mm",
     method: "Digital Caliper",
     result: "Pass",
-    remarks: "Conforming to drawing",
+    remarks: "",
   });
 
   const handleOpenAdd = () => {

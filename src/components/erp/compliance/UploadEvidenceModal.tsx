@@ -31,11 +31,11 @@ export function UploadEvidenceModal({
   onOpenChange,
   onEvidenceUploaded,
 }: UploadEvidenceModalProps) {
-  const [documentTitle, setDocumentTitle] = useState("HVAC Cleanroom Humidity & Pressure Differential Log Q3");
-  const [documentRef, setDocumentRef] = useState("DOC-ENV-LOG-2026-Q3");
+  const [documentTitle, setDocumentTitle] = useState("");
+  const [documentRef, setDocumentRef] = useState("");
   const [category, setCategory] = useState("Environmental Logs");
-  const [verifiedBy, setVerifiedBy] = useState("Marcus Chen");
-  const [fileSize, setFileSize] = useState("3.2 MB");
+  const [verifiedBy, setVerifiedBy] = useState("");
+  const [fileSize, setFileSize] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {

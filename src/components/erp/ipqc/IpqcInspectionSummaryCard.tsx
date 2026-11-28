@@ -199,15 +199,15 @@ export const IpqcInspectionSummaryCard: React.FC<IpqcInspectionSummaryCardProps>
             <div className="grid grid-cols-3 gap-2">
               <div className="p-2.5 bg-muted/40 rounded-lg border border-border/70 text-center">
                 <span className="text-[10px] text-muted-foreground block">30-Day FPY</span>
-                <span className="text-base font-bold font-mono text-emerald-600">95.4%</span>
+                <span className="text-base font-bold font-mono text-emerald-600">—</span>
               </div>
               <div className="p-2.5 bg-muted/40 rounded-lg border border-border/70 text-center">
                 <span className="text-[10px] text-muted-foreground block">Average Cpk</span>
-                <span className="text-base font-bold font-mono text-blue-600">1.68</span>
+                <span className="text-base font-bold font-mono text-blue-600">—</span>
               </div>
               <div className="p-2.5 bg-muted/40 rounded-lg border border-border/70 text-center">
                 <span className="text-[10px] text-muted-foreground block">Total Lots</span>
-                <span className="text-base font-bold font-mono text-foreground">1,240</span>
+                <span className="text-base font-bold font-mono text-foreground">—</span>
               </div>
             </div>
 
@@ -223,17 +223,17 @@ export const IpqcInspectionSummaryCard: React.FC<IpqcInspectionSummaryCardProps>
                     <span className="font-bold font-mono text-emerald-600">96.8% (Target: &gt;95%)</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
-                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: "96.8%" }} />
+                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-[11px] mb-1">
                     <span>Shift B (Evening)</span>
-                    <span className="font-bold font-mono text-emerald-600">95.0%</span>
+                    <span className="font-bold font-mono text-emerald-600">—</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
-                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: "95%" }} />
+                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                   </div>
                 </div>
 
@@ -243,7 +243,7 @@ export const IpqcInspectionSummaryCard: React.FC<IpqcInspectionSummaryCardProps>
                     <span className="font-bold font-mono text-amber-500">93.2% (Under Target)</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
-                    <div className="h-full bg-amber-500 rounded-full" style={{ width: "93.2%" }} />
+                    <div className="h-full bg-amber-500 rounded-full" style={{ width: "0%" }} />
                   </div>
                 </div>
               </div>

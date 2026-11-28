@@ -81,7 +81,7 @@ function CollectoratesPage() {
   const [officeName, setOfficeName] = useState("");
   const [officeType, setOfficeType] = useState("District Collectorate");
   const [jurisdiction, setJurisdiction] = useState("District-wide");
-  const [businessRelevance, setBusinessRelevance] = useState("EV charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
   const [internalCode, setInternalCode] = useState("");
   const [website, setWebsite] = useState("");
 
@@ -101,7 +101,7 @@ function CollectoratesPage() {
   ]);
 
   // Section 4: Representation & Engagement Tracking
-  const [matter, setMatter] = useState("District-level project coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"Low" | "Normal" | "High" | "Urgent">("High");
   const [objective, setObjective] = useState("");
@@ -115,14 +115,7 @@ function CollectoratesPage() {
   const [validationChecked, setValidationChecked] = useState<Record<number, boolean>>({});
 
   // Follow-up Notes
-  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([
-    {
-      id: "1",
-      date: "2026-11-06",
-      author: "District Liaison Officer",
-      text: "Submitted site survey notification for EV charging station node along Namakkal bypass corridor.",
-    },
-  ]);
+  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([]);
   const [newNoteText, setNewNoteText] = useState("");
 
   const toggleTag = (tag: string) => {

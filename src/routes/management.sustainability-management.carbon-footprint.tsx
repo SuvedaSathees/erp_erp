@@ -113,10 +113,9 @@ function CarbonFootprintPage() {
                 <Cloud className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">1,248 <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-12% vs FY25</span>
             </div>
           </div>
 
@@ -128,10 +127,9 @@ function CarbonFootprintPage() {
                 <Flame className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">286 <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-8% vs FY25</span>
             </div>
           </div>
 
@@ -143,10 +141,9 @@ function CarbonFootprintPage() {
                 <Zap className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">412 <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-18% vs FY25</span>
             </div>
           </div>
 
@@ -158,10 +155,9 @@ function CarbonFootprintPage() {
                 <Truck className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">550 <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-10% vs FY25</span>
             </div>
           </div>
 
@@ -173,7 +169,7 @@ function CarbonFootprintPage() {
                 <Award className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">18%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-slate-500 mt-1">Target: -40% by 2030</div>
           </div>
 
@@ -185,7 +181,7 @@ function CarbonFootprintPage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">42%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-emerald-600 mt-1">Zero Peak Violation</div>
           </div>
         </div>
@@ -199,7 +195,7 @@ function CarbonFootprintPage() {
           <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h3 className="text-sm font-bold text-slate-900">1. Carbon Footprint Details</h3>
-              <span className="text-[11px] text-teal-700 font-mono font-semibold">CF-2026-001</span>
+              <span className="text-[11px] text-teal-700 font-mono font-semibold">—</span>
             </div>
 
             <div className="space-y-2 text-xs">
@@ -277,27 +273,27 @@ function CarbonFootprintPage() {
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="flex items-center gap-2 p-2 rounded-lg bg-blue-50/60 border border-blue-100">
                 <span className="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0" />
-                <span className="text-slate-700">Electricity: <strong>33%</strong></span>
+                <span className="text-slate-700">Electricity: <strong>—</strong></span>
               </div>
               <div className="flex items-center gap-2 p-2 rounded-lg bg-teal-50/60 border border-teal-100">
                 <span className="w-2.5 h-2.5 rounded-full bg-teal-600 shrink-0" />
-                <span className="text-slate-700">Fuel Comb.: <strong>23%</strong></span>
+                <span className="text-slate-700">Fuel Comb.: <strong>—</strong></span>
               </div>
               <div className="flex items-center gap-2 p-2 rounded-lg bg-indigo-50/60 border border-indigo-100">
                 <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0" />
-                <span className="text-slate-700">Supply Chain: <strong>18%</strong></span>
+                <span className="text-slate-700">Supply Chain: <strong>—</strong></span>
               </div>
               <div className="flex items-center gap-2 p-2 rounded-lg bg-amber-50/60 border border-amber-100">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
-                <span className="text-slate-700">Logistics: <strong>10%</strong></span>
+                <span className="text-slate-700">Logistics: <strong>—</strong></span>
               </div>
               <div className="flex items-center gap-2 p-2 rounded-lg bg-rose-50/60 border border-rose-100">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
-                <span className="text-slate-700">Business Travel: <strong>6%</strong></span>
+                <span className="text-slate-700">Business Travel: <strong>—</strong></span>
               </div>
               <div className="flex items-center gap-2 p-2 rounded-lg bg-purple-50/60 border border-purple-100">
                 <span className="w-2.5 h-2.5 rounded-full bg-purple-600 shrink-0" />
-                <span className="text-slate-700">Waste & Other: <strong>10%</strong></span>
+                <span className="text-slate-700">Waste & Other: <strong>—</strong></span>
               </div>
             </div>
 
@@ -307,9 +303,8 @@ function CarbonFootprintPage() {
                 <span className="font-bold text-slate-900">0.42 tCO₂e / unit produced</span>
               </div>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                <div className="bg-teal-600 h-full rounded-full" style={{ width: "42%" }} />
+                <div className="bg-teal-600 h-full rounded-full" style={{ width: "0%" }} />
               </div>
-              <span className="text-[10px] text-emerald-700 font-semibold block">&darr; -14% vs FY23 baseline intensity</span>
             </div>
           </div>
 
@@ -324,21 +319,21 @@ function CarbonFootprintPage() {
 
             <div className="flex items-center gap-4 py-2">
               <div className="h-24 w-24 rounded-full border-6 border-emerald-500 border-t-teal-400 border-r-slate-200 flex flex-col items-center justify-center shrink-0">
-                <span className="text-xl font-extrabold text-slate-900">18%</span>
+                <span className="text-xl font-extrabold text-slate-900">—</span>
                 <span className="text-[9px] text-emerald-700 font-bold uppercase">Reduced</span>
               </div>
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between gap-4 text-slate-600">
                   <span>Baseline (2023):</span>
-                  <strong className="text-slate-900">1,520 tCO₂e</strong>
+                  <strong className="text-slate-900">—</strong>
                 </div>
                 <div className="flex justify-between gap-4 text-slate-600">
                   <span>Current (2026):</span>
-                  <strong className="text-emerald-700 font-bold">1,248 tCO₂e</strong>
+                  <strong className="text-emerald-700 font-bold">—</strong>
                 </div>
                 <div className="flex justify-between gap-4 text-slate-600">
                   <span>Target (2030):</span>
-                  <strong className="text-teal-700 font-bold">912 tCO₂e (-40%)</strong>
+                  <strong className="text-teal-700 font-bold">—</strong>
                 </div>
               </div>
             </div>
@@ -352,7 +347,7 @@ function CarbonFootprintPage() {
                     <div className="font-semibold text-slate-900">Solar Rooftop Installation</div>
                     <span className="text-[10px] text-amber-700 font-medium">In Progress</span>
                   </div>
-                  <span className="font-bold text-emerald-700">-120 tCO₂e</span>
+                  <span className="font-bold text-emerald-700">—</span>
                 </div>
 
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
@@ -360,7 +355,7 @@ function CarbonFootprintPage() {
                     <div className="font-semibold text-slate-900">Energy Efficient Equipment</div>
                     <span className="text-[10px] text-amber-700 font-medium">In Progress</span>
                   </div>
-                  <span className="font-bold text-emerald-700">-85 tCO₂e</span>
+                  <span className="font-bold text-emerald-700">—</span>
                 </div>
 
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
@@ -368,7 +363,7 @@ function CarbonFootprintPage() {
                     <div className="font-semibold text-slate-900">EV Fleet Transition</div>
                     <span className="text-[10px] text-blue-700 font-medium">Planned</span>
                   </div>
-                  <span className="font-bold text-emerald-700">-60 tCO₂e</span>
+                  <span className="font-bold text-emerald-700">—</span>
                 </div>
               </div>
             </div>
@@ -390,14 +385,7 @@ function CarbonFootprintPage() {
             </div>
 
             <div className="h-44 flex items-end justify-between gap-3 pt-4 px-2">
-              {[
-                { year: "2021", s1: 340, s2: 520, s3: 680, tot: 1540 },
-                { year: "2022", s1: 320, s2: 505, s3: 675, tot: 1500 },
-                { year: "2023", s1: 310, s2: 490, s3: 720, tot: 1520 },
-                { year: "2024", s1: 295, s2: 450, s3: 620, tot: 1365 },
-                { year: "2025", s1: 300, s2: 460, s3: 600, tot: 1360 },
-                { year: "2026", s1: 286, s2: 412, s3: 550, tot: 1248 },
-              ].map((p) => (
+              {([] as Array<{ year: string; s1: number; s2: number; s3: number; tot: number }>).map((p) => (
                 <div key={p.year} className="flex-1 flex flex-col items-center gap-1.5">
                   <div className="w-full flex items-end justify-center gap-1 h-32">
                     <div style={{ height: `${(p.s1 / 1600) * 100}%` }} className="w-1.5 bg-blue-500 rounded-t" title={`Scope 1: ${p.s1}`} />
@@ -425,40 +413,9 @@ function CarbonFootprintPage() {
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 <tr>
-                  <td className="py-2 font-semibold text-slate-900">Scope 1</td>
-                  <td className="py-2">286</td>
-                  <td className="py-2">23%</td>
-                  <td className="py-2 font-semibold text-emerald-600">&darr; 8%</td>
-                </tr>
-                <tr>
-                  <td className="py-2 font-semibold text-slate-900">Scope 2</td>
-                  <td className="py-2">412</td>
-                  <td className="py-2">33%</td>
-                  <td className="py-2 font-semibold text-emerald-600">&darr; 18%</td>
-                </tr>
-                <tr>
-                  <td className="py-2 font-semibold text-slate-900">Scope 3</td>
-                  <td className="py-2">550</td>
-                  <td className="py-2">44%</td>
-                  <td className="py-2 font-semibold text-emerald-600">&darr; 10%</td>
-                </tr>
-                <tr className="font-bold text-slate-900 border-t border-slate-200 bg-slate-50/50">
-                  <td className="py-2">Gross Emissions</td>
-                  <td className="py-2">1,248</td>
-                  <td className="py-2">100%</td>
-                  <td className="py-2 text-emerald-600">&darr; 12%</td>
-                </tr>
-                <tr>
-                  <td className="py-2 text-slate-400">Removals / Offsets</td>
-                  <td className="py-2">0</td>
-                  <td className="py-2">0%</td>
-                  <td className="py-2 text-slate-400">-</td>
-                </tr>
-                <tr className="font-bold text-emerald-700 border-t border-slate-200 bg-emerald-50/30">
-                  <td className="py-2">Net Emissions</td>
-                  <td className="py-2">1,248</td>
-                  <td className="py-2">100%</td>
-                  <td className="py-2">&darr; 12%</td>
+                  <td colSpan={4} className="py-6 text-center text-xs text-muted-foreground">
+                    Nothing recorded yet
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -560,7 +517,7 @@ function CarbonFootprintPage() {
                 </div>
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Unit</label>
-                  <input type="text" defaultValue="kWh / Litres / km" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-teal-500" />
+                  <input type="text" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-teal-500" />
                 </div>
               </div>
             </div>
@@ -597,19 +554,19 @@ function CarbonFootprintPage() {
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <div className="flex justify-between text-slate-700">
                   <span>Base Year (2023):</span>
-                  <span className="font-bold text-slate-900">1,520 tCO₂e</span>
+                  <span className="font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between text-slate-700">
                   <span>Current Actual (FY 2026):</span>
-                  <span className="font-bold text-emerald-700">1,248 tCO₂e (-17.9%)</span>
+                  <span className="font-bold text-emerald-700">—</span>
                 </div>
                 <div className="flex justify-between text-slate-700">
                   <span>2027 Interim Milestone:</span>
-                  <span className="font-bold text-teal-700">1,100 tCO₂e (-27.6%)</span>
+                  <span className="font-bold text-teal-700">—</span>
                 </div>
                 <div className="flex justify-between text-slate-700">
                   <span>2030 Net Zero Milestone:</span>
-                  <span className="font-bold text-cyan-700">912 tCO₂e (-40.0%)</span>
+                  <span className="font-bold text-cyan-700">—</span>
                 </div>
               </div>
 

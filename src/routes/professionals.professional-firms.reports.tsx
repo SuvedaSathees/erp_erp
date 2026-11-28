@@ -43,64 +43,9 @@ export const Route = createFileRoute("/professionals/professional-firms/reports"
   component: ProfessionalFirmsReportsPage,
 });
 
-const CATEGORY_STATS = [
-  { name: "Professional Firms (CA, CS, Law)", count: 18, active: 6, spend: "₹5.4 L/mo", compliance: "100%", rating: "4.8" },
-  { name: "Consultant Firms (Business, ESG, IT)", count: 14, active: 4, spend: "₹6.8 L/mo", compliance: "98%", rating: "4.7" },
-  { name: "Advisors Firms (Technical, Board)", count: 12, active: 5, spend: "₹4.5 L/mo", compliance: "100%", rating: "4.9" },
-  { name: "Agencies (Recruitment, Marketing)", count: 16, active: 6, spend: "₹5.2 L/mo", compliance: "96%", rating: "4.6" },
-  { name: "Service Providers (Facility, Logistics)", count: 22, active: 8, spend: "₹7.8 L/mo", compliance: "99%", rating: "4.7" },
-  { name: "Certification Bodies (ISO, BIS, NABL)", count: 9, active: 3, spend: "₹3.2 L/mo", compliance: "100%", rating: "4.9" },
-  { name: "Technology Partners (SiC/GaN, WPT)", count: 15, active: 5, spend: "₹9.5 L/mo", compliance: "98%", rating: "4.9" },
-  { name: "Financial Partners (Banks, VCs, Grants)", count: 11, active: 4, spend: "Facility Limit ₹7.5 Cr", compliance: "100%", rating: "4.8" },
-  { name: "Research Partners (IITs, CSIR Labs)", count: 8, active: 3, spend: "₹3.6 L/mo", compliance: "100%", rating: "5.0" },
-  { name: "Training Partners (NSDC, Tech Skill)", count: 7, active: 2, spend: "₹1.8 L/mo", compliance: "97%", rating: "4.6" },
-  { name: "Outsourcing Partners (24x7 NOC, EMS)", count: 8, active: 3, spend: "₹6.2 L/mo", compliance: "99%", rating: "4.8" },
-  { name: "Media Partners (Autocar, Tech Press)", count: 10, active: 3, spend: "₹1.5 L/mo", compliance: "95%", rating: "4.7" },
-  { name: "Market Research Partners (BNEF, S&P)", count: 6, active: 2, spend: "₹2.2 L/mo", compliance: "100%", rating: "4.9" },
-];
+const CATEGORY_STATS = [] as Array<{ name: string; count: number; active: number; spend: string; compliance: string; rating: string }>;
 
-const UPCOMING_RENEWALS = [
-  {
-    partner: "Infineon Technologies AG",
-    category: "Technology Partners",
-    type: "Component Supply & Co-Design",
-    expiresIn: "24 days",
-    date: "04 Dec 2026",
-    value: "₹75,00,000",
-    priority: "High",
-    status: "Review Triggered",
-  },
-  {
-    partner: "Trident Integrated Facility Services",
-    category: "Service Providers",
-    type: "Annual Facility AMC",
-    expiresIn: "38 days",
-    date: "18 Dec 2026",
-    value: "₹36,00,000",
-    priority: "Medium",
-    status: "Pending SLA Audit",
-  },
-  {
-    partner: "Vortex Creative Studios Pvt Ltd",
-    category: "Agencies",
-    type: "Marketing Retainer",
-    expiresIn: "51 days",
-    date: "31 Dec 2026",
-    value: "₹2,50,000 / mo",
-    priority: "Medium",
-    status: "Proposal Received",
-  },
-  {
-    partner: "IIT Madras (C-BEEV)",
-    category: "Research Partners",
-    type: "Joint R&D Project Milestone",
-    expiresIn: "65 days",
-    date: "14 Jan 2027",
-    value: "₹28,00,000",
-    priority: "High",
-    status: "Deliverable Review",
-  },
-];
+const UPCOMING_RENEWALS = [] as Array<{ partner: string; category: string; type: string; expiresIn: string; date: string; value: string; priority: string; status: string }>;
 
 export function ProfessionalFirmsReportsPage() {
   const [filterCategory, setFilterCategory] = useState("All");
@@ -161,7 +106,7 @@ export function ProfessionalFirmsReportsPage() {
               <span>Total Partners</span>
               <Building2 className="w-4 h-4 text-blue-600" />
             </div>
-            <div className="text-2xl font-bold text-foreground">156</div>
+            <div className="text-2xl font-bold text-foreground">—</div>
             <div className="text-[11px] text-emerald-600 flex items-center gap-1">
               <TrendingUp className="w-3 h-3" />
               <span>+14 this quarter</span>
@@ -173,7 +118,7 @@ export function ProfessionalFirmsReportsPage() {
               <span>Active Engagements</span>
               <Briefcase className="w-4 h-4 text-emerald-600" />
             </div>
-            <div className="text-2xl font-bold text-foreground">54</div>
+            <div className="text-2xl font-bold text-foreground">—</div>
             <div className="text-[11px] text-muted-foreground">34.6% active run rate</div>
           </div>
 
@@ -182,7 +127,7 @@ export function ProfessionalFirmsReportsPage() {
               <span>Monthly Retainers</span>
               <IndianRupee className="w-4 h-4 text-purple-600" />
             </div>
-            <div className="text-2xl font-bold text-foreground">₹57.8 L</div>
+            <div className="text-2xl font-bold text-foreground">—</div>
             <div className="text-[11px] text-muted-foreground">Across 13 categories</div>
           </div>
 
@@ -191,7 +136,7 @@ export function ProfessionalFirmsReportsPage() {
               <span>Due Diligence Rate</span>
               <ShieldCheck className="w-4 h-4 text-blue-600" />
             </div>
-            <div className="text-2xl font-bold text-emerald-600">98.4%</div>
+            <div className="text-2xl font-bold text-emerald-600">—</div>
             <div className="text-[11px] text-muted-foreground">154 verified profiles</div>
           </div>
 
@@ -200,7 +145,7 @@ export function ProfessionalFirmsReportsPage() {
               <span>Upcoming Renewals</span>
               <Clock className="w-4 h-4 text-amber-600" />
             </div>
-            <div className="text-2xl font-bold text-amber-600">14</div>
+            <div className="text-2xl font-bold text-amber-600">—</div>
             <div className="text-[11px] text-muted-foreground">Within next 60 days</div>
           </div>
 
@@ -209,7 +154,7 @@ export function ProfessionalFirmsReportsPage() {
               <span>Avg Quality Rating</span>
               <Award className="w-4 h-4 text-yellow-500" />
             </div>
-            <div className="text-2xl font-bold text-foreground">4.8 / 5.0</div>
+            <div className="text-2xl font-bold text-foreground">—</div>
             <div className="text-[11px] text-emerald-600">High SLA adherence</div>
           </div>
         </div>
@@ -340,7 +285,7 @@ export function ProfessionalFirmsReportsPage() {
                   <span className="font-semibold text-blue-600">98.4% (154 / 156)</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: "98.4%" }} />
+                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
 
@@ -350,7 +295,7 @@ export function ProfessionalFirmsReportsPage() {
                   <span className="font-semibold text-emerald-600">99.1% (155 / 156)</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-emerald-600 h-2 rounded-full" style={{ width: "99.1%" }} />
+                  <div className="bg-emerald-600 h-2 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
 
@@ -360,7 +305,7 @@ export function ProfessionalFirmsReportsPage() {
                   <span className="font-semibold text-amber-600">96.8% (30 / 31)</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-amber-600 h-2 rounded-full" style={{ width: "96.8%" }} />
+                  <div className="bg-amber-600 h-2 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
 
@@ -370,7 +315,7 @@ export function ProfessionalFirmsReportsPage() {
                   <span className="font-semibold text-blue-600">92.5% (50 / 54)</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: "92.5%" }} />
+                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
             </div>
@@ -386,25 +331,25 @@ export function ProfessionalFirmsReportsPage() {
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="p-3 rounded-lg border bg-muted/30 space-y-1">
                 <span className="text-[11px] text-muted-foreground">Monthly Retainers & AMCs</span>
-                <div className="text-lg font-bold text-foreground">45%</div>
+                <div className="text-lg font-bold text-foreground">—</div>
                 <div className="text-[11px] text-muted-foreground font-mono">₹26.0 L / mo (Agencies & Ops)</div>
               </div>
 
               <div className="p-3 rounded-lg border bg-muted/30 space-y-1">
                 <span className="text-[11px] text-muted-foreground">Project & Milestones</span>
-                <div className="text-lg font-bold text-foreground">30%</div>
+                <div className="text-lg font-bold text-foreground">—</div>
                 <div className="text-[11px] text-muted-foreground font-mono">₹17.3 L / mo (Tech Co-Design)</div>
               </div>
 
               <div className="p-3 rounded-lg border bg-muted/30 space-y-1">
                 <span className="text-[11px] text-muted-foreground">FTE & Dedicated Seats</span>
-                <div className="text-lg font-bold text-foreground">15%</div>
+                <div className="text-lg font-bold text-foreground">—</div>
                 <div className="text-[11px] text-muted-foreground font-mono">₹8.7 L / mo (NOC Desk & Staff)</div>
               </div>
 
               <div className="p-3 rounded-lg border bg-muted/30 space-y-1">
                 <span className="text-[11px] text-muted-foreground">Success Fee & Grants</span>
-                <div className="text-lg font-bold text-foreground">10%</div>
+                <div className="text-lg font-bold text-foreground">—</div>
                 <div className="text-[11px] text-muted-foreground font-mono">₹5.8 L / mo (Govt & Hiring)</div>
               </div>
             </div>

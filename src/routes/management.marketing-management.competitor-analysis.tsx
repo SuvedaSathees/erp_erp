@@ -99,7 +99,7 @@ function CompetitorAnalysisPage() {
                   Active
                 </Badge>
                 <span className="text-sm font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded border border-primary/20 font-mono">
-                  CA-2026-001
+                  —
                 </span>
                 <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
                   v1.0
@@ -259,40 +259,10 @@ function CompetitorAnalysisPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-medium text-foreground">Hardware List Price</td>
-                      <td className="py-3 font-bold text-primary">₹14,50,000</td>
-                      <td className="py-3 text-muted-foreground">₹25,00,000</td>
-                      <td className="py-3 text-muted-foreground">₹26,00,000</td>
-                      <td className="py-3 font-sans text-muted-foreground">Quotation (Sep 2026)</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-medium text-foreground">Civil & Electrical Installation</td>
-                      <td className="py-3 font-bold text-primary">₹1,50,000 (Modular pad)</td>
-                      <td className="py-3 text-muted-foreground">₹2,00,000</td>
-                      <td className="py-3 text-muted-foreground">₹2,50,000</td>
-                      <td className="py-3 font-sans text-muted-foreground">CPO Site Tender</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-medium text-foreground">Annual Maintenance (Yearly)</td>
-                      <td className="py-3 font-bold text-primary">₹85,000 (Optional)</td>
-                      <td className="py-3 text-muted-foreground">₹1,20,000</td>
-                      <td className="py-3 text-muted-foreground">₹1,50,000</td>
-                      <td className="py-3 font-sans text-muted-foreground">AMC Contract rate</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-medium text-foreground">Cloud CMS / OCPP Subscription</td>
-                      <td className="py-3 font-bold text-primary">₹36,000 / yr</td>
-                      <td className="py-3 text-muted-foreground">₹60,000 / yr</td>
-                      <td className="py-3 text-muted-foreground">₹75,000 / yr</td>
-                      <td className="py-3 font-sans text-muted-foreground">SaaS Schedule</td>
-                    </tr>
-                    <tr className="bg-primary/5 font-bold border-t border-primary/20">
-                      <td className="py-3 font-sans text-foreground">5-Year Total Cost of Ownership</td>
-                      <td className="py-3 text-primary text-sm">₹22,05,000</td>
-                      <td className="py-3 text-foreground text-sm">₹36,00,000</td>
-                      <td className="py-3 text-foreground text-sm">₹39,75,000</td>
-                      <td className="py-3 font-sans text-emerald-600 dark:text-emerald-400 font-semibold">Magnertia ~38% Lower</td>
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>

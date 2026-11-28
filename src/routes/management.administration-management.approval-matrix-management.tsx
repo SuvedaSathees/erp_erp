@@ -111,29 +111,29 @@ function ApprovalMatrixManagementPage() {
 
   // Master Form State
   const [matrixMaster, setMatrixMaster] = useState({
-    matrixId: "MAT-2024-00078",
-    matrixCode: "FIN-PO-APP-01",
-    matrixName: "Purchase Order Approval Matrix",
+    matrixId: "",
+    matrixCode: "",
+    matrixName: "",
     matrixType: "Purchase Approval",
     matrixStatus: "Active",
     module: "Procurement",
     submodule: "Purchase Management",
     transactionType: "Purchase Order",
     orgScope: "Business Unit",
-    priority: 1,
-    description: "Defines approval levels, authority limits and escalation path for Purchase Orders based on amount and organization.",
-    effectiveFrom: "2024-04-01",
-    effectiveTo: "2025-03-31",
+    priority: 0,
+    description: "",
+    effectiveFrom: "",
+    effectiveTo: "",
     version: "1.0",
     createdBy: "",
   });
 
   // Dynamic Approval Levels State
   const [fallbackLevels, setFallbackLevels] = useState([
-    { id: "LVL-1", level: 1, name: "Department Approval", type: "Role", approver: "Purchase Manager", limit: "Up to ₹ 1,00,000", mandatory: true, time: 1 },
-    { id: "LVL-2", level: 2, name: "Finance Approval", type: "Role", approver: "Finance Manager", limit: "₹ 1,00,001 - ₹ 10,00,000", mandatory: true, time: 2 },
-    { id: "LVL-3", level: 3, name: "BU Head Approval", type: "Role", approver: "Head - Procurement", limit: "₹ 10,00,001 - ₹ 50,00,000", mandatory: true, time: 3 },
-    { id: "LVL-4", level: 4, name: "CFO Approval", type: "User", approver: "Chief Financial Officer", limit: "Above ₹ 50,00,000", mandatory: true, time: 4 },
+    { id: "LVL-1", level: 1, name: "Department Approval", type: "Role", approver: "", limit: "", mandatory: true, time: 0 },
+    { id: "LVL-2", level: 2, name: "Finance Approval", type: "Role", approver: "", limit: "", mandatory: true, time: 0 },
+    { id: "LVL-3", level: 3, name: "BU Head Approval", type: "Role", approver: "", limit: "", mandatory: true, time: 0 },
+    { id: "LVL-4", level: 4, name: "CFO Approval", type: "User", approver: "", limit: "", mandatory: true, time: 0 },
   ]);
   const levelsList = dbLevels.length > 0 ? dbLevels : fallbackLevels;
 
@@ -141,18 +141,18 @@ function ApprovalMatrixManagementPage() {
   const [requestsList, setRequestsList] = usePersistentState<{ id: string; tx: string; amount: string; initiator: string; level: string; approver: string; status: string; due: string }[]>("administration-management.approval-matrix-management", "Approval Matrix Management", "requestsList", []);
 
   const [conditionsList, setConditionsList] = useState([
-    { id: "CND-1", name: "Amount Threshold Rule", field: "PO Amount", operator: "Greater Than", value: "₹ 1,00,000", logic: "AND", active: true },
-    { id: "CND-2", name: "Capex Category Check", field: "Item Category", operator: "In", value: "Machinery, IT Infrastructure", logic: "AND", active: true },
-    { id: "CND-3", name: "Urgent Expedited Flag", field: "Criticality", operator: "Equals", value: "High", logic: "OR", active: false },
+    { id: "CND-1", name: "Amount Threshold Rule", field: "", operator: "", value: "₹ 1,00,000", logic: "", active: true },
+    { id: "CND-2", name: "Capex Category Check", field: "", operator: "", value: "Machinery, IT Infrastructure", logic: "", active: true },
+    { id: "CND-3", name: "Urgent Expedited Flag", field: "", operator: "", value: "High", logic: "", active: false },
   ]);
 
   const [showAddLevelModal, setShowAddLevelModal] = useState(false);
   const [newLevelForm, setNewLevelForm] = useState({
     name: "",
     type: "Role",
-    approver: "Purchase Manager",
-    limit: "Up to ₹ 5,00,000",
-    time: "2",
+    approver: "",
+    limit: "",
+    time: "",
   });
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -518,7 +518,7 @@ function ApprovalMatrixManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">96%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -897,7 +897,7 @@ function ApprovalMatrixManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 May 2024 10:30 AM</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
           </div>
         </div>
       </div>

@@ -37,11 +37,11 @@ export function ProcessPerformanceCard({ data }: ProcessPerformanceCardProps) {
         <div className="relative w-full h-[180px] flex items-end">
           {/* Y Axis: 0 to 100 */}
           <div className="absolute left-0 top-0 bottom-6 w-6 flex flex-col justify-between text-[10px] text-muted-foreground font-mono text-right pr-1 select-none">
-            <span>100</span>
-            <span>80</span>
-            <span>60</span>
-            <span>40</span>
-            <span>20</span>
+            <span>—</span>
+            <span>—</span>
+            <span>—</span>
+            <span>—</span>
+            <span>—</span>
             <span>0</span>
           </div>
 

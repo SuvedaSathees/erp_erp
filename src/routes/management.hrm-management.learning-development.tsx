@@ -125,12 +125,7 @@ export const Route = createFileRoute("/management/hrm-management/learning-develo
 
 // --- Data Models ---
 
-const TRAINING_COST_PIE = [
-  { name: "Trainer Fee", value: 10000, percentage: "66.7%", color: "#2563EB" },
-  { name: "Materials", value: 2000, percentage: "13.3%", color: "#10B981" },
-  { name: "Venue", value: 1500, percentage: "10.0%", color: "#F59E0B" },
-  { name: "Others", value: 1500, percentage: "10.0%", color: "#EF4444" },
-];
+const TRAINING_COST_PIE = [] as Array<{ name: string; value: number; percentage: string; color: string }>;
 
 const SKILLS_IMPROVEMENT = [
   { skill: "CAD Modeling", before: 45, after: 85 },
@@ -221,7 +216,7 @@ function LearningDevelopmentPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Training No.</span>
-              <div className="font-mono font-bold text-slate-900 text-sm truncate">TRN-2024-00087</div>
+              <div className="font-mono font-bold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
@@ -246,7 +241,7 @@ function LearningDevelopmentPage() {
 
             <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-0.5">
               <span className="text-[10px] text-emerald-800 font-semibold uppercase tracking-wider">Program Budget</span>
-              <div className="font-mono font-bold text-emerald-700 text-sm truncate">₹ 15,000</div>
+              <div className="font-mono font-bold text-emerald-700 text-sm truncate">—</div>
             </div>
           </div>
 
@@ -288,7 +283,7 @@ function LearningDevelopmentPage() {
               <Calendar className="h-3.5 w-3.5 text-amber-600" />
               <div>
                 <div className="text-[10px] text-muted-foreground">Start Date</div>
-                <div className="font-semibold text-slate-900">20 May 2024</div>
+                <div className="font-semibold text-slate-900">—</div>
               </div>
             </div>
 
@@ -296,7 +291,7 @@ function LearningDevelopmentPage() {
               <Calendar className="h-3.5 w-3.5 text-amber-600" />
               <div>
                 <div className="text-[10px] text-muted-foreground">End Date</div>
-                <div className="font-semibold text-slate-900">21 May 2024</div>
+                <div className="font-semibold text-slate-900">—</div>
               </div>
             </div>
 
@@ -379,7 +374,7 @@ function LearningDevelopmentPage() {
                       />
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="text-sm font-extrabold text-slate-900 font-mono">75%</span>
+                      <span className="text-sm font-extrabold text-slate-900 font-mono">—</span>
                       <span className="text-[7px] text-muted-foreground font-medium">Overall</span>
                     </div>
                   </div>
@@ -438,19 +433,19 @@ function LearningDevelopmentPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Duration</span>
-                    <span className="font-mono font-bold text-slate-800">16 Hours</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Total Sessions</span>
-                    <span className="font-mono font-bold text-slate-800">2 Days</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Batch Size</span>
-                    <span className="font-mono font-bold text-slate-800">15 Candidates</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Registered</span>
-                    <span className="font-mono font-bold text-slate-800">12</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Completed</span>
@@ -467,7 +462,7 @@ function LearningDevelopmentPage() {
               <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-2xs space-y-2 flex flex-col">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                   <h4 className="text-xs font-bold text-slate-800">Training Cost Summary</h4>
-                  <span className="font-mono text-xs font-bold text-slate-900">₹ 15,000</span>
+                  <span className="font-mono text-xs font-bold text-slate-900">—</span>
                 </div>
 
                 <div className="h-24 relative flex items-center justify-center">
@@ -490,7 +485,7 @@ function LearningDevelopmentPage() {
                     </RePieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-xs font-extrabold text-slate-900 font-mono">₹ 15K</span>
+                    <span className="text-xs font-extrabold text-slate-900 font-mono">—</span>
                     <span className="text-[7px] text-muted-foreground">Budget</span>
                   </div>
                 </div>
@@ -521,7 +516,7 @@ function LearningDevelopmentPage() {
                 <div className="space-y-1 text-[10px]">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Total Nominated</span>
-                    <span className="font-mono font-bold text-slate-800">12</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Attended</span>
@@ -541,11 +536,11 @@ function LearningDevelopmentPage() {
                   </div>
                   <div className="flex justify-between pt-1 border-t border-slate-100 font-bold">
                     <span className="text-slate-700">Completion Rate</span>
-                    <span className="font-mono text-blue-700">75%</span>
+                    <span className="font-mono text-blue-700">—</span>
                   </div>
                   <div className="flex justify-between font-bold">
                     <span className="text-slate-700">Pass Rate</span>
-                    <span className="font-mono text-emerald-700">89%</span>
+                    <span className="font-mono text-emerald-700">—</span>
                   </div>
                 </div>
               </div>
@@ -732,12 +727,7 @@ function LearningDevelopmentPage() {
                 </div>
 
                 <div className="space-y-3 text-xs">
-                  {[
-                    { label: "Trainer Knowledge & Clarity", rating: "4.8 / 5", pct: 96, color: "bg-emerald-600" },
-                    { label: "Course Content & Lab Materials", rating: "4.6 / 5", pct: 92, color: "bg-blue-600" },
-                    { label: "Practical Relevance to Projects", rating: "4.4 / 5", pct: 88, color: "bg-primary" },
-                    { label: "Classroom Lab Infrastructure", rating: "4.3 / 5", pct: 86, color: "bg-amber-600" },
-                  ].map((f) => (
+                  {([] as Array<{ label: string; rating: string; pct: number; color: string }>).map((f) => (
                     <div key={f.label} className="p-3 rounded-lg border border-slate-100 bg-slate-50/60 space-y-1.5">
                       <div className="flex justify-between font-semibold text-slate-900">
                         <span>{f.label}</span>
@@ -959,7 +949,7 @@ function LearningDevelopmentPage() {
               <div className="p-3 bg-slate-50 rounded-xl space-y-2">
                 <div className="flex justify-between font-bold text-slate-900">
                   <span>Session 2: Advanced Design</span>
-                  <span>21 May 2024</span>
+                  <span>—</span>
                 </div>
                 <div className="text-slate-500 text-[10px]">12 Registered • 9 Checked-In</div>
               </div>

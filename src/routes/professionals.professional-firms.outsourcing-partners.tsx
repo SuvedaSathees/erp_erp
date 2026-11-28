@@ -126,38 +126,7 @@ export function OutsourcingPartnersPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "OUT-2026-0001",
-      partnerName: "OmniConnect Global Services Pvt Ltd",
-      category: "24x7 EV Customer Care & NOC Monitoring Desk",
-      specialisation: "24x7 Driver Hotline & Real-time EVSE OCPP Telemetry",
-      contactPerson: "Arjun Nambiar",
-      phone: "+91 80 4112 8890",
-      email: "arjun@omniconnect.in",
-      status: "Active SLA",
-      engagementType: "FTE Dedicated Desk (8 seats)",
-      contractValue: "₹4,20,000 / mo",
-      checklistScore: "10/10",
-      rating: "4.9 / 5.0",
-      validTill: "31 Dec 2026",
-    },
-    {
-      id: "OUT-2026-0002",
-      partnerName: "Apex EMS Assemblies Ltd",
-      category: "Contract Manufacturing / EMS Hardware Assembly",
-      specialisation: "SMT PCB assembly of GaN inverter driver boards",
-      contactPerson: "G. Ramamurthy",
-      phone: "+91 98408 11234",
-      email: "ram@apexems.com",
-      status: "Empaneled",
-      engagementType: "Per-Unit Assembly Contract",
-      contractValue: "₹18,50,000 / lot",
-      checklistScore: "10/10",
-      rating: "4.8 / 5.0",
-      validTill: "30 Jun 2027",
-    },
-  ]);
+  const [register, setRegister] = useState<any[]>([]);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

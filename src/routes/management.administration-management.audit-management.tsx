@@ -76,26 +76,26 @@ function AuditManagementPage() {
 
   // Master Form State
   const [auditMaster, setAuditMaster] = useState({
-    auditId: "AUD-2024-000458",
-    auditNumber: "AUD-2024-04-000458",
-    eventId: "EVT-2024-04-15-001258",
+    auditId: "",
+    auditNumber: "",
+    eventId: "",
     eventType: "Privilege Escalation / Role Assignment",
     eventCategory: "Security & Governance",
     module: "Administration",
-    submodule: "User & Role Management",
-    businessFunction: "IAM & Identity Governance",
+    submodule: "",
+    businessFunction: "",
     transactionType: "Role Assignment",
     recordType: "User Role Binding",
-    recordId: "USR-VIK-001 / ROL-EXE-001",
-    action: "Authorize",
+    recordId: "",
+    action: "",
     status: "Success",
     severity: "High",
-    timestamp: "15 Apr 2024 10:15:32 AM",
+    timestamp: "",
     source: "Enterprise IAM Console",
-    ipAddress: "103.21.45.67",
-    requestId: "REQ-8F7A9D2C1B4E",
-    sessionId: "SID-7D9E1C2A3B4F",
-    correlationId: "CORR-93A1B2C3D4E5",
+    ipAddress: "",
+    requestId: "",
+    sessionId: "",
+    correlationId: "",
   });
 
   const [filterModule, setFilterModule] = useState("ALL");
@@ -503,7 +503,7 @@ function AuditManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Event Time (Local)</span>
-                  <span className="font-mono text-muted-foreground text-[10px]">15 Apr 2024 03:45:32 PM</span>
+                  <span className="font-mono text-muted-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">User Type</span>
@@ -532,7 +532,7 @@ function AuditManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">35%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -860,7 +860,7 @@ function AuditManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 Apr 2024 10:15:32 AM</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
           </div>
         </div>
       </div>

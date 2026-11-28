@@ -180,34 +180,24 @@ export function TrlAssessmentUnifiedPage({
 
   // Form State
   const [form, setForm] = useState<TrlFormInput>({
-    assessmentTitle: "Autonomous Docking System Readiness Assessment",
+    assessmentTitle: "",
     businessUnit: "Automotive & Fleet Mobility",
     leadAssessor: "",
-    assessmentDate: "2024-05-20",
-    currentTrlLevel: 5,
-    targetTrlLevel: 7,
-    recommendedTrlLevel: 6,
-    linkedProjectId: "PRJ-2024-0042",
-    linkedTechnologyId: "TECH-2024-0089",
-    technologySummary: "High-power automated docking connection system for autonomous commercial fleet charging operations.",
-    assessmentScope: "Full hardware-in-the-loop and vehicle proving ground telemetry verification.",
-    keyStrengths: [
-      "Sub-15ms optical handshake response verified in simulation and lab.",
-      "IP68 environmental protection against dust and water immersion.",
-      "Patented multi-axis thermal compensation mechanism.",
-    ],
-    identifiedGaps: [
-      "Extreme cold weather (-20°C) latching durability requires extended thermal cycling.",
-      "EMC immunity testing under full 350kW charging surge needs final laboratory sign-off.",
-    ],
-    advancementRecommendations: [
-      "Execute 500-cycle cold chamber latching test before advancing to TRL 7.",
-      "Conduct field trial with DISCOM partner in Delhi NCR depot.",
-    ],
-    technicalMaturityScore: 84,
-    testingCompletenessScore: 78,
-    manufacturingReadinessScore: 72,
-    regulatoryComplianceScore: 80,
+    assessmentDate: "",
+    currentTrlLevel: 0,
+    targetTrlLevel: 0,
+    recommendedTrlLevel: 0,
+    linkedProjectId: "",
+    linkedTechnologyId: "",
+    technologySummary: "",
+    assessmentScope: "",
+    keyStrengths: [] as string[],
+    identifiedGaps: [] as string[],
+    advancementRecommendations: [] as string[],
+    technicalMaturityScore: 0,
+    testingCompletenessScore: 0,
+    manufacturingReadinessScore: 0,
+    regulatoryComplianceScore: 0,
     reviewComments: "",
   });
 
@@ -971,11 +961,11 @@ Review Notes: ${form.reviewComments || "Executive committee TRL gate sign-off."}
           <div className="space-y-3 text-xs py-2">
             <div>
               <label className="font-semibold block mb-1">Select Date:</label>
-              <Input type="date" defaultValue="2024-06-15" className="text-xs" />
+              <Input type="date" className="text-xs" />
             </div>
             <div>
               <label className="font-semibold block mb-1">Reviewers & Assessors:</label>
-              <Input defaultValue="Dr. Vikram Sharma (Lead), Chief Scientist, VP Engineering" className="text-xs" />
+              <Input className="text-xs" />
             </div>
           </div>
           <DialogFooter>

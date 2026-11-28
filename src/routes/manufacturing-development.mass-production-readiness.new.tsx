@@ -23,13 +23,13 @@ function MassProductionReadinessNewPage() {
 
   // Form State
   const [pilotRef, setPilotRef] = useState("PILOT-2024-00078");
-  const [readinessTitle, setReadinessTitle] = useState("Autonomous W-EVSE Mass Production Readiness");
-  const [readinessNumber, setReadinessNumber] = useState("MR-ENCL-AW-002");
-  const [product, setProduct] = useState("Autonomous W-EVSE");
-  const [revision, setRevision] = useState("REV-2.1");
-  const [plant, setPlant] = useState("Plant-01");
-  const [line, setLine] = useState("Line-02");
-  const [launchTarget, setLaunchTarget] = useState("2024-07-01");
+  const [readinessTitle, setReadinessTitle] = useState("");
+  const [readinessNumber, setReadinessNumber] = useState("");
+  const [product, setProduct] = useState("");
+  const [revision, setRevision] = useState("");
+  const [plant, setPlant] = useState("");
+  const [line, setLine] = useState("");
+  const [launchTarget, setLaunchTarget] = useState("");
   const [ppapStatus, setPpapStatus] = useState<"Customer Approved" | "Submitted" | "Not Submitted">("Customer Approved");
 
   const createMutation = useMutation({
@@ -144,10 +144,10 @@ function MassProductionReadinessNewPage() {
                     Line: <span className="font-bold text-foreground">Line-02</span>
                   </div>
                   <div>
-                    Pilot OEE: <span className="font-bold text-purple-600">78.6%</span>
+                    Pilot OEE: <span className="font-bold text-purple-600">—</span>
                   </div>
                   <div>
-                    Pilot FPY: <span className="font-bold text-emerald-600">96.4%</span>
+                    Pilot FPY: <span className="font-bold text-emerald-600">—</span>
                   </div>
                 </div>
               </div>

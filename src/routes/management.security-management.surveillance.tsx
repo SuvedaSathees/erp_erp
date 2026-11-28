@@ -53,6 +53,7 @@ import { ProductScoreBanner } from "@/components/erp/ProductScoreBanner";
 import { cn } from "@/lib/utils";
 import {
   mockSurveillanceCameras,
+  emptySurveillanceCamera,
   mockSurveillanceAlerts,
   mockSurveillanceIncidents,
   type SurveillanceCamera,
@@ -102,7 +103,7 @@ function SurveillanceManagementPage() {
   const [newCameraOpen, setNewCameraOpen] = useState(false);
   const [cameras, setCameras] = usePersistentState<SurveillanceCamera[]>("security-management.surveillance", "Surveillance Management", "cameras", mockSurveillanceCameras);
   const [selectedCamera, setSelectedCamera] = useState<SurveillanceCamera>(
-    mockSurveillanceCameras[3] || mockSurveillanceCameras[0] // CAM-PRK-04 default
+    mockSurveillanceCameras[0] ?? emptySurveillanceCamera
   );
 
   // Form State
@@ -186,50 +187,42 @@ function SurveillanceManagementPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Total Cameras</span>
-            <div className="text-xl font-bold text-slate-900 mt-1">96</div>
-            <span className="text-[10px] text-emerald-600 font-semibold mt-0.5">↑ 2% vs prev qtr</span>
+            <div className="text-xl font-bold text-slate-900 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Cameras Online</span>
-            <div className="text-xl font-bold text-emerald-600 mt-1">94</div>
-            <span className="text-[10px] text-emerald-600 font-semibold mt-0.5">98% Uptime</span>
-          </div>
+            <div className="text-xl font-bold text-emerald-600 mt-1">—</div>
+                      </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Cameras Offline</span>
-            <div className="text-xl font-bold text-rose-600 mt-1">2</div>
-            <span className="text-[10px] text-rose-600 font-semibold mt-0.5">Fault detected</span>
-          </div>
+            <div className="text-xl font-bold text-rose-600 mt-1">—</div>
+                      </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Active Alerts</span>
-            <div className="text-xl font-bold text-amber-600 mt-1">7</div>
-            <span className="text-[10px] text-amber-600 font-semibold mt-0.5">↓ 30%</span>
+            <div className="text-xl font-bold text-amber-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Open Incidents</span>
-            <div className="text-xl font-bold text-rose-600 mt-1">5</div>
-            <span className="text-[10px] text-emerald-600 font-semibold mt-0.5">↓ 44%</span>
+            <div className="text-xl font-bold text-rose-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Under Maintenance</span>
-            <div className="text-xl font-bold text-purple-600 mt-1">3</div>
-            <span className="text-[10px] text-slate-400 font-semibold mt-0.5">Routine clean</span>
-          </div>
+            <div className="text-xl font-bold text-purple-600 mt-1">—</div>
+                      </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Storage Utilization</span>
-            <div className="text-xl font-bold text-slate-900 mt-1">72%</div>
-            <span className="text-[10px] text-amber-600 font-semibold mt-0.5">4.3 TB / 6 TB</span>
-          </div>
+            <div className="text-xl font-bold text-slate-900 mt-1">—</div>
+                      </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Coverage Compliance</span>
-            <div className="text-xl font-bold text-emerald-600 mt-1">96.4%</div>
-            <span className="text-[10px] text-emerald-600 font-semibold mt-0.5">↑ 2%</span>
+            <div className="text-xl font-bold text-emerald-600 mt-1">—</div>
           </div>
         </div>
 
@@ -282,28 +275,28 @@ function SurveillanceManagementPage() {
                 Plant 2 - Coimbatore
               </div>
               <div className="absolute top-2 right-2 bg-slate-900/80 text-white text-[10px] px-2 py-0.5 rounded backdrop-blur-xs flex items-center gap-2">
-                <span className="text-emerald-400">● 94 Online</span>
-                <span className="text-rose-400">● 2 Offline</span>
-                <span className="text-amber-400">● 3 Maint</span>
+                <span className="text-emerald-400">● Online</span>
+                <span className="text-rose-400">● Offline</span>
+                <span className="text-amber-400">● Maint</span>
               </div>
 
               {/* Pins */}
-              <div className="absolute top-1/4 left-1/3 p-1 rounded-full bg-emerald-500 ring-4 ring-emerald-500/30 text-white text-[9px] font-bold shadow-lg cursor-pointer" title="Office: 12 Cameras">
+              <div className="absolute top-1/4 left-1/3 p-1 rounded-full bg-emerald-500 ring-4 ring-emerald-500/30 text-white text-[9px] font-bold shadow-lg cursor-pointer" title="Office">
                 Off
               </div>
-              <div className="absolute top-1/2 left-1/2 p-1 rounded-full bg-emerald-500 ring-4 ring-emerald-500/30 text-white text-[9px] font-bold shadow-lg cursor-pointer" title="Factory: 22 Cameras">
+              <div className="absolute top-1/2 left-1/2 p-1 rounded-full bg-emerald-500 ring-4 ring-emerald-500/30 text-white text-[9px] font-bold shadow-lg cursor-pointer" title="Factory">
                 Mfg
               </div>
-              <div className="absolute bottom-1/4 right-1/4 p-1 rounded-full bg-emerald-500 ring-4 ring-emerald-500/30 text-white text-[9px] font-bold shadow-lg cursor-pointer" title="Charging Station: 4 Cameras">
+              <div className="absolute bottom-1/4 right-1/4 p-1 rounded-full bg-emerald-500 ring-4 ring-emerald-500/30 text-white text-[9px] font-bold shadow-lg cursor-pointer" title="Charging Station">
                 EV
               </div>
-              <div className="absolute top-1/3 right-1/3 p-1 rounded-full bg-rose-500 ring-4 ring-rose-500/30 text-white text-[9px] font-bold shadow-lg cursor-pointer animate-pulse" title="CAM-15 Battery Storage Vault Offline">
+              <div className="absolute top-1/3 right-1/3 p-1 rounded-full bg-rose-500 ring-4 ring-rose-500/30 text-white text-[9px] font-bold shadow-lg cursor-pointer animate-pulse" title="Battery Storage Vault">
                 !
               </div>
             </div>
 
             <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
-              <span>96 Fixed, Thermal & PTZ units monitored</span>
+              <span>Fixed, thermal & PTZ cameras</span>
               <button
                 onClick={(e) => openPageViewer("Opening interactive CAD floor plan view", e.currentTarget)}
                 className="text-blue-600 font-semibold hover:underline"
@@ -450,17 +443,16 @@ function SurveillanceManagementPage() {
               {/* Storage */}
               <div className="text-center p-2 rounded-lg bg-slate-50 border border-slate-100">
                 <HardDrive className="h-5 w-5 text-amber-500 mx-auto mb-1" />
-                <div className="text-lg font-bold text-slate-900">72%</div>
-                <div className="text-[10px] text-slate-500">4.3 TB / 6.0 TB</div>
+                <div className="text-lg font-bold text-slate-900">—</div>
+                <div className="text-[10px] text-slate-500">Storage used</div>
                 <div className="text-[9px] text-amber-700 font-semibold mt-0.5">90-Day Retention</div>
               </div>
               {/* Health */}
               <div className="text-center p-2 rounded-lg bg-emerald-50/60 border border-emerald-100">
                 <Camera className="h-5 w-5 text-emerald-600 mx-auto mb-1" />
-                <div className="text-lg font-bold text-emerald-700">96 Total</div>
-                <div className="text-[10px] text-emerald-800">94 Online (98%)</div>
-                <div className="text-[9px] text-rose-600 font-semibold mt-0.5">2 Offline (Fault)</div>
-              </div>
+                <div className="text-lg font-bold text-emerald-700">—</div>
+                <div className="text-[10px] text-emerald-800">Cameras online</div>
+                              </div>
             </div>
             <div className="mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
               <span>NVR Redundancy: <strong>RAID 6 Active</strong></span>
@@ -622,7 +614,7 @@ function SurveillanceManagementPage() {
               {/* Camera Image Preview */}
               <div className="mt-3 relative h-28 w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
                 <img
-                  src={selectedCamera.liveImage}
+                  src={selectedCamera.liveImage || undefined}
                   alt={selectedCamera.cameraName}
                   className="h-full w-full object-cover"
                 />

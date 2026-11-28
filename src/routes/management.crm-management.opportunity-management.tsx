@@ -296,11 +296,7 @@ const EMPTY_OPPORTUNITY: OpportunityRecord = {
 
 const CONTACTS_MAPPED: { name: string; role: string; decisionRole: string; influence: number; primary: boolean; avatar: string }[] = [];
 
-const COMPETITORS_DATA = [
-  { competitor: "ABC Automation", product: "PLC & SCADA", price: "₹ 51,00,000", strength: "Brand, Service", position: "Strong" },
-  { competitor: "XYZ Controls", product: "PLC & HMI", price: "₹ 49,50,000", strength: "Pricing", position: "Strong" },
-  { competitor: "Delta Systems", product: "SCADA", price: "₹ 46,00,000", strength: "Features", position: "Moderate" },
-];
+const COMPETITORS_DATA = [] as Array<{ competitor: string; product: string; price: string; strength: string; position: string }>;
 
 const RECENT_ACTIVITIES: { id: string; time: string; type: string; subject: string; outcome: string; outcomeColor: string; nextAction: string; nextActionDate: string; assignedTo: string; status: string }[] = [];
 
@@ -1091,14 +1087,14 @@ function OpportunityManagementPage() {
                         </div>
                         <div>
                           <div className="text-xs font-semibold text-slate-500">Win Rate</div>
-                          <div className="text-2xl font-extrabold text-emerald-700">64%</div>
+                          <div className="text-2xl font-extrabold text-emerald-700">—</div>
                         </div>
                       </div>
 
                       <div className="space-y-2 text-xs">
                         <div className="flex items-center justify-between">
                           <span className="text-slate-600">Closed Won Deals</span>
-                          <span className="font-bold text-emerald-700">14</span>
+                          <span className="font-bold text-emerald-700">—</span>
                         </div>
                         <div className="flex items-center justify-between">
                           <span className="text-slate-600">Closed Lost Deals</span>
@@ -1106,11 +1102,11 @@ function OpportunityManagementPage() {
                         </div>
                         <div className="flex items-center justify-between">
                           <span className="text-slate-600">Open Opportunities</span>
-                          <span className="font-bold text-blue-700">23</span>
+                          <span className="font-bold text-blue-700">—</span>
                         </div>
                         <div className="flex items-center justify-between border-t border-slate-100 pt-2 font-semibold">
                           <span className="text-slate-800">Total Pipeline Value</span>
-                          <span className="font-extrabold text-primary">₹ 2,48,50,000</span>
+                          <span className="font-extrabold text-primary">—</span>
                         </div>
                       </div>
                     </div>

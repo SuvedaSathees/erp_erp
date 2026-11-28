@@ -191,16 +191,16 @@ function TerritoryManagementComponent() {
 
   // Forms
   const [newDistrict, setNewDistrict] = useState({
-    district: "Salem & Erode Belt",
-    cluster: "Tier 2 Manufacturing",
-    cities: "Salem Steel Plant, Perundurai, Bhavani",
-    potential: "₹0.95 Cr",
-    partner: "Kongu Energy Network",
-    rep: "Manojkumar S.",
+    district: "",
+    cluster: "",
+    cities: "",
+    potential: "",
+    partner: "",
+    rep: "",
   });
 
   const [reallocateData, setReallocateData] = useState({
-    districtId: 1,
+    districtId: 0,
     newRep: "",
   });
 
@@ -667,7 +667,7 @@ function TerritoryManagementComponent() {
                     Market Potential ({currentTerritory.name})
                   </h4>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    Score: 85/100
+                    Score: —
                   </span>
                 </div>
 

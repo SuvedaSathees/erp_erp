@@ -63,7 +63,7 @@ export function TopDefectsTableCard({
         </div>
         <div className="p-2.5 border-t border-border/40 text-[11px] text-muted-foreground flex items-center justify-between px-4 bg-muted/10">
           <span>Total Recorded Defect Pcs:</span>
-          <span className="font-bold font-mono text-foreground">125 Units</span>
+          <span className="font-bold font-mono text-foreground">—</span>
         </div>
       </CardContent>
     </Card>

@@ -309,12 +309,9 @@ function EnterpriseRiskPage() {
                   <div className="h-8 w-8 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
                     <Shield className="h-4 w-4" />
                   </div>
-                  <span className="text-[11px] font-bold text-emerald-600 flex items-center">
-                    ↑ 12%
-                  </span>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">42</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Total Risks</div>
                 </div>
               </Card>
@@ -325,12 +322,9 @@ function EnterpriseRiskPage() {
                   <div className="h-8 w-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center">
                     <AlertTriangle className="h-4 w-4" />
                   </div>
-                  <span className="text-[11px] font-bold text-red-600 flex items-center">
-                    ↑ 20%
-                  </span>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">6</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Critical Risks</div>
                 </div>
               </Card>
@@ -341,12 +335,9 @@ function EnterpriseRiskPage() {
                   <div className="h-8 w-8 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center">
                     <AlertOctagon className="h-4 w-4" />
                   </div>
-                  <span className="text-[11px] font-bold text-emerald-600 flex items-center">
-                    ↓ 8%
-                  </span>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">12</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">High Risks</div>
                 </div>
               </Card>
@@ -362,7 +353,7 @@ function EnterpriseRiskPage() {
                   </span>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">18</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Medium Risks</div>
                 </div>
               </Card>
@@ -373,12 +364,9 @@ function EnterpriseRiskPage() {
                   <div className="h-8 w-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
                     <ShieldCheck className="h-4 w-4" />
                   </div>
-                  <span className="text-[11px] font-bold text-emerald-600 flex items-center">
-                    ↓ 25%
-                  </span>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">6</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Low Risks</div>
                 </div>
               </Card>
@@ -389,12 +377,9 @@ function EnterpriseRiskPage() {
                   <div className="h-8 w-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center">
                     <Calendar className="h-4 w-4" />
                   </div>
-                  <span className="text-[11px] font-bold text-red-600 flex items-center">
-                    ↑ 50%
-                  </span>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">9</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Overdue Actions</div>
                 </div>
               </Card>
@@ -561,7 +546,7 @@ function EnterpriseRiskPage() {
                 <div className="pb-2 border-b border-border/40 flex items-center justify-between">
                   <h3 className="text-sm font-bold text-foreground">Risk Heat Map</h3>
                   <Badge variant="outline" className="text-[10px] font-mono">
-                    Score: 20
+                    Score: —
                   </Badge>
                 </div>
 
@@ -675,7 +660,7 @@ function EnterpriseRiskPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-xl font-extrabold text-foreground leading-none">42</span>
+                      <span className="text-xl font-extrabold text-foreground leading-none">—</span>
                       <span className="text-[10px] font-semibold text-muted-foreground">Total Risks</span>
                     </div>
                   </div>
@@ -1237,15 +1222,15 @@ function EnterpriseRiskPage() {
                   <div className="p-3 bg-muted/40 rounded-lg space-y-1.5 border border-border/40">
                     <div className="text-[11px] font-bold text-foreground">9-Point Impact Breakdown:</div>
                     <div className="grid grid-cols-3 gap-2 text-[10px]">
-                      <div>Financial: <strong>5 / 5</strong></div>
-                      <div>Customer: <strong>4 / 5</strong></div>
-                      <div>Operational: <strong>5 / 5</strong></div>
-                      <div>Product: <strong>4 / 5</strong></div>
-                      <div>Quality: <strong>4 / 5</strong></div>
-                      <div>Compliance: <strong>3 / 5</strong></div>
-                      <div>Reputation: <strong>4 / 5</strong></div>
-                      <div>Safety: <strong>3 / 5</strong></div>
-                      <div>Strategic: <strong>5 / 5</strong></div>
+                      <div>Financial: <strong>—</strong></div>
+                      <div>Customer: <strong>—</strong></div>
+                      <div>Operational: <strong>—</strong></div>
+                      <div>Product: <strong>—</strong></div>
+                      <div>Quality: <strong>—</strong></div>
+                      <div>Compliance: <strong>—</strong></div>
+                      <div>Reputation: <strong>—</strong></div>
+                      <div>Safety: <strong>—</strong></div>
+                      <div>Strategic: <strong>—</strong></div>
                     </div>
                   </div>
                 </CardContent>
@@ -1391,7 +1376,7 @@ function EnterpriseRiskPage() {
 
               <Card className="p-4 border-border/80 shadow-2xs bg-card">
                 <div className="text-xs font-bold text-muted-foreground uppercase mb-1">Budget Allocated</div>
-                <div className="text-lg font-extrabold text-foreground">₹14,700,000</div>
+                <div className="text-lg font-extrabold text-foreground">—</div>
                 <p className="text-xs text-muted-foreground mt-1">
                   Approved capital expenditure across 5 mitigation workstreams for FY26-Q3.
                 </p>
@@ -1474,8 +1459,8 @@ function EnterpriseRiskPage() {
                 <div className="text-xs space-y-1.5 text-muted-foreground">
                   <div>Transfer Method: <strong className="text-foreground">Supply Chain Business Interruption Insurance</strong></div>
                   <div>Counterparty: <strong className="text-foreground">New India Assurance / Marsh McLennan</strong></div>
-                  <div>Coverage Limit: <strong className="text-foreground">₹25.0 Cr</strong> · Policy No: <strong className="font-mono text-foreground">POL-BI-2026-992</strong></div>
-                  <div>Residual Exposure post-insurance: <strong className="text-foreground">₹8.6 Cr</strong></div>
+                  <div>Coverage Limit: <strong className="text-foreground">—</strong> · Policy No: <strong className="font-mono text-foreground">—</strong></div>
+                  <div>Residual Exposure post-insurance: <strong className="text-foreground">—</strong></div>
                 </div>
               </Card>
 
@@ -1484,7 +1469,7 @@ function EnterpriseRiskPage() {
                 <div className="text-xs space-y-1.5 text-muted-foreground">
                   <div>Acceptance Authority: <strong className="text-foreground">Executive Risk Committee / CXO</strong></div>
                   <div>Rationale: <strong className="text-foreground">Buffer stock bridging operational requirement until Japanese fab qualification completes.</strong></div>
-                  <div>Expiry Date: <strong className="font-mono text-foreground">31-Dec-2026</strong> · Review Cadence: <strong className="text-foreground">Monthly</strong></div>
+                  <div>Expiry Date: <strong className="font-mono text-foreground">—</strong> · Review Cadence: <strong className="text-foreground">Monthly</strong></div>
                 </div>
               </Card>
             </div>
@@ -1636,25 +1621,25 @@ function EnterpriseRiskPage() {
                     <div>
                       <strong className="text-emerald-600">Best Case:</strong> Buffer stock deployed in 14 days, secondary supplier onboards on schedule.
                     </div>
-                    <span className="font-mono font-bold text-muted-foreground">₹2.4 Cr</span>
+                    <span className="font-mono font-bold text-muted-foreground">—</span>
                   </div>
                   <div className="p-2.5 rounded border border-border/40 flex justify-between items-center">
                     <div>
                       <strong className="text-blue-600">Expected Case:</strong> 3-week lead time stretch absorbed with partial overtime shifts.
                     </div>
-                    <span className="font-mono font-bold text-muted-foreground">₹6.8 Cr</span>
+                    <span className="font-mono font-bold text-muted-foreground">—</span>
                   </div>
                   <div className="p-2.5 rounded border border-border/40 flex justify-between items-center">
                     <div>
                       <strong className="text-amber-600">Adverse Case:</strong> 45-day fabrication halt, 600 vehicle deliveries deferred to Q1.
                     </div>
-                    <span className="font-mono font-bold text-muted-foreground">₹14.2 Cr</span>
+                    <span className="font-mono font-bold text-muted-foreground">—</span>
                   </div>
                   <div className="p-2.5 rounded border border-border/40 flex justify-between items-center">
                     <div>
                       <strong className="text-red-600">Severe / Extreme Case:</strong> Total export embargo, redesign of microcontroller required.
                     </div>
-                    <span className="font-mono font-bold text-muted-foreground">₹38.5 Cr</span>
+                    <span className="font-mono font-bold text-muted-foreground">—</span>
                   </div>
                 </div>
               </Card>
@@ -1664,19 +1649,19 @@ function EnterpriseRiskPage() {
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between items-center p-2 rounded bg-muted/30">
                     <span>Revenue Reduction (-15% Fleet Orders)</span>
-                    <span className="font-mono font-bold text-rose-600">Impact: ₹28.2 Cr</span>
+                    <span className="font-mono font-bold text-rose-600">Impact: —</span>
                   </div>
                   <div className="flex justify-between items-center p-2 rounded bg-muted/30">
                     <span>Supplier Lead Time Increase (+60 Days)</span>
-                    <span className="font-mono font-bold text-rose-600">Impact: ₹18.5 Cr</span>
+                    <span className="font-mono font-bold text-rose-600">Impact: —</span>
                   </div>
                   <div className="flex justify-between items-center p-2 rounded bg-muted/30">
                     <span>Currency Depreciation (USD/INR +8%)</span>
-                    <span className="font-mono font-bold text-amber-600">Impact: ₹9.4 Cr</span>
+                    <span className="font-mono font-bold text-amber-600">Impact: —</span>
                   </div>
                   <div className="flex justify-between items-center p-2 rounded bg-muted/30">
                     <span>Critical Plant Grid Outage (72 Hours)</span>
-                    <span className="font-mono font-bold text-amber-600">Impact: ₹4.8 Cr</span>
+                    <span className="font-mono font-bold text-amber-600">Impact: —</span>
                   </div>
                 </div>
               </Card>
@@ -1761,7 +1746,7 @@ function EnterpriseRiskPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20 space-y-1">
                   <div className="text-[10px] font-bold text-muted-foreground uppercase">Target RTO</div>
-                  <div className="text-lg font-bold text-foreground">72 Hours</div>
+                  <div className="text-lg font-bold text-foreground">—</div>
                   <div className="text-[11px] text-muted-foreground">Maximum Tolerable Downtime before assembly stop</div>
                 </div>
 

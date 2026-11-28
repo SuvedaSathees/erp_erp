@@ -60,64 +60,11 @@ export const Route = createFileRoute(
   component: SalesCommissionComponent,
 });
 
-const monthlyCommissionTrend = [
-  { month: "Apr", payout: 26.5, ach: 95 },
-  { month: "May", payout: 29.0, ach: 102 },
-  { month: "Jun", payout: 34.2, ach: 114 },
-  { month: "Jul", payout: 28.0, ach: 98 },
-  { month: "Aug", payout: 35.5, ach: 118 },
-  { month: "Sep", payout: 33.0, ach: 110.4 },
-];
+const monthlyCommissionTrend = [] as Array<{ month: string; payout: number; ach: number }>;
 
-const initialTransactions = [
-  {
-    id: 1,
-    invNo: "INV-2026-0089",
-    customer: "Greentech Mobility Solutions",
-    date: "08-Sep-2026",
-    netSales: 1698000,
-    rate: "1.5%",
-    commission: 25470,
-    status: "Verified",
-  },
-  {
-    id: 2,
-    invNo: "INV-2026-0094",
-    customer: "SunPower Infra Mobility",
-    date: "14-Sep-2026",
-    netSales: 1140000,
-    rate: "1.5%",
-    commission: 17100,
-    status: "Verified",
-  },
-  {
-    id: 3,
-    invNo: "INV-2026-0102",
-    customer: "Apex EV Charging Hubs",
-    date: "22-Sep-2026",
-    netSales: 780000,
-    rate: "1.5%",
-    commission: 11700,
-    status: "Verified",
-  },
-  {
-    id: 4,
-    invNo: "INV-2026-0115",
-    customer: "Metro City Transit Corp",
-    date: "28-Sep-2026",
-    netSales: 247000,
-    rate: "1.5%",
-    commission: 3705,
-    status: "Verified",
-  },
-];
+const initialTransactions = [] as Array<{ id: number; invNo: string; customer: string; date: string; netSales: number; rate: string; commission: number; status: string }>;
 
-const tierStructure = [
-  { tier: "Tier 1", quotaRange: "< 80% Quota", rate: "0.75%", bonus: "—", active: false },
-  { tier: "Tier 2", quotaRange: "80% - 99.9%", rate: "1.00%", bonus: "—", active: false },
-  { tier: "Tier 3", quotaRange: "100% - 119.9%", rate: "1.50%", bonus: "+₹12,500 Bonus", active: true },
-  { tier: "Tier 4", quotaRange: "120%+ Quota", rate: "2.00%", bonus: "+₹25,000 Super Bonus", active: false },
-];
+const tierStructure = [] as Array<{ tier: string; quotaRange: string; rate: string; bonus: string; active: boolean }>;
 
 const initialStepperStages = [
   { id: 1, title: "Data Sync", status: "completed" },
@@ -142,11 +89,11 @@ function SalesCommissionComponent() {
 
   // New Transaction Form
   const [newTx, setNewTx] = useState({
-    invNo: "INV-2026-0128",
-    customer: "ChargeZone Fleet Infrastructure",
-    date: "30-Sep-2026",
-    netSales: 350000,
-    rate: "1.5%",
+    invNo: "",
+    customer: "",
+    date: "",
+    netSales: 0,
+    rate: "",
   });
 
   // Dynamic Calculations
@@ -246,7 +193,7 @@ function SalesCommissionComponent() {
                     {commissionStatus}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20">
-                    SCM-2026-09-001
+                    —
                   </span>
                   <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                     {version}
@@ -348,7 +295,7 @@ function SalesCommissionComponent() {
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Employee ID</span>
-                    <span className="font-bold text-slate-800 font-mono">EMP-001</span>
+                    <span className="font-bold text-slate-800 font-mono">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Role / Department</span>
@@ -365,7 +312,7 @@ function SalesCommissionComponent() {
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Calculation Date</span>
-                    <span className="font-bold text-slate-800">05-Oct-2026</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Reporting Manager</span>

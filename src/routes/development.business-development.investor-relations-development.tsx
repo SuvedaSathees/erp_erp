@@ -53,6 +53,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/investor-relations-development",
 )({
@@ -155,7 +156,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -583,14 +584,14 @@ function InvestorRelationsDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Investor Fit Score" score={formData.investorFitScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Assessment Score" score={formData.assessmentScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Engagement Score" score={formData.engagementScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Financial Readiness" score={formData.financialReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Negotiation Score" score={formData.negotiationScore} sub="Good" size="normal" />
-          <ScoreGauge label="Communication Score" score={formData.communicationScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="AI Investor Score" score={formData.aiInvestorScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Investor Fit Score" score={formData.investorFitScore} size="normal" />
+          <ScoreGauge label="Assessment Score" score={formData.assessmentScore} size="normal" />
+          <ScoreGauge label="Engagement Score" score={formData.engagementScore} size="normal" />
+          <ScoreGauge label="Financial Readiness" score={formData.financialReadinessScore} size="normal" />
+          <ScoreGauge label="Negotiation Score" score={formData.negotiationScore} size="normal" />
+          <ScoreGauge label="Communication Score" score={formData.communicationScore} size="normal" />
+          <ScoreGauge label="AI Investor Score" score={formData.aiInvestorScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1408,11 +1409,11 @@ function InvestorRelationsDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Target Capital</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 150.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Valuation</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 650.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1423,13 +1424,13 @@ function InvestorRelationsDevelopmentPageForm() {
             <div className="space-y-4 text-xs">
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Investor Profile & Strategic Fit</h4>
-                <p className="text-muted-foreground"><strong>Investor:</strong> Alpha Growth Ventures | <strong>Stage:</strong> Series B | <strong>Ticket:</strong> ₹ 25 Cr</p>
+                <p className="text-muted-foreground"><strong>Investor:</strong> Alpha Growth Ventures | <strong>Stage:</strong> Series B | <strong>Ticket:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Fit Score:</strong> 87/100 | <strong>Focus:</strong> Automotive, EV Tech, Clean Energy</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">2. Financial Model & Governance</h4>
-                <p className="text-muted-foreground"><strong>Model:</strong> EV Financial Model Series B | <strong>Dilution:</strong> 18.50%</p>
+                <p className="text-muted-foreground"><strong>Model:</strong> EV Financial Model Series B | <strong>Dilution:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Compliance:</strong> Legal Due Diligence, Secretarial Filings, and Regulatory Compliance verified.</p>
               </div>
 

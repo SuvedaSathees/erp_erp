@@ -29,18 +29,18 @@ export const AddApqpProjectModal: React.FC<AddApqpProjectModalProps> = ({
   onSubmit,
 }) => {
   const [apqpProjectName, setApqpProjectName] = useState(
-    "Next-Gen 11kW High-Power EVSE Wallbox APQP"
+    ""
   );
   const [apqpNumber, setApqpNumber] = useState(
     `APQP-EVSE-${Math.floor(100 + Math.random() * 900)}`
   );
-  const [product, setProduct] = useState("Smart EVSE Wallbox 11kW");
-  const [productRevision, setProductRevision] = useState("REV-1.0");
-  const [customer, setCustomer] = useState("ElectraFlow Networks Ltd.");
+  const [product, setProduct] = useState("");
+  const [productRevision, setProductRevision] = useState("");
+  const [customer, setCustomer] = useState("");
   const [projectManager, setProjectManager] = useState("");
-  const [targetSopDate, setTargetSopDate] = useState("15 Nov 2026");
+  const [targetSopDate, setTargetSopDate] = useState("");
   const [projectScope, setProjectScope] = useState(
-    "Design, validation, and full PPAP production handover of 11kW Three-Phase AC EV Charger with ISO 15118 Plug & Charge support."
+    ""
   );
 
   const handleAutoFill = () => {

@@ -776,7 +776,7 @@ function LessonsLearnedPage() {
                       <div className="text-[9px] text-muted-foreground">Reused ↑ 71%</div>
                     </div>
                     <div className="p-1.5 rounded-lg bg-blue-50/50 border border-blue-200">
-                      <div className="text-sm font-bold text-blue-700">6 Projects</div>
+                      <div className="text-sm font-bold text-blue-700">—</div>
                       <div className="text-[9px] text-muted-foreground">Applied ↑ 50%</div>
                     </div>
                   </div>

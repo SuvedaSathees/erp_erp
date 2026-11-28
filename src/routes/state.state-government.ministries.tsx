@@ -77,9 +77,9 @@ const VALIDATION_ITEMS = [
 function MinistriesPage() {
   const [company, setCompany] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [portfolio, setPortfolio] = useState("Industries, Investment Promotion and Commerce");
+  const [portfolio, setPortfolio] = useState("");
   const [department, setDepartment] = useState("");
-  const [businessRelevance, setBusinessRelevance] = useState("EV manufacturing and charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
   const [website, setWebsite] = useState("");
 
   const [contactName, setContactName] = useState("");

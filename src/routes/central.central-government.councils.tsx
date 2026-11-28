@@ -56,20 +56,20 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function CouncilsPage() {
-  const [councilName, setCouncilName] = useState("GST Council (Goods and Services Tax Council)");
-  const [councilCode, setCouncilCode] = useState("GSTC");
+  const [councilName, setCouncilName] = useState("");
+  const [councilCode, setCouncilCode] = useState("");
   const [councilType, setCouncilType] = useState("Constitutional council");
-  const [constitutionalStatus, setConstitutionalStatus] = useState("Article 279A of the Constitution of India");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Finance");
-  const [parentDept, setParentDept] = useState("Department of Revenue");
-  const [functionalDomain, setFunctionalDomain] = useState("Economic Affairs / Taxation");
+  const [constitutionalStatus, setConstitutionalStatus] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
+  const [functionalDomain, setFunctionalDomain] = useState("");
   const [website, setWebsite] = useState("https://gstcouncil.gov.in");
   const [sourceUrl, setSourceUrl] = useState("https://financialservices.gov.in");
-  const [headquarters, setHeadquarters] = useState("Tower-II, Jeevan Bharti Building, Connaught Circus, New Delhi");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [headquarters, setHeadquarters] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [objectives, setObjectives] = useState(
-    "Making recommendations to the Union and the States on taxes, cesses, surcharges, GST rate rationalization for EV charging stations (5% GST), and battery swapping services.",
+    "",
   );
 
   const handleCopyDraft = () => {

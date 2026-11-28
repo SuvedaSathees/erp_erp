@@ -71,12 +71,12 @@ function SixSigmaProjectsPage({
   const [newTitle, setNewTitle] = useState("");
   const [newPhase, setNewPhase] = useState<DmaicProject["phase"]>("Define");
   const [newLead, setNewLead] = useState("");
-  const [newPlant, setNewPlant] = useState("Plant-01 — Assembly Cell");
+  const [newPlant, setNewPlant] = useState("");
   const [newProcess, setNewProcess] = useState("");
   const [newProblem, setNewProblem] = useState("");
-  const [newTargetCpk, setNewTargetCpk] = useState("1.67");
-  const [newTargetDpmo, setNewTargetDpmo] = useState("3.4");
-  const [newSavings, setNewSavings] = useState("$100,000");
+  const [newTargetCpk, setNewTargetCpk] = useState("");
+  const [newTargetDpmo, setNewTargetDpmo] = useState("");
+  const [newSavings, setNewSavings] = useState("");
 
   const filteredProjects = projects.filter((p) => {
     const matchesSearch =
@@ -241,11 +241,11 @@ ${projects
               </div>
 
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                <span>Avg Cpk: <strong className="text-foreground font-mono">1.54</strong></span>
+                <span>Avg Cpk: <strong className="text-foreground font-mono">—</strong></span>
                 <span>•</span>
                 <span>Defect Rate: <strong className="text-foreground font-mono">14.2 DPMO</strong></span>
                 <span>•</span>
-                <span>Realized Savings: <strong className="text-foreground font-mono">$425,000</strong></span>
+                <span>Realized Savings: <strong className="text-foreground font-mono">—</strong></span>
               </div>
             </div>
 
@@ -324,7 +324,7 @@ ${projects
               <span>Cost Savings Realized</span>
               <TrendingUp className="h-4 w-4 text-blue-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">$425,000</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <p className="mt-1 text-[11px] text-blue-600 font-medium">Validated by Finance</p>
           </div>
         </div>

@@ -124,38 +124,7 @@ export function TechnologyPartnersPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "TECH-2026-0001",
-      partnerName: "Infineon Technologies AG",
-      category: "Power Electronics & SiC/GaN Semiconductor Vendor",
-      specialisation: "High-Frequency 1200V CoolSiC MOSFETs & Drivers",
-      contactPerson: "Dr. Marcus Weber",
-      phone: "+49 89 234 8812",
-      email: "marcus.weber@infineon.com",
-      status: "Active Tier-1",
-      engagementType: "Component Supply & Co-Design",
-      contractValue: "₹75,00,000",
-      checklistScore: "10/10",
-      rating: "4.9 / 5.0",
-      validTill: "31 Dec 2027",
-    },
-    {
-      id: "TECH-2026-0002",
-      partnerName: "RoboNav Dynamics Pvt Ltd",
-      category: "Autonomous Robotics, LiDAR & SLAM Navigation",
-      specialisation: "Sub-centimeter Ultrasonic & LiDAR Autonomous Docking",
-      contactPerson: "Kavitha Ramanathan",
-      phone: "+91 98840 99123",
-      email: "kavitha@robonav.in",
-      status: "POC Phase",
-      engagementType: "Milestone Co-Development",
-      contractValue: "₹18,50,000",
-      checklistScore: "8/10",
-      rating: "4.7 / 5.0",
-      validTill: "30 Nov 2026",
-    },
-  ]);
+  const [register, setRegister] = useState<any[]>([]);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

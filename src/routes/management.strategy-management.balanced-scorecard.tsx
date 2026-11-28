@@ -359,7 +359,7 @@ function BalancedScorecardPage() {
 
             <div className="pt-2 border-t text-[11px] text-muted-foreground flex items-center justify-between">
               <span>Overall Weighted Score</span>
-              <span className="font-bold text-foreground text-sm">72.0%</span>
+              <span className="font-bold text-foreground text-sm">—</span>
             </div>
           </div>
 
@@ -376,7 +376,7 @@ function BalancedScorecardPage() {
             <div className="p-3 rounded-lg bg-card/90 border text-xs text-foreground/90 space-y-2">
               <div className="font-bold text-xs text-foreground">Q3 2026 Summary</div>
               <ul className="space-y-1 text-[11px] text-muted-foreground list-disc list-inside">
-                <li>Overall scorecard: <strong>72%</strong> (↑8% vs Q2)</li>
+                <li>Overall scorecard: <strong>—</strong> (↑8% vs Q2)</li>
                 <li>3 perspectives on track (Financial, Customer, Risk)</li>
                 <li>2 perspectives at risk (Process, Sustainability)</li>
                 <li>Key driver: Revenue growth &amp; improved OEE</li>
@@ -419,13 +419,10 @@ function BalancedScorecardPage() {
               <div className="relative w-48 h-24 overflow-hidden flex items-end justify-center">
                 <div className="absolute top-0 w-48 h-48 rounded-full border-[18px] border-emerald-500 border-b-transparent border-l-transparent rotate-[45deg]" />
                 <div className="text-center pb-1">
-                  <span className="text-3xl font-extrabold text-foreground">72%</span>
+                  <span className="text-3xl font-extrabold text-foreground">—</span>
                   <span className="text-[11px] block font-semibold text-muted-foreground">Scorecard Score</span>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-2">
-                ↑ 8% vs. last quarter
-              </span>
             </div>
 
             <div className="grid grid-cols-5 gap-1 pt-2 border-t text-[10px] text-center font-medium text-muted-foreground">
@@ -537,13 +534,7 @@ function BalancedScorecardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {[
-                    { id: 1, name: "Revenue (₹ Cr)", act: "32.4", tgt: "50.0", ach: "65%", st: "On Track" },
-                    { id: 2, name: "Gross Margin (%)", act: "28", tgt: "32", ach: "88%", st: "On Track" },
-                    { id: 3, name: "OEE (%)", act: "68", tgt: "85", ach: "80%", st: "At Risk" },
-                    { id: 4, name: "Customer NPS", act: "72", tgt: "80", ach: "90%", st: "On Track" },
-                    { id: 5, name: "Project On-Time (%)", act: "72", tgt: "95", ach: "76%", st: "At Risk" },
-                  ].map((row) => (
+                  {([] as Array<{ id: number; name: string; act: string; tgt: string; ach: string; st: string }>).map((row) => (
                     <tr key={row.id}>
                       <td className="py-2 px-2 text-muted-foreground">{row.id}</td>
                       <td className="py-2 px-2 font-semibold text-foreground">{row.name}</td>
@@ -587,13 +578,7 @@ function BalancedScorecardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {[
-                    { id: 1, name: "Expand Charging Network", owner: "COO", prog: 75, st: "In Progress" },
-                    { id: 2, name: "Improve Manufacturing Line", owner: "Head - Mfg", prog: 60, st: "In Progress" },
-                    { id: 3, name: "Customer Experience Program", owner: "Head - Sales", prog: 45, st: "At Risk" },
-                    { id: 4, name: "AI & Automation Implementation", owner: "CTO", prog: 30, st: "Not Started" },
-                    { id: 5, name: "Sustainability Energy Program", owner: "Head - Ops", prog: 55, st: "In Progress" },
-                  ].map((row) => (
+                  {([] as Array<{ id: number; name: string; owner: string; prog: number; st: string }>).map((row) => (
                     <tr key={row.id}>
                       <td className="py-2 px-2 text-muted-foreground">{row.id}</td>
                       <td className="py-2 px-2 font-semibold text-foreground">{row.name}</td>

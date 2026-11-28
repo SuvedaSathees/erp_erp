@@ -149,96 +149,7 @@ interface ZoneData {
   status: "Active" | "Maintenance" | "Restricted";
 }
 
-const WAREHOUSE_ZONES: ZoneData[] = [
-  {
-    id: "ZN-01",
-    code: "Z-FG",
-    name: "Finished Goods Storage",
-    type: "Finished Goods Storage",
-    capacity: 16500,
-    capacityUsed: 12850,
-    utilization: 78,
-    itemsCount: 412,
-    status: "Active",
-  },
-  {
-    id: "ZN-02",
-    code: "Z-RM",
-    name: "Raw Material Zone",
-    type: "Raw Material Storage",
-    capacity: 16000,
-    capacityUsed: 10200,
-    utilization: 64,
-    itemsCount: 268,
-    status: "Active",
-  },
-  {
-    id: "ZN-03",
-    code: "Z-FM",
-    name: "Fast Moving Pick Zone",
-    type: "Fast Moving Zone",
-    capacity: 8300,
-    capacityUsed: 4850,
-    utilization: 58,
-    itemsCount: 156,
-    status: "Active",
-  },
-  {
-    id: "ZN-04",
-    code: "Z-QI",
-    name: "Quality Inspection Staging",
-    type: "Quality Inspection Zone",
-    capacity: 5000,
-    capacityUsed: 2100,
-    utilization: 42,
-    itemsCount: 102,
-    status: "Active",
-  },
-  {
-    id: "ZN-05",
-    code: "Z-SP",
-    name: "Spare Parts Storage",
-    type: "Spare Parts Warehouse",
-    capacity: 5000,
-    capacityUsed: 1500,
-    utilization: 30,
-    itemsCount: 98,
-    status: "Active",
-  },
-  {
-    id: "ZN-06",
-    code: "Z-RC",
-    name: "Inbound Receiving Dock Area",
-    type: "Receiving Zone",
-    capacity: 4000,
-    capacityUsed: 2200,
-    utilization: 55,
-    itemsCount: 64,
-    status: "Active",
-  },
-  {
-    id: "ZN-07",
-    code: "Z-DP",
-    name: "Outbound Dispatch Staging",
-    type: "Dispatch Zone",
-    capacity: 4500,
-    capacityUsed: 3100,
-    utilization: 69,
-    itemsCount: 88,
-    status: "Active",
-  },
-  {
-    id: "ZN-08",
-    code: "Z-HV",
-    name: "High-Value Secured Cage",
-    type: "High-Value Storage",
-    capacity: 2500,
-    capacityUsed: 1950,
-    utilization: 78,
-    itemsCount: 34,
-    status: "Active",
-  },
-];
+const WAREHOUSE_ZONES: ZoneData[] = [];
 
 interface BinLocationData {
   id: string;
@@ -363,21 +274,21 @@ function WarehousePage() {
 
 
   // Selected Warehouse State
-  const [warehouseId, setWarehouseId] = useState("WH-2026-0001");
-  const [warehouseCode, setWarehouseCode] = useState("WH-MAIN-001");
+  const [warehouseId, setWarehouseId] = useState("");
+  const [warehouseCode, setWarehouseCode] = useState("");
   const [warehouseName, setWarehouseName] = useState("Main Warehouse");
   const [warehouseType, setWarehouseType] = useState("Central Warehouse");
   const [businessUnit, setBusinessUnit] = useState("Electro Mobility");
   const [manager, setManager] = useState("");
   const [operationalStatus, setOperationalStatus] = useState("Operational");
   const [status, setStatus] = useState("Active");
-  const [location, setLocation] = useState("Chennai, Tamil Nadu, India");
-  const [contactNumber, setContactNumber] = useState("+91 98765 43210");
+  const [location, setLocation] = useState("");
+  const [contactNumber, setContactNumber] = useState("");
   const [email, setEmail] = useState("warehouse@electromobility.com");
-  const [operatingHours, setOperatingHours] = useState("08:00 AM - 08:00 PM");
-  const [createdDate] = useState("01 Apr 2026");
-  const [createdBy] = useState("System");
-  const [lastUpdated] = useState("24 May 2026 10:30 AM");
+  const [operatingHours, setOperatingHours] = useState("");
+  const [createdDate] = useState("");
+  const [createdBy] = useState("");
+  const [lastUpdated] = useState("");
   const [updatedBy] = useState("");
 
   // Capacity metrics
@@ -682,7 +593,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Total Area</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">50,000</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Sq. Ft.</span>
                   </div>
                 </div>
@@ -694,7 +605,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Storage Area</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">42,000</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Sq. Ft.</span>
                   </div>
                 </div>
@@ -706,7 +617,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Usable Area</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">42,000</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Sq. Ft.</span>
                   </div>
                 </div>
@@ -718,7 +629,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Capacity Utilization</span>
-                    <div className="text-base font-bold font-mono text-sky-600 mt-0.5">65%</div>
+                    <div className="text-base font-bold font-mono text-sky-600 mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Optimal Band</span>
                   </div>
                 </div>
@@ -730,7 +641,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Used Capacity</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">32,500</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Sq. Ft.</span>
                   </div>
                 </div>
@@ -742,7 +653,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Available Capacity</span>
-                    <div className="text-base font-bold font-mono text-teal-600 mt-0.5">17,500</div>
+                    <div className="text-base font-bold font-mono text-teal-600 mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Sq. Ft.</span>
                   </div>
                 </div>
@@ -754,7 +665,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Total Pallet Capacity</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">5,000</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Pallets</span>
                   </div>
                 </div>
@@ -766,7 +677,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Used Pallets</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">3,680</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Pallets</span>
                   </div>
                 </div>
@@ -778,7 +689,7 @@ function WarehousePage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Available Pallets</span>
-                    <div className="text-base font-bold font-mono text-indigo-600 mt-0.5">1,320</div>
+                    <div className="text-base font-bold font-mono text-indigo-600 mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Pallets</span>
                   </div>
                 </div>
@@ -786,8 +697,8 @@ function WarehousePage() {
             </div>
 
             <div className="mt-4 pt-3 border-t flex items-center justify-between text-[11px] text-muted-foreground">
-              <span>Active Storage Zones: <strong className="text-foreground">12</strong></span>
-              <span>Total Active Locations: <strong className="text-foreground">248 Bins</strong></span>
+              <span>Active Storage Zones: <strong className="text-foreground">—</strong></span>
+              <span>Total Active Locations: <strong className="text-foreground">—</strong></span>
               <span className="text-primary font-semibold inline-flex items-center gap-1">
                 Zone Layout Verified <ChevronRight className="h-3 w-3" />
               </span>
@@ -812,7 +723,7 @@ function WarehousePage() {
                         <Boxes className="h-3 w-3 text-amber-600" />
                         <span>Total SKUs</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-foreground mt-1">1,248</div>
+                      <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
                       <span className="text-[10px] text-muted-foreground">Items</span>
                     </div>
 
@@ -822,7 +733,7 @@ function WarehousePage() {
                         <CheckCircle2 className="h-3 w-3 text-emerald-600" />
                         <span>Available Stock</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-emerald-600 mt-1">28,450</div>
+                      <div className="text-base font-bold font-mono text-emerald-600 mt-1">—</div>
                       <span className="text-[10px] text-emerald-700">Units</span>
                     </div>
 
@@ -832,7 +743,7 @@ function WarehousePage() {
                         <Tag className="h-3 w-3 text-purple-600" />
                         <span>Reserved Stock</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-purple-600 mt-1">2,150</div>
+                      <div className="text-base font-bold font-mono text-purple-600 mt-1">—</div>
                       <span className="text-[10px] text-purple-700">Units</span>
                     </div>
 
@@ -842,7 +753,7 @@ function WarehousePage() {
                         <Coins className="h-3 w-3 text-blue-600" />
                         <span>Inventory Value</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-blue-600 mt-1">₹ 24.58 Cr</div>
+                      <div className="text-base font-bold font-mono text-blue-600 mt-1">—</div>
                       <span className="text-[10px] text-blue-700">Valuation</span>
                     </div>
 
@@ -852,7 +763,7 @@ function WarehousePage() {
                         <ArrowDownToLine className="h-3 w-3 text-purple-500" />
                         <span>Inbound Today</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-foreground mt-1">1,850</div>
+                      <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
                       <span className="text-[10px] text-muted-foreground">Units</span>
                     </div>
 
@@ -862,7 +773,7 @@ function WarehousePage() {
                         <ArrowUpFromLine className="h-3 w-3 text-emerald-500" />
                         <span>Outbound Today</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-foreground mt-1">2,420</div>
+                      <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
                       <span className="text-[10px] text-muted-foreground">Units</span>
                     </div>
 
@@ -872,7 +783,7 @@ function WarehousePage() {
                         <AlertTriangle className="h-3 w-3 text-amber-600" />
                         <span>Quality Hold</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-amber-600 mt-1">320</div>
+                      <div className="text-base font-bold font-mono text-amber-600 mt-1">—</div>
                       <span className="text-[10px] text-amber-700">Units</span>
                     </div>
 
@@ -882,7 +793,7 @@ function WarehousePage() {
                         <ShieldAlert className="h-3 w-3 text-rose-600" />
                         <span>Damaged Stock</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-rose-600 mt-1">45</div>
+                      <div className="text-base font-bold font-mono text-rose-600 mt-1">—</div>
                       <span className="text-[10px] text-rose-700">Units</span>
                     </div>
                   </div>
@@ -913,7 +824,7 @@ function WarehousePage() {
                         </PieChart>
                       </ResponsiveContainer>
                       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                        <span className="text-lg font-bold font-mono text-foreground leading-none">65%</span>
+                        <span className="text-lg font-bold font-mono text-foreground leading-none">—</span>
                         <span className="text-[9px] text-muted-foreground mt-0.5">Utilized</span>
                       </div>
                     </div>
@@ -961,7 +872,7 @@ function WarehousePage() {
                         <CheckSquare className="h-3.5 w-3.5 text-blue-500" />
                         <span className="text-muted-foreground">Open Tasks</span>
                       </div>
-                      <Badge variant="secondary" className="font-mono font-bold text-xs">48</Badge>
+                      <Badge variant="secondary" className="font-mono font-bold text-xs">—</Badge>
                     </div>
 
                     <div className="flex items-center justify-between p-1.5 rounded-md hover:bg-muted/40 transition-colors">
@@ -969,7 +880,7 @@ function WarehousePage() {
                         <Package className="h-3.5 w-3.5 text-amber-500" />
                         <span className="text-muted-foreground">Pending Putaway</span>
                       </div>
-                      <Badge variant="outline" className="font-mono font-bold text-xs text-amber-600 border-amber-200">12</Badge>
+                      <Badge variant="outline" className="font-mono font-bold text-xs text-amber-600 border-amber-200">—</Badge>
                     </div>
 
                     <div className="flex items-center justify-between p-1.5 rounded-md hover:bg-muted/40 transition-colors">
@@ -977,7 +888,7 @@ function WarehousePage() {
                         <ClipboardList className="h-3.5 w-3.5 text-purple-500" />
                         <span className="text-muted-foreground">Pending Picking</span>
                       </div>
-                      <Badge variant="outline" className="font-mono font-bold text-xs text-purple-600 border-purple-200">18</Badge>
+                      <Badge variant="outline" className="font-mono font-bold text-xs text-purple-600 border-purple-200">—</Badge>
                     </div>
 
                     <div className="flex items-center justify-between p-1.5 rounded-md hover:bg-muted/40 transition-colors">
@@ -985,7 +896,7 @@ function WarehousePage() {
                         <ArrowUpFromLine className="h-3.5 w-3.5 text-emerald-500" />
                         <span className="text-muted-foreground">Ready for Dispatch</span>
                       </div>
-                      <Badge variant="outline" className="font-mono font-bold text-xs text-emerald-600 border-emerald-200">16</Badge>
+                      <Badge variant="outline" className="font-mono font-bold text-xs text-emerald-600 border-emerald-200">—</Badge>
                     </div>
 
                     <div className="flex items-center justify-between p-1.5 rounded-md hover:bg-muted/40 transition-colors">
@@ -1211,7 +1122,7 @@ function WarehousePage() {
               </div>
               <div>
                 <Label className="text-xs">Total Area (Sq. Ft.)</Label>
-                <Input type="number" defaultValue="35000" className="mt-1 text-xs font-mono" />
+                <Input type="number" className="mt-1 text-xs font-mono" />
               </div>
             </div>
             <div>
@@ -1269,7 +1180,7 @@ function WarehousePage() {
               </div>
               <div>
                 <Label className="text-xs">Expected Qty</Label>
-                <Input type="number" defaultValue="500" className="mt-1 font-mono text-xs" />
+                <Input type="number" className="mt-1 font-mono text-xs" />
               </div>
             </div>
           </div>
@@ -1300,7 +1211,7 @@ function WarehousePage() {
           <div className="space-y-3 text-xs py-2">
             <div>
               <Label className="text-xs">GRN Reference</Label>
-              <Input defaultValue="GRN-2026-0446" className="mt-1 font-mono text-xs" />
+              <Input className="mt-1 font-mono text-xs" />
             </div>
             <div>
               <Label className="text-xs">Putaway Strategy</Label>
@@ -1314,7 +1225,7 @@ function WarehousePage() {
             </div>
             <div>
               <Label className="text-xs">Assign Handler / Forklift Operator</Label>
-              <Input defaultValue="Vikram Jadhav" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
           </div>
           <DialogFooter>
@@ -1344,7 +1255,7 @@ function WarehousePage() {
           <div className="space-y-3 text-xs py-2">
             <div>
               <Label className="text-xs">Sales Order Reference</Label>
-              <Input defaultValue="SO-2026-0845" className="mt-1 font-mono text-xs" />
+              <Input className="mt-1 font-mono text-xs" />
             </div>
             <div>
               <Label className="text-xs">Picking Strategy</Label>
@@ -1389,7 +1300,7 @@ function WarehousePage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs">Source Warehouse</Label>
-                <Input defaultValue="Main Warehouse (Pune)" disabled className="mt-1 text-xs" />
+                <Input disabled className="mt-1 text-xs" />
               </div>
               <div>
                 <Label className="text-xs">Destination Warehouse</Label>
@@ -1402,16 +1313,16 @@ function WarehousePage() {
             </div>
             <div>
               <Label className="text-xs">Item Code / Name</Label>
-              <Input defaultValue="EVCH-60KW - 60kW DC Fast Charger" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs">Transfer Quantity</Label>
-                <Input type="number" defaultValue="50" className="mt-1 font-mono text-xs" />
+                <Input type="number" className="mt-1 font-mono text-xs" />
               </div>
               <div>
                 <Label className="text-xs">Transporter</Label>
-                <Input defaultValue="SafeXpress Logistics" className="mt-1 text-xs" />
+                <Input className="mt-1 text-xs" />
               </div>
             </div>
           </div>
@@ -1451,7 +1362,7 @@ function WarehousePage() {
             </div>
             <div>
               <Label className="text-xs">Lead Count Auditor</Label>
-              <Input defaultValue="Siddharth Roy (WMS Floor Auditor)" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
           </div>
           <DialogFooter>

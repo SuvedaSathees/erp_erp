@@ -52,6 +52,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/franchise-development",
 )({
@@ -154,7 +155,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -582,14 +583,14 @@ function FranchiseDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Model Readiness" score={formData.modelReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Partner Readiness" score={formData.partnerReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Operational Score" score={formData.operationalReadinessScore} sub="Good" size="normal" />
-          <ScoreGauge label="Compliance Score" score={formData.complianceScore} sub="Excellent" size="normal" />
-          <ScoreGauge label="Performance Score" score={formData.performanceScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="AI Intelligence Score" score={formData.aiIntelligenceScore} sub="Very Good" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Model Readiness" score={formData.modelReadinessScore} size="normal" />
+          <ScoreGauge label="Partner Readiness" score={formData.partnerReadinessScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialScore} size="normal" />
+          <ScoreGauge label="Operational Score" score={formData.operationalReadinessScore} size="normal" />
+          <ScoreGauge label="Compliance Score" score={formData.complianceScore} size="normal" />
+          <ScoreGauge label="Performance Score" score={formData.performanceScore} size="normal" />
+          <ScoreGauge label="AI Intelligence Score" score={formData.aiIntelligenceScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1080,32 +1081,32 @@ function FranchiseDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Monthly Revenue Target <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 15,00,000</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Monthly Sales Target <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">3,000 Units</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">SLA Compliance <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">90%</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Operational Efficiency <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">88%</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Customer Satisfaction <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">85%</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Legal Compliance <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">87%</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -1124,17 +1125,17 @@ function FranchiseDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Total Investment <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">₹ 15,00,000</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Payback Period <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">18 Months</span>
+                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Internal Rate of Return (IRR) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">32.40 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
@@ -1144,7 +1145,7 @@ function FranchiseDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5 sm:col-span-2">
                   <span className="text-[11px] text-muted-foreground font-medium block">Net Present Value (NPV) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 12,40,000</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -1372,11 +1373,11 @@ function FranchiseDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Revenue Forecast</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 25.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Franchisee ROI</span>
-                <span className="text-lg font-bold text-foreground font-mono">28.50 %</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1387,8 +1388,8 @@ function FranchiseDevelopmentPageForm() {
             <div className="space-y-4 text-xs">
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Franchise Model Scope & Economics</h4>
-                <p className="text-muted-foreground"><strong>Type:</strong> Single Unit Franchise | <strong>Format:</strong> Cafe - Standard | <strong>Agreement Term:</strong> 5 Years</p>
-                <p className="text-muted-foreground mt-1"><strong>Investment:</strong> ₹ 25,00,000 | <strong>Fee:</strong> ₹ 2,00,000 | <strong>Royalty:</strong> 6.00% | <strong>Marketing:</strong> 2.00%</p>
+                <p className="text-muted-foreground"><strong>Type:</strong> Single Unit Franchise | <strong>Format:</strong> Cafe - Standard | <strong>Agreement Term:</strong> —</p>
+                <p className="text-muted-foreground mt-1"><strong>Investment:</strong> ₹ 25,00,000 | <strong>Fee:</strong> ₹ 2,00,000 | <strong>Royalty:</strong> 6.00% | <strong>Marketing:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">

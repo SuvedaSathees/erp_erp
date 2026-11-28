@@ -80,14 +80,7 @@ const DEPARTMENT_TYPES = [
   "International Department",
 ];
 
-const TOP_KPIS_DATA = [
-  { id: "KPI-001", name: "Budget Utilization", target: "100%", actual: "34%", achievement: "34%", status: "On Track", statusColor: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "KPI-002", name: "Monthly Closing Timeliness", target: "100%", actual: "95%", achievement: "95%", status: "On Track", statusColor: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "KPI-003", name: "Financial Reporting Accuracy", target: "100%", actual: "98%", achievement: "98%", status: "On Track", statusColor: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "KPI-004", name: "Cost Variance", target: "< 5%", actual: "3.2%", achievement: "64%", status: "On Track", statusColor: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "KPI-005", name: "Compliance Score", target: "100%", actual: "90%", achievement: "90%", status: "At Risk", statusColor: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
-  { id: "KPI-006", name: "Audit Findings Closed", target: "100%", actual: "80%", achievement: "80%", status: "At Risk", statusColor: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
-];
+const TOP_KPIS_DATA = [] as Array<{ id: string; name: string; target: string; actual: string; achievement: string; status: string; statusColor: string }>;
 
 const RECENT_ACTIVITIES: { id: string; title: string; by: string; date: string; icon: any; color: string }[] = [];
 
@@ -104,9 +97,9 @@ function DepartmentManagementPage() {
 
   // Master Form State
   const [deptMaster, setDeptMaster] = useState({
-    deptId: "DEP-2024-0007",
-    deptCode: "FIN-ACC",
-    deptName: "Finance & Accounts",
+    deptId: "",
+    deptCode: "",
+    deptName: "",
     legalEntity: "Magnertia Global Pvt. Ltd.",
     businessUnit: "Corporate Services",
     functionName: "Finance",
@@ -115,9 +108,9 @@ function DepartmentManagementPage() {
     deptType: "Functional Department",
     deptHead: "",
     location: "Noida Head Office",
-    costCentre: "CC-FIN-001",
+    costCentre: "",
     deptStatus: "Active",
-    effectiveFrom: "2024-04-01",
+    effectiveFrom: "",
     effectiveTo: "",
     version: "1.0",
     orgLevel: "Level 3 - Department",
@@ -127,13 +120,7 @@ function DepartmentManagementPage() {
   const [departmentsList, setDepartmentsList] = usePersistentState<{ code: string; name: string; fn: string; head: string; count: number; cc: string; status: string }[]>("administration-management.department-management", "Department Management", "departmentsList", []);
 
   // Dynamic Positions List State
-  const [positionsList, setPositionsList] = useState([
-    { code: "POS-FIN-001", title: "Chief Financial Officer", grade: "CXO", sanc: 1, filled: 1, vac: 0, status: "Occupied" },
-    { code: "POS-FIN-002", title: "General Manager - Accounts", grade: "M1", sanc: 2, filled: 2, vac: 0, status: "Occupied" },
-    { code: "POS-FIN-003", title: "Senior Finance Controller", grade: "M2", sanc: 4, filled: 3, vac: 1, status: "Hiring Open" },
-    { code: "POS-FIN-004", title: "Tax & Compliance Lead", grade: "M3", sanc: 3, filled: 3, vac: 0, status: "Occupied" },
-    { code: "POS-FIN-005", title: "Accounts Executive", grade: "E1", sanc: 12, filled: 10, vac: 2, status: "Hiring Open" },
-  ]);
+  const [positionsList, setPositionsList] = useState([] as Array<{ code: string; title: string; grade: string; sanc: number; filled: number; vac: number; status: string }>);
 
   // Department People Roster State
   const [peopleRoster, setPeopleRoster] = usePersistentState<{ id: string; name: string; role: string; email: string; phone: string; rating: string; status: string }[]>("administration-management.department-management", "Department Management", "peopleRoster", []);
@@ -146,17 +133,17 @@ function DepartmentManagementPage() {
     name: "",
     fn: "Finance",
     head: "",
-    count: "25",
-    cc: "CC-NEW",
+    count: "",
+    cc: "",
   });
 
   const [newPosForm, setNewPosForm] = useState({
     code: "",
     title: "",
     grade: "M2",
-    sanc: "1",
-    filled: "1",
-    vac: "0",
+    sanc: "",
+    filled: "",
+    vac: "",
   });
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -502,11 +489,11 @@ function DepartmentManagementPage() {
               <div className="space-y-2 pt-2 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Total Employees</span>
-                  <span className="font-bold text-foreground font-mono">156</span>
+                  <span className="font-bold text-foreground font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Total Positions</span>
-                  <span className="font-bold text-foreground font-mono">42</span>
+                  <span className="font-bold text-foreground font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Open Positions</span>
@@ -518,15 +505,15 @@ function DepartmentManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Budget (FY 2024-25)</span>
-                  <span className="font-bold text-foreground font-mono">₹ 12,50,00,000</span>
+                  <span className="font-bold text-foreground font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Spent (YTD)</span>
-                  <span className="font-bold text-emerald-600 font-mono">₹ 4,25,00,000</span>
+                  <span className="font-bold text-emerald-600 font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Budget Utilization</span>
-                  <span className="font-mono text-foreground font-bold">34.00%</span>
+                  <span className="font-mono text-foreground font-bold">—</span>
                 </div>
               </div>
             </div>
@@ -551,7 +538,7 @@ function DepartmentManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">82%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -804,17 +791,17 @@ function DepartmentManagementPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div className="p-3.5 rounded-lg border border-border bg-muted/15 space-y-1">
                   <span className="text-muted-foreground block text-[11px]">Personnel Expenditure</span>
-                  <div className="text-lg font-bold font-mono text-foreground">₹ 4,20,00,000</div>
+                  <div className="text-lg font-bold font-mono text-foreground">—</div>
                   <span className="text-[10px] text-emerald-600">Salaries, bonuses & health insurance</span>
                 </div>
                 <div className="p-3.5 rounded-lg border border-border bg-muted/15 space-y-1">
                   <span className="text-muted-foreground block text-[11px]">Operational & Software Costs</span>
-                  <div className="text-lg font-bold font-mono text-foreground">₹ 6,30,00,000</div>
+                  <div className="text-lg font-bold font-mono text-foreground">—</div>
                   <span className="text-[10px] text-blue-600">ERP licenses, audits & consulting</span>
                 </div>
                 <div className="p-3.5 rounded-lg border border-border bg-muted/15 space-y-1">
                   <span className="text-muted-foreground block text-[11px]">CAPEX Hardware & Infrastructure</span>
-                  <div className="text-lg font-bold font-mono text-foreground">₹ 1,00,00,000</div>
+                  <div className="text-lg font-bold font-mono text-foreground">—</div>
                   <span className="text-[10px] text-primary">Servers, secured workstations & laptops</span>
                 </div>
               </div>
@@ -1141,7 +1128,7 @@ function DepartmentManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 May 2024 11:30 AM</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
           </div>
         </div>
       </div>

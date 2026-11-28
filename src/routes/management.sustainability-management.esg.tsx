@@ -131,10 +131,9 @@ function ESGManagementPage() {
                 <Leaf className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">42</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+20% vs FY25</span>
             </div>
           </div>
 
@@ -146,7 +145,7 @@ function ESGManagementPage() {
                 <Leaf className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">87%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-slate-500 mt-1">Achievement: On Track</div>
           </div>
 
@@ -158,7 +157,7 @@ function ESGManagementPage() {
                 <Users className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">94%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-slate-500 mt-1">Achievement: On Track</div>
           </div>
 
@@ -170,7 +169,7 @@ function ESGManagementPage() {
                 <Shield className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">98%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-slate-500 mt-1">100% Policy Closure</div>
           </div>
 
@@ -182,7 +181,7 @@ function ESGManagementPage() {
                 <Cloud className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">18%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
               <span>Ahead of Target</span>
@@ -197,7 +196,7 @@ function ESGManagementPage() {
                 <Recycle className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">76%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-slate-500 mt-1">83.1% Diversion</div>
           </div>
         </div>
@@ -301,7 +300,7 @@ function ESGManagementPage() {
             <div className="grid grid-cols-3 gap-3 text-center py-2">
               <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
                 <div className="relative inline-flex items-center justify-center">
-                  <div className="text-3xl font-extrabold text-emerald-700">87%</div>
+                  <div className="text-3xl font-extrabold text-emerald-700">—</div>
                 </div>
                 <div className="text-xs font-semibold text-emerald-900 mt-2 flex items-center justify-center gap-1">
                   <Leaf className="h-3 w-3 text-emerald-600" /> Environmental
@@ -310,7 +309,7 @@ function ESGManagementPage() {
 
               <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200">
                 <div className="relative inline-flex items-center justify-center">
-                  <div className="text-3xl font-extrabold text-blue-700">94%</div>
+                  <div className="text-3xl font-extrabold text-blue-700">—</div>
                 </div>
                 <div className="text-xs font-semibold text-blue-900 mt-2 flex items-center justify-center gap-1">
                   <Users className="h-3 w-3 text-blue-600" /> Social
@@ -319,7 +318,7 @@ function ESGManagementPage() {
 
               <div className="p-3.5 rounded-xl bg-purple-50/60 border border-purple-200">
                 <div className="relative inline-flex items-center justify-center">
-                  <div className="text-3xl font-extrabold text-purple-700">98%</div>
+                  <div className="text-3xl font-extrabold text-purple-700">—</div>
                 </div>
                 <div className="text-xs font-semibold text-purple-900 mt-2 flex items-center justify-center gap-1">
                   <Shield className="h-3 w-3 text-purple-600" /> Governance
@@ -333,19 +332,15 @@ function ESGManagementPage() {
                 <div className="text-[11px] font-bold text-emerald-700 mb-1">Environmental</div>
                 <div className="flex justify-between text-slate-600">
                   <span>Energy Consumption</span>
-                  <span className="font-semibold text-emerald-600">&darr; 12%</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>GHG Emissions</span>
-                  <span className="font-semibold text-emerald-600">&darr; 18%</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Water Usage</span>
-                  <span className="font-semibold text-emerald-600">&darr; 10%</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Waste Recycling</span>
-                  <span className="font-semibold text-emerald-600">&uarr; 76%</span>
                 </div>
               </div>
 
@@ -353,19 +348,17 @@ function ESGManagementPage() {
                 <div className="text-[11px] font-bold text-blue-700 mb-1">Social & Governance</div>
                 <div className="flex justify-between text-slate-600">
                   <span>Employee Safety</span>
-                  <span className="font-semibold text-emerald-600">&uarr; 96%</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Training Hours</span>
-                  <span className="font-semibold text-emerald-600">&uarr; 42%</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Compliance Rate</span>
-                  <span className="font-semibold text-purple-700">98%</span>
+                  <span className="font-semibold text-purple-700">—</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Audit Findings Closed</span>
-                  <span className="font-semibold text-purple-700">100%</span>
+                  <span className="font-semibold text-purple-700">—</span>
                 </div>
               </div>
             </div>
@@ -429,7 +422,7 @@ function ESGManagementPage() {
                 <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-100">
                   <div className="flex items-center gap-2.5">
                     <div className="text-center px-1.5 py-0.5 rounded bg-emerald-100 text-[10px] font-bold text-emerald-800 border border-emerald-200">
-                      SEP<br />22
+                      SEP<br />—
                     </div>
                     <div>
                       <div className="font-semibold text-slate-900">Quarterly ESG Review</div>
@@ -444,7 +437,7 @@ function ESGManagementPage() {
                 <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-100">
                   <div className="flex items-center gap-2.5">
                     <div className="text-center px-1.5 py-0.5 rounded bg-blue-100 text-[10px] font-bold text-blue-800 border border-blue-200">
-                      SEP<br />28
+                      SEP<br />—
                     </div>
                     <div>
                       <div className="font-semibold text-slate-900">Supplier ESG Assessment</div>
@@ -459,7 +452,7 @@ function ESGManagementPage() {
                 <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-100">
                   <div className="flex items-center gap-2.5">
                     <div className="text-center px-1.5 py-0.5 rounded bg-cyan-100 text-[10px] font-bold text-cyan-800 border border-cyan-200">
-                      OCT<br />05
+                      OCT<br />—
                     </div>
                     <div>
                       <div className="font-semibold text-slate-900">GHG Data Submission</div>
@@ -489,17 +482,7 @@ function ESGManagementPage() {
 
             {/* Visual Multi-Line Chart Representation */}
             <div className="h-44 flex items-end gap-3 pt-4 px-2">
-              {[
-                { m: "Jan", val1: 40, val2: 50, val3: 30, val4: 65 },
-                { m: "Feb", val1: 42, val2: 48, val3: 32, val4: 68 },
-                { m: "Mar", val1: 45, val2: 45, val3: 35, val4: 70 },
-                { m: "Apr", val1: 48, val2: 42, val3: 38, val4: 71 },
-                { m: "May", val1: 52, val2: 40, val3: 40, val4: 73 },
-                { m: "Jun", val1: 55, val2: 38, val3: 42, val4: 74 },
-                { m: "Jul", val1: 58, val2: 35, val3: 45, val4: 75 },
-                { m: "Aug", val1: 60, val2: 32, val3: 48, val4: 76 },
-                { m: "Sep", val1: 62, val2: 30, val3: 50, val4: 76 },
-              ].map((point) => (
+              {([] as Array<{ m: string; val1: number; val2: number; val3: number; val4: number }>).map((point) => (
                 <div key={point.m} className="flex-1 flex flex-col items-center gap-1.5 group">
                   <div className="w-full flex items-end justify-center gap-1 h-32">
                     <div style={{ height: `${point.val1}%` }} className="w-1.5 bg-emerald-500 rounded-t" title={`Energy: ${point.val1}`} />
@@ -529,7 +512,7 @@ function ESGManagementPage() {
 
             <div className="py-2 flex flex-col items-center justify-center">
               <div className="relative h-28 w-28 rounded-full border-8 border-emerald-500 border-t-blue-500 border-r-amber-400 border-b-slate-200 flex items-center justify-center">
-                <span className="text-xl font-extrabold text-slate-900">42</span>
+                <span className="text-xl font-extrabold text-slate-900">—</span>
               </div>
             </div>
 
@@ -538,25 +521,25 @@ function ESGManagementPage() {
                 <span className="flex items-center gap-1.5 text-slate-600">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Completed
                 </span>
-                <span className="font-bold text-slate-900">14 (33%)</span>
+                <span className="font-bold text-slate-900">—</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-slate-600">
                   <span className="w-2.5 h-2.5 rounded-full bg-blue-500" /> In Progress
                 </span>
-                <span className="font-bold text-slate-900">20 (48%)</span>
+                <span className="font-bold text-slate-900">—</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-slate-600">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> Not Started
                 </span>
-                <span className="font-bold text-slate-900">6 (14%)</span>
+                <span className="font-bold text-slate-900">—</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-slate-600">
                   <span className="w-2.5 h-2.5 rounded-full bg-red-400" /> On Hold
                 </span>
-                <span className="font-bold text-slate-900">2 (5%)</span>
+                <span className="font-bold text-slate-900">—</span>
               </div>
             </div>
           </div>
@@ -700,10 +683,10 @@ function ESGManagementPage() {
                 <span className="text-base text-red-700">8</span> Decent Work & Growth
               </div>
               <div className="p-2.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-900 font-bold flex items-center gap-2">
-                <span className="text-base text-orange-700">12</span> Responsible Consumption
+                <span className="text-base text-orange-700">—</span> Responsible Consumption
               </div>
               <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold flex items-center gap-2">
-                <span className="text-base text-emerald-700">13</span> Climate Action
+                <span className="text-base text-emerald-700">—</span> Climate Action
               </div>
             </div>
           </div>
@@ -732,7 +715,7 @@ function ESGManagementPage() {
                   <label className="block text-slate-700 font-semibold mb-1">Reporting Period</label>
                   <input
                     type="text"
-                    defaultValue="FY 2026-27"
+                    
                     className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
@@ -791,7 +774,7 @@ function ESGManagementPage() {
                 </div>
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Reporting Month</label>
-                  <input type="month" defaultValue="2026-09" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                  <input type="month" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
                 </div>
               </div>
             </div>
@@ -885,7 +868,7 @@ function ESGManagementPage() {
                 </div>
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Responsible Owner</label>
-                  <input type="text" defaultValue="Arun Kumar (Chief Sustainability Officer)" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                  <input type="text" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -895,7 +878,7 @@ function ESGManagementPage() {
                 </div>
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Target Completion Date</label>
-                  <input type="date" defaultValue="2027-03-31" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                  <input type="date" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
                 </div>
               </div>
             </div>
@@ -938,7 +921,7 @@ function ESGManagementPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Meeting Date</label>
-                  <input type="date" defaultValue="2026-09-27" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+                  <input type="date" className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
                 </div>
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">Quorum Status</label>

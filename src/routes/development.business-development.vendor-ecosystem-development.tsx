@@ -53,6 +53,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/vendor-ecosystem-development",
 )({
@@ -155,7 +156,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -585,15 +586,15 @@ function VendorEcosystemDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-9">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Capability Score" score={formData.vendorCapabilityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Qualification Score" score={formData.qualificationScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Integration Score" score={formData.integrationReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Quality Score" score={formData.supplierQualityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Performance Score" score={formData.overallPerformanceScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Risk Score" score={formData.riskScore} sub="Good" size="normal" />
-          <ScoreGauge label="AI Vendor Score" score={formData.aiVendorScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Capability Score" score={formData.vendorCapabilityScore} size="normal" />
+          <ScoreGauge label="Qualification Score" score={formData.qualificationScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialScore} size="normal" />
+          <ScoreGauge label="Integration Score" score={formData.integrationReadinessScore} size="normal" />
+          <ScoreGauge label="Quality Score" score={formData.supplierQualityScore} size="normal" />
+          <ScoreGauge label="Performance Score" score={formData.overallPerformanceScore} size="normal" />
+          <ScoreGauge label="Risk Score" score={formData.riskScore} size="normal" />
+          <ScoreGauge label="AI Vendor Score" score={formData.aiVendorScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1107,7 +1108,7 @@ function VendorEcosystemDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">On-Time Delivery (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">96 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
@@ -1122,7 +1123,7 @@ function VendorEcosystemDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Lead Time (Days) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">15 Days</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
@@ -1413,11 +1414,11 @@ function VendorEcosystemDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Annual Spend</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 50.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">AI Cost Savings</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 4.20 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1429,7 +1430,7 @@ function VendorEcosystemDevelopmentPageForm() {
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Vendor Profile & Qualification</h4>
                 <p className="text-muted-foreground"><strong>Vendor:</strong> GreenMetal Industries Pvt. Ltd. | <strong>Plants:</strong> Pune, Chennai, Vietnam</p>
-                <p className="text-muted-foreground mt-1"><strong>Capability Score:</strong> 86/100 | <strong>Qualification:</strong> 84/100 | <strong>PPM:</strong> 120</p>
+                <p className="text-muted-foreground mt-1"><strong>Capability Score:</strong> 86/100 | <strong>Qualification:</strong> 84/100 | <strong>PPM:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">

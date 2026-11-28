@@ -63,43 +63,43 @@ export function JigPerformanceSection({
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Jig Rated Life</span>
-            <span className="text-sm font-bold text-foreground font-mono">500,000</span>
+            <span className="text-sm font-bold text-foreground font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Cycles</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Production Cycles</span>
-            <span className="text-sm font-bold text-primary font-mono">135,000</span>
+            <span className="text-sm font-bold text-primary font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Cycles</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Tool Wear</span>
-            <span className="text-sm font-bold text-amber-600 dark:text-amber-400 font-mono">12 %</span>
+            <span className="text-sm font-bold text-amber-600 dark:text-amber-400 font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Measured</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Downtime</span>
-            <span className="text-sm font-bold text-foreground font-mono">2.20</span>
+            <span className="text-sm font-bold text-foreground font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Hrs/Month</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">MTBF</span>
-            <span className="text-sm font-bold text-foreground font-mono">720</span>
+            <span className="text-sm font-bold text-foreground font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Hours</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">MTTR</span>
-            <span className="text-sm font-bold text-foreground font-mono">1.15</span>
+            <span className="text-sm font-bold text-foreground font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Hours</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">OEE Contribution</span>
-            <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono">13.2 %</span>
+            <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Efficiency</span>
           </div>
         </div>

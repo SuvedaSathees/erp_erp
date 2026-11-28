@@ -147,7 +147,7 @@ function TrainingMaterialsManagementPage() {
 
   const [showAddAudienceModal, setShowAddAudienceModal] = useState(false);
   const [newAudienceType, setNewAudienceType] = useState("Engineers");
-  const [newAudienceDept, setNewAudienceDept] = useState("R&D / Design");
+  const [newAudienceDept, setNewAudienceDept] = useState("");
   const [newAudienceMandatory, setNewAudienceMandatory] = useState(true);
 
   const [showMoreActions, setShowMoreActions] = useState(false);
@@ -1003,7 +1003,7 @@ function TrainingMaterialsManagementPage() {
                     <Check className="h-3.5 w-3.5" />
                   </div>
                   <span className="text-[10px] font-semibold text-slate-800 mt-1">Draft</span>
-                  <span className="text-[9px] text-slate-400">10-Sep-2026</span>
+                  <span className="text-[9px] text-slate-400">—</span>
                 </div>
 
                 <div className="flex-1 h-0.5 bg-emerald-200 mx-1 mb-5"></div>
@@ -1013,7 +1013,7 @@ function TrainingMaterialsManagementPage() {
                     <Check className="h-3.5 w-3.5" />
                   </div>
                   <span className="text-[10px] font-semibold text-slate-800 mt-1">SME Review</span>
-                  <span className="text-[9px] text-slate-400">15-Sep-2026</span>
+                  <span className="text-[9px] text-slate-400">—</span>
                 </div>
 
                 <div className="flex-1 h-0.5 bg-emerald-200 mx-1 mb-5"></div>
@@ -1023,7 +1023,7 @@ function TrainingMaterialsManagementPage() {
                     <Check className="h-3.5 w-3.5" />
                   </div>
                   <span className="text-[10px] font-semibold text-slate-800 mt-1">Functional</span>
-                  <span className="text-[9px] text-slate-400">20-Sep-2026</span>
+                  <span className="text-[9px] text-slate-400">—</span>
                 </div>
 
                 <div className="flex-1 h-0.5 bg-blue-200 mx-1 mb-5"></div>
@@ -1033,7 +1033,7 @@ function TrainingMaterialsManagementPage() {
                     <Check className="h-3.5 w-3.5" />
                   </div>
                   <span className="text-[10px] font-bold text-blue-700 mt-1">Approval</span>
-                  <span className="text-[9px] text-blue-500 font-medium">25-Sep-2026</span>
+                  <span className="text-[9px] text-blue-500 font-medium">—</span>
                 </div>
 
                 <div className="flex-1 h-0.5 bg-slate-200 mx-1 mb-5"></div>

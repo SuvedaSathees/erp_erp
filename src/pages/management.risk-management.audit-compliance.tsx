@@ -128,72 +128,51 @@ export default function AuditComplianceManagementPage() {
   const [findings, setFindings] = useState<AuditFindingItem[]>(AUDIT_RECENT_FINDINGS);
   const [capaList, setCapaList] = useState<AuditCAPAItem[]>(AUDIT_CAPA_ITEMS);
   const [documents, setDocuments] = useState<AuditDocumentItem[]>(AUDIT_DOCUMENTS);
-  const [ncrList, setNcrList] = useState([
-    {
-      id: "NCR-2026-004",
-      findingId: "F-001",
-      clause: "ISO 9001: 7.5.3",
-      issue: "Work instructions for EVSE potting process not updated to Rev 3.0",
-      containment: "Immediate hold placed on Lot #9822 until engineering sign-off",
-      owner: "RS",
-      dueDate: "20-Sep-2026",
-      status: "Open",
-    },
-    {
-      id: "NCR-2026-005",
-      findingId: "F-002",
-      clause: "ISO 9001: 7.1.5",
-      issue: "Hi-pot dielectric breakdown tester calibration certificate expired on 10-Sep-2026",
-      containment: "Equipment tagged out; secondary calibrated tester deployed",
-      owner: "AK",
-      dueDate: "18-Sep-2026",
-      status: "In Progress",
-    },
-  ]);
+  const [ncrList, setNcrList] = useState([] as Array<{ id: string; findingId: string; clause: string; issue: string; containment: string; owner: string; dueDate: string; status: string }>);
 
   // Interactive checklist state
   const [checklistItems, setChecklistItems] = useState([
     {
       id: "CHK-001",
       clause: "4.1",
-      question: "Has the organization determined external and internal issues relevant to its purpose?",
+      question: "",
       status: "Conform" as "Conform" | "Minor NC" | "Major NC" | "OFI",
-      auditorNotes: "Documented in Risk Register & Annual Strategic Plan.",
+      auditorNotes: "",
     },
     {
       id: "CHK-002",
       clause: "5.2.1",
-      question: "Has top management established and maintained a quality policy?",
+      question: "",
       status: "Conform" as "Conform" | "Minor NC" | "Major NC" | "OFI",
-      auditorNotes: "Quality policy signed by MD and displayed across assembly stations.",
+      auditorNotes: "",
     },
     {
       id: "CHK-003",
       clause: "7.1.5",
-      question: "Are monitoring and measuring resources calibrated and traceable to standards?",
+      question: "",
       status: "Minor NC" as "Conform" | "Minor NC" | "Major NC" | "OFI",
-      auditorNotes: "Hi-pot tester calibration expired on 10-Sep-2026. NCR raised.",
+      auditorNotes: "",
     },
     {
       id: "CHK-004",
       clause: "7.5.3",
-      question: "Is documented information controlled and available at points of use?",
+      question: "",
       status: "Minor NC" as "Conform" | "Minor NC" | "Major NC" | "OFI",
-      auditorNotes: "Rev 2.0 found on Line 2 potting station while Rev 3.0 is approved in ERP.",
+      auditorNotes: "",
     },
     {
       id: "CHK-005",
       clause: "8.5.1",
-      question: "Is production and service provision conducted under controlled conditions?",
+      question: "",
       status: "Conform" as "Conform" | "Minor NC" | "Major NC" | "OFI",
-      auditorNotes: "Line clearance and hourly checklist signed by operator.",
+      auditorNotes: "",
     },
     {
       id: "CHK-006",
       clause: "8.7.1",
-      question: "Are nonconforming outputs identified and controlled to prevent unintended use?",
+      question: "",
       status: "Conform" as "Conform" | "Minor NC" | "Major NC" | "OFI",
-      auditorNotes: "Red bin quarantine process rigorously maintained.",
+      auditorNotes: "",
     },
   ]);
 
@@ -218,15 +197,15 @@ export default function AuditComplianceManagementPage() {
   const [newFindingSeverity, setNewFindingSeverity] = useState<AuditFindingItem["severity"]>("Minor");
 
   // New NCR form fields
-  const [newNCRFindingId, setNewNCRFindingId] = useState("F-001");
+  const [newNCRFindingId, setNewNCRFindingId] = useState("");
   const [newNCRIssue, setNewNCRIssue] = useState("");
   const [newNCRContainment, setNewNCRContainment] = useState("");
-  const [newNCRDueDate, setNewNCRDueDate] = useState("30-Sep-2026");
+  const [newNCRDueDate, setNewNCRDueDate] = useState("");
 
   // New CAPA form fields
   const [newCAPATitle, setNewCAPATitle] = useState("");
   const [newCAPAOwner, setNewCAPAOwner] = useState("");
-  const [newCAPADueDate, setNewCAPADueDate] = useState("15-Oct-2026");
+  const [newCAPADueDate, setNewCAPADueDate] = useState("");
 
   // New Document form fields
   const [newDocName, setNewDocName] = useState("");
@@ -311,7 +290,7 @@ export default function AuditComplianceManagementPage() {
                     In Progress
                   </span>
                   <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-900">
-                    AC-2026-0018
+                    —
                   </span>
                   <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
                     v1.0
@@ -438,12 +417,9 @@ export default function AuditComplianceManagementPage() {
               <div className="p-2.5 rounded-lg bg-blue-600 text-white shadow-xs">
                 <FileText className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600">
-                <span>↑ 26%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">24</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Total Audits</div>
             </div>
           </div>
@@ -454,12 +430,9 @@ export default function AuditComplianceManagementPage() {
               <div className="p-2.5 rounded-lg bg-emerald-500 text-white shadow-xs">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600">
-                <span>↑ 14%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">16</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Completed</div>
             </div>
           </div>
@@ -469,9 +442,6 @@ export default function AuditComplianceManagementPage() {
             <div className="flex items-start justify-between">
               <div className="p-2.5 rounded-lg bg-amber-500 text-white shadow-xs">
                 <Clock className="h-5 w-5" />
-              </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-amber-600">
-                <span>↑ 50%</span>
               </div>
             </div>
             <div className="mt-3">
@@ -486,9 +456,6 @@ export default function AuditComplianceManagementPage() {
               <div className="p-2.5 rounded-lg bg-red-500 text-white shadow-xs">
                 <AlertTriangle className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-red-600">
-                <span>↓ 25%</span>
-              </div>
             </div>
             <div className="mt-3">
               <div className="text-2xl font-bold text-slate-900 tracking-tight">3</div>
@@ -502,12 +469,9 @@ export default function AuditComplianceManagementPage() {
               <div className="p-2.5 rounded-lg bg-purple-600 text-white shadow-xs">
                 <FileSpreadsheet className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600">
-                <span>↑ 20%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">18</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Open Findings</div>
             </div>
           </div>
@@ -518,12 +482,9 @@ export default function AuditComplianceManagementPage() {
               <div className="p-2.5 rounded-lg bg-teal-600 text-white shadow-xs">
                 <ShieldCheck className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600">
-                <span>↑ 8%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">92%</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Compliance Rate</div>
             </div>
           </div>
@@ -1085,12 +1046,12 @@ export default function AuditComplianceManagementPage() {
                         <td className="py-2" colSpan={2}>
                           Total
                         </td>
-                        <td className="py-2 text-center">44</td>
-                        <td className="py-2 text-center text-emerald-600">33</td>
+                        <td className="py-2 text-center">—</td>
+                        <td className="py-2 text-center text-emerald-600">—</td>
                         <td className="py-2 text-center text-red-600">7</td>
                         <td className="py-2 text-center text-amber-600">4</td>
                         <td className="py-2 text-center text-slate-400">0</td>
-                        <td className="py-2 text-right">75%</td>
+                        <td className="py-2 text-right">—</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1188,7 +1149,7 @@ export default function AuditComplianceManagementPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-xl font-bold text-slate-900 leading-none">44</span>
+                      <span className="text-xl font-bold text-slate-900 leading-none">—</span>
                       <span className="text-[10px] font-medium text-slate-500 mt-0.5">Requirements</span>
                     </div>
                   </div>
@@ -2600,7 +2561,7 @@ export default function AuditComplianceManagementPage() {
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
               Commencing live audit execution for <strong className="text-slate-900">EVSE Assembly & Testing</strong> under{" "}
-              <strong className="text-slate-900">AC-2026-0018</strong>. This will notify the audited department and log the opening meeting.
+              <strong className="text-slate-900">—</strong>. This will notify the audited department and log the opening meeting.
             </p>
             <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
               <button
@@ -2661,7 +2622,7 @@ export default function AuditComplianceManagementPage() {
               <div className="grid grid-cols-3 gap-3 text-xs">
                 <div>
                   <span className="text-slate-500">Audit Reference:</span>
-                  <div className="font-semibold text-slate-900">AC-2026-0018</div>
+                  <div className="font-semibold text-slate-900">—</div>
                 </div>
                 <div>
                   <span className="text-slate-500">Target Standard:</span>

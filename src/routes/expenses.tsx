@@ -109,7 +109,7 @@ function ExpensesPage() {
           value={formatCurrency(total, true)}
           icon={Wallet}
           tone="warning"
-          delta={{ value: "3.2%", positive: false }}
+          
         />
         <KpiCard
           label="Top Category"

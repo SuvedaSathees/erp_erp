@@ -144,9 +144,9 @@ function ProjectBillingFormPage() {
   const [itemsPerPage, setItemsPerPage] = useState(8);
 
   // Filters
-  const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
+  const [filterProject, setFilterProject] = useState("");
   const [filterWbs, setFilterWbs] = useState("All WBS");
-  const [filterCustomer, setFilterCustomer] = useState("ABC Energy Solutions Pvt Ltd");
+  const [filterCustomer, setFilterCustomer] = useState("");
   const [filterContract, setFilterContract] = useState("CTR-2026-041");
   const [filterMilestone, setFilterMilestone] = useState("All Milestones");
   const [filterType, setFilterType] = useState("All");
@@ -165,11 +165,11 @@ function ProjectBillingFormPage() {
   const [isOverdueModalOpen, setIsOverdueModalOpen] = useState(false);
 
   // New Billing Form State
-  const [newDesc, setNewDesc] = useState("Progress Billing - Commissioning");
+  const [newDesc, setNewDesc] = useState("");
   const [newType, setNewType] = useState<BillingItem["type"]>("Progress");
   const [newGross, setNewGross] = useState(1500000);
-  const [newTaxRate, setNewTaxRate] = useState(18);
-  const [newRetentionRate, setNewRetentionRate] = useState(5);
+  const [newTaxRate, setNewTaxRate] = useState(0);
+  const [newRetentionRate, setNewRetentionRate] = useState(0);
 
   const handleClearFilters = () => {
     setFilterWbs("All WBS");
@@ -358,7 +358,7 @@ ${billings
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -438,9 +438,7 @@ ${billings
                   onChange={(e) => setFilterProject(e.target.value)}
                   className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>Smart EV Charging Infrastructure</option>
-                  <option>Solar Energy Plant Phase 2</option>
-                  <option>Industrial Automation Hub</option>
+                  <option value="">All projects</option>
                 </select>
               </div>
 
@@ -449,7 +447,7 @@ ${billings
                   Project Code
                 </span>
                 <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  PRJ-2026-0195
+                  —
                 </div>
               </div>
 
@@ -505,8 +503,7 @@ ${billings
                   onChange={(e) => setFilterCustomer(e.target.value)}
                   className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>ABC Energy Solutions Pvt Ltd</option>
-                  <option>State Power Distribution Corp</option>
+                  <option value="">All customers</option>
                 </select>
               </div>
 
@@ -515,7 +512,7 @@ ${billings
                   Contract <span className="text-rose-500">*</span>
                 </span>
                 <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  CTR-2026-041
+                  —
                 </div>
               </div>
 
@@ -642,7 +639,7 @@ ${billings
                   Contract Value
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  ₹ 250.00 L
+                  —
                 </span>
                 <span className="text-[10px] text-primary font-semibold block mt-1">
                   100% of Contract
@@ -669,7 +666,7 @@ ${billings
                   Billed Value
                 </span>
                 <span className="text-xl font-bold font-mono text-emerald-600 mt-0.5 block">
-                  ₹ 142.50 L
+                  —
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
                   57.00% of Contract
@@ -696,7 +693,7 @@ ${billings
                   Amount Received
                 </span>
                 <span className="text-xl font-bold font-mono text-primary mt-0.5 block">
-                  ₹ 118.00 L
+                  —
                 </span>
                 <span className="text-[10px] text-primary dark:text-blue-400 font-semibold block mt-1">
                   82.80% of Billed
@@ -723,7 +720,7 @@ ${billings
                   Outstanding
                 </span>
                 <span className="text-xl font-bold font-mono text-amber-600 mt-0.5 block">
-                  ₹ 24.50 L
+                  —
                 </span>
                 <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold block mt-1">
                   17.20% of Billed
@@ -750,7 +747,7 @@ ${billings
                   Retention
                 </span>
                 <span className="text-xl font-bold font-mono text-rose-600 mt-0.5 block">
-                  ₹ 7.10 L
+                  —
                 </span>
                 <span className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold block mt-1">
                   2.84% of Contract
@@ -774,7 +771,7 @@ ${billings
                   Billing Efficiency
                 </span>
                 <span className="text-xl font-bold font-mono text-cyan-600 mt-0.5 block">
-                  94.2%
+                  —
                 </span>
                 <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-semibold block mt-1">
                   On-Time Invoicing
@@ -816,9 +813,9 @@ ${billings
                     <text x="10" y="114" fontSize="7" fill="#94a3b8">10</text>
 
                     {/* Billed line (Blue) */}
-                    <polyline fill="none" stroke="#2563eb" strokeWidth="1.5" points="35,80 75,72 115,64 155,50 195,35 245,58" />
+                    <polyline fill="none" stroke="#2563eb" strokeWidth="1.5" points="" />
                     {/* Received line (Green) */}
-                    <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="35,96 75,88 115,78 155,62 195,44 245,45" />
+                    <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="" />
 
                     <circle cx="245" cy="58" r="2.5" fill="#2563eb" />
                     <circle cx="245" cy="45" r="2.5" fill="#10b981" />
@@ -854,19 +851,13 @@ ${billings
                     <circle cx="50" cy="50" r="38" stroke="#eab308" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="225" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-[11px] font-bold font-mono text-slate-900 dark:text-white">₹ 142.50 L</span>
+                    <span className="text-[11px] font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">Total</span>
                   </div>
                 </div>
 
                 <div className="space-y-1 text-[10px]">
-                  {[
-                    { name: "Milestone", pct: "40.5%", color: "bg-blue-500", type: "Milestone" },
-                    { name: "Progress", pct: "36.6%", color: "bg-emerald-500", type: "Progress" },
-                    { name: "T&M", pct: "12.2%", color: "bg-cyan-500", type: "T&M" },
-                    { name: "Advance", pct: "5.4%", color: "bg-amber-500", type: "Advance" },
-                    { name: "Retention", pct: "5.3%", color: "bg-yellow-500", type: "Retention" },
-                  ].map((t) => (
+                  {([] as Array<{ name: string; pct: string; color: string; type: string }>).map((t) => (
                     <div
                       key={t.name}
                       onClick={() => {
@@ -904,7 +895,7 @@ ${billings
                     <circle cx="50" cy="50" r="38" stroke="#ef4444" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="220" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">47</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Total</span>
                   </div>
                 </div>
@@ -948,13 +939,7 @@ ${billings
                 <span className="text-[9px] text-muted-foreground font-semibold">Amount (₹ L)</span>
               </CardHeader>
               <CardContent className="p-3 space-y-2.5">
-                {[
-                  { label: "Current", val: "72.00", pct: 90, color: "bg-emerald-500" },
-                  { label: "1-30 Days", val: "24.00", pct: 40, color: "bg-amber-400" },
-                  { label: "31-60 Days", val: "12.00", pct: 25, color: "bg-orange-500" },
-                  { label: "61-90 Days", val: "6.00", pct: 15, color: "bg-rose-500" },
-                  { label: ">90 Days", val: "3.00", pct: 8, color: "bg-rose-700" },
-                ].map((row) => (
+                {([] as Array<{ label: string; val: string; pct: number; color: string }>).map((row) => (
                   <div
                     key={row.label}
                     onClick={() => {
@@ -1193,7 +1178,6 @@ ${billings
                   </select>
                 </div>
               </div>
-            
             </CardContent>
           </Card>
 
@@ -1288,7 +1272,7 @@ ${billings
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[10px]">Contract No.</span>
-                      <span className="font-mono text-slate-900 dark:text-white">CTR-2026-041</span>
+                      <span className="font-mono text-slate-900 dark:text-white">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[10px]">Billing Period</span>
@@ -1296,7 +1280,7 @@ ${billings
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[10px]">Payment Due Date</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-white">30 Oct 2026</span>
+                      <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                     </div>
                     <div className="col-span-2 pt-1 border-t border-border/40 flex justify-between">
                       <span className="text-muted-foreground text-[10px]">Official Tax Invoice:</span>
@@ -1359,11 +1343,11 @@ ${billings
                   <div className="space-y-1.5 text-xs pt-1">
                     <div className="flex justify-between items-center p-1.5 rounded bg-white dark:bg-slate-900 border">
                       <span className="text-muted-foreground text-[10px]">Work Progress Report</span>
-                      <span className="font-mono font-semibold text-primary">WPR-2026-004</span>
+                      <span className="font-mono font-semibold text-primary">—</span>
                     </div>
                     <div className="flex justify-between items-center p-1.5 rounded bg-white dark:bg-slate-900 border">
                       <span className="text-muted-foreground text-[10px]">Milestone Certificate</span>
-                      <span className="font-mono font-semibold text-primary">MC-2026-003</span>
+                      <span className="font-mono font-semibold text-primary">—</span>
                     </div>
                   </div>
                 </div>
@@ -1385,19 +1369,19 @@ ${billings
                 <div className="flex justify-between text-xs">
                   <div>
                     <span className="text-[9.5px] text-muted-foreground block">Collected</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 30.00 L</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div>
                     <span className="text-[9.5px] text-muted-foreground block">Target</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 40.00 L</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div>
                     <span className="text-[9.5px] text-muted-foreground block">Achievement</span>
-                    <span className="font-mono font-bold text-emerald-600">75.0%</span>
+                    <span className="font-mono font-bold text-emerald-600">—</span>
                   </div>
                 </div>
                 <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-1">
-                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: "75%" }} />
+                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
             </Card>
@@ -1409,10 +1393,9 @@ ${billings
                 <span className="text-[9px] font-mono text-muted-foreground">This Month</span>
               </div>
               <div className="flex items-baseline justify-between my-2">
-                <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">28 Days</span>
+                <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
                 <div className="text-right">
-                  <span className="text-[9px] text-muted-foreground block">vs Last Month 32 Days</span>
-                  <span className="text-[10px] font-bold text-emerald-600">-4 Days</span>
+                  <span className="text-[10px] font-bold text-emerald-600">—</span>
                 </div>
               </div>
             </Card>
@@ -1432,15 +1415,15 @@ ${billings
               <div className="grid grid-cols-3 gap-1 my-2 text-center text-xs">
                 <div>
                   <span className="text-[9px] text-muted-foreground block">Total</span>
-                  <span className="font-mono font-bold">₹ 7.10 L</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div>
                   <span className="text-[9px] text-muted-foreground block">Released</span>
-                  <span className="font-mono font-bold text-muted-foreground">₹ 0</span>
+                  <span className="font-mono font-bold text-muted-foreground">—</span>
                 </div>
                 <div>
                   <span className="text-[9px] text-muted-foreground block">Outstanding</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 7.10 L</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
               </div>
             </Card>
@@ -1466,8 +1449,8 @@ ${billings
                   }}
                   className="flex justify-between hover:bg-muted/30 p-0.5 rounded cursor-pointer transition-colors"
                 >
-                  <span className="font-mono font-medium">INV-2026-0003</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 8.10 L <span className="text-[9px] font-normal text-muted-foreground">(15 Days)</span></span>
+                  <span className="font-mono font-medium">—</span>
+                  <span className="font-mono font-bold text-rose-600">— <span className="text-[9px] font-normal text-muted-foreground">(15 Days)</span></span>
                 </div>
                 <div
                   onClick={() => {
@@ -1477,8 +1460,8 @@ ${billings
                   }}
                   className="flex justify-between hover:bg-muted/30 p-0.5 rounded cursor-pointer transition-colors"
                 >
-                  <span className="font-mono font-medium">INV-2026-0008</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 3.20 L <span className="text-[9px] font-normal text-muted-foreground">(12 Days)</span></span>
+                  <span className="font-mono font-medium">—</span>
+                  <span className="font-mono font-bold text-rose-600">— <span className="text-[9px] font-normal text-muted-foreground">(12 Days)</span></span>
                 </div>
                 <div
                   onClick={() => {
@@ -1488,8 +1471,8 @@ ${billings
                   }}
                   className="flex justify-between hover:bg-muted/30 p-0.5 rounded cursor-pointer transition-colors"
                 >
-                  <span className="font-mono font-medium">INV-2026-0009</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 2.50 L <span className="text-[9px] font-normal text-muted-foreground">(8 Days)</span></span>
+                  <span className="font-mono font-medium">—</span>
+                  <span className="font-mono font-bold text-rose-600">— <span className="text-[9px] font-normal text-muted-foreground">(8 Days)</span></span>
                 </div>
               </div>
             </Card>
@@ -1779,7 +1762,7 @@ ${billings
               </div>
               <div className="flex justify-between">
                 <span>Contract Reference:</span>
-                <span className="font-mono">CTR-2026-041</span>
+                <span className="font-mono">—</span>
               </div>
               <div className="flex justify-between">
                 <span>Gross Billing:</span>
@@ -1856,12 +1839,12 @@ ${billings
                 </div>
                 <div>
                   <label className="font-bold block mb-1">Payment Date:</label>
-                  <Input defaultValue="03-Sep-2026" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
               <div>
                 <label className="font-bold block mb-1">Bank Reference / UTR No.:</label>
-                <Input defaultValue="HDFC992817263518" className="h-8 text-xs font-mono" />
+                <Input className="h-8 text-xs font-mono" />
               </div>
             </div>
             <DialogFooter className="gap-2">
@@ -1942,19 +1925,19 @@ ${billings
               <div className="grid grid-cols-4 gap-2 text-center p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border">
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Current</span>
-                  <span className="font-mono font-bold text-emerald-600 text-sm">₹ 72.00 L</span>
+                  <span className="font-mono font-bold text-emerald-600 text-sm">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">1-30 Days</span>
-                  <span className="font-mono font-bold text-amber-600 text-sm">₹ 24.00 L</span>
+                  <span className="font-mono font-bold text-amber-600 text-sm">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">31-60 Days</span>
-                  <span className="font-mono font-bold text-orange-600 text-sm">₹ 12.00 L</span>
+                  <span className="font-mono font-bold text-orange-600 text-sm">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">&gt;60 Days</span>
-                  <span className="font-mono font-bold text-rose-600 text-sm">₹ 9.00 L</span>
+                  <span className="font-mono font-bold text-rose-600 text-sm">—</span>
                 </div>
               </div>
               <div className="divide-y border rounded-lg p-2">
@@ -1994,15 +1977,15 @@ ${billings
               <div className="grid grid-cols-3 gap-2 text-center p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border">
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Total Held</span>
-                  <span className="font-mono font-bold text-sm">₹ 7.10 L</span>
+                  <span className="font-mono font-bold text-sm">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Released</span>
-                  <span className="font-mono font-bold text-emerald-600 text-sm">₹ 1.25 L</span>
+                  <span className="font-mono font-bold text-emerald-600 text-sm">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Pending</span>
-                  <span className="font-mono font-bold text-rose-600 text-sm">₹ 5.85 L</span>
+                  <span className="font-mono font-bold text-rose-600 text-sm">—</span>
                 </div>
               </div>
               <p className="text-slate-600 dark:text-slate-400 text-[11px]">
@@ -2038,11 +2021,7 @@ ${billings
               </DialogDescription>
             </DialogHeader>
             <div className="divide-y border rounded-lg p-2 text-xs space-y-1">
-              {[
-                { inv: "INV-2026-0003", title: "M-003 Procurement Complete", amt: "₹ 8,10,000", days: "15 Days" },
-                { inv: "INV-2026-0008", title: "Engineering Change Order ECO-01", amt: "₹ 3,20,000", days: "12 Days" },
-                { inv: "INV-2026-0009", title: "Site Pre-commissioning Survey", amt: "₹ 2,50,000", days: "8 Days" },
-              ].map((item) => (
+              {([] as Array<{ inv: string; title: string; amt: string; days: string }>).map((item) => (
                 <div key={item.inv} className="py-2 flex items-center justify-between">
                   <div>
                     <span className="font-mono font-bold text-primary mr-2">{item.inv}</span>

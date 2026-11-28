@@ -223,7 +223,7 @@ function KnowledgeReportsPage() {
                 <Layers className="h-4 w-4" />
               </span>
             </div>
-            <div className="text-2xl font-bold text-slate-900 mt-2">3,420</div>
+            <div className="text-2xl font-bold text-slate-900 mt-2">—</div>
             <div className="text-[11px] text-purple-600 font-semibold mt-1">100% Traced & Governed</div>
           </div>
 
@@ -234,7 +234,7 @@ function KnowledgeReportsPage() {
                 <ShieldCheck className="h-4 w-4" />
               </span>
             </div>
-            <div className="text-2xl font-bold text-slate-900 mt-2">98.4%</div>
+            <div className="text-2xl font-bold text-slate-900 mt-2">—</div>
             <div className="text-[11px] text-emerald-600 font-semibold mt-1">ISO 9001:2015 SLA</div>
           </div>
 
@@ -447,22 +447,9 @@ function KnowledgeReportsPage() {
                     </thead>
                     <tbody className="divide-y divide-slate-50">
                       <tr>
-                        <td className="py-1 font-mono text-blue-600">KM-2026-001</td>
-                        <td className="py-1 font-medium text-slate-800">Final Inspection Procedure</td>
-                        <td className="py-1 text-slate-600">Manufacturing</td>
-                        <td className="py-1 text-emerald-600 font-semibold">Published</td>
-                      </tr>
-                      <tr>
-                        <td className="py-1 font-mono text-blue-600">KM-2026-002</td>
-                        <td className="py-1 font-medium text-slate-800">Wireless Docking Calibration</td>
-                        <td className="py-1 text-slate-600">R&D</td>
-                        <td className="py-1 text-emerald-600 font-semibold">Approved</td>
-                      </tr>
-                      <tr>
-                        <td className="py-1 font-mono text-blue-600">KM-2026-003</td>
-                        <td className="py-1 font-medium text-slate-800">High-Voltage Torque Standard</td>
-                        <td className="py-1 text-slate-600">Quality</td>
-                        <td className="py-1 text-blue-600 font-semibold">Active</td>
+                        <td colSpan={4} className="py-6 text-center text-xs text-muted-foreground">
+                          Nothing recorded yet
+                        </td>
                       </tr>
                     </tbody>
                   </table>

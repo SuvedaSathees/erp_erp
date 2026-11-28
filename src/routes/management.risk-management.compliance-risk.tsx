@@ -446,9 +446,6 @@ function ComplianceRiskPage() {
                     <FileText className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↑ 12%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-blue-300 rounded-t h-1.5" />
                       <span className="w-1 bg-blue-400 rounded-t h-2" />
@@ -458,7 +455,7 @@ function ComplianceRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">36</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Total Compliance Risks
                   </div>
@@ -472,9 +469,6 @@ function ComplianceRiskPage() {
                     <AlertTriangle className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-red-600 block">
-                      ↑ 60%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-red-300 rounded-t h-1" />
                       <span className="w-1 bg-red-400 rounded-t h-2" />
@@ -484,7 +478,7 @@ function ComplianceRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">8</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Critical Risks
                   </div>
@@ -498,9 +492,6 @@ function ComplianceRiskPage() {
                     <AlertOctagon className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↑ 20%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-orange-300 rounded-t h-1.5" />
                       <span className="w-1 bg-orange-400 rounded-t h-2" />
@@ -510,7 +501,7 @@ function ComplianceRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">12</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     High Risks
                   </div>
@@ -524,9 +515,6 @@ function ComplianceRiskPage() {
                     <AlertCircle className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↑ 17%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-amber-300 rounded-t h-1" />
                       <span className="w-1 bg-amber-400 rounded-t h-1.5" />
@@ -536,7 +524,7 @@ function ComplianceRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">10</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Medium Risks
                   </div>
@@ -550,9 +538,6 @@ function ComplianceRiskPage() {
                     <CheckCircle className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↓ 25%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-emerald-300 rounded-t h-3" />
                       <span className="w-1 bg-emerald-400 rounded-t h-2.5" />
@@ -562,7 +547,7 @@ function ComplianceRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">6</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Low Risks
                   </div>
@@ -576,9 +561,6 @@ function ComplianceRiskPage() {
                     <Gavel className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-red-600 block">
-                      ↑ 29%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-purple-300 rounded-t h-1" />
                       <span className="w-1 bg-purple-400 rounded-t h-2" />
@@ -588,7 +570,7 @@ function ComplianceRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">18</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Open Compliance Gaps
                   </div>
@@ -602,9 +584,6 @@ function ComplianceRiskPage() {
                     <Award className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↓ 13%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-teal-300 rounded-t h-3" />
                       <span className="w-1 bg-teal-400 rounded-t h-2" />
@@ -614,7 +593,7 @@ function ComplianceRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">7</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Expiring Certificates
                   </div>
@@ -1144,7 +1123,7 @@ function ComplianceRiskPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-lg font-black text-foreground">36</span>
+                      <span className="text-lg font-black text-foreground">—</span>
                       <span className="text-[10px] font-bold text-muted-foreground">
                         Total Risks
                       </span>

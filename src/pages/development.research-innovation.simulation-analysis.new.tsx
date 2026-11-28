@@ -230,7 +230,7 @@ export function SimulationAnalysisNewPage({
   const [reviewDecision, setReviewDecision] =
     useState<SimulationApprovalDecision>("Approved with Conditions");
   const [reviewCommentInput, setReviewCommentInput] = useState(
-    "Overall results are good. Please optimize the rib design near the mounting region.",
+    "",
   );
 
   // Data Fetching via React Query
@@ -1673,28 +1673,9 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                   </thead>
                   <tbody className="divide-y divide-border">
                     <tr>
-                      <td className="p-2.5 font-semibold">Housing Weight</td>
-                      <td className="p-2.5 font-mono">2.45 kg</td>
-                      <td className="p-2.5 font-mono font-bold text-emerald-600">2.21 kg</td>
-                      <td className="p-2.5 text-emerald-600 font-bold">-8.7%</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Max Temperature</td>
-                      <td className="p-2.5 font-mono">86.2 °C</td>
-                      <td className="p-2.5 font-mono font-bold text-emerald-600">78.4 °C</td>
-                      <td className="p-2.5 text-emerald-600 font-bold">-7.8 °C</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Max Stress</td>
-                      <td className="p-2.5 font-mono">84.5 MPa</td>
-                      <td className="p-2.5 font-mono font-bold text-blue-600">78.6 MPa</td>
-                      <td className="p-2.5 text-blue-600 font-bold">-7.0%</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Factor of Safety</td>
-                      <td className="p-2.5 font-mono">1.95</td>
-                      <td className="p-2.5 font-mono font-bold text-emerald-600">2.35</td>
-                      <td className="p-2.5 text-emerald-600 font-bold">+20.5%</td>
+                      <td colSpan={4} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>

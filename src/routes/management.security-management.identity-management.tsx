@@ -122,11 +122,7 @@ function IdentityManagementPage() {
                 <Users className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">542</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 8%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -136,11 +132,7 @@ function IdentityManagementPage() {
                 <UserCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">486</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 5%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -150,9 +142,8 @@ function IdentityManagementPage() {
                 <Clock className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">9</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↓ 25%</span>
               <span className="ml-1 text-muted-foreground font-normal">cleared</span>
             </div>
           </div>
@@ -164,9 +155,8 @@ function IdentityManagementPage() {
                 <FileText className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">12</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↓ 20%</span>
               <span className="ml-1 text-muted-foreground font-normal">cleared</span>
             </div>
           </div>
@@ -178,9 +168,8 @@ function IdentityManagementPage() {
                 <ShieldAlert className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">18</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-amber-600 font-semibold truncate">
-              <span>↑ 12%</span>
               <span className="ml-1 text-muted-foreground font-normal">elevated</span>
             </div>
           </div>
@@ -192,9 +181,8 @@ function IdentityManagementPage() {
                 <Key className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">24</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 9%</span>
               <span className="ml-1 text-muted-foreground font-normal">owned</span>
             </div>
           </div>
@@ -206,9 +194,8 @@ function IdentityManagementPage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">16</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↓ 33%</span>
               <span className="ml-1 text-muted-foreground font-normal">flagged</span>
             </div>
           </div>
@@ -220,9 +207,8 @@ function IdentityManagementPage() {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">98.2%</div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
             <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold truncate">
-              <span>↑ 2.1%</span>
               <span className="ml-1 text-muted-foreground font-normal">enforced</span>
             </div>
           </div>
@@ -343,28 +329,28 @@ function IdentityManagementPage() {
                     ✓
                   </div>
                   <div className="font-semibold text-xs text-foreground">Register</div>
-                  <div className="text-[10px] text-muted-foreground">28 Sep 2026</div>
+                  <div className="text-[10px] text-muted-foreground">—</div>
                 </div>
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2 space-y-1">
                   <div className="h-7 w-7 mx-auto rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">
                     ✓
                   </div>
                   <div className="font-semibold text-xs text-foreground">Verify</div>
-                  <div className="text-[10px] text-muted-foreground">28 Sep 2026</div>
+                  <div className="text-[10px] text-muted-foreground">—</div>
                 </div>
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2 space-y-1">
                   <div className="h-7 w-7 mx-auto rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">
                     ✓
                   </div>
                   <div className="font-semibold text-xs text-foreground">Create Acc</div>
-                  <div className="text-[10px] text-muted-foreground">28 Sep 2026</div>
+                  <div className="text-[10px] text-muted-foreground">—</div>
                 </div>
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-2 space-y-1">
                   <div className="h-7 w-7 mx-auto rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">
                     ✓
                   </div>
                   <div className="font-semibold text-xs text-foreground">Assign Roles</div>
-                  <div className="text-[10px] text-muted-foreground">29 Sep 2026</div>
+                  <div className="text-[10px] text-muted-foreground">—</div>
                 </div>
                 <div className="rounded-xl border border-emerald-500 bg-emerald-500/10 p-2 space-y-1 ring-2 ring-emerald-500/20">
                   <div className="h-7 w-7 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold animate-pulse">
@@ -458,11 +444,11 @@ function IdentityManagementPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Account Expiry</span>
-                <span className="text-foreground">31 Dec 2026</span>
+                <span className="text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Last Login</span>
-                <span className="text-foreground">28 Sep 2026 08:12</span>
+                <span className="text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Failed Logins (30d)</span>
@@ -505,7 +491,7 @@ function IdentityManagementPage() {
                 </ResponsiveContainer>
               </div>
               <div className="absolute top-[65px] text-center">
-                <span className="font-display text-lg font-bold text-foreground">542</span>
+                <span className="font-display text-lg font-bold text-foreground">—</span>
                 <p className="text-[10px] text-muted-foreground font-semibold">Total Identities</p>
               </div>
             </div>
@@ -573,7 +559,7 @@ function IdentityManagementPage() {
             <div className="flex items-center justify-center py-2">
               <div className="relative flex items-center justify-center h-28 w-28 rounded-full border-8 border-emerald-500/20 border-t-emerald-500">
                 <div className="text-center">
-                  <span className="font-display text-xl font-bold text-foreground">98.2%</span>
+                  <span className="font-display text-xl font-bold text-foreground">—</span>
                   <p className="text-[9px] font-semibold text-emerald-600">MFA Enabled</p>
                 </div>
               </div>
@@ -582,23 +568,23 @@ function IdentityManagementPage() {
             <div className="space-y-1 text-xs pt-2 border-t border-border">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">MFA Enabled</span>
-                <span className="font-bold text-emerald-600">98.2%</span>
+                <span className="font-bold text-emerald-600">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Password Only</span>
-                <span className="font-medium text-foreground">1.2%</span>
+                <span className="font-medium text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">SSO Provider</span>
-                <span className="font-medium text-foreground">0.4%</span>
+                <span className="font-medium text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Certificate / Hardware</span>
-                <span className="font-medium text-foreground">0.1%</span>
+                <span className="font-medium text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Others</span>
-                <span className="font-medium text-foreground">0.1%</span>
+                <span className="font-medium text-foreground">—</span>
               </div>
             </div>
           </div>

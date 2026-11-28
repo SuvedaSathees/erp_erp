@@ -536,7 +536,7 @@ function AnnouncementsManagementPage() {
                       <Check className="h-4 w-4" />
                     </div>
                     <div className="font-bold text-slate-900 text-[11px] mt-1">Draft</div>
-                    <div className="text-[10px] text-slate-400">19-Sep-2026</div>
+                    <div className="text-[10px] text-slate-400">—</div>
                   </div>
                   <div className="h-0.5 flex-1 bg-emerald-500 mx-2 -mt-5" />
 
@@ -693,11 +693,11 @@ function AnnouncementsManagementPage() {
                   </div>
                   <div>
                     <label className="text-slate-500 block mb-1 text-[11px]">Publish Date *</label>
-                    <input type="date" defaultValue="2026-09-20" className="w-full rounded-lg border border-slate-300 p-1.5 text-xs" />
+                    <input type="date" className="w-full rounded-lg border border-slate-300 p-1.5 text-xs" />
                   </div>
                   <div>
                     <label className="text-slate-500 block mb-1 text-[11px]">Publish Time *</label>
-                    <input type="time" defaultValue="09:00" className="w-full rounded-lg border border-slate-300 p-1.5 text-xs" />
+                    <input type="time" className="w-full rounded-lg border border-slate-300 p-1.5 text-xs" />
                   </div>
                 </div>
 
@@ -762,7 +762,7 @@ function AnnouncementsManagementPage() {
                         High Priority
                       </span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">20-Sep-2026</div>
+                    <div className="text-[10px] text-slate-400 mt-0.5">—</div>
                     <p className="text-[11px] text-slate-600 mt-1 line-clamp-2">
                       We are pleased to announce the implementation of a revised Quality Inspection Procedure effective 20th September 2026...
                     </p>

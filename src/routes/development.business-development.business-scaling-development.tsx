@@ -62,6 +62,7 @@ import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 import { openAssistant } from "@/lib/assistant";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/business-scaling-development",
 )({
@@ -164,7 +165,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -645,15 +646,15 @@ function BusinessScalingDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-9">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Expansion Score" score={formData.expansionReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Operational Score" score={formData.operationalReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Financial Score" score={formData.financialReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Organization Score" score={formData.organizationalReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Technology Score" score={formData.technologyReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Governance Score" score={formData.governanceScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="AI Scaling Score" score={formData.aiScalingScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Expansion Score" score={formData.expansionReadinessScore} size="normal" />
+          <ScoreGauge label="Operational Score" score={formData.operationalReadinessScore} size="normal" />
+          <ScoreGauge label="Financial Score" score={formData.financialReadinessScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialReadinessScore} size="normal" />
+          <ScoreGauge label="Organization Score" score={formData.organizationalReadinessScore} size="normal" />
+          <ScoreGauge label="Technology Score" score={formData.technologyReadinessScore} size="normal" />
+          <ScoreGauge label="Governance Score" score={formData.governanceScore} size="normal" />
+          <ScoreGauge label="AI Scaling Score" score={formData.aiScalingScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1034,7 +1035,7 @@ function BusinessScalingDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Marketing Budget <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 25.00 Cr</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="sm:col-span-2">
@@ -1462,11 +1463,11 @@ function BusinessScalingDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Target Revenue</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 500.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Capital Requirement</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 120.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1489,7 +1490,7 @@ function BusinessScalingDevelopmentPageForm() {
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">3. Financial Projections & Technology Foundation</h4>
-                <p className="text-muted-foreground"><strong>Revenue Growth:</strong> ₹ 165 Cr → ₹ 500 Cr (2.3X) | <strong>EBITDA:</strong> 22.5% | <strong>ROI:</strong> 26.8%</p>
+                <p className="text-muted-foreground"><strong>Revenue Growth:</strong> ₹ 165 Cr → ₹ 500 Cr (2.3X) | <strong>EBITDA:</strong> 22.5% | <strong>ROI:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Tech Stack:</strong> Hybrid cloud, AI integration, and Intelligent digital transformation.</p>
               </div>
             </div>

@@ -228,8 +228,8 @@ function VendorEvaluationPage() {
     issue: "",
     category: "Quality" as const,
     severity: "Major" as const,
-    owner: "Vendor QA Lead",
-    targetDate: "15 Oct 2026",
+    owner: "",
+    targetDate: "",
   });
 
   const handleCreateCapTicket = (e: React.FormEvent) => {
@@ -523,75 +523,17 @@ function VendorEvaluationPage() {
                   </thead>
                   <tbody className="divide-y divide-border/60 text-foreground">
                     <tr>
-                      <td className="p-2.5 font-semibold">Quality Performance</td>
-                      <td className="p-2.5 text-center font-mono">20%</td>
-                      <td className="p-2.5 text-right font-bold text-emerald-600">92</td>
-                      <td className="p-2.5 text-right font-black">18.40</td>
-                      <td className="p-2.5 text-center font-bold text-emerald-600">Excellent</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Price Competitiveness</td>
-                      <td className="p-2.5 text-center font-mono">15%</td>
-                      <td className="p-2.5 text-right font-bold text-amber-600">85</td>
-                      <td className="p-2.5 text-right font-black">12.75</td>
-                      <td className="p-2.5 text-center font-bold text-blue-600">Good</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Delivery Performance</td>
-                      <td className="p-2.5 text-center font-mono">15%</td>
-                      <td className="p-2.5 text-right font-bold text-blue-600">88</td>
-                      <td className="p-2.5 text-right font-black">13.20</td>
-                      <td className="p-2.5 text-center font-bold text-blue-600">Good</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Technical Capability</td>
-                      <td className="p-2.5 text-center font-mono">10%</td>
-                      <td className="p-2.5 text-right font-bold text-emerald-600">90</td>
-                      <td className="p-2.5 text-right font-black">9.00</td>
-                      <td className="p-2.5 text-center font-bold text-emerald-600">Excellent</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Service & Support</td>
-                      <td className="p-2.5 text-center font-mono">10%</td>
-                      <td className="p-2.5 text-right font-bold">86</td>
-                      <td className="p-2.5 text-right font-black">8.60</td>
-                      <td className="p-2.5 text-center font-bold text-blue-600">Good</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Financial Strength</td>
-                      <td className="p-2.5 text-center font-mono">10%</td>
-                      <td className="p-2.5 text-right font-bold">82</td>
-                      <td className="p-2.5 text-right font-black">8.20</td>
-                      <td className="p-2.5 text-center font-bold text-blue-600">Good</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Compliance</td>
-                      <td className="p-2.5 text-center font-mono">10%</td>
-                      <td className="p-2.5 text-right font-bold text-emerald-600">95</td>
-                      <td className="p-2.5 text-right font-black">9.50</td>
-                      <td className="p-2.5 text-center font-bold text-emerald-600">Excellent</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Risk Assessment</td>
-                      <td className="p-2.5 text-center font-mono">5%</td>
-                      <td className="p-2.5 text-right font-bold">80</td>
-                      <td className="p-2.5 text-right font-black">4.00</td>
-                      <td className="p-2.5 text-center font-bold text-amber-600">Low Risk</td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-semibold">Innovation Capability</td>
-                      <td className="p-2.5 text-center font-mono">5%</td>
-                      <td className="p-2.5 text-right font-bold">88</td>
-                      <td className="p-2.5 text-right font-black">4.40</td>
-                      <td className="p-2.5 text-center font-bold text-blue-600">Good</td>
+                      <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                   <tfoot className="bg-muted/40 font-black border-t-2 border-border text-xs">
                     <tr>
                       <td className="p-3 text-primary font-black">TOTAL OVERALL SCORE</td>
-                      <td className="p-3 text-center font-mono">100%</td>
+                      <td className="p-3 text-center font-mono">—</td>
                       <td></td>
-                      <td className="p-3 text-right text-emerald-700 dark:text-emerald-300 font-mono font-black text-sm">88.05%</td>
+                      <td className="p-3 text-right text-emerald-700 dark:text-emerald-300 font-mono font-black text-sm">—</td>
                       <td className="p-3 text-center font-bold text-emerald-700 dark:text-emerald-300">PREFERRED VENDOR</td>
                     </tr>
                   </tfoot>
@@ -613,17 +555,17 @@ function VendorEvaluationPage() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">Lot Acceptance Rate</span>
-                    <div className="text-xl font-bold text-emerald-600">99.1%</div>
+                    <div className="text-xl font-bold text-emerald-600">—</div>
                     <span className="text-[10px] text-muted-foreground">Target: &gt; 98.0%</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">Rejection / RMA Rate</span>
-                    <div className="text-xl font-bold text-emerald-600">0.9%</div>
+                    <div className="text-xl font-bold text-emerald-600">—</div>
                     <span className="text-[10px] text-muted-foreground">0 Critical Defects</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">Quality Score</span>
-                    <div className="text-xl font-bold text-primary">92%</div>
+                    <div className="text-xl font-bold text-primary">—</div>
                     <span className="text-[10px] text-emerald-600 font-bold">Grade: Excellent</span>
                   </div>
                 </div>
@@ -647,7 +589,7 @@ function VendorEvaluationPage() {
                   </div>
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">Technical Score</span>
-                    <div className="text-xl font-bold text-emerald-600">90%</div>
+                    <div className="text-xl font-bold text-emerald-600">—</div>
                     <span className="text-[10px] text-emerald-600 font-bold">Grade: Excellent</span>
                   </div>
                 </div>
@@ -668,17 +610,16 @@ function VendorEvaluationPage() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">Market Variance</span>
-                    <div className="text-xl font-bold text-emerald-600">- 4.2%</div>
                     <span className="text-[10px] text-muted-foreground">Below industry avg</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">Rebates Realized</span>
-                    <div className="text-lg font-bold font-mono text-primary">₹ 3,45,000</div>
+                    <div className="text-lg font-bold font-mono text-primary">—</div>
                     <span className="text-[10px] text-muted-foreground">Volume discounts YTD</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">Commercial Score</span>
-                    <div className="text-xl font-bold text-blue-600">85%</div>
+                    <div className="text-xl font-bold text-blue-600">—</div>
                     <span className="text-[10px] text-muted-foreground">Good pricing</span>
                   </div>
                 </div>
@@ -692,17 +633,17 @@ function VendorEvaluationPage() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">On-Time Delivery</span>
-                    <div className="text-xl font-bold text-emerald-600">88.0%</div>
+                    <div className="text-xl font-bold text-emerald-600">—</div>
                     <span className="text-[10px] text-muted-foreground">Avg lead: 14 days</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">In-Full Delivery</span>
-                    <div className="text-xl font-bold text-emerald-600">96.5%</div>
+                    <div className="text-xl font-bold text-emerald-600">—</div>
                     <span className="text-[10px] text-muted-foreground">Prompt reconciliation</span>
                   </div>
                   <div className="p-3 rounded-lg border border-border bg-muted/20 space-y-1">
                     <span className="text-muted-foreground">Delivery Score</span>
-                    <div className="text-xl font-bold text-blue-600">88%</div>
+                    <div className="text-xl font-bold text-blue-600">—</div>
                     <span className="text-[10px] text-blue-600 font-bold">Grade: Good</span>
                   </div>
                 </div>
@@ -824,7 +765,7 @@ function VendorEvaluationPage() {
                   </div>
                   <div className="flex justify-between">
                     <span>Calculated Score:</span>
-                    <strong className="text-emerald-700 dark:text-emerald-300 font-mono font-black text-sm">88.05%</strong>
+                    <strong className="text-emerald-700 dark:text-emerald-300 font-mono font-black text-sm">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Assigned Tier:</span>
@@ -870,7 +811,7 @@ function VendorEvaluationPage() {
                   <div className="text-xs font-semibold text-slate-500">OFFICIAL VENDOR EVALUATION & PERFORMANCE CERTIFICATE</div>
                 </div>
                 <div className="text-right font-mono text-xs">
-                  <div className="text-base font-black text-slate-900">VE-2026-000184</div>
+                  <div className="text-base font-black text-slate-900">—</div>
                   <div className="text-slate-500">Audit Date: 26 Aug 2026</div>
                 </div>
               </div>

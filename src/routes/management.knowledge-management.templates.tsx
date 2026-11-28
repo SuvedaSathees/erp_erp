@@ -553,7 +553,7 @@ function TemplatesPage() {
                         <div className="text-[8px] text-slate-500">Quality Management System</div>
                       </div>
                       <div className="text-right text-[8px] text-slate-500">
-                        <div>TPL-QA-017</div>
+                        <div>—</div>
                         <div>Version: v2.1</div>
                         <div>Effective: 01-Sep-2026</div>
                       </div>
@@ -782,15 +782,15 @@ function TemplatesPage() {
 
                   <div className="grid grid-cols-3 gap-2 text-center pt-2">
                     <div className="p-2 rounded-lg bg-muted/40 border border-border">
-                      <div className="text-lg font-bold text-foreground">98</div>
+                      <div className="text-lg font-bold text-foreground">—</div>
                       <div className="text-[9px] text-muted-foreground font-semibold">Distributed</div>
                     </div>
                     <div className="p-2 rounded-lg bg-muted/40 border border-border">
-                      <div className="text-lg font-bold text-emerald-600">92</div>
+                      <div className="text-lg font-bold text-emerald-600">—</div>
                       <div className="text-[9px] text-muted-foreground font-semibold">Ack (94%)</div>
                     </div>
                     <div className="p-2 rounded-lg bg-muted/40 border border-border">
-                      <div className="text-lg font-bold text-purple-600">642</div>
+                      <div className="text-lg font-bold text-purple-600">—</div>
                       <div className="text-[9px] text-muted-foreground font-semibold">Total Usage</div>
                     </div>
                   </div>

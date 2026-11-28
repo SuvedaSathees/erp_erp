@@ -206,7 +206,7 @@ export function AiModelDevelopmentNewPage({
   const [isRetraining, setIsRetraining] = useState(false);
   const [retrainEpoch, setRetrainEpoch] = useState(0);
   const [retrainEpochsTarget, setRetrainEpochsTarget] = useState(200);
-  const [retrainLearningRate, setRetrainLearningRate] = useState("0.05");
+  const [retrainLearningRate, setRetrainLearningRate] = useState("");
   const [retrainLogs, setRetrainLogs] = useState<string[]>([]);
 
   // Inference Simulator State
@@ -279,12 +279,12 @@ export function AiModelDevelopmentNewPage({
   const [newFeatureScore, setNewFeatureScore] = useState(15);
   const [newFeatureType, setNewFeatureType] = useState<"Numeric" | "Categorical" | "Binary">("Numeric");
 
-  const [newReviewerRole, setNewReviewerRole] = useState("AI Ethics Officer");
+  const [newReviewerRole, setNewReviewerRole] = useState("");
   const [newReviewerPerson, setNewReviewerPerson] = useState("");
 
   const [uploadFileName, setUploadFileName] = useState("");
   const [uploadCategory, setUploadCategory] = useState("model_card");
-  const [uploadFileSize, setUploadFileSize] = useState("2.1 MB");
+  const [uploadFileSize, setUploadFileSize] = useState("");
 
   // Confusion matrix display mode
   const [confusionMode, setConfusionMode] = useState<"counts" | "percent">("counts");

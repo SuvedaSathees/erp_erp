@@ -62,67 +62,11 @@ export const Route = createFileRoute(
   component: ChannelPartnersComponent,
 });
 
-const partnerTrend = [
-  { quarter: "Q1 FY26", actual: 0.92, target: 1.0 },
-  { quarter: "Q2 FY26", actual: 1.14, target: 1.1 },
-  { quarter: "Q3 FY26", actual: 1.05, target: 1.15 },
-  { quarter: "Q4 FY26 (P)", actual: 1.28, target: 1.25 },
-];
+const partnerTrend = [] as Array<{ quarter: string; actual: number; target: number }>;
 
-const partnerNetworkDonut = [
-  { name: "Active Gold/Silver", value: 28, share: "58%", color: "#0A3C75" },
-  { name: "Onboarding Stage", value: 6, share: "13%", color: "#22C55E" },
-  { name: "Under Review", value: 5, share: "10%", color: "#0284C7" },
-  { name: "Compliance Hold", value: 4, share: "8%", color: "#F59E0B" },
-  { name: "Prospective", value: 5, share: "11%", color: "#3B82F6" },
-];
+const partnerNetworkDonut = [] as Array<{ name: string; value: number; share: string; color: string }>;
 
-const initialPartnerProducts = [
-  {
-    id: 1,
-    code: "EV-W-7KW",
-    line: "W-EVSE 7kW AC Smart Charger",
-    discount: "18.0%",
-    margin: "30.0%",
-    quota: 180,
-    billed: 142,
-    ach: "78.9%",
-    status: "Optimal",
-  },
-  {
-    id: 2,
-    code: "EV-W-11KW",
-    line: "W-EVSE 11kW AC Dual Port",
-    discount: "20.0%",
-    margin: "30.8%",
-    quota: 80,
-    billed: 68,
-    ach: "85.0%",
-    status: "Optimal",
-  },
-  {
-    id: 3,
-    code: "DC-FAST-30KW",
-    line: "30kW Commercial DC Fast Charger",
-    discount: "15.0%",
-    margin: "32.5%",
-    quota: 35,
-    billed: 22,
-    ach: "62.8%",
-    status: "Healthy",
-  },
-  {
-    id: 4,
-    code: "SRV-AMC-01",
-    line: "Annual Maintenance & Field SLA",
-    discount: "22.0%",
-    margin: "45.0%",
-    quota: 150,
-    billed: 110,
-    ach: "73.3%",
-    status: "Optimal",
-  },
-];
+const initialPartnerProducts = [] as Array<{ id: number; code: string; line: string; discount: string; margin: string; quota: number; billed: number; ach: string; status: string }>;
 
 const initialStepperStages = [
   { id: 1, title: "Prospect", status: "completed" },
@@ -145,11 +89,11 @@ function ChannelPartnersComponent() {
   const [isAddProductOpen, setIsAddProductOpen] = useState(false);
   const [isStockModalOpen, setIsStockModalOpen] = useState(false);
   const [newProd, setNewProd] = useState({
-    code: "EV-DC-60KW",
-    line: "Commercial Ultra-Fast 60kW DC Dual Gun",
-    discount: "14.0%",
-    margin: "28.0%",
-    quota: 25,
+    code: "",
+    line: "",
+    discount: "",
+    margin: "",
+    quota: 0,
     billed: 0,
   });
 
@@ -221,7 +165,7 @@ function ChannelPartnersComponent() {
                     {partnerStatus}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
-                    PART-2026-001
+                    —
                   </span>
                   <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                     {version}
@@ -316,7 +260,7 @@ function ChannelPartnersComponent() {
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Partner Code</span>
-                    <span className="font-bold text-slate-800 font-mono">PART-2026-001</span>
+                    <span className="font-bold text-slate-800 font-mono">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Partner Model</span>
@@ -325,7 +269,7 @@ function ChannelPartnersComponent() {
                   <div>
                     <span className="text-slate-400 block text-[11px]">Agreement Reference</span>
                     <span className="font-bold text-[#0A3C75] hover:underline cursor-pointer">
-                      CON-2026-001
+                      —
                     </span>
                   </div>
 
@@ -335,11 +279,11 @@ function ChannelPartnersComponent() {
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Credit Limit Approved</span>
-                    <span className="font-bold text-slate-800 tabular-nums">₹75.00 Lakhs</span>
+                    <span className="font-bold text-slate-800 tabular-nums">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Credit Utilization</span>
-                    <span className="font-bold text-emerald-600 tabular-nums">₹32.40 L (43.2%)</span>
+                    <span className="font-bold text-emerald-600 tabular-nums">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Payment Terms</span>
@@ -523,11 +467,11 @@ function ChannelPartnersComponent() {
                 <div className="space-y-2.5 text-xs">
                   <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                     <span className="text-slate-600">YTD Revenue Achieved</span>
-                    <span className="text-sm font-bold text-[#0A3C75] tabular-nums">₹3.80 Cr / ₹4.50 Cr</span>
+                    <span className="text-sm font-bold text-[#0A3C75] tabular-nums">—</span>
                   </div>
                   <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                     <span className="text-slate-600">Total Chargers Installed</span>
-                    <span className="text-sm font-bold text-slate-900 tabular-nums">232 Units</span>
+                    <span className="text-sm font-bold text-slate-900 tabular-nums">—</span>
                   </div>
                   <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                     <span className="text-slate-600">Sub-dealer Network</span>
@@ -535,7 +479,7 @@ function ChannelPartnersComponent() {
                   </div>
                   <div className="flex justify-between items-center p-2 rounded-lg bg-emerald-50/60 border border-emerald-200">
                     <span className="text-emerald-800 font-medium">Customer CSAT Rating</span>
-                    <span className="text-sm font-black text-emerald-700 tabular-nums">4.8 / 5.0</span>
+                    <span className="text-sm font-black text-emerald-700 tabular-nums">—</span>
                   </div>
                 </div>
               </div>
@@ -546,7 +490,7 @@ function ChannelPartnersComponent() {
                   <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                     Magnertia Channel Network
                   </h4>
-                  <span className="text-xs font-bold text-slate-800">48 Partners</span>
+                  <span className="text-xs font-bold text-slate-800">—</span>
                 </div>
 
                 <div className="h-[180px] w-full relative">
@@ -576,7 +520,7 @@ function ChannelPartnersComponent() {
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-base font-black text-slate-900">48</span>
+                    <span className="text-base font-black text-slate-900">—</span>
                     <span className="text-[10px] text-slate-400 uppercase font-semibold">Total Partners</span>
                   </div>
                 </div>

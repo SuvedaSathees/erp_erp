@@ -190,7 +190,7 @@ export function TestingValidationNewPage({
   // Review & Approval State
   const [reviewDecision, setReviewDecision] = useState<TestingApprovalDecision>("Approved with Conditions");
   const [reviewCommentInput, setReviewCommentInput] = useState(
-    "Minor improvements suggested in thermal management. All safety and functional tests passed."
+    ""
   );
 
   // Modals & Interactive Overlays
@@ -1323,11 +1323,11 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-center">
                     <span className="text-muted-foreground block text-[10px]">Test Automation Coverage</span>
-                    <span className="text-base font-bold text-foreground font-mono">94.2%</span>
+                    <span className="text-base font-bold text-foreground font-mono">—</span>
                   </div>
                   <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-center">
                     <span className="text-muted-foreground block text-[10px]">Mean Cycle Time</span>
-                    <span className="text-base font-bold text-foreground font-mono">4.2 min</span>
+                    <span className="text-base font-bold text-foreground font-mono">—</span>
                   </div>
                   <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-center">
                     <span className="text-muted-foreground block text-[10px]">Defect Resolution Rate</span>
@@ -1335,7 +1335,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                   </div>
                   <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-center">
                     <span className="text-muted-foreground block text-[10px]">Lab Bench Utilization</span>
-                    <span className="text-base font-bold text-blue-600 dark:text-blue-400 font-mono">88.5%</span>
+                    <span className="text-base font-bold text-blue-600 dark:text-blue-400 font-mono">—</span>
                   </div>
                 </div>
               </CardContent>

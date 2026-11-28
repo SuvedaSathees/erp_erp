@@ -365,7 +365,7 @@ function PreventiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">682</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All PM Plans</span>
             </div>
           </div>
@@ -379,9 +379,9 @@ function PreventiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">18</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                2.64% of Total
+                —
               </span>
             </div>
           </div>
@@ -395,9 +395,9 @@ function PreventiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-amber-600">42</span>
+              <span className="text-2xl font-bold font-mono text-amber-600">—</span>
               <span className="block text-[10px] text-amber-700 dark:text-amber-400 font-medium">
-                6.16% of Total
+                —
               </span>
             </div>
           </div>
@@ -411,9 +411,9 @@ function PreventiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">32</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
-                4.69% of Total
+                —
               </span>
             </div>
           </div>
@@ -427,9 +427,9 @@ function PreventiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">24</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
-                3.52% of Total
+                —
               </span>
             </div>
           </div>
@@ -443,7 +443,7 @@ function PreventiveMaintenanceFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">94%</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
                 This Month
               </span>
@@ -471,7 +471,7 @@ function PreventiveMaintenanceFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#ef4444" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="214.2" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">682</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Total</span>
                   </div>
                 </div>
@@ -479,26 +479,26 @@ function PreventiveMaintenanceFormPage() {
                 <div className="flex-1 space-y-1 text-[10px]">
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Done</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">612</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Sched.</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">420</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> In Prog</span>
-                    <span className="font-mono font-semibold text-amber-600">86</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> Overdue</span>
-                    <span className="font-mono font-semibold text-rose-600">32</span>
+                    <span className="font-mono font-semibold text-rose-600">—</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Compliance Rate: <strong className="text-emerald-600 font-mono">89.7%</strong></span>
-                <span>Overdue: <strong className="text-rose-600 font-mono">4.7%</strong></span>
+                <span>Compliance Rate: <strong className="text-emerald-600 font-mono">—</strong></span>
+                <span>Overdue: <strong className="text-rose-600 font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -517,15 +517,8 @@ function PreventiveMaintenanceFormPage() {
                   <line x1="15" y1="50" x2="225" y2="50" stroke="currentColor" strokeOpacity="0.08" strokeDasharray="3 3" />
                   <line x1="15" y1="80" x2="225" y2="80" stroke="currentColor" strokeOpacity="0.08" />
 
-                  <polyline points="25,48 65,42 105,37 145,32 185,28 220,24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
-                  {[
-                    { x: 25, y: 48, val: "89%" },
-                    { x: 65, y: 42, val: "90%" },
-                    { x: 105, y: 37, val: "91%" },
-                    { x: 145, y: 32, val: "92%" },
-                    { x: 185, y: 28, val: "93%" },
-                    { x: 220, y: 24, val: "94%" },
-                  ].map((pt, i) => (
+                  <polyline points="" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="2.5" fill="#ffffff" stroke="#10b981" strokeWidth="1.5" />
                       <text x={pt.x} y={pt.y - 5} fontSize="7" fontWeight="bold" textAnchor="middle" fill="#059669">{pt.val}</text>
@@ -561,7 +554,7 @@ function PreventiveMaintenanceFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="173.6" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">682</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Plans</span>
                   </div>
                 </div>
@@ -569,26 +562,26 @@ function PreventiveMaintenanceFormPage() {
                 <div className="flex-1 space-y-1 text-[10px]">
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Time (Calendar)</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">420</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Run-Hours Meter</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">176</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Stroke Cycles</span>
-                    <span className="font-mono font-semibold text-amber-600">58</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Statutory Audit</span>
-                    <span className="font-mono font-semibold text-primary">28</span>
+                    <span className="font-mono font-semibold text-primary">—</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Calendar PM: <strong className="text-blue-600 font-mono">61.6%</strong></span>
-                <span>Meter/Cycle PM: <strong className="text-emerald-600 font-mono">34.3%</strong></span>
+                <span>Calendar PM: <strong className="text-blue-600 font-mono">—</strong></span>
+                <span>Meter/Cycle PM: <strong className="text-emerald-600 font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -611,19 +604,19 @@ function PreventiveMaintenanceFormPage() {
               <div className="space-y-1 text-[10.5px]">
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/40">
                   <span className="text-muted-foreground">Due Today</span>
-                  <span className="font-mono font-bold text-rose-600">18</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/40">
                   <span className="text-muted-foreground">Due This Week</span>
-                  <span className="font-mono font-bold text-amber-600">42</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-amber-50/40 dark:bg-amber-950/10 border border-amber-200/30">
                   <span className="text-muted-foreground">Due This Month</span>
-                  <span className="font-mono font-bold text-amber-700">126</span>
+                  <span className="font-mono font-bold text-amber-700">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/40">
                   <span className="text-muted-foreground">Due Next Month</span>
-                  <span className="font-mono font-bold text-blue-600">148</span>
+                  <span className="font-mono font-bold text-blue-600">—</span>
                 </div>
               </div>
 
@@ -1006,13 +999,7 @@ function PreventiveMaintenanceFormPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-2 text-[10.5px]">
-              {[
-                { name: "Critical Assets", pct: 97, color: "bg-emerald-500" },
-                { name: "Production Assets", pct: 94, color: "bg-teal-500" },
-                { name: "Utilities", pct: 91, color: "bg-amber-500" },
-                { name: "Facilities", pct: 93, color: "bg-blue-600" },
-                { name: "Overall", pct: 94, color: "bg-primary" },
-              ].map((item) => (
+              {([] as Array<{ name: string; pct: number; color: string }>).map((item) => (
                 <div key={item.name} className="space-y-0.5">
                   <div className="flex justify-between items-center text-[10px]">
                     <span className="text-slate-700 dark:text-slate-300">{item.name}</span>
@@ -1039,14 +1026,7 @@ function PreventiveMaintenanceFormPage() {
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between">
               <div className="h-36 flex items-end justify-between gap-2 px-1 pt-2 pb-1 border-b border-border/40">
-                {[
-                  { month: "Apr 26", pm: "500", bd: "25", h: 60 },
-                  { month: "May 26", pm: "550", bd: "20", h: 68 },
-                  { month: "Jun 26", pm: "600", bd: "18", h: 75 },
-                  { month: "Jul 26", pm: "700", bd: "15", h: 88 },
-                  { month: "Aug 26", pm: "650", bd: "14", h: 82 },
-                  { month: "Sep 26", pm: "720", bd: "12", h: 90 },
-                ].map((item) => (
+                {([] as Array<{ month: string; pm: string; bd: string; h: number }>).map((item) => (
                   <div key={item.month} className="flex-1 flex flex-col items-center gap-1">
                     <span className="text-[8px] font-mono font-bold text-emerald-600">{item.pm}</span>
                     <div className="w-full bg-emerald-500/80 rounded-t-xs" style={{ height: `${item.h}px` }} />
@@ -1078,7 +1058,7 @@ function PreventiveMaintenanceFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="225.6" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">₹ 38.50 L</span>
+                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">Total Cost</span>
                 </div>
               </div>
@@ -1086,19 +1066,19 @@ function PreventiveMaintenanceFormPage() {
               <div className="space-y-1 text-[10px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Labour Cost</span>
-                  <span className="font-mono font-semibold">₹ 14.20 L (36.9%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Spare Parts</span>
-                  <span className="font-mono font-semibold">₹ 15.80 L (41.0%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> External Service</span>
-                  <span className="font-mono font-semibold">₹ 5.30 L (13.8%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Others</span>
-                  <span className="font-mono font-semibold">₹ 3.20 L (8.3%)</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1183,18 +1163,18 @@ function PreventiveMaintenanceFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Asset / Equipment *</Label>
-                  <Input defaultValue="CNC VMC-850" required className="h-8 text-xs" />
+                  <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">PM Plan ID</Label>
-                  <Input defaultValue="PM-2026-00690" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Activity Name</Label>
-                  <Input defaultValue="Spindle Preventive Service" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Category</Label>
@@ -1241,7 +1221,7 @@ function PreventiveMaintenanceFormPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Frequency Value</Label>
-                  <Input defaultValue="30" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Unit</Label>
@@ -1252,11 +1232,11 @@ function PreventiveMaintenanceFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Assigned Team</Label>
-                  <Input defaultValue="Mechanical Team" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Checklist Template</Label>
-                  <Input defaultValue="CNC-30D-PM" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1351,7 +1331,7 @@ function PreventiveMaintenanceFormPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Planned Downtime:</span>
-                  <span className="font-mono font-bold text-amber-600">5.0 Hours</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
               </div>
 

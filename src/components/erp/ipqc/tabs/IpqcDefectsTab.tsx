@@ -28,10 +28,10 @@ interface IpqcDefectsTabProps {
 export const IpqcDefectsTab: React.FC<IpqcDefectsTabProps> = ({ defects, onAddDefect }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newDefect, setNewDefect] = useState({
-    defectCode: "D-003",
+    defectCode: "",
     description: "",
-    operation: "OP-30",
-    characteristic: "Torque",
+    operation: "",
+    characteristic: "",
     quantity: 1,
     severity: "Major" as "Critical" | "Major" | "Minor",
     category: "Process" as "Dimensional" | "Visual" | "Functional" | "Process",
@@ -39,7 +39,7 @@ export const IpqcDefectsTab: React.FC<IpqcDefectsTabProps> = ({ defects, onAddDe
     detectionMethod: "Gauge",
     ncrRequired: true,
     reworkRequired: false,
-    actionTaken: "Quarantined and reported to supervisor",
+    actionTaken: "",
   });
 
   const handleCreate = () => {

@@ -142,9 +142,9 @@ function WbsFormPage() {
   // Modals
   const [isAddActivityOpen, setIsAddActivityOpen] = useState(false);
   const [newActivityName, setNewActivityName] = useState("");
-  const [newActivityDuration, setNewActivityDuration] = useState("2d");
-  const [newActivityStart, setNewActivityStart] = useState("16 Sep 2026");
-  const [newActivityFinish, setNewActivityFinish] = useState("18 Sep 2026");
+  const [newActivityDuration, setNewActivityDuration] = useState("");
+  const [newActivityStart, setNewActivityStart] = useState("");
+  const [newActivityFinish, setNewActivityFinish] = useState("");
 
   const [isAddDeliverableOpen, setIsAddDeliverableOpen] = useState(false);
   const [newDeliverableName, setNewDeliverableName] = useState("");
@@ -154,7 +154,7 @@ function WbsFormPage() {
   const [createWbsName, setCreateWbsName] = useState("");
   const [createWbsType, setCreateWbsType] = useState<WbsElement["type"]>("Work Package");
   const [createWbsOwner, setCreateWbsOwner] = useState("");
-  const [createWbsBudget, setCreateWbsBudget] = useState("₹ 3.50 L");
+  const [createWbsBudget, setCreateWbsBudget] = useState("");
 
   const [isEditWbsOpen, setIsEditWbsOpen] = useState(false);
   const [editWbsData, setEditWbsData] = useState<WbsElement | null>(null);
@@ -555,7 +555,7 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -973,7 +973,7 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                       </div>
                       <div className="p-2 rounded-lg border space-y-1">
                         <span className="text-[10px] font-bold uppercase text-muted-foreground block">ERP Work Order</span>
-                        <p className="font-mono font-bold text-slate-900 dark:text-white">WO-2026-ENG-089</p>
+                        <p className="font-mono font-bold text-slate-900 dark:text-white">—</p>
                       </div>
                     </div>
                   )}
@@ -1292,7 +1292,7 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                     <circle cx="50" cy="50" r="38" stroke="#f59e0b" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="160" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">54.8%</span>
+                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase">Overall</span>
                   </div>
                 </div>
@@ -1302,21 +1302,21 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                     className="flex justify-between items-center cursor-pointer hover:bg-muted/30 p-1 rounded transition-colors"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-emerald-500" /> Completed</span>
-                    <span className="font-mono text-muted-foreground">12 (28.6%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div
                     onClick={() => { setFilterStatus("In Progress"); toast.info("Filtered by In Progress WBS"); }}
                     className="flex justify-between items-center cursor-pointer hover:bg-muted/30 p-1 rounded transition-colors"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-blue-500" /> In Progress</span>
-                    <span className="font-mono text-muted-foreground">18 (42.9%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div
                     onClick={() => { setFilterStatus("Planned"); toast.info("Filtered by Planned WBS"); }}
                     className="flex justify-between items-center cursor-pointer hover:bg-muted/30 p-1 rounded transition-colors"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-amber-500" /> Planned</span>
-                    <span className="font-mono text-muted-foreground">8 (19.0%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div
                     onClick={() => { setFilterStatus("All"); toast.info("Showing all WBS elements"); }}
@@ -1344,7 +1344,7 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                     <circle cx="50" cy="50" r="38" stroke="#06b6d4" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="140" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">42</span>
+                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase">Total</span>
                   </div>
                 </div>
@@ -1354,21 +1354,21 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                     className="flex justify-between items-center cursor-pointer hover:bg-muted/30 p-0.5 rounded"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-blue-500" /> Phase</span>
-                    <span className="font-mono text-muted-foreground">7 (16.7%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div
                     onClick={() => { setFilterType("Deliverable"); toast.info("Filtered by Deliverable"); }}
                     className="flex justify-between items-center cursor-pointer hover:bg-muted/30 p-0.5 rounded"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-emerald-500" /> Deliverable</span>
-                    <span className="font-mono text-muted-foreground">9 (21.4%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div
                     onClick={() => { setFilterType("Work Package"); toast.info("Filtered by Work Package"); }}
                     className="flex justify-between items-center cursor-pointer hover:bg-muted/30 p-0.5 rounded"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-primary" /> Work Package</span>
-                    <span className="font-mono text-muted-foreground">18 (42.9%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div
                     onClick={() => { setFilterType("All"); toast.info("Showing all types"); }}
@@ -1396,26 +1396,26 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                     <circle cx="50" cy="50" r="38" stroke="#f43f5e" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="180" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">₹ 1.67 Cr</span>
+                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase">Total Budget</span>
                   </div>
                 </div>
                 <div className="space-y-1 text-[11px]">
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-blue-500" /> Phase</span>
-                    <span className="font-mono text-muted-foreground">₹0.25 Cr (15%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-emerald-500" /> Deliverable</span>
-                    <span className="font-mono text-muted-foreground">₹0.40 Cr (24%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-primary" /> Work Package</span>
-                    <span className="font-mono text-muted-foreground">₹0.72 Cr (43%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-rose-500" /> Activity Pool</span>
-                    <span className="font-mono text-muted-foreground">₹0.30 Cr (18%)</span>
+                    <span className="font-mono text-muted-foreground">—</span>
                   </div>
                 </div>
               </CardContent>
@@ -1429,13 +1429,7 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-3 space-y-2.5">
-                {[
-                  { name: "3.0 Procurement", budget: "₹ 0.85 Cr", pct: 100 },
-                  { name: "4.0 Production", budget: "₹ 0.32 Cr", pct: 38 },
-                  { name: "2.0 Engineering", budget: "₹ 0.18 Cr", pct: 21 },
-                  { name: "5.0 Installation", budget: "₹ 0.18 Cr", pct: 21 },
-                  { name: "1.0 Project Management", budget: "₹ 0.12 Cr", pct: 14 },
-                ].map((item) => (
+                {([] as Array<{ name: string; budget: string; pct: number }>).map((item) => (
                   <div key={item.name} className="space-y-1 text-xs">
                     <div className="flex justify-between items-center text-[11px]">
                       <span className="font-medium text-slate-800 dark:text-slate-200 truncate">{item.name}</span>
@@ -1785,7 +1779,7 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                 </div>
                 <div className="flex justify-between py-1 border-b">
                   <span>Level 3 Work Packages:</span>
-                  <span className="font-mono font-bold">18</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between py-1">
                   <span>Critical Path Trace:</span>

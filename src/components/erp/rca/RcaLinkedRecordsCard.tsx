@@ -69,7 +69,7 @@ export function RcaLinkedRecordsCard({ record }: RcaLinkedRecordsCardProps) {
               <ShieldCheck className="w-4 h-4 text-blue-600" />
               <div>
                 <span className="font-semibold text-foreground group-hover:text-primary">
-                  AUD-2026-0018
+                  —
                 </span>
                 <span className="text-[11px] text-muted-foreground block">
                   Q3 Audit finding compliance link

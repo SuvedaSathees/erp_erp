@@ -199,61 +199,55 @@ function SecurityAuditPage() {
         <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Audits Planned</span>
-            <div className="text-xl font-bold text-slate-900 mt-1">24</div>
-            <span className="text-[9px] text-emerald-600 font-semibold mt-0.5">↑ 20% vs prev qtr</span>
+            <div className="text-xl font-bold text-slate-900 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Completed</span>
-            <div className="text-xl font-bold text-emerald-600 mt-1">19</div>
-            <span className="text-[9px] text-emerald-600 font-semibold mt-0.5">↑ 12%</span>
+            <div className="text-xl font-bold text-emerald-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">In Progress</span>
-            <div className="text-xl font-bold text-blue-600 mt-1">3</div>
+            <div className="text-xl font-bold text-blue-600 mt-1">—</div>
             <span className="text-[9px] text-blue-600 font-semibold mt-0.5">Active field</span>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Open Findings</span>
-            <div className="text-xl font-bold text-rose-600 mt-1">17</div>
-            <span className="text-[9px] text-emerald-600 font-semibold mt-0.5">↓ 18%</span>
+            <div className="text-xl font-bold text-rose-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Major Findings</span>
-            <div className="text-xl font-bold text-rose-700 mt-1">3</div>
-            <span className="text-[9px] text-emerald-600 font-semibold mt-0.5">↓ 40%</span>
+            <div className="text-xl font-bold text-rose-700 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Minor Findings</span>
-            <div className="text-xl font-bold text-amber-600 mt-1">8</div>
-            <span className="text-[9px] text-amber-600 font-semibold mt-0.5">↑ 14%</span>
+            <div className="text-xl font-bold text-amber-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Observations</span>
-            <div className="text-xl font-bold text-slate-700 mt-1">6</div>
+            <div className="text-xl font-bold text-slate-700 mt-1">—</div>
             <span className="text-[9px] text-slate-500 font-semibold mt-0.5">Improvement</span>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Open CAPA</span>
-            <div className="text-xl font-bold text-purple-600 mt-1">11</div>
-            <span className="text-[9px] text-emerald-600 font-semibold mt-0.5">↓ 15%</span>
+            <div className="text-xl font-bold text-purple-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Overdue CAPA</span>
-            <div className="text-xl font-bold text-rose-600 mt-1">2</div>
+            <div className="text-xl font-bold text-rose-600 mt-1">—</div>
             <span className="text-[9px] text-rose-600 font-semibold mt-0.5">↑ 100% (Urgent)</span>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Completion Rate</span>
-            <div className="text-xl font-bold text-emerald-600 mt-1">91.7%</div>
+            <div className="text-xl font-bold text-emerald-600 mt-1">—</div>
             <span className="text-[9px] text-emerald-600 font-semibold mt-0.5">On Schedule</span>
           </div>
         </div>
@@ -284,7 +278,7 @@ function SecurityAuditPage() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute text-center">
-                  <div className="text-xs font-bold text-slate-900">24</div>
+                  <div className="text-xs font-bold text-slate-900">—</div>
                   <div className="text-[8px] text-slate-500">Total Audits</div>
                 </div>
               </div>
@@ -503,7 +497,7 @@ function SecurityAuditPage() {
                     Security Audit - Audit Workspace
                   </h2>
                   <span className="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-                    AUD-2026-021
+                    —
                   </span>
                   <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
                     In Progress

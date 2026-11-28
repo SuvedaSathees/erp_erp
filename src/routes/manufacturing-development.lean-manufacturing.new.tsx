@@ -24,13 +24,13 @@ function LeanManufacturingNewPage() {
   // Form State
   const [plant, setPlant] = useState("Plant-01");
   const [line, setLine] = useState("Assembly Line-02");
-  const [projectTitle, setProjectTitle] = useState("Reduce Changeover Time in Assembly Line");
-  const [projectNumber, setProjectNumber] = useState("LM-ENCL-LN02-002");
+  const [projectTitle, setProjectTitle] = useState("");
+  const [projectNumber, setProjectNumber] = useState("");
   const [category, setCategory] = useState<any>("Productivity Improvement");
-  const [objective, setObjective] = useState("Reduce changeover time from 120 min to 45 min and improve OEE.");
+  const [objective, setObjective] = useState("");
   const [expectedSaving, setExpectedSaving] = useState(1245000);
-  const [timelineStart, setTimelineStart] = useState("2024-05-01");
-  const [timelineEnd, setTimelineEnd] = useState("2024-06-30");
+  const [timelineStart, setTimelineStart] = useState("");
+  const [timelineEnd, setTimelineEnd] = useState("");
 
   const createMutation = useMutation({
     mutationFn: async () => {
@@ -179,22 +179,22 @@ function LeanManufacturingNewPage() {
               <span className="font-bold text-foreground block">Auto-Pulled Baseline Operational Snapshot (MES/QMS)</span>
               <div className="grid grid-cols-3 gap-2 text-muted-foreground">
                 <div>
-                  MES OEE: <span className="font-bold text-foreground">68.20%</span>
+                  MES OEE: <span className="font-bold text-foreground">—</span>
                 </div>
                 <div>
-                  QMS FPY: <span className="font-bold text-foreground">89.10%</span>
+                  QMS FPY: <span className="font-bold text-foreground">—</span>
                 </div>
                 <div>
-                  Cycle Time: <span className="font-bold text-foreground">320 sec</span>
+                  Cycle Time: <span className="font-bold text-foreground">—</span>
                 </div>
                 <div>
-                  Lead Time: <span className="font-bold text-foreground">8.20 hr</span>
+                  Lead Time: <span className="font-bold text-foreground">—</span>
                 </div>
                 <div>
-                  Scrap Rate: <span className="font-bold text-foreground">3.20%</span>
+                  Scrap Rate: <span className="font-bold text-foreground">—</span>
                 </div>
                 <div>
-                  Downtime: <span className="font-bold text-foreground">15.40%</span>
+                  Downtime: <span className="font-bold text-foreground">—</span>
                 </div>
               </div>
             </div>

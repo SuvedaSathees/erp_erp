@@ -208,18 +208,18 @@ export const BomOverviewGrid: React.FC<BomOverviewGridProps> = ({
               {activeModal === "material" && (
                 <>
                   <p>• Total Components: <strong>{record.totalItemsCount || 86} Items</strong></p>
-                  <p>• Purchased Parts: <strong>52 (60%)</strong></p>
-                  <p>• Sub-Assemblies: <strong>12 (14%)</strong></p>
-                  <p>• Raw Materials: <strong>10 (12%)</strong></p>
-                  <p>• Electronic Components: <strong>8 (9%)</strong></p>
+                  <p>• Purchased Parts: <strong>—</strong></p>
+                  <p>• Sub-Assemblies: <strong>—</strong></p>
+                  <p>• Raw Materials: <strong>—</strong></p>
+                  <p>• Electronic Components: <strong>—</strong></p>
                 </>
               )}
               {activeModal === "cost" && (
                 <>
                   <p>• Total BOM Cost: <strong>₹{record.totalCost?.toLocaleString("en-IN") || "4,88,490"}.00</strong></p>
-                  <p>• Power Electronics: <strong>₹68,900</strong></p>
-                  <p>• Robotic Arm Assembly: <strong>₹45,600</strong></p>
-                  <p>• Transmitter Coil: <strong>₹35,800</strong></p>
+                  <p>• Power Electronics: <strong>—</strong></p>
+                  <p>• Robotic Arm Assembly: <strong>—</strong></p>
+                  <p>• Transmitter Coil: <strong>—</strong></p>
                 </>
               )}
               {activeModal === "quality" && (

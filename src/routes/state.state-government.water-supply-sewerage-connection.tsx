@@ -73,7 +73,7 @@ function WaterSupplyConnectionPage() {
   // 1. Applicant & Service Location
   const [applicant, setApplicant] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [premisesAddress, setPremisesAddress] = useState("");
   const [localBody, setLocalBody] = useState("");
   const [waterAuthority, setWaterAuthority] = useState("");

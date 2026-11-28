@@ -100,14 +100,7 @@ export function SecretariatPage() {
   const [form, setForm] = useState(initialForm);
   const [evidenceChecked, setEvidenceChecked] = useState<Record<number, boolean>>({});
   const [validationChecked, setValidationChecked] = useState<Record<number, boolean>>({});
-  const [followUpNotes, setFollowUpNotes] = useState<FollowUpNote[]>([
-    {
-      id: "1",
-      date: "2026-03-01",
-      author: "Vignesh Rajan",
-      note: "Drafted formal representation for wireless EV charging corridor pilot deployment.",
-    },
-  ]);
+  const [followUpNotes, setFollowUpNotes] = useState<FollowUpNote[]>([]);
   const [newNote, setNewNote] = useState("");
 
   const completedEvidence = Object.values(evidenceChecked).filter(Boolean).length;
@@ -173,7 +166,7 @@ export function SecretariatPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-card border border-border/80 rounded-xl p-4 shadow-sm">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Secretariat Record ID</span>
-            <div className="text-lg font-bold text-foreground mt-1 font-mono">SEC-CG-2026-0001</div>
+            <div className="text-lg font-bold text-foreground mt-1 font-mono">—</div>
             <div className="text-xs text-primary font-medium mt-1">Status: {form.status}</div>
           </div>
           <div className="bg-card border border-border/80 rounded-xl p-4 shadow-sm">

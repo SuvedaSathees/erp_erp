@@ -119,7 +119,7 @@ function EtlPipelinesPage() {
   const [newPipelineSource, setNewPipelineSource] = useState("PostgreSQL CDC");
   const [newPipelineTarget, setNewPipelineTarget] = useState("dw_analytics.fct_new_events");
   const [newPipelineMode, setNewPipelineMode] = useState<PipelineRecord["mode"]>("CDC Streaming");
-  const [newPipelineCadence, setNewPipelineCadence] = useState("Continuous (Real-time)");
+  const [newPipelineCadence, setNewPipelineCadence] = useState("");
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -233,7 +233,7 @@ function EtlPipelinesPage() {
                 <Workflow className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">42 / 44</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <div className="mt-1 flex items-center text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
               <ArrowUpRight className="h-3.5 w-3.5 mr-0.5" />
               <span>95.5% Live</span>
@@ -261,7 +261,7 @@ function EtlPipelinesPage() {
                 <Clock className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">620 ms</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <div className="mt-1 flex items-center text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
               <ArrowDownRight className="h-3.5 w-3.5 mr-0.5" />
               <span>Sub-second SLA</span>
@@ -275,7 +275,7 @@ function EtlPipelinesPage() {
                 <Database className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">142.8M</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <div className="mt-1 flex items-center text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
               <ArrowUpRight className="h-3.5 w-3.5 mr-0.5" />
               <span>Rows / 24h</span>
@@ -302,7 +302,7 @@ function EtlPipelinesPage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">99.98%</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <div className="mt-1 flex items-center text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
               <span>HA Multi-AZ</span>
             </div>
@@ -315,7 +315,7 @@ function EtlPipelinesPage() {
                 <Cpu className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">₹0.38</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <div className="mt-1 flex items-center text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
               <ArrowDownRight className="h-3.5 w-3.5 mr-0.5" />
               <span>Per 10k rows</span>
@@ -329,7 +329,7 @@ function EtlPipelinesPage() {
                 <Code2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold text-foreground">384 / 385</div>
+            <div className="mt-2 text-xl font-bold text-foreground">—</div>
             <div className="mt-1 flex items-center text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
               <span>99.7% integrity</span>
             </div>
@@ -427,7 +427,6 @@ function EtlPipelinesPage() {
                 <div>
                   <h3 className="text-sm font-semibold text-foreground">Cluster Orchestration Engine</h3>
                   <p className="text-xs text-muted-foreground">Apache Airflow 2.8 + Debezium CDC + dbt Core</p>
-                  
                   <div className="mt-4 space-y-3">
                     <div className="rounded-lg border border-border/60 bg-muted/30 p-3">
                       <div className="flex items-center justify-between text-xs font-semibold">
@@ -786,17 +785,17 @@ function EtlPipelinesPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="rounded-lg border border-border p-3 bg-muted/20">
                   <span className="text-xs text-muted-foreground font-semibold">Staging Models (Raw to Clean)</span>
-                  <div className="mt-1 text-lg font-bold text-foreground">124 Models</div>
+                  <div className="mt-1 text-lg font-bold text-foreground">—</div>
                   <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">100% Passing Tests</span>
                 </div>
                 <div className="rounded-lg border border-border p-3 bg-muted/20">
                   <span className="text-xs text-muted-foreground font-semibold">Intermediate Dim/Fct Models</span>
-                  <div className="mt-1 text-lg font-bold text-foreground">182 Models</div>
+                  <div className="mt-1 text-lg font-bold text-foreground">—</div>
                   <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">100% Passing Tests</span>
                 </div>
                 <div className="rounded-lg border border-border p-3 bg-muted/20">
                   <span className="text-xs text-muted-foreground font-semibold">Serving Data Marts (BI Tables)</span>
-                  <div className="mt-1 text-lg font-bold text-foreground">79 Models</div>
+                  <div className="mt-1 text-lg font-bold text-foreground">—</div>
                   <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">78 Passing, 1 Warning</span>
                 </div>
               </div>

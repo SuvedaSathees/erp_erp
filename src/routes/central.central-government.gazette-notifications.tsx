@@ -63,83 +63,43 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_GAZETTES = [
-  {
-    id: "GAZ-2026-0001",
-    gsrNo: "G.S.R. 412(E)",
-    title: "Central Electricity Authority (Measures relating to Safety & Electric Supply) Amendment Regulations 2026",
-    partSection: "Part II, Section 3, Sub-section (i) — Extraordinary",
-    ministry: "Ministry of Power / Central Electricity Authority",
-    pubDate: "2026-06-18",
-    effectiveDate: "2026-07-01",
-    applicability: "Applicable — Direct Technical Standard for Wireless EVSE",
-    impact: "High",
-    status: "Verified & Complied",
-    website: "https://egazette.gov.in",
-  },
-  {
-    id: "GAZ-2026-0002",
-    gsrNo: "S.O. 1892(E)",
-    title: "Notification of PM E-DRIVE Capital Subsidy Operating Guidelines & Testing Centers",
-    partSection: "Part II, Section 3, Sub-section (ii) — Extraordinary",
-    ministry: "Ministry of Heavy Industries",
-    pubDate: "2026-03-31",
-    effectiveDate: "2026-04-01",
-    applicability: "Applicable — Eligibility Criteria for Fast-Charger Subsidy",
-    impact: "High",
-    status: "Active & Enrolled",
-    website: "https://egazette.gov.in",
-  },
-  {
-    id: "GAZ-2026-0003",
-    gsrNo: "Notification No. 04/2026-CT",
-    title: "Central Tax (Rate) Notification — 5% Concessional GST on EVSE Chargers & Wireless Power Assemblies",
-    partSection: "Part II, Section 3, Sub-section (i)",
-    ministry: "Ministry of Finance / CBIC",
-    pubDate: "2026-02-01",
-    effectiveDate: "2026-02-01",
-    applicability: "Applicable — Accounting & Tax Invoicing Concession",
-    impact: "High",
-    status: "Fully Implemented in ERP",
-    website: "https://egazette.gov.in",
-  },
-];
+const SAMPLE_GAZETTES: Array<{ id: string; gsrNo: string; title: string; partSection: string; ministry: string; pubDate: string; effectiveDate: string; applicability: string; impact: string; status: string; website: string }> = [];
 
 export function GazetteNotificationsPage() {
-  const [selectedGazette, setSelectedGazette] = useState(SAMPLE_GAZETTES[0]);
+  const [selectedGazette, setSelectedGazette] = useState<(typeof SAMPLE_GAZETTES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [gazetteId, setGazetteId] = useState("GAZ-2026-0001");
+  const [gazetteId, setGazetteId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
-  const [title, setTitle] = useState(SAMPLE_GAZETTES[0].title);
-  const [gsrNumber, setGsrNumber] = useState(SAMPLE_GAZETTES[0].gsrNo);
-  const [partSection, setPartSection] = useState(SAMPLE_GAZETTES[0].partSection);
-  const [ministry, setMinistry] = useState(SAMPLE_GAZETTES[0].ministry);
-  const [pubDate, setPubDate] = useState(SAMPLE_GAZETTES[0].pubDate);
-  const [effectiveDate, setEffectiveDate] = useState(SAMPLE_GAZETTES[0].effectiveDate);
-  const [applicability, setApplicability] = useState("Applicable — Direct Technical Standard for Wireless EVSE");
+  const [title, setTitle] = useState("");
+  const [gsrNumber, setGsrNumber] = useState("");
+  const [partSection, setPartSection] = useState("");
+  const [ministry, setMinistry] = useState("");
+  const [pubDate, setPubDate] = useState("");
+  const [effectiveDate, setEffectiveDate] = useState("");
+  const [applicability, setApplicability] = useState("");
   const [impactRating, setImpactRating] = useState("High");
   const [status, setStatus] = useState("Verified & Complied");
-  const [officialUrl, setOfficialUrl] = useState(SAMPLE_GAZETTES[0].website);
+  const [officialUrl, setOfficialUrl] = useState("");
   const [summary, setSummary] = useState(
-    "Statutory amendment officially notifying Chapter VII on Wireless Inductive Power Transfer Systems for Road Vehicles. Specifies permissible electromagnetic flux leakage thresholds and mandates dual emergency cutoff mechanisms."
+    ""
   );
   const [actionNotes, setActionNotes] = useState(
-    "1. Updated Namakkal test rig protocols to include automatic high-frequency cutoff within 20 milliseconds of foreign object detection. 2. Certified test reports archived under Compliance Register."
+    ""
   );
-  const [assignedOwner, setAssignedOwner] = useState("Chief Technology Officer & Lead Compliance Engineer");
+  const [assignedOwner, setAssignedOwner] = useState("");
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    egazetteOriginalPdfVerified: true,
-    digitalSignatureOnGazetteChecked: true,
-    effectiveDateCommencementConfirmed: true,
-    statutoryAmendmentsMappedToBOM: true,
-    legalCounselVettingSigned: true,
-    erpTaxBillingRatesUpdated: true,
-    complianceRegisterAutoUpdated: true,
-    boardComplianceMemoDispatched: true,
+    egazetteOriginalPdfVerified: false,
+    digitalSignatureOnGazetteChecked: false,
+    effectiveDateCommencementConfirmed: false,
+    statutoryAmendmentsMappedToBOM: false,
+    legalCounselVettingSigned: false,
+    erpTaxBillingRatesUpdated: false,
+    complianceRegisterAutoUpdated: false,
+    boardComplianceMemoDispatched: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -255,7 +215,7 @@ export function GazetteNotificationsPage() {
               <span>Gazettes Registered</span>
               <Stamp className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">34 Records</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Gazette of India Certified</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -564,7 +524,7 @@ export function GazetteNotificationsPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedGazette.id === item.id && "bg-primary/5 font-semibold"
+                      selectedGazette?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

@@ -439,13 +439,10 @@ function IncidentManagementPage() {
                   <AlertTriangle className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">24</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Total Incidents
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 20% vs. previous month
-                  </span>
                 </div>
               </Card>
 
@@ -455,13 +452,10 @@ function IncidentManagementPage() {
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">8</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Open Incidents
                   </div>
-                  <span className="text-[10px] font-bold text-red-600">
-                    ↑ 33% vs. previous month
-                  </span>
                 </div>
               </Card>
 
@@ -471,13 +465,10 @@ function IncidentManagementPage() {
                   <Check className="h-5 w-5 stroke-[3]" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">12</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Resolved Incidents
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 50% vs. previous month
-                  </span>
                 </div>
               </Card>
 
@@ -487,13 +478,10 @@ function IncidentManagementPage() {
                   <AlertOctagon className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">2</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Critical (S1)
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↓ 50% vs. previous month
-                  </span>
                 </div>
               </Card>
 
@@ -503,13 +491,10 @@ function IncidentManagementPage() {
                   <TrendingUp className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">5</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Overdue Actions
                   </div>
-                  <span className="text-[10px] font-bold text-red-600">
-                    ↑ 29% vs. previous month
-                  </span>
                 </div>
               </Card>
 
@@ -519,13 +504,10 @@ function IncidentManagementPage() {
                   <Shield className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">98%</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Closure Rate
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 5% vs. previous month
-                  </span>
                 </div>
               </Card>
             </div>
@@ -1004,7 +986,7 @@ function IncidentManagementPage() {
                         </PieChart>
                       </ResponsiveContainer>
                       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                        <span className="text-lg font-black text-foreground">24</span>
+                        <span className="text-lg font-black text-foreground">—</span>
                         <span className="text-[9px] font-bold text-muted-foreground">
                           Total Incidents
                         </span>
@@ -1664,7 +1646,7 @@ function IncidentManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <Card className="p-3.5 border-border/60 bg-muted/10">
                   <span className="font-bold text-xs text-blue-600 uppercase">Operational Risk Link</span>
-                  <h3 className="font-bold text-sm text-foreground mt-1">OR-2026-004</h3>
+                  <h3 className="font-bold text-sm text-foreground mt-1">—</h3>
                   <p className="text-xs text-muted-foreground mt-1">
                     Unplanned conveyor stoppage & thermal bearing failure in battery assembly line.
                   </p>
@@ -1675,7 +1657,7 @@ function IncidentManagementPage() {
 
                 <Card className="p-3.5 border-border/60 bg-muted/10">
                   <span className="font-bold text-xs text-purple-600 uppercase">NCR Record Link</span>
-                  <h3 className="font-bold text-sm text-foreground mt-1">NCR-MNT-2026-018</h3>
+                  <h3 className="font-bold text-sm text-foreground mt-1">—</h3>
                   <p className="text-xs text-muted-foreground mt-1">
                     Defective high-temperature grease batch supplier non-conformance.
                   </p>
@@ -1686,7 +1668,7 @@ function IncidentManagementPage() {
 
                 <Card className="p-3.5 border-border/60 bg-muted/10">
                   <span className="font-bold text-xs text-amber-600 uppercase">Vendor Risk Link</span>
-                  <h3 className="font-bold text-sm text-foreground mt-1">VR-2026-003</h3>
+                  <h3 className="font-bold text-sm text-foreground mt-1">—</h3>
                   <p className="text-xs text-muted-foreground mt-1">
                     Single source dependency on Siemens conveyor geared motor spares.
                   </p>

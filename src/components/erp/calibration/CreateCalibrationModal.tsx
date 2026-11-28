@@ -33,15 +33,15 @@ export function CreateCalibrationModal({
   onCreated,
 }: CreateCalibrationModalProps) {
   const [calNumber, setCalNumber] = useState(`CAL-2026-${Math.floor(1000 + Math.random() * 9000)}`);
-  const [equipmentName, setEquipmentName] = useState("Digital Micrometer (Mitutoyo 293)");
-  const [equipmentId, setEquipmentId] = useState("EQP-QC-0042");
+  const [equipmentName, setEquipmentName] = useState("");
+  const [equipmentId, setEquipmentId] = useState("");
   const [calType, setCalType] = useState<CalibrationType>("External");
-  const [agency, setAgency] = useState("TUV India Pvt. Ltd.");
-  const [procedure, setProcedure] = useState("CAL-PROC-QC-004");
+  const [agency, setAgency] = useState("");
+  const [procedure, setProcedure] = useState("");
   const [frequency, setFrequency] = useState("Annual");
   const [priority, setPriority] = useState<PriorityLevel>("High");
-  const [calDate, setCalDate] = useState("08-Sep-2026");
-  const [nextDueDate, setNextDueDate] = useState("07-Sep-2027");
+  const [calDate, setCalDate] = useState("");
+  const [nextDueDate, setNextDueDate] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

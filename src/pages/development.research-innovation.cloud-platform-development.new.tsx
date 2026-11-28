@@ -191,7 +191,7 @@ export function CloudPlatformDevelopmentNewPage({
   const [reviewDecision, setReviewDecision] =
     useState<CloudPlatformApprovalDecision>("Approved with Conditions");
   const [reviewCommentInput, setReviewCommentInput] = useState(
-    "Platform architecture is stable. Ensure secondary DR failover dry-run is documented.",
+    "",
   );
 
   // Data Fetching via React Query
@@ -698,7 +698,7 @@ export function CloudPlatformDevelopmentNewPage({
                   </div>
                   <div className="p-2 rounded-lg border border-border/80 bg-slate-50/50 dark:bg-slate-800/40">
                     <span className="text-[10px] text-muted-foreground block">Active Alerts</span>
-                    <span className="font-mono font-bold text-amber-600 text-xs">2 Alerts</span>
+                    <span className="font-mono font-bold text-amber-600 text-xs">—</span>
                   </div>
                   <div className="p-2 rounded-lg border border-border/80 bg-slate-50/50 dark:bg-slate-800/40">
                     <span className="text-[10px] text-muted-foreground block">Resolved Incidents</span>

@@ -219,7 +219,7 @@ export function ProductDocumentationPage({
   // New file input state for upload modal
   const [uploadFileName, setUploadFileName] = useState("");
   const [uploadCategory, setUploadCategory] = useState("Engineering");
-  const [uploadFileSize, setUploadFileSize] = useState("2.4 MB");
+  const [uploadFileSize, setUploadFileSize] = useState("");
 
   // Main Data Query
   const { data: record, isLoading } = useQuery({
@@ -255,8 +255,8 @@ export function ProductDocumentationPage({
     changeStatus: "",
     revisionSummary: "",
     approvalDecision: "Approved with Conditions",
-    reviewComments: "Please incorporate the AI suggestions and re-upload the updated documents.",
-    approvalDate: "18 Jun 2024",
+    reviewComments: "",
+    approvalDate: "",
     recommendation: "Ready for Product Release",
   });
 
@@ -927,7 +927,7 @@ export function ProductDocumentationPage({
                             <CardTitle className="text-base font-bold">Engineering Documentation</CardTitle>
                           </div>
                           <Badge variant="outline" className="text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800">
-                            7 Files
+                            —
                           </Badge>
                         </div>
                       </CardHeader>
@@ -1002,7 +1002,7 @@ export function ProductDocumentationPage({
                             <CardTitle className="text-base font-bold">Manufacturing Documentation</CardTitle>
                           </div>
                           <Badge variant="outline" className="text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800">
-                            6 Files
+                            —
                           </Badge>
                         </div>
                       </CardHeader>
@@ -1077,7 +1077,7 @@ export function ProductDocumentationPage({
                             <CardTitle className="text-base font-bold">Quality & Compliance Documentation</CardTitle>
                           </div>
                           <Badge variant="outline" className="text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800">
-                            6 Files
+                            —
                           </Badge>
                         </div>
                       </CardHeader>
@@ -1152,7 +1152,7 @@ export function ProductDocumentationPage({
                             <CardTitle className="text-base font-bold">Customer Documentation</CardTitle>
                           </div>
                           <Badge variant="outline" className="text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800">
-                            6 Files
+                            —
                           </Badge>
                         </div>
                       </CardHeader>
@@ -1587,7 +1587,7 @@ export function ProductDocumentationPage({
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white text-xs font-bold">
-                          10
+                          —
                         </div>
                         <CardTitle className="text-base font-bold">Review & Approval</CardTitle>
                       </div>
@@ -1958,7 +1958,7 @@ export function ProductDocumentationPage({
             <div className="p-3 bg-purple-50 dark:bg-purple-950/40 rounded-lg border border-purple-200">
               <p className="font-bold text-purple-900 dark:text-purple-300">Analysis Summary</p>
               <p className="text-purple-800 dark:text-purple-200 mt-1">
-                AI verified 25 uploaded files. All cross-references between PRD and Schematics match perfectly. Score: <strong>90/100</strong>.
+                AI verified 25 uploaded files. All cross-references between PRD and Schematics match perfectly. Score: <strong>—</strong>.
               </p>
             </div>
             <div className="space-y-1">

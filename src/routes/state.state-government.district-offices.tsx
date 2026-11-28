@@ -86,7 +86,7 @@ function DistrictOfficesPage() {
   const [jurisdiction, setJurisdiction] = useState("District");
   const [parentDepartment, setParentDepartment] = useState("");
   const [parentRegionalOffice, setParentRegionalOffice] = useState("");
-  const [businessRelevance, setBusinessRelevance] = useState("EV charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
   const [internalCode, setInternalCode] = useState("");
   const [website, setWebsite] = useState("");
 
@@ -106,7 +106,7 @@ function DistrictOfficesPage() {
   ]);
 
   // Section 4: Government Engagement & Follow-up
-  const [matter, setMatter] = useState("District-level project coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"Low" | "Normal" | "High" | "Urgent">("High");
   const [objective, setObjective] = useState("");
@@ -120,14 +120,7 @@ function DistrictOfficesPage() {
   const [validationChecked, setValidationChecked] = useState<Record<number, boolean>>({});
 
   // Follow-up Notes
-  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([
-    {
-      id: "1",
-      date: "2026-11-06",
-      author: "District Liaison Lead",
-      text: "Coordinated local industrial single window clearance verification for charging hub project.",
-    },
-  ]);
+  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([]);
   const [newNoteText, setNewNoteText] = useState("");
 
   const toggleTag = (tag: string) => {

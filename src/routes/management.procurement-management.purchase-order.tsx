@@ -376,7 +376,7 @@ function PurchaseOrderPage() {
             <div className="p-2.5 rounded-lg border border-border/80 bg-muted/20 flex items-center justify-between">
               <div>
                 <div className="text-[10px] text-muted-foreground">Total PO Value</div>
-                <div className="text-sm font-extrabold text-foreground font-mono mt-0.5">₹ 5,58,091.04</div>
+                <div className="text-sm font-extrabold text-foreground font-mono mt-0.5">—</div>
                 <div className="text-[10px] text-muted-foreground">Approver: <strong>{poHeader.approverName}</strong></div>
               </div>
               <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
@@ -471,12 +471,12 @@ function PurchaseOrderPage() {
                   <tfoot className="bg-muted/40 font-bold border-t border-border">
                     <tr>
                       <td colSpan={4} className="py-3 px-3">Total Ordered (426 Units)</td>
-                      <td className="py-3 px-3 text-right">426</td>
+                      <td className="py-3 px-3 text-right">—</td>
                       <td className="py-3 px-3 text-right">0</td>
-                      <td className="py-3 px-3 text-right">426</td>
+                      <td className="py-3 px-3 text-right">—</td>
                       <td className="text-right">Grand Total:</td>
                       <td className="py-3 px-3 text-right text-sm font-extrabold text-foreground">
-                        ₹ 5,67,252.50
+                        —
                       </td>
                       <td></td>
                     </tr>
@@ -643,7 +643,7 @@ function PurchaseOrderPage() {
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-muted-foreground">Quantity Reconciliation</td>
-                      <td className="p-3 text-center font-bold">426 Units</td>
+                      <td className="p-3 text-center font-bold">—</td>
                       <td className="p-3 text-center font-bold">426 Units Accepted</td>
                       <td className="p-3 text-center font-bold">426 Units Billed</td>
                       <td className="p-3 text-center text-emerald-600 font-black">✓ MATCHED</td>
@@ -657,9 +657,9 @@ function PurchaseOrderPage() {
                     </tr>
                     <tr className="bg-muted/30 font-black text-sm">
                       <td className="p-3 text-primary">TOTAL RECONCILED VALUE</td>
-                      <td className="p-3 text-center text-foreground">₹ 5,58,091.04</td>
-                      <td className="p-3 text-center text-foreground">₹ 5,58,091.04</td>
-                      <td className="p-3 text-center text-foreground">₹ 5,58,091.04</td>
+                      <td className="p-3 text-center text-foreground">—</td>
+                      <td className="p-3 text-center text-foreground">—</td>
+                      <td className="p-3 text-center text-foreground">—</td>
                       <td className="p-3 text-center text-emerald-600 dark:text-emerald-400 font-black">
                         🏆 PASSED (Ready for Payment)
                       </td>
@@ -773,7 +773,7 @@ function PurchaseOrderPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Vendor *</label>
                   <input
                     type="text"
-                    defaultValue="ElectroMax Solutions Pvt. Ltd."
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -782,7 +782,7 @@ function PurchaseOrderPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Source RFQ / Tender *</label>
                   <input
                     type="text"
-                    defaultValue="RFQ-2026-000089"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-mono font-bold"
                   />
                 </div>
@@ -801,7 +801,7 @@ function PurchaseOrderPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Required Delivery Date *</label>
                   <input
                     type="date"
-                    defaultValue="2026-06-05"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer"
                   />
                 </div>
@@ -859,7 +859,7 @@ function PurchaseOrderPage() {
                   <input
                     type="text"
                     disabled
-                    defaultValue="GRN-2026-00084"
+                    
                     className="w-full rounded-lg border border-border bg-muted/40 p-2 text-foreground font-mono font-bold"
                   />
                 </div>
@@ -867,7 +867,7 @@ function PurchaseOrderPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Receipt Date *</label>
                   <input
                     type="date"
-                    defaultValue="2026-05-20"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer"
                   />
                 </div>
@@ -875,7 +875,7 @@ function PurchaseOrderPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Vendor Challan / Delivery Note # *</label>
                   <input
                     type="text"
-                    defaultValue="DC-EM-2026-441"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-mono"
                   />
                 </div>

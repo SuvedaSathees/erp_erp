@@ -115,7 +115,7 @@ function TimeTrackingFormPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   // Filters
-  const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
+  const [filterProject, setFilterProject] = useState("");
   const [filterWbs, setFilterWbs] = useState("All WBS");
   const [filterActivity, setFilterActivity] = useState("All Activities");
   const [filterTask, setFilterTask] = useState("All Tasks");
@@ -144,18 +144,18 @@ function TimeTrackingFormPage() {
 
   // New Log Time Form State
   const [newResource, setNewResource] = useState("");
-  const [newDate, setNewDate] = useState("09-Sep-2026");
+  const [newDate, setNewDate] = useState("");
   const [newWbs, setNewWbs] = useState("2.2 Design");
   const [newActivity, setNewActivity] = useState("ACT-023 Drawing Preparation");
   const [newTask, setNewTask] = useState("T-023 Finalize Mechanical Drawing");
   const [newWorkType, setNewWorkType] = useState<TimeEntryItem["workType"]>("Design");
   const [newBillable, setNewBillable] = useState(true);
-  const [newStartTime, setNewStartTime] = useState("09:00 AM");
-  const [newEndTime, setNewEndTime] = useState("06:00 PM");
+  const [newStartTime, setNewStartTime] = useState("");
+  const [newEndTime, setNewEndTime] = useState("");
   const [newBreakHours, setNewBreakHours] = useState(1.0);
   const [newTotalHours, setNewTotalHours] = useState(8.0);
   const [newDescription, setNewDescription] = useState(
-    "Finalized mechanical drawing, verified dimensions and prepared drawing package for engineering review.",
+    "",
   );
 
   // Keyboard shortcut listener
@@ -437,7 +437,7 @@ ${entries
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -517,9 +517,7 @@ ${entries
                   onChange={(e) => setFilterProject(e.target.value)}
                   className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>Smart EV Charging Infrastructure</option>
-                  <option>Solar Energy Plant Phase 2</option>
-                  <option>Industrial Automation Hub</option>
+                  <option value="">All projects</option>
                 </select>
               </div>
 
@@ -528,7 +526,7 @@ ${entries
                   Project Code
                 </span>
                 <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  PRJ-2026-0195
+                  —
                 </div>
               </div>
 
@@ -710,7 +708,7 @@ ${entries
                   Total Logged Hours
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  1,248.5 h
+                  —
                 </span>
                 <button
                   type="button"
@@ -744,10 +742,10 @@ ${entries
                   Billable Hours
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  1,032.0 h
+                  —
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
-                  82.7% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -765,7 +763,7 @@ ${entries
                   Planned Hours
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  1,360.0 h
+                  —
                 </span>
                 <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold block mt-1">
                   Baseline Effort
@@ -789,10 +787,10 @@ ${entries
                   Utilization
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  91.8%
+                  —
                 </span>
                 <span className="text-[10px] text-primary dark:text-blue-400 font-semibold block mt-1">
-                  Target: 85%
+                  Target: —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary dark:bg-blue-500/20 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -816,10 +814,10 @@ ${entries
                   Overtime Hours
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  128.5 h
+                  —
                 </span>
                 <span className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold block mt-1">
-                  10.3% of Total
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 flex items-center justify-center shrink-0">
@@ -840,7 +838,7 @@ ${entries
                   Pending Approval
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  56.0 h
+                  —
                 </span>
                 <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-semibold block mt-1">
                   {pendingEntries.length} Submitted Entries
@@ -1237,10 +1235,10 @@ ${entries
                     ))}
                     <tr className="bg-muted/30 font-bold border-t-2">
                       <td className="p-2.5 pl-4">Total</td>
-                      <td className="p-2.5 font-mono">200.0</td>
-                      <td className="p-2.5 font-mono">197.0</td>
-                      <td className="p-2.5 font-mono">-3.0</td>
-                      <td className="p-2.5 pr-4 font-mono text-emerald-600 text-right">98.5%</td>
+                      <td className="p-2.5 font-mono">—</td>
+                      <td className="p-2.5 font-mono">—</td>
+                      <td className="p-2.5 font-mono">—</td>
+                      <td className="p-2.5 pr-4 font-mono text-emerald-600 text-right">—</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1307,14 +1305,14 @@ ${entries
                       fill="none"
                       stroke="#10b981"
                       strokeWidth="2"
-                      points="50,90 95,84 140,78 185,68 230,60 280,45"
+                      points=""
                     />
                     {/* Logged / Actual Trend Line (Blue) */}
                     <polyline
                       fill="none"
                       stroke="#2563eb"
                       strokeWidth="2"
-                      points="50,88 95,82 140,76 185,64 230,52 280,51"
+                      points=""
                     />
 
                     {/* Data Points */}
@@ -1390,7 +1388,7 @@ ${entries
                     <circle cx="50" cy="50" r="38" stroke="#64748b" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="218" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-[11px] font-bold font-mono text-slate-900 dark:text-white">1,248.5 h</span>
+                    <span className="text-[11px] font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">Total Logged</span>
                   </div>
                 </div>
@@ -1436,7 +1434,7 @@ ${entries
                     <circle cx="50" cy="50" r="38" stroke="#94a3b8" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="197" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">82.7%</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Billable</span>
                   </div>
                 </div>
@@ -1451,7 +1449,7 @@ ${entries
                     <span className="flex items-center gap-1.5">
                       <div className="h-2 w-2 rounded-full bg-blue-500" /> Billable
                     </span>
-                    <span className="font-mono text-muted-foreground font-semibold">1,032.0 h (82.7%)</span>
+                    <span className="font-mono text-muted-foreground font-semibold">—</span>
                   </div>
                   <div
                     onClick={() => {
@@ -1463,7 +1461,7 @@ ${entries
                     <span className="flex items-center gap-1.5">
                       <div className="h-2 w-2 rounded-full bg-slate-400" /> Non-Billable
                     </span>
-                    <span className="font-mono text-muted-foreground font-semibold">216.5 h (17.3%)</span>
+                    <span className="font-mono text-muted-foreground font-semibold">—</span>
                   </div>
                 </div>
               </CardContent>
@@ -1484,13 +1482,7 @@ ${entries
                 </button>
               </CardHeader>
               <CardContent className="p-3 text-xs space-y-2">
-                {[
-                  { task: "T-023 Finalize Mechanical Drawing", hrs: "128.0 h", filter: "T-023" },
-                  { task: "T-021 Prepare CAD Drawing", hrs: "112.5 h", filter: "T-021" },
-                  { task: "T-015 Requirement Analysis", hrs: "96.0 h", filter: "T-015" },
-                  { task: "T-031 RFQ Preparation", hrs: "84.0 h", filter: "T-031" },
-                  { task: "T-041 Manufacturing Setup", hrs: "72.5 h", filter: "T-041" },
-                ].map((item) => (
+                {([] as Array<{ task: string; hrs: string; filter: string }>).map((item) => (
                   <div
                     key={item.task}
                     onClick={() => {
@@ -1526,21 +1518,21 @@ ${entries
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div>
                     <span className="text-[10px] text-muted-foreground block">Overtime Hours</span>
-                    <span className="font-mono font-bold text-rose-600 text-sm">128.5 h</span>
+                    <span className="font-mono font-bold text-rose-600 text-sm">—</span>
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block">Overtime Cost</span>
-                    <span className="font-mono font-bold text-rose-600 text-sm">₹ 64,250</span>
+                    <span className="font-mono font-bold text-rose-600 text-sm">—</span>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-border/40">
                   <div>
                     <span className="text-[10px] text-muted-foreground block">% of Total Hours</span>
-                    <span className="font-mono font-semibold">10.3%</span>
+                    <span className="font-mono font-semibold">—</span>
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block">Average Overtime / Day</span>
-                    <span className="font-mono font-semibold">4.3 h</span>
+                    <span className="font-mono font-semibold">—</span>
                   </div>
                 </div>
                 <button
@@ -2067,12 +2059,7 @@ ${entries
                   </tr>
                 </thead>
                 <tbody className="divide-y">
-                  {[
-                    { date: "01-Sep", task: "Design / T-023", planned: "8.0h", logged: "8.0h", status: "✓ Approved" },
-                    { date: "03-Sep", task: "Design / T-023", planned: "8.0h", logged: "8.0h", status: "● Submitted" },
-                    { date: "05-Sep", task: "Milestone Sync / T-002", planned: "4.0h", logged: "4.0h", status: "✓ Approved" },
-                    { date: "08-Sep", task: "Gate Submission / T-023", planned: "8.0h", logged: "8.5h", status: "● Draft" },
-                  ].map((r, idx) => (
+                  {([] as Array<{ date: string; task: string; planned: string; logged: string; status: string }>).map((r, idx) => (
                     <tr key={idx}>
                       <td className="p-2 font-mono">{r.date}</td>
                       <td className="p-2 font-medium">{r.task}</td>
@@ -2087,8 +2074,8 @@ ${entries
                   ))}
                   <tr className="bg-muted/30 font-bold border-t-2">
                     <td className="p-2" colSpan={2}>TOTAL WEEK 36</td>
-                    <td className="p-2 font-mono">28.0h</td>
-                    <td className="p-2 font-mono text-primary">28.5h</td>
+                    <td className="p-2 font-mono">—</td>
+                    <td className="p-2 font-mono text-primary">—</td>
                     <td className="p-2 text-emerald-600">101.8% Target Met</td>
                   </tr>
                 </tbody>
@@ -2184,7 +2171,7 @@ ${entries
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">Weekend Leakage:</span>
-                  <span className="text-emerald-600 font-bold font-mono">0.0h</span>
+                  <span className="text-emerald-600 font-bold font-mono">—</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">Overtime Health Index:</span>
@@ -2219,15 +2206,15 @@ ${entries
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="p-2 border rounded bg-rose-50/50 dark:bg-rose-950/10">
                   <span className="text-[10px] text-muted-foreground block">Total OT Hours</span>
-                  <span className="font-mono font-bold text-rose-600 text-sm">128.5 h</span>
+                  <span className="font-mono font-bold text-rose-600 text-sm">—</span>
                 </div>
                 <div className="p-2 border rounded bg-rose-50/50 dark:bg-rose-950/10">
                   <span className="text-[10px] text-muted-foreground block">Total OT Expense</span>
-                  <span className="font-mono font-bold text-rose-600 text-sm">₹ 64,250</span>
+                  <span className="font-mono font-bold text-rose-600 text-sm">—</span>
                 </div>
                 <div className="p-2 border rounded bg-rose-50/50 dark:bg-rose-950/10">
                   <span className="text-[10px] text-muted-foreground block">Avg Rate / Hr</span>
-                  <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-sm">₹ 500</span>
+                  <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-sm">—</span>
                 </div>
               </div>
               <div className="divide-y border rounded-lg p-2">
@@ -2266,16 +2253,7 @@ ${entries
               </DialogDescription>
             </DialogHeader>
             <div className="divide-y text-xs">
-              {[
-                { code: "T-023", name: "Finalize Mechanical Drawing", logged: "128.0 h", budget: "140.0 h", pct: "91.4%" },
-                { code: "T-021", name: "Prepare CAD Drawing", logged: "112.5 h", budget: "120.0 h", pct: "93.8%" },
-                { code: "T-015", name: "Requirement Analysis", logged: "96.0 h", budget: "100.0 h", pct: "96.0%" },
-                { code: "T-031", name: "RFQ Preparation", logged: "84.0 h", budget: "80.0 h", pct: "105.0%" },
-                { code: "T-041", name: "Manufacturing Setup", logged: "72.5 h", budget: "80.0 h", pct: "90.6%" },
-                { code: "T-028", name: "Bootloader Firmware Patch", logged: "64.0 h", budget: "60.0 h", pct: "106.7%" },
-                { code: "T-038", name: "Civil Foundation Layout", logged: "56.0 h", budget: "60.0 h", pct: "93.3%" },
-                { code: "T-044", name: "CAN Bus Telemetry Testing", logged: "48.0 h", budget: "50.0 h", pct: "96.0%" },
-              ].map((t) => (
+              {([] as Array<{ code: string; name: string; logged: string; budget: string; pct: string }>).map((t) => (
                 <div key={t.code} className="py-2 flex items-center justify-between">
                   <div>
                     <span className="font-mono font-bold text-primary mr-1.5">{t.code}</span>

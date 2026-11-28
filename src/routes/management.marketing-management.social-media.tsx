@@ -104,7 +104,7 @@ function SocialMediaManagementPage() {
                   Active
                 </span>
                 <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-0.5 text-xs font-mono font-bold text-foreground/80 border border-border">
-                  SM-2026-001
+                  —
                 </span>
                 <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
                   v1.0
@@ -412,58 +412,9 @@ function SocialMediaManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 font-mono font-bold text-primary">SMC-01</td>
-                      <td className="py-2.5 font-semibold text-foreground">Why Cable EV Chargers Cause Fleet Bottlenecks</td>
-                      <td className="py-2.5">
-                        <span className="rounded bg-muted px-2 py-0.5 font-medium">Carousel (10 slides)</span>
-                      </td>
-                      <td className="py-2.5">LinkedIn, Instagram</td>
-                      <td className="py-2.5"><span className="rounded bg-primary/10 text-primary px-1.5 py-0.5 font-semibold">Request Demo</span></td>
-                      <td className="py-2.5 font-mono text-muted-foreground">v1.2</td>
-                      <td className="py-2.5 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Approved
-                        </span>
-                      </td>
-                      <td className="py-2.5 text-right">
-                        <Button variant="ghost" size="sm" className="h-6 text-[11px] px-2 text-primary">Preview & Push</Button>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 font-mono font-bold text-primary">SMC-02</td>
-                      <td className="py-2.5 font-semibold text-foreground">Autonomous Wireless EVSE in Action: 150 kW Pad</td>
-                      <td className="py-2.5">
-                        <span className="rounded bg-muted px-2 py-0.5 font-medium">4K Video (90s)</span>
-                      </td>
-                      <td className="py-2.5">YouTube, LinkedIn</td>
-                      <td className="py-2.5"><span className="rounded bg-primary/10 text-primary px-1.5 py-0.5 font-semibold">Watch Full Demo</span></td>
-                      <td className="py-2.5 font-mono text-muted-foreground">v2.0</td>
-                      <td className="py-2.5 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Published
-                        </span>
-                      </td>
-                      <td className="py-2.5 text-right">
-                        <Button variant="ghost" size="sm" className="h-6 text-[11px] px-2 text-foreground">Asset Kit</Button>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 font-mono font-bold text-primary">SMC-03</td>
-                      <td className="py-2.5 font-semibold text-foreground">Behind the Scenes at Hosur Gigafactory</td>
-                      <td className="py-2.5">
-                        <span className="rounded bg-muted px-2 py-0.5 font-medium">Vertical Reel (30s)</span>
-                      </td>
-                      <td className="py-2.5">Instagram, YouTube Shorts</td>
-                      <td className="py-2.5"><span className="rounded bg-primary/10 text-primary px-1.5 py-0.5 font-semibold">Explore Careers</span></td>
-                      <td className="py-2.5 font-mono text-muted-foreground">v1.0</td>
-                      <td className="py-2.5 text-center">
-                        <span className="rounded-full bg-amber-500/15 text-amber-600 px-2 py-0.5 text-[10px] font-semibold border border-amber-500/30">
-                          In Review
-                        </span>
-                      </td>
-                      <td className="py-2.5 text-right">
-                        <Button variant="ghost" size="sm" className="h-6 text-[11px] px-2 text-foreground">Review</Button>
+                    <tr>
+                      <td colSpan={8} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -507,74 +458,9 @@ function SocialMediaManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-semibold text-[#0077b5]">LinkedIn</td>
-                      <td className="py-3 font-medium text-foreground">Magnertia Wireless Power</td>
-                      <td className="py-3 font-mono text-muted-foreground">@magnertia-ev</td>
-                      <td className="py-3 font-bold text-foreground">42,500</td>
-                      <td className="py-3 text-muted-foreground">Charging Solutions</td>
-                      <td className="py-3">Arun Kumar</td>
-                      <td className="py-3 text-emerald-600 font-mono text-[11px]">Connected (OAuth 2.0)</td>
-                      <td className="py-3 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-semibold text-red-600">YouTube</td>
-                      <td className="py-3 font-medium text-foreground">Magnertia Official</td>
-                      <td className="py-3 font-mono text-muted-foreground">@MagnertiaEV</td>
-                      <td className="py-3 font-bold text-foreground">68,400</td>
-                      <td className="py-3 text-muted-foreground">Corporate Branding</td>
-                      <td className="py-3">Priya S</td>
-                      <td className="py-3 text-emerald-600 font-mono text-[11px]">Connected (v3 API)</td>
-                      <td className="py-3 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-semibold text-pink-600">Instagram</td>
-                      <td className="py-3 font-medium text-foreground">Magnertia Innovation</td>
-                      <td className="py-3 font-mono text-muted-foreground">@magnertia_ev</td>
-                      <td className="py-3 font-bold text-foreground">54,100</td>
-                      <td className="py-3 text-muted-foreground">Charging Solutions</td>
-                      <td className="py-3">Divya R</td>
-                      <td className="py-3 text-emerald-600 font-mono text-[11px]">Connected (Graph API)</td>
-                      <td className="py-3 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-semibold text-blue-600">Facebook</td>
-                      <td className="py-3 font-medium text-foreground">Magnertia Global</td>
-                      <td className="py-3 font-mono text-muted-foreground">@MagnertiaGlobal</td>
-                      <td className="py-3 font-bold text-foreground">38,200</td>
-                      <td className="py-3 text-muted-foreground">Corporate Branding</td>
-                      <td className="py-3">Kiran V</td>
-                      <td className="py-3 text-emerald-600 font-mono text-[11px]">Connected (Page API)</td>
-                      <td className="py-3 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-semibold text-slate-800 dark:text-slate-200">𝕏</td>
-                      <td className="py-3 font-medium text-foreground">Magnertia Energy</td>
-                      <td className="py-3 font-mono text-muted-foreground">@MagnertiaEnergy</td>
-                      <td className="py-3 font-bold text-foreground">25,300</td>
-                      <td className="py-3 text-muted-foreground">PR & IR</td>
-                      <td className="py-3">Arun Kumar</td>
-                      <td className="py-3 text-emerald-600 font-mono text-[11px]">Connected (v2 API)</td>
-                      <td className="py-3 text-center">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
+                    <tr>
+                      <td colSpan={8} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -608,7 +494,6 @@ function SocialMediaManagementPage() {
                 <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-emerald-600 text-sm">Positive Sentiment (78%)</span>
-                    <span className="text-xs font-mono text-emerald-600 font-bold">↑ 4.2%</span>
                   </div>
                   <p className="mt-1.5 text-muted-foreground leading-relaxed">
                     High praise for wireless convenience, safety, and no cable wear in wet logistics yards and fleet depots.
@@ -626,7 +511,6 @@ function SocialMediaManagementPage() {
                 <div className="p-3.5 rounded-lg border border-red-500/30 bg-red-500/5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-red-600 text-sm">Negative / Objections (4%)</span>
-                    <span className="text-xs font-mono text-emerald-600">↓ 1.8%</span>
                   </div>
                   <p className="mt-1.5 text-muted-foreground leading-relaxed">
                     CAPEX inquiry comparisons versus legacy plug-in chargers from budget-conscious sub-contractors.

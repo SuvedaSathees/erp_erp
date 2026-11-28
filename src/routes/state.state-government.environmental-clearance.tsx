@@ -130,17 +130,17 @@ function EnvironmentalClearancePage() {
   // 1. Company & Project Identification
   const [companyEntity, setCompanyEntity] = useState("Magnertia Private Limited");
   const [stateName, setStateName] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
-  const [siteAddress, setSiteAddress] = useState("Namakkal, Tamil Nadu");
+  const [district, setDistrict] = useState("");
+  const [siteAddress, setSiteAddress] = useState("");
   const [surveyNumber, setSurveyNumber] = useState("");
   const [siteClassification, setSiteClassification] = useState(
     "Industrial estate / industrial land"
   );
   const [projectDescription, setProjectDescription] = useState(
-    "EV charging equipment manufacturing and R&D facility"
+    ""
   );
   const [processOperations, setProcessOperations] = useState(
-    "Coil winding, SMD PCB assembly, potting, robotic mechanical integration, high voltage power testing"
+    ""
   );
   const [projectStage, setProjectStage] = useState("Planning / site selection");
   const [proposedInvestment, setProposedInvestment] = useState("");
@@ -153,15 +153,15 @@ function EnvironmentalClearancePage() {
   const [cteStatus, setCteStatus] = useState("Applicability assessment pending");
   const [ctoStatus, setCtoStatus] = useState("Not started");
   const [competentAuthority, setCompetentAuthority] = useState(
-    "Tamil Nadu Pollution Control Board (TNPCB)"
+    ""
   );
   const [envConsultant, setEnvConsultant] = useState("");
 
   // 3. Water Use, Wastewater & Emissions
-  const [waterRequirement, setWaterRequirement] = useState("15,000 Litres/Day");
+  const [waterRequirement, setWaterRequirement] = useState("");
   const [waterSource, setWaterSource] = useState("To be assessed");
   const [wastewaterTreatment, setWastewaterTreatment] = useState(
-    "Domestic sewage ~8 KLD to packaged STP; closed-loop water cooling for test rigs, zero process effluent."
+    ""
   );
   const [selectedAirEmissions, setSelectedAirEmissions] = useState<string[]>([
     "DG set / backup generator",

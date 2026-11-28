@@ -148,12 +148,7 @@ const INITIAL_LOYALTY: LoyaltyRecord = {
   referralRevenueRupees: 0,
 };
 
-const POINTS_DONUT_DATA = [
-  { name: "Available", value: 12450, color: "#16a34a" },
-  { name: "Redeemed", value: 65800, color: "#3b82f6" },
-  { name: "Expired", value: 120, color: "#ef4444" },
-  { name: "Adjusted", value: 1580, color: "#f59e0b" },
-];
+const POINTS_DONUT_DATA = [] as Array<{ name: string; value: number; color: string }>;
 
 const RECENT_ACTIVITY_FEED = [
   { icon: ShoppingCart, title: "Purchase - INV-2024-01785", date: "15 Apr 2024", points: "+1,250 pts", isPositive: true },
@@ -163,11 +158,7 @@ const RECENT_ACTIVITY_FEED = [
   { icon: Gift, title: "Reward Redemption - Voucher", date: "28 Mar 2024", points: "-2,000 pts", isPositive: false },
 ];
 
-const REWARD_RECOMMENDATIONS = [
-  { title: "₹500 Discount Voucher", pts: "2,000 pts", detail: "Valid for all services" },
-  { title: "Free Preventive Maintenance", pts: "5,000 pts", detail: "Get one free PM service" },
-  { title: "Product Upgrade Coupon", pts: "10,000 pts", detail: "Discount on product upgrade" },
-];
+const REWARD_RECOMMENDATIONS = [] as Array<{ title: string; pts: string; detail: string }>;
 
 const GOLD_TIER_BENEFITS = [
   "5% Discount on Services",
@@ -177,19 +168,9 @@ const GOLD_TIER_BENEFITS = [
   "Early Access to New Products",
 ];
 
-const TRANSACTIONS_LEDGER = [
-  { date: "16 Apr 2024", type: "Earn", ref: "INV-2024-01785", desc: "Product Purchase", earned: "1,250", redeemed: "-", balance: "12,450" },
-  { date: "10 Apr 2024", type: "Earn", ref: "AMC-2024-0087", desc: "AMC Renewal", earned: "2,000", redeemed: "-", balance: "11,200" },
-  { date: "05 Apr 2024", type: "Earn", ref: "REV-2024-0045", desc: "Product Review", earned: "500", redeemed: "-", balance: "9,200" },
-  { date: "01 Apr 2024", type: "Earn", ref: "REF-2024-0033", desc: "Referral Bonus", earned: "3,000", redeemed: "-", balance: "8,700" },
-  { date: "28 Mar 2024", type: "Redeem", ref: "RD-2024-0012", desc: "Voucher Redemption", earned: "-", redeemed: "2,000", balance: "5,700" },
-];
+const TRANSACTIONS_LEDGER = [] as Array<{ date: string; type: string; ref: string; desc: string; earned: string; redeemed: string; balance: string }>;
 
-const REDEMPTION_HISTORY = [
-  { date: "28 Mar 2024", reward: "₹500 Discount Voucher", pts: "2,000", ref: "RD-2024-0012", status: "Completed" },
-  { date: "12 Feb 2024", reward: "AMC Discount", pts: "3,000", ref: "RD-2024-0009", status: "Completed" },
-  { date: "05 Jan 2024", reward: "Free PM Service", pts: "5,000", ref: "RD-2024-0003", status: "Completed" },
-];
+const REDEMPTION_HISTORY = [] as Array<{ date: string; reward: string; pts: string; ref: string; status: string }>;
 
 const ACTIVE_CAMPAIGNS = [
   { title: "Double Points Weekend", desc: "Earn 2X points on all purchases", date: "12 Apr 2024 - 20 Apr 2024", status: "Active" },
@@ -197,12 +178,7 @@ const ACTIVE_CAMPAIGNS = [
   { title: "Service Loyalty Week", desc: "Extra 10% points on services", date: "10 Apr 2024 - 17 Apr 2024", status: "Active" },
 ];
 
-const TREND_LINE_DATA = [
-  { month: "Jan", pts: 4200 },
-  { month: "Feb", pts: 6800 },
-  { month: "Mar", pts: 11200 },
-  { month: "Apr", pts: 16400 },
-];
+const TREND_LINE_DATA = [] as Array<{ month: string; pts: number }>;
 
 const TIER_DISTRIBUTION = [
   { name: "Platinum", value: 8, color: "#3b82f6" },
@@ -225,16 +201,16 @@ function LoyaltyManagementPage() {
   const [isUpgradeTierModalOpen, setIsUpgradeTierModalOpen] = useState(false);
   const [isCreateCampaignModalOpen, setIsCreateCampaignModalOpen] = useState(false);
 
-  const [addPtsAmount, setAddPtsAmount] = useState("1000");
+  const [addPtsAmount, setAddPtsAmount] = useState("");
   const [addPtsReason, setAddPtsReason] = useState("Purchase");
-  const [addPtsRef, setAddPtsRef] = useState("INV-2024-02100");
+  const [addPtsRef, setAddPtsRef] = useState("");
 
   const [redeemRewardSelected, setRedeemRewardSelected] = useState("₹500 Discount Voucher");
-  const [redeemPtsCost, setRedeemPtsCost] = useState("2000");
+  const [redeemPtsCost, setRedeemPtsCost] = useState("");
 
   const [upgradeTierSelected, setUpgradeTierSelected] = useState("Platinum VIP");
 
-  const [campaignTitle, setCampaignTitle] = useState("Flash Double Points");
+  const [campaignTitle, setCampaignTitle] = useState("");
   const [campaignMultiplier, setCampaignMultiplier] = useState("2X");
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -514,7 +490,7 @@ function LoyaltyManagementPage() {
                             </PieChart>
                           </ResponsiveContainer>
                           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                            <span className="text-sm font-extrabold text-emerald-800">12,450</span>
+                            <span className="text-sm font-extrabold text-emerald-800">—</span>
                             <span className="text-[8px] font-bold text-slate-400">Available</span>
                           </div>
                         </div>
@@ -522,19 +498,19 @@ function LoyaltyManagementPage() {
                         <div className="w-full space-y-1 text-[11px] pt-2 border-t border-slate-200 mt-2">
                           <div className="flex justify-between">
                             <span className="text-slate-500 font-medium">Earned</span>
-                            <span className="font-bold text-slate-800">78,250</span>
+                            <span className="font-bold text-slate-800">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-500 font-medium">Redeemed</span>
-                            <span className="font-bold text-slate-800">65,800</span>
+                            <span className="font-bold text-slate-800">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-500 font-medium">Expired</span>
-                            <span className="font-bold text-slate-800">120</span>
+                            <span className="font-bold text-slate-800">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-500 font-medium">Adjusted</span>
-                            <span className="font-bold text-slate-800">1,580</span>
+                            <span className="font-bold text-slate-800">—</span>
                           </div>
                         </div>
                       </div>
@@ -568,11 +544,11 @@ function LoyaltyManagementPage() {
                           You are <span className="font-bold text-slate-900">21,750 points</span> away from <span className="font-bold text-blue-700">PLATINUM Tier</span>
                         </div>
                         <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
-                          <div className="bg-emerald-500 h-full rounded-full" style={{ width: "78.25%" }} />
+                          <div className="bg-emerald-500 h-full rounded-full" style={{ width: "0%" }} />
                         </div>
                         <div className="flex justify-between text-[10px] text-slate-500 font-semibold">
-                          <span>78,250 / 100,000 pts</span>
-                          <span className="font-bold text-emerald-700">78.25%</span>
+                          <span>—</span>
+                          <span className="font-bold text-emerald-700">—</span>
                         </div>
                       </div>
                     </div>
@@ -660,7 +636,7 @@ function LoyaltyManagementPage() {
                           </div>
                           <div className="flex items-center justify-between mt-1">
                             <div className="text-base font-extrabold text-slate-900 font-mono">
-                              86<span className="text-[10px] text-slate-400 font-normal">/100</span>
+                              —<span className="text-[10px] text-slate-400 font-normal">/100</span>
                             </div>
                             <div className="relative inline-flex items-center justify-center shrink-0">
                               <svg width="28" height="28" className="-rotate-90">
@@ -677,26 +653,26 @@ function LoyaltyManagementPage() {
                                   fill="transparent"
                                 />
                               </svg>
-                              <span className="absolute text-[7px] font-bold font-mono text-emerald-700">86%</span>
+                              <span className="absolute text-[7px] font-bold font-mono text-emerald-700">—</span>
                             </div>
                           </div>
                         </div>
 
                         <div className="p-2.5 bg-white rounded-lg border border-slate-200 flex flex-col justify-between">
                           <div className="text-[10px] text-slate-500 font-semibold truncate">Transactions (Yr)</div>
-                          <div className="text-base font-extrabold text-slate-900 mt-1">18</div>
+                          <div className="text-base font-extrabold text-slate-900 mt-1">—</div>
                           <div className="text-[9px] text-slate-400">Total verified</div>
                         </div>
 
                         <div className="p-2.5 bg-white rounded-lg border border-slate-200 flex flex-col justify-between">
                           <div className="text-[10px] text-slate-500 font-semibold truncate">Last Interaction</div>
-                          <div className="text-xs font-bold text-slate-900 mt-1 truncate">15 Apr 2024</div>
+                          <div className="text-xs font-bold text-slate-900 mt-1 truncate">—</div>
                           <div className="text-[9px] text-slate-400">Via Web Portal</div>
                         </div>
 
                         <div className="p-2.5 bg-white rounded-lg border border-slate-200 flex flex-col justify-between">
                           <div className="text-[10px] text-slate-500 font-semibold truncate">Engagement Streak</div>
-                          <div className="text-xs font-bold text-emerald-700 mt-1 truncate">6 Months</div>
+                          <div className="text-xs font-bold text-emerald-700 mt-1 truncate">—</div>
                           <div className="text-[9px] text-slate-400">Consecutive active</div>
                         </div>
                       </div>
@@ -844,11 +820,10 @@ function LoyaltyManagementPage() {
                       <div className="space-y-2 text-xs">
                         <div className="p-2 bg-white rounded border border-slate-200 flex justify-between items-center">
                           <span className="text-slate-600 font-medium">Total Referred</span>
-                          <span className="font-bold text-slate-900">4 Customers</span>
+                          <span className="font-bold text-slate-900">—</span>
                         </div>
                         <div className="p-2 bg-white rounded border border-slate-200 flex justify-between items-center">
                           <span className="text-slate-600 font-medium">Referral Points Earned</span>
-                          <span className="font-bold text-emerald-700 font-mono">+12,000 pts</span>
                         </div>
                         <div className="p-2 bg-white rounded border border-slate-200 flex justify-between items-center">
                           <span className="text-slate-600 font-medium">Referral Code</span>
@@ -868,7 +843,7 @@ function LoyaltyManagementPage() {
                       <div className="space-y-2 text-xs">
                         <div className="p-2 bg-white rounded border border-slate-200 flex justify-between items-center">
                           <span className="text-slate-600 font-medium">Avg Order Value</span>
-                          <span className="font-bold text-slate-900">₹ 8,45,000</span>
+                          <span className="font-bold text-slate-900">—</span>
                         </div>
                         <div className="p-2 bg-white rounded border border-slate-200 flex justify-between items-center">
                           <span className="text-slate-600 font-medium">Points Velocity</span>
@@ -876,7 +851,7 @@ function LoyaltyManagementPage() {
                         </div>
                         <div className="p-2 bg-white rounded border border-slate-200 flex justify-between items-center">
                           <span className="text-slate-600 font-medium">Retention Probability</span>
-                          <span className="font-bold text-emerald-700">94%</span>
+                          <span className="font-bold text-emerald-700">—</span>
                         </div>
                       </div>
                     </div>
@@ -923,7 +898,7 @@ function LoyaltyManagementPage() {
 
                       <div className="p-2 bg-slate-50 rounded-lg border border-slate-200 flex justify-between items-center">
                         <span className="text-[10px] text-slate-500 font-semibold">Member Since</span>
-                        <span className="font-bold text-slate-800 text-xs">01 Jan 2024</span>
+                        <span className="font-bold text-slate-800 text-xs">—</span>
                       </div>
                     </div>
                   </div>
@@ -988,7 +963,7 @@ function LoyaltyManagementPage() {
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">Loyalty Program</label>
-                  <input type="text" defaultValue="Magnertia Rewards" className="w-full h-8 px-2 border rounded text-xs" />
+                  <input type="text" className="w-full h-8 px-2 border rounded text-xs" />
                 </div>
               </div>
               <div className="flex justify-end gap-2 border-t pt-3">

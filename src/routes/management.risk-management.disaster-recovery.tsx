@@ -166,10 +166,10 @@ function DisasterRecoveryPage() {
     itService: "",
     application: "",
     criticality: "Critical",
-    rto: "4 hours",
-    rpo: "30 mins",
+    rto: "",
+    rpo: "",
     status: "Active",
-    owner: "IT Systems Team",
+    owner: "",
   });
 
   const handleExportCSV = () => {
@@ -391,13 +391,10 @@ function DisasterRecoveryPage() {
                   <Server className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">8</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Critical Systems
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 14%
-                  </span>
                 </div>
               </Card>
 
@@ -407,13 +404,10 @@ function DisasterRecoveryPage() {
                   <AlertTriangle className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">2</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     High Risk Items
                   </div>
-                  <span className="text-[10px] font-bold text-red-600">
-                    ↑ 100%
-                  </span>
                 </div>
               </Card>
 
@@ -423,13 +417,10 @@ function DisasterRecoveryPage() {
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">3</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Tests Due
                   </div>
-                  <span className="text-[10px] font-bold text-red-600">
-                    ↑ 50%
-                  </span>
                 </div>
               </Card>
 
@@ -439,13 +430,10 @@ function DisasterRecoveryPage() {
                   <CheckCircle className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">6</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Tests Completed
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 200%
-                  </span>
                 </div>
               </Card>
 
@@ -455,13 +443,10 @@ function DisasterRecoveryPage() {
                   <ListTodo className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">5</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Open Actions
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↓ 29%
-                  </span>
                 </div>
               </Card>
 
@@ -471,13 +456,10 @@ function DisasterRecoveryPage() {
                   <Shield className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-foreground">96%</div>
+                  <div className="text-xl font-black text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     DR Readiness
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600">
-                    ↑ 8%
-                  </span>
                 </div>
               </Card>
             </div>
@@ -1501,13 +1483,7 @@ function DisasterRecoveryPage() {
                   <span className="text-xs font-bold text-foreground block">
                     Disaster Disruption Impact Assessment
                   </span>
-                  {[
-                    { area: "Revenue Impact", score: 5, desc: "₹1.2 Cr / hr during total ERP & charging outage" },
-                    { area: "Customer Service Impact", score: 4, desc: "High customer friction on failed charging app auth" },
-                    { area: "Operational Interruption", score: 4, desc: "Production lines halted due to MES subledger lock" },
-                    { area: "Data Integrity & Compliance", score: 5, desc: "Strict GST & ISO 27001 data consistency requirements" },
-                    { area: "Brand Reputation", score: 3, desc: "Public scrutiny mitigated if restored within 4h RTO" },
-                  ].map((bia) => (
+                  {([] as Array<{ area: string; score: number; desc: string }>).map((bia) => (
                     <div
                       key={bia.area}
                       className="p-2.5 rounded border border-border/60 bg-muted/20 flex items-center justify-between"
@@ -1718,7 +1694,7 @@ function DisasterRecoveryPage() {
                   <span className="text-[10px] text-muted-foreground block font-bold uppercase">
                     RPO Compliance
                   </span>
-                  <div className="text-lg font-black text-emerald-600 mt-0.5">99.8%</div>
+                  <div className="text-lg font-black text-emerald-600 mt-0.5">—</div>
                   <span className="text-[10px] text-muted-foreground">Within 30m Target</span>
                 </div>
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
@@ -1759,40 +1735,7 @@ function DisasterRecoveryPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    {[
-                      {
-                        tier: "Core ERP Transactions (PostgreSQL / Aurora)",
-                        schedule: "Continuous WAL + Hourly Snapshot",
-                        rpo: "15 mins",
-                        retention: "7 Years Statutory",
-                        hash: "SHA256: 8f4e2...a901",
-                        vault: "AWS S3 Glacier Flexible Vault",
-                      },
-                      {
-                        tier: "EV Station Telemetry & OCPP Logs",
-                        schedule: "Hourly Micro-batch",
-                        rpo: "30 mins",
-                        retention: "3 Years Operational",
-                        hash: "SHA256: 12ab9...c440",
-                        vault: "Bangalore Cold Archive",
-                      },
-                      {
-                        tier: "Document Attachments & Invoices",
-                        schedule: "Daily Differential at 02:00",
-                        rpo: "1 hour",
-                        retention: "10 Years Tax Audit",
-                        hash: "SHA256: 77dc3...ef88",
-                        vault: "Multi-AZ Object Store",
-                      },
-                      {
-                        tier: "Container Images & IaC Terraform State",
-                        schedule: "Triggered on Git Tag Release",
-                        rpo: "Zero Loss",
-                        retention: "Perpetual Golden",
-                        hash: "SHA256: 99ba4...ff12",
-                        vault: "Encrypted ECR + Vault",
-                      },
-                    ].map((row, idx) => (
+                    {([] as Array<{ tier: string; schedule: string; rpo: string; retention: string; hash: string; vault: string }>).map((row, idx) => (
                       <tr key={idx} className="hover:bg-muted/10">
                         <td className="py-2.5 px-3 font-semibold text-foreground">
                           {row.tier}
@@ -2683,7 +2626,7 @@ function DisasterRecoveryPage() {
               <Label className="text-xs font-bold">Traceability Notes</Label>
               <Textarea
                 placeholder="Explain the correlation between this incident and the DR trigger criteria..."
-                defaultValue="Incident caused partial DC loss; DR failover initiated under SOP-DR-04."
+                
                 className="text-xs h-16 mt-1 resize-none"
               />
             </div>

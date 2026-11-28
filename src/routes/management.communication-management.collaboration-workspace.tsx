@@ -192,11 +192,8 @@ function CollaborationWorkspacePage() {
                 <CheckSquare className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">24</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Open Tasks</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↓ 12%
-                </div>
               </div>
             </div>
 
@@ -206,11 +203,8 @@ function CollaborationWorkspacePage() {
                 <Users className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">18</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Members</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 20%
-                </div>
               </div>
             </div>
 
@@ -220,11 +214,8 @@ function CollaborationWorkspacePage() {
                 <Folder className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">86</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Documents</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 35%
-                </div>
               </div>
             </div>
 
@@ -234,9 +225,9 @@ function CollaborationWorkspacePage() {
                 <Calendar className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">5</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Upcoming Meetings</div>
-                <div className="text-[10px] font-bold text-slate-400">0%</div>
+                <div className="text-[10px] font-bold text-slate-400">—</div>
               </div>
             </div>
 
@@ -246,11 +237,8 @@ function CollaborationWorkspacePage() {
                 <MessageSquare className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">12</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Discussions</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 50%
-                </div>
               </div>
             </div>
 
@@ -260,11 +248,8 @@ function CollaborationWorkspacePage() {
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">3</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Open Issues</div>
-                <div className="text-[10px] font-bold text-rose-600 flex items-center gap-0.5">
-                  ↓ 25%
-                </div>
               </div>
             </div>
           </div>
@@ -355,32 +340,32 @@ function CollaborationWorkspacePage() {
               <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs space-y-3 text-xs">
                 <div className="flex items-center justify-between pb-1 border-b">
                   <h4 className="font-bold text-slate-900">Progress</h4>
-                  <span className="font-bold text-blue-600">42%</span>
+                  <span className="font-bold text-blue-600">—</span>
                 </div>
 
                 {/* Progress bar */}
                 <div>
                   <div className="flex justify-between text-[11px] text-slate-500 mb-1">
                     <span>Overall Completion</span>
-                    <span className="font-bold text-slate-800">42%</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: "42%" }} />
+                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                   </div>
                 </div>
 
                 <div className="space-y-1.5 pt-2 text-[11px]">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Tasks</span>
-                    <span className="font-semibold text-slate-800">12 / 24</span>
+                    <span className="font-semibold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Milestones</span>
-                    <span className="font-semibold text-slate-800">3 / 8</span>
+                    <span className="font-semibold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Documents</span>
-                    <span className="font-semibold text-slate-800">86</span>
+                    <span className="font-semibold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Issues</span>
@@ -829,7 +814,7 @@ function CollaborationWorkspacePage() {
                   ))}
                   <div className="flex flex-col items-center text-center">
                     <span className="h-7 w-7 rounded-full bg-slate-100 text-slate-500 font-bold text-[10px] flex items-center justify-center border border-slate-200">
-                      +13
+                      —
                     </span>
                     <span className="text-[10px] text-slate-400 mt-1">Others</span>
                   </div>

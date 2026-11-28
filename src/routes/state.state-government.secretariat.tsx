@@ -68,7 +68,7 @@ function SecretariatPage() {
   // Form State
   const [company, setCompany] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [office, setOffice] = useState("State Secretariat");
+  const [office, setOffice] = useState("");
   const [recordType, setRecordType] = useState("Government Representation");
   const [subject, setSubject] = useState("");
   const [fileNumber, setFileNumber] = useState("");

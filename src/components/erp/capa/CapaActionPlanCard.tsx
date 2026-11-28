@@ -48,8 +48,8 @@ export function CapaActionPlanCard({
   const [actionType, setActionType] = useState<CapaActionItem["actionType"]>("Corrective Action");
   const [description, setDescription] = useState("");
   const [assignedTo, setAssignedTo] = useState("");
-  const [department, setDepartment] = useState("Maintenance Engineering");
-  const [dueDate, setDueDate] = useState("20-Sep-2026");
+  const [department, setDepartment] = useState("");
+  const [dueDate, setDueDate] = useState("");
   const [evidenceNote, setEvidenceNote] = useState("");
 
   const handleAddSubmit = (e: React.FormEvent) => {

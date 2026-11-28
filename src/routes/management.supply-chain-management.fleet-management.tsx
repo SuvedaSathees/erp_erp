@@ -155,57 +155,9 @@ export const Route = createFileRoute("/management/supply-chain-management/fleet-
 });
 
 // --- SAMPLE DATA ---
-const FUEL_COST_TREND_DATA = [
-  { day: "1 Apr", cost: 35000 },
-  { day: "6 Apr", cost: 42000 },
-  { day: "11 Apr", cost: 38000 },
-  { day: "16 Apr", cost: 48000 },
-  { day: "21 Apr", cost: 44000 },
-  { day: "26 Apr", cost: 52000 },
-];
+const FUEL_COST_TREND_DATA = [] as Array<{ day: string; cost: number }>;
 
-const RECENT_TRIPS_DATA = [
-  {
-    id: "TRP-2026-00482",
-    source: "Chennai DC",
-    destination: "Bengaluru WH",
-    distance: "385",
-    date: "26 Apr 2026",
-    status: "In Transit",
-  },
-  {
-    id: "TRP-2026-00475",
-    source: "Bengaluru WH",
-    destination: "Chennai DC",
-    distance: "385",
-    date: "22 Apr 2026",
-    status: "Completed",
-  },
-  {
-    id: "TRP-2026-00462",
-    source: "Chennai DC",
-    destination: "Hosur Plant",
-    distance: "75",
-    date: "18 Apr 2026",
-    status: "Completed",
-  },
-  {
-    id: "TRP-2026-00455",
-    source: "Hosur Plant",
-    destination: "Mysuru Site",
-    distance: "128",
-    date: "15 Apr 2026",
-    status: "Completed",
-  },
-  {
-    id: "TRP-2026-00448",
-    source: "Chennai DC",
-    destination: "Coimbatore DC",
-    distance: "512",
-    date: "12 Apr 2026",
-    status: "Completed",
-  },
-];
+const RECENT_TRIPS_DATA = [] as Array<{ id: string; source: string; destination: string; distance: string; date: string; status: string }>;
 
 const COMPLIANCE_DOCS = [
   { doc: "Registration Certificate", validTill: "14 Jan 2029", status: "Valid" },
@@ -230,9 +182,9 @@ const INSPECTION_ITEMS = [
 
 function FleetPage() {
   // Header State
-  const [fleetId] = useState("FLT-2026-00128");
-  const [vehicleId] = useState("VEH-2026-00458");
-  const [vehicleNumber, setVehicleNumber] = useState("KA-04-E-4521");
+  const [fleetId] = useState("");
+  const [vehicleId] = useState("");
+  const [vehicleNumber, setVehicleNumber] = useState("");
   const [fleetCategory, setFleetCategory] = useState("Heavy Commercial Vehicle");
   const [ownershipType, setOwnershipType] = useState("Company Owned");
   const [businessUnit, setBusinessUnit] = useState("Magnertia Manufacturing");
@@ -240,8 +192,8 @@ function FleetPage() {
   const [vehicleStatus, setVehicleStatus] = useState("On Trip");
   const [gpsStatus] = useState("● Online");
   const [priority, setPriority] = useState("High");
-  const [regDate, setRegDate] = useState("2024-01-15");
-  const [insuranceDate, setInsuranceDate] = useState("2025-01-14");
+  const [regDate, setRegDate] = useState("");
+  const [insuranceDate, setInsuranceDate] = useState("");
 
   // Modals State
   const [showAllocateModal, setShowAllocateModal] = useState(false);
@@ -256,9 +208,9 @@ function FleetPage() {
   const [showAddVehicleModal, setShowAddVehicleModal] = useState(false);
 
   // Form states for dialogs
-  const [fuelQuantity, setFuelQuantity] = useState("120");
-  const [fuelRate, setFuelRate] = useState("92.50");
-  const [odometerReading, setOdometerReading] = useState("84640");
+  const [fuelQuantity, setFuelQuantity] = useState("");
+  const [fuelRate, setFuelRate] = useState("");
+  const [odometerReading, setOdometerReading] = useState("");
 
   const fuelCost = useMemo(() => {
     const qty = parseFloat(fuelQuantity) || 0;
@@ -542,7 +494,7 @@ function FleetPage() {
                       <Truck className="h-4 w-4" />
                     </div>
                     <span className="text-[10px] text-muted-foreground font-medium block">Total Fleet</span>
-                    <div className="text-lg font-bold text-foreground mt-0.5">128</div>
+                    <div className="text-lg font-bold text-foreground mt-0.5">—</div>
                     <span className="text-[9px] text-muted-foreground block">All Vehicles</span>
                   </div>
 
@@ -552,8 +504,8 @@ function FleetPage() {
                       <CheckCircle2 className="h-4 w-4" />
                     </div>
                     <span className="text-[10px] text-muted-foreground font-medium block">Active</span>
-                    <div className="text-lg font-bold text-foreground mt-0.5">96</div>
-                    <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-medium block">75.00%</span>
+                    <div className="text-lg font-bold text-foreground mt-0.5">—</div>
+                    <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-medium block">—</span>
                   </div>
 
                   {/* On Trip */}
@@ -562,8 +514,8 @@ function FleetPage() {
                       <Truck className="h-4 w-4" />
                     </div>
                     <span className="text-[10px] text-muted-foreground font-medium block">On Trip</span>
-                    <div className="text-lg font-bold text-foreground mt-0.5">58</div>
-                    <span className="text-[9px] text-blue-600 dark:text-blue-400 font-medium block">45.31%</span>
+                    <div className="text-lg font-bold text-foreground mt-0.5">—</div>
+                    <span className="text-[9px] text-blue-600 dark:text-blue-400 font-medium block">—</span>
                   </div>
 
                   {/* Under Maint. */}
@@ -572,8 +524,8 @@ function FleetPage() {
                       <Wrench className="h-4 w-4" />
                     </div>
                     <span className="text-[10px] text-muted-foreground font-medium block">Under Maint.</span>
-                    <div className="text-lg font-bold text-foreground mt-0.5">12</div>
-                    <span className="text-[9px] text-amber-600 dark:text-amber-400 font-medium block">9.38%</span>
+                    <div className="text-lg font-bold text-foreground mt-0.5">—</div>
+                    <span className="text-[9px] text-amber-600 dark:text-amber-400 font-medium block">—</span>
                   </div>
 
                   {/* Idle */}
@@ -582,8 +534,8 @@ function FleetPage() {
                       <Clock className="h-4 w-4" />
                     </div>
                     <span className="text-[10px] text-muted-foreground font-medium block">Idle</span>
-                    <div className="text-lg font-bold text-foreground mt-0.5">18</div>
-                    <span className="text-[9px] text-purple-600 dark:text-purple-400 font-medium block">14.06%</span>
+                    <div className="text-lg font-bold text-foreground mt-0.5">—</div>
+                    <span className="text-[9px] text-purple-600 dark:text-purple-400 font-medium block">—</span>
                   </div>
 
                   {/* Unavailable */}
@@ -592,8 +544,8 @@ function FleetPage() {
                       <X className="h-4 w-4" />
                     </div>
                     <span className="text-[10px] text-muted-foreground font-medium block">Unavailable</span>
-                    <div className="text-lg font-bold text-foreground mt-0.5">8</div>
-                    <span className="text-[9px] text-red-600 dark:text-red-400 font-medium block">6.25%</span>
+                    <div className="text-lg font-bold text-foreground mt-0.5">—</div>
+                    <span className="text-[9px] text-red-600 dark:text-red-400 font-medium block">—</span>
                   </div>
                 </div>
               </div>
@@ -643,7 +595,7 @@ function FleetPage() {
                       </div>
                       <div className="grid grid-cols-3 gap-2 pt-2.5 mt-2.5 border-t text-[11px] font-mono">
                         <div><span className="text-[9px] text-muted-foreground block font-sans">Speed</span><strong className="text-foreground">58 km/h</strong></div>
-                        <div><span className="text-[9px] text-muted-foreground block font-sans">Odometer</span><strong className="text-foreground">48,290 km</strong></div>
+                        <div><span className="text-[9px] text-muted-foreground block font-sans">Odometer</span><strong className="text-foreground">—</strong></div>
                         <div><span className="text-[9px] text-muted-foreground block font-sans">Fuel Level</span><strong className="text-emerald-600">76% (380L)</strong></div>
                       </div>
                     </div>
@@ -676,11 +628,11 @@ function FleetPage() {
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Current Odometer</span>
-                        <strong className="text-foreground font-mono">84,520 KM</strong>
+                        <strong className="text-foreground font-mono">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Load Capacity</span>
-                        <strong className="text-primary font-mono">25,000 KG</strong>
+                        <strong className="text-primary font-mono">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Seating Capacity</span>
@@ -688,11 +640,11 @@ function FleetPage() {
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/40">
                         <span className="text-muted-foreground">Purchase Date</span>
-                        <span className="text-foreground">15 Jan 2024</span>
+                        <span className="text-foreground">—</span>
                       </div>
                       <div className="flex justify-between py-0.5">
                         <span className="text-muted-foreground">Purchase Cost</span>
-                        <strong className="text-foreground font-mono">₹ 32,50,000</strong>
+                        <strong className="text-foreground font-mono">—</strong>
                       </div>
                     </div>
                   </div>
@@ -739,7 +691,7 @@ function FleetPage() {
                           </PieChart>
                         </ResponsiveContainer>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                          <span className="text-xl font-extrabold text-foreground">73.6%</span>
+                          <span className="text-xl font-extrabold text-foreground">—</span>
                           <span className="text-[10px] text-muted-foreground">Utilization</span>
                         </div>
                       </div>
@@ -749,19 +701,19 @@ function FleetPage() {
                     <div className="space-y-2 mt-2 text-xs">
                       <div className="flex justify-between py-1 border-b border-border/50">
                         <span className="text-muted-foreground">Maximum Capacity</span>
-                        <strong className="font-mono text-foreground">25,000 KG</strong>
+                        <strong className="font-mono text-foreground">—</strong>
                       </div>
                       <div className="flex justify-between py-1 border-b border-border/50">
                         <span className="text-muted-foreground">Current Load</span>
-                        <strong className="font-mono text-emerald-600">18,400 KG</strong>
+                        <strong className="font-mono text-emerald-600">—</strong>
                       </div>
                       <div className="flex justify-between py-1 border-b border-border/50">
                         <span className="text-muted-foreground">Available Capacity</span>
-                        <strong className="font-mono text-blue-600">6,600 KG</strong>
+                        <strong className="font-mono text-blue-600">—</strong>
                       </div>
                       <div className="flex justify-between py-1 border-b border-border/50">
                         <span className="text-muted-foreground">Capacity Utilization</span>
-                        <strong className="font-mono text-foreground font-bold">73.6%</strong>
+                        <strong className="font-mono text-foreground font-bold">—</strong>
                       </div>
                       <div className="flex justify-between items-center py-1 border-b border-border/50">
                         <span className="text-muted-foreground">Overload Status</span>
@@ -847,11 +799,11 @@ function FleetPage() {
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/50">
                         <span className="text-muted-foreground">Distance Covered Today</span>
-                        <strong className="font-mono">248 KM</strong>
+                        <strong className="font-mono">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/50">
                         <span className="text-muted-foreground">Remaining Distance</span>
-                        <strong className="font-mono text-amber-600">137 KM</strong>
+                        <strong className="font-mono text-amber-600">—</strong>
                       </div>
                       <div className="flex justify-between py-0.5 border-b border-border/50">
                         <span className="text-muted-foreground">Estimated Arrival</span>
@@ -916,7 +868,7 @@ function FleetPage() {
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground">License Valid Till</span>
-                      <strong className="text-foreground">15 Feb 2027</strong>
+                      <strong className="text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground">Experience</span>
@@ -948,7 +900,7 @@ function FleetPage() {
                   <div className="space-y-2 text-xs">
                     <div className="flex justify-between py-1 border-b border-border/50">
                       <span className="text-muted-foreground">Trip Number</span>
-                      <strong className="font-mono text-primary font-bold">TRP-2026-00482</strong>
+                      <strong className="font-mono text-primary font-bold">—</strong>
                     </div>
                     <div className="flex justify-between py-1 border-b border-border/50">
                       <span className="text-muted-foreground">Trip Type</span>
@@ -964,15 +916,15 @@ function FleetPage() {
                     </div>
                     <div className="flex justify-between py-1 border-b border-border/50">
                       <span className="text-muted-foreground">Planned Departure</span>
-                      <span className="font-mono text-foreground">26 Apr 2026 10:00 AM</span>
+                      <span className="font-mono text-foreground">—</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-border/50">
                       <span className="text-muted-foreground">Actual Departure</span>
-                      <span className="font-mono text-foreground">26 Apr 2026 10:15 AM</span>
+                      <span className="font-mono text-foreground">—</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-border/50">
                       <span className="text-muted-foreground">Planned Arrival</span>
-                      <span className="font-mono text-foreground">26 Apr 2026 07:30 PM</span>
+                      <span className="font-mono text-foreground">—</span>
                     </div>
                     <div className="flex justify-between items-center py-1">
                       <span className="text-muted-foreground">Trip Status</span>
@@ -1012,15 +964,15 @@ function FleetPage() {
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground">Last Maintenance</span>
-                      <span className="font-mono text-foreground">10 Apr 2026</span>
+                      <span className="font-mono text-foreground">—</span>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground">Next Maintenance Date</span>
-                      <strong className="font-mono text-primary">10 May 2026</strong>
+                      <strong className="font-mono text-primary">—</strong>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground">Next Service Odometer</span>
-                      <strong className="font-mono text-foreground">90,000 KM</strong>
+                      <strong className="font-mono text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground">Maintenance Status</span>
@@ -1028,7 +980,7 @@ function FleetPage() {
                     </div>
                     <div className="flex justify-between py-0.5 border-b border-border/40">
                       <span className="text-muted-foreground">Maintenance Cost (YTD)</span>
-                      <strong className="font-mono text-foreground">₹ 28,450</strong>
+                      <strong className="font-mono text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between py-0.5">
                       <span className="text-muted-foreground">Open Maintenance</span>
@@ -1112,7 +1064,7 @@ function FleetPage() {
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/80">
                       <div className="flex items-center gap-2">
                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 text-xs font-bold">
-                          10
+                          —
                         </span>
                         <h3 className="font-semibold text-sm tracking-wide text-foreground uppercase">
                           Fuel Summary (This Month)
@@ -1132,23 +1084,19 @@ function FleetPage() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
                       <div className="p-2.5 rounded-lg border border-border/80 bg-background/50">
                         <span className="text-[10px] text-muted-foreground block">Total Fuel (Ltr)</span>
-                        <div className="text-base font-bold text-foreground font-mono">2,450.00</div>
-                        <span className="text-[9px] text-emerald-600 font-medium">↑ 8%</span>
+                        <div className="text-base font-bold text-foreground font-mono">—</div>
                       </div>
                       <div className="p-2.5 rounded-lg border border-border/80 bg-background/50">
                         <span className="text-[10px] text-muted-foreground block">Total Fuel Cost</span>
-                        <div className="text-base font-bold text-foreground font-mono">₹ 2,18,450</div>
-                        <span className="text-[9px] text-emerald-600 font-medium">↑ 3%</span>
+                        <div className="text-base font-bold text-foreground font-mono">—</div>
                       </div>
                       <div className="p-2.5 rounded-lg border border-border/80 bg-background/50">
                         <span className="text-[10px] text-muted-foreground block">Avg. Efficiency</span>
                         <div className="text-base font-bold text-emerald-600 font-mono">4.8 KM/L</div>
-                        <span className="text-[9px] text-emerald-600 font-medium">↑ 5%</span>
                       </div>
                       <div className="p-2.5 rounded-lg border border-border/80 bg-background/50">
                         <span className="text-[10px] text-muted-foreground block">Cost per KM</span>
-                        <div className="text-base font-bold text-foreground font-mono">₹ 28.45</div>
-                        <span className="text-[9px] text-emerald-600 font-medium">↓ 2%</span>
+                        <div className="text-base font-bold text-foreground font-mono">—</div>
                       </div>
                     </div>
 
@@ -1185,7 +1133,7 @@ function FleetPage() {
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/80">
                       <div className="flex items-center gap-2">
                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 text-xs font-bold">
-                          11
+                          —
                         </span>
                         <h3 className="font-semibold text-sm tracking-wide text-foreground uppercase">
                           Document & Compliance
@@ -1244,7 +1192,7 @@ function FleetPage() {
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/80">
                     <div className="flex items-center gap-2">
                       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 text-xs font-bold">
-                        12
+                        —
                       </span>
                       <h3 className="font-semibold text-sm tracking-wide text-foreground uppercase">
                         Quick Actions
@@ -1415,16 +1363,16 @@ function FleetPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs">Origin</Label>
-                <Input defaultValue="Chennai DC" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
               <div>
                 <Label className="text-xs">Destination</Label>
-                <Input defaultValue="Bengaluru Warehouse" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
             </div>
             <div>
               <Label className="text-xs">Estimated Distance</Label>
-              <Input defaultValue="385 KM" readOnly className="h-8 text-xs font-mono bg-muted/30" />
+              <Input readOnly className="h-8 text-xs font-mono bg-muted/30" />
             </div>
           </div>
           <DialogFooter>
@@ -1448,8 +1396,8 @@ function FleetPage() {
               <div className="flex justify-between"><span>Current Coordinates:</span><strong className="font-mono">12.7409° N, 77.8253° E</strong></div>
               <div className="flex justify-between"><span>Speed:</span><strong className="font-mono text-emerald-600">58 KM/H</strong></div>
               <div className="flex justify-between"><span>Location:</span><strong className="font-mono">Hosur Road, Tamil Nadu</strong></div>
-              <div className="flex justify-between"><span>Distance Covered:</span><strong className="font-mono">248 KM</strong></div>
-              <div className="flex justify-between"><span>Remaining:</span><strong className="font-mono text-primary">137 KM</strong></div>
+              <div className="flex justify-between"><span>Distance Covered:</span><strong className="font-mono">—</strong></div>
+              <div className="flex justify-between"><span>Remaining:</span><strong className="font-mono text-primary">—</strong></div>
             </div>
           </div>
           <DialogFooter>
@@ -1537,7 +1485,7 @@ function FleetPage() {
             </div>
             <div>
               <Label className="text-xs">Estimated Cost (₹)</Label>
-              <Input defaultValue="12500" className="h-8 text-xs font-mono" />
+              <Input className="h-8 text-xs font-mono" />
             </div>
           </div>
           <DialogFooter>
@@ -1594,7 +1542,7 @@ function FleetPage() {
             </div>
             <div>
               <Label className="text-xs">Expiry Date</Label>
-              <Input type="date" defaultValue="2025-09-15" className="h-8 text-xs" />
+              <Input type="date" className="h-8 text-xs" />
             </div>
           </div>
           <DialogFooter>

@@ -362,23 +362,23 @@ function ContractManagementPage() {
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-blue-600 font-medium flex items-center gap-1">● Committed</span>
-                    <strong>₹ 1,42,00,000</strong>
+                    <strong>—</strong>
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-amber-600 font-medium flex items-center gap-1">● Delivered</span>
-                    <strong>₹ 96,00,000</strong>
+                    <strong>—</strong>
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-teal-600 font-medium flex items-center gap-1">● Invoiced</span>
-                    <strong>₹ 82,50,000</strong>
+                    <strong>—</strong>
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-emerald-600 font-medium flex items-center gap-1">● Paid</span>
-                    <strong>₹ 75,00,000</strong>
+                    <strong>—</strong>
                   </div>
                   <div className="flex items-center justify-between gap-3 col-span-2 pt-0.5 border-t border-border">
                     <span className="text-primary font-medium flex items-center gap-1">● Remaining</span>
-                    <strong className="text-primary">₹ 1,06,00,000</strong>
+                    <strong className="text-primary">—</strong>
                   </div>
                 </div>
               </div>
@@ -478,34 +478,15 @@ function ContractManagementPage() {
                   </thead>
                   <tbody className="divide-y divide-border/60 text-foreground">
                     <tr>
-                      <td className="p-2.5 font-mono">1</td>
-                      <td className="p-2.5 font-bold">Fast DC Charger 60kW Dual Gun</td>
-                      <td className="p-2.5 font-mono text-muted-foreground">EV-CHG-60KW</td>
-                      <td className="p-2.5">Nos</td>
-                      <td className="p-2.5 text-right font-medium">100</td>
-                      <td className="p-2.5 text-right font-mono">₹ 1,50,000.00</td>
-                      <td className="p-2.5 text-right font-bold font-mono">₹ 1,50,00,000.00</td>
-                      <td className="p-2.5 text-center">
-                        <span className="rounded bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-[9px] font-bold">Active</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="p-2.5 font-mono">2</td>
-                      <td className="p-2.5 font-bold">AC Type-2 Commercial Charger 22kW</td>
-                      <td className="p-2.5 font-mono text-muted-foreground">EV-CHG-22KW</td>
-                      <td className="p-2.5">Nos</td>
-                      <td className="p-2.5 text-right font-medium">150</td>
-                      <td className="p-2.5 text-right font-mono">₹ 65,333.33</td>
-                      <td className="p-2.5 text-right font-bold font-mono">₹ 98,00,000.00</td>
-                      <td className="p-2.5 text-center">
-                        <span className="rounded bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-[9px] font-bold">Active</span>
+                      <td colSpan={8} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
                   <tfoot className="bg-muted/40 font-bold border-t border-border text-xs">
                     <tr>
                       <td colSpan={6} className="p-2.5">Total Contract Value</td>
-                      <td className="p-2.5 text-right text-primary font-black">₹ 2,48,00,000.00</td>
+                      <td className="p-2.5 text-right text-primary font-black">—</td>
                       <td></td>
                     </tr>
                   </tfoot>
@@ -721,7 +702,7 @@ function ContractManagementPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Contract Title *</label>
                   <input
                     type="text"
-                    defaultValue="Smart EV Charging Infrastructure Supply Agreement"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -740,7 +721,7 @@ function ContractManagementPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Vendor / Contracting Party *</label>
                   <input
                     type="text"
-                    defaultValue="ElectroMax Solutions Pvt. Ltd. (VEND-00452)"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -749,7 +730,7 @@ function ContractManagementPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Total Contract Value (INR) *</label>
                   <input
                     type="text"
-                    defaultValue="₹ 2,48,00,000.00"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-primary font-mono font-black"
                   />
                 </div>
@@ -847,7 +828,7 @@ function ContractManagementPage() {
 
               <div className="space-y-2 text-xs">
                 <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 space-y-1">
-                  <div>Contract Value: <strong className="text-emerald-700 dark:text-emerald-300 font-bold">₹ 2,48,00,000.00</strong></div>
+                  <div>Contract Value: <strong className="text-emerald-700 dark:text-emerald-300 font-bold">—</strong></div>
                   <div>Approver: <strong>Rahul Sharma (Procurement Head)</strong></div>
                   <div>Digital Signatures: <strong>Both Parties Verified</strong></div>
                 </div>

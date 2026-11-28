@@ -125,21 +125,21 @@ export function LeadGenerationPage() {
 
   // Form State
   const [formInfo, setFormInfo] = useState({
-    leadGenName: "EV Charging Infra - Q4 2026 Leads",
-    campaign: "Highway Charging Campaign",
-    objective: "Generate qualified leads for public EV charging infrastructure solutions.",
+    leadGenName: "",
+    campaign: "",
+    objective: "",
     leadSource: "Google Ads",
     leadType: "B2B - Enterprise",
-    targetLeads: "1,000",
-    mqlTarget: "500",
-    productService: "Autonomous W-EVSE",
-    targetSegment: "Fleet Operators",
-    sqlTarget: "100",
-    opportunityTarget: "₹5,00,00,000",
-    geography: ["India", "South Asia"],
-    startDate: "01-Oct-2026",
-    endDate: "31-Dec-2026",
-    budget: "₹25,00,000",
+    targetLeads: "",
+    mqlTarget: "",
+    productService: "",
+    targetSegment: "",
+    sqlTarget: "",
+    opportunityTarget: "",
+    geography: [] as string[],
+    startDate: "",
+    endDate: "",
+    budget: "",
     priority: "High",
     status: "Active",
   });
@@ -168,7 +168,7 @@ export function LeadGenerationPage() {
                   Active
                 </Badge>
                 <span className="text-sm font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded border border-primary/20">
-                  LG-2026-001
+                  —
                 </span>
                 <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded border border-border">
                   v1.0
@@ -245,14 +245,7 @@ export function LeadGenerationPage() {
           <div className="space-y-4">
             {/* Pipeline Stage Summary Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {[
-                { stage: "Total Captured", count: "1,280", pct: "+18%", color: "text-foreground", bg: "bg-muted/30" },
-                { stage: "Valid Contacts", count: "940", pct: "73.4%", color: "text-blue-600", bg: "bg-blue-500/10" },
-                { stage: "MQL (Qualified)", count: "620", pct: "66.0%", color: "text-purple-600", bg: "bg-purple-500/10" },
-                { stage: "SQL (Sales Ready)", count: "310", pct: "50.0%", color: "text-amber-600", bg: "bg-amber-500/10" },
-                { stage: "Active Deals", count: "95", pct: "30.6%", color: "text-emerald-600", bg: "bg-emerald-500/10" },
-                { stage: "Closed Won", count: "48", pct: "₹4.8 Cr", color: "text-primary font-bold", bg: "bg-primary/10" },
-              ].map((c) => (
+              {([] as Array<{ stage: string; count: string; pct: string; color: string; bg: string }>).map((c) => (
                 <div key={c.stage} className="card-soft p-3.5 border-border/80 flex flex-col justify-between">
                   <div className="text-[11px] font-medium text-muted-foreground">{c.stage}</div>
                   <div className="mt-1.5 flex items-baseline justify-between">
@@ -269,7 +262,7 @@ export function LeadGenerationPage() {
                 <div className="flex items-center gap-2">
                   <Filter className="h-4 w-4 text-primary" />
                   <h3 className="font-bold text-sm text-foreground">Active Leads Qualification Pipeline</h3>
-                  <Badge variant="outline" className="text-xs font-mono ml-2">1,280 Records</Badge>
+                  <Badge variant="outline" className="text-xs font-mono ml-2">—</Badge>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
@@ -399,49 +392,10 @@ export function LeadGenerationPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60">
-                    <tr className="hover:bg-muted/20">
-                      <td className="p-2.5 font-mono text-primary font-bold">LD-2026-1082</td>
-                      <td className="p-2.5 font-semibold text-foreground">Ramesh Krishnamurthy</td>
-                      <td className="p-2.5 text-foreground">GreenFleet Logistics Pvt Ltd</td>
-                      <td className="p-2.5 text-muted-foreground">VP Fleet Operations</td>
-                      <td className="p-2.5">Google Ads</td>
-                      <td className="p-2.5 font-bold text-red-600">85 (Hot)</td>
-                      <td className="p-2.5"><Badge className="bg-emerald-500/10 text-emerald-600 text-[10px]">Valid & Enriched</Badge></td>
-                      <td className="p-2.5"><span className="font-semibold text-primary">MQL</span></td>
-                      <td className="p-2.5 text-muted-foreground">Arun Kumar</td>
-                    </tr>
-                    <tr className="hover:bg-muted/20">
-                      <td className="p-2.5 font-mono text-primary font-bold">LD-2026-1083</td>
-                      <td className="p-2.5 font-semibold text-foreground">Priya Sundaram</td>
-                      <td className="p-2.5 text-foreground">UrbanInfra Real Estate</td>
-                      <td className="p-2.5 text-muted-foreground">Facility Director</td>
-                      <td className="p-2.5">Website Form</td>
-                      <td className="p-2.5 font-bold text-emerald-600">72 (Warm)</td>
-                      <td className="p-2.5"><Badge className="bg-emerald-500/10 text-emerald-600 text-[10px]">Valid & Enriched</Badge></td>
-                      <td className="p-2.5"><span className="font-semibold text-amber-600">Nurturing</span></td>
-                      <td className="p-2.5 text-muted-foreground">Priya Sharma</td>
-                    </tr>
-                    <tr className="hover:bg-muted/20">
-                      <td className="p-2.5 font-mono text-primary font-bold">LD-2026-1084</td>
-                      <td className="p-2.5 font-semibold text-foreground">Vikram Menon</td>
-                      <td className="p-2.5 text-foreground">EV Transit Hubs Ltd</td>
-                      <td className="p-2.5 text-muted-foreground">CTO</td>
-                      <td className="p-2.5">LinkedIn Ad</td>
-                      <td className="p-2.5 font-bold text-emerald-600">68 (Warm)</td>
-                      <td className="p-2.5"><Badge className="bg-emerald-500/10 text-emerald-600 text-[10px]">Valid</Badge></td>
-                      <td className="p-2.5"><span className="font-semibold text-amber-600">Nurturing</span></td>
-                      <td className="p-2.5 text-muted-foreground">Karthik Raja</td>
-                    </tr>
-                    <tr className="hover:bg-muted/20">
-                      <td className="p-2.5 font-mono text-primary font-bold">LD-2026-1085</td>
-                      <td className="p-2.5 font-semibold text-foreground">Anita Radhakrishnan</td>
-                      <td className="p-2.5 text-foreground">Coimbatore Smart City Corp</td>
-                      <td className="p-2.5 text-muted-foreground">Superintending Engineer</td>
-                      <td className="p-2.5">GeM Tender</td>
-                      <td className="p-2.5 font-bold text-red-600">91 (High Intent)</td>
-                      <td className="p-2.5"><Badge className="bg-emerald-500/10 text-emerald-600 text-[10px]">Government Verified</Badge></td>
-                      <td className="p-2.5"><span className="font-semibold text-blue-600">SQL Handoff</span></td>
-                      <td className="p-2.5 text-muted-foreground">Govt Sales Desk</td>
+                    <tr>
+                      <td colSpan={9} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -489,19 +443,15 @@ export function LeadGenerationPage() {
                 <div className="space-y-2 text-xs">
                   <div className="p-2 rounded bg-muted/30 flex justify-between">
                     <span>Target Industry Fit (Logistics / Transit Bus / RE)</span>
-                    <span className="font-bold text-primary">+25 pts</span>
                   </div>
                   <div className="p-2 rounded bg-muted/30 flex justify-between">
                     <span>Fleet Size &gt; 50 Commercial Vehicles</span>
-                    <span className="font-bold text-primary">+20 pts</span>
                   </div>
                   <div className="p-2 rounded bg-muted/30 flex justify-between">
                     <span>Demo Form Submission & Specification Request</span>
-                    <span className="font-bold text-primary">+25 pts</span>
                   </div>
                   <div className="p-2 rounded bg-muted/30 flex justify-between">
                     <span>Budget &gt; ₹50 Lakh Approved for FY26</span>
-                    <span className="font-bold text-primary">+20 pts</span>
                   </div>
                 </div>
               </div>
@@ -553,17 +503,17 @@ export function LeadGenerationPage() {
                 <div className="p-3 rounded bg-red-500/10 border border-red-500/20">
                   <div className="font-bold text-red-600">Critical Lead SLA</div>
                   <div className="text-foreground font-semibold mt-1">&lt; 15 Minutes</div>
-                  <div className="text-[10px] text-muted-foreground mt-0.5">Compliance: 98.2%</div>
+                  <div className="text-[10px] text-muted-foreground mt-0.5">Compliance: —</div>
                 </div>
                 <div className="p-3 rounded bg-amber-500/10 border border-amber-500/20">
                   <div className="font-bold text-amber-600">High Lead SLA</div>
                   <div className="text-foreground font-semibold mt-1">&lt; 1 Hour</div>
-                  <div className="text-[10px] text-muted-foreground mt-0.5">Compliance: 95.4%</div>
+                  <div className="text-[10px] text-muted-foreground mt-0.5">Compliance: —</div>
                 </div>
                 <div className="p-3 rounded bg-blue-500/10 border border-blue-500/20">
                   <div className="font-bold text-blue-600">Medium Lead SLA</div>
                   <div className="text-foreground font-semibold mt-1">&lt; 4 Hours</div>
-                  <div className="text-[10px] text-muted-foreground mt-0.5">Compliance: 96.1%</div>
+                  <div className="text-[10px] text-muted-foreground mt-0.5">Compliance: —</div>
                 </div>
                 <div className="p-3 rounded bg-emerald-500/10 border border-emerald-500/20">
                   <div className="font-bold text-emerald-600">Average Response Time</div>
@@ -595,7 +545,7 @@ export function LeadGenerationPage() {
                   <label className="text-muted-foreground font-medium">Campaign Name</label>
                   <input
                     type="text"
-                    defaultValue="Highway Charging Campaign"
+                    
                     className="mt-1 w-full rounded border border-border bg-background px-3 py-1.5"
                   />
                 </div>

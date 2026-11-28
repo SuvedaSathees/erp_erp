@@ -23,16 +23,7 @@ export const Route = createFileRoute("/revenue")({
   component: RevenuePage,
 });
 
-const revenueByStation = [
-  { station: "Bengaluru – Whitefield Hub", revenue: 4_820_000, sessions: 8420 },
-  { station: "Mumbai – BKC Tower", revenue: 4_310_000, sessions: 7180 },
-  { station: "Delhi – Aerocity Plaza", revenue: 3_950_000, sessions: 6720 },
-  { station: "Hyderabad – HITEC City", revenue: 3_580_000, sessions: 6240 },
-  { station: "Pune – Hinjewadi Park", revenue: 3_120_000, sessions: 5410 },
-  { station: "Chennai – OMR Tech Park", revenue: 2_880_000, sessions: 4980 },
-  { station: "Gurugram – Cyber Hub", revenue: 2_640_000, sessions: 4520 },
-  { station: "Ahmedabad – SG Road", revenue: 2_210_000, sessions: 3840 },
-];
+const revenueByStation = [] as Array<{ station: string; revenue: number; sessions: number }>;
 
 function RevenuePage() {
   const { data } = useQuery({
@@ -67,27 +58,27 @@ function RevenuePage() {
         <KpiCard
           label="Top Revenue Stream"
           value={formatCurrency(revenueSources[0]?.value ?? 0, true)}
-          delta={{ value: "11.2%", positive: true }}
+          
           icon={CircleDollarSign}
           hint={revenueSources[0]?.name ?? "—"}
         />
         <KpiCard
           label="Second Stream"
           value={formatCurrency(revenueSources[1]?.value ?? 0, true)}
-          delta={{ value: "9.4%", positive: true }}
+          
           icon={Users}
           tone="success"
         />
         <KpiCard
           label="Third Stream"
           value={formatCurrency(revenueSources[2]?.value ?? 0, true)}
-          delta={{ value: "4.1%", positive: true }}
+          
           icon={Briefcase}
         />
         <KpiCard
           label="Other Revenue"
           value={formatCurrency(revenueSources[3]?.value ?? 0, true)}
-          delta={{ value: "2.3%", positive: false }}
+          
           icon={TrendingUp}
           tone="warning"
         />
@@ -151,14 +142,7 @@ function RevenuePage() {
           </h3>
           <p className="text-xs text-muted-foreground">Top contributing cities</p>
           <ul className="mt-4 space-y-3">
-            {[
-              { city: "Bengaluru", value: 14820000, pct: 30 },
-              { city: "Mumbai", value: 11240000, pct: 23 },
-              { city: "Delhi NCR", value: 9680000, pct: 20 },
-              { city: "Hyderabad", value: 6580000, pct: 14 },
-              { city: "Pune", value: 3120000, pct: 7 },
-              { city: "Others", value: 2835000, pct: 6 },
-            ].map((r) => (
+            {([] as Array<{ city: string; value: number; pct: number }>).map((r) => (
               <li key={r.city}>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-foreground">{r.city}</span>

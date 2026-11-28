@@ -131,38 +131,7 @@ export function CertificationBodiesPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "CB-2026-0001",
-      bodyName: "TÜV SÜD South Asia Pvt Ltd",
-      category: "EV / EVSE Specific Testing & Certification Body",
-      accreditationStatus: "NABL & NABCB Accredited",
-      contactPerson: "Dr. Anand Rajan",
-      phone: "+91 98402 11987",
-      email: "anand.rajan@tuvsud.com",
-      status: "Empaneled",
-      engagementType: "Certification Project",
-      contractValue: "₹8,50,000",
-      checklistScore: "9/9",
-      rating: "4.9 / 5.0",
-      validTill: "31 Dec 2028",
-    },
-    {
-      id: "CB-2026-0002",
-      bodyName: "Bureau Veritas India Pvt Ltd",
-      category: "Management System Certification Body",
-      accreditationStatus: "NABCB Accredited",
-      contactPerson: "Priya Sundaram",
-      phone: "+91 94440 33412",
-      email: "priya.s@bureauveritas.com",
-      status: "Active",
-      engagementType: "Surveillance Audit",
-      contractValue: "₹3,20,000 / yr",
-      checklistScore: "9/9",
-      rating: "4.8 / 5.0",
-      validTill: "30 Jun 2027",
-    },
-  ]);
+  const [register, setRegister] = useState<any[]>([]);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

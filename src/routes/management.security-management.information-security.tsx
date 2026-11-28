@@ -127,11 +127,7 @@ function InformationSecurityPage() {
                 <Database className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">2,486</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 6%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -141,11 +137,7 @@ function InformationSecurityPage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">684</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 8%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -155,11 +147,7 @@ function InformationSecurityPage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">142</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↓ 12%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -169,11 +157,7 @@ function InformationSecurityPage() {
                 <ShieldAlert className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">38</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 4%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -183,11 +167,7 @@ function InformationSecurityPage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">5</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↓ 29%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -197,11 +177,7 @@ function InformationSecurityPage() {
                 <FileCheck2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">96.4%</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 3%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -211,11 +187,7 @@ function InformationSecurityPage() {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">94.8%</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 2%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
         </div>
 
@@ -242,7 +214,7 @@ function InformationSecurityPage() {
                 </ResponsiveContainer>
               </div>
               <div className="absolute top-[60px] text-center">
-                <span className="font-display text-lg font-bold text-foreground">2,486</span>
+                <span className="font-display text-lg font-bold text-foreground">—</span>
                 <p className="text-[10px] text-muted-foreground font-semibold">Assets</p>
               </div>
             </div>
@@ -318,21 +290,21 @@ function InformationSecurityPage() {
               <div className="grid grid-cols-5 gap-1 items-center text-[10px] text-muted-foreground">
                 <span className="text-[9px]">High</span>
                 <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">0</div>
-                <div className="h-6 rounded bg-amber-500/15 flex items-center justify-center font-bold">12</div>
+                <div className="h-6 rounded bg-amber-500/15 flex items-center justify-center font-bold">—</div>
                 <div className="h-6 rounded bg-rose-500/20 text-rose-700 flex items-center justify-center font-bold">9</div>
                 <div className="h-6 rounded bg-rose-500/30 text-rose-800 flex items-center justify-center font-bold">0</div>
               </div>
               <div className="grid grid-cols-5 gap-1 items-center text-[10px] text-muted-foreground">
                 <span className="text-[9px]">Medium</span>
                 <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">2</div>
-                <div className="h-6 rounded bg-emerald-500/15 flex items-center justify-center font-bold">28</div>
+                <div className="h-6 rounded bg-emerald-500/15 flex items-center justify-center font-bold">—</div>
                 <div className="h-6 rounded bg-amber-500/15 flex items-center justify-center font-bold">4</div>
                 <div className="h-6 rounded bg-rose-500/20 text-rose-700 flex items-center justify-center font-bold">1</div>
               </div>
               <div className="grid grid-cols-5 gap-1 items-center text-[10px] text-muted-foreground">
                 <span className="text-[9px]">Low</span>
-                <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">21</div>
-                <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">14</div>
+                <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">—</div>
+                <div className="h-6 rounded bg-emerald-500/10 flex items-center justify-center font-bold">—</div>
                 <div className="h-6 rounded bg-emerald-500/15 flex items-center justify-center font-bold">2</div>
                 <div className="h-6 rounded bg-amber-500/15 flex items-center justify-center font-bold">0</div>
               </div>
@@ -365,7 +337,7 @@ function InformationSecurityPage() {
                 </ResponsiveContainer>
               </div>
               <div className="absolute top-[60px] text-center">
-                <span className="font-display text-lg font-bold text-foreground">2,486</span>
+                <span className="font-display text-lg font-bold text-foreground">—</span>
                 <p className="text-[10px] text-muted-foreground font-semibold">Assets</p>
               </div>
             </div>
@@ -392,7 +364,7 @@ function InformationSecurityPage() {
               <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 border border-emerald-500/20">
                 Active
               </span>
-              <span className="font-mono text-xs text-muted-foreground">ISM-2026-001</span>
+              <span className="font-mono text-xs text-muted-foreground">—</span>
               <span className="text-xs text-muted-foreground">Version 1.0</span>
             </div>
 

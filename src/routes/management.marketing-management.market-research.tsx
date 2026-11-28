@@ -89,26 +89,9 @@ const RESEARCH_TABS = [
   { id: "insights", label: "Customer Insights & Trends" },
 ];
 
-const MARKET_GROWTH_DATA = [
-  { year: "2024", marketSize: 8000, growthRate: 22 },
-  { year: "2025", marketSize: 12000, growthRate: 25 },
-  { year: "2026", marketSize: 18000, growthRate: 28 },
-  { year: "2027", marketSize: 26000, growthRate: 34 },
-  { year: "2028", marketSize: 35000, growthRate: 38 },
-  { year: "2029", marketSize: 42000, growthRate: 44 },
-  { year: "2030", marketSize: 50000, growthRate: 46 },
-];
+const MARKET_GROWTH_DATA = [] as Array<{ year: string; marketSize: number; growthRate: number }>;
 
-const CUSTOMER_SEGMENTS_DATA = [
-  { name: "Fleet Operators", value: 28, count: 350, color: "#2563eb" },
-  { name: "Real Estate Owners", value: 18, count: 225, color: "#06b6d4" },
-  { name: "EV Users", value: 16, count: 200, color: "#eab308" },
-  { name: "Charging Operators", value: 12, count: 150, color: "#10b981" },
-  { name: "OEMs", value: 10, count: 125, color: "#f97316" },
-  { name: "Government / GeM", value: 8, count: 100, color: "#ef4444" },
-  { name: "Distributors", value: 8, count: 100, color: "#ec4899" },
-  { name: "Others", value: 2, count: 25, color: "#8b5cf6" },
-];
+const CUSTOMER_SEGMENTS_DATA = [] as Array<{ name: string; value: number; count: number; color: string }>;
 
 function MarketResearchManagementPage() {
   const [activeTab, setActiveTab] = useState("studies");
@@ -140,7 +123,7 @@ function MarketResearchManagementPage() {
                   Active
                 </span>
                 <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-0.5 text-xs font-mono font-bold text-foreground/80 border border-border">
-                  MR-2026-001
+                  —
                 </span>
                 <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
                   v1.0
@@ -278,12 +261,7 @@ function MarketResearchManagementPage() {
                   <div className="text-xs font-bold text-primary uppercase tracking-wider mb-2">
                     Validated Hypotheses & Confidence Scores
                   </div>
-                  {[
-                    { id: "HYP-01", text: "Fleet operators prioritize hands-free automated docking over lowest hardware cost.", conf: "94%", status: "Validated" },
-                    { id: "HYP-02", text: "Commercial real estate developers require flush ground coils to avoid parking bay post hazards.", conf: "96%", status: "Validated" },
-                    { id: "HYP-03", text: "Heavy bus operators demand 150-350kW charging speeds to keep layovers under 20 mins.", conf: "91%", status: "Validated" },
-                    { id: "HYP-04", text: "SAE J2954 standard alignment is mandatory for European vehicle export compatibility.", conf: "99%", status: "Validated" },
-                  ].map((h, idx) => (
+                  {([] as Array<{ id: string; text: string; conf: string; status: string }>).map((h, idx) => (
                     <div key={idx} className="p-2.5 rounded-lg bg-background/80 border border-border/60 flex items-center justify-between gap-3 text-xs">
                       <div>
                         <span className="font-mono font-bold text-primary mr-1.5">{h.id}:</span>
@@ -331,11 +309,7 @@ function MarketResearchManagementPage() {
                 </div>
 
                 <div className="mt-3 space-y-2.5 text-xs">
-                  {[
-                    { name: "Commercial EV Fleet Operator Survey 2026", target: "1,500 Fleets", actual: "1,420", rate: "94.6%", ch: "Email + WhatsApp" },
-                    { name: "Real Estate Developers Infrastructure Needs", target: "1,000 Owners", actual: "980", rate: "98.0%", ch: "LinkedIn + Direct" },
-                    { name: "Public EV Fast Charging Willingness-to-Pay", target: "1,000 Drivers", actual: "850", rate: "85.0%", ch: "Mobile App Prompt" },
-                  ].map((s, idx) => (
+                  {([] as Array<{ name: string; target: string; actual: string; rate: string; ch: string }>).map((s, idx) => (
                     <div key={idx} className="p-3 rounded-lg border border-border/60 bg-muted/20 space-y-1">
                       <div className="flex justify-between items-start">
                         <span className="font-bold text-foreground">{s.name}</span>
@@ -368,21 +342,21 @@ function MarketResearchManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 space-y-2">
                   <div className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Total Addressable Market (TAM)</div>
-                  <div className="text-3xl font-black text-foreground font-mono">₹50,000 Cr</div>
+                  <div className="text-3xl font-black text-foreground font-mono">—</div>
                   <p className="text-xs text-muted-foreground">Entire Indian commercial & public EV charging equipment and operational market by 2030.</p>
                   <div className="pt-2 border-t border-blue-500/20 text-[11px] font-mono text-blue-600">Growth: 32% CAGR</div>
                 </div>
 
                 <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-4 space-y-2">
                   <div className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase">Serviceable Addressable Market (SAM)</div>
-                  <div className="text-3xl font-black text-foreground font-mono">₹18,000 Cr</div>
+                  <div className="text-3xl font-black text-foreground font-mono">—</div>
                   <p className="text-xs text-muted-foreground">Commercial depot and high-volume commercial hub charging in Tier-1 & Tier-2 industrial cities.</p>
                   <div className="pt-2 border-t border-cyan-500/20 text-[11px] font-mono text-cyan-600">Target Customers: 4,500 Depots</div>
                 </div>
 
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-2">
                   <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">Serviceable Obtainable Market (SOM)</div>
-                  <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">₹3,600 Cr</div>
+                  <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">—</div>
                   <p className="text-xs text-muted-foreground">Realistic Magnertia market capture (20% SAM) achievable by FY29 through direct and OEM integration.</p>
                   <div className="pt-2 border-t border-emerald-500/20 text-[11px] font-mono text-emerald-600">Target Revenue: ₹3,600 Cr</div>
                 </div>

@@ -277,9 +277,6 @@ function DocumentRepositoryPage() {
                 <div className="text-[10px] text-muted-foreground font-semibold">Obsolete</div>
               </div>
             </div>
-            <div className="mt-2 pt-2 border-t border-border flex items-center gap-1 text-[11px] font-bold text-muted-foreground">
-              <span>↑ 0%</span>
-            </div>
           </div>
         </div>
 
@@ -605,7 +602,7 @@ function DocumentRepositoryPage() {
                     </div>
                     <div className="flex justify-between">
                       <span>Upload Date</span>
-                      <span className="font-semibold text-foreground">28-Aug-2026 10:24</span>
+                      <span className="font-semibold text-foreground">—</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Repository Path</span>
@@ -698,9 +695,9 @@ function DocumentRepositoryPage() {
 
                   {/* Multi-colored Progress Bar */}
                   <div className="w-full bg-muted rounded-full h-2 flex overflow-hidden mt-1">
-                    <div className="bg-emerald-500 h-full" style={{ width: "78%" }} />
-                    <div className="bg-amber-400 h-full" style={{ width: "18%" }} />
-                    <div className="bg-red-500 h-full" style={{ width: "4%" }} />
+                    <div className="bg-emerald-500 h-full" style={{ width: "0%" }} />
+                    <div className="bg-amber-400 h-full" style={{ width: "0%" }} />
+                    <div className="bg-red-500 h-full" style={{ width: "0%" }} />
                   </div>
 
                   <button
@@ -854,7 +851,7 @@ function DocumentRepositoryPage() {
                       ✓
                     </div>
                     <span className="text-[10px] font-bold text-foreground mt-1">Draft</span>
-                    <span className="text-[8px] text-muted-foreground">10-Aug-2026</span>
+                    <span className="text-[8px] text-muted-foreground">—</span>
                   </div>
 
                   <div className="flex-1 h-0.5 bg-emerald-500 -mt-5" />
@@ -864,7 +861,7 @@ function DocumentRepositoryPage() {
                       ✓
                     </div>
                     <span className="text-[10px] font-bold text-foreground mt-1">Review</span>
-                    <span className="text-[8px] text-muted-foreground">25-Aug-2026</span>
+                    <span className="text-[8px] text-muted-foreground">—</span>
                   </div>
 
                   <div className="flex-1 h-0.5 bg-emerald-500 -mt-5" />
@@ -874,7 +871,7 @@ function DocumentRepositoryPage() {
                       ✓
                     </div>
                     <span className="text-[10px] font-bold text-foreground mt-1">Approval</span>
-                    <span className="text-[8px] text-muted-foreground">30-Aug-2026</span>
+                    <span className="text-[8px] text-muted-foreground">—</span>
                   </div>
 
                   <div className="flex-1 h-0.5 bg-blue-600 -mt-5" />
@@ -884,7 +881,7 @@ function DocumentRepositoryPage() {
                       ●
                     </div>
                     <span className="text-[10px] font-bold text-blue-600 mt-1">Published</span>
-                    <span className="text-[8px] text-muted-foreground">01-Sep-2026</span>
+                    <span className="text-[8px] text-muted-foreground">—</span>
                   </div>
 
                   <div className="flex-1 h-0.5 bg-muted -mt-5" />
@@ -894,7 +891,7 @@ function DocumentRepositoryPage() {
                       ○
                     </div>
                     <span className="text-[10px] font-bold text-foreground mt-1">Next Review</span>
-                    <span className="text-[8px] text-muted-foreground">31-Aug-2027</span>
+                    <span className="text-[8px] text-muted-foreground">—</span>
                   </div>
                 </div>
               </div>
@@ -955,11 +952,11 @@ function DocumentRepositoryPage() {
                   <div className="grid grid-cols-2 gap-2 text-xs mt-2">
                     <div>
                       <div className="text-[10px] text-muted-foreground">Last Review Date</div>
-                      <div className="font-semibold text-foreground mt-0.5">30-Aug-2026</div>
+                      <div className="font-semibold text-foreground mt-0.5">—</div>
                     </div>
                     <div>
                       <div className="text-[10px] text-muted-foreground">Next Review Date</div>
-                      <div className="font-semibold text-foreground mt-0.5">31-Aug-2027</div>
+                      <div className="font-semibold text-foreground mt-0.5">—</div>
                     </div>
                     <div className="col-span-2">
                       <div className="text-[10px] text-muted-foreground">Review Frequency</div>

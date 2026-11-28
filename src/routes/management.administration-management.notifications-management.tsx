@@ -83,13 +83,7 @@ const NOTIFICATION_TYPES = [
   "Broadcast Notification",
 ];
 
-const AUDIENCE_SUMMARY_DATA = [
-  { id: "AUD-1", type: "Role", count: 68, rule: "Department Approvers & Managers", status: "Active" },
-  { id: "AUD-2", type: "Department", count: 142, rule: "Quality & Plant Operations", status: "Active" },
-  { id: "AUD-3", type: "User Group", count: 12, rule: "Corporate Security & IAM Administrators", status: "Active" },
-  { id: "AUD-4", type: "Executive Committee", count: 8, rule: "C-Suite & Steering Committee Leads", status: "Active" },
-  { id: "AUD-5", type: "Dynamic Rule", count: 320, rule: "Active System Session Users", status: "Active" },
-];
+const AUDIENCE_SUMMARY_DATA = [] as Array<{ id: string; type: string; count: number; rule: string; status: string }>;
 
 const CHANNEL_CONFIG_DATA = [
   { id: "CHN-1", name: "Email", primary: true, priority: 1, status: "Active" },
@@ -112,31 +106,26 @@ function NotificationsManagementPage() {
 
   // Master Form State
   const [notifMaster, setNotifMaster] = useState({
-    notifId: "NTF-2024-00087",
-    notifCode: "SYS-MFA-ROT-01",
-    notifTitle: "Enterprise Security Key & Credential Rotation Alert",
+    notifId: "",
+    notifCode: "",
+    notifTitle: "",
     notifType: "Security Notification",
     notifCategory: "System Security",
-    description: "Automated alert sent to all privileged administrators when credential renewal or policy rotation is required within 7 days.",
+    description: "",
     module: "Administration",
     submodule: "User & Role Management",
     businessFunction: "Security Governance",
     eventType: "Credential Expiry Warning",
     priority: "High",
     severity: "Warning",
-    owner: "Vikram Singh (CTO)",
+    owner: "",
     status: "Active",
-    effectiveFrom: "2024-04-01",
-    effectiveTo: "2026-03-31",
+    effectiveFrom: "",
+    effectiveTo: "",
   });
 
   // Dynamic Templates State
-  const [templatesList, setTemplatesList] = useState([
-    { id: "TMP-1", code: "SEC-MFA-EML", name: "Security Credential Expiry (Email)", channel: "Email", subject: "Action Required: API Key & MFA Renewal for {{user_name}}", status: "Active" },
-    { id: "TMP-2", code: "SOP-REV-APP", name: "Controlled SOP Review In-App", channel: "In-App", subject: "Document {{doc_number}} assigned for your engineering sign-off", status: "Active" },
-    { id: "TMP-3", code: "CAP-APP-SMS", name: "High-Value Capex SMS Alert", channel: "SMS", subject: "Urgent: Capex approval {{req_id}} awaits Executive Board sign-off.", status: "Active" },
-    { id: "TMP-4", code: "POL-PUB-EML", name: "Corporate Policy Release Notification", channel: "Email", subject: "New Enterprise Policy Published: {{policy_title}}", status: "Active" },
-  ]);
+  const [templatesList, setTemplatesList] = useState([] as Array<{ id: string; code: string; name: string; channel: string; subject: string; status: string }>);
 
   // Dynamic Dispatch Logs
   const [dispatchLogs, setDispatchLogs] = usePersistentState<{ id: string; recipient: string; channel: string; event: string; status: string; sentAt: string }[]>("administration-management.notifications-management", "Notifications Management", "dispatchLogs", []);
@@ -493,7 +482,7 @@ function NotificationsManagementPage() {
               <div className="space-y-2 pt-2 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Created On</span>
-                  <span className="font-mono text-muted-foreground text-[10px]">01 Apr 2024 09:15 AM</span>
+                  <span className="font-mono text-muted-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Created By</span>
@@ -501,7 +490,7 @@ function NotificationsManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Last Updated</span>
-                  <span className="font-mono text-muted-foreground text-[10px]">15 Apr 2024 11:20 AM</span>
+                  <span className="font-mono text-muted-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Updated By</span>
@@ -521,11 +510,11 @@ function NotificationsManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Total Recipients</span>
-                  <span className="font-bold text-foreground font-mono">128</span>
+                  <span className="font-bold text-foreground font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Pending Ack</span>
-                  <span className="font-bold text-amber-600 font-mono">36</span>
+                  <span className="font-bold text-amber-600 font-mono">—</span>
                 </div>
               </div>
             </div>
@@ -550,7 +539,7 @@ function NotificationsManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">72%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -660,7 +649,7 @@ function NotificationsManagementPage() {
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">Delivery Success</span>
-                  <div className="text-xl font-bold font-mono text-foreground">99.4%</div>
+                  <div className="text-xl font-bold font-mono text-foreground">—</div>
                   <p className="text-[10px] text-blue-600 font-medium">Over last 30 days</p>
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
@@ -960,7 +949,7 @@ function NotificationsManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 Apr 2024 11:20 AM</span> by <span className="font-sans font-semibold text-foreground">Neha Kapoor</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Neha Kapoor</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
           </div>
         </div>
       </div>

@@ -92,12 +92,12 @@ function LocalBodiesPage() {
   const [parentAuthority, setParentAuthority] = useState("");
   const [wardCode, setWardCode] = useState("");
   const [populationRef, setPopulationRef] = useState("");
-  const [businessRelevance, setBusinessRelevance] = useState("EV charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
   const [website, setWebsite] = useState("");
 
   // Section 2: Local Body Office & Official Contacts
   const [contactName, setContactName] = useState("");
-  const [designation, setDesignation] = useState("Municipal Commissioner / Executive Officer");
+  const [designation, setDesignation] = useState("");
   const [email, setEmail] = useState("");
   const [telephone, setTelephone] = useState("");
   const [address, setAddress] = useState("");
@@ -111,7 +111,7 @@ function LocalBodiesPage() {
   ]);
 
   // Section 4: Local Matter & Engagement Tracking
-  const [matter, setMatter] = useState("Local infrastructure and site coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"Low" | "Normal" | "High" | "Urgent">("High");
   const [objective, setObjective] = useState("");
@@ -125,14 +125,7 @@ function LocalBodiesPage() {
   const [validationChecked, setValidationChecked] = useState<Record<number, boolean>>({});
 
   // Follow-up Notes
-  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([
-    {
-      id: "1",
-      date: "2026-11-06",
-      author: "Civic Affairs Liaison",
-      text: "Conducted preliminary road cutting and electrical feeder alignment enquiry with Municipal Engineering department.",
-    },
-  ]);
+  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([]);
   const [newNoteText, setNewNoteText] = useState("");
 
   const toggleTag = (tag: string) => {

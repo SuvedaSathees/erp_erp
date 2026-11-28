@@ -59,7 +59,7 @@ export function ComplianceContinuousMonitoringCard() {
             </span>
             <div className="flex items-baseline gap-2">
               <span className="text-xl font-extrabold text-foreground font-mono">
-                15-Nov-2026
+                —
               </span>
               <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 text-[10px] font-bold">
                 68 Days Remaining

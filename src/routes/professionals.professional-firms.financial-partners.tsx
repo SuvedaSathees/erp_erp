@@ -128,38 +128,7 @@ export function FinancialPartnersPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "FIN-2026-0001",
-      partnerName: "HDFC Bank Ltd - Corporate Banking",
-      category: "Bank (Commercial / Private / PSU)",
-      specialisation: "Trade Finance & Working Capital Cash Credit",
-      contactPerson: "V. Muralidharan",
-      phone: "+91 98403 66789",
-      email: "muralidharan.v@hdfcbank.com",
-      status: "Active Facility",
-      engagementType: "Working Capital Facility",
-      contractValue: "₹5,00,00,000",
-      checklistScore: "10/10",
-      rating: "5.0 / 5.0",
-      validTill: "31 Mar 2027",
-    },
-    {
-      id: "FIN-2026-0002",
-      partnerName: "SIDBI Venture Capital Ltd",
-      category: "Government Grant Agency / State Incubator Fund",
-      specialisation: "Clean Mobility & Deeptech Startup Grant Fund",
-      contactPerson: "Arun Swaminathan",
-      phone: "+91 94440 12890",
-      email: "arun.s@sidbi.in",
-      status: "Investor on Cap Table",
-      engagementType: "Venture Equity & Soft Loan",
-      contractValue: "₹2,50,00,000",
-      checklistScore: "10/10",
-      rating: "4.9 / 5.0",
-      validTill: "31 Dec 2028",
-    },
-  ]);
+  const [register, setRegister] = useState<any[]>([]);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

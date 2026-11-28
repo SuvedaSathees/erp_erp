@@ -119,22 +119,10 @@ function BusinessPlanningPage() {
   const [initiatives] = usePersistentState<{ id: number; name: string; owner: string; budget: number; progress: number; status: string }[]>("strategy-management.business-planning", "Business Planning", "initiatives", []);
 
   // Plan Milestones
-  const [milestones] = useState([
-    { id: 1, name: "Finalize Business Plan", dueDate: "15 Jan 2026", progress: 100, status: "Completed" },
-    { id: 2, name: "Secure Funding", dueDate: "28 Feb 2026", progress: 80, status: "On Track" },
-    { id: 3, name: "Start Manufacturing", dueDate: "30 Apr 2026", progress: 50, status: "At Risk" },
-    { id: 4, name: "Launch Pilot Stations", dueDate: "30 Jun 2026", progress: 40, status: "At Risk" },
-    { id: 5, name: "Commercial Launch", dueDate: "30 Sep 2026", progress: 20, status: "Planned" },
-  ]);
+  const [milestones] = useState([] as Array<{ id: number; name: string; dueDate: string; progress: number; status: string }>);
 
   // Risks
-  const [risks] = useState([
-    { id: 1, name: "Regulatory approval delay", impact: "High", prob: "60%", status: "Open" },
-    { id: 2, name: "Supply chain constraints", impact: "High", prob: "50%", status: "Open" },
-    { id: 3, name: "High capital requirement", impact: "Medium", prob: "50%", status: "Mitigation" },
-    { id: 4, name: "Market demand lower than forecast", impact: "Medium", prob: "30%", status: "Monitoring" },
-    { id: 5, name: "Technology integration risk", impact: "Medium", prob: "40%", status: "Open" },
-  ]);
+  const [risks] = useState([] as Array<{ id: number; name: string; impact: string; prob: string; status: string }>);
 
   // Modal State
   const [isObjectiveModalOpen, setIsObjectiveModalOpen] = useState(false);
@@ -486,10 +474,7 @@ function BusinessPlanningPage() {
                         <DollarSign className="h-4 w-4" />
                       </div>
                     </div>
-                    <div className="text-xl font-bold text-foreground mt-1">₹ 120 Cr</div>
-                    <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-0.5 mt-0.5">
-                      <ArrowUpRight className="h-3 w-3" /> +150% vs FY25
-                    </span>
+                    <div className="text-xl font-bold text-foreground mt-1">—</div>
                   </div>
 
                   <div className="bg-card border rounded-xl p-3 shadow-2xs">
@@ -499,10 +484,7 @@ function BusinessPlanningPage() {
                         <TrendingUp className="h-4 w-4" />
                       </div>
                     </div>
-                    <div className="text-xl font-bold text-foreground mt-1">₹ 24 Cr</div>
-                    <span className="text-[10px] text-blue-600 font-semibold flex items-center gap-0.5 mt-0.5">
-                      <ArrowUpRight className="h-3 w-3" /> +180% vs FY25
-                    </span>
+                    <div className="text-xl font-bold text-foreground mt-1">—</div>
                   </div>
 
                   <div className="bg-card border rounded-xl p-3 shadow-2xs">
@@ -512,10 +494,7 @@ function BusinessPlanningPage() {
                         <Layers className="h-4 w-4" />
                       </div>
                     </div>
-                    <div className="text-xl font-bold text-foreground mt-1">₹ 35 Cr</div>
-                    <span className="text-[10px] text-purple-600 font-semibold flex items-center gap-0.5 mt-0.5">
-                      <ArrowUpRight className="h-3 w-3" /> +75% vs FY25
-                    </span>
+                    <div className="text-xl font-bold text-foreground mt-1">—</div>
                   </div>
 
                   <div className="bg-card border rounded-xl p-3 shadow-2xs">
@@ -525,10 +504,7 @@ function BusinessPlanningPage() {
                         <Zap className="h-4 w-4" />
                       </div>
                     </div>
-                    <div className="text-xl font-bold text-foreground mt-1">5,000</div>
-                    <span className="text-[10px] text-amber-600 font-semibold flex items-center gap-0.5 mt-0.5">
-                      <ArrowUpRight className="h-3 w-3" /> +300% vs FY25
-                    </span>
+                    <div className="text-xl font-bold text-foreground mt-1">—</div>
                   </div>
 
                   <div className="bg-card border rounded-xl p-3 shadow-2xs">
@@ -538,7 +514,7 @@ function BusinessPlanningPage() {
                         <Target className="h-4 w-4" />
                       </div>
                     </div>
-                    <div className="text-xl font-bold text-foreground mt-1">12</div>
+                    <div className="text-xl font-bold text-foreground mt-1">—</div>
                     <span className="text-[10px] text-rose-600 font-semibold flex items-center gap-0.5 mt-0.5">
                       <ArrowUpRight className="h-3 w-3" /> 9 New
                     </span>
@@ -551,7 +527,7 @@ function BusinessPlanningPage() {
                         <BarChart3 className="h-4 w-4" />
                       </div>
                     </div>
-                    <div className="text-xl font-bold text-foreground mt-1">78</div>
+                    <div className="text-xl font-bold text-foreground mt-1">—</div>
                     <span className="text-[10px] text-cyan-600 font-semibold flex items-center gap-0.5 mt-0.5">
                       <ArrowUpRight className="h-3 w-3" /> 25 New
                     </span>

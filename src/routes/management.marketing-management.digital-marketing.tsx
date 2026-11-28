@@ -121,7 +121,7 @@ function DigitalMarketingManagementPage() {
                   Active
                 </span>
                 <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-0.5 text-xs font-mono font-bold text-foreground/80 border border-border">
-                  DM-2026-001
+                  —
                 </span>
                 <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
                   v1.0
@@ -232,12 +232,12 @@ function DigitalMarketingManagementPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               <div className="card-soft p-3 text-xs">
                 <div className="text-muted-foreground font-medium">Organic Traffic</div>
-                <div className="text-lg font-black text-foreground mt-1">14,200</div>
+                <div className="text-lg font-black text-foreground mt-1">—</div>
                 <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">↑ 22% MoM</div>
               </div>
               <div className="card-soft p-3 text-xs">
                 <div className="text-muted-foreground font-medium">Organic Leads</div>
-                <div className="text-lg font-black text-foreground mt-1">120</div>
+                <div className="text-lg font-black text-foreground mt-1">—</div>
                 <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">₹667 CPL</div>
               </div>
               <div className="card-soft p-3 text-xs">
@@ -247,7 +247,7 @@ function DigitalMarketingManagementPage() {
               </div>
               <div className="card-soft p-3 text-xs">
                 <div className="text-muted-foreground font-medium">Search Clicks</div>
-                <div className="text-lg font-black text-foreground mt-1">18,400</div>
+                <div className="text-lg font-black text-foreground mt-1">—</div>
                 <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">8.36% CTR</div>
               </div>
               <div className="card-soft p-3 text-xs">
@@ -299,60 +299,9 @@ function DigitalMarketingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">wireless ev charging india</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-blue-500/10 text-blue-600 px-1.5 py-0.5 text-[10px] font-semibold">Commercial</span></td>
-                      <td className="py-3 text-right">12,500</td>
-                      <td className="py-3 text-right text-amber-600 font-semibold">42/100</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">#1</td>
-                      <td className="py-3 text-right text-muted-foreground">#1</td>
-                      <td className="py-3 text-primary font-sans">/wireless-ev-charging</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Ranked #1
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">autonomous ev fleet charger</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-purple-500/10 text-purple-600 px-1.5 py-0.5 text-[10px] font-semibold">Transactional</span></td>
-                      <td className="py-3 text-right">6,800</td>
-                      <td className="py-3 text-right text-amber-600 font-semibold">38/100</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">#2</td>
-                      <td className="py-3 text-right text-muted-foreground">#1</td>
-                      <td className="py-3 text-primary font-sans">/fleet-solutions</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Top 3
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">high power inductive charging pad</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-teal-500/10 text-teal-600 px-1.5 py-0.5 text-[10px] font-semibold">Informational</span></td>
-                      <td className="py-3 text-right">4,200</td>
-                      <td className="py-3 text-right text-emerald-600 font-semibold">29/100</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">#3</td>
-                      <td className="py-3 text-right text-muted-foreground">#1</td>
-                      <td className="py-3 text-primary font-sans">/technology/inductive</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Top 3
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">commercial depot ev charging automation</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-blue-500/10 text-blue-600 px-1.5 py-0.5 text-[10px] font-semibold">Commercial</span></td>
-                      <td className="py-3 text-right">3,100</td>
-                      <td className="py-3 text-right text-emerald-600 font-semibold">24/100</td>
-                      <td className="py-3 text-right font-bold text-blue-600">#4</td>
-                      <td className="py-3 text-right text-muted-foreground">#2</td>
-                      <td className="py-3 text-primary font-sans">/depot-automation</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-blue-500/15 text-blue-600 px-2 py-0.5 text-[10px] font-semibold border border-blue-500/30">
-                          Page 1
-                        </span>
+                    <tr>
+                      <td colSpan={8} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -374,22 +323,21 @@ function DigitalMarketingManagementPage() {
               </div>
               <div className="card-soft p-3 text-xs">
                 <div className="text-muted-foreground font-medium">Blended CPC</div>
-                <div className="text-lg font-black text-emerald-600 mt-1">₹18.40</div>
-                <div className="text-[10px] text-emerald-600 mt-0.5">↓ 12% vs Target</div>
+                <div className="text-lg font-black text-emerald-600 mt-1">—</div>
               </div>
               <div className="card-soft p-3 text-xs">
                 <div className="text-muted-foreground font-medium">Average CTR</div>
-                <div className="text-lg font-black text-primary mt-1">6.42%</div>
+                <div className="text-lg font-black text-primary mt-1">—</div>
                 <div className="text-[10px] text-emerald-600 mt-0.5">Industry Avg: 3.2%</div>
               </div>
               <div className="card-soft p-3 text-xs">
                 <div className="text-muted-foreground font-medium">MQL Conversions</div>
-                <div className="text-lg font-black text-foreground mt-1">380 Leads</div>
+                <div className="text-lg font-black text-foreground mt-1">—</div>
                 <div className="text-[10px] text-primary mt-0.5">₹1,184 Cost/MQL</div>
               </div>
               <div className="card-soft p-3 text-xs">
                 <div className="text-muted-foreground font-medium">Campaign ROAS</div>
-                <div className="text-lg font-black text-cyan-600 mt-1">17.5x</div>
+                <div className="text-lg font-black text-cyan-600 mt-1">—</div>
                 <div className="text-[10px] text-emerald-600 mt-0.5">₹78.7L Pipeline Value</div>
               </div>
             </div>
@@ -432,49 +380,9 @@ function DigitalMarketingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">AG-01: Commercial W-EVSE</td>
-                      <td className="py-3 font-sans text-muted-foreground">"wireless fleet charging"</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-blue-500/10 text-blue-600 px-1.5 py-0.5 text-[10px] font-semibold">Phrase</span></td>
-                      <td className="py-3 text-right">₹5,000</td>
-                      <td className="py-3 text-right text-emerald-600">₹22.50</td>
-                      <td className="py-3 text-right font-bold">7.12%</td>
-                      <td className="py-3 text-right font-bold text-foreground">142</td>
-                      <td className="py-3 text-right">₹1,45,000</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">AG-02: Inductive Depot Pad</td>
-                      <td className="py-3 font-sans text-muted-foreground">[depot inductive charger]</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-purple-500/10 text-purple-600 px-1.5 py-0.5 text-[10px] font-semibold">Exact</span></td>
-                      <td className="py-3 text-right">₹4,000</td>
-                      <td className="py-3 text-right text-emerald-600">₹18.80</td>
-                      <td className="py-3 text-right font-bold">8.45%</td>
-                      <td className="py-3 text-right font-bold text-foreground">118</td>
-                      <td className="py-3 text-right">₹1,12,000</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">AG-03: Autonomous EVSE</td>
-                      <td className="py-3 font-sans text-muted-foreground">+autonomous +ev +charging</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-slate-500/10 text-slate-600 px-1.5 py-0.5 text-[10px] font-semibold">Broad Mod</span></td>
-                      <td className="py-3 text-right">₹3,500</td>
-                      <td className="py-3 text-right text-emerald-600">₹14.20</td>
-                      <td className="py-3 text-right font-bold">5.18%</td>
-                      <td className="py-3 text-right font-bold text-foreground">84</td>
-                      <td className="py-3 text-right">₹88,000</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
+                    <tr>
+                      <td colSpan={9} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -518,46 +426,9 @@ function DigitalMarketingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Zero Plug Wear - Depot Banner</td>
-                      <td className="py-3 text-muted-foreground">1200 x 628</td>
-                      <td className="py-3 font-sans font-semibold text-[#0077b5]">LinkedIn Sponsored</td>
-                      <td className="py-3 font-sans">Fleet Operators (India & GCC)</td>
-                      <td className="py-3 text-right">180,000</td>
-                      <td className="py-3 text-right">3,420</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">1.90%</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Inductive Pad Fast ROI Calculator</td>
-                      <td className="py-3 text-muted-foreground">300 x 250</td>
-                      <td className="py-3 font-sans font-semibold text-blue-600">Google Display Network</td>
-                      <td className="py-3 font-sans">Website Visitors (Past 14 Days)</td>
-                      <td className="py-3 text-right">240,000</td>
-                      <td className="py-3 text-right">2,880</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">1.20%</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 font-sans font-semibold text-foreground">Automotive OEM Leaderboard</td>
-                      <td className="py-3 text-muted-foreground">728 x 90</td>
-                      <td className="py-3 font-sans font-semibold text-purple-600">Programmatic B2B</td>
-                      <td className="py-3 font-sans">EV Engineering Publications</td>
-                      <td className="py-3 text-right">65,000</td>
-                      <td className="py-3 text-right">610</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">0.94%</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Active
-                        </span>
+                    <tr>
+                      <td colSpan={8} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>
@@ -602,46 +473,9 @@ function DigitalMarketingManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono">
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 text-primary font-medium">/wireless-ev-charging</td>
-                      <td className="py-3 font-sans font-semibold text-foreground">Charge Without Limits</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-primary/10 text-primary px-2 py-0.5 font-semibold">Request Demo</span></td>
-                      <td className="py-3 text-right">8,500</td>
-                      <td className="py-3 text-right">290</td>
-                      <td className="py-3 text-right font-bold text-foreground">220</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">2.59%</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Live (Winner)
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 text-primary font-medium">/fleet-solutions</td>
-                      <td className="py-3 font-sans font-semibold text-foreground">Zero Downtime Fleet Hubs</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-primary/10 text-primary px-2 py-0.5 font-semibold">Get Fleet Quote</span></td>
-                      <td className="py-3 text-right">5,200</td>
-                      <td className="py-3 text-right">165</td>
-                      <td className="py-3 text-right font-bold text-foreground">120</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">2.31%</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Live
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 text-primary font-medium">/partner-with-us</td>
-                      <td className="py-3 font-sans font-semibold text-foreground">Expand Your CPO Network</td>
-                      <td className="py-3 font-sans"><span className="rounded bg-primary/10 text-primary px-2 py-0.5 font-semibold">Become Partner</span></td>
-                      <td className="py-3 text-right">3,800</td>
-                      <td className="py-3 text-right">102</td>
-                      <td className="py-3 text-right font-bold text-foreground">80</td>
-                      <td className="py-3 text-right font-bold text-emerald-600">2.10%</td>
-                      <td className="py-3 text-center font-sans">
-                        <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
-                          Live
-                        </span>
+                    <tr>
+                      <td colSpan={8} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
                       </td>
                     </tr>
                   </tbody>

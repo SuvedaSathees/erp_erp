@@ -126,87 +126,13 @@ const SUPPLY_WORKFLOW_STEPS = [
   { id: "execution-monitoring", label: "Execution Monitoring", status: "upcoming" },
 ];
 
-const DEMAND_VS_SUPPLY_SUMMARY = [
-  { period: "Apr 2026", totalDemand: 10200, netAvailableSupply: 7800, netRequirement: 2400, readiness: 76.5, status: "low" },
-  { period: "May 2026", totalDemand: 11300, netAvailableSupply: 8700, netRequirement: 2600, readiness: 77.0, status: "low" },
-  { period: "Jun 2026", totalDemand: 12800, netAvailableSupply: 9500, netRequirement: 3300, readiness: 74.2, status: "low" },
-  { period: "Jul 2026", totalDemand: 11900, netAvailableSupply: 10600, netRequirement: 1300, readiness: 89.1, status: "good" },
-  { period: "Aug 2026", totalDemand: 10900, netAvailableSupply: 9900, netRequirement: 1000, readiness: 90.8, status: "good" },
-];
+const DEMAND_VS_SUPPLY_SUMMARY = [] as Array<{ period: string; totalDemand: number; netAvailableSupply: number; netRequirement: number; readiness: number; status: string }>;
 
-const SUPPLY_SOURCE_BREAKDOWN = [
-  { name: "Inventory", units: 18500, percentage: 41.9, color: "#2563eb" },
-  { name: "Procurement", units: 16700, percentage: 37.8, color: "#10b981" },
-  { name: "Production", units: 7800, percentage: 17.6, color: "#f59e0b" },
-  { name: "Transfer", units: 1000, percentage: 2.3, color: "#8b5cf6" },
-  { name: "Subcontracting", units: 200, percentage: 0.5, color: "#ef4444" },
-];
+const SUPPLY_SOURCE_BREAKDOWN = [] as Array<{ name: string; units: number; percentage: number; color: string }>;
 
-const TOP_SHORTAGE_ITEMS = [
-  { item: "EV Charging Station 60kW DC", netRequirement: 450, requiredDate: "15 May 2026", priority: "Critical", color: "bg-rose-500/10 text-rose-700 border-rose-200" },
-  { item: "100kWh Industrial BESS Unit", netRequirement: 120, requiredDate: "20 May 2026", priority: "Critical", color: "bg-rose-500/10 text-rose-700 border-rose-200" },
-  { item: "EV Dual Gun 22kW AC Charger", netRequirement: 320, requiredDate: "18 May 2026", priority: "High", color: "bg-amber-500/10 text-amber-700 border-amber-200" },
-  { item: "500kVA Solar Grid Inverter", netRequirement: 85, requiredDate: "25 May 2026", priority: "High", color: "bg-amber-500/10 text-amber-700 border-amber-200" },
-  { item: "48V LFP Modular Battery Pack", netRequirement: 180, requiredDate: "22 May 2026", priority: "Medium", color: "bg-blue-500/10 text-blue-700 border-blue-200" },
-];
+const TOP_SHORTAGE_ITEMS = [] as Array<{ item: string; netRequirement: number; requiredDate: string; priority: string; color: string }>;
 
-const INITIAL_SUPPLY_PLAN_ITEMS = [
-  {
-    product: "EV Charging Station 60kW DC",
-    uom: "Nos",
-    totalDemand: 4800,
-    availableSupply: 2100,
-    netRequirement: 2700,
-    plannedReceipt: 3000,
-    source: "Production (Main Plant)",
-    requiredDate: "15 May 2026",
-    status: "On Track",
-  },
-  {
-    product: "100kWh Industrial BESS Unit",
-    uom: "Units",
-    totalDemand: 620,
-    availableSupply: 110,
-    netRequirement: 510,
-    plannedReceipt: 520,
-    source: "Production (Pune Facility)",
-    requiredDate: "20 May 2026",
-    status: "At Risk",
-  },
-  {
-    product: "EV Dual Gun 22kW AC Charger",
-    uom: "Nos",
-    totalDemand: 5500,
-    availableSupply: 2000,
-    netRequirement: 3500,
-    plannedReceipt: 3600,
-    source: "Production (Main Plant)",
-    requiredDate: "18 May 2026",
-    status: "At Risk",
-  },
-  {
-    product: "500kVA Solar Grid Inverter",
-    uom: "Units",
-    totalDemand: 360,
-    availableSupply: 80,
-    netRequirement: 280,
-    plannedReceipt: 290,
-    source: "Assembly (Bengaluru Center)",
-    requiredDate: "22 May 2026",
-    status: "At Risk",
-  },
-  {
-    product: "48V LFP Modular Battery Pack",
-    uom: "Units",
-    totalDemand: 2900,
-    availableSupply: 1200,
-    netRequirement: 1700,
-    plannedReceipt: 1800,
-    source: "Production (Bengaluru Center)",
-    requiredDate: "25 May 2026",
-    status: "On Track",
-  },
-];
+const INITIAL_SUPPLY_PLAN_ITEMS = [] as Array<{ product: string; uom: string; totalDemand: number; availableSupply: number; netRequirement: number; plannedReceipt: number; source: string; requiredDate: string; status: string }>;
 
 const RECENT_SUPPLY_ALERTS = [
   {
@@ -289,13 +215,13 @@ function SupplyPlanningPage() {
 
 
   // Plan Details State
-  const [planNumber, setPlanNumber] = useState("SP-2026-000184");
-  const [planName, setPlanName] = useState("EV Charging Stations Supply Plan FY26");
+  const [planNumber, setPlanNumber] = useState("");
+  const [planName, setPlanName] = useState("");
   const [planningPeriod, setPlanningPeriod] = useState("01 Apr 2026 – 31 Mar 2027");
   const [planningHorizon, setPlanningHorizon] = useState("Monthly");
   const [planType, setPlanType] = useState("Material Supply Plan");
   const [warehouseLocation, setWarehouseLocation] = useState("All India");
-  const [demandPlanRef, setDemandPlanRef] = useState("DP-2026-000184");
+  const [demandPlanRef, setDemandPlanRef] = useState("");
   const [businessUnit, setBusinessUnit] = useState("Electro Mobility");
   const [version, setVersion] = useState("V2");
   const [planner, setPlanner] = useState("");
@@ -831,7 +757,7 @@ function SupplyPlanningPage() {
               </div>
             </div>
             <div className="mt-2">
-              <div className="text-xl font-bold font-mono tracking-tight text-foreground">12</div>
+              <div className="text-xl font-bold font-mono tracking-tight text-foreground">—</div>
               <span className="text-[10px] text-muted-foreground block mt-0.5">Months</span>
             </div>
           </div>
@@ -886,10 +812,10 @@ function SupplyPlanningPage() {
                         ))}
                         <tr className="border-t-2 font-bold bg-muted/20">
                           <td className="py-2 font-bold text-foreground">Total</td>
-                          <td className="py-2 text-right font-mono">1,28,700</td>
-                          <td className="py-2 text-right font-mono">84,500</td>
-                          <td className="py-2 text-right font-mono text-primary">44,200</td>
-                          <td className="py-2 text-right font-mono text-emerald-600">87.6%</td>
+                          <td className="py-2 text-right font-mono">—</td>
+                          <td className="py-2 text-right font-mono">—</td>
+                          <td className="py-2 text-right font-mono text-primary">—</td>
+                          <td className="py-2 text-right font-mono text-emerald-600">—</td>
                         </tr>
                       </tbody>
                     </table>
@@ -928,7 +854,7 @@ function SupplyPlanningPage() {
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                       <span className="text-[10px] text-muted-foreground uppercase font-medium">Total</span>
-                      <span className="text-base font-bold tracking-tight text-foreground font-mono">44,200</span>
+                      <span className="text-base font-bold tracking-tight text-foreground font-mono">—</span>
                       <span className="text-[9px] text-muted-foreground">Units</span>
                     </div>
                   </div>
@@ -1234,11 +1160,11 @@ function SupplyPlanningPage() {
           <div className="space-y-3 text-xs py-2">
             <div>
               <Label className="text-xs">Supply Plan Title</Label>
-              <Input defaultValue="Q3-Q4 EV Infrastructure Replenishment Plan" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
             <div>
               <Label className="text-xs">Demand Plan Reference</Label>
-              <Input defaultValue="DP-2026-000184" className="mt-1 text-xs font-mono" />
+              <Input className="mt-1 text-xs font-mono" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>

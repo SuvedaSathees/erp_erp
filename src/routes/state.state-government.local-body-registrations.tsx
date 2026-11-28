@@ -75,11 +75,11 @@ function LocalTaxRegistrationsPage() {
   // 1. Business & Local Authority Details
   const [legalEntity, setLegalEntity] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [localBodyName, setLocalBodyName] = useState("");
   const [premisesAddress, setPremisesAddress] = useState("");
   const [premisesType, setPremisesType] = useState("Industrial / Manufacturing Unit");
-  const [ownership, setOwnership] = useState("Leased");
+  const [ownership, setOwnership] = useState("");
   const [propertyOwner, setPropertyOwner] = useState("");
   const [surveyPlotNo, setSurveyPlotNo] = useState("");
   const [doorBuildingNo, setDoorBuildingNo] = useState("");

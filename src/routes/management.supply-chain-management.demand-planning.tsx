@@ -120,27 +120,9 @@ const WORKFLOW_STEPS = [
   { id: "closed", label: "Closed", status: "upcoming" },
 ];
 
-const INITIAL_MONTHLY_DATA = [
-  { month: "Apr '26", actualDemand: 9850, finalForecast: 10200, baseForecast: 9500, variance: -350, accuracy: 96.5 },
-  { month: "May '26", actualDemand: 11100, finalForecast: 11400, baseForecast: 10800, variance: -300, accuracy: 97.3 },
-  { month: "Jun '26", actualDemand: 12100, finalForecast: 12600, baseForecast: 11900, variance: -500, accuracy: 96.0 },
-  { month: "Jul '26", actualDemand: 10400, finalForecast: 10800, baseForecast: 10200, variance: -400, accuracy: 96.2 },
-  { month: "Aug '26", actualDemand: 12800, finalForecast: 13200, baseForecast: 12400, variance: -400, accuracy: 96.9 },
-  { month: "Sep '26", actualDemand: 14500, finalForecast: 14900, baseForecast: 14000, variance: -400, accuracy: 97.3 },
-  { month: "Oct '26", actualDemand: 13900, finalForecast: 14400, baseForecast: 13500, variance: -500, accuracy: 96.5 },
-  { month: "Nov '26", actualDemand: 17200, finalForecast: 17800, baseForecast: 16800, variance: -600, accuracy: 96.6 },
-  { month: "Dec '26", actualDemand: 15400, finalForecast: 15900, baseForecast: 15000, variance: -500, accuracy: 96.8 },
-  { month: "Jan '27", actualDemand: 13800, finalForecast: 14200, baseForecast: 13400, variance: -400, accuracy: 97.1 },
-  { month: "Feb '27", actualDemand: 14200, finalForecast: 14700, baseForecast: 13900, variance: -500, accuracy: 96.6 },
-  { month: "Mar '27", actualDemand: 16100, finalForecast: 16800, baseForecast: 15800, variance: -700, accuracy: 95.8 },
-];
+const INITIAL_MONTHLY_DATA = [] as Array<{ month: string; actualDemand: number; finalForecast: number; baseForecast: number; variance: number; accuracy: number }>;
 
-const ACCURACY_DISTRIBUTION = [
-  { name: "90% - 100%", value: 60, count: 15, color: "#10b981", rating: "Excellent" },
-  { name: "80% - 89%", value: 28, count: 7, color: "#3b82f6", rating: "Good" },
-  { name: "70% - 79%", value: 8, count: 2, color: "#f59e0b", rating: "Acceptable" },
-  { name: "< 70%", value: 4, count: 1, color: "#ef4444", rating: "Needs Improvement" },
-];
+const ACCURACY_DISTRIBUTION = [] as Array<{ name: string; value: number; count: number; color: string; rating: string }>;
 
 
 const TOP_DEMAND_DRIVERS = [
@@ -461,15 +443,15 @@ const APPROVAL_WORKFLOW_DATA = [
    =========================================================================== */
 function DemandPlanningPage() {
   // Plan Information state
-  const [planNumber, setPlanNumber] = useState("DP-2026-000184");
+  const [planNumber, setPlanNumber] = useState("");
   const [planType, setPlanType] = useState("Sales Forecast");
   const [planningHorizon, setPlanningHorizon] = useState("Monthly");
   const [planningPeriod, setPlanningPeriod] = useState("Apr 2026 – Mar 2027");
   const [productGroup, setProductGroup] = useState("EV Charging Station - DC Fast");
   const [warehouseRegion, setWarehouseRegion] = useState("All India");
   const [businessUnit, setBusinessUnit] = useState("Electro Mobility");
-  const [customerSegment, setCustomerSegment] = useState("Enterprise");
-  const [planner, setPlanner] = useState("Ananya Sengupta");
+  const [customerSegment, setCustomerSegment] = useState("");
+  const [planner, setPlanner] = useState("");
   const [forecastStatus, setForecastStatus] = useState("Under Review");
   const [version, setVersion] = useState("V2");
 
@@ -498,7 +480,7 @@ function DemandPlanningPage() {
   // New adjustment form state
   const [newAdjProduct, setNewAdjProduct] = useState("DC Fast 60kW");
   const [newAdjPeriod, setNewAdjPeriod] = useState("May 2026");
-  const [newAdjQty, setNewAdjQty] = useState("500");
+  const [newAdjQty, setNewAdjQty] = useState("");
   const [newAdjReason, setNewAdjReason] = useState("New Customer Order");
   const [newAdjNotes, setNewAdjNotes] = useState("");
 
@@ -815,9 +797,6 @@ function DemandPlanningPage() {
                   <div className="text-xl font-bold tracking-tight text-foreground font-mono mt-1">
                     {finalForecast.toLocaleString()}
                   </div>
-                  <span className="text-[10px] font-semibold text-emerald-600 block mt-0.5">
-                    ↑ 8.6% vs Last Version
-                  </span>
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-muted/30 border">
@@ -924,7 +903,7 @@ function DemandPlanningPage() {
               </div>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">56</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <button
                 type="button"
                 onClick={() => toast.info("56 Products Planned across EV Fast Chargers, Battery Packs, and Inverters.")}
@@ -944,7 +923,7 @@ function DemandPlanningPage() {
               </div>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">₹ 246.85 Cr</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <button
                 type="button"
                 onClick={() => toast.info("Total Forecast Value: ₹ 246.85 Cr across FY 2026-27.")}
@@ -964,7 +943,7 @@ function DemandPlanningPage() {
               </div>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">10</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <button
                 type="button"
                 onClick={() => toast.info("10 Active Demand Signals monitored via ERP telematics and CRM pipelines.")}
@@ -984,7 +963,7 @@ function DemandPlanningPage() {
               </div>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">12</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <button
                 type="button"
                 onClick={() => toast.info("12 Pending Adjustments submitted by regional sales heads.")}
@@ -1004,7 +983,7 @@ function DemandPlanningPage() {
               </div>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">342</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <div className="text-[11px] text-muted-foreground font-mono mt-1">₹ 98.32 Cr confirmed</div>
             </div>
           </div>
@@ -1018,7 +997,7 @@ function DemandPlanningPage() {
               </div>
             </div>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-red-600">8</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-red-600">—</div>
               <div className="text-[11px] text-red-600 font-semibold mt-1">SKUs At Risk</div>
             </div>
           </div>
@@ -1130,7 +1109,7 @@ function DemandPlanningPage() {
 
                 <div className="mt-3 flex items-center justify-between border-t pt-3 text-xs text-muted-foreground">
                   <span>Actual volume: 1,18,200 · Forecast: 1,28,700</span>
-                  <span className="font-semibold text-emerald-600">Variance: -5.1%</span>
+                  <span className="font-semibold text-emerald-600">Variance: —</span>
                 </div>
               </div>
 
@@ -1159,7 +1138,7 @@ function DemandPlanningPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-xl font-bold tracking-tight text-foreground font-mono">92.4%</span>
+                      <span className="text-xl font-bold tracking-tight text-foreground font-mono">—</span>
                       <span className="text-[10px] font-medium text-muted-foreground">Accuracy</span>
                     </div>
                   </div>
@@ -1555,11 +1534,11 @@ function DemandPlanningPage() {
           <div className="space-y-3 text-xs py-2">
             <div>
               <Label className="text-xs">Product Group</Label>
-              <Input defaultValue="EV Charging Station - Ultra Fast" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
             <div>
               <Label className="text-xs">Planning Period</Label>
-              <Input defaultValue="May 2026 – Apr 2027" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>

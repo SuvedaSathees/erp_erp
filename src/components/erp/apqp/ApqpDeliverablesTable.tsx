@@ -43,13 +43,13 @@ export const ApqpDeliverablesTable: React.FC<ApqpDeliverablesTableProps> = ({
   const [editingItem, setEditingItem] = useState<ApqpDeliverable | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [newDeliverable, setNewDeliverable] = useState<Partial<ApqpDeliverable>>({
-    phaseNumber: 3,
-    phaseName: "Phase 3: Process Design & Development",
+    phaseNumber: 0,
+    phaseName: "",
     keyDeliverables: "",
     owner: "",
-    targetDate: "30 Jun 2024",
+    targetDate: "",
     status: "In Progress",
-    completionPercentage: 50,
+    completionPercentage: 0,
   });
 
   const handleExportCsv = () => {

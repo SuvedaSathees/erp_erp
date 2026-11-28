@@ -62,93 +62,32 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_SEZS = [
-  {
-    id: "SEZ-2026-0001",
-    name: "Mahindra World City SEZ (Electronics & Auto)",
-    type: "Sector-Specific SEZ",
-    state: "Tamil Nadu",
-    district: "Chengalpattu",
-    node: "Mahindra World City, Chengalpattu",
-    developer: "Mahindra Industrial Park Chennai Ltd",
-    authority: "Office of Development Commissioner, MEPZ SEZ",
-    status: "Site Shortlisted",
-    investment: "₹35.00 Cr",
-    exportsTarget: "₹120.00 Cr / yr",
-    landArea: "10 Acres",
-    website: "https://www.mepz.gov.in",
-  },
-  {
-    id: "SEZ-2026-0002",
-    name: "Sri City Multi-Product SEZ",
-    type: "Multi-Product SEZ",
-    state: "Andhra Pradesh",
-    district: "Tirupati",
-    node: "Sri City Integrated Business City",
-    developer: "Sri City Private Limited",
-    authority: "Development Commissioner, VSEZ Visakhapatnam",
-    status: "Under Evaluation",
-    investment: "₹50.00 Cr",
-    exportsTarget: "₹180.00 Cr / yr",
-    landArea: "18 Acres",
-    website: "https://www.vsez.gov.in",
-  },
-  {
-    id: "SEZ-2026-0003",
-    name: "Noida Special Economic Zone (NSEZ)",
-    type: "Electronics / IT SEZ",
-    state: "Uttar Pradesh",
-    district: "Gautam Buddha Nagar",
-    node: "NSEZ Phase-II, Noida",
-    developer: "Government of India / Ministry of Commerce",
-    authority: "Development Commissioner, NSEZ",
-    status: "Identified",
-    investment: "₹25.00 Cr",
-    exportsTarget: "₹75.00 Cr / yr",
-    landArea: "6 Acres",
-    website: "https://www.nsez.gov.in",
-  },
-  {
-    id: "SEZ-2026-0004",
-    name: "Kandla Free Trade and Warehousing Zone (KASEZ)",
-    type: "Free Trade and Warehousing Zone",
-    state: "Gujarat",
-    district: "Kutch",
-    node: "Gandhidham Port Zone",
-    developer: "Government of India / KASEZ Authority",
-    authority: "Development Commissioner, KASEZ",
-    status: "On Hold",
-    investment: "₹15.00 Cr",
-    exportsTarget: "₹45.00 Cr / yr",
-    landArea: "5 Acres",
-    website: "https://www.kasez.gov.in",
-  },
-];
+const SAMPLE_SEZS: Array<{ id: string; name: string; type: string; state: string; district: string; node: string; developer: string; authority: string; status: string; investment: string; exportsTarget: string; landArea: string; website: string }> = [];
 
 export function SpecialEconomicZonesPage() {
-  const [selectedSez, setSelectedSez] = useState(SAMPLE_SEZS[0]);
+  const [selectedSez, setSelectedSez] = useState<(typeof SAMPLE_SEZS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [sezId, setSezId] = useState("SEZ-2026-0001");
-  const [sezName, setSezName] = useState(SAMPLE_SEZS[0].name);
-  const [sezType, setSezType] = useState(SAMPLE_SEZS[0].type);
-  const [country, setCountry] = useState("India");
-  const [stateUt, setStateUt] = useState(SAMPLE_SEZS[0].state);
-  const [district, setDistrict] = useState(SAMPLE_SEZS[0].district);
-  const [sezLocation, setSezLocation] = useState(SAMPLE_SEZS[0].node);
-  const [developer, setDeveloper] = useState(SAMPLE_SEZS[0].developer);
-  const [nodalAuthority, setNodalAuthority] = useState(SAMPLE_SEZS[0].authority);
-  const [website, setWebsite] = useState(SAMPLE_SEZS[0].website);
-  const [contactPerson, setContactPerson] = useState("Assistant Development Commissioner (Approval Committee)");
+  const [sezId, setSezId] = useState("");
+  const [sezName, setSezName] = useState("");
+  const [sezType, setSezType] = useState("");
+  const [country, setCountry] = useState("");
+  const [stateUt, setStateUt] = useState("");
+  const [district, setDistrict] = useState("");
+  const [sezLocation, setSezLocation] = useState("");
+  const [developer, setDeveloper] = useState("");
+  const [nodalAuthority, setNodalAuthority] = useState("");
+  const [website, setWebsite] = useState("");
+  const [contactPerson, setContactPerson] = useState("");
   const [opportunityStatus, setOpportunityStatus] = useState("Site Shortlisted");
   const [approvalProgress, setApprovalProgress] = useState("Application Preparation");
-  const [requiredLandArea, setRequiredLandArea] = useState("10 Acres");
-  const [estimatedInvestment, setEstimatedInvestment] = useState("35,00,00,000");
-  const [expectedExports, setExpectedExports] = useState("120,00,00,000");
+  const [requiredLandArea, setRequiredLandArea] = useState("");
+  const [estimatedInvestment, setEstimatedInvestment] = useState("");
+  const [expectedExports, setExpectedExports] = useState("");
   const [incentivesStatus, setIncentivesStatus] = useState("Potential Schemes Identified");
   const [notes, setNotes] = useState(
-    "Unit Approval Committee (UAC) formal application being drafted for manufacturing 25,000 wireless power EV chargers annually. Custom duty exemption on imported high-frequency ferrite cores."
+    ""
   );
 
   // Business Activities Checklist
@@ -167,14 +106,14 @@ export function SpecialEconomicZonesPage() {
 
   // Documents Due Diligence Checklist
   const [docsChecklist, setDocsChecklist] = useState({
-    gazetteNotification: true,
-    developerAllotment: true,
-    incorporationCertificate: true,
-    projectReport: true,
-    exportBusinessPlan: true,
+    gazetteNotification: false,
+    developerAllotment: false,
+    incorporationCertificate: false,
+    projectReport: false,
+    exportBusinessPlan: false,
     pollutionClearance: false,
     dutyExemptionBond: false,
-    iecLinkedSez: true,
+    iecLinkedSez: false,
   });
 
   const toggleActivity = (k: keyof typeof activities) => {
@@ -300,7 +239,7 @@ export function SpecialEconomicZonesPage() {
               <span>Shortlisted SEZ Units</span>
               <Building2 className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">4 Locations</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Chengalpattu & Sri City Leading</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -308,7 +247,7 @@ export function SpecialEconomicZonesPage() {
               <span>Target Annual Exports</span>
               <Ship className="h-4 w-4 text-blue-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹120.00 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Wireless EV Charging Units</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -676,7 +615,7 @@ export function SpecialEconomicZonesPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedSez.id === item.id && "bg-primary/5 font-semibold"
+                      selectedSez?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

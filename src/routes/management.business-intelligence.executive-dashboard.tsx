@@ -83,7 +83,7 @@ function ExecutiveDashboardPage() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [showNewDirectiveModal, setShowNewDirectiveModal] = useState(false);
   const [newDirectiveTitle, setNewDirectiveTitle] = useState("");
-  const [newDirectiveOwner, setNewDirectiveOwner] = useState("Executive Committee");
+  const [newDirectiveOwner, setNewDirectiveOwner] = useState("");
   const [newDirectivePriority, setNewDirectivePriority] = useState<"High" | "Medium" | "Critical">("High");
 
   const showToast = (msg: string) => {
@@ -384,7 +384,7 @@ function ExecutiveDashboardPage() {
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                 <span className="text-[10px] text-muted-foreground">Total</span>
-                <span className="text-xs font-bold text-foreground">₹12.8 Cr</span>
+                <span className="text-xs font-bold text-foreground">—</span>
               </div>
             </div>
             <div className="mt-3 space-y-1">

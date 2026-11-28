@@ -298,7 +298,7 @@ function ComplaintManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">SLA Threshold</span>
-                  <span className="font-bold text-foreground font-mono">6 Days</span>
+                  <span className="font-bold text-foreground font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Repeat Issue Risk</span>

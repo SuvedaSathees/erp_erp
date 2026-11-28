@@ -109,13 +109,7 @@ export function TimelineTrackerPage() {
   };
 
   const [form, setForm] = useState(initialForm);
-  const [milestones, setMilestones] = useState([
-    { id: 1, name: "Technical dossier and circuit layout compilation", date: "", status: "In Progress", owner: "Hardware Team" },
-    { id: 2, name: "Third-party lab EMC and safety testing submission", date: "", status: "Not Started", owner: "Testing Lead" },
-    { id: 3, name: "CEA single window application lodgement", date: "", status: "Not Started", owner: "Regulatory Head" },
-    { id: 4, name: "Site inspection and grid interlock demonstration", date: "", status: "Not Started", owner: "Site Operations" },
-    { id: 5, name: "Final operating consent grant & closure", date: "", status: "Not Started", owner: "Government Affairs" },
-  ]);
+  const [milestones, setMilestones] = useState([] as Array<{ id: number; name: string; date: string; status: string; owner: string }>);
 
   const [checkedItems, setCheckedItems] = useState<Record<number, boolean>>({});
   const [checkedEvidence, setCheckedEvidence] = useState<Record<number, boolean>>({});

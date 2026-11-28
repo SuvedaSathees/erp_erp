@@ -47,14 +47,7 @@ export const Route = createFileRoute("/management/administration-management/bran
   component: BranchManagementPage,
 });
 
-const BRANCH_KPIS_DATA = [
-  { id: "KPI-001", name: "Revenue", target: "15,00,00,000", actual: "4,25,00,000", achievement: "28.33%", status: "On Track", statusClass: "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20" },
-  { id: "KPI-002", name: "Gross Margin %", target: "40%", actual: "45.62%", achievement: "114.05%", status: "Achieved", statusClass: "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20" },
-  { id: "KPI-003", name: "Customer Satisfaction", target: "85%", actual: "82%", achievement: "96.47%", status: "Near Target", statusClass: "bg-amber-500/10 text-amber-600 border border-amber-500/20" },
-  { id: "KPI-004", name: "On-time Delivery", target: "95%", actual: "93%", achievement: "97.89%", status: "Near Target", statusClass: "bg-amber-500/10 text-amber-600 border border-amber-500/20" },
-  { id: "KPI-005", name: "Employee Productivity", target: "90%", actual: "88%", achievement: "97.78%", status: "Near Target", statusClass: "bg-amber-500/10 text-amber-600 border border-amber-500/20" },
-  { id: "KPI-006", name: "Compliance Score", target: "100%", actual: "92%", achievement: "92.00%", status: "At Risk", statusClass: "bg-rose-500/10 text-rose-600 border border-rose-500/20" },
-];
+const BRANCH_KPIS_DATA = [] as Array<{ id: string; name: string; target: string; actual: string; achievement: string; status: string; statusClass: string }>;
 
 function BranchManagementPage() {
   const [activeTab, setActiveTab] = useState<"directory" | "facilities" | "operations" | "financials" | "compliance">("directory");
@@ -67,17 +60,17 @@ function BranchManagementPage() {
 
   // Branch Master Form Data matching exact screenshot
   const [branchMaster, setBranchMaster] = useState({
-    branchId: "BR-2024-0008",
-    branchCode: "BR-DEL-001",
-    branchName: "Delhi Corporate Branch",
+    branchId: "",
+    branchCode: "",
+    branchName: "",
     legalEntity: "Magnertia Global Pvt. Ltd.",
-    parentOrg: "Magnertia Global Technologies",
-    parentBranch: "Select parent branch",
+    parentOrg: "",
+    parentBranch: "",
     branchType: "Corporate Branch",
     branchCategory: "Corporate",
     branchHead: "",
     branchStatus: "Active",
-    effectiveFrom: "2024-04-01",
+    effectiveFrom: "",
     effectiveTo: "",
     version: "1.0",
     priority: "High",
@@ -91,11 +84,11 @@ function BranchManagementPage() {
   const [newBranchForm, setNewBranchForm] = useState({
     code: "",
     name: "",
-    city: "Mumbai, MH",
+    city: "",
     head: "",
-    count: "50",
-    cc: "CC-NEW",
-    pc: "PC-NEW",
+    count: "",
+    cc: "",
+    pc: "",
   });
 
   return (
@@ -323,11 +316,11 @@ function BranchManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Annual Target</span>
-                  <span className="font-bold text-foreground font-mono">₹ 65.0 Cr</span>
+                  <span className="font-bold text-foreground font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">YTD Realized</span>
-                  <span className="font-bold text-emerald-600 font-mono">₹ 18.2 Cr</span>
+                  <span className="font-bold text-emerald-600 font-mono">—</span>
                 </div>
               </div>
             </div>
@@ -352,7 +345,7 @@ function BranchManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">88%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -406,12 +399,12 @@ function BranchManagementPage() {
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">Compliance Score</span>
-                  <div className="text-xl font-bold font-mono text-foreground">96.8%</div>
+                  <div className="text-xl font-bold font-mono text-foreground">—</div>
                   <p className="text-[10px] text-primary font-medium">Statutory audited</p>
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">Annual Revenue Target</span>
-                  <div className="text-xl font-bold font-mono text-foreground">₹ 65.0 Cr</div>
+                  <div className="text-xl font-bold font-mono text-foreground">—</div>
                   <p className="text-[10px] text-amber-600 font-medium">FY 2024-25 Budget</p>
                 </div>
               </div>
@@ -543,7 +536,6 @@ function BranchManagementPage() {
                 <div className="p-3.5 rounded-lg border border-border bg-muted/15 space-y-1">
                   <span className="text-muted-foreground block text-[11px]">Daily Production / Service Units</span>
                   <div className="text-lg font-bold font-mono text-foreground">1,450 Units/Day</div>
-                  <span className="text-[10px] text-emerald-600">+12% vs last quarter</span>
                 </div>
                 <div className="p-3.5 rounded-lg border border-border bg-muted/15 space-y-1">
                   <span className="text-muted-foreground block text-[11px]">Active Workforce Shifts</span>
@@ -552,7 +544,7 @@ function BranchManagementPage() {
                 </div>
                 <div className="p-3.5 rounded-lg border border-border bg-muted/15 space-y-1">
                   <span className="text-muted-foreground block text-[11px]">On-Time Order Dispatch SLA</span>
-                  <div className="text-lg font-bold font-mono text-foreground">98.4%</div>
+                  <div className="text-lg font-bold font-mono text-foreground">—</div>
                   <span className="text-[10px] text-primary">Exceeds 95% SLA benchmark</span>
                 </div>
               </div>
@@ -764,7 +756,7 @@ function BranchManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 May 2024 11:30 AM</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
           </div>
         </div>
       </div>

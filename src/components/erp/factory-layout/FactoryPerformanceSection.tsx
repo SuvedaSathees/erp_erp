@@ -60,37 +60,37 @@ export function FactoryPerformanceSection({
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Space Utilization</span>
-            <span className="text-sm font-bold text-primary font-mono">78 %</span>
+            <span className="text-sm font-bold text-primary font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Optimized</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Material Travel</span>
-            <span className="text-sm font-bold text-foreground font-mono">1.62</span>
+            <span className="text-sm font-bold text-foreground font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">km/day</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Production Throughput</span>
-            <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono">250,000</span>
+            <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Units/Year</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Warehouse Efficiency</span>
-            <span className="text-sm font-bold text-foreground font-mono">92 %</span>
+            <span className="text-sm font-bold text-foreground font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Storage Index</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Energy Efficiency</span>
-            <span className="text-sm font-bold text-foreground font-mono">86 %</span>
+            <span className="text-sm font-bold text-foreground font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Green Benchmark</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/40">
             <span className="text-muted-foreground block text-[11px] font-medium">Equipment Access</span>
-            <span className="text-sm font-bold text-foreground font-mono">90 %</span>
+            <span className="text-sm font-bold text-foreground font-mono">—</span>
             <span className="text-[10px] text-muted-foreground block">Maintenance Clearance</span>
           </div>
         </div>

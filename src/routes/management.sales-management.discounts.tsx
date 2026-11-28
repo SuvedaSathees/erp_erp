@@ -68,41 +68,15 @@ const initialStepperStages = [
   { id: 6, title: "Rebate Audit", status: "pending" },
 ];
 
-const discountHistoricalTrend = [
-  { year: "FY22-23", revenue: 18.5, avgDiscount: 4.2 },
-  { year: "FY23-24", revenue: 26.2, avgDiscount: 4.8 },
-  { year: "FY24-25", revenue: 34.0, avgDiscount: 5.5 },
-  { year: "FY25-26", revenue: 42.5, avgDiscount: 5.9 },
-  { year: "FY26-27 (P)", revenue: 50.0, avgDiscount: 6.2 },
-];
+const discountHistoricalTrend = [] as Array<{ year: string; revenue: number; avgDiscount: number }>;
 
-const channelDiscountShare = [
-  { name: "Authorized Dealers", value: 1.26, share: "45%", color: "#0A3C75" },
-  { name: "Master Distributors", value: 0.7, share: "25%", color: "#22C55E" },
-  { name: "Enterprise Strategic", value: 0.42, share: "15%", color: "#0284C7" },
-  { name: "Govt / GeM Tenders", value: 0.28, share: "10%", color: "#F59E0B" },
-  { name: "Export Partners", value: 0.14, share: "5%", color: "#3B82F6" },
-];
+const channelDiscountShare = [] as Array<{ name: string; value: number; share: string; color: string }>;
 
-const initialVolumeTiers = [
-  { id: 1, tier: "Tier 1", range: "10 - 24 Units", discount: "3.0%", bonus: "—", floorMargin: "27.0%", status: "Active" },
-  { id: 2, tier: "Tier 2", range: "25 - 49 Units", discount: "5.0%", bonus: "+0.5% Cash Disc", floorMargin: "25.0%", status: "Active" },
-  { id: 3, tier: "Tier 3", range: "50 - 99 Units", discount: "8.0%", bonus: "+1.0% Marketing Rebate", floorMargin: "22.0%", status: "Active" },
-  { id: 4, tier: "Tier 4", range: "100+ Units", discount: "10.0%", bonus: "+2.0% Annual Target Incentive", floorMargin: "20.0%", status: "Active" },
-];
+const initialVolumeTiers = [] as Array<{ id: number; tier: string; range: string; discount: string; bonus: string; floorMargin: string; status: string }>;
 
-const initialChannelRules = [
-  { id: 1, channel: "Master Distributor", baseDiscount: "18.0%", maxCap: "22.0%", creditDays: "45 Days", settlement: "Quarterly Credit Note", status: "Active" },
-  { id: 2, channel: "Authorized Dealer", baseDiscount: "12.0%", maxCap: "15.0%", creditDays: "30 Days", settlement: "Instant Invoice Deduction", status: "Active" },
-  { id: 3, channel: "Enterprise Key Account", baseDiscount: "10.0%", maxCap: "14.0%", creditDays: "60 Days", settlement: "Volume Milestone Rebate", status: "Active" },
-  { id: 4, channel: "Government / GeM Tender", baseDiscount: "8.0%", maxCap: "10.0%", creditDays: "90 Days", settlement: "Rate Contract Fixed", status: "Active" },
-];
+const initialChannelRules = [] as Array<{ id: number; channel: string; baseDiscount: string; maxCap: string; creditDays: string; settlement: string; status: string }>;
 
-const initialPromoCampaigns = [
-  { id: 1, campaign: "FY27 Q1 EV Ramp-up Rebate", code: "EV-Q1-RAMP", discount: "2.5% Flat", validity: "01-Apr to 30-Jun-2026", budget: "₹25.0 L", status: "Active" },
-  { id: 2, campaign: "Early Booking Cash Incentive", code: "EB-CASH-05", discount: "1.0% Extra", validity: "Valid for 7-day payment", budget: "₹15.0 L", status: "Active" },
-  { id: 3, campaign: "Fleet Partner Stocking Scheme", code: "FLEET-STOCK", discount: "4.0% Stocking", validity: "Pre-orders >50 chargers", budget: "₹30.0 L", status: "Active" },
-];
+const initialPromoCampaigns = [] as Array<{ id: number; campaign: string; code: string; discount: string; validity: string; budget: string; status: string }>;
 
 function DiscountsComponent() {
   const [ruleSubTab, setRuleSubTab] = useState<"volume" | "channel" | "promo">("volume");
@@ -123,7 +97,7 @@ function DiscountsComponent() {
     range: "",
     discount: "",
     bonus: "None",
-    floorMargin: "21.0%",
+    floorMargin: "",
   });
 
   const handleSaveDraft = () => {
@@ -216,7 +190,7 @@ function DiscountsComponent() {
                     {approvalStatus === "Approved" ? "Active" : approvalStatus}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
-                    DISC-2026-001
+                    —
                   </span>
                   <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                     {version}
@@ -311,7 +285,7 @@ function DiscountsComponent() {
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Discount Code</span>
-                    <span className="font-bold text-slate-800 font-mono">DISC-2026-001</span>
+                    <span className="font-bold text-slate-800 font-mono">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Discount Category</span>
@@ -324,11 +298,11 @@ function DiscountsComponent() {
 
                   <div>
                     <span className="text-slate-400 block text-[11px]">Validity From</span>
-                    <span className="font-bold text-slate-800">01-Apr-2026</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Validity To</span>
-                    <span className="font-bold text-slate-800">31-Mar-2027</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Maximum Discount Cap</span>
@@ -350,17 +324,16 @@ function DiscountsComponent() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                   <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                     <span className="text-slate-400 block text-[10px] uppercase">Target Volume</span>
-                    <span className="text-base font-bold text-slate-900 tabular-nums">1,000 Units</span>
+                    <span className="text-base font-bold text-slate-900 tabular-nums">—</span>
                     <span className="text-[10px] text-slate-500 block mt-0.5">Dealer Orders</span>
                   </div>
                   <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                     <span className="text-slate-400 block text-[10px] uppercase">Target Revenue</span>
-                    <span className="text-base font-bold text-slate-900 tabular-nums">₹12.50 Cr</span>
-                    <span className="text-[10px] text-emerald-600 font-semibold block mt-0.5">+28% YoY</span>
+                    <span className="text-base font-bold text-slate-900 tabular-nums">—</span>
                   </div>
                   <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                     <span className="text-slate-400 block text-[10px] uppercase">Discount Budget</span>
-                    <span className="text-base font-bold text-slate-900 tabular-nums">₹75.00 L</span>
+                    <span className="text-base font-bold text-slate-900 tabular-nums">—</span>
                     <span className="text-[10px] text-slate-500 block mt-0.5">6.0% Planned Avg</span>
                   </div>
                   <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
@@ -633,7 +606,7 @@ function DiscountsComponent() {
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-base font-black text-slate-900">₹2.80 Cr</span>
+                    <span className="text-base font-black text-slate-900">—</span>
                     <span className="text-[10px] text-slate-400 uppercase font-semibold">Total Pool</span>
                   </div>
                 </div>
@@ -665,7 +638,7 @@ function DiscountsComponent() {
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between text-slate-600">
                     <span>Base MSRP per Unit</span>
-                    <span className="tabular-nums font-semibold">₹1,50,000</span>
+                    <span className="tabular-nums font-semibold">—</span>
                   </div>
                   <div className="flex justify-between text-emerald-600 font-semibold">
                     <span>Applied Slab Discount (8%)</span>
@@ -673,11 +646,11 @@ function DiscountsComponent() {
                   </div>
                   <div className="flex justify-between text-slate-800 font-bold pt-1 border-t border-slate-100">
                     <span>Net Selling Price</span>
-                    <span className="tabular-nums text-[#0A3C75]">₹1,38,000</span>
+                    <span className="tabular-nums text-[#0A3C75]">—</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
                     <span>Order Value (80 Units)</span>
-                    <span className="tabular-nums font-bold text-slate-900">₹1,10,40,000</span>
+                    <span className="tabular-nums font-bold text-slate-900">—</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
                     <span>Realized Gross Margin</span>
@@ -865,7 +838,7 @@ function DiscountsComponent() {
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1.5">
                   <div className="flex justify-between text-slate-700">
                     <span>Discount Pool Budget:</span>
-                    <span className="font-bold text-slate-900">₹75.00 Lakhs</span>
+                    <span className="font-bold text-slate-900">—</span>
                   </div>
                   <div className="flex justify-between text-slate-700">
                     <span>Protected Margin Floor:</span>

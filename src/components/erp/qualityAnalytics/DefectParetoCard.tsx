@@ -68,9 +68,9 @@ export function DefectParetoCard({ data }: DefectParetoCardProps) {
         {/* Bottom scale labels */}
         <div className="flex items-center justify-between text-[9px] text-muted-foreground font-mono mt-3 pt-2 border-t border-border/40 px-1">
           <span>0</span>
-          <span>10</span>
-          <span>20</span>
-          <span>30</span>
+          <span>—</span>
+          <span>—</span>
+          <span>—</span>
           <span>40+ pcs</span>
         </div>
       </CardContent>

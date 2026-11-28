@@ -159,13 +159,13 @@ function LegalRegisterManagementPage() {
   const [newLawTitle, setNewLawTitle] = useState("");
   const [newLawCategory, setNewLawCategory] = useState("Labour");
   const [newLawJurisdiction, setNewLawJurisdiction] = useState("Central");
-  const [newLawAuthority, setNewLawAuthority] = useState("Ministry of Labour and Employment");
+  const [newLawAuthority, setNewLawAuthority] = useState("");
   const [newLawScope, setNewLawScope] = useState("");
 
   // New Obligation modal form fields
   const [newObligationTitle, setNewObligationTitle] = useState("");
   const [newObligationFrequency, setNewObligationFrequency] = useState<LegalObligationItem["frequency"]>("Annual");
-  const [newObligationDueDate, setNewObligationDueDate] = useState("30-Jun-2025");
+  const [newObligationDueDate, setNewObligationDueDate] = useState("");
 
   // New Document modal form fields
   const [newDocTitle, setNewDocTitle] = useState("");
@@ -175,7 +175,7 @@ function LegalRegisterManagementPage() {
   // New CAPA Action form fields
   const [newActionTitle, setNewActionTitle] = useState("");
   const [newActionOwner, setNewActionOwner] = useState("");
-  const [newActionDueDate, setNewActionDueDate] = useState("15-May-2025");
+  const [newActionDueDate, setNewActionDueDate] = useState("");
   const [newActionRisk, setNewActionRisk] = useState("Medium");
 
   // Filter for Legal Requirements master tab
@@ -338,7 +338,7 @@ function LegalRegisterManagementPage() {
                     Active
                   </span>
                   <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-900">
-                    LR-2026-001
+                    —
                   </span>
                   <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
                     v1.0
@@ -462,12 +462,9 @@ function LegalRegisterManagementPage() {
               <div className="p-2.5 rounded-lg bg-blue-600 text-white shadow-xs">
                 <Scale className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600">
-                <span>↑ 12%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">128</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Total Requirements</div>
             </div>
           </div>
@@ -478,12 +475,9 @@ function LegalRegisterManagementPage() {
               <div className="p-2.5 rounded-lg bg-emerald-500 text-white shadow-xs">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600">
-                <span>↑ 8%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">102</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Compliant</div>
             </div>
           </div>
@@ -494,12 +488,9 @@ function LegalRegisterManagementPage() {
               <div className="p-2.5 rounded-lg bg-amber-500 text-white shadow-xs">
                 <Clock className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-amber-600">
-                <span>↑ 27%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">14</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Partial Compliance</div>
             </div>
           </div>
@@ -510,12 +501,9 @@ function LegalRegisterManagementPage() {
               <div className="p-2.5 rounded-lg bg-red-500 text-white shadow-xs">
                 <AlertTriangle className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-red-600">
-                <span>↓ 8%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">12</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Non-Compliant</div>
             </div>
           </div>
@@ -526,12 +514,9 @@ function LegalRegisterManagementPage() {
               <div className="p-2.5 rounded-lg bg-purple-600 text-white shadow-xs">
                 <FileText className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600">
-                <span>↑ 50%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">18</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Due in 30 Days</div>
             </div>
           </div>
@@ -542,12 +527,9 @@ function LegalRegisterManagementPage() {
               <div className="p-2.5 rounded-lg bg-teal-600 text-white shadow-xs">
                 <Shield className="h-5 w-5" />
               </div>
-              <div className="flex items-center gap-0.5 text-xs font-semibold text-emerald-600">
-                <span>↓ 25%</span>
-              </div>
             </div>
             <div className="mt-3">
-              <div className="text-2xl font-bold text-slate-900 tracking-tight">6</div>
+              <div className="text-2xl font-bold text-slate-900 tracking-tight">—</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Open Legal Risks</div>
             </div>
           </div>
@@ -945,7 +927,7 @@ function LegalRegisterManagementPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-xl font-bold text-slate-900 leading-none">128</span>
+                      <span className="text-xl font-bold text-slate-900 leading-none">—</span>
                       <span className="text-[10px] font-medium text-slate-500 mt-0.5">Requirements</span>
                     </div>
                   </div>
@@ -958,21 +940,21 @@ function LegalRegisterManagementPage() {
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                       <span className="text-slate-600">Compliant</span>
                     </div>
-                    <span className="font-semibold text-slate-900">102 (80%)</span>
+                    <span className="font-semibold text-slate-900">—</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                       <span className="text-slate-600">Partial</span>
                     </div>
-                    <span className="font-semibold text-slate-900">14 (11%)</span>
+                    <span className="font-semibold text-slate-900">—</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
                       <span className="text-slate-600">Non-Compliant</span>
                     </div>
-                    <span className="font-semibold text-slate-900">12 (9%)</span>
+                    <span className="font-semibold text-slate-900">—</span>
                   </div>
                 </div>
               </div>
@@ -1517,17 +1499,17 @@ function LegalRegisterManagementPage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
                 <div className="text-xs font-semibold text-slate-500">Total Statutory Obligations</div>
-                <div className="text-2xl font-bold text-slate-900 mt-1">242</div>
+                <div className="text-2xl font-bold text-slate-900 mt-1">—</div>
                 <div className="text-[11px] text-emerald-600 mt-0.5">Across 8 legal categories</div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
                 <div className="text-xs font-semibold text-slate-500">Completed / Closed</div>
-                <div className="text-2xl font-bold text-emerald-600 mt-1">198</div>
+                <div className="text-2xl font-bold text-emerald-600 mt-1">—</div>
                 <div className="text-[11px] text-slate-500 mt-0.5">Full documentary evidence</div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
                 <div className="text-xs font-semibold text-slate-500">Due in 30 Days</div>
-                <div className="text-2xl font-bold text-amber-600 mt-1">18</div>
+                <div className="text-2xl font-bold text-amber-600 mt-1">—</div>
                 <div className="text-[11px] text-amber-600 mt-0.5">Under active preparation</div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
@@ -1779,43 +1761,9 @@ function LegalRegisterManagementPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  <tr className="hover:bg-slate-50/80">
-                    <td className="p-3 font-bold text-slate-900">Factory Operating License</td>
-                    <td className="p-3 text-slate-600">Chief Inspector of Factories</td>
-                    <td className="p-3 font-mono text-slate-700">TN/NK/FAC/2024/9912</td>
-                    <td className="p-3 text-slate-600">01-Jan-2024</td>
-                    <td className="p-3 text-slate-600">31-Dec-2025</td>
-                    <td className="p-3 text-emerald-600 font-semibold">Active & Valid</td>
-                    <td className="p-3 text-right">
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        Valid
-                      </span>
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-slate-50/80">
-                    <td className="p-3 font-bold text-slate-900">Consent to Operate (Air & Water)</td>
-                    <td className="p-3 text-slate-600">TN Pollution Control Board</td>
-                    <td className="p-3 font-mono text-slate-700">TNPCB/CTO/IND/2023/881</td>
-                    <td className="p-3 text-slate-600">15-Mar-2023</td>
-                    <td className="p-3 text-slate-600">31-Mar-2026</td>
-                    <td className="p-3 text-emerald-600 font-semibold">Active & Valid</td>
-                    <td className="p-3 text-right">
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        Valid
-                      </span>
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-slate-50/80">
-                    <td className="p-3 font-bold text-slate-900">Fire NOC & Safety Clearance</td>
-                    <td className="p-3 text-slate-600">State Fire and Rescue Services</td>
-                    <td className="p-3 font-mono text-slate-700">FRS/NOC/2024/440</td>
-                    <td className="p-3 text-slate-600">10-Jan-2024</td>
-                    <td className="p-3 text-slate-600">09-Jan-2025</td>
-                    <td className="p-3 text-amber-600 font-semibold">Renewal in Progress</td>
-                    <td className="p-3 text-right">
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                        Renewal Due
-                      </span>
+                  <tr>
+                    <td colSpan={7} className="py-6 text-center text-xs text-muted-foreground">
+                      Nothing recorded yet
                     </td>
                   </tr>
                 </tbody>
@@ -1966,9 +1914,9 @@ function LegalRegisterManagementPage() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-slate-600">Alert Thresholds:</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">180d</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">90d</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">30d</span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">—</span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">—</span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">—</span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-800">7d</span>
               </div>
             </div>
@@ -2263,7 +2211,7 @@ function LegalRegisterManagementPage() {
               </div>
               <div>
                 <label className="block text-slate-600 font-medium mb-1">Effective Date</label>
-                <input type="text" defaultValue="01-Apr-2025" className="w-full px-3 py-2 rounded-lg border border-slate-200" />
+                <input type="text" className="w-full px-3 py-2 rounded-lg border border-slate-200" />
               </div>
               <div className="col-span-2">
                 <label className="block text-slate-600 font-medium mb-1">Requirement Scope & Description</label>
@@ -2469,17 +2417,17 @@ function LegalRegisterManagementPage() {
                 <label className="block text-slate-600 font-medium mb-1">Review Scope</label>
                 <input
                   type="text"
-                  defaultValue="Factories Act & EHS Regulatory Conformance Review"
+                  
                   className="w-full px-3 py-2 rounded-lg border border-slate-200"
                 />
               </div>
               <div>
                 <label className="block text-slate-600 font-medium mb-1">Planned Date</label>
-                <input type="text" defaultValue="15-Apr-2025" className="w-full px-3 py-2 rounded-lg border border-slate-200" />
+                <input type="text" className="w-full px-3 py-2 rounded-lg border border-slate-200" />
               </div>
               <div>
                 <label className="block text-slate-600 font-medium mb-1">Lead Reviewer / Auditor</label>
-                <input type="text" defaultValue="Priya Sharma (Legal Coordinator)" className="w-full px-3 py-2 rounded-lg border border-slate-200" />
+                <input type="text" className="w-full px-3 py-2 rounded-lg border border-slate-200" />
               </div>
             </div>
 

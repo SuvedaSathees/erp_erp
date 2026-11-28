@@ -77,11 +77,11 @@ const VALIDATION_ITEMS = [
 function DepartmentsPage() {
   const [company, setCompany] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [parentMinistry, setParentMinistry] = useState("Industries, Investment Promotion and Commerce");
+  const [parentMinistry, setParentMinistry] = useState("");
   const [departmentName, setDepartmentName] = useState("");
   const [officeType, setOfficeType] = useState("Administrative Department");
   const [jurisdiction, setJurisdiction] = useState("State-wide");
-  const [businessRelevance, setBusinessRelevance] = useState("EV manufacturing and charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
   const [website, setWebsite] = useState("");
 
   const [parentRecordId, setParentRecordId] = useState("");
@@ -108,14 +108,7 @@ function DepartmentsPage() {
   const [status, setStatus] = useState("Identified — not yet contacted");
   const [notes, setNotes] = useState("");
 
-  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([
-    {
-      id: "1",
-      date: "2026-11-06",
-      author: "State Affairs Lead",
-      text: "Mapped department nodal desk for Tamil Nadu Electric Vehicle Special Incentive Pack 2026.",
-    },
-  ]);
+  const [notesList, setNotesList] = useState<Array<{ id: string; date: string; author: string; text: string }>>([]);
   const [newNoteText, setNewNoteText] = useState("");
 
   const [evidenceChecked, setEvidenceChecked] = useState<Record<number, boolean>>({});

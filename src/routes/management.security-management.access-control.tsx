@@ -123,11 +123,7 @@ function AccessControlPage() {
                 <Users className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">486</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 5%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -137,11 +133,7 @@ function AccessControlPage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">74</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 3%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -151,11 +143,7 @@ function AccessControlPage() {
                 <Key className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">1,284</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 8%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -165,11 +153,7 @@ function AccessControlPage() {
                 <Clock className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">12</div>
-            <div className="mt-1 flex items-center text-[10px] text-amber-600 font-semibold">
-              <span>↑ 20%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -179,11 +163,7 @@ function AccessControlPage() {
                 <ShieldAlert className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">4</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↓ 50%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -193,11 +173,7 @@ function AccessControlPage() {
                 <Lock className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">18</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 12%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
@@ -207,11 +183,7 @@ function AccessControlPage() {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-2 text-xl font-bold font-display text-foreground">98.2%</div>
-            <div className="mt-1 flex items-center text-[10px] text-emerald-600 font-semibold">
-              <span>↑ 2%</span>
-              <span className="ml-1 text-muted-foreground font-normal">vs prev month</span>
-            </div>
+            <div className="mt-2 text-xl font-bold font-display text-foreground">—</div>
           </div>
         </div>
 
@@ -236,7 +208,7 @@ function AccessControlPage() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">User</span>
-                <span className="font-semibold text-foreground">{masterRecord.user} ({masterRecord.empId})</span>
+                <span className="font-semibold text-foreground">{masterRecord.user || "—"}{masterRecord.empId ? ` (${masterRecord.empId})` : ""}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">User Type</span>
@@ -377,7 +349,7 @@ function AccessControlPage() {
                 </ResponsiveContainer>
               </div>
               <div className="absolute top-[65px] text-center">
-                <span className="font-display text-lg font-bold text-foreground">486</span>
+                <span className="font-display text-lg font-bold text-foreground">—</span>
                 <p className="text-[10px] text-muted-foreground font-semibold">Active Users</p>
               </div>
             </div>
@@ -430,7 +402,7 @@ function AccessControlPage() {
                   <Lock className="h-4 w-4" />
                 </div>
                 <div className="font-semibold text-xs text-foreground">Active Access</div>
-                <div className="text-[11px] text-emerald-600 font-bold">486 Active</div>
+                <div className="text-[11px] text-emerald-600 font-bold">—</div>
               </div>
               <div className="rounded-xl border border-border/80 bg-muted/20 p-2.5 space-y-1">
                 <div className="h-8 w-8 mx-auto rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center">
@@ -459,10 +431,10 @@ function AccessControlPage() {
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">New Requests</span>
-                  <span className="font-bold text-foreground">12</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-sky-500 rounded-full" style={{ width: "40%" }} />
+                  <div className="h-full bg-sky-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
@@ -471,16 +443,16 @@ function AccessControlPage() {
                   <span className="font-bold text-foreground">9</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-amber-500 rounded-full" style={{ width: "30%" }} />
+                  <div className="h-full bg-amber-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">Approved</span>
-                  <span className="font-bold text-foreground">24</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: "75%" }} />
+                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
@@ -489,16 +461,16 @@ function AccessControlPage() {
                   <span className="font-bold text-foreground">3</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-rose-500 rounded-full" style={{ width: "10%" }} />
+                  <div className="h-full bg-rose-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>
                 <div className="flex justify-between py-0.5">
                   <span className="text-muted-foreground">Provisioned</span>
-                  <span className="font-bold text-foreground">21</span>
+                  <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-purple-500 rounded-full" style={{ width: "65%" }} />
+                  <div className="h-full bg-purple-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
             </div>
@@ -639,7 +611,7 @@ function AccessControlPage() {
             <div className="flex items-center justify-center py-4">
               <div className="relative flex items-center justify-center h-32 w-32 rounded-full border-8 border-emerald-500/20 border-t-emerald-500">
                 <div className="text-center">
-                  <span className="font-display text-2xl font-bold text-foreground">94.6%</span>
+                  <span className="font-display text-2xl font-bold text-foreground">—</span>
                   <p className="text-[10px] font-semibold text-muted-foreground">Completed</p>
                 </div>
               </div>
@@ -650,19 +622,19 @@ function AccessControlPage() {
                 <span className="text-muted-foreground flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-blue-500" /> Reviewed
                 </span>
-                <span className="font-bold text-foreground">459</span>
+                <span className="font-bold text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-amber-500" /> Pending
                 </span>
-                <span className="font-bold text-foreground">27</span>
+                <span className="font-bold text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-orange-500" /> Excess Access
                 </span>
-                <span className="font-bold text-foreground">14</span>
+                <span className="font-bold text-foreground">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground flex items-center gap-1.5">
@@ -739,7 +711,7 @@ function AccessControlPage() {
                   <label className="font-semibold text-foreground">User / Requester *</label>
                   <input
                     type="text"
-                    defaultValue="John Mathew (EMP-1024)"
+                    
                     className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs"
                   />
                 </div>

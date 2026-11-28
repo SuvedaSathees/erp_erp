@@ -74,23 +74,23 @@ function OrganizationStructurePage() {
 
   // Master Form State
   const [masterForm, setMasterForm] = useState({
-    structureId: "ORG-STR-2024-0001",
-    formCode: "ORG-FRM-2024",
+    structureId: "",
+    formCode: "",
     version: "1.0",
     status: "Active",
-    effectiveFrom: "2024-04-01",
-    effectiveTo: "2029-03-31",
-    orgName: "Magnertia Global Technologies",
-    orgCode: "MAG-GLOBAL",
+    effectiveFrom: "",
+    effectiveTo: "",
+    orgName: "",
+    orgCode: "",
     legalEntity: "Magnertia Global Pvt. Ltd.",
     parentOrg: "Magnertia Group",
     orgType: "Corporate",
     orgLevel: "Level 1 - Corporate",
     orgHead: "",
     operatingModel: "Functional",
-    vision: "To be a global leader in technology-driven products and services that create sustainable value for customers, employees, and society.",
-    mission: "We innovate, build and deliver technology solutions that empower businesses and improve lives.",
-    objectives: "• Drive innovation and digital transformation\n• Deliver operational excellence\n• Build global capabilities\n• Create sustainable growth and value",
+    vision: "",
+    mission: "",
+    objectives: "",
   });
 
   // Business Units State (Fully Interactive)
@@ -103,15 +103,7 @@ function OrganizationStructurePage() {
   const [departmentsList, setDepartmentsList] = usePersistentState<{ code: string; name: string; fn: string; head: string; count: number; cc: string; status: string }[]>("administration-management.organization-structure", "Organization Structure", "departmentsList", []);
 
   // Positions State (Fully Interactive)
-  const [positionsList, setPositionsList] = useState([
-    { level: "Level 1", grade: "E-10", role: "Chief Executive Officer / Managing Director", total: 1, filled: 1, open: 0, auth: "Board of Directors" },
-    { level: "Level 2", grade: "E-09", role: "CXOs (CFO, COO, CTO, CHRO, CSO)", total: 5, filled: 5, open: 0, auth: "CEO & Board" },
-    { level: "Level 3", grade: "E-08", role: "Executive Vice President / VP", total: 14, filled: 12, open: 2, auth: "CXO" },
-    { level: "Level 4", grade: "M-07", role: "Director / Principal Architect", total: 48, filled: 44, open: 4, auth: "VP / Head of Unit" },
-    { level: "Level 5", grade: "M-06", role: "Senior Manager / Lead Engineer", total: 186, filled: 172, open: 14, auth: "Department Manager" },
-    { level: "Level 6", grade: "P-05", role: "Senior Associate / Specialist", total: 840, filled: 790, open: 50, auth: "Reporting Manager" },
-    { level: "Level 7", grade: "P-04", role: "Associate / Analyst / Technician", total: 2162, filled: 2020, open: 142, auth: "Talent Acquisition" },
-  ]);
+  const [positionsList, setPositionsList] = useState([] as Array<{ level: string; grade: string; role: string; total: number; filled: number; open: number; auth: string }>);
 
   // Corporate Legal Entities & Global Subsidiaries State
   const [locationsList, setLocationsList] = usePersistentState<{ name: string; type: string; count: number; area: string; head: string; status: string }[]>("administration-management.organization-structure", "Organization Structure", "locationsList", []);
@@ -123,15 +115,15 @@ function OrganizationStructurePage() {
 
   // Selected Unit State for Inspector (Interactive)
   const [selectedUnit, setSelectedUnit] = useState({
-    name: "Product Business",
-    code: "BU-PROD",
+    name: "",
+    code: "",
     type: "Business Unit",
     head: "",
     parentUnit: "Business Units",
-    employees: "1,024",
+    employees: "",
     location: "Multiple Locations",
-    costCentre: "CC-BU-PROD",
-    profitCentre: "PC-BU-PROD",
+    costCentre: "",
+    profitCentre: "",
     status: "Active",
   });
 
@@ -149,38 +141,38 @@ function OrganizationStructurePage() {
     name: "",
     head: "",
     loc: "Bengaluru HQ",
-    count: "100",
-    cc: "CC-NEW",
-    pc: "PC-NEW",
+    count: "",
+    cc: "",
+    pc: "",
   });
 
   // New Dept Form State
   const [newDeptForm, setNewDeptForm] = useState({
     code: "",
     name: "",
-    fn: "Finance",
+    fn: "",
     head: "",
-    count: "25",
-    cc: "CC-NEW-DEPT",
+    count: "",
+    cc: "",
   });
 
   // New Position Form State
   const [newPositionForm, setNewPositionForm] = useState({
     level: "Level 8",
-    grade: "P-03",
+    grade: "",
     role: "",
-    total: "10",
-    filled: "8",
-    open: "2",
-    auth: "Talent Acquisition",
+    total: "",
+    filled: "",
+    open: "",
+    auth: "",
   });
 
   // New Location Form State
   const [newLocationForm, setNewLocationForm] = useState({
     name: "",
     type: "Regional Office",
-    count: "50",
-    area: "15,000 sq ft",
+    count: "",
+    area: "",
     head: "",
   });
 
@@ -691,7 +683,7 @@ function OrganizationStructurePage() {
 
                     <div className="w-full rounded-lg border border-amber-500/30 bg-amber-50 dark:bg-amber-950/20 p-2 text-center shadow-2xs space-y-0.5">
                       <h6 className="text-[11px] font-bold text-amber-900 dark:text-amber-300">Finance</h6>
-                      <p className="text-[9px] text-amber-700 dark:text-amber-400">186 Employees</p>
+                      <p className="text-[9px] text-amber-700 dark:text-amber-400">—</p>
                     </div>
 
                     <div className="h-3 w-0.5 bg-slate-300 dark:bg-slate-700" />
@@ -699,11 +691,11 @@ function OrganizationStructurePage() {
                     <div className="w-full space-y-2">
                       <div className="rounded-lg border border-amber-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Accounts</h6>
-                        <p className="text-[9px] text-muted-foreground">82 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                       <div className="rounded-lg border border-amber-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Treasury</h6>
-                        <p className="text-[9px] text-muted-foreground">48 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                     </div>
                   </div>
@@ -726,7 +718,7 @@ function OrganizationStructurePage() {
 
                     <div className="w-full rounded-lg border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/20 p-2 text-center shadow-2xs space-y-0.5">
                       <h6 className="text-[11px] font-bold text-emerald-900 dark:text-emerald-300">Operations</h6>
-                      <p className="text-[9px] text-emerald-700 dark:text-emerald-400">356 Employees</p>
+                      <p className="text-[9px] text-emerald-700 dark:text-emerald-400">—</p>
                     </div>
 
                     <div className="h-3 w-0.5 bg-slate-300 dark:bg-slate-700" />
@@ -734,11 +726,11 @@ function OrganizationStructurePage() {
                     <div className="w-full space-y-2">
                       <div className="rounded-lg border border-emerald-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Production</h6>
-                        <p className="text-[9px] text-muted-foreground">214 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                       <div className="rounded-lg border border-emerald-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Quality</h6>
-                        <p className="text-[9px] text-muted-foreground">142 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                     </div>
                   </div>
@@ -761,7 +753,7 @@ function OrganizationStructurePage() {
 
                     <div className="w-full rounded-lg border border-blue-500/30 bg-blue-50 dark:bg-blue-950/20 p-2 text-center shadow-2xs space-y-0.5">
                       <h6 className="text-[11px] font-bold text-blue-900 dark:text-blue-300">R&D</h6>
-                      <p className="text-[9px] text-blue-700 dark:text-blue-400">298 Employees</p>
+                      <p className="text-[9px] text-blue-700 dark:text-blue-400">—</p>
                     </div>
 
                     <div className="h-3 w-0.5 bg-slate-300 dark:bg-slate-700" />
@@ -769,11 +761,11 @@ function OrganizationStructurePage() {
                     <div className="w-full space-y-2">
                       <div className="rounded-lg border border-blue-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Product Dev</h6>
-                        <p className="text-[9px] text-muted-foreground">172 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                       <div className="rounded-lg border border-blue-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Engineering</h6>
-                        <p className="text-[9px] text-muted-foreground">126 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                     </div>
                   </div>
@@ -796,7 +788,7 @@ function OrganizationStructurePage() {
 
                     <div className="w-full rounded-lg border border-rose-500/30 bg-rose-50 dark:bg-rose-950/20 p-2 text-center shadow-2xs space-y-0.5">
                       <h6 className="text-[11px] font-bold text-rose-900 dark:text-rose-300">HR</h6>
-                      <p className="text-[9px] text-rose-700 dark:text-rose-400">154 Employees</p>
+                      <p className="text-[9px] text-rose-700 dark:text-rose-400">—</p>
                     </div>
 
                     <div className="h-3 w-0.5 bg-slate-300 dark:bg-slate-700" />
@@ -804,11 +796,11 @@ function OrganizationStructurePage() {
                     <div className="w-full space-y-2">
                       <div className="rounded-lg border border-rose-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Talent Acq.</h6>
-                        <p className="text-[9px] text-muted-foreground">68 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                       <div className="rounded-lg border border-rose-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Employee Rel.</h6>
-                        <p className="text-[9px] text-muted-foreground">86 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                     </div>
                   </div>
@@ -831,7 +823,7 @@ function OrganizationStructurePage() {
 
                     <div className="w-full rounded-lg border border-orange-500/30 bg-orange-50 dark:bg-orange-950/20 p-2 text-center shadow-2xs space-y-0.5">
                       <h6 className="text-[11px] font-bold text-orange-900 dark:text-orange-300">Sales</h6>
-                      <p className="text-[9px] text-orange-700 dark:text-orange-400">412 Employees</p>
+                      <p className="text-[9px] text-orange-700 dark:text-orange-400">—</p>
                     </div>
 
                     <div className="h-3 w-0.5 bg-slate-300 dark:bg-slate-700" />
@@ -839,11 +831,11 @@ function OrganizationStructurePage() {
                     <div className="w-full space-y-2">
                       <div className="rounded-lg border border-orange-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Domestic Sales</h6>
-                        <p className="text-[9px] text-muted-foreground">214 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                       <div className="rounded-lg border border-orange-400/30 bg-card p-2 text-center shadow-2xs">
                         <h6 className="text-[10px] font-bold text-foreground truncate">Int'l Sales</h6>
-                        <p className="text-[9px] text-muted-foreground">198 Employees</p>
+                        <p className="text-[9px] text-muted-foreground">—</p>
                       </div>
                     </div>
                   </div>

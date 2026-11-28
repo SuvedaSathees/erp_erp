@@ -440,7 +440,7 @@ Verified Status: Digitally Archived in Secure Repository
               </div>
               <div className="bg-muted/30 p-2 rounded-lg border border-border">
                 <span className="text-[10px] text-muted-foreground block">Historical Defect Rate</span>
-                <span className="text-base font-bold text-foreground font-mono">2.1%</span>
+                <span className="text-base font-bold text-foreground font-mono">—</span>
               </div>
               <div className="bg-muted/30 p-2 rounded-lg border border-border">
                 <span className="text-[10px] text-muted-foreground block">Recommended Sampling</span>
@@ -452,13 +452,13 @@ Verified Status: Digitally Archived in Secure Repository
               <h4 className="font-bold text-foreground text-xs">AI Diagnostic Observations:</h4>
               <ul className="space-y-1.5 text-muted-foreground text-[11px] list-disc pl-4">
                 <li>
-                  Current lot defect rate of <strong>5.0%</strong> significantly exceeds the running 12-month baseline of 2.1%.
+                  Current lot defect rate of <strong>—</strong> significantly exceeds the running 12-month baseline of 2.1%.
                 </li>
                 <li>
                   Failure mode is concentrated in electrical current overload (8.7A vs ≤ 8.0A), pointing to stator winding resistance variation.
                 </li>
                 <li>
-                  Similar winding resistance variance was flagged in receipt batch <strong>LOT-2026-08-042</strong> on 15-Aug-2026.
+                  Similar winding resistance variance was flagged in receipt batch <strong>—</strong> on 15-Aug-2026.
                 </li>
                 <li>
                   Recommendation: Escalate supplier process audit and mandate 100% end-of-line testing certificate on next 3 lots.

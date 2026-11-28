@@ -169,7 +169,7 @@ function AIGovernmentAssistantPage() {
   const [company, setCompany] = useState("Magnertia Private Limited");
   const [assistantName, setAssistantName] = useState("AI Government Assistant");
   const [businessContext, setBusinessContext] = useState("");
-  const [jurisdiction, setJurisdiction] = useState("Central Government — India");
+  const [jurisdiction, setJurisdiction] = useState("");
   const [authority, setAuthority] = useState("");
   const [language, setLanguage] = useState("English");
   const [detailLevel, setDetailLevel] = useState("Detailed");

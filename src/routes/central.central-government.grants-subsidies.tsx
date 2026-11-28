@@ -63,85 +63,45 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_GRANTS = [
-  {
-    id: "GNT-2026-0001",
-    name: "PM E-DRIVE Capital Subsidy for EV Charging Infra",
-    category: "Clean Mobility / EV Capital Subsidy",
-    ministry: "Ministry of Heavy Industries (MHI)",
-    instrument: "Capital Subsidy (Up to 70% of EVSE Capex)",
-    totalBudget: "₹12.00 Cr",
-    sanctioned: "₹8.40 Cr",
-    disbursed: "₹4.20 Cr",
-    refNo: "MHI/PM-EDRIVE/EVSE/2026/049",
-    status: "Tranche 1 Disbursed",
-    website: "https://heavyindustries.gov.in",
-  },
-  {
-    id: "GNT-2026-0002",
-    name: "Technology Development Board (TDB) Commercialization Grant",
-    category: "Technology Demonstration Fund",
-    ministry: "Department of Science and Technology (DST)",
-    instrument: "Grant-in-Aid & Soft Loan (5% Interest)",
-    totalBudget: "₹6.50 Cr",
-    sanctioned: "₹3.25 Cr",
-    disbursed: "₹1.60 Cr",
-    refNo: "TDB/COMM/WPT/2025/11",
-    status: "Milestone Review Scheduled",
-    website: "https://tdb.gov.in",
-  },
-  {
-    id: "GNT-2026-0003",
-    name: "MeitY Electronics Development Fund (EDF) Scale-up Support",
-    category: "Innovation / R&D Grant",
-    ministry: "Ministry of Electronics & IT (MeitY)",
-    instrument: "Venture Debt & Innovation Grant",
-    totalBudget: "₹4.00 Cr",
-    sanctioned: "₹2.00 Cr",
-    disbursed: "₹2.00 Cr",
-    refNo: "MEITY/EDF/MAGN/89",
-    status: "Fully Disbursed / UC Filed",
-    website: "https://meity.gov.in",
-  },
-];
+const SAMPLE_GRANTS: Array<{ id: string; name: string; category: string; ministry: string; instrument: string; totalBudget: string; sanctioned: string; disbursed: string; refNo: string; status: string; website: string }> = [];
 
 export function GrantsSubsidiesPage() {
-  const [selectedGrant, setSelectedGrant] = useState(SAMPLE_GRANTS[0]);
+  const [selectedGrant, setSelectedGrant] = useState<(typeof SAMPLE_GRANTS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [grantId, setGrantId] = useState("GNT-2026-0001");
+  const [grantId, setGrantId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [programCategory, setProgramCategory] = useState("Clean Mobility / EV Capital Subsidy");
-  const [schemeName, setSchemeName] = useState(SAMPLE_GRANTS[0].name);
-  const [nodalMinistry, setNodalMinistry] = useState(SAMPLE_GRANTS[0].ministry);
-  const [projectName, setProjectName] = useState("Deployment of 120 Robotic High-Power Wireless EV Fast Chargers");
-  const [purposeFunding, setPurposeFunding] = useState("Prototype Development, Testing & Commercial Pilot Deployment");
+  const [schemeName, setSchemeName] = useState("");
+  const [nodalMinistry, setNodalMinistry] = useState("");
+  const [projectName, setProjectName] = useState("");
+  const [purposeFunding, setPurposeFunding] = useState("");
   const [fundingInstrument, setFundingInstrument] = useState("Capital Subsidy");
-  const [totalBudget, setTotalBudget] = useState("12,00,00,000");
-  const [grantRequested, setGrantRequested] = useState("8,40,00,000");
-  const [amountSanctioned, setAmountSanctioned] = useState("8,40,00,000");
-  const [promoterContribution, setPromoterContribution] = useState("3,60,00,000");
-  const [amountUtilized, setAmountUtilized] = useState("4,20,00,000");
-  const [applicationStatus, setApplicationStatus] = useState("Tranche 1 Disbursed");
-  const [refNumber, setRefNumber] = useState(SAMPLE_GRANTS[0].refNo);
-  const [submissionDate, setSubmissionDate] = useState("2026-01-10");
-  const [sanctionDate, setSanctionDate] = useState("2026-04-18");
-  const [website, setWebsite] = useState(SAMPLE_GRANTS[0].website);
+  const [totalBudget, setTotalBudget] = useState("");
+  const [grantRequested, setGrantRequested] = useState("");
+  const [amountSanctioned, setAmountSanctioned] = useState("");
+  const [promoterContribution, setPromoterContribution] = useState("");
+  const [amountUtilized, setAmountUtilized] = useState("");
+  const [applicationStatus, setApplicationStatus] = useState("Draft");
+  const [refNumber, setRefNumber] = useState("");
+  const [submissionDate, setSubmissionDate] = useState("");
+  const [sanctionDate, setSanctionDate] = useState("");
+  const [website, setWebsite] = useState("");
   const [milestones, setMilestones] = useState(
-    "Milestone 1: Prototype validation & BIS compliance testing (Complete - ₹4.20 Cr Disbursed). Milestone 2: 60 Commercial chargers installed across Tamil Nadu highway corridors (In Progress)."
+    ""
   );
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    detailedProjectReport: true,
-    caCertificateExpenditure: true,
-    bankEscrowDedicated: true,
-    milestoneVerificationReport: true,
-    utilizationCertificateForm12A: true,
-    discomEnergizationCertificates: true,
-    indigenousContentDeclaration: true,
-    geoTaggedPhotosChargers: true,
+    detailedProjectReport: false,
+    caCertificateExpenditure: false,
+    bankEscrowDedicated: false,
+    milestoneVerificationReport: false,
+    utilizationCertificateForm12A: false,
+    discomEnergizationCertificates: false,
+    indigenousContentDeclaration: false,
+    geoTaggedPhotosChargers: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -260,7 +220,7 @@ export function GrantsSubsidiesPage() {
               <span>Total Sanctioned Grants</span>
               <DollarSign className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹13.65 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Across 3 Central Programs</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -268,7 +228,7 @@ export function GrantsSubsidiesPage() {
               <span>Actual Disbursed to Bank</span>
               <Gift className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹7.80 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Milestones 1 & 2 Approved</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -559,7 +519,7 @@ export function GrantsSubsidiesPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedGrant.id === item.id && "bg-primary/5 font-semibold"
+                      selectedGrant?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

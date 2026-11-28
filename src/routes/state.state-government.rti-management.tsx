@@ -128,14 +128,7 @@ export function RtiManagementPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<Array<typeof initialForm>>([
-    {
-      ...initialForm,
-      recordId: "RTI-2026-0001",
-      processingStatus: "Submitted to Authority",
-      responseType: "Pending",
-    },
-  ]);
+  const [register, setRegister] = useState<Array<typeof initialForm>>([]);
 
   const toggleChecklist = (idx: number) => {
     setChecklist((prev) => ({ ...prev, [idx]: !prev[idx] }));

@@ -219,17 +219,9 @@ const INITIAL_TICKET: SupportTicketRecord = {
 
 const RECENT_ACTIVITIES: { time: string; type: string; desc: string; by: string; outcome: string; next: string; status: string }[] = [];
 
-const PARTS_SERVICE_DATA = [
-  { part: "Power Supply Module", partNo: "PSM-60KW-01", reqQty: 1, issuedQty: 0, status: "Pending", color: "bg-amber-100 text-amber-800" },
-  { part: "Control Board", partNo: "CTRL-60KW-02", reqQty: 0, issuedQty: 0, status: "-", color: "bg-slate-100 text-slate-600" },
-  { part: "Service Visit", partNo: "FSE-01", reqQty: 1, issuedQty: 0, status: "Scheduled", color: "bg-blue-100 text-blue-800" },
-];
+const PARTS_SERVICE_DATA = [] as Array<{ part: string; partNo: string; reqQty: number; issuedQty: number; status: string; color: string }>;
 
-const SLA_PERFORMANCE_DONUT = [
-  { name: "SLA Met", value: 480, pct: "92%", color: "#059669" },
-  { name: "SLA Breach", value: 32, pct: "6%", color: "#e11d48" },
-  { name: "On Track", value: 11, pct: "2%", color: "#0284c7" },
-];
+const SLA_PERFORMANCE_DONUT = [] as Array<{ name: string; value: number; pct: string; color: string }>;
 
 const LINKED_DOCUMENTS = [
   { name: "Charger_Image_01.jpg", date: "16 Apr 2024" },
@@ -1015,27 +1007,27 @@ function CustomerSupportPage() {
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="p-2.5 bg-blue-50/60 rounded-lg border border-blue-200">
                         <div className="text-[10px] text-blue-700 font-semibold">Total Tickets</div>
-                        <div className="text-lg font-extrabold text-blue-900">523</div>
+                        <div className="text-lg font-extrabold text-blue-900">—</div>
                       </div>
                       <div className="p-2.5 bg-emerald-50/60 rounded-lg border border-emerald-200">
                         <div className="text-[10px] text-emerald-700 font-semibold">Open Tickets</div>
-                        <div className="text-lg font-extrabold text-emerald-900">48</div>
+                        <div className="text-lg font-extrabold text-emerald-900">—</div>
                       </div>
                       <div className="p-2.5 bg-amber-50/60 rounded-lg border border-amber-200">
                         <div className="text-[10px] text-amber-700 font-semibold">In Progress</div>
-                        <div className="text-lg font-extrabold text-amber-900">22</div>
+                        <div className="text-lg font-extrabold text-amber-900">—</div>
                       </div>
                       <div className="p-2.5 bg-blue-50/60 rounded-lg border border-blue-200">
                         <div className="text-[10px] text-primary font-semibold">Awaiting Response</div>
-                        <div className="text-lg font-extrabold text-blue-900">11</div>
+                        <div className="text-lg font-extrabold text-blue-900">—</div>
                       </div>
                       <div className="p-2.5 bg-rose-50/60 rounded-lg border border-rose-200">
                         <div className="text-[10px] text-rose-700 font-semibold">Overdue</div>
-                        <div className="text-lg font-extrabold text-rose-900">7</div>
+                        <div className="text-lg font-extrabold text-rose-900">—</div>
                       </div>
                       <div className="p-2.5 bg-teal-50/60 rounded-lg border border-teal-200">
                         <div className="text-[10px] text-teal-700 font-semibold">Resolved Today</div>
-                        <div className="text-lg font-extrabold text-teal-900">9</div>
+                        <div className="text-lg font-extrabold text-teal-900">—</div>
                       </div>
                     </div>
                   </div>
@@ -1067,7 +1059,7 @@ function CustomerSupportPage() {
                           </PieChart>
                         </ResponsiveContainer>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                          <span className="text-base font-extrabold text-emerald-700">92%</span>
+                          <span className="text-base font-extrabold text-emerald-700">—</span>
                           <span className="text-[8px] font-bold text-slate-400">SLA Met</span>
                         </div>
                       </div>

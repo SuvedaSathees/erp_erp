@@ -75,7 +75,7 @@ function SubsidyManagementPage() {
   const [governmentLevel, setGovernmentLevel] = useState("State Government");
   const [implementingAgency, setImplementingAgency] = useState("");
   const [fundedProject, setFundedProject] = useState("");
-  const [projectDistrict, setProjectDistrict] = useState("Namakkal");
+  const [projectDistrict, setProjectDistrict] = useState("");
   const [projectSite, setProjectSite] = useState("");
   const [subsidyOwner, setSubsidyOwner] = useState("");
 
@@ -83,7 +83,7 @@ function SubsidyManagementPage() {
   const [eligibilityStatus, setEligibilityStatus] = useState("Under verification");
   const [totalProjectCost, setTotalProjectCost] = useState("");
   const [eligibleCost, setEligibleCost] = useState("");
-  const [subsidyRate, setSubsidyRate] = useState("25");
+  const [subsidyRate, setSubsidyRate] = useState("");
   const [maxSchemeCap, setMaxSchemeCap] = useState("");
   const [requestedSubsidy, setRequestedSubsidy] = useState("");
   const [conditionsRestrictions, setConditionsRestrictions] = useState("");

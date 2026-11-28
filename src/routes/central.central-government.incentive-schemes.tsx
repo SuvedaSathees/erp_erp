@@ -62,83 +62,46 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_INCENTIVES = [
-  {
-    id: "INC-2026-0001",
-    name: "Production Linked Incentive (PLI) for Advanced Auto Components",
-    category: "Production-Linked Incentive (PLI)",
-    ministry: "Ministry of Heavy Industries (MHI)",
-    rate: "8% to 13% on Incremental Net Sales",
-    investmentThreshold: "₹25.00 Cr (3-Year Cumulative)",
-    sanctioned: "₹18.50 Cr Incentive Ceiling",
-    refNo: "PLI-AUTO/2026/CMP-881",
-    status: "Approved & Enrolled",
-    website: "https://heavyindustries.gov.in",
-  },
-  {
-    id: "INC-2026-0002",
-    name: "Scheme for Promotion of Manufacturing of Electronic Components (SPECS)",
-    category: "Manufacturing / Investment Incentive",
-    ministry: "Ministry of Electronics & IT (MeitY)",
-    rate: "25% Capital Subsidy on Plant & Machinery",
-    investmentThreshold: "₹5.00 Cr Capex",
-    sanctioned: "₹6.25 Cr Approved",
-    refNo: "MEITY/SPECS/EV/412",
-    status: "Under Review / Pre-Audit",
-    website: "https://www.meity.gov.in/esdm/specs",
-  },
-  {
-    id: "INC-2026-0003",
-    name: "Tamil Nadu EV Policy 2023 Special Manufacturing Package",
-    category: "Clean Mobility / State Policy",
-    ministry: "Guidance Tamil Nadu / Industries Department",
-    rate: "100% Stamp Duty Exemption + Electricity Tax Relief for 5 Yrs",
-    investmentThreshold: "₹20.00 Cr",
-    sanctioned: "₹3.80 Cr Fiscal Exemption",
-    refNo: "TN-EV/2026/INCENTIVE-09",
-    status: "Active & Operating",
-    website: "https://invest-tamilnadu.com",
-  },
-];
+const SAMPLE_INCENTIVES: Array<{ id: string; name: string; category: string; ministry: string; rate: string; investmentThreshold: string; sanctioned: string; refNo: string; status: string; website: string }> = [];
 
 export function IncentiveSchemesPage() {
-  const [selectedInc, setSelectedInc] = useState(SAMPLE_INCENTIVES[0]);
+  const [selectedInc, setSelectedInc] = useState<(typeof SAMPLE_INCENTIVES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [recordId, setRecordId] = useState("INC-2026-0001");
+  const [recordId, setRecordId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [category, setCategory] = useState("Production-Linked Incentive (PLI)");
-  const [schemeName, setSchemeName] = useState(SAMPLE_INCENTIVES[0].name);
+  const [schemeName, setSchemeName] = useState("");
   const [govtLevel, setGovtLevel] = useState("Central Government");
-  const [nodalMinistry, setNodalMinistry] = useState(SAMPLE_INCENTIVES[0].ministry);
-  const [industrySector, setIndustrySector] = useState("EV Technology & Clean Mobility");
+  const [nodalMinistry, setNodalMinistry] = useState("");
+  const [industrySector, setIndustrySector] = useState("");
   const [businessStage, setBusinessStage] = useState("Product Launch Stage");
-  const [projectLocation, setProjectLocation] = useState("Namakkal Manufacturing Plant, Tamil Nadu");
+  const [projectLocation, setProjectLocation] = useState("");
   const [businessActivity, setBusinessActivity] = useState(
-    "Automated Robotic Wireless EV Charger & High-Voltage Power Electronics Manufacturing"
+    ""
   );
-  const [incentiveType, setIncentiveType] = useState("Incremental Sales Production Linked Incentive");
-  const [plannedInvestment, setPlannedInvestment] = useState("35,00,00,000");
-  const [eligibleCost, setEligibleCost] = useState("28,00,00,000");
-  const [incentiveRate, setIncentiveRate] = useState(SAMPLE_INCENTIVES[0].rate);
-  const [amountRequested, setAmountRequested] = useState("18,50,00,000");
-  const [amountApproved, setAmountApproved] = useState("18,50,00,000");
-  const [amountDisbursed, setAmountDisbursed] = useState("5,40,00,000");
-  const [applicationStatus, setApplicationStatus] = useState("Approved & Enrolled");
-  const [refNumber, setRefNumber] = useState(SAMPLE_INCENTIVES[0].refNo);
-  const [website, setWebsite] = useState(SAMPLE_INCENTIVES[0].website);
+  const [incentiveType, setIncentiveType] = useState("");
+  const [plannedInvestment, setPlannedInvestment] = useState("");
+  const [eligibleCost, setEligibleCost] = useState("");
+  const [incentiveRate, setIncentiveRate] = useState("");
+  const [amountRequested, setAmountRequested] = useState("");
+  const [amountApproved, setAmountApproved] = useState("");
+  const [amountDisbursed, setAmountDisbursed] = useState("");
+  const [applicationStatus, setApplicationStatus] = useState("Draft");
+  const [refNumber, setRefNumber] = useState("");
+  const [website, setWebsite] = useState("");
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    detailedProjectReport: true,
-    domesticValueAddition50Pct: true,
-    statutoryAuditorSalesCertificate: true,
-    investmentThresholdVerified: true,
-    araiTestingComplianceCert: true,
-    zeroTaxDefaultDeclaration: true,
-    machineryCustomDutyExemption: true,
-    escrowAccountLinked: true,
+    detailedProjectReport: false,
+    domesticValueAddition50Pct: false,
+    statutoryAuditorSalesCertificate: false,
+    investmentThresholdVerified: false,
+    araiTestingComplianceCert: false,
+    zeroTaxDefaultDeclaration: false,
+    machineryCustomDutyExemption: false,
+    escrowAccountLinked: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -258,7 +221,7 @@ export function IncentiveSchemesPage() {
               <span>Approved Incentive Pool</span>
               <DollarSign className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹28.55 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">PLI Auto + SPECS + State EV</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -282,7 +245,7 @@ export function IncentiveSchemesPage() {
               <span>Disbursed Fiscal Benefit</span>
               <ShieldCheck className="h-4 w-4 text-amber-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹5.40 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Year 1 Tranche Realized</div>
           </div>
         </div>
@@ -548,7 +511,7 @@ export function IncentiveSchemesPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedInc.id === item.id && "bg-primary/5 font-semibold"
+                      selectedInc?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

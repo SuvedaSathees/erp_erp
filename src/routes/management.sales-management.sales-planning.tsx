@@ -72,20 +72,7 @@ export const Route = createFileRoute("/management/sales-management/sales-plannin
 });
 
 // Chart Data
-const FORECAST_VS_TARGET_DATA = [
-  { month: "Apr", forecast: 2.8, target: 3.5 },
-  { month: "May", forecast: 3.2, target: 3.8 },
-  { month: "Jun", forecast: 3.6, target: 4.0 },
-  { month: "Jul", forecast: 4.0, target: 4.2 },
-  { month: "Aug", forecast: 4.3, target: 4.5 },
-  { month: "Sep", forecast: 4.5, target: 4.8 },
-  { month: "Oct", forecast: 4.7, target: 4.8 },
-  { month: "Nov", forecast: 4.3, target: 4.2 },
-  { month: "Dec", forecast: 4.4, target: 4.0 },
-  { month: "Jan", forecast: 4.8, target: 4.2 },
-  { month: "Feb", forecast: 5.2, target: 4.5 },
-  { month: "Mar", forecast: 6.8, target: 5.5 },
-];
+const FORECAST_VS_TARGET_DATA = [] as Array<{ month: string; forecast: number; target: number }>;
 
 const CHANNEL_REVENUE_DATA = [
   { name: "Direct Sales", value: 35, color: "#0A3C75" },
@@ -95,51 +82,13 @@ const CHANNEL_REVENUE_DATA = [
   { name: "Export", value: 5, color: "#0A3C75" },
 ];
 
-const PRODUCT_WISE_TARGETS = [
-  { product: "Autonomous W-EVSE 7kW", target: 22.0, color: "#2563EB" },
-  { product: "Autonomous W-EVSE 11kW", target: 18.0, color: "#10B981" },
-  { product: "Accessories", target: 6.0, color: "#F97316" },
-  { product: "Spare Parts", target: 4.0, color: "#EF4444" },
-];
+const PRODUCT_WISE_TARGETS = [] as Array<{ product: string; target: number; color: string }>;
 
-const MONTHLY_SALES_PLAN = [
-  { month: "Apr", revenue: 3.5, units: 260, newCust: 15, margin: 28 },
-  { month: "May", revenue: 3.8, units: 280, newCust: 16, margin: 28 },
-  { month: "Jun", revenue: 4.0, units: 300, newCust: 17, margin: 29 },
-  { month: "Jul", revenue: 4.2, units: 320, newCust: 18, margin: 30 },
-  { month: "Aug", revenue: 4.5, units: 340, newCust: 18, margin: 30 },
-  { month: "Sep", revenue: 4.8, units: 360, newCust: 19, margin: 30 },
-  { month: "Oct", revenue: 4.8, units: 360, newCust: 20, margin: 31 },
-  { month: "Nov", revenue: 4.2, units: 320, newCust: 18, margin: 30 },
-  { month: "Dec", revenue: 4.0, units: 300, newCust: 17, margin: 29 },
-  { month: "Jan", revenue: 4.2, units: 320, newCust: 17, margin: 29 },
-  { month: "Feb", revenue: 4.5, units: 340, newCust: 17, margin: 29 },
-  { month: "Mar", revenue: 5.5, units: 420, newCust: 26, margin: 30 },
-];
+const MONTHLY_SALES_PLAN = [] as Array<{ month: string; revenue: number; units: number; newCust: number; margin: number }>;
 
-const TOP_CUSTOMERS = [
-  { id: 1, name: "NTPC", segment: "Enterprise", target: 8.0, growth: 50 },
-  { id: 2, name: "TANGEDCO", segment: "Government", target: 6.5, growth: 45 },
-  { id: 3, name: "Ather Energy", segment: "Enterprise", target: 4.0, growth: 40 },
-  { id: 4, name: "Tata Power", segment: "Enterprise", target: 3.5, growth: 35 },
-  { id: 5, name: "Adani Energy", segment: "Enterprise", target: 3.0, growth: 30 },
-  { id: 6, name: "Reliance", segment: "Enterprise", target: 2.5, growth: 30 },
-  { id: 7, name: "State Transport", segment: "Government", target: 2.0, growth: 25 },
-  { id: 8, name: "CLA Electric", segment: "Enterprise", target: 1.8, growth: 35 },
-  { id: 9, name: "ChargeZone", segment: "Dealer", target: 1.5, growth: 30 },
-  { id: 10, name: "Others", segment: "Various", target: 15.2, growth: 30 },
-];
+const TOP_CUSTOMERS = [] as Array<{ id: number; name: string; segment: string; target: number; growth: number }>;
 
-const SALES_BUDGET = [
-  { head: "Sales Personnel", amount: 800 },
-  { head: "Travel & Field", amount: 300 },
-  { head: "Dealer Incentives", amount: 400 },
-  { head: "Sales Commission", amount: 500 },
-  { head: "Marketing & Events", amount: 300 },
-  { head: "Digital Lead Generation", amount: 200 },
-  { head: "Demonstration Units", amount: 200 },
-  { head: "Miscellaneous", amount: 200 },
-];
+const SALES_BUDGET = [] as Array<{ head: string; amount: number }>;
 
 const STEPPER_STAGES = [
   { id: 1, name: "Data & Analysis", status: "Complete" },
@@ -159,14 +108,14 @@ function SalesPlanningPage() {
 
   // Objectives State
   const [objectives, setObjectives] = useState({
-    businessObjective: "Expand market presence in EV charging infrastructure.",
-    salesObjective: "Achieve ₹50 Cr revenue with 40% growth.",
-    revenueObjective: "₹50,00,00,000",
-    growthObjective: "40%",
-    marketShareObjective: "10%",
-    customerAcquisition: "200",
-    newProductRevenue: "₹15,00,00,000",
-    strategicPriorities: "Govt. tenders, enterprise sales, dealer network, exports.",
+    businessObjective: "",
+    salesObjective: "",
+    revenueObjective: "",
+    growthObjective: "",
+    marketShareObjective: "",
+    customerAcquisition: "",
+    newProductRevenue: "",
+    strategicPriorities: "",
   });
 
   const handleSaveDraft = () => { void savePageState("Sales Plan SP-2026-2027-001 draft saved", { message: "Sales Plan SP-2026-2027-001 draft saved." }); };
@@ -201,7 +150,7 @@ function SalesPlanningPage() {
                     {planStatus}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20">
-                    SP-2026-2027-001
+                    —
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground mt-0.5">Plan. Forecast. Allocate. Achieve.</p>
@@ -361,7 +310,7 @@ function SalesPlanningPage() {
                   <div className="relative">
                     <input
                       type="text"
-                      defaultValue="01-Apr-2026 - 31-Mar-2027"
+                      
                       className="w-full text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-800 pr-8 focus:ring-1 focus:ring-primary focus:border-primary"
                     />
                     <Calendar className="h-3.5 w-3.5 text-muted-foreground absolute right-2.5 top-2" />
@@ -609,9 +558,8 @@ function SalesPlanningPage() {
                     <TrendingUp className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-lg font-bold font-display text-slate-900 tabular">₹50.0 Cr</p>
+                    <p className="text-lg font-bold font-display text-slate-900 tabular">—</p>
                     <p className="text-[11px] text-muted-foreground font-medium">Revenue Target</p>
-                    <p className="text-[10px] font-bold text-emerald-600 mt-0.5">↑ 40% vs Last Year</p>
                   </div>
                 </div>
 
@@ -621,9 +569,8 @@ function SalesPlanningPage() {
                     <Zap className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-lg font-bold font-display text-slate-900 tabular">3,800</p>
+                    <p className="text-lg font-bold font-display text-slate-900 tabular">—</p>
                     <p className="text-[11px] text-muted-foreground font-medium">Units Target</p>
-                    <p className="text-[10px] font-bold text-emerald-600 mt-0.5">↑ 35%</p>
                   </div>
                 </div>
 
@@ -633,9 +580,8 @@ function SalesPlanningPage() {
                     <Users className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-lg font-bold font-display text-slate-900 tabular">200</p>
+                    <p className="text-lg font-bold font-display text-slate-900 tabular">—</p>
                     <p className="text-[11px] text-muted-foreground font-medium">New Customers</p>
-                    <p className="text-[10px] font-bold text-emerald-600 mt-0.5">↑ 33%</p>
                   </div>
                 </div>
 
@@ -645,9 +591,8 @@ function SalesPlanningPage() {
                     <ShieldCheck className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-lg font-bold font-display text-slate-900 tabular">30%</p>
+                    <p className="text-lg font-bold font-display text-slate-900 tabular">—</p>
                     <p className="text-[11px] text-muted-foreground font-medium">Gross Margin</p>
-                    <p className="text-[10px] font-bold text-emerald-600 mt-0.5">↑ 5%</p>
                   </div>
                 </div>
 
@@ -657,9 +602,8 @@ function SalesPlanningPage() {
                     <Target className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-lg font-bold font-display text-slate-900 tabular">10%</p>
+                    <p className="text-lg font-bold font-display text-slate-900 tabular">—</p>
                     <p className="text-[11px] text-muted-foreground font-medium">Market Share</p>
-                    <p className="text-[10px] font-bold text-emerald-600 mt-0.5">↑ 2%</p>
                   </div>
                 </div>
               </div>
@@ -713,28 +657,28 @@ function SalesPlanningPage() {
                         <span className="h-2 w-2 rounded-full bg-[#0A3C75]" />
                         <span className="font-semibold text-slate-800">Highway Corridors</span>
                       </div>
-                      <span className="font-bold text-slate-900 tabular">₹18.5 Cr (37%)</span>
+                      <span className="font-bold text-slate-900 tabular">—</span>
                     </div>
                     <div className="p-2 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" />
                         <span className="font-semibold text-slate-800">Enterprise Fleet & CPO</span>
                       </div>
-                      <span className="font-bold text-slate-900 tabular">₹15.0 Cr (30%)</span>
+                      <span className="font-bold text-slate-900 tabular">—</span>
                     </div>
                     <div className="p-2 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-amber-500" />
                         <span className="font-semibold text-slate-800">Govt GeM Mandates</span>
                       </div>
-                      <span className="font-bold text-slate-900 tabular">₹11.5 Cr (23%)</span>
+                      <span className="font-bold text-slate-900 tabular">—</span>
                     </div>
                     <div className="p-2 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-blue-500" />
                         <span className="font-semibold text-slate-800">Global Pilot Exports</span>
                       </div>
-                      <span className="font-bold text-slate-900 tabular">₹5.0 Cr (10%)</span>
+                      <span className="font-bold text-slate-900 tabular">—</span>
                     </div>
                   </div>
                 </div>
@@ -754,14 +698,14 @@ function SalesPlanningPage() {
                         <span className="font-bold text-slate-800 text-[11px]">Q1: Dealer Network & Pricing</span>
                         <span className="block text-[10px] text-emerald-600 font-semibold">✓ Completed & Published</span>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-500">100%</span>
+                      <span className="text-[10px] font-mono text-slate-500">—</span>
                     </div>
                     <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
                       <div>
                         <span className="font-bold text-slate-800 text-[11px]">Q2: DC HyperCharge Fleet Rollout</span>
                         <span className="block text-[10px] text-primary font-semibold">▶ In Progress (Phase 1)</span>
                       </div>
-                      <span className="text-[10px] font-mono text-slate-500">65%</span>
+                      <span className="text-[10px] font-mono text-slate-500">—</span>
                     </div>
                     <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
                       <div>
@@ -808,7 +752,7 @@ function SalesPlanningPage() {
                 </div>
                 <div className="pt-2 border-t border-border/60 flex items-center justify-between text-[11px]">
                   <span className="text-muted-foreground">Total Product Plan:</span>
-                  <span className="font-bold text-primary tabular">₹50.0 Cr</span>
+                  <span className="font-bold text-primary tabular">—</span>
                 </div>
               </div>
             </div>
@@ -943,10 +887,10 @@ function SalesPlanningPage() {
                         ))}
                         <tr className="bg-primary/5 font-bold border-t-2 border-primary/20">
                           <td className="py-2 px-2.5 text-primary">Total FY27</td>
-                          <td className="py-2 px-2.5 text-right text-primary tabular">₹50.0 Cr</td>
-                          <td className="py-2 px-2.5 text-right text-primary tabular">3,800</td>
-                          <td className="py-2 px-2.5 text-right text-primary tabular">+200</td>
-                          <td className="py-2 px-2.5 text-right text-emerald-700 tabular">29%</td>
+                          <td className="py-2 px-2.5 text-right text-primary tabular">—</td>
+                          <td className="py-2 px-2.5 text-right text-primary tabular">—</td>
+                          <td className="py-2 px-2.5 text-right text-primary tabular">—</td>
+                          <td className="py-2 px-2.5 text-right text-emerald-700 tabular">—</td>
                         </tr>
                       </tbody>
                     </table>
@@ -966,7 +910,7 @@ function SalesPlanningPage() {
                       <p className="text-[11px] text-muted-foreground">Key Strategic Accounts & Target Allocations</p>
                     </div>
                     <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono">
-                      10 Accounts
+                      —
                     </span>
                   </div>
                   <div className="overflow-x-auto">
@@ -1016,12 +960,12 @@ function SalesPlanningPage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                 <p className="text-xs text-muted-foreground">Historical Sales Revenue [A]</p>
-                <p className="text-lg font-bold text-slate-900 tabular">₹35.70 Cr</p>
+                <p className="text-lg font-bold text-slate-900 tabular">—</p>
                 <p className="text-[11px] text-emerald-600 font-semibold mt-1">↑ 28% YoY growth</p>
               </div>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                 <p className="text-xs text-muted-foreground">Sales Quantity [A]</p>
-                <p className="text-lg font-bold text-slate-900 tabular">2,810 Units</p>
+                <p className="text-lg font-bold text-slate-900 tabular">—</p>
                 <p className="text-[11px] text-emerald-600 font-semibold mt-1">ASP: ₹1.27 Lakh</p>
               </div>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
@@ -1031,7 +975,7 @@ function SalesPlanningPage() {
               </div>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                 <p className="text-xs text-muted-foreground">Gross Margin Realized [C]</p>
-                <p className="text-lg font-bold text-emerald-700 tabular">29.1%</p>
+                <p className="text-lg font-bold text-emerald-700 tabular">—</p>
                 <p className="text-[11px] text-muted-foreground mt-1">Avg Discount: 4.8%</p>
               </div>
             </div>
@@ -1054,19 +998,19 @@ function SalesPlanningPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="p-3 border rounded-lg bg-slate-50">
                 <p className="font-bold text-slate-800">Historical Trend Forecast</p>
-                <p className="text-base font-bold text-primary mt-1">₹46.50 Cr</p>
+                <p className="text-base font-bold text-primary mt-1">—</p>
                 <p className="text-muted-foreground mt-1">Based on 24-month linear regression</p>
               </div>
               <div className="p-3 border rounded-lg bg-slate-50">
                 <p className="font-bold text-slate-800">Opportunity-Based Pipeline</p>
-                <p className="text-base font-bold text-primary mt-1">₹52.30 Cr</p>
+                <p className="text-base font-bold text-primary mt-1">—</p>
                 <p className="text-muted-foreground mt-1">Weighted probability: 68%</p>
               </div>
               <div className="p-3 border rounded-lg bg-emerald-50/50 border-emerald-200">
                 <p className="font-bold text-emerald-900 flex items-center gap-1">
                   <Sparkles className="h-3.5 w-3.5 text-emerald-600" /> AI Recommended Forecast
                 </p>
-                <p className="text-base font-bold text-emerald-700 mt-1">₹50.00 Cr</p>
+                <p className="text-base font-bold text-emerald-700 mt-1">—</p>
                 <p className="text-emerald-600 mt-1">Confidence Rating: 88% (High)</p>
               </div>
             </div>
@@ -1118,7 +1062,7 @@ function SalesPlanningPage() {
               </p>
               <div className="pt-2 border-t border-slate-200 flex justify-between font-semibold">
                 <span className="text-slate-500">Target Allocation:</span>
-                <span className="text-primary font-bold">₹18.5 Cr</span>
+                <span className="text-primary font-bold">—</span>
               </div>
             </div>
 
@@ -1132,7 +1076,7 @@ function SalesPlanningPage() {
               </p>
               <div className="pt-2 border-t border-slate-200 flex justify-between font-semibold">
                 <span className="text-slate-500">Target Allocation:</span>
-                <span className="text-emerald-700 font-bold">₹15.0 Cr</span>
+                <span className="text-emerald-700 font-bold">—</span>
               </div>
             </div>
 
@@ -1146,7 +1090,7 @@ function SalesPlanningPage() {
               </p>
               <div className="pt-2 border-t border-slate-200 flex justify-between font-semibold">
                 <span className="text-slate-500">Target Allocation:</span>
-                <span className="text-amber-700 font-bold">₹11.5 Cr</span>
+                <span className="text-amber-700 font-bold">—</span>
               </div>
             </div>
 
@@ -1160,7 +1104,7 @@ function SalesPlanningPage() {
               </p>
               <div className="pt-2 border-t border-slate-200 flex justify-between font-semibold">
                 <span className="text-slate-500">Target Allocation:</span>
-                <span className="text-primary font-bold">₹5.0 Cr</span>
+                <span className="text-primary font-bold">—</span>
               </div>
             </div>
           </div>
@@ -1285,12 +1229,12 @@ function SalesPlanningPage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
               <div className="p-3 border rounded-lg bg-slate-50">
                 <p className="text-muted-foreground">Total Sales Budget</p>
-                <p className="text-lg font-bold text-primary tabular">₹29.0 Lakh</p>
+                <p className="text-lg font-bold text-primary tabular">—</p>
                 <p className="text-[11px] text-muted-foreground mt-1">Budget to Target: 0.58%</p>
               </div>
               <div className="p-3 border rounded-lg bg-slate-50">
                 <p className="text-muted-foreground">Customer Acquisition Cost (CAC)</p>
-                <p className="text-lg font-bold text-slate-900 tabular">₹14,500</p>
+                <p className="text-lg font-bold text-slate-900 tabular">—</p>
                 <p className="text-[11px] text-emerald-600 mt-1">Optimized by 15%</p>
               </div>
               <div className="p-3 border rounded-lg bg-slate-50">
@@ -1326,7 +1270,7 @@ function SalesPlanningPage() {
                   ))}
                   <div className="flex justify-between items-center px-3.5 py-2.5 bg-primary/5 font-bold text-xs text-primary">
                     <span>Total Sales Budget</span>
-                    <span className="tabular">₹2,900 Lakh</span>
+                    <span className="tabular">—</span>
                   </div>
                 </div>
               </div>
@@ -1526,11 +1470,11 @@ function SalesPlanningPage() {
                 </div>
                 <div>
                   <label className="block text-slate-600 mb-1 font-medium">Customer Segment</label>
-                  <input type="text" defaultValue="Enterprise, Government, CPO" className="w-full border border-slate-300 rounded-lg p-2 text-xs" />
+                  <input type="text" className="w-full border border-slate-300 rounded-lg p-2 text-xs" />
                 </div>
                 <div>
                   <label className="block text-slate-600 mb-1 font-medium">Region Coverage</label>
-                  <input type="text" defaultValue="Pan-India (5 Regions)" className="w-full border border-slate-300 rounded-lg p-2 text-xs" />
+                  <input type="text" className="w-full border border-slate-300 rounded-lg p-2 text-xs" />
                 </div>
                 <div>
                   <label className="block text-slate-600 mb-1 font-medium">Sales Teams</label>
@@ -1538,11 +1482,11 @@ function SalesPlanningPage() {
                 </div>
                 <div>
                   <label className="block text-slate-600 mb-1 font-medium">Territory Matrix</label>
-                  <input type="text" defaultValue="North, South, West, East, Central" className="w-full border border-slate-300 rounded-lg p-2 text-xs" />
+                  <input type="text" className="w-full border border-slate-300 rounded-lg p-2 text-xs" />
                 </div>
                 <div>
                   <label className="block text-slate-600 mb-1 font-medium">Channel Strategy</label>
-                  <input type="text" defaultValue="Direct (50%), Dealer, GeM" className="w-full border border-slate-300 rounded-lg p-2 text-xs" />
+                  <input type="text" className="w-full border border-slate-300 rounded-lg p-2 text-xs" />
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-3 border-t border-border">
@@ -1577,7 +1521,7 @@ function SalesPlanningPage() {
                 </button>
               </div>
               <p className="text-xs text-slate-600">
-                Are you sure you want to submit Sales Plan <span className="font-bold font-mono text-primary">SP-2026-2027-001</span> to the Sales Review Board? This will advance the status from <b>Draft</b> to <b>Under Review</b>.
+                Are you sure you want to submit Sales Plan <span className="font-bold font-mono text-primary">—</span> to the Sales Review Board? This will advance the status from <b>Draft</b> to <b>Under Review</b>.
               </p>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs space-y-1">
                 <p className="font-semibold text-slate-800">Review Matrix:</p>

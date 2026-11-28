@@ -367,12 +367,12 @@ function RfqQuotationPage() {
   const [newQuoteForm, setNewQuoteForm] = useState({
     supplierName: "Schneider Electric India Pvt Ltd",
     quoteNumber: "",
-    subtotal: 410000,
-    discount: 15000,
-    freight: 4500,
-    insurance: 1500,
+    subtotal: 0,
+    discount: 0,
+    freight: 0,
+    insurance: 0,
     tax: 72000,
-    deliveryLeadTimeDays: 14,
+    deliveryLeadTimeDays: 0,
     deliveryTerms: "FOR Destination",
     paymentTerms: "Net 45 Days",
   });
@@ -1041,14 +1041,14 @@ function RfqQuotationPage() {
                   </div>
                   <h4 className="text-base font-extrabold text-foreground">ElectroMax Solutions Pvt. Ltd.</h4>
                   <p className="text-xs text-muted-foreground">
-                    Lowest qualified landed cost at <strong>₹4,99,530.00</strong> with 92.4% technical score and Net 45 days payment terms.
+                    Lowest qualified landed cost at <strong>—</strong> with 92.4% technical score and Net 45 days payment terms.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <div className="text-right">
                     <div className="text-[11px] text-muted-foreground">Cost Savings Realized</div>
-                    <div className="text-lg font-black text-emerald-600 dark:text-emerald-400 font-mono">₹46,538.00</div>
+                    <div className="text-lg font-black text-emerald-600 dark:text-emerald-400 font-mono">—</div>
                     <div className="text-[10px] text-muted-foreground">8.5% below internal PR cap</div>
                   </div>
                   <button
@@ -1080,23 +1080,23 @@ function RfqQuotationPage() {
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Basic Quote:</span>
-                      <strong className="text-foreground">₹4,08,500.00</strong>
+                      <strong className="text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Freight & Tax:</span>
-                      <span>₹91,030.00</span>
+                      <span>—</span>
                     </div>
                     <div className="flex justify-between font-black text-sm text-emerald-700 dark:text-emerald-300 border-t border-border pt-1">
                       <span>Landed Cost:</span>
-                      <span>₹4,99,530.00</span>
+                      <span>—</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Lead Time:</span>
-                      <strong className="text-foreground">21 Days</strong>
+                      <strong className="text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Technical Score:</span>
-                      <strong className="text-primary font-bold">92.4%</strong>
+                      <strong className="text-primary font-bold">—</strong>
                     </div>
                   </div>
                 </div>
@@ -1117,23 +1117,23 @@ function RfqQuotationPage() {
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Basic Quote:</span>
-                      <strong className="text-foreground">₹4,24,300.00</strong>
+                      <strong className="text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Freight & Tax:</span>
-                      <span>₹1,01,374.00</span>
+                      <span>—</span>
                     </div>
                     <div className="flex justify-between font-black text-sm text-foreground border-t border-border pt-1">
                       <span>Landed Cost:</span>
-                      <span>₹5,25,674.00</span>
+                      <span>—</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Lead Time:</span>
-                      <strong className="text-foreground">15 Days</strong>
+                      <strong className="text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Technical Score:</span>
-                      <strong className="text-foreground font-bold">89.0%</strong>
+                      <strong className="text-foreground font-bold">—</strong>
                     </div>
                   </div>
                 </div>
@@ -1154,23 +1154,23 @@ function RfqQuotationPage() {
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Basic Quote:</span>
-                      <strong className="text-foreground">₹4,52,600.00</strong>
+                      <strong className="text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Freight & Tax:</span>
-                      <span>₹93,468.00</span>
+                      <span>—</span>
                     </div>
                     <div className="flex justify-between font-black text-sm text-foreground border-t border-border pt-1">
                       <span>Landed Cost:</span>
-                      <span>₹5,46,068.00</span>
+                      <span>—</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Lead Time:</span>
-                      <strong className="text-foreground">30 Days</strong>
+                      <strong className="text-foreground">—</strong>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
                       <span>Technical Score:</span>
-                      <strong className="text-primary font-bold">95.2%</strong>
+                      <strong className="text-primary font-bold">—</strong>
                     </div>
                   </div>
                 </div>
@@ -1196,44 +1196,7 @@ function RfqQuotationPage() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
-                {[
-                  {
-                    supplier: "ElectroMex Solutions Pvt. Ltd.",
-                    rank: 1,
-                    overallScore: "92.4%",
-                    tech: "92.4%",
-                    comm: "94.5%",
-                    qual: "96.0%",
-                    deliv: "90.0%",
-                    past: "95.0%",
-                    decision: "Recommended Awardee",
-                    badge: "bg-emerald-500 text-white",
-                  },
-                  {
-                    supplier: "PowerGrid Components",
-                    rank: 2,
-                    overallScore: "88.6%",
-                    tech: "89.0%",
-                    comm: "88.2%",
-                    qual: "90.0%",
-                    deliv: "95.0%",
-                    past: "88.0%",
-                    decision: "Under Review / Backup",
-                    badge: "bg-blue-500 text-white",
-                  },
-                  {
-                    supplier: "VoltTech Engineers",
-                    rank: 3,
-                    overallScore: "87.2%",
-                    tech: "95.2%",
-                    comm: "82.0%",
-                    qual: "95.0%",
-                    deliv: "75.0%",
-                    past: "90.0%",
-                    decision: "Commercial Alternative",
-                    badge: "bg-slate-500 text-white",
-                  },
-                ].map((sc) => (
+                {([] as Array<{ supplier: string; rank: number; overallScore: string; tech: string; comm: string; qual: string; deliv: string; past: string; decision: string; badge: string }>).map((sc) => (
                   <div key={sc.supplier} className="rounded-xl border border-border/80 bg-muted/10 p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-black", sc.badge)}>
@@ -1422,13 +1385,13 @@ function RfqQuotationPage() {
 
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                   <div className="text-[11px] text-muted-foreground">Recommended Award Value</div>
-                  <div className="text-sm font-black text-emerald-600 mt-0.5">₹3,86,000.00</div>
+                  <div className="text-sm font-black text-emerald-600 mt-0.5">—</div>
                   <div className="text-[10px] text-muted-foreground">Negotiated Spot Price</div>
                 </div>
 
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                   <div className="text-[11px] text-muted-foreground">Total Program Savings</div>
-                  <div className="text-sm font-black text-emerald-700 dark:text-emerald-300 mt-0.5">₹99,000.00 (20.4%)</div>
+                  <div className="text-sm font-black text-emerald-700 dark:text-emerald-300 mt-0.5">—</div>
                   <div className="text-[10px] text-muted-foreground">vs PR Budget of ₹4.85L</div>
                 </div>
 
@@ -1541,7 +1504,7 @@ function RfqQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">RFQ Title *</label>
                   <input
                     type="text"
-                    defaultValue="Electrical Components for Smart EV Charging"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -1550,7 +1513,7 @@ function RfqQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Source Purchase Requisition</label>
                   <input
                     type="text"
-                    defaultValue="PR-2026-000145"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-primary font-mono font-bold"
                   />
                 </div>
@@ -1570,7 +1533,7 @@ function RfqQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Quotation Due Date *</label>
                   <input
                     type="datetime-local"
-                    defaultValue="2026-05-05T17:00"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer"
                   />
                 </div>
@@ -1579,7 +1542,7 @@ function RfqQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Requirement Summary</label>
                   <textarea
                     rows={2}
-                    defaultValue="Supply of 50 Nos Contactors, 25 Energy Meters, and control hardware."
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground"
                   />
                 </div>
@@ -1638,7 +1601,7 @@ function RfqQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Contact Email *</label>
                   <input
                     type="email"
-                    defaultValue="bids.india@schneider-electric.com"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground"
                   />
                 </div>
@@ -1689,7 +1652,7 @@ function RfqQuotationPage() {
                 <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 space-y-1">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Generated PO Number:</span>
-                    <strong className="font-mono text-foreground">PO-2026-000412</strong>
+                    <strong className="font-mono text-foreground">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Awarded Vendor:</span>
@@ -1697,7 +1660,7 @@ function RfqQuotationPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Total PO Value:</span>
-                    <strong className="text-emerald-700 dark:text-emerald-300 font-extrabold">₹3,86,000.00</strong>
+                    <strong className="text-emerald-700 dark:text-emerald-300 font-extrabold">—</strong>
                   </div>
                 </div>
 
@@ -1705,7 +1668,7 @@ function RfqQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">PO Delivery Target Date</label>
                   <input
                     type="date"
-                    defaultValue="2026-05-20"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>

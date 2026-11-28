@@ -57,18 +57,18 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function InstitutesPage() {
-  const [instituteName, setInstituteName] = useState("International Centre for Automotive Technology (ICAT)");
-  const [code, setCode] = useState("ICAT");
+  const [instituteName, setInstituteName] = useState("");
+  const [code, setCode] = useState("");
   const [instituteType, setInstituteType] = useState("Technical & Testing Research Institute");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Heavy Industries");
-  const [parentDept, setParentDept] = useState("Department of Heavy Industry");
-  const [headquarters, setHeadquarters] = useState("Plot 26, Sector 3, HSIIDC, Manesar, Gurugram, Haryana");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
+  const [headquarters, setHeadquarters] = useState("");
   const [website, setWebsite] = useState("https://icat.in");
   const [sourceUrl, setSourceUrl] = useState("https://heavyindustries.gov.in");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "Automotive testing, vehicle certification, powertrain R&D, EMC laboratory testing, and EV charger conformity testing (AIS 138 / AIS 038 standards).",
+    "",
   );
 
   const handleCopyDraft = () => {

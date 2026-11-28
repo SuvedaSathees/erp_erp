@@ -73,7 +73,6 @@ export function KpiCard({
             )}
             {delta.value}
           </span>
-          <span className="text-muted-foreground">vs last month</span>
         </div>
       )}
     </KPIWidgetCard>

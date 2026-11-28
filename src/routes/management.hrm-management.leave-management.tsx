@@ -136,13 +136,7 @@ export interface PendingApprovalItem {
 const FALLBACK_REQUESTS: LeaveRequestItem[] = [];
 
 
-const LEAVE_BALANCES = [
-  { type: "Annual Leave", entitlement: 30.0, taken: 16.5, balance: 13.5 },
-  { type: "Sick Leave", entitlement: 12.0, taken: 3.0, balance: 9.0 },
-  { type: "Casual Leave", entitlement: 12.0, taken: 6.0, balance: 6.0 },
-  { type: "Comp Off", entitlement: 5.0, taken: 1.0, balance: 4.0 },
-  { type: "Maternity Leave", entitlement: 90.0, taken: 0.0, balance: 90.0 },
-];
+const LEAVE_BALANCES = [] as Array<{ type: string; entitlement: number; taken: number; balance: number }>;
 
 function LeaveManagementPage() {
   const [activeTab, setActiveTab] = useState<string>("request");
@@ -185,12 +179,12 @@ function LeaveManagementPage() {
 
   // Form State (Matching Screenshot)
   const [leaveType, setLeaveType] = useState("Annual Leave");
-  const [fromDate, setFromDate] = useState("2024-05-20");
-  const [toDate, setToDate] = useState("2024-05-24");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
   const [durationType, setDurationType] = useState("Full Day");
-  const [reason, setReason] = useState("Going home for a family function.");
-  const [contactNumber, setContactNumber] = useState("+91 98765 43210");
-  const [address, setAddress] = useState("12, Gandhi Street, Peelamedu, Coimbatore - 641004, Tamil Nadu, India");
+  const [reason, setReason] = useState("");
+  const [contactNumber, setContactNumber] = useState("");
+  const [address, setAddress] = useState("");
   const [hasAttachment, setHasAttachment] = useState(true);
 
   const handleSubmitLeave = (e: React.FormEvent) => {
@@ -280,7 +274,7 @@ function LeaveManagementPage() {
                   Active
                 </span>
               </div>
-              <div className="font-mono text-xs font-semibold text-slate-700">EMP-000125</div>
+              <div className="font-mono text-xs font-semibold text-slate-700">—</div>
               <div className="text-xs text-muted-foreground font-medium">
                 Senior Mechanical Engineer • Engineering Department
               </div>
@@ -331,17 +325,17 @@ function LeaveManagementPage() {
           <div className="pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs text-center">
             <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
               <span className="text-[10px] text-muted-foreground font-semibold">Total Entitlement</span>
-              <div className="text-base font-extrabold text-slate-900 font-mono mt-0.5">30.0 <span className="text-xs font-normal">Days</span></div>
+              <div className="text-base font-extrabold text-slate-900 font-mono mt-0.5">— <span className="text-xs font-normal">Days</span></div>
             </div>
 
             <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
               <span className="text-[10px] text-muted-foreground font-semibold">Leave Taken</span>
-              <div className="text-base font-extrabold text-slate-800 font-mono mt-0.5">16.5 <span className="text-xs font-normal">Days</span></div>
+              <div className="text-base font-extrabold text-slate-800 font-mono mt-0.5">— <span className="text-xs font-normal">Days</span></div>
             </div>
 
             <div className="p-2.5 bg-emerald-50/70 rounded-xl border border-emerald-100">
               <span className="text-[10px] text-emerald-800 font-semibold">Leave Balance</span>
-              <div className="text-base font-extrabold text-emerald-700 font-mono mt-0.5">13.5 <span className="text-xs font-normal">Days</span></div>
+              <div className="text-base font-extrabold text-emerald-700 font-mono mt-0.5">— <span className="text-xs font-normal">Days</span></div>
             </div>
 
             <div className="p-2.5 bg-amber-50/70 rounded-xl border border-amber-100">
@@ -431,7 +425,7 @@ function LeaveManagementPage() {
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-600 mb-1">Leave Balance (Days)</label>
                       <span className="flex items-center h-8 px-3 rounded-md bg-emerald-50 text-emerald-700 font-mono font-bold border border-emerald-200">
-                        13.5
+                        —
                       </span>
                     </div>
                   </div>
@@ -465,7 +459,7 @@ function LeaveManagementPage() {
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-600 mb-1">Leave Days</label>
                       <span className="flex items-center h-8 px-3 rounded-md bg-slate-50 text-slate-800 font-mono font-bold border border-slate-200">
-                        5.0
+                        —
                       </span>
                     </div>
                   </div>
@@ -491,7 +485,7 @@ function LeaveManagementPage() {
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-600 mb-1">Total Duration</label>
                       <span className="flex items-center justify-between h-8 px-3 rounded-md bg-slate-50 text-slate-900 font-mono font-bold border border-slate-200">
-                        <span>5.0</span>
+                        <span>—</span>
                         <span className="text-[10px] text-muted-foreground font-normal">Days</span>
                       </span>
                     </div>
@@ -499,7 +493,7 @@ function LeaveManagementPage() {
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-600 mb-1">Working Days</label>
                       <span className="flex items-center h-8 px-3 rounded-md bg-slate-50 text-slate-800 font-mono font-bold border border-slate-200">
-                        5.0
+                        —
                       </span>
                     </div>
                   </div>
@@ -650,19 +644,19 @@ function LeaveManagementPage() {
                     </div>
 
                     <div className="grid grid-cols-7 gap-1 text-center font-mono text-[10px]">
-                      <span className="text-slate-300">28</span><span className="text-slate-300">29</span><span className="text-slate-300">30</span>
+                      <span className="text-slate-300">—</span><span className="text-slate-300">—</span><span className="text-slate-300">—</span>
                       <span>1</span><span>2</span><span>3</span><span className="text-slate-400">4</span>
-                      <span className="text-slate-400">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span className="text-slate-400">11</span>
-                      <span className="text-slate-400">12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span className="text-slate-400">18</span>
-                      <span className="text-slate-400">19</span>
+                      <span className="text-slate-400">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>—</span><span className="text-slate-400">—</span>
+                      <span className="text-slate-400">—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span className="text-slate-400">—</span>
+                      <span className="text-slate-400">—</span>
                       {/* Highlighted Leave Range (20 - 24 May) */}
-                      <span className="h-6 w-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center mx-auto">20</span>
-                      <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mx-auto">21</span>
-                      <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mx-auto">22</span>
-                      <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mx-auto">23</span>
-                      <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mx-auto">24</span>
-                      <span className="text-slate-400">25</span>
-                      <span className="text-slate-400">26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span className="text-slate-300">1</span>
+                      <span className="h-6 w-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center mx-auto">—</span>
+                      <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mx-auto">—</span>
+                      <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mx-auto">—</span>
+                      <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mx-auto">—</span>
+                      <span className="h-6 w-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mx-auto">—</span>
+                      <span className="text-slate-400">—</span>
+                      <span className="text-slate-400">—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span className="text-slate-300">1</span>
                     </div>
                   </div>
 
@@ -1065,7 +1059,7 @@ function LeaveManagementPage() {
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                 <div className="text-muted-foreground text-[11px] font-semibold">Estimated Encashment Payout</div>
-                <div className="text-lg font-bold font-mono text-slate-900">₹ 20,550</div>
+                <div className="text-lg font-bold font-mono text-slate-900">—</div>
                 <div className="text-[11px] text-emerald-600 font-semibold">Processed with March Payroll</div>
               </div>
             </div>

@@ -78,6 +78,16 @@ export function completionHighlights(sections: [label: string, tally: Tally][]):
 }
 
 /** What to do next, from the overall completion. */
+/** Plain-words band for a 0–100 score; 0 means nothing has been scored yet. */
+export function scoreBand(pct: number): string {
+  if (!Number.isFinite(pct) || pct <= 0) return "Not scored yet";
+  if (pct >= 90) return "Excellent";
+  if (pct >= 80) return "Very good";
+  if (pct >= 70) return "Good";
+  if (pct >= 50) return "Fair";
+  return "Needs work";
+}
+
 export function completionRecommendation(overall: Tally, nextStep: string): string {
   const left = overall.total - overall.filled;
   if (overall.total === 0 || overall.filled === 0) return "Start filling in the form";

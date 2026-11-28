@@ -199,28 +199,28 @@ function EquipmentFormPage() {
 
   // Create Equipment form
   const [newEq, setNewEq] = useState({
-    name: "CNC Vertical Machining Center",
+    name: "",
     category: "Production Equipment",
     type: "CNC Machining Center",
-    equipmentClass: "Manufacturing Equipment",
-    assetId: "FA-PLT-00241",
-    code: "EQ-CNC-00241",
-    tag: "EQ-TAG-00241",
-    serialNo: "VMC-2026-00871",
-    manufacturer: "Haas Automation",
-    model: "VMC-850",
-    capacity: "850 × 500 × 500 mm",
-    supplier: "Makino Machinery India",
-    po: "PO-2026-0148",
-    purchaseDate: "2026-09-01",
-    installationDate: "2026-09-10",
-    commissioningDate: "2026-09-15",
-    department: "Production",
-    costCenter: "CC-PRD-001",
-    location: "Plant 01 - Machine Shop",
-    custodian: "Production Manager",
-    operator: "Operator 01",
-    project: "PRJ-2026-0195",
+    equipmentClass: "",
+    assetId: "",
+    code: "",
+    tag: "",
+    serialNo: "",
+    manufacturer: "",
+    model: "",
+    capacity: "",
+    supplier: "",
+    po: "",
+    purchaseDate: "",
+    installationDate: "",
+    commissioningDate: "",
+    department: "",
+    costCenter: "",
+    location: "",
+    custodian: "",
+    operator: "",
+    project: "",
   });
 
   // Filter items
@@ -451,7 +451,7 @@ function EquipmentFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">186</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Equipment</span>
             </div>
           </div>
@@ -465,9 +465,9 @@ function EquipmentFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">164</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                88.17% of Total
+                —
               </span>
             </div>
           </div>
@@ -481,9 +481,9 @@ function EquipmentFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-amber-600">12</span>
+              <span className="text-2xl font-bold font-mono text-amber-600">—</span>
               <span className="block text-[10px] text-amber-700 dark:text-amber-400 font-medium">
-                6.45% of Total
+                —
               </span>
             </div>
           </div>
@@ -497,9 +497,9 @@ function EquipmentFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">10</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
-                5.38% of Total
+                —
               </span>
             </div>
           </div>
@@ -513,7 +513,7 @@ function EquipmentFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">18</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
                 High Criticality
               </span>
@@ -529,7 +529,7 @@ function EquipmentFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">86.4%</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
                 Avail 92.1% &bull; Perf 95.8%
               </span>
@@ -561,21 +561,14 @@ function EquipmentFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#64748b" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="260.5" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">186</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Total</span>
                   </div>
                 </div>
 
                 {/* Compact Legend */}
                 <div className="flex-1 space-y-1 text-[10px]">
-                  {[
-                    { name: "Production", count: "82", color: "bg-blue-600" },
-                    { name: "Material Handling", count: "41", color: "bg-emerald-500" },
-                    { name: "Electrical", count: "28", color: "bg-cyan-500" },
-                    { name: "Testing & Labs", count: "19", color: "bg-blue-500" },
-                    { name: "Utility", count: "11", color: "bg-amber-500" },
-                    { name: "Other Fleet", count: "5", color: "bg-slate-500" },
-                  ].map((item) => (
+                  {([] as Array<{ name: string; count: string; color: string }>).map((item) => (
                     <div key={item.name} className="flex justify-between items-center">
                       <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 truncate">
                         <div className={cn("h-1.5 w-1.5 rounded-full shrink-0", item.color)} />
@@ -588,8 +581,8 @@ function EquipmentFormPage() {
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Fleet Operational: <strong className="text-emerald-600 font-mono">88.2%</strong></span>
-                <span>Critical: <strong className="text-primary font-mono">18 Units</strong></span>
+                <span>Fleet Operational: <strong className="text-emerald-600 font-mono">—</strong></span>
+                <span>Critical: <strong className="text-primary font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -604,17 +597,17 @@ function EquipmentFormPage() {
             <CardContent className="p-3 space-y-2">
               <div className="h-24 flex items-end justify-between gap-2 px-1 pt-1 pb-1 border-b border-border/30">
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[9px] font-bold font-mono text-emerald-600">164</span>
+                  <span className="text-[9px] font-bold font-mono text-emerald-600">—</span>
                   <div className="w-full bg-emerald-500 rounded-t-sm" style={{ height: "60px" }} />
                   <span className="text-[8.5px] text-muted-foreground font-medium mt-0.5">Active</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[9px] font-bold font-mono text-amber-600">12</span>
+                  <span className="text-[9px] font-bold font-mono text-amber-600">—</span>
                   <div className="w-full bg-amber-500 rounded-t-sm" style={{ height: "14px" }} />
                   <span className="text-[8.5px] text-muted-foreground font-medium mt-0.5">Maint.</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[9px] font-bold font-mono text-primary">10</span>
+                  <span className="text-[9px] font-bold font-mono text-primary">—</span>
                   <div className="w-full bg-blue-500 rounded-t-sm" style={{ height: "11px" }} />
                   <span className="text-[8.5px] text-muted-foreground font-medium mt-0.5">Idle</span>
                 </div>
@@ -631,25 +624,25 @@ function EquipmentFormPage() {
                   <span className="flex items-center gap-1 font-medium text-emerald-800 dark:text-emerald-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> In Active Production
                   </span>
-                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">164 (88.2%)</span>
+                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">—</span>
                 </div>
                 <div className="flex items-center justify-between px-1.5 py-0.5 rounded bg-amber-50/60 dark:bg-amber-950/20">
                   <span className="flex items-center gap-1 font-medium text-amber-800 dark:text-amber-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Scheduled Servicing
                   </span>
-                  <span className="font-mono font-bold text-amber-700 dark:text-amber-300">12 (6.5%)</span>
+                  <span className="font-mono font-bold text-amber-700 dark:text-amber-300">—</span>
                 </div>
                 <div className="flex items-center justify-between px-1.5 py-0.5 rounded bg-blue-50/60 dark:bg-blue-950/20">
                   <span className="flex items-center gap-1 font-medium text-primary dark:text-blue-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Standby & Tool Crib
                   </span>
-                  <span className="font-mono font-bold text-primary dark:text-blue-300">10 (5.4%)</span>
+                  <span className="font-mono font-bold text-primary dark:text-blue-300">—</span>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1 border-t border-border/30 text-muted-foreground">
-                <span>Availability: <strong className="font-mono font-bold text-emerald-600">93.5%</strong></span>
-                <span>Critical Fleet: <strong className="font-mono font-bold text-rose-600">18 Units</strong></span>
+                <span>Availability: <strong className="font-mono font-bold text-emerald-600">—</strong></span>
+                <span>Critical Fleet: <strong className="font-mono font-bold text-rose-600">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -673,7 +666,7 @@ function EquipmentFormPage() {
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-muted/20">
                   <span className="text-muted-foreground">Due This Month</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-white">16</span>
+                  <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/40">
                   <span className="text-muted-foreground">Overdue</span>
@@ -681,7 +674,7 @@ function EquipmentFormPage() {
                 </div>
                 <div className="flex justify-between items-center px-2 py-0.5 rounded bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/40">
                   <span className="text-muted-foreground">Scheduled</span>
-                  <span className="font-mono font-bold text-blue-600">24</span>
+                  <span className="font-mono font-bold text-blue-600">—</span>
                 </div>
               </div>
 
@@ -761,7 +754,7 @@ function EquipmentFormPage() {
                 <div className="absolute inset-x-0 bottom-1 flex flex-col items-center justify-center">
                   <div className="flex items-baseline gap-0.5">
                     <span className="text-3xl font-black font-mono tracking-tight text-slate-900 dark:text-white">
-                      91
+                      —
                     </span>
                     <span className="text-xs font-semibold text-muted-foreground font-mono">/ 100</span>
                   </div>
@@ -775,22 +768,22 @@ function EquipmentFormPage() {
               {/* Scale Labels */}
               <div className="flex justify-between w-full text-[8.5px] font-mono text-muted-foreground px-3 -mt-1.5">
                 <span>0</span>
-                <span className="text-blue-600 font-semibold text-[8px]">Benchmark: 85</span>
-                <span>100</span>
+                <span className="text-blue-600 font-semibold text-[8px]">Benchmark: —</span>
+                <span>—</span>
               </div>
 
               <div className="w-full grid grid-cols-3 gap-1 text-[9.5px] pt-1.5 border-t border-border/40">
                 <div className="p-1 rounded bg-slate-50 dark:bg-slate-800/60 border border-border/30">
                   <span className="text-muted-foreground block text-[8px]">MTBF</span>
-                  <span className="font-bold font-mono text-[10px]">620 h</span>
+                  <span className="font-bold font-mono text-[10px]">—</span>
                 </div>
                 <div className="p-1 rounded bg-slate-50 dark:bg-slate-800/60 border border-border/30">
                   <span className="text-muted-foreground block text-[8px]">MTTR</span>
-                  <span className="font-bold font-mono text-[10px]">4.2 h</span>
+                  <span className="font-bold font-mono text-[10px]">—</span>
                 </div>
                 <div className="p-1 rounded bg-slate-50 dark:bg-slate-800/60 border border-border/30">
                   <span className="text-muted-foreground block text-[8px]">OEE</span>
-                  <div className="font-bold font-mono text-emerald-600 text-[10px]">86.4%</div>
+                  <div className="font-bold font-mono text-emerald-600 text-[10px]">—</div>
                 </div>
               </div>
             </CardContent>
@@ -1193,21 +1186,14 @@ function EquipmentFormPage() {
                   <line x1="10" y1="50" x2="230" y2="50" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="3 3" />
                   <line x1="10" y1="80" x2="230" y2="80" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="3 3" />
                   <polyline
-                    points="20,70 60,62 100,48 140,42 180,38 220,32"
+                    points=""
                     fill="none"
                     stroke="#2563eb"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {[
-                    { x: 20, y: 70, val: "72%" },
-                    { x: 60, y: 62, val: "76%" },
-                    { x: 100, y: 48, val: "81%" },
-                    { x: 140, y: 42, val: "83%" },
-                    { x: 180, y: 38, val: "84%" },
-                    { x: 220, y: 32, val: "86%" },
-                  ].map((pt, i) => (
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <g key={i}>
                       <circle cx={pt.x} cy={pt.y} r="3.5" fill="#ffffff" stroke="#2563eb" strokeWidth="2" />
                       <text x={pt.x} y={pt.y - 7} fontSize="8.5" fontWeight="bold" textAnchor="middle" fill="currentColor">
@@ -1237,13 +1223,7 @@ function EquipmentFormPage() {
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-2">
               <div className="space-y-1.5 text-[10.5px]">
-                {[
-                  { name: "Breakdown", pct: 42, color: "bg-rose-500" },
-                  { name: "Setup / Adjustment", pct: 19, color: "bg-amber-500" },
-                  { name: "Waiting for Material", pct: 15, color: "bg-yellow-500" },
-                  { name: "Power Failure", pct: 10, color: "bg-blue-500" },
-                  { name: "Other Reasons", pct: 14, color: "bg-slate-500" },
-                ].map((item) => (
+                {([] as Array<{ name: string; pct: number; color: string }>).map((item) => (
                   <div key={item.name} className="space-y-0.5">
                     <div className="flex justify-between items-center text-[10px]">
                       <span className="text-slate-700 dark:text-slate-300 truncate max-w-[120px]">{item.name}</span>
@@ -1284,15 +1264,15 @@ function EquipmentFormPage() {
               <div className="space-y-1 text-[10px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-rose-500" /> Overdue</span>
-                  <span className="font-mono font-bold text-rose-600">2 (28.6%)</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-amber-500" /> This Week</span>
-                  <span className="font-mono font-bold text-amber-600">3 (42.9%)</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-emerald-500" /> This Month</span>
-                  <span className="font-mono font-bold text-emerald-600">2 (28.6%)</span>
+                  <span className="font-mono font-bold text-emerald-600">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1311,13 +1291,13 @@ function EquipmentFormPage() {
               </div>
               <div>
                 <span className="text-2xl font-black font-mono text-slate-900 dark:text-white block">
-                  6
+                  —
                 </span>
                 <span className="text-[10px] text-muted-foreground font-semibold">Equipment Units</span>
               </div>
               <div className="w-full p-1.5 rounded bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/60 text-xs">
                 <span className="text-muted-foreground block text-[9px]">Total NBV</span>
-                <span className="font-bold font-mono text-rose-600 text-xs">₹ 1.85 Cr</span>
+                <span className="font-bold font-mono text-rose-600 text-xs">—</span>
               </div>
               <button
                 type="button"
@@ -1542,7 +1522,7 @@ function EquipmentFormPage() {
                 <div className="grid grid-cols-3 gap-2">
                   <div>
                     <span className="text-[10px] text-muted-foreground block">Rated Power</span>
-                    <span className="font-bold font-mono">15 kW</span>
+                    <span className="font-bold font-mono">—</span>
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block">Voltage / Phase</span>
@@ -1584,7 +1564,7 @@ function EquipmentFormPage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block">Machine Weight</span>
-                    <span className="font-mono font-bold">5,500 kg</span>
+                    <span className="font-mono font-bold">—</span>
                   </div>
                 </div>
               </div>
@@ -1613,16 +1593,16 @@ function EquipmentFormPage() {
             <div className="space-y-3 text-xs pt-1">
               <div className="space-y-1">
                 <Label className="text-[11px]">Task Description</Label>
-                <Input defaultValue="Spindle lubrication, coolant filtration, axis calibration" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Scheduled Date</Label>
-                  <Input type="date" defaultValue="2026-09-25" className="h-8 text-xs font-mono" />
+                  <Input type="date" className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Technician Lead</Label>
-                  <Input defaultValue="Chief Mech. Tech" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 
@@ -1665,7 +1645,7 @@ function EquipmentFormPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Certificate No.</span>
-                  <span className="font-mono font-bold">CAL-2026-0941</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Deviation / Error</span>
@@ -1709,7 +1689,7 @@ function EquipmentFormPage() {
             >
               <div className="space-y-1">
                 <Label className="text-[11px]">Incident Nature / Symptom *</Label>
-                <Input defaultValue="Spindle vibration anomaly during high-speed feed" required className="h-8 text-xs" />
+                <Input required className="h-8 text-xs" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -1729,13 +1709,13 @@ function EquipmentFormPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Est. Downtime (Hours)</Label>
-                  <Input defaultValue="3.5" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
               <div className="space-y-1">
                 <Label className="text-[11px]">Immediate Action Taken</Label>
-                <Input defaultValue="Machine halted, maintenance crew dispatched for vibration inspection" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
 
               <DialogFooter className="pt-2">

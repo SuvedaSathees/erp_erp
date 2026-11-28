@@ -46,6 +46,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/customer-discovery",
 )({
@@ -111,7 +112,7 @@ function ScoreGauge({ label, score, max = 100, sub }: { label: string; score: nu
         <span className="absolute font-display text-sm font-bold text-foreground">{score}</span>
       </div>
       <span className="mt-1.5 text-xs font-bold text-foreground truncate max-w-[120px]">{label}</span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -383,12 +384,12 @@ function CustomerDiscoveryPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          <ScoreGauge label="Discovery Score" score={86} sub="Very Good" />
-          <ScoreGauge label="Segment Readiness" score={formData.segmentReadinessScore} sub="Ready" />
-          <ScoreGauge label="Problem Validation" score={formData.problemValidationScore} sub="High Intent" />
-          <ScoreGauge label="Research Readiness" score={formData.researchReadinessScore} sub="Validated" />
-          <ScoreGauge label="Buying Behaviour" score={formData.buyingBehaviourScore} sub="Favorable" />
-          <ScoreGauge label="Opportunity Score" score={formData.opportunityScore} sub="High TAM" />
+          <ScoreGauge label="Discovery Score" score={Math.round(((formData.segmentReadinessScore || 0) + (formData.problemValidationScore || 0) + (formData.researchReadinessScore || 0)) / 3)} />
+          <ScoreGauge label="Segment Readiness" score={formData.segmentReadinessScore} />
+          <ScoreGauge label="Problem Validation" score={formData.problemValidationScore} />
+          <ScoreGauge label="Research Readiness" score={formData.researchReadinessScore} />
+          <ScoreGauge label="Buying Behaviour" score={formData.buyingBehaviourScore} />
+          <ScoreGauge label="Opportunity Score" score={formData.opportunityScore} />
           <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card p-3 shadow-xs text-center transition-all hover:shadow-md">
             <div className="rounded-full bg-emerald-500/10 p-2 text-emerald-600">
               <TrendingUp className="h-6 w-6" />
@@ -726,15 +727,15 @@ function CustomerDiscoveryPageForm() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="rounded-lg border border-border bg-muted/20 p-3 text-center">
                 <span className="text-[11px] font-semibold text-muted-foreground block">TAM (Total Addressable) <MAICWBadge type="C" /></span>
-                <span className="mt-1 text-lg font-bold text-foreground font-mono">₹ 48,000 Cr</span>
+                <span className="mt-1 text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-3 text-center">
                 <span className="text-[11px] font-semibold text-muted-foreground block">SAM (Serviceable Available) <MAICWBadge type="C" /></span>
-                <span className="mt-1 text-lg font-bold text-foreground font-mono">₹ 12,500 Cr</span>
+                <span className="mt-1 text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div className="rounded-lg border border-border bg-muted/20 p-3 text-center">
                 <span className="text-[11px] font-semibold text-muted-foreground block">SOM (Obtainable) <MAICWBadge type="C" /></span>
-                <span className="mt-1 text-lg font-bold text-foreground font-mono">₹ 1,850 Cr</span>
+                <span className="mt-1 text-lg font-bold text-foreground font-mono">—</span>
               </div>
             </div>
 
@@ -970,7 +971,7 @@ function CustomerDiscoveryPageForm() {
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 bg-muted/20 p-4 rounded-xl border border-border text-xs">
               <div>
                 <span className="text-muted-foreground font-medium block">Overall Discovery Score</span>
-                <span className="text-lg font-bold text-emerald-600">86 / 100</span>
+                <span className="text-lg font-bold text-emerald-600">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Customer Interviews</span>

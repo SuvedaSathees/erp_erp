@@ -468,7 +468,7 @@ export function ProductArchitectureNewPage({
                 </h4>
                 <p className="text-xs text-emerald-800 dark:text-emerald-300">
                   Downstream System Design project{" "}
-                  <span className="font-bold font-mono">SYS-2024-0012</span>{" "}
+                  <span className="font-bold font-mono">—</span>{" "}
                   has been auto-created &amp; linked for cross-functional engineering.
                 </p>
               </div>

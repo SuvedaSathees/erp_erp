@@ -168,26 +168,11 @@ const INITIAL_PROFILE: EmployeeProfile = {
   nextReviewDate: "",
 };
 
-const ATTENDANCE_PIE = [
-  { name: "Present", value: 22, color: "#10B981" },
-  { name: "Half Day", value: 1, color: "#2563EB" },
-  { name: "Absent", value: 0, color: "#EF4444" },
-  { name: "Leave", value: 2, color: "#F59E0B" },
-];
+const ATTENDANCE_PIE = [] as Array<{ name: string; value: number; color: string }>;
 
-const SKILLS_PIE = [
-  { name: "Technical", value: 10, color: "#2563EB" },
-  { name: "Functional", value: 5, color: "#10B981" },
-  { name: "Behavioral", value: 2, color: "#F59E0B" },
-  { name: "Other", value: 1, color: "#64748B" },
-];
+const SKILLS_PIE = [] as Array<{ name: string; value: number; color: string }>;
 
-const LEAVE_BALANCES = [
-  { type: "Casual Leave", entitlement: 12.0, balance: 6.5, icon: FolderOpen, color: "text-emerald-600 bg-emerald-50" },
-  { type: "Earned Leave", entitlement: 18.0, balance: 10.0, icon: Calendar, color: "text-amber-600 bg-amber-50" },
-  { type: "Sick Leave", entitlement: 12.0, balance: 8.0, icon: Heart, color: "text-rose-600 bg-rose-50" },
-  { type: "Comp Off", entitlement: 5.0, balance: 2.0, icon: Clock, color: "text-blue-600 bg-blue-50" },
-];
+const LEAVE_BALANCES = [] as Array<{ type: string; entitlement: number; balance: number; icon: typeof FolderOpen | typeof Calendar | typeof Heart | typeof Clock; color: string }>;
 
 const RECENT_DOCUMENTS = [
   { name: "Aadhaar Card", type: "Identity Proof", uploadDate: "01 Aug 2023", status: "Verified" },
@@ -279,16 +264,16 @@ function EmployeeManagementPage() {
   // New Employee Form State
   const [newEmployeeForm, setNewEmployeeForm] = useState({
     name: "",
-    designation: "Software Engineer",
+    designation: "",
     department: "Engineering",
     officialEmail: "",
     mobile: "",
     location: "Coimbatore",
     joiningDate: new Date().toISOString().slice(0, 10),
-    annualCTC: "₹ 9,50,000",
+    annualCTC: "",
     employmentType: "Full Time",
     reportingManager: "",
-    currentGrade: "G3",
+    currentGrade: "",
     businessUnit: "Product Development",
   });
 
@@ -296,7 +281,7 @@ function EmployeeManagementPage() {
   const [emailForm, setEmailForm] = useState({
     recipient: INITIAL_PROFILE.officialEmail,
     subject: `Employee Master Record - [${INITIAL_PROFILE.employeeId}] ${INITIAL_PROFILE.name}`,
-    message: "Dear Team,\n\nPlease find attached the official 360° Employee Master Record dossier including employment identity, organization hierarchy, compensation, compliance, and asset allocations.\n\nBest regards,\nHR Operations Team",
+    message: "",
     includeCompensation: true,
     includeAssets: true,
   });
@@ -749,15 +734,15 @@ function EmployeeManagementPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Confirmation Date</span>
-                  <span className="text-slate-900 font-medium">01 Feb 2024</span>
+                  <span className="text-slate-900 font-medium">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Probation Period</span>
-                  <span className="text-slate-900 font-medium">6 Months</span>
+                  <span className="text-slate-900 font-medium">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Notice Period</span>
-                  <span className="text-slate-900 font-medium">90 Days</span>
+                  <span className="text-slate-900 font-medium">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Work Mode</span>
@@ -784,27 +769,27 @@ function EmployeeManagementPage() {
               <div className="space-y-1.5 text-[11px]">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Basic Salary</span>
-                  <span className="font-mono font-bold text-slate-900">₹ 6,00,000</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">HRA</span>
-                  <span className="font-mono font-semibold text-slate-800">₹ 2,40,000</span>
+                  <span className="font-mono font-semibold text-slate-800">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Allowances</span>
-                  <span className="font-mono font-semibold text-slate-800">₹ 2,10,000</span>
+                  <span className="font-mono font-semibold text-slate-800">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Variable Pay</span>
-                  <span className="font-mono font-semibold text-slate-800">₹ 1,00,000</span>
+                  <span className="font-mono font-semibold text-slate-800">—</span>
                 </div>
                 <div className="flex justify-between border-t border-slate-100 pt-1">
                   <span className="font-semibold text-slate-800">Annual CTC</span>
-                  <span className="font-mono font-extrabold text-emerald-700">₹ 12,50,000</span>
+                  <span className="font-mono font-extrabold text-emerald-700">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Monthly CTC</span>
-                  <span className="font-mono font-bold text-slate-900">₹ 1,04,167</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Pay Grade</span>
@@ -847,7 +832,7 @@ function EmployeeManagementPage() {
                   </RePieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-lg font-extrabold text-slate-900 font-mono">96%</span>
+                  <span className="text-lg font-extrabold text-slate-900 font-mono">—</span>
                   <span className="text-[9px] text-muted-foreground">Present</span>
                 </div>
               </div>
@@ -865,8 +850,8 @@ function EmployeeManagementPage() {
               </div>
 
               <div className="flex justify-between pt-1 border-t border-slate-100 text-[10px] text-slate-500">
-                <span>Working Days: <strong>25</strong></span>
-                <span>Present Days: <strong className="text-emerald-700">23</strong></span>
+                <span>Working Days: <strong>—</strong></span>
+                <span>Present Days: <strong className="text-emerald-700">—</strong></span>
               </div>
             </div>
 
@@ -918,14 +903,14 @@ function EmployeeManagementPage() {
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500">Overall Rating</span>
                   <div className="font-mono font-bold text-slate-900">
-                    <span>4.4 / 5</span>
+                    <span>—</span>
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-[10px] text-slate-500 mb-1">
                     <span>Goal Achievement</span>
-                    <span className="font-mono font-bold text-primary">92%</span>
+                    <span className="font-mono font-bold text-primary">—</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                     <div className="h-full bg-primary rounded-full w-[92%]" />
@@ -935,7 +920,7 @@ function EmployeeManagementPage() {
                 <div>
                   <div className="flex justify-between text-[10px] text-slate-500 mb-1">
                     <span>Competency Score</span>
-                    <span className="font-mono font-bold text-emerald-600">4.2 / 5</span>
+                    <span className="font-mono font-bold text-emerald-600">—</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                     <div className="h-full bg-emerald-600 rounded-full w-[84%]" />
@@ -976,7 +961,7 @@ function EmployeeManagementPage() {
                   </RePieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-lg font-extrabold text-slate-900 font-mono">18</span>
+                  <span className="text-lg font-extrabold text-slate-900 font-mono">—</span>
                   <span className="text-[9px] text-muted-foreground">Competencies</span>
                 </div>
               </div>
@@ -1005,7 +990,7 @@ function EmployeeManagementPage() {
             <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-2xs space-y-2 flex flex-col justify-between">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                 <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">9. Document Repository</h4>
-                <span className="text-[10px] text-slate-500">4 Files</span>
+                <span className="text-[10px] text-slate-500">—</span>
               </div>
 
               <div className="space-y-1.5 text-[10px]">
@@ -1097,17 +1082,17 @@ function EmployeeManagementPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="font-bold text-slate-900">Work Anniversary</div>
-                    <div className="text-slate-500">01 Aug 2023</div>
+                    <div className="text-slate-500">—</div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-700">
-                    9 Months
+                    —
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="font-bold text-slate-900">Confirmation Date</div>
-                    <div className="text-slate-500">01 Feb 2024</div>
+                    <div className="text-slate-500">—</div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700">
                     Completed
@@ -1117,7 +1102,7 @@ function EmployeeManagementPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="font-bold text-slate-900">Next Review Date</div>
-                    <div className="text-slate-500">01 Oct 2024</div>
+                    <div className="text-slate-500">—</div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-primary">
                     in 5 Mos
@@ -1127,7 +1112,7 @@ function EmployeeManagementPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="font-bold text-slate-900">Birth Day</div>
-                    <div className="text-slate-500">27 Jul 2024</div>
+                    <div className="text-slate-500">—</div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-pink-50 text-pink-700">
                     in 2 Mos
@@ -1564,7 +1549,7 @@ function EmployeeManagementPage() {
                 <div>
                   <div className="font-bold text-slate-900">Annual Appraisal Sign-off</div>
                   <div className="text-slate-500 text-[11px]">Band revision to G4 and CTC updated to ₹ 12,50,000</div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">15 Jan 2026</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">—</div>
                 </div>
               </div>
 
@@ -1572,7 +1557,7 @@ function EmployeeManagementPage() {
                 <div>
                   <div className="font-bold text-slate-900">Asset Assignment</div>
                   <div className="text-slate-500 text-[11px]">Dell Laptop AST-LAP-1123 issued by IT Admin</div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">01 Aug 2023</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">—</div>
                 </div>
               </div>
             </div>

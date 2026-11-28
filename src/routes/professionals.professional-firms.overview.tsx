@@ -190,27 +190,27 @@ export function ProfessionalFirmsOverviewPage() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           <div className="bg-card border border-border/80 rounded-xl p-4 shadow-sm">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Total Registered Firms</span>
-            <div className="text-2xl font-bold text-foreground mt-1">196</div>
+            <div className="text-2xl font-bold text-foreground mt-1">—</div>
             <div className="text-xs text-muted-foreground mt-1">Across 13 categories</div>
           </div>
           <div className="bg-card border border-border/80 rounded-xl p-4 shadow-sm">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Approved / Empaneled</span>
-            <div className="text-2xl font-bold text-emerald-600 mt-1">142</div>
+            <div className="text-2xl font-bold text-emerald-600 mt-1">—</div>
             <div className="text-xs text-muted-foreground mt-1">Due diligence cleared</div>
           </div>
           <div className="bg-card border border-border/80 rounded-xl p-4 shadow-sm">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Active Engagements</span>
-            <div className="text-2xl font-bold text-primary mt-1">64</div>
+            <div className="text-2xl font-bold text-primary mt-1">—</div>
             <div className="text-xs text-muted-foreground mt-1">Work orders & retainers</div>
           </div>
           <div className="bg-card border border-border/80 rounded-xl p-4 shadow-sm">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Verification Rate</span>
-            <div className="text-2xl font-bold text-foreground mt-1">94.2%</div>
+            <div className="text-2xl font-bold text-foreground mt-1">—</div>
             <div className="text-xs text-muted-foreground mt-1">Checklist compliance</div>
           </div>
           <div className="bg-card border border-border/80 rounded-xl p-4 shadow-sm">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Pending Due Diligence</span>
-            <div className="text-2xl font-bold text-amber-600 mt-1">18</div>
+            <div className="text-2xl font-bold text-amber-600 mt-1">—</div>
             <div className="text-xs text-muted-foreground mt-1">Under review</div>
           </div>
         </div>

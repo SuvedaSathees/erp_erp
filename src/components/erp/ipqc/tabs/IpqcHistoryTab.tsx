@@ -74,25 +74,25 @@ export const IpqcHistoryTab: React.FC = () => {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div className="p-3 rounded-lg bg-muted/30 border border-border">
             <span className="text-muted-foreground text-[11px] block">Total Process Inspections</span>
-            <span className="text-lg font-bold font-mono text-foreground">428</span>
+            <span className="text-lg font-bold font-mono text-foreground">—</span>
             <span className="text-emerald-600 text-[10px] font-semibold block mt-0.5">392 Passed (91.6% FPY)</span>
           </div>
 
           <div className="p-3 rounded-lg bg-muted/30 border border-border">
             <span className="text-muted-foreground text-[11px] block">Inspection Compliance</span>
-            <span className="text-lg font-bold font-mono text-emerald-600">96%</span>
+            <span className="text-lg font-bold font-mono text-emerald-600">—</span>
             <span className="text-muted-foreground text-[10px] block mt-0.5">On-Time Execution</span>
           </div>
 
           <div className="p-3 rounded-lg bg-muted/30 border border-border">
             <span className="text-muted-foreground text-[11px] block">Process Capability (Cpk)</span>
-            <span className="text-lg font-bold font-mono text-blue-600">84%</span>
+            <span className="text-lg font-bold font-mono text-blue-600">—</span>
             <span className="text-muted-foreground text-[10px] block mt-0.5">Processes Capable (Cpk &gt; 1.33)</span>
           </div>
 
           <div className="p-3 rounded-lg bg-muted/30 border border-border">
             <span className="text-muted-foreground text-[11px] block">Parameter Drift Alerts</span>
-            <span className="text-lg font-bold font-mono text-amber-600">7</span>
+            <span className="text-lg font-bold font-mono text-amber-600">—</span>
             <span className="text-rose-600 text-[10px] font-semibold block mt-0.5">3 Open Critical NCRs</span>
           </div>
         </div>

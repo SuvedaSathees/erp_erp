@@ -93,17 +93,17 @@ function UserRoleManagementPage() {
 
   // Master Form State
   const [userMaster, setUserMaster] = useState({
-    userId: "USR-2024-00456",
-    userCode: "USR-VIK-001",
-    username: "vikram.singh",
+    userId: "",
+    userCode: "",
+    username: "",
     displayName: "",
     employee: "VIK001 - Vikram Singh",
     userType: "Employee",
     userCategory: "Internal",
-    email: "vikram.singh@magnertia.com",
-    mobile: "+91 98765 43210",
+    email: "",
+    mobile: "",
     userStatus: "Active",
-    effectiveFrom: "2024-04-01",
+    effectiveFrom: "",
     effectiveTo: "",
     version: "1.0",
   });
@@ -112,24 +112,10 @@ function UserRoleManagementPage() {
   const [usersList, setUsersList] = usePersistentState<{ code: string; name: string; email: string; role: string; dept: string; type: string; status: string }[]>("administration-management.user-role-management", "User & Role Management", "usersList", []);
 
   // Dynamic Roles List State
-  const [rolesList, setRolesList] = useState([
-    { code: "ROL-EXE-001", name: "Chief Technology Officer", type: "Executive Role", isPri: "Yes", scope: "Enterprise", date: "01 Apr 2024", status: "Active" },
-    { code: "ROL-ARC-002", name: "Principal Enterprise Architect", type: "Technical Role", isPri: "No", scope: "Enterprise", date: "01 Apr 2024", status: "Active" },
-    { code: "ROL-SEC-003", name: "Security & Compliance Officer", type: "Governance Role", isPri: "No", scope: "Enterprise", date: "15 May 2024", status: "Active" },
-    { code: "ROL-ENG-004", name: "DevOps & Cloud Administrator", type: "System Role", isPri: "No", scope: "Engineering", date: "10 Mar 2024", status: "Active" },
-  ]);
+  const [rolesList, setRolesList] = useState([] as Array<{ code: string; name: string; type: string; isPri: string; scope: string; date: string; status: string }>);
 
   // Dynamic Permissions List
-  const [permissionsList, setPermissionsList] = useState([
-    { module: "Core Infrastructure & Cloud", read: true, create: true, edit: true, delete: false },
-    { module: "Security & IAM Policies", read: true, create: true, edit: true, delete: true },
-    { module: "Architecture Blueprints", read: true, create: true, edit: true, delete: false },
-    { module: "DevOps CI/CD Pipelines", read: true, create: true, edit: true, delete: false },
-    { module: "Database Clusters", read: true, create: false, edit: false, delete: false },
-    { module: "Cybersecurity Audits", read: true, create: true, edit: true, delete: false },
-    { module: "Technical Specifications", read: true, create: true, edit: true, delete: true },
-    { module: "System Master Settings", read: true, create: false, edit: false, delete: false },
-  ]);
+  const [permissionsList, setPermissionsList] = useState([] as Array<{ module: string; read: boolean; create: boolean; edit: boolean; delete: boolean }>);
 
   const [showAddUserModal, setShowAddUserModal] = useState(false);
   const [showAddRoleModal, setShowAddRoleModal] = useState(false);
@@ -138,8 +124,8 @@ function UserRoleManagementPage() {
     code: "",
     name: "",
     email: "",
-    role: "Senior Software Engineer",
-    dept: "Technology & Engineering",
+    role: "",
+    dept: "",
     type: "Employee",
   });
 
@@ -439,15 +425,15 @@ function UserRoleManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Active Modules</span>
-                  <span className="font-bold text-foreground font-mono">12</span>
+                  <span className="font-bold text-foreground font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Permissions</span>
-                  <span className="font-bold text-primary font-mono">126</span>
+                  <span className="font-bold text-primary font-mono">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Last Login</span>
-                  <span className="font-mono text-muted-foreground text-[10px]">15 May 2024 10:45 AM</span>
+                  <span className="font-mono text-muted-foreground text-[10px]">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">MFA Status</span>
@@ -476,7 +462,7 @@ function UserRoleManagementPage() {
                     fill="transparent"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">92%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-emerald-600">—</span>
               </div>
             </div>
           </div>
@@ -603,7 +589,7 @@ function UserRoleManagementPage() {
 
                     <div className="rounded-lg border border-border bg-muted/15 p-2 space-y-0.5">
                       <span className="text-[10px] text-muted-foreground block">Cost Centre Mapping</span>
-                      <span className="font-mono text-xs font-semibold text-primary">CC-TECH-001</span>
+                      <span className="font-mono text-xs font-semibold text-primary">—</span>
                     </div>
                   </div>
                 </div>
@@ -657,17 +643,17 @@ function UserRoleManagementPage() {
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">MFA Protected</span>
-                  <div className="text-xl font-bold font-mono text-foreground">100%</div>
+                  <div className="text-xl font-bold font-mono text-foreground">—</div>
                   <p className="text-[10px] text-blue-600 font-medium">Enterprise SSO Enforced</p>
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">Active Sessions</span>
-                  <div className="text-xl font-bold font-mono text-foreground">14 Sessions</div>
+                  <div className="text-xl font-bold font-mono text-foreground">—</div>
                   <p className="text-[10px] text-primary font-medium">Zero anomalous logins</p>
                 </div>
                 <div className="rounded-xl border border-border bg-card p-4 space-y-1">
                   <span className="text-xs text-muted-foreground">License Utilization</span>
-                  <div className="text-xl font-bold font-mono text-foreground">248 / 300</div>
+                  <div className="text-xl font-bold font-mono text-foreground">—</div>
                   <p className="text-[10px] text-amber-600 font-medium">52 Available seats</p>
                 </div>
               </div>
@@ -1131,7 +1117,7 @@ function UserRoleManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">15 May 2024 11:30 AM</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
           </div>
         </div>
       </div>

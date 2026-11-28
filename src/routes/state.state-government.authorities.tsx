@@ -104,7 +104,7 @@ function AuthoritiesPage() {
   const [authorityName, setAuthorityName] = useState("");
   const [department, setDepartment] = useState("");
   const [parentAuthority, setParentAuthority] = useState("");
-  const [jurisdiction, setJurisdiction] = useState("State");
+  const [jurisdiction, setJurisdiction] = useState("");
   const [districtArea, setDistrictArea] = useState("");
   const [mandate, setMandate] = useState("");
   const [applicableAct, setApplicableAct] = useState("");
@@ -124,7 +124,7 @@ function AuthoritiesPage() {
     "Electrical Safety",
     "EV Charging Infrastructure",
   ]);
-  const [purpose, setPurpose] = useState("Licensing / Regulatory Compliance");
+  const [purpose, setPurpose] = useState("");
   const [requirement, setRequirement] = useState("");
 
   // 4. Application & Follow-up Tracking

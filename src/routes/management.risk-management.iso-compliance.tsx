@@ -156,7 +156,7 @@ function ISOComplianceManagementPage() {
 
   const [newCAPATitle, setNewCAPATitle] = useState("");
   const [newCAPAOwner, setNewCAPAOwner] = useState("");
-  const [newCAPADueDate, setNewCAPADueDate] = useState("30-Oct-2026");
+  const [newCAPADueDate, setNewCAPADueDate] = useState("");
 
   const [newDocName, setNewDocName] = useState("");
   const [newDocType, setNewDocType] = useState<ISODocumentEvidenceItem["type"]>("Record");
@@ -276,7 +276,7 @@ function ISOComplianceManagementPage() {
                     Active
                   </span>
                   <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-900">
-                    ISO-2026-001
+                    —
                   </span>
                   <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
                     v1.0
@@ -405,15 +405,12 @@ function ISOComplianceManagementPage() {
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">125</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Total Requirements
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 12%
-            </span>
           </div>
 
           {/* 2. Compliant */}
@@ -423,15 +420,12 @@ function ISOComplianceManagementPage() {
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">102</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Compliant
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 8%
-            </span>
           </div>
 
           {/* 3. Partial Compliance */}
@@ -441,15 +435,12 @@ function ISOComplianceManagementPage() {
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">15</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Partial Compliance
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 rounded">
-              ↑ 50%
-            </span>
           </div>
 
           {/* 4. Non-Compliant */}
@@ -459,15 +450,12 @@ function ISOComplianceManagementPage() {
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">8</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Non-Compliant
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 px-1.5 py-0.5 rounded">
-              ↓ 20%
-            </span>
           </div>
 
           {/* 5. Open Findings */}
@@ -477,15 +465,12 @@ function ISOComplianceManagementPage() {
                 <FileCheck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">6</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Open Findings
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
-              ↑ 0%
-            </span>
           </div>
 
           {/* 6. Compliance Rate */}
@@ -495,15 +480,12 @@ function ISOComplianceManagementPage() {
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">92%</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Compliance Rate
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 6%
-            </span>
           </div>
         </div>
 
@@ -943,7 +925,7 @@ function ISOComplianceManagementPage() {
                       </ResponsiveContainer>
                       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                         <span className="text-sm font-bold text-slate-900 dark:text-white tabular-nums">
-                          125
+                          —
                         </span>
                         <span className="text-[8px] text-slate-500">Requirements</span>
                       </div>
@@ -1538,7 +1520,7 @@ function ISOComplianceManagementPage() {
                                 <span className="tabular-nums font-bold">{score}</span>
                                 {isCurrent && (
                                   <span className="text-[9px] uppercase tracking-wider font-extrabold bg-blue-700 text-white px-1 rounded">
-                                    ISO-001
+                                    —
                                   </span>
                                 )}
                               </div>
@@ -1999,7 +1981,7 @@ function ISOComplianceManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
                   <span className="text-slate-500 uppercase font-semibold block text-[11px]">Identified Risks</span>
-                  <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block">18 Active</span>
+                  <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block">—</span>
                   <span className="text-xs text-emerald-600 font-semibold mt-1 block">All with Assigned Controls</span>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
@@ -2390,7 +2372,7 @@ function ISOComplianceManagementPage() {
                   </label>
                   <input
                     type="text"
-                    defaultValue="15-Feb-2027"
+                    
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                   />
                 </div>
@@ -2574,7 +2556,7 @@ function ISOComplianceManagementPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="15-Feb-2027"
+                  
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                 />
               </div>
@@ -2585,7 +2567,7 @@ function ISOComplianceManagementPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="TÜV SÜD Lead Auditor Team"
+                  
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                 />
               </div>

@@ -161,11 +161,11 @@ export function ApiDevelopmentNewPage({
 
   // Approval Form Local State
   const [reviewDecision, setReviewDecision] = useState<ApiDevelopmentApprovalDecision>("Approved with Conditions");
-  const [reviewCommentInput, setReviewCommentInput] = useState("Overall API architecture looks solid. Please review rate limit policies.");
+  const [reviewCommentInput, setReviewCommentInput] = useState("");
 
   // Postman Interactive State
   const [postmanMethod, setPostmanMethod] = useState<string>("GET");
-  const [postmanUrl, setPostmanUrl] = useState<string>("https://api.magnertia.com/v2/chargers");
+  const [postmanUrl, setPostmanUrl] = useState<string>("");
   const [postmanResponse, setPostmanResponse] = useState<string | null>(null);
   const [postmanLoading, setPostmanLoading] = useState(false);
   const [postmanLatency, setPostmanLatency] = useState<number>(24);

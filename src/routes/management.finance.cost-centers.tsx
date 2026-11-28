@@ -165,9 +165,9 @@ function CostCentersPage() {
   });
 
   const [budgetAllocationInput, setBudgetAllocationInput] = useState({
-    costCenterId: "CC-001",
+    costCenterId: "",
     increaseAmount: 0,
-    reason: "Project Expansion Allocation",
+    reason: "",
   });
 
   // Queries
@@ -1052,7 +1052,7 @@ function CostCentersPage() {
                     <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
                       <div>
                         <div className="font-display text-[14px] font-bold text-foreground">
-                          ₹1.88Cr
+                          —
                         </div>
                         <div className="text-[9px] text-muted-foreground uppercase tracking-wider">
                           Total Actual

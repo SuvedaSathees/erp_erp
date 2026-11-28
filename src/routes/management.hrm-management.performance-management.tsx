@@ -82,12 +82,7 @@ const FEEDBACK_360_DATA = [
 ];
 
 // Quarterly Trend Line Data
-const PERFORMANCE_TREND_DATA = [
-  { quarter: "Q1 (Apr-Jun)", goal: 3.8, kpi: 3.6, competency: 3.9, overall: 3.8 },
-  { quarter: "Q2 (Jul-Sep)", goal: 4.0, kpi: 3.8, competency: 4.0, overall: 4.0 },
-  { quarter: "Q3 (Oct-Dec)", goal: 4.2, kpi: 3.9, competency: 4.1, overall: 4.1 },
-  { quarter: "Q4 (Jan-Mar)", goal: 4.4, kpi: 4.0, competency: 4.2, overall: 4.2 },
-];
+const PERFORMANCE_TREND_DATA = [] as Array<{ quarter: string; goal: number; kpi: number; competency: number; overall: number }>;
 
 function PerformanceManagementPage() {
   const [currentStage, setCurrentStage] = useState(4); // Manager Review
@@ -96,12 +91,7 @@ function PerformanceManagementPage() {
   const [reviewStatus, setReviewStatus] = useState("Manager Review");
 
   // Goals Live Table
-  const [goals, setGoals] = useState([
-    { id: 1, name: "Product Development", weight: 30, target: "100%", ach: "94%", progress: 94, rating: 4.5, status: "On Track" },
-    { id: 2, name: "Project Delivery", weight: 25, target: "95%", ach: "92%", progress: 92, rating: 4.2, status: "On Track" },
-    { id: 3, name: "Innovation & IP", weight: 20, target: "3 Patents", ach: "2 Patents", progress: 67, rating: 3.8, status: "In Progress" },
-    { id: 4, name: "Team Development", weight: 25, target: "2 Members", ach: "2 Members", progress: 100, rating: 4.5, status: "Completed" },
-  ]);
+  const [goals, setGoals] = useState([] as Array<{ id: number; name: string; weight: number; target: string; ach: string; progress: number; rating: number; status: string }>);
 
   // Actions Live Table
   const [actions, setActions] = usePersistentState<{ id: number; name: string; owner: string; dueDate: string; status: string }[]>("hrm-management.performance-management", "Performance Review", "actions", []);
@@ -110,11 +100,11 @@ function PerformanceManagementPage() {
   const [isGoalModalOpen, setIsGoalModalOpen] = useState(false);
   const [newGoalName, setNewGoalName] = useState("");
   const [newGoalWeight, setNewGoalWeight] = useState(25);
-  const [newGoalTarget, setNewGoalTarget] = useState("100%");
+  const [newGoalTarget, setNewGoalTarget] = useState("");
 
   const [isActionModalOpen, setIsActionModalOpen] = useState(false);
   const [newActionName, setNewActionName] = useState("");
-  const [newActionDate, setNewActionDate] = useState("31 Dec 2026");
+  const [newActionDate, setNewActionDate] = useState("");
 
   const handleSaveDraft = () => { void savePageState("Performance Review Draft saved", { message: "Performance Review Draft saved." }); };
 
@@ -183,7 +173,7 @@ function PerformanceManagementPage() {
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold tracking-tight text-foreground">Performance Review</h1>
                 <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-                  EMP-000125
+                  —
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">Evaluate. Develop. Grow. Build High Performing Teams.</p>
@@ -290,7 +280,7 @@ function PerformanceManagementPage() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-muted-foreground font-semibold">EMP-000125</span>
+                  <span className="text-xs font-mono text-muted-foreground font-semibold">—</span>
                   <h2 className="text-base font-bold text-foreground">Ravi Kumar S</h2>
                   <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                     High Performer
@@ -301,7 +291,7 @@ function PerformanceManagementPage() {
                 </div>
                 <div className="text-[11px] text-muted-foreground mt-0.5 flex gap-3">
                   <span>Manager: <strong className="text-foreground">M. Prakash</strong></span>
-                  <span>Join Date: <strong className="text-foreground">12 Jan 2023</strong></span>
+                  <span>Join Date: <strong className="text-foreground">—</strong></span>
                 </div>
               </div>
             </div>
@@ -342,7 +332,7 @@ function PerformanceManagementPage() {
                       )}
                     />
                   ))}
-                  <span className="text-sm font-bold text-foreground ml-1">4.2 / 5</span>
+                  <span className="text-sm font-bold text-foreground ml-1">—</span>
                 </div>
                 <span className="text-[10px] font-semibold text-emerald-600 block mt-0.5">
                   Exceeds Expectations
@@ -410,13 +400,7 @@ function PerformanceManagementPage() {
                   <span className="text-xs text-blue-600 hover:underline cursor-pointer">View All</span>
                 </div>
                 <div className="space-y-2 text-xs">
-                  {[
-                    { name: "Prototype Development", target: 4, actual: 4, ach: 100, status: "On Track" },
-                    { name: "Test Validation", target: 10, actual: 9, ach: 90, status: "On Track" },
-                    { name: "Design Release", target: 3, actual: 3, ach: 100, status: "Completed" },
-                    { name: "Cost Reduction (%)", target: 15, actual: 12, ach: 80, status: "On Track" },
-                    { name: "Quality Compliance", target: 98, actual: 96, ach: 98, status: "On Track" },
-                  ].map((k) => (
+                  {([] as Array<{ name: string; target: number; actual: number; ach: number; status: string }>).map((k) => (
                     <div key={k.name} className="p-2 rounded-lg border bg-muted/20 flex items-center justify-between">
                       <div>
                         <div className="font-semibold text-foreground">{k.name}</div>
@@ -441,13 +425,7 @@ function PerformanceManagementPage() {
                   <span className="text-xs text-blue-600 hover:underline cursor-pointer">View All</span>
                 </div>
                 <div className="space-y-2 text-xs">
-                  {[
-                    { name: "Technical Expertise", exp: 5, act: 4, rating: 4.0 },
-                    { name: "Problem Solving", exp: 4, act: 4, rating: 4.0 },
-                    { name: "Collaboration", exp: 4, act: 5, rating: 4.5 },
-                    { name: "Communication", exp: 4, act: 4, rating: 4.0 },
-                    { name: "Leadership", exp: 4, act: 4, rating: 4.0 },
-                  ].map((c) => (
+                  {([] as Array<{ name: string; exp: number; act: number; rating: number }>).map((c) => (
                     <div key={c.name} className="p-2 rounded-lg border bg-muted/20 flex items-center justify-between">
                       <div>
                         <div className="font-semibold text-foreground">{c.name}</div>
@@ -507,11 +485,7 @@ function PerformanceManagementPage() {
                   <span className="text-xs text-blue-600 hover:underline cursor-pointer">View All</span>
                 </div>
                 <div className="space-y-2 text-xs">
-                  {[
-                    { area: "Leadership", action: "Leadership training program", due: "30 Jun 2027", progress: 60, status: "On Track" },
-                    { area: "Strategic Thinking", action: "Strategy workshop", due: "30 Sep 2027", progress: 40, status: "In Progress" },
-                    { area: "Technical (EV)", action: "Advanced WPT certification", due: "31 Dec 2026", progress: 80, status: "On Track" },
-                  ].map((d) => (
+                  {([] as Array<{ area: string; action: string; due: string; progress: number; status: string }>).map((d) => (
                     <div key={d.area} className="p-2 rounded-lg border bg-muted/20 space-y-1">
                       <div className="flex justify-between font-semibold text-foreground">
                         <span>{d.area}</span>

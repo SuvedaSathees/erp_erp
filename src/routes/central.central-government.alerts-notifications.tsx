@@ -129,22 +129,22 @@ function AlertsNotificationsPage() {
   const [description, setDescription] = useState("");
 
   const [triggerEvent, setTriggerEvent] = useState("Deadline Approaching");
-  const [threshold, setThreshold] = useState("7");
+  const [threshold, setThreshold] = useState("");
   const [effectiveFrom, setEffectiveFrom] = useState("");
   const [effectiveUntil, setEffectiveUntil] = useState("");
   const [frequency, setFrequency] = useState("Once per event");
 
   const [recipientType, setRecipientType] = useState("Assigned Owner");
-  const [department, setDepartment] = useState("Government Affairs");
+  const [department, setDepartment] = useState("");
   const [recipientNames, setRecipientNames] = useState("");
   const [channels, setChannels] = useState<string[]>(["In-App Notification", "Email"]);
 
   const [message, setMessage] = useState(
-    "Reminder: {record_title} is approaching its deadline on {due_date}. Please review the required actions and update the record status.",
+    "",
   );
 
   const [escalationRule, setEscalationRule] = useState("Notify Department Head");
-  const [escalateAfterDays, setEscalateAfterDays] = useState("3");
+  const [escalateAfterDays, setEscalateAfterDays] = useState("");
   const [failureNotes, setFailureNotes] = useState("");
 
   const [valChecked, setValChecked] = useState<Record<number, boolean>>({});

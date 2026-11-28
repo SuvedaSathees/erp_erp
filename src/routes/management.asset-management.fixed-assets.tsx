@@ -203,29 +203,29 @@ function FixedAssetsFormPage() {
 
   // Form State for Create Fixed Asset
   const [newAsset, setNewAsset] = useState({
-    name: "CNC Vertical Machining Center",
+    name: "",
     category: "Plant & Machinery",
-    assetClass: "Production Equipment",
+    assetClass: "",
     assetType: "Tangible",
-    tagNo: "FA-PLT-00241",
-    serialNo: "VMC-2026-00871",
-    manufacturer: "Haas Automation",
-    model: "VMC-850",
-    supplier: "Makino Machinery India",
-    poNumber: "PO-2026-0148",
-    invoiceNumber: "INV-2026-0912",
-    purchaseDate: "2026-09-01",
-    capDate: "2026-09-15",
-    purchaseCost: 2800000,
-    freight: 40000,
-    installation: 120000,
-    otherCost: 20000,
-    department: "Production",
-    costCenter: "CC-PRD-001",
-    location: "Plant 01 -> Machine Shop",
-    custodian: "Production Manager",
-    project: "PRJ-2026-0195",
-    usefulLife: 10,
+    tagNo: "",
+    serialNo: "",
+    manufacturer: "",
+    model: "",
+    supplier: "",
+    poNumber: "",
+    invoiceNumber: "",
+    purchaseDate: "",
+    capDate: "",
+    purchaseCost: 0,
+    freight: 0,
+    installation: 0,
+    otherCost: 0,
+    department: "",
+    costCenter: "",
+    location: "",
+    custodian: "",
+    project: "",
+    usefulLife: 0,
     depMethod: "Straight Line",
   });
 
@@ -464,7 +464,7 @@ function FixedAssetsFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">428</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Assets</span>
             </div>
           </div>
@@ -478,8 +478,8 @@ function FixedAssetsFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">₹ 18.60 Cr</span>
-              <span className="block text-[10px] text-muted-foreground font-medium">100% of Total</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
+              <span className="block text-[10px] text-muted-foreground font-medium">—</span>
             </div>
           </div>
 
@@ -492,7 +492,7 @@ function FixedAssetsFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">₹ 13.20 Cr</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
                 70.97% of Gross Value
               </span>
@@ -508,7 +508,7 @@ function FixedAssetsFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-blue-600">₹ 1.85 Cr</span>
+              <span className="text-2xl font-bold font-mono text-blue-600">—</span>
               <span className="block text-[10px] text-blue-700 dark:text-blue-400 font-medium">
                 4 Expansion Projects
               </span>
@@ -540,7 +540,7 @@ function FixedAssetsFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-teal-600">98.6%</span>
+              <span className="text-2xl font-bold font-mono text-teal-600">—</span>
               <span className="block text-[10px] text-teal-700 dark:text-teal-400 font-medium">
                 Verified Q2 &bull; 100% Tagged
               </span>
@@ -559,7 +559,7 @@ function FixedAssetsFormPage() {
                 Portfolio by Category
               </CardTitle>
               <Badge variant="outline" className="text-[9.5px] font-mono font-bold bg-primary/5 text-primary border-primary/20">
-                ₹ 18.60 Cr
+                —
               </Badge>
             </CardHeader>
             <CardContent className="p-3 space-y-2">
@@ -572,20 +572,13 @@ function FixedAssetsFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="232.5" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">428</span>
+                    <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Assets</span>
                   </div>
                 </div>
 
                 <div className="flex-1 space-y-0.5 text-[10px]">
-                  {[
-                    { name: "Plant & Mach.", val: "₹ 7.80 Cr", color: "bg-blue-600" },
-                    { name: "Buildings", val: "₹ 5.20 Cr", color: "bg-emerald-500" },
-                    { name: "Vehicles", val: "₹ 2.10 Cr", color: "bg-amber-500" },
-                    { name: "IT Systems", val: "₹ 1.40 Cr", color: "bg-blue-500" },
-                    { name: "Furniture", val: "₹ 0.80 Cr", color: "bg-cyan-500" },
-                    { name: "Other Capital", val: "₹ 1.30 Cr", color: "bg-slate-500" },
-                  ].map((item) => (
+                  {([] as Array<{ name: string; val: string; color: string }>).map((item) => (
                     <div
                       key={item.name}
                       onClick={() => setSelectedCategory(selectedCategory === item.name ? "All" : item.name)}
@@ -602,7 +595,7 @@ function FixedAssetsFormPage() {
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Tangible: <strong className="text-slate-900 dark:text-white font-mono">92.5%</strong></span>
+                <span>Tangible: <strong className="text-slate-900 dark:text-white font-mono">—</strong></span>
                 <span>Avg Age: <strong className="text-slate-900 dark:text-white font-mono">4.8 Yrs</strong></span>
               </div>
             </CardContent>
@@ -622,12 +615,12 @@ function FixedAssetsFormPage() {
             <CardContent className="p-3 space-y-2">
               <div className="h-24 flex items-end justify-between gap-2 px-2 pb-1 bg-slate-50/60 dark:bg-slate-800/40 rounded-lg border border-border/40">
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[9px] font-bold font-mono text-emerald-600">401</span>
+                  <span className="text-[9px] font-bold font-mono text-emerald-600">—</span>
                   <div className="w-full bg-emerald-500 rounded-t-sm" style={{ height: "60px" }} />
                   <span className="text-[8.5px] text-slate-700 dark:text-slate-300 font-semibold">Active</span>
                 </div>
                 <div className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className="text-[9px] font-bold font-mono text-amber-600">12</span>
+                  <span className="text-[9px] font-bold font-mono text-amber-600">—</span>
                   <div className="w-full bg-amber-500 rounded-t-sm" style={{ height: "16px" }} />
                   <span className="text-[8.5px] text-slate-700 dark:text-slate-300 font-semibold">Maint.</span>
                 </div>
@@ -646,17 +639,17 @@ function FixedAssetsFormPage() {
               <div className="space-y-1 text-[10px]">
                 <div className="flex justify-between items-center px-1.5 py-0.5 rounded bg-emerald-50/60 dark:bg-emerald-950/20">
                   <span className="text-emerald-800 dark:text-emerald-300">Active In-Service</span>
-                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">401 (93.7%)</span>
+                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">—</span>
                 </div>
                 <div className="flex justify-between items-center px-1.5 py-0.5 rounded bg-amber-50/60 dark:bg-amber-950/20">
                   <span className="text-amber-800 dark:text-amber-300">Scheduled Maint.</span>
-                  <span className="font-mono font-bold text-amber-700 dark:text-amber-300">12 (2.8%)</span>
+                  <span className="font-mono font-bold text-amber-700 dark:text-amber-300">—</span>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1 border-t border-border/40 text-muted-foreground">
-                <span>Uptime SLA: <strong className="text-emerald-600 font-mono">99.2%</strong></span>
-                <span>Audit Ready: <strong className="text-primary font-mono">100%</strong></span>
+                <span>Uptime SLA: <strong className="text-emerald-600 font-mono">—</strong></span>
+                <span>Audit Ready: <strong className="text-primary font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -702,8 +695,8 @@ function FixedAssetsFormPage() {
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1 border-t border-border/40 text-muted-foreground">
-                <span>CWIP: <strong className="text-primary font-mono">₹ 1.85 Cr</strong></span>
-                <span>Budget Util: <strong className="text-emerald-600 font-mono">78.4%</strong></span>
+                <span>CWIP: <strong className="text-primary font-mono">—</strong></span>
+                <span>Budget Util: <strong className="text-emerald-600 font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -725,27 +718,27 @@ function FixedAssetsFormPage() {
             <CardContent className="p-3 space-y-1 text-[10.5px]">
               <div className="flex justify-between py-0.5 border-b border-border/20">
                 <span className="text-muted-foreground">Gross Book Value</span>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 18.60 Cr</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-border/20">
                 <span className="text-muted-foreground">Accum. Depreciation</span>
-                <span className="font-mono font-bold text-amber-600">₹ 5.40 Cr</span>
+                <span className="font-mono font-bold text-amber-600">—</span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-border/20">
                 <span className="text-muted-foreground">Net Book Value</span>
-                <span className="font-mono font-bold text-emerald-600">₹ 13.20 Cr</span>
+                <span className="font-mono font-bold text-emerald-600">—</span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-border/20">
                 <span className="text-muted-foreground">Monthly Dep. Rate</span>
-                <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">₹ 11.80 L</span>
+                <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
               </div>
               <div className="flex justify-between py-0.5">
                 <span className="text-muted-foreground">Additions / Disposals</span>
-                <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">+38 / -4</span>
+                <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Health Score: <strong className="text-emerald-600 font-mono">82/100</strong></span>
+                <span>Health Score: <strong className="text-emerald-600 font-mono">—</strong></span>
                 <span>Dep. Method: <strong className="text-slate-800 dark:text-slate-200 font-mono">SLM (Co. Act)</strong></span>
               </div>
             </CardContent>
@@ -982,7 +975,7 @@ function FixedAssetsFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#64748b" strokeWidth="11" fill="transparent" strokeDasharray="238.76" strokeDashoffset="231.5" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">₹ 1.42 Cr</span>
+                  <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[9px] text-muted-foreground uppercase font-semibold">Total</span>
                 </div>
               </div>
@@ -1015,13 +1008,7 @@ function FixedAssetsFormPage() {
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-2">
               <div className="space-y-2 text-[11px] pt-1">
-                {[
-                  { label: "< 1 Year", count: 62, max: 150, color: "bg-teal-500" },
-                  { label: "1 - 3 Years", count: 118, max: 150, color: "bg-blue-600" },
-                  { label: "3 - 5 Years", count: 104, max: 150, color: "bg-emerald-500" },
-                  { label: "5 - 10 Years", count: 92, max: 150, color: "bg-amber-500" },
-                  { label: "> 10 Years", count: 52, max: 150, color: "bg-rose-500" },
-                ].map((item) => (
+                {([] as Array<{ label: string; count: number; max: number; color: string }>).map((item) => (
                   <div key={item.label} className="space-y-0.5">
                     <div className="flex justify-between items-center text-[10.5px]">
                       <span className="text-slate-700 dark:text-slate-300">{item.label}</span>
@@ -1035,11 +1022,11 @@ function FixedAssetsFormPage() {
               </div>
               <div className="flex justify-between text-[9px] font-mono text-muted-foreground pt-1 border-t border-border/40">
                 <span>0</span>
-                <span>30</span>
-                <span>60</span>
-                <span>90</span>
-                <span>120</span>
-                <span>150</span>
+                <span>—</span>
+                <span>—</span>
+                <span>—</span>
+                <span>—</span>
+                <span>—</span>
               </div>
             </CardContent>
           </Card>
@@ -1064,7 +1051,7 @@ function FixedAssetsFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#3b82f6" strokeWidth="11" fill="transparent" strokeDasharray="238.76" strokeDashoffset="230.4" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">428</span>
+                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[9px] text-muted-foreground uppercase font-semibold">Total</span>
                 </div>
               </div>
@@ -1101,14 +1088,14 @@ function FixedAssetsFormPage() {
 
               <div>
                 <span className="text-3xl font-extrabold font-mono text-slate-900 dark:text-white block">
-                  6
+                  —
                 </span>
                 <span className="text-xs text-muted-foreground font-semibold">Assets Exceeding Useful Life</span>
               </div>
 
               <div className="w-full p-2 rounded-lg bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/60 text-xs">
                 <span className="text-muted-foreground block text-[10px]">Total Impaired / Residual NBV</span>
-                <span className="font-bold font-mono text-rose-600 text-sm">₹ 1.85 Cr</span>
+                <span className="font-bold font-mono text-rose-600 text-sm">—</span>
               </div>
 
               <Button
@@ -1420,7 +1407,7 @@ function FixedAssetsFormPage() {
                   </div>
                   <div className="p-1.5 bg-white dark:bg-slate-900 rounded border">
                     <span className="text-[10px] text-muted-foreground block">Impairment</span>
-                    <span className="font-mono font-bold text-slate-500">₹ 0.00 L</span>
+                    <span className="font-mono font-bold text-slate-500">—</span>
                   </div>
                   <div className="p-1.5 bg-white dark:bg-slate-900 rounded border">
                     <span className="text-[10px] text-muted-foreground block">Net Book Value</span>
@@ -1499,19 +1486,19 @@ function FixedAssetsFormPage() {
               <div className="grid grid-cols-4 gap-2 text-center p-2 bg-muted/20 rounded-lg">
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Useful Life</span>
-                  <span className="font-bold">10 Years</span>
+                  <span className="font-bold">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Depreciable Amt</span>
-                  <span className="font-bold font-mono">₹ 27.80 L</span>
+                  <span className="font-bold font-mono">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Annual Dep</span>
-                  <span className="font-bold font-mono">₹ 2.78 L</span>
+                  <span className="font-bold font-mono">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Monthly Dep</span>
-                  <span className="font-bold font-mono text-primary">₹ 23,167</span>
+                  <span className="font-bold font-mono text-primary">—</span>
                 </div>
               </div>
 
@@ -1527,13 +1514,7 @@ function FixedAssetsFormPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 font-mono text-[11px]">
-                    {[
-                      { period: "Sep-2026", open: "₹ 25.83 L", dep: "₹ 0.23 L", close: "₹ 25.60 L", status: "Posted" },
-                      { period: "Oct-2026", open: "₹ 25.60 L", dep: "₹ 0.23 L", close: "₹ 25.37 L", status: "Planned" },
-                      { period: "Nov-2026", open: "₹ 25.37 L", dep: "₹ 0.23 L", close: "₹ 25.14 L", status: "Planned" },
-                      { period: "Dec-2026", open: "₹ 25.14 L", dep: "₹ 0.23 L", close: "₹ 24.91 L", status: "Planned" },
-                      { period: "Jan-2027", open: "₹ 24.91 L", dep: "₹ 0.23 L", close: "₹ 24.68 L", status: "Planned" },
-                    ].map((row) => (
+                    {([] as Array<{ period: string; open: string; dep: string; close: string; status: string }>).map((row) => (
                       <tr key={row.period} className="hover:bg-muted/10">
                         <td className="p-2 pl-3 font-sans font-medium">{row.period}</td>
                         <td className="p-2">{row.open}</td>
@@ -1578,17 +1559,17 @@ function FixedAssetsFormPage() {
 
               <div className="space-y-1">
                 <Label className="text-[11px]">Destination Location</Label>
-                <Input defaultValue="Plant 02 - Assembly Bay 04" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
 
               <div className="space-y-1">
                 <Label className="text-[11px]">New Custodian</Label>
-                <Input defaultValue="Plant 02 Production Lead" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
 
               <div className="space-y-1">
                 <Label className="text-[11px]">Reason for Movement</Label>
-                <Input defaultValue="Capacity rebalancing for line expansion" className="h-8 text-xs" />
+                <Input className="h-8 text-xs" />
               </div>
 
               <DialogFooter className="pt-2">
@@ -1718,11 +1699,11 @@ function FixedAssetsFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Sale Proceeds (₹)</Label>
-                  <Input defaultValue="320000" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Disposal Cost (₹)</Label>
-                  <Input defaultValue="20000" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 

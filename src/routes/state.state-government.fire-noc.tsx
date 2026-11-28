@@ -91,7 +91,7 @@ function FireNOCPage() {
   // 1. Applicant & Premises Details
   const [applicant, setApplicant] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [siteAddress, setSiteAddress] = useState("");
   const [localBody, setLocalBody] = useState("");
   const [facilityType, setFacilityType] = useState("Industrial / Manufacturing Unit");

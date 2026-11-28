@@ -59,58 +59,9 @@ export const Route = createFileRoute(
   component: ContractsComponent,
 });
 
-const multiYearExecution = [
-  { phase: "FY 2026-27 (Turnkey EPC & Dispatches)", value: 3.63, status: "Active" },
-  { phase: "FY 2027-28 (AMC Y1 & 99.8% SLA)", value: 0.85, status: "Scheduled" },
-  { phase: "FY 2028-29 (AMC Y2 & Firmware Ops)", value: 0.85, status: "Planned" },
-];
+const multiYearExecution = [] as Array<{ phase: string; value: number; status: string }>;
 
-const initialContractLines = [
-  {
-    id: 1,
-    code: "MEGA-DC-180KW",
-    description: "180kW Dual-Gun DC Heavy-Duty Ultra Fast Fleet Dispenser",
-    qty: "8 NOS",
-    freq: "One-Time Delivery",
-    unitRate: 3250000,
-    taxable: 26000000,
-    gstRate: 18,
-    gross: 30680000,
-  },
-  {
-    id: 2,
-    code: "GRID-SUB-500KVA",
-    description: "500kVA Dedicated Substation Bay, HT Metering & Breaker Panel",
-    qty: "4 LOT",
-    freq: "Milestone Billing",
-    unitRate: 1450000,
-    taxable: 5800000,
-    gstRate: 18,
-    gross: 6844000,
-  },
-  {
-    id: 3,
-    code: "CIVIL-CANOPY-04",
-    description: "Turnkey All-Weather Solarized Charging Canopy & Civil Foundations",
-    qty: "4 SITE",
-    freq: "Milestone Billing",
-    unitRate: 1125000,
-    taxable: 4500000,
-    gstRate: 18,
-    gross: 5310000,
-  },
-  {
-    id: 4,
-    code: "SLA-AMC-5YR",
-    description: "5-Year 24/7 Mission-Critical SLA & 99.8% Uptime Maintenance Agreement",
-    qty: "4 YR",
-    freq: "Quarterly Advance",
-    unitRate: 850000,
-    taxable: 3400000,
-    gstRate: 18,
-    gross: 4012000,
-  },
-];
+const initialContractLines = [] as Array<{ id: number; code: string; description: string; qty: string; freq: string; unitRate: number; taxable: number; gstRate: number; gross: number }>;
 
 const initialStepperStages = [
   { id: 1, title: "Draft", status: "completed" },
@@ -133,17 +84,17 @@ function ContractsComponent() {
   const [isAddScopeOpen, setIsAddScopeOpen] = useState(false);
   const [isAddendumOpen, setIsAddendumOpen] = useState(false);
   const [newScope, setNewScope] = useState({
-    code: "EV-DC-30KW",
-    description: "Commercial DC Fast Charger 30kW Dual CCS2 Guns",
-    qty: "20 NOS",
+    code: "",
+    description: "",
+    qty: "",
     freq: "Milestone Delivery",
-    unitRate: 450000,
+    unitRate: 0,
   });
 
   const [addendumNote, setAddendumNote] = useState({
-    title: "Addendum No. 1: Depot 5 Expansion",
-    description: "Addition of 25 units of 11kW AC Dual Port chargers with 3-year AMC extension.",
-    effectiveDate: "01-Oct-2026",
+    title: "",
+    description: "",
+    effectiveDate: "",
   });
 
   // Dynamic Valuation Calculations
@@ -228,7 +179,7 @@ function ContractsComponent() {
                     {contractStatus}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20">
-                    CON-2026-001
+                    —
                   </span>
                   <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                     {version}
@@ -325,7 +276,7 @@ function ContractsComponent() {
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Contract Code</span>
-                    <span className="font-bold text-slate-800 font-mono">CON-2026-001</span>
+                    <span className="font-bold text-slate-800 font-mono">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Agreement Nature</span>
@@ -338,11 +289,11 @@ function ContractsComponent() {
 
                   <div>
                     <span className="text-slate-400 block text-[11px]">Effective Date</span>
-                    <span className="font-bold text-slate-800">01-Apr-2026</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Expiry Date</span>
-                    <span className="font-bold text-slate-800">31-Mar-2029</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Contract Tenure</span>
@@ -487,7 +438,7 @@ function ContractsComponent() {
                     </h3>
                     <p className="text-xs text-slate-500">Scheduled rollout and recurring AMC commitments</p>
                   </div>
-                  <span className="text-xs font-bold text-[#0A3C75]">Total: ₹3.23 Cr</span>
+                  <span className="text-xs font-bold text-[#0A3C75]">Total: —</span>
                 </div>
 
                 <div className="h-[200px] w-full">
@@ -539,7 +490,7 @@ function ContractsComponent() {
                       <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Net Agreement Value</div>
                       <div className="text-lg font-black text-[#0A3C75] tabular-nums">₹{grandTotal.toLocaleString("en-IN")}.00</div>
                     </div>
-                    <span className="text-[10px] font-bold text-slate-600">36 Months</span>
+                    <span className="text-[10px] font-bold text-slate-600">—</span>
                   </div>
                 </div>
               </div>
@@ -551,22 +502,22 @@ function ContractsComponent() {
                 </h4>
                 <div className="grid grid-cols-2 gap-3 text-center">
                   <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                    <div className="text-lg font-black text-[#0A3C75] tabular-nums">72%</div>
+                    <div className="text-lg font-black text-[#0A3C75] tabular-nums">—</div>
                     <div className="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Delivered Units</div>
                     <div className="text-[10px] text-slate-400">108 / 150 Chargers</div>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                    <div className="text-lg font-black text-[#0A3C75] tabular-nums">66%</div>
+                    <div className="text-lg font-black text-[#0A3C75] tabular-nums">—</div>
                     <div className="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Billed Revenue</div>
                     <div className="text-[10px] text-slate-400">₹2.13 Cr Settled</div>
                   </div>
                   <div className="p-3 bg-emerald-50/60 rounded-lg border border-emerald-200">
-                    <div className="text-lg font-black text-emerald-700 tabular-nums">99.4%</div>
+                    <div className="text-lg font-black text-emerald-700 tabular-nums">—</div>
                     <div className="text-[10px] font-bold text-emerald-800 uppercase mt-0.5">SLA Uptime</div>
                     <div className="text-[10px] text-emerald-600">Target: &gt;98.0%</div>
                   </div>
                   <div className="p-3 bg-emerald-50/60 rounded-lg border border-emerald-200">
-                    <div className="text-lg font-black text-emerald-700 tabular-nums">96.2%</div>
+                    <div className="text-lg font-black text-emerald-700 tabular-nums">—</div>
                     <div className="text-[10px] font-bold text-emerald-800 uppercase mt-0.5">Collections</div>
                     <div className="text-[10px] text-emerald-600">Zero Default</div>
                   </div>

@@ -120,38 +120,7 @@ export function MediaPartnersPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "MED-2026-0001",
-      partnerName: "Autocar India / Mobility Solutions",
-      category: "Automotive & Clean Mobility Magazine / Portal",
-      specialisation: "EVSE infrastructure reviews and deeptech innovations",
-      contactPerson: "Hormazd Sorabjee",
-      phone: "+91 22 2490 1234",
-      email: "editorial@autocarindia.com",
-      status: "Active Press Ally",
-      engagementType: "Editorial & Feature Series",
-      contractValue: "₹5,00,000 / yr",
-      checklistScore: "9/9",
-      rating: "5.0 / 5.0",
-      validTill: "31 Dec 2026",
-    },
-    {
-      id: "MED-2026-0002",
-      partnerName: "The Economic Times - Auto & Tech",
-      category: "National Business & Financial Daily (Print & Digital)",
-      specialisation: "EV capital investments, PLI scheme and technology adoption",
-      contactPerson: "Satish John",
-      phone: "+91 22 6635 3535",
-      email: "satish.john@timesgroup.com",
-      status: "Press Contact",
-      engagementType: "Organic Press Relations",
-      contractValue: "Non-Commercial",
-      checklistScore: "9/9",
-      rating: "4.8 / 5.0",
-      validTill: "31 Dec 2027",
-    },
-  ]);
+  const [register, setRegister] = useState<any[]>([]);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

@@ -92,11 +92,11 @@ function ProjectAnalyticsFormPage() {
   const [activeKpi, setActiveKpi] = useState<string | null>(null);
 
   // Filters
-  const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
-  const [filterCustomer, setFilterCustomer] = useState("ABC Energy Solutions Pvt Ltd");
+  const [filterProject, setFilterProject] = useState("");
+  const [filterCustomer, setFilterCustomer] = useState("");
   const [filterManager, setFilterManager] = useState("");
   const [filterType, setFilterType] = useState("Comprehensive");
-  const [filterBaseline, setFilterBaseline] = useState("BL-2026-001");
+  const [filterBaseline, setFilterBaseline] = useState("");
 
   // Modals
   const [isCompareOpen, setIsCompareOpen] = useState(false);
@@ -108,7 +108,7 @@ function ProjectAnalyticsFormPage() {
 
   // What-If parameters
   const [simLaborShift, setSimLaborShift] = useState(2);
-  const [simOvertimeRate, setSimOvertimeRate] = useState(15);
+  const [simOvertimeRate, setSimOvertimeRate] = useState(0);
 
   const handleRefresh = () => {
     setIsRefreshing(true);
@@ -222,7 +222,7 @@ Generated: ${new Date().toLocaleString()}
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -301,9 +301,7 @@ Generated: ${new Date().toLocaleString()}
                   onChange={(e) => setFilterProject(e.target.value)}
                   className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>Smart EV Charging Infrastructure</option>
-                  <option>Solar Energy Plant Phase 2</option>
-                  <option>Industrial Automation Hub</option>
+                  <option value="">All projects</option>
                 </select>
               </div>
 
@@ -312,7 +310,7 @@ Generated: ${new Date().toLocaleString()}
                   Project Code
                 </span>
                 <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  PRJ-2026-0195
+                  —
                 </div>
               </div>
 
@@ -325,8 +323,7 @@ Generated: ${new Date().toLocaleString()}
                   onChange={(e) => setFilterCustomer(e.target.value)}
                   className="h-8 w-full text-xs font-medium rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>ABC Energy Solutions Pvt Ltd</option>
-                  <option>State Power Distribution Corp</option>
+                  <option value="">All customers</option>
                 </select>
               </div>
 
@@ -339,8 +336,7 @@ Generated: ${new Date().toLocaleString()}
                   onChange={(e) => setFilterManager(e.target.value)}
                   className="h-8 w-full text-xs font-medium rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>Arun Kumar</option>
-                  <option>Vikram Malhotra</option>
+                  <option value="">All managers</option>
                 </select>
               </div>
 
@@ -369,8 +365,7 @@ Generated: ${new Date().toLocaleString()}
                   onChange={(e) => setFilterBaseline(e.target.value)}
                   className="h-8 w-full font-mono font-bold text-xs rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
-                  <option>BL-2026-001</option>
-                  <option>BL-2026-002</option>
+                  <option value="">All baselines</option>
                 </select>
               </div>
             </div>
@@ -398,11 +393,7 @@ Generated: ${new Date().toLocaleString()}
                 </div>
               </div>
               <div className="mt-1">
-                <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">65%</span>
-                <div className="flex items-center gap-1 mt-0.5 text-[10px] font-semibold text-muted-foreground">
-                  <span>vs Plan 68%</span>
-                  <span className="text-rose-600 flex items-center"><TrendingDown className="h-3 w-3 inline" /> -3%</span>
-                </div>
+                <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               </div>
               <div className="h-8 w-full mt-1.5">
                 <svg className="h-full w-full" viewBox="0 0 100 30">
@@ -430,8 +421,7 @@ Generated: ${new Date().toLocaleString()}
                 </div>
               </div>
               <div className="mt-1">
-                <span className="text-2xl font-bold font-mono text-orange-600">+5 Days</span>
-                <span className="text-[10px] text-muted-foreground block mt-0.5">vs Plan 30-Nov-2026</span>
+                <span className="text-2xl font-bold font-mono text-orange-600">—</span>
               </div>
               <div className="h-8 w-full mt-1.5">
                 <svg className="h-full w-full" viewBox="0 0 100 30">
@@ -460,7 +450,6 @@ Generated: ${new Date().toLocaleString()}
               </div>
               <div className="mt-1">
                 <span className="text-2xl font-bold font-mono text-amber-600">+₹ 6.8 L</span>
-                <span className="text-[10px] text-muted-foreground block mt-0.5">vs Budget ₹ 174.4 L</span>
               </div>
               <div className="h-8 w-full mt-1.5">
                 <svg className="h-full w-full" viewBox="0 0 100 30">
@@ -488,7 +477,7 @@ Generated: ${new Date().toLocaleString()}
                 </div>
               </div>
               <div className="mt-1">
-                <span className="text-2xl font-bold font-mono text-emerald-600">₹ 142.5 L</span>
+                <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
                 <span className="text-[10px] text-muted-foreground block mt-0.5">57% of Contract</span>
               </div>
               <div className="h-8 w-full mt-1.5">
@@ -517,11 +506,7 @@ Generated: ${new Date().toLocaleString()}
                 </div>
               </div>
               <div className="mt-1">
-                <span className="text-2xl font-bold font-mono text-emerald-600">27.5%</span>
-                <div className="flex items-center gap-1 mt-0.5 text-[10px] font-semibold text-muted-foreground">
-                  <span>vs Plan 30.2%</span>
-                  <span className="text-rose-600 flex items-center"><TrendingDown className="h-3 w-3 inline" /> -2.7%</span>
-                </div>
+                <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               </div>
               <div className="h-8 w-full mt-1.5">
                 <svg className="h-full w-full" viewBox="0 0 100 30">
@@ -551,7 +536,7 @@ Generated: ${new Date().toLocaleString()}
                   </defs>
                 </svg>
                 <div className="absolute bottom-1 flex flex-col items-center">
-                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">82 <span className="text-[10px] text-muted-foreground">/ 100</span></span>
+                  <span className="text-base font-bold font-mono text-slate-900 dark:text-white">— <span className="text-[10px] text-muted-foreground">/ 100</span></span>
                   <span className="text-[9px] font-bold text-emerald-600 tracking-wider">HEALTHY</span>
                 </div>
               </div>
@@ -587,16 +572,7 @@ Generated: ${new Date().toLocaleString()}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 text-[11px]">
-                    {[
-                      { kpi: "Schedule Performance (SPI)", plan: "1.00", act: "0.94", v: "-0.06", isNeg: true },
-                      { kpi: "Cost Performance (CPI)", plan: "1.00", act: "0.91", v: "-0.09", isNeg: true },
-                      { kpi: "Progress", plan: "68%", act: "65%", v: "-3%", isNeg: true },
-                      { kpi: "Quality Performance", plan: "95%", act: "96%", v: "+1%", isNeg: false },
-                      { kpi: "Resource Utilization", plan: "85%", act: "87%", v: "+2%", isNeg: false },
-                      { kpi: "Risk Health", plan: "85%", act: "78%", v: "-7%", isNeg: true },
-                      { kpi: "Issue Health", plan: "90%", act: "74%", v: "-16%", isNeg: true },
-                      { kpi: "Billing Collection", plan: "90%", act: "83%", v: "-7%", isNeg: true },
-                    ].map((row) => (
+                    {([] as Array<{ kpi: string; plan: string; act: string; v: string; isNeg: boolean }>).map((row) => (
                       <tr
                         key={row.kpi}
                         onClick={() => toast.info(`${row.kpi}: Planned ${row.plan}, Actual ${row.act} (Variance ${row.v})`)}
@@ -659,11 +635,11 @@ Generated: ${new Date().toLocaleString()}
                       <text x="10" y="108" fontSize="6.5" fill="#94a3b8">80</text>
 
                       {/* PV curve (Green) */}
-                      <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="35,110 75,95 115,80 155,60 195,45 225,50" />
+                      <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="" />
                       {/* EV curve (Blue) */}
-                      <polyline fill="none" stroke="#2563eb" strokeWidth="1.5" points="35,118 75,102 115,90 155,75 195,58 225,65" />
+                      <polyline fill="none" stroke="#2563eb" strokeWidth="1.5" points="" />
                       {/* AC curve (Amber) */}
-                      <polyline fill="none" stroke="#f59e0b" strokeWidth="1.5" points="35,124 75,115 115,102 155,90 195,78 225,82" />
+                      <polyline fill="none" stroke="#f59e0b" strokeWidth="1.5" points="" />
 
                       <circle cx="225" cy="50" r="2" fill="#10b981" />
                       <circle cx="225" cy="65" r="2" fill="#2563eb" />
@@ -682,37 +658,37 @@ Generated: ${new Date().toLocaleString()}
                   <div className="space-y-1 text-[10px] border-l border-border/40 pl-2">
                     <div>
                       <span className="text-muted-foreground block text-[9px]">BAC (Budget at Completion)</span>
-                      <span className="font-mono font-bold">₹ 174.4 L</span>
+                      <span className="font-mono font-bold">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[9px]">PV (Planned Value)</span>
-                      <span className="font-mono font-bold text-emerald-600">₹ 118.0 L</span>
+                      <span className="font-mono font-bold text-emerald-600">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[9px]">EV (Earned Value)</span>
-                      <span className="font-mono font-bold text-blue-600">₹ 113.0 L</span>
+                      <span className="font-mono font-bold text-blue-600">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[9px]">AC (Actual Cost)</span>
-                      <span className="font-mono font-bold text-amber-600">₹ 82.4 L</span>
+                      <span className="font-mono font-bold text-amber-600">—</span>
                     </div>
                     <div className="pt-1 border-t grid grid-cols-2 gap-1">
                       <div>
                         <span className="text-muted-foreground block text-[8.5px]">CPI</span>
-                        <span className="font-mono font-bold text-rose-600">0.91</span>
+                        <span className="font-mono font-bold text-rose-600">—</span>
                       </div>
                       <div>
                         <span className="text-muted-foreground block text-[8.5px]">SPI</span>
-                        <span className="font-mono font-bold text-rose-600">0.94</span>
+                        <span className="font-mono font-bold text-rose-600">—</span>
                       </div>
                     </div>
                     <div className="pt-1 border-t">
                       <span className="text-muted-foreground block text-[9px]">EAC (Estimate at Completion)</span>
-                      <span className="font-mono font-bold">₹ 181.2 L</span>
+                      <span className="font-mono font-bold">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[9px]">ETC (Estimate to Complete)</span>
-                      <span className="font-mono font-bold">₹ 98.8 L</span>
+                      <span className="font-mono font-bold">—</span>
                     </div>
                   </div>
                 </div>
@@ -737,20 +713,13 @@ Generated: ${new Date().toLocaleString()}
                     <circle cx="50" cy="50" r="38" stroke="#f97316" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="235" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-[11px] font-bold font-mono text-slate-900 dark:text-white">₹ 174.4 L</span>
+                    <span className="text-[11px] font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">Budget</span>
                   </div>
                 </div>
 
                 <div className="space-y-1 text-[10px]">
-                  {[
-                    { label: "Labour", pct: "38.6%", amt: "₹ 67.3 L", color: "bg-blue-500" },
-                    { label: "Material", pct: "28.4%", amt: "₹ 49.5 L", color: "bg-emerald-500" },
-                    { label: "Subcontract", pct: "14.9%", amt: "₹ 26.0 L", color: "bg-cyan-500" },
-                    { label: "Equipment", pct: "10.8%", amt: "₹ 18.8 L", color: "bg-blue-500" },
-                    { label: "Other Costs", pct: "6.1%", amt: "₹ 10.6 L", color: "bg-slate-500" },
-                    { label: "Contingency", pct: "1.2%", amt: "₹ 2.1 L", color: "bg-orange-500" },
-                  ].map((row) => (
+                  {([] as Array<{ label: string; pct: string; amt: string; color: string }>).map((row) => (
                     <div
                       key={row.label}
                       onClick={() => toast.info(`${row.label} cost: ${row.amt} (${row.pct} of budget)`)}
@@ -800,11 +769,11 @@ Generated: ${new Date().toLocaleString()}
                     <text x="10" y="93" fontSize="6.5" fill="#94a3b8">20</text>
 
                     {/* Progress curve (Green) */}
-                    <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="35,92 75,82 115,72 155,60 195,48 235,38" />
+                    <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="" />
                     {/* Billed curve (Blue) */}
-                    <polyline fill="none" stroke="#2563eb" strokeWidth="1.5" points="35,98 75,88 115,82 155,68 195,56 235,46" />
+                    <polyline fill="none" stroke="#2563eb" strokeWidth="1.5" points="" />
                     {/* Collection curve (Navy) */}
-                    <polyline fill="none" stroke="#0A3C75" strokeWidth="1.5" points="35,102 75,94 115,86 155,75 195,64 235,55" />
+                    <polyline fill="none" stroke="#0A3C75" strokeWidth="1.5" points="" />
 
                     <circle cx="235" cy="38" r="2" fill="#10b981" />
                     <circle cx="235" cy="46" r="2" fill="#2563eb" />
@@ -847,7 +816,7 @@ Generated: ${new Date().toLocaleString()}
                         <circle cx="50" cy="50" r="38" stroke="#10b981" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="220" />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span className="text-[10px] font-bold font-mono text-slate-900 dark:text-white">₹ 8.6 L</span>
+                        <span className="text-[10px] font-bold font-mono text-slate-900 dark:text-white">—</span>
                         <span className="text-[7px] text-muted-foreground uppercase font-semibold">Total Exposure</span>
                       </div>
                     </div>
@@ -884,26 +853,26 @@ Generated: ${new Date().toLocaleString()}
                         <circle cx="50" cy="50" r="38" stroke="#10b981" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="213" />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">47</span>
+                        <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                         <span className="text-[7px] text-muted-foreground uppercase font-semibold">Total Issues</span>
                       </div>
                     </div>
                     <div className="space-y-0.5 text-[9.5px]">
                       <div className="flex justify-between">
                         <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> Open</span>
-                        <span className="font-mono">23 (48.9%)</span>
+                        <span className="font-mono">—</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-orange-500" /> Investigating</span>
-                        <span className="font-mono">11 (23.4%)</span>
+                        <span className="font-mono">—</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-yellow-500" /> Action</span>
-                        <span className="font-mono">8 (17.0%)</span>
+                        <span className="font-mono">—</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Resolved</span>
-                        <span className="font-mono">5 (10.6%)</span>
+                        <span className="font-mono">—</span>
                       </div>
                     </div>
                   </div>
@@ -936,13 +905,7 @@ Generated: ${new Date().toLocaleString()}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 text-[10.5px]">
-                    {[
-                      { no: "INV-2026-0003", due: "15 Sep 2026", amt: "8.10 L", days: "15", isOverdue: true },
-                      { no: "INV-2026-0004", due: "30 Sep 2026", amt: "5.20 L", days: "0", isOverdue: false },
-                      { no: "INV-2026-0006", due: "05 Sep 2026", amt: "3.20 L", days: "25", isOverdue: true },
-                      { no: "INV-2026-0008", due: "12 Sep 2026", amt: "2.10 L", days: "18", isOverdue: true },
-                      { no: "INV-2026-0009", due: "22 Sep 2026", amt: "1.80 L", days: "8", isOverdue: true },
-                    ].map((row) => (
+                    {([] as Array<{ no: string; due: string; amt: string; days: string; isOverdue: boolean }>).map((row) => (
                       <tr
                         key={row.no}
                         onClick={() => toast.info(`Invoice ${row.no}: ₹ ${row.amt} due ${row.due}`)}
@@ -960,8 +923,8 @@ Generated: ${new Date().toLocaleString()}
                   <tfoot>
                     <tr className="border-t bg-muted/30 text-[10px] font-bold">
                       <td colSpan={2} className="p-1.5 pl-3 text-slate-800 dark:text-slate-200">Total Overdue</td>
-                      <td className="p-1.5 font-mono text-right text-rose-600">₹ 15.20 L</td>
-                      <td className="p-1.5 pr-3 text-center text-muted-foreground">4 Invoices</td>
+                      <td className="p-1.5 font-mono text-right text-rose-600">—</td>
+                      <td className="p-1.5 pr-3 text-center text-muted-foreground">—</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -989,30 +952,30 @@ Generated: ${new Date().toLocaleString()}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Contract Value</span>
-                    <span className="text-base font-bold font-mono text-slate-900 dark:text-white">₹ 250.0 L</span>
+                    <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                   </div>
                   <div
                     onClick={() => toast.info("Billed Revenue to Date: ₹ 142.5 Lakhs (57% of contract)")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Billed Value</span>
-                    <span className="text-base font-bold font-mono text-emerald-600">₹ 142.5 L</span>
-                    <span className="text-[9px] text-muted-foreground block">57%</span>
+                    <span className="text-base font-bold font-mono text-emerald-600">—</span>
+                    <span className="text-[9px] text-muted-foreground block">—</span>
                   </div>
                   <div
                     onClick={() => toast.info("Unbilled Completed Work: ₹ 23.5 Lakhs")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Unbilled Work</span>
-                    <span className="text-base font-bold font-mono text-amber-600">₹ 23.5 L</span>
-                    <span className="text-[9px] text-muted-foreground block">13%</span>
+                    <span className="text-base font-bold font-mono text-amber-600">—</span>
+                    <span className="text-[9px] text-muted-foreground block">—</span>
                   </div>
                   <div
                     onClick={() => toast.info("Cash Received: ₹ 118.0 Lakhs (83% of billed)")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Received</span>
-                    <span className="text-base font-bold font-mono text-primary">₹ 118.0 L</span>
+                    <span className="text-base font-bold font-mono text-primary">—</span>
                     <span className="text-[9px] text-muted-foreground block">83% of Billed</span>
                   </div>
                   <div
@@ -1020,7 +983,7 @@ Generated: ${new Date().toLocaleString()}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Outstanding</span>
-                    <span className="text-base font-bold font-mono text-rose-600">₹ 24.5 L</span>
+                    <span className="text-base font-bold font-mono text-rose-600">—</span>
                     <span className="text-[9px] text-muted-foreground block">17% of Billed</span>
                   </div>
                   <div
@@ -1028,7 +991,7 @@ Generated: ${new Date().toLocaleString()}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Retention</span>
-                    <span className="text-base font-bold font-mono text-slate-900 dark:text-white">₹ 7.1 L</span>
+                    <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[9px] text-muted-foreground block">2.84% of Contract</span>
                   </div>
                 </div>
@@ -1039,9 +1002,9 @@ Generated: ${new Date().toLocaleString()}
                       <span className="font-mono font-bold text-slate-900 dark:text-white">Billed: 57.0% | Cash Received: 47.2%</span>
                     </div>
                     <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
-                      <div className="h-full bg-emerald-500" style={{ width: "47.2%" }} title="Cash Received: ₹ 118.0 L (47.2%)" />
-                      <div className="h-full bg-blue-500" style={{ width: "9.8%" }} title="Outstanding: ₹ 24.5 L (9.8%)" />
-                      <div className="h-full bg-amber-400" style={{ width: "9.4%" }} title="Unbilled Work: ₹ 23.5 L (9.4%)" />
+                      <div className="h-full bg-emerald-500" style={{ width: "0%" }} title="Cash Received: ₹ 118.0 L (47.2%)" />
+                      <div className="h-full bg-blue-500" style={{ width: "0%" }} title="Outstanding: ₹ 24.5 L (9.8%)" />
+                      <div className="h-full bg-amber-400" style={{ width: "0%" }} title="Unbilled Work: ₹ 23.5 L (9.4%)" />
                     </div>
                     <div className="flex items-center justify-between text-[9px] text-muted-foreground pt-0.5">
                       <span className="flex items-center gap-1"><div className="h-2 w-2 rounded-full bg-emerald-500" /> Received (47.2%)</span>
@@ -1191,39 +1154,9 @@ Generated: ${new Date().toLocaleString()}
                 </thead>
                 <tbody className="divide-y divide-border/40 font-mono text-[11px]">
                   <tr>
-                    <td className="p-2 font-sans font-medium">Schedule Performance</td>
-                    <td className="p-2 font-bold text-primary">94%</td>
-                    <td className="p-2 text-muted-foreground">97%</td>
-                    <td className="p-2 text-muted-foreground">89%</td>
-                    <td className="p-2 text-emerald-600 font-bold">97%</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-sans font-medium">Cost Performance</td>
-                    <td className="p-2 font-bold text-primary">91%</td>
-                    <td className="p-2 text-muted-foreground">95%</td>
-                    <td className="p-2 text-muted-foreground">87%</td>
-                    <td className="p-2 text-emerald-600 font-bold">95%</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-sans font-medium">Quality Health</td>
-                    <td className="p-2 font-bold text-primary">96%</td>
-                    <td className="p-2 text-muted-foreground">93%</td>
-                    <td className="p-2 text-muted-foreground">97%</td>
-                    <td className="p-2 text-emerald-600 font-bold">97%</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-sans font-medium">Resource Utilization</td>
-                    <td className="p-2 font-bold text-primary">87%</td>
-                    <td className="p-2 text-muted-foreground">91%</td>
-                    <td className="p-2 text-muted-foreground">84%</td>
-                    <td className="p-2 text-emerald-600 font-bold">91%</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-sans font-medium">Gross Margin</td>
-                    <td className="p-2 font-bold text-primary">27.5%</td>
-                    <td className="p-2 text-muted-foreground">31.2%</td>
-                    <td className="p-2 text-muted-foreground">24.8%</td>
-                    <td className="p-2 text-emerald-600 font-bold">31.2%</td>
+                    <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                      Nothing recorded yet
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -1290,11 +1223,11 @@ Generated: ${new Date().toLocaleString()}
                   </div>
                   <div>
                     <span className="text-muted-foreground block text-[9px]">Forecast Finish:</span>
-                    <span className="font-bold text-slate-900 dark:text-white">26-Nov-2026</span>
+                    <span className="font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground block text-[9px]">Simulated Margin:</span>
-                    <span className="font-bold text-primary">25.6%</span>
+                    <span className="font-bold text-primary">—</span>
                   </div>
                 </div>
               </div>
@@ -1372,11 +1305,11 @@ Generated: ${new Date().toLocaleString()}
               </div>
               <div className="flex justify-between">
                 <span>Contract Revenue:</span>
-                <span>₹ 250.00 L</span>
+                <span>—</span>
               </div>
               <div className="flex justify-between">
                 <span>Forecast Gross Margin:</span>
-                <span>₹ 68.80 L (27.5%)</span>
+                <span>—</span>
               </div>
               <div className="flex justify-between">
                 <span>Schedule Completion:</span>
@@ -1384,7 +1317,7 @@ Generated: ${new Date().toLocaleString()}
               </div>
               <div className="flex justify-between">
                 <span>Quality Score:</span>
-                <span className="text-emerald-600 font-bold">96%</span>
+                <span className="text-emerald-600 font-bold">—</span>
               </div>
             </div>
             <DialogFooter className="gap-2">
@@ -1416,11 +1349,7 @@ Generated: ${new Date().toLocaleString()}
               </DialogDescription>
             </DialogHeader>
             <div className="divide-y border rounded-lg p-2 text-xs">
-              {[
-                { no: "INV-2026-0003", due: "15 Sep 2026", amt: "8.10 L", days: "15 Days" },
-                { no: "INV-2026-0006", due: "05 Sep 2026", amt: "3.20 L", days: "25 Days" },
-                { no: "INV-2026-0008", due: "12 Sep 2026", amt: "2.10 L", days: "18 Days" },
-              ].map((item) => (
+              {([] as Array<{ no: string; due: string; amt: string; days: string }>).map((item) => (
                 <div key={item.no} className="py-2 flex items-center justify-between">
                   <div>
                     <span className="font-mono font-bold text-primary mr-2">{item.no}</span>
@@ -1465,37 +1394,37 @@ Generated: ${new Date().toLocaleString()}
               <div className="grid grid-cols-2 gap-2 p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border font-mono">
                 <div>
                   <span className="text-[9.5px] text-muted-foreground font-sans block">Cost Performance Index (CPI):</span>
-                  <span className="text-base font-bold text-rose-600">0.91 <span className="text-[10px] font-normal">(Over Budget)</span></span>
+                  <span className="text-base font-bold text-rose-600">— <span className="text-[10px] font-normal">(Over Budget)</span></span>
                 </div>
                 <div>
                   <span className="text-[9.5px] text-muted-foreground font-sans block">Schedule Performance Index (SPI):</span>
-                  <span className="text-base font-bold text-rose-600">0.94 <span className="text-[10px] font-normal">(Behind Schedule)</span></span>
+                  <span className="text-base font-bold text-rose-600">— <span className="text-[10px] font-normal">(Behind Schedule)</span></span>
                 </div>
               </div>
               <div className="space-y-1 text-[11px] font-mono">
                 <div className="flex justify-between py-1 border-b">
                   <span className="font-sans text-muted-foreground">Budget at Completion (BAC):</span>
-                  <span className="font-bold">₹ 174.40 Lakhs</span>
+                  <span className="font-bold">—</span>
                 </div>
                 <div className="flex justify-between py-1 border-b">
                   <span className="font-sans text-muted-foreground">Planned Value (PV):</span>
-                  <span className="font-bold text-emerald-600">₹ 118.00 Lakhs</span>
+                  <span className="font-bold text-emerald-600">—</span>
                 </div>
                 <div className="flex justify-between py-1 border-b">
                   <span className="font-sans text-muted-foreground">Earned Value (EV):</span>
-                  <span className="font-bold text-blue-600">₹ 113.00 Lakhs</span>
+                  <span className="font-bold text-blue-600">—</span>
                 </div>
                 <div className="flex justify-between py-1 border-b">
                   <span className="font-sans text-muted-foreground">Actual Cost (AC):</span>
-                  <span className="font-bold text-amber-600">₹ 82.40 Lakhs</span>
+                  <span className="font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between py-1 border-b">
                   <span className="font-sans text-muted-foreground">Estimate at Completion (EAC):</span>
-                  <span className="font-bold text-slate-900 dark:text-white">₹ 181.20 Lakhs</span>
+                  <span className="font-bold text-slate-900 dark:text-white">—</span>
                 </div>
                 <div className="flex justify-between py-1">
                   <span className="font-sans text-muted-foreground">Estimate to Complete (ETC):</span>
-                  <span className="font-bold text-slate-900 dark:text-white">₹ 98.80 Lakhs</span>
+                  <span className="font-bold text-slate-900 dark:text-white">—</span>
                 </div>
               </div>
             </div>

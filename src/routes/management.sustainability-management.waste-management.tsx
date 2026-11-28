@@ -66,33 +66,13 @@ interface WasteRecord {
 
 
 // Monthly generation stacked chart data
-const GENERATION_TREND = [
-  { month: "Apr", recycled: 9.8, recovered: 2.1, landfill: 1.8 },
-  { month: "May", recycled: 10.4, recovered: 2.3, landfill: 1.6 },
-  { month: "Jun", recycled: 11.2, recovered: 2.4, landfill: 1.5 },
-  { month: "Jul", recycled: 10.8, recovered: 2.2, landfill: 1.4 },
-  { month: "Aug", recycled: 11.6, recovered: 2.5, landfill: 1.3 },
-  { month: "Sep", recycled: 12.4, recovered: 2.8, landfill: 1.1 },
-  { month: "Oct", recycled: 11.9, recovered: 2.6, landfill: 1.2 },
-  { month: "Nov", recycled: 12.8, recovered: 2.9, landfill: 1.0 },
-  { month: "Dec", recycled: 12.2, recovered: 2.7, landfill: 1.1 },
-  { month: "Jan", recycled: 13.1, recovered: 3.0, landfill: 0.9 },
-  { month: "Feb", recycled: 13.5, recovered: 3.2, landfill: 0.8 },
-  { month: "Mar", recycled: 14.2, recovered: 3.4, landfill: 0.7 },
-];
+const GENERATION_TREND = [] as Array<{ month: string; recycled: number; recovered: number; landfill: number }>;
 
-const CATEGORY_MIX = [
-  { name: "Metal Scrap", value: 59.1, color: "#2563eb" },
-  { name: "Plastic Scrap", value: 44.3, color: "#10b981" },
-  { name: "Chemical & Sludge", value: 33.2, color: "#f59e0b" },
-  { name: "Paper & Cardboard", value: 25.8, color: "#8b5cf6" },
-  { name: "E-Waste & Cells", value: 14.8, color: "#ec4899" },
-  { name: "General / Organic", value: 7.4, color: "#64748b" },
-];
+const CATEGORY_MIX = [] as Array<{ name: string; value: number; color: string }>;
 
 function WasteManagementPage() {
   const [selectedPlant, setSelectedPlant] = useState("Gigafactory 1 - Chennai");
-  const [reportingYear, setReportingYear] = useState("FY 2024-25");
+  const [reportingYear, setReportingYear] = useState("");
   const [records, setRecords] = usePersistentState<WasteRecord[]>("sustainability-management.waste-management", "Waste Management", "records", []);
   const [showAddModal, setShowAddModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -202,10 +182,9 @@ function WasteManagementPage() {
                 <Trash2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">184.6 t</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-5.2% vs. PY</span>
             </div>
           </div>
 
@@ -217,10 +196,9 @@ function WasteManagementPage() {
                 <Recycle className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">68.3%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+4.1% vs. PY</span>
             </div>
           </div>
 
@@ -232,10 +210,9 @@ function WasteManagementPage() {
                 <Leaf className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">14.8%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+1.2% vs. PY</span>
             </div>
           </div>
 
@@ -247,10 +224,9 @@ function WasteManagementPage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">16.9%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-3.4% vs. PY</span>
             </div>
           </div>
 
@@ -265,7 +241,6 @@ function WasteManagementPage() {
             <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">4.2 kg/unit</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-6.8% vs. PY</span>
             </div>
           </div>
 
@@ -277,10 +252,9 @@ function WasteManagementPage() {
                 <Award className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">₹12.4 L</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-8.1% vs. PY</span>
             </div>
           </div>
         </div>
@@ -295,7 +269,7 @@ function WasteManagementPage() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">Waste Master Details</h3>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
-                WST-2024-001
+                —
               </span>
             </div>
 
@@ -402,25 +376,25 @@ function WasteManagementPage() {
               <div className="grid grid-cols-4 gap-3 pt-1">
                 <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-center">
                   <div className="text-[11px] text-blue-700 font-semibold">Recycled</div>
-                  <div className="text-lg font-bold text-blue-900 mt-0.5">126.1 t</div>
-                  <div className="text-[10px] text-blue-600 mt-0.5 font-medium">68.3% of total</div>
+                  <div className="text-lg font-bold text-blue-900 mt-0.5">—</div>
+                  <div className="text-[10px] text-blue-600 mt-0.5 font-medium">—</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-teal-50/70 border border-teal-100 text-center">
                   <div className="text-[11px] text-teal-700 font-semibold">Recovered</div>
-                  <div className="text-lg font-bold text-teal-900 mt-0.5">27.3 t</div>
-                  <div className="text-[10px] text-teal-600 mt-0.5 font-medium">14.8% of total</div>
+                  <div className="text-lg font-bold text-teal-900 mt-0.5">—</div>
+                  <div className="text-[10px] text-teal-600 mt-0.5 font-medium">—</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-100 text-center">
                   <div className="text-[11px] text-amber-700 font-semibold">Co-processed</div>
-                  <div className="text-lg font-bold text-amber-900 mt-0.5">18.4 t</div>
-                  <div className="text-[10px] text-amber-600 mt-0.5 font-medium">10.0% of total</div>
+                  <div className="text-lg font-bold text-amber-900 mt-0.5">—</div>
+                  <div className="text-[10px] text-amber-600 mt-0.5 font-medium">—</div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-red-50/70 border border-red-100 text-center">
                   <div className="text-[11px] text-red-700 font-semibold">Landfill</div>
-                  <div className="text-lg font-bold text-red-900 mt-0.5">12.8 t</div>
+                  <div className="text-lg font-bold text-red-900 mt-0.5">—</div>
                   <div className="text-[10px] text-red-600 mt-0.5 font-medium">6.9% residual</div>
                 </div>
               </div>
@@ -456,7 +430,7 @@ function WasteManagementPage() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-base font-bold text-slate-900">184.6 t</span>
+                  <span className="text-base font-bold text-slate-900">—</span>
                   <span className="text-[10px] text-slate-400 font-medium">Total Generated</span>
                 </div>
               </div>
@@ -485,30 +459,30 @@ function WasteManagementPage() {
                 <div>
                   <div className="flex justify-between font-semibold mb-1">
                     <span className="text-slate-700">Zero Waste to Landfill (95%)</span>
-                    <span className="text-emerald-600">83.1%</span>
+                    <span className="text-emerald-600">—</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: "83.1%" }} />
+                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: "0%" }} />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between font-semibold mb-1">
                     <span className="text-slate-700">Hazardous Waste Reduction (30%)</span>
-                    <span className="text-blue-600">24.5%</span>
+                    <span className="text-blue-600">—</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                    <div className="h-full bg-blue-600 rounded-full" style={{ width: "81%" }} />
+                    <div className="h-full bg-blue-600 rounded-full" style={{ width: "0%" }} />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between font-semibold mb-1">
                     <span className="text-slate-700">Packaging Circularity (100%)</span>
-                    <span className="text-teal-600">88.0%</span>
+                    <span className="text-teal-600">—</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                    <div className="h-full bg-teal-500 rounded-full" style={{ width: "88%" }} />
+                    <div className="h-full bg-teal-500 rounded-full" style={{ width: "0%" }} />
                   </div>
                 </div>
               </div>
@@ -599,13 +573,7 @@ function WasteManagementPage() {
               </div>
 
               <div className="space-y-2.5 pt-1 text-xs">
-                {[
-                  { source: "Battery Module Assembly", tons: "42.8 t", pct: "32%" },
-                  { source: "SMT & Electronics Line", tons: "34.2 t", pct: "26%" },
-                  { source: "Metal Stamping & Press", tons: "28.6 t", pct: "21%" },
-                  { source: "Packaging & Logistics", tons: "18.4 t", pct: "14%" },
-                  { source: "Facilities & Maintenance", tons: "9.2 t", pct: "7%" },
-                ].map((s) => (
+                {([] as Array<{ source: string; tons: string; pct: string }>).map((s) => (
                   <div key={s.source} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
                     <span className="font-medium text-slate-700">{s.source}</span>
                     <span className="font-bold text-slate-900">{s.tons} ({s.pct})</span>

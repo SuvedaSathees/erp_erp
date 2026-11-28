@@ -241,7 +241,7 @@ function ExpenseClaimsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Claim Number</span>
-              <div className="font-mono font-bold text-slate-900 text-sm truncate">EXP-2024-00482</div>
+              <div className="font-mono font-bold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
@@ -256,7 +256,7 @@ function ExpenseClaimsPage() {
 
             <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-0.5">
               <span className="text-[10px] text-emerald-800 font-semibold uppercase tracking-wider">Claim Date</span>
-              <div className="font-mono font-bold text-emerald-700 text-sm truncate">28 May 2024</div>
+              <div className="font-mono font-bold text-emerald-700 text-sm truncate">—</div>
             </div>
           </div>
 
@@ -532,14 +532,7 @@ function ExpenseClaimsPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { name: "Airtel_Fiber_GST_Invoice_May2024.pdf", cat: "Internet & Mobile", merchant: "Airtel Xstream Fiber", date: "20 May 2024", amount: "₹ 1,499.00", ocr: "100%", status: "Verified" },
-                      { name: "Amazon_Business_Tax_Invoice_981.pdf", cat: "Office Supplies", merchant: "Amazon Business India", date: "21 May 2024", amount: "₹ 3,450.00", ocr: "100%", status: "Verified" },
-                      { name: "Bistro_Hub_Lunch_Bill.pdf", cat: "Client Hospitality", merchant: "The Bistro Hub", date: "22 May 2024", amount: "₹ 2,800.00", ocr: "98%", status: "Verified" },
-                      { name: "JetBrains_Subscription_Tax_Receipt.pdf", cat: "Software & SaaS", merchant: "JetBrains s.r.o.", date: "23 May 2024", amount: "₹ 8,900.00", ocr: "95%", status: "Verified" },
-                      { name: "Pearson_VUE_AWS_Exam_Receipt.pdf", cat: "Certification & Training", merchant: "Pearson VUE", date: "24 May 2024", amount: "₹ 12,500.00", ocr: "100%", status: "Verified" },
-                      { name: "BlueDart_Airway_Bill_Receipt.pdf", cat: "Courier & Logistics", merchant: "BlueDart Express", date: "25 May 2024", amount: "₹ 650.00", ocr: "90%", status: "Partial" },
-                    ].map((rc) => (
+                    {([] as Array<{ name: string; cat: string; merchant: string; date: string; amount: string; ocr: string; status: string }>).map((rc) => (
                       <tr key={rc.name} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-bold text-slate-900 flex items-center gap-2">
                           <FileText className="h-4 w-4 text-blue-600 shrink-0" />
@@ -798,7 +791,7 @@ function ExpenseClaimsPage() {
                   <input
                     type="date"
                     required
-                    defaultValue="2024-05-24"
+                    
                     className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                   />
                 </div>

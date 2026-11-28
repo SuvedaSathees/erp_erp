@@ -28,7 +28,7 @@ export const ReviewApprovalTab: React.FC<ReviewApprovalTabProps> = ({
     record.approvalDecision || "Approved with Conditions"
   );
   const [comments, setComments] = useState(
-    "Approved subject to final pilot build completion and Tier-1 PPAP Level 3 sign-off."
+    ""
   );
 
   const handleSubmit = (e: React.FormEvent) => {

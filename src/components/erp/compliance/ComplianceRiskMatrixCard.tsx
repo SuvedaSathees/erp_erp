@@ -37,7 +37,7 @@ export function ComplianceRiskMatrixCard() {
     level: string;
     label: string;
   } | null>({
-    count: 1,
+    count: 0,
     level: "critical",
     label: "High Likelihood / High Impact (Clause 8.5.1c)",
   });

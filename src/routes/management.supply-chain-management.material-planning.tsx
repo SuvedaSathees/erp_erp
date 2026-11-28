@@ -145,13 +145,7 @@ interface TopRequirementItem {
   status: "Shortage" | "Low Stock" | "Risk" | "Available";
 }
 
-const TOP_REQUIREMENTS: TopRequirementItem[] = [
-  { code: "MAT-1001", name: "Steel Sheet 2mm", grossReq: 10000, netReq: 3800, uom: "Kg", priority: "High", status: "Shortage" },
-  { code: "MAT-1002", name: "Copper Cable 6mm", grossReq: 5000, netReq: 500, uom: "M", priority: "High", status: "Low Stock" },
-  { code: "MAT-1003", name: "Power Module 60KW", grossReq: 1200, netReq: 100, uom: "Nos", priority: "Critical", status: "Risk" },
-  { code: "MAT-1004", name: "Enclosure Box", grossReq: 1000, netReq: 0, uom: "Nos", priority: "Medium", status: "Available" },
-  { code: "MAT-1005", name: "Cooling Fan", grossReq: 1500, netReq: 0, uom: "Nos", priority: "Medium", status: "Available" },
-];
+const TOP_REQUIREMENTS: TopRequirementItem[] = [];
 
 interface NetMaterialRow {
   code: string;
@@ -169,96 +163,11 @@ interface NetMaterialRow {
   uom: string;
 }
 
-const NET_MATERIAL_ROWS: NetMaterialRow[] = [
-  {
-    code: "MAT-1001",
-    name: "Steel Sheet 2mm",
-    grossRequirement: "10,000 Kg",
-    grossQty: 10000,
-    onHand: 4200,
-    openPo: 2000,
-    inTransit: 1000,
-    totalAvailable: 7200,
-    netRequirement: 3800,
-    requiredDate: "15 Apr 2026",
-    leadTimeDays: 12,
-    suggestedSource: "Purchase",
-    uom: "Kg",
-  },
-  {
-    code: "MAT-1002",
-    name: "Copper Cable 6mm",
-    grossRequirement: "5,000 M",
-    grossQty: 5000,
-    onHand: 3500,
-    openPo: 1000,
-    inTransit: 0,
-    totalAvailable: 4500,
-    netRequirement: 500,
-    requiredDate: "12 Apr 2026",
-    leadTimeDays: 7,
-    suggestedSource: "Purchase",
-    uom: "M",
-  },
-  {
-    code: "MAT-1003",
-    name: "Power Module 60KW",
-    grossRequirement: "1,200 Nos",
-    grossQty: 1200,
-    onHand: 800,
-    openPo: 300,
-    inTransit: 0,
-    totalAvailable: 1100,
-    netRequirement: 100,
-    requiredDate: "20 Apr 2026",
-    leadTimeDays: 30,
-    suggestedSource: "Purchase",
-    uom: "Nos",
-  },
-  {
-    code: "MAT-1004",
-    name: "Enclosure Box",
-    grossRequirement: "1,000 Nos",
-    grossQty: 1000,
-    onHand: 1100,
-    openPo: 0,
-    inTransit: 0,
-    totalAvailable: 1100,
-    netRequirement: 0,
-    requiredDate: "10 Apr 2026",
-    leadTimeDays: 5,
-    suggestedSource: "Inventory",
-    uom: "Nos",
-  },
-  {
-    code: "MAT-1005",
-    name: "Cooling Fan",
-    grossRequirement: "1,500 Nos",
-    grossQty: 1500,
-    onHand: 950,
-    openPo: 200,
-    inTransit: 100,
-    totalAvailable: 1250,
-    netRequirement: 250,
-    requiredDate: "18 Apr 2026",
-    leadTimeDays: 6,
-    suggestedSource: "Transfer",
-    uom: "Nos",
-  },
-];
+const NET_MATERIAL_ROWS: NetMaterialRow[] = [];
 
-const READINESS_DONUT_DATA = [
-  { name: "Available", value: 72, count: 171, color: "#10b981" },
-  { name: "Low Stock", value: 18, count: 43, color: "#f59e0b" },
-  { name: "Critical Shortage", value: 10, count: 24, color: "#ef4444" },
-];
+const READINESS_DONUT_DATA = [] as Array<{ name: string; value: number; count: number; color: string }>;
 
-const SOURCE_BAR_DATA = [
-  { source: "Purchase", quantity: 18250, color: "#2563eb" },
-  { source: "Transfer", quantity: 6500, color: "#10b981" },
-  { source: "Production", quantity: 4800, color: "#9333ea" },
-  { source: "Subcontract", quantity: 700, color: "#ea580c" },
-];
+const SOURCE_BAR_DATA = [] as Array<{ source: string; quantity: number; color: string }>;
 
 /* ===========================================================================
    Component Definition
@@ -266,8 +175,8 @@ const SOURCE_BAR_DATA = [
 
 function MaterialPlanningPage() {
   // Header State
-  const [planNumber, setPlanNumber] = useState("MP-2026-000184");
-  const [planName, setPlanName] = useState("Monthly Material Plan - Apr 2026");
+  const [planNumber, setPlanNumber] = useState("");
+  const [planName, setPlanName] = useState("");
   const [planningType, setPlanningType] = useState("Material Requirements Planning (MRP)");
   const [planningPeriod, setPlanningPeriod] = useState("01 Apr 2026 - 30 Apr 2026");
   const [demandRef, setDemandRef] = useState("DP-2026-000156");
@@ -574,7 +483,7 @@ function MaterialPlanningPage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Total Requirement</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">1,28,700</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Units</span>
                   </div>
                 </div>
@@ -586,7 +495,7 @@ function MaterialPlanningPage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Net Requirement</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">30,250</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Units</span>
                   </div>
                 </div>
@@ -598,7 +507,7 @@ function MaterialPlanningPage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Material Readiness</span>
-                    <div className="text-base font-bold font-mono text-emerald-600 mt-0.5">91.4%</div>
+                    <div className="text-base font-bold font-mono text-emerald-600 mt-0.5">—</div>
                     <span className="text-[10px] text-emerald-700 font-medium">Target: 90%+</span>
                   </div>
                 </div>
@@ -610,7 +519,7 @@ function MaterialPlanningPage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Materials</span>
-                    <div className="text-base font-bold font-mono text-foreground mt-0.5">238</div>
+                    <div className="text-base font-bold font-mono text-foreground mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Items</span>
                   </div>
                 </div>
@@ -634,7 +543,7 @@ function MaterialPlanningPage() {
                   </div>
                   <div>
                     <span className="text-[10px] text-muted-foreground block font-medium">Est. Plan Cost</span>
-                    <div className="text-base font-bold font-mono text-sky-600 mt-0.5">₹ 4.58 Cr</div>
+                    <div className="text-base font-bold font-mono text-sky-600 mt-0.5">—</div>
                     <span className="text-[10px] text-muted-foreground">Budget Allocated</span>
                   </div>
                 </div>
@@ -656,7 +565,7 @@ function MaterialPlanningPage() {
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block font-medium">Total Materials</span>
-                  <div className="text-lg font-bold font-mono text-foreground mt-0.5">238</div>
+                  <div className="text-lg font-bold font-mono text-foreground mt-0.5">—</div>
                   <span className="text-[10px] text-muted-foreground">Items</span>
                 </div>
               </div>
@@ -668,7 +577,7 @@ function MaterialPlanningPage() {
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block font-medium">Gross Requirement</span>
-                  <div className="text-lg font-bold font-mono text-foreground mt-0.5">1,28,700</div>
+                  <div className="text-lg font-bold font-mono text-foreground mt-0.5">—</div>
                   <span className="text-[10px] text-muted-foreground">Units</span>
                 </div>
               </div>
@@ -680,7 +589,7 @@ function MaterialPlanningPage() {
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block font-medium">Available Inventory</span>
-                  <div className="text-lg font-bold font-mono text-foreground mt-0.5">98,450</div>
+                  <div className="text-lg font-bold font-mono text-foreground mt-0.5">—</div>
                   <span className="text-[10px] text-muted-foreground">Units</span>
                 </div>
               </div>
@@ -692,7 +601,7 @@ function MaterialPlanningPage() {
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block font-medium">Open POs / Receipts</span>
-                  <div className="text-lg font-bold font-mono text-foreground mt-0.5">42,600</div>
+                  <div className="text-lg font-bold font-mono text-foreground mt-0.5">—</div>
                   <span className="text-[10px] text-muted-foreground">Units</span>
                 </div>
               </div>
@@ -704,7 +613,7 @@ function MaterialPlanningPage() {
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block font-medium">Net Requirement</span>
-                  <div className="text-lg font-bold font-mono text-rose-600 mt-0.5">30,250</div>
+                  <div className="text-lg font-bold font-mono text-rose-600 mt-0.5">—</div>
                   <span className="text-[10px] text-rose-700">Units</span>
                 </div>
               </div>
@@ -716,7 +625,7 @@ function MaterialPlanningPage() {
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block font-medium">On-Time Delivery Risk</span>
-                  <div className="text-lg font-bold font-mono text-orange-600 mt-0.5">5</div>
+                  <div className="text-lg font-bold font-mono text-orange-600 mt-0.5">—</div>
                   <span className="text-[10px] text-orange-700">Materials</span>
                 </div>
               </div>
@@ -826,7 +735,7 @@ function MaterialPlanningPage() {
                         </PieChart>
                       </ResponsiveContainer>
                       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                        <span className="text-lg font-bold font-mono text-emerald-600 leading-none">91.4%</span>
+                        <span className="text-lg font-bold font-mono text-emerald-600 leading-none">—</span>
                         <span className="text-[9px] font-medium text-muted-foreground mt-0.5">Ready</span>
                       </div>
                     </div>
@@ -837,21 +746,21 @@ function MaterialPlanningPage() {
                           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                           <span className="text-foreground font-medium text-[11px]">Available</span>
                         </div>
-                        <span className="font-mono font-bold text-foreground text-[11px]">72% (171)</span>
+                        <span className="font-mono font-bold text-foreground text-[11px]">—</span>
                       </div>
                       <div className="flex items-center justify-between p-2 rounded-lg bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40">
                         <div className="flex items-center gap-2">
                           <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
                           <span className="text-foreground font-medium text-[11px]">Low Stock</span>
                         </div>
-                        <span className="font-mono font-bold text-foreground text-[11px]">18% (43)</span>
+                        <span className="font-mono font-bold text-foreground text-[11px]">—</span>
                       </div>
                       <div className="flex items-center justify-between p-2 rounded-lg bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/40">
                         <div className="flex items-center gap-2">
                           <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                           <span className="text-foreground font-medium text-[11px]">Critical Shortage</span>
                         </div>
-                        <span className="font-mono font-bold text-rose-600 text-[11px]">10% (24)</span>
+                        <span className="font-mono font-bold text-rose-600 text-[11px]">—</span>
                       </div>
                     </div>
                   </div>
@@ -1081,7 +990,7 @@ function MaterialPlanningPage() {
           <div className="space-y-3 text-xs py-2">
             <div>
               <Label className="text-xs">Demand Source Plan</Label>
-              <Input defaultValue="DP-2026-000156 (Approved Demand Plan)" disabled className="mt-1 text-xs" />
+              <Input disabled className="mt-1 text-xs" />
             </div>
             <div>
               <Label className="text-xs">BOM Explosion Depth</Label>
@@ -1122,10 +1031,10 @@ function MaterialPlanningPage() {
           </DialogHeader>
           <div className="space-y-3 text-xs py-2">
             <div className="p-3 rounded-lg border bg-muted/20 space-y-1">
-              <div className="flex justify-between"><span>Physical On-Hand:</span><strong className="font-mono">98,450 Units</strong></div>
-              <div className="flex justify-between"><span>Open Purchase Orders:</span><strong className="font-mono">42,600 Units</strong></div>
+              <div className="flex justify-between"><span>Physical On-Hand:</span><strong className="font-mono">—</strong></div>
+              <div className="flex justify-between"><span>Open Purchase Orders:</span><strong className="font-mono">—</strong></div>
               <div className="flex justify-between"><span>Committed / Reserved:</span><strong className="font-mono text-rose-600">- 16,750 Units</strong></div>
-              <div className="flex justify-between border-t pt-1 font-bold"><span>Net Available:</span><strong className="font-mono text-emerald-600">1,24,300 Units</strong></div>
+              <div className="flex justify-between border-t pt-1 font-bold"><span>Net Available:</span><strong className="font-mono text-emerald-600">—</strong></div>
             </div>
           </div>
           <DialogFooter>
@@ -1145,11 +1054,11 @@ function MaterialPlanningPage() {
           </DialogHeader>
           <div className="space-y-3 text-xs py-2">
             <div className="p-2.5 rounded border bg-blue-50/40 text-blue-800 dark:text-blue-300">
-              7 Shortage materials selected for procurement requisition totaling <strong>₹ 34,80,000</strong>.
+              7 Shortage materials selected for procurement requisition totaling <strong>—</strong>.
             </div>
             <div>
               <Label className="text-xs">Required By Date</Label>
-              <Input type="date" defaultValue="2026-04-15" className="mt-1 text-xs font-mono" />
+              <Input type="date" className="mt-1 text-xs font-mono" />
             </div>
             <div>
               <Label className="text-xs">Requisition Type</Label>
@@ -1228,7 +1137,7 @@ function MaterialPlanningPage() {
           <div className="space-y-3 text-xs py-2">
             <div>
               <Label className="text-xs">Original Material</Label>
-              <Input defaultValue="MAT-1003: Power Module 60KW" disabled className="mt-1 text-xs" />
+              <Input disabled className="mt-1 text-xs" />
             </div>
             <div>
               <Label className="text-xs">Approved Substitute</Label>
@@ -1240,11 +1149,11 @@ function MaterialPlanningPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs">Substitution Ratio</Label>
-                <Input defaultValue="1.0 : 1.0" disabled className="mt-1 font-mono text-xs" />
+                <Input disabled className="mt-1 font-mono text-xs" />
               </div>
               <div>
                 <Label className="text-xs">Cost Variance</Label>
-                <Input defaultValue="+ ₹ 450 / unit" disabled className="mt-1 font-mono text-xs text-amber-600" />
+                <Input disabled className="mt-1 font-mono text-xs text-amber-600" />
               </div>
             </div>
           </div>

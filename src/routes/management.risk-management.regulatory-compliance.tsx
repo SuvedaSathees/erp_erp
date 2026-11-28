@@ -195,52 +195,39 @@ function RegulatoryCompliancePage() {
     name: "",
     type: "Filing Acknowledgement",
     date: new Date().toISOString().split("T")[0],
-    expiryDate: "-",
-    issuer: "Regulatory Authority",
+    expiryDate: "",
+    issuer: "",
     status: "Verified" as ComplianceEvidenceItem["status"],
-    storageLocation: "ERP Document Vault / Regulatory",
+    storageLocation: "",
   });
 
   const [newFiling, setNewFiling] = useState({
     period: "Mar 2026",
     type: "GSTR-3B Filing",
-    ackNo: "AA270326098199X",
-    remarks: "Timely monthly filing with reconciled input tax credit",
+    ackNo: "",
+    remarks: "",
   });
 
   const [actionsList, setActionsList] = usePersistentState<{ id: string; description: string; owner: string; dueDate: string; status: string; priority: string }[]>("risk-management.regulatory-compliance", "Regulatory Compliance", "actionsList", []);
 
-  const [inspectionsList, setInspectionsList] = useState([
-    { id: "INS-2026-01", agency: "Central GST Commissionerate", date: "2026-01-15", auditor: "Superintendent Range-IV", scope: "Input Tax Credit Audit", result: "Conform", findings: 0 },
-    { id: "INS-2026-02", agency: "State Labour Inspectorate", date: "2026-02-10", auditor: "Labour Welfare Officer", scope: "Factories Act Statutory Registers", result: "Minor OFI", findings: 1 },
-    { id: "INS-2026-03", agency: "Pollution Control Board", date: "2026-03-05", auditor: "Regional Environmental Officer", scope: "Hazardous Waste Manifest & CTE/CTO", result: "Conform", findings: 0 },
-  ]);
+  const [inspectionsList, setInspectionsList] = useState([] as Array<{ id: string; agency: string; date: string; auditor: string; scope: string; result: string; findings: number }>);
 
-  const [filingsList, setFilingsList] = useState([
-    { id: "FIL-01", period: "Feb 2026", type: "GSTR-3B Monthly Return", date: "20-Mar-2026", ackNo: "AA270326098199X", status: "Filed On-Time", owner: "K. Ramanathan" },
-    { id: "FIL-02", period: "Feb 2026", type: "GSTR-1 Outward Supplies", date: "11-Mar-2026", ackNo: "AA270326077312Z", status: "Filed On-Time", owner: "K. Ramanathan" },
-    { id: "FIL-03", period: "Jan 2026", type: "GSTR-3B Monthly Return", date: "20-Feb-2026", ackNo: "AA270226084120Y", status: "Filed On-Time", owner: "K. Ramanathan" },
-    { id: "FIL-04", period: "Q3 2025-26", type: "Advance Tax Q3 Payment", date: "15-Dec-2025", ackNo: "IT-CHALLAN-99210", status: "Paid", owner: "S. Priya" },
-  ]);
+  const [filingsList, setFilingsList] = useState([] as Array<{ id: string; period: string; type: string; date: string; ackNo: string; status: string; owner: string }>);
 
-  const [attachmentsList, setAttachmentsList] = useState([
-    { id: "ATT-01", name: "GST_Registration_Certificate_REG06.pdf", type: "Certificate", size: "2.4 MB", uploadDate: "2026-01-10", uploadedBy: "K. Ramanathan", status: "Verified" },
-    { id: "ATT-02", name: "GSTR3B_Acknowledged_Challan_Feb2026.pdf", type: "Challan / Filing Ack", size: "1.1 MB", uploadDate: "2026-03-20", uploadedBy: "K. Ramanathan", status: "Verified" },
-    { id: "ATT-03", name: "Tax_Audit_Report_Form_3CA_3CD.pdf", type: "Audit Report", size: "5.8 MB", uploadDate: "2025-09-28", uploadedBy: "Statutory Auditor", status: "Signed" },
-  ]);
+  const [attachmentsList, setAttachmentsList] = useState([] as Array<{ id: string; name: string; type: string; size: string; uploadDate: string; uploadedBy: string; status: string }>);
 
   const [newActionForm, setNewActionForm] = useState({
     description: "",
     owner: activeRecord.complianceOwner,
-    dueDate: "2026-04-30",
+    dueDate: "",
     priority: "High",
   });
 
   const [newInspectionForm, setNewInspectionForm] = useState({
-    agency: "State Pollution Control Board",
-    date: "2026-04-15",
-    auditor: "Regional Inspector",
-    scope: "Environmental & Consent to Operate Verification",
+    agency: "",
+    date: "",
+    auditor: "",
+    scope: "",
   });
 
   const [newAttachmentForm, setNewAttachmentForm] = useState({
@@ -623,11 +610,11 @@ function RegulatoryCompliancePage() {
                 <FileText className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 20%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">24</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Compliance Obligations
               </div>
@@ -641,11 +628,11 @@ function RegulatoryCompliancePage() {
                 <AlertTriangle className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-red-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 200%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">3</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Overdue Items
               </div>
@@ -659,11 +646,11 @@ function RegulatoryCompliancePage() {
                 <Clock className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-amber-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 67%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">5</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Due in 30 Days
               </div>
@@ -677,11 +664,11 @@ function RegulatoryCompliancePage() {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 12%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">18</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Compliant
               </div>
@@ -695,11 +682,11 @@ function RegulatoryCompliancePage() {
                 <FileCheck className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
-                <TrendingDown className="h-3 w-3" /> 33%
+                <TrendingDown className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">4</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Open Actions
               </div>
@@ -713,11 +700,11 @@ function RegulatoryCompliancePage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
-                <TrendingUp className="h-3 w-3" /> 8%
+                <TrendingUp className="h-3 w-3" /> —
               </span>
             </div>
             <div className="mt-2.5">
-              <div className="text-xl font-extrabold text-foreground tabular">92%</div>
+              <div className="text-xl font-extrabold text-foreground tabular">—</div>
               <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                 Compliance Readiness
               </div>
@@ -855,7 +842,7 @@ function RegulatoryCompliancePage() {
                   </div>
                   <div className="relative flex items-center justify-between px-2 pt-2 pb-4">
                     <div className="absolute left-6 right-6 top-4.5 h-0.5 bg-muted -translate-y-1/2 z-0" />
-                    <div className="absolute left-6 top-4.5 h-0.5 bg-emerald-500 -translate-y-1/2 z-0 transition-all" style={{ width: "60%" }} />
+                    <div className="absolute left-6 top-4.5 h-0.5 bg-emerald-500 -translate-y-1/2 z-0 transition-all" style={{ width: "0%" }} />
                     {["Identify", "Assess", "Implement", "Monitor", "File", "Close"].map((step, idx) => {
                       const isDone = idx < 3;
                       const isCurrent = idx === 3;

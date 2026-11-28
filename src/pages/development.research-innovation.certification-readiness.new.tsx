@@ -299,7 +299,7 @@ export function CertificationReadinessNewPage({
   const [newReviewerRole, setNewReviewerRole] = useState("");
   const [uploadFileName, setUploadFileName] = useState("");
   const [uploadFileType, setUploadFileType] = useState("PDF Dossier");
-  const [uploadFileSize, setUploadFileSize] = useState("4.2 MB");
+  const [uploadFileSize, setUploadFileSize] = useState("");
   const [selectedDocPreview, setSelectedDocPreview] = useState<{
     name: string;
     file?: string;
@@ -903,7 +903,7 @@ export function CertificationReadinessNewPage({
                         <CardTitle className="text-sm font-bold">Applicable Standards & Regulations</CardTitle>
                       </div>
                       <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 text-xs font-bold">
-                        Score: 86/100
+                        Score: —
                       </Badge>
                     </div>
                   </CardHeader>
@@ -969,7 +969,7 @@ export function CertificationReadinessNewPage({
                     Standards & Regulations Score
                   </span>
                   <div className="flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-md font-bold text-sm">
-                    <span>86</span>
+                    <span>—</span>
                     <span className="text-xs font-normal opacity-80">/100</span>
                   </div>
                 </div>
@@ -987,7 +987,7 @@ export function CertificationReadinessNewPage({
                         <CardTitle className="text-sm font-bold">Documentation Readiness</CardTitle>
                       </div>
                       <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 text-xs font-bold">
-                        Score: 88/100
+                        Score: —
                       </Badge>
                     </div>
                   </CardHeader>
@@ -1047,7 +1047,7 @@ export function CertificationReadinessNewPage({
                     Documentation Readiness Score
                   </span>
                   <div className="flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-md font-bold text-sm">
-                    <span>88</span>
+                    <span>—</span>
                     <span className="text-xs font-normal opacity-80">/100</span>
                   </div>
                 </div>
@@ -1065,7 +1065,7 @@ export function CertificationReadinessNewPage({
                         <CardTitle className="text-sm font-bold">Testing & Validation Readiness</CardTitle>
                       </div>
                       <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 text-xs font-bold">
-                        Score: 90/100
+                        Score: —
                       </Badge>
                     </div>
                   </CardHeader>
@@ -1099,7 +1099,7 @@ export function CertificationReadinessNewPage({
                     Testing & Validation Score
                   </span>
                   <div className="flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-md font-bold text-sm">
-                    <span>90</span>
+                    <span>—</span>
                     <span className="text-xs font-normal opacity-80">/100</span>
                   </div>
                 </div>
@@ -1117,7 +1117,7 @@ export function CertificationReadinessNewPage({
                         <CardTitle className="text-sm font-bold">Certification Laboratory Management</CardTitle>
                       </div>
                       <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 text-xs font-bold">
-                        Score: 85/100
+                        Score: —
                       </Badge>
                     </div>
                   </CardHeader>
@@ -1136,7 +1136,7 @@ export function CertificationReadinessNewPage({
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <span className="text-slate-500 dark:text-slate-400 text-[11px] font-medium block mb-1">Submission Date:</span>
-                        <span className="font-bold text-blue-600 dark:text-blue-400 text-xs font-mono">25 Jun 2024</span>
+                        <span className="font-bold text-blue-600 dark:text-blue-400 text-xs font-mono">—</span>
                       </div>
                       <div>
                         <span className="text-slate-500 dark:text-slate-400 text-[11px] font-medium block mb-1">Status:</span>
@@ -1171,7 +1171,7 @@ export function CertificationReadinessNewPage({
                     Laboratory Readiness Score
                   </span>
                   <div className="flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 px-3 py-1 rounded-md font-bold text-sm">
-                    <span>85</span>
+                    <span>—</span>
                     <span className="text-xs font-normal opacity-80">/100</span>
                   </div>
                 </div>
@@ -1189,7 +1189,7 @@ export function CertificationReadinessNewPage({
                         <CardTitle className="text-sm font-bold">Compliance Assessment & CAPA</CardTitle>
                       </div>
                       <Badge className="bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 text-xs font-bold">
-                        Score: 84/100
+                        Score: —
                       </Badge>
                     </div>
                   </CardHeader>
@@ -1241,7 +1241,7 @@ export function CertificationReadinessNewPage({
                     Compliance Assessment Score
                   </span>
                   <div className="flex items-center gap-1 bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-md font-bold text-sm">
-                    <span>84</span>
+                    <span>—</span>
                     <span className="text-xs font-normal opacity-80">/100</span>
                   </div>
                 </div>
@@ -1315,7 +1315,7 @@ export function CertificationReadinessNewPage({
                     </div>
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Compliance Predictor</span>
                     <div className="mt-2 flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 px-3 py-1.5 rounded-lg font-bold text-lg">
-                      <span>89</span>
+                      <span>—</span>
                       <span className="text-xs font-normal opacity-80">/100</span>
                     </div>
                   </div>
@@ -1371,43 +1371,7 @@ export function CertificationReadinessNewPage({
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-slate-900">
-                      {[
-                        {
-                          code: "IEC 61851-1",
-                          title: "Electric Vehicle Conductive Charging System - General Requirements",
-                          authority: "BIS & IEC (Global)",
-                          readiness: "100%",
-                          status: "Fully Verified",
-                        },
-                        {
-                          code: "IEC 62196-2",
-                          title: "Plugs, Socket-Outlets, Vehicle Connectors and Inlets",
-                          authority: "CE & EU RED Directive",
-                          readiness: "100%",
-                          status: "Fully Verified",
-                        },
-                        {
-                          code: "FCC Part 15B",
-                          title: "Unintentional Radiators - Class B Emissions and Immunity",
-                          authority: "FCC (USA)",
-                          readiness: "96%",
-                          status: "Pre-Scan Pass",
-                        },
-                        {
-                          code: "IS 17017-1",
-                          title: "Electric Vehicle Supply Equipment (EVSE) Requirements for India",
-                          authority: "BIS (India)",
-                          readiness: "100%",
-                          status: "Fully Verified",
-                        },
-                        {
-                          code: "ISO 26262 ASIL-B",
-                          title: "Road Vehicles - Functional Safety Architecture",
-                          authority: "Global Automotive",
-                          readiness: "94%",
-                          status: "Sign-Off In Progress",
-                        },
-                      ].map((row) => (
+                      {([] as Array<{ code: string; title: string; authority: string; readiness: string; status: string }>).map((row) => (
                         <tr
                           key={row.code}
                           className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors group"
@@ -1500,7 +1464,7 @@ export function CertificationReadinessNewPage({
                     </div>
                     <div className="p-3 rounded-lg border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs">
                       <span className="text-[11px] text-muted-foreground block font-medium">Target Compliance Date</span>
-                      <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5 block">30 Sep 2024</span>
+                      <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5 block">—</span>
                     </div>
                     <div className="p-3 rounded-lg border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs">
                       <span className="text-[11px] text-muted-foreground block font-medium">Accreditation Body</span>
@@ -1508,7 +1472,7 @@ export function CertificationReadinessNewPage({
                     </div>
                     <div className="p-3 rounded-lg border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs">
                       <span className="text-[11px] text-muted-foreground block font-medium">Submission Probability</span>
-                      <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5 block">92.0%</span>
+                      <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5 block">—</span>
                     </div>
                   </div>
                 </div>
@@ -1729,7 +1693,7 @@ export function CertificationReadinessNewPage({
                     </div>
                     <div>
                       <span className="text-muted-foreground block font-medium text-[10px]">Created Date</span>
-                      <span className="font-medium text-slate-700 dark:text-slate-300">18 Jun 2024 10:15 AM</span>
+                      <span className="font-medium text-slate-700 dark:text-slate-300">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block font-medium text-[10px]">Last Modified By</span>
@@ -1737,7 +1701,7 @@ export function CertificationReadinessNewPage({
                     </div>
                     <div>
                       <span className="text-muted-foreground block font-medium text-[10px]">Last Modified Date</span>
-                      <span className="font-medium text-slate-700 dark:text-slate-300">20 Jun 2024 02:45 PM</span>
+                      <span className="font-medium text-slate-700 dark:text-slate-300">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block font-medium text-[10px]">Workflow Stage</span>

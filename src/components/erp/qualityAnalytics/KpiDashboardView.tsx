@@ -20,11 +20,8 @@ export function KpiDashboardView({ copq }: KpiDashboardViewProps) {
                 Rolled Throughput Yield (RTY)
               </span>
               <div className="text-xl font-bold font-mono text-foreground mt-0.5">
-                89.6%
+                —
               </div>
-              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center mt-0.5">
-                <ArrowUpRight className="w-3 h-3 shrink-0" /> +1.4% vs last Qtr
-              </span>
             </div>
             <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950/50 flex items-center justify-center text-blue-600 shrink-0">
               <Zap className="w-4 h-4" />
@@ -39,7 +36,7 @@ export function KpiDashboardView({ copq }: KpiDashboardViewProps) {
                 Defects per Million (DPMO)
               </span>
               <div className="text-xl font-bold font-mono text-foreground mt-0.5">
-                2,800
+                —
               </div>
               <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center mt-0.5">
                 Target: &lt; 3,000 DPMO
@@ -58,7 +55,7 @@ export function KpiDashboardView({ copq }: KpiDashboardViewProps) {
                 Cost of Poor Quality (COPQ)
               </span>
               <div className="text-xl font-bold font-mono text-rose-600 dark:text-rose-400 mt-0.5">
-                ₹15.10 L
+                —
               </div>
               <span className="text-[10px] text-muted-foreground mt-0.5 block font-medium truncate">
                 1.4% of Total Revenue
@@ -77,7 +74,7 @@ export function KpiDashboardView({ copq }: KpiDashboardViewProps) {
                 Calibration Compliance
               </span>
               <div className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
-                96.2%
+                —
               </div>
               <span className="text-[10px] text-muted-foreground mt-0.5 block font-medium truncate">
                 151 / 184 Valid Tools

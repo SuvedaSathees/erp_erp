@@ -41,7 +41,7 @@ function EnergyMonitoringPage() {
   });
 
   const [selectedPlant, setSelectedPlant] = useState("Gigafactory 1 - Chennai");
-  const [reportingMonth, setReportingMonth] = useState("Sep 2026");
+  const [reportingMonth, setReportingMonth] = useState("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [data, setData] = useState(mockEnergyMonitoring);
   useEffect(() => { if (dbRecord?.data) setData(dbRecord.data); }, [dbRecord]);
@@ -110,10 +110,9 @@ function EnergyMonitoringPage() {
                 <Zap className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">1.82 <span className="text-xs font-normal text-slate-500">GWh</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">GWh</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-12% vs prev period</span>
             </div>
           </div>
 
@@ -125,10 +124,9 @@ function EnergyMonitoringPage() {
                 <Leaf className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">42%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+8% vs prev period</span>
             </div>
           </div>
 
@@ -140,10 +138,9 @@ function EnergyMonitoringPage() {
                 <DollarSign className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">₹ 18.6 <span className="text-xs font-normal text-slate-500">L</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">L</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-6% vs prev period</span>
             </div>
           </div>
 
@@ -155,10 +152,9 @@ function EnergyMonitoringPage() {
                 <Activity className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">14.2 <span className="text-xs font-normal text-slate-500">kWh/u</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">kWh/u</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-14% vs prev period</span>
             </div>
           </div>
 
@@ -170,10 +166,9 @@ function EnergyMonitoringPage() {
                 <Gauge className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">186 <span className="text-xs font-normal text-slate-500">kW</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">kW</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-4% vs prev period</span>
             </div>
           </div>
 
@@ -185,10 +180,9 @@ function EnergyMonitoringPage() {
                 <Cloud className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">412 <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">tCO₂e</span></div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingDown className="h-3.5 w-3.5" />
-              <span>-18% vs prev period</span>
             </div>
           </div>
         </div>
@@ -202,7 +196,7 @@ function EnergyMonitoringPage() {
           <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-2.5 text-xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h3 className="text-sm font-bold text-slate-900">Energy Monitoring Details</h3>
-              <span className="text-amber-700 font-mono font-semibold">ENM-2026-001</span>
+              <span className="text-amber-700 font-mono font-semibold">—</span>
             </div>
 
             <div className="space-y-1.5">
@@ -252,17 +246,7 @@ function EnergyMonitoringPage() {
             </div>
 
             <div className="h-44 flex items-end justify-between gap-2 pt-4 px-2">
-              {[
-                { m: "Jan", grid: 120, ren: 40 },
-                { m: "Feb", grid: 125, ren: 45 },
-                { m: "Mar", grid: 130, ren: 50 },
-                { m: "Apr", grid: 135, ren: 55 },
-                { m: "May", grid: 140, ren: 65 },
-                { m: "Jun", grid: 150, ren: 70 },
-                { m: "Jul", grid: 145, ren: 72 },
-                { m: "Aug", grid: 142, ren: 75 },
-                { m: "Sep", grid: 138, ren: 78 },
-              ].map((p) => (
+              {([] as Array<{ m: string; grid: number; ren: number }>).map((p) => (
                 <div key={p.m} className="flex-1 flex flex-col items-center gap-1">
                   <div className="w-full flex flex-col justify-end h-32 gap-0.5">
                     <div style={{ height: `${(p.ren / 220) * 100}%` }} className="w-full bg-emerald-500 rounded-t" title={`Renewable: ${p.ren} MWh`} />
@@ -284,7 +268,7 @@ function EnergyMonitoringPage() {
             <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">Consumption by Source</h3>
             <div className="py-2 flex flex-col items-center justify-center">
               <div className="h-24 w-24 rounded-full border-6 border-blue-500 border-t-amber-400 border-r-emerald-500 border-b-slate-200 flex flex-col items-center justify-center">
-                <span className="text-sm font-bold text-slate-900">1.82</span>
+                <span className="text-sm font-bold text-slate-900">—</span>
                 <span className="text-[9px] text-slate-500">GWh</span>
               </div>
             </div>
@@ -292,19 +276,19 @@ function EnergyMonitoringPage() {
             <div className="space-y-1 text-xs">
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-blue-500" /> Grid Electricity</span>
-                <strong className="text-slate-900">58%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400" /> Solar</span>
-                <strong className="text-slate-900">28%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500" /> Natural Gas</span>
-                <strong className="text-slate-900">8%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-red-400" /> Diesel</span>
-                <strong className="text-slate-900">4%</strong>
+                <strong className="text-slate-900">—</strong>
               </div>
             </div>
           </div>
@@ -352,19 +336,19 @@ function EnergyMonitoringPage() {
             {/* 4 Real-Time Metrics */}
             <div className="grid grid-cols-4 gap-2 text-center">
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-lg font-bold text-teal-700">122.4 <span className="text-[10px]">kW</span></div>
+                <div className="text-lg font-bold text-teal-700">— <span className="text-[10px]">kW</span></div>
                 <div className="text-[10px] text-slate-500">Active Power</div>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-lg font-bold text-emerald-700">0.92</div>
+                <div className="text-lg font-bold text-emerald-700">—</div>
                 <div className="text-[10px] text-slate-500">Power Factor</div>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-lg font-bold text-purple-700">415 <span className="text-[10px]">V</span></div>
+                <div className="text-lg font-bold text-purple-700">— <span className="text-[10px]">V</span></div>
                 <div className="text-[10px] text-slate-500">Voltage</div>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-lg font-bold text-amber-700">176 <span className="text-[10px]">A</span></div>
+                <div className="text-lg font-bold text-amber-700">— <span className="text-[10px]">A</span></div>
                 <div className="text-[10px] text-slate-500">Current</div>
               </div>
             </div>
@@ -381,26 +365,10 @@ function EnergyMonitoringPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
-                <tr className="hover:bg-slate-50 cursor-pointer" onClick={() => setSelectedMeter("EM-PE-001")}>
-                  <td className="py-2 font-mono font-semibold text-amber-700">EM-PE-001</td>
-                  <td className="py-2">WPT Test Bench</td>
-                  <td className="py-2 font-medium">122.4 kW</td>
-                  <td className="py-2">842.5</td>
-                  <td className="py-2 text-emerald-700 font-semibold">Online</td>
-                </tr>
-                <tr className="hover:bg-slate-50 cursor-pointer" onClick={() => setSelectedMeter("EM-B1-001")}>
-                  <td className="py-2 font-mono text-slate-700">EM-B1-001</td>
-                  <td className="py-2">Engineering Block</td>
-                  <td className="py-2 font-medium">85.6 kW</td>
-                  <td className="py-2">612.3</td>
-                  <td className="py-2 text-emerald-700 font-semibold">Online</td>
-                </tr>
-                <tr className="hover:bg-slate-50 cursor-pointer" onClick={() => setSelectedMeter("EM-SOLAR-01")}>
-                  <td className="py-2 font-mono text-slate-700">EM-SOLAR-01</td>
-                  <td className="py-2">Solar Plant</td>
-                  <td className="py-2 font-medium">320.5 kW</td>
-                  <td className="py-2">2,186.7</td>
-                  <td className="py-2 text-emerald-700 font-semibold">Online</td>
+                <tr>
+                  <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                    Nothing recorded yet
+                  </td>
                 </tr>
               </tbody>
             </table>

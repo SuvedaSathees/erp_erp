@@ -56,19 +56,19 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function AutonomousBodiesPage() {
-  const [orgName, setOrgName] = useState("Automotive Research Association of India (ARAI)");
-  const [orgCode, setOrgCode] = useState("ARAI");
-  const [legalStatus, setLegalStatus] = useState("Registered Scientific & Industrial Research Society");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Heavy Industries");
-  const [parentDept, setParentDept] = useState("Department of Heavy Industry");
-  const [functionalDomain, setFunctionalDomain] = useState("Research & Development / Testing");
+  const [orgName, setOrgName] = useState("");
+  const [orgCode, setOrgCode] = useState("");
+  const [legalStatus, setLegalStatus] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
+  const [functionalDomain, setFunctionalDomain] = useState("");
   const [website, setWebsite] = useState("https://www.araiindia.com");
   const [sourceUrl, setSourceUrl] = useState("https://heavyindustries.gov.in/autonomous-bodies");
-  const [headquarters, setHeadquarters] = useState("Kothrud, Pune, Maharashtra");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [headquarters, setHeadquarters] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "Automotive R&D, vehicle homologation, EV battery & EVSE testing, standard formulation, and CMVR certification.",
+    "",
   );
 
   const handleCopyDraft = () => {

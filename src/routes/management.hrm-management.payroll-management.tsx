@@ -135,33 +135,13 @@ export interface PayrollPeriodRecord {
   status: "In Review" | "Approved" | "Paid" | "Draft";
 }
 
-const RECENT_PERIODS: PayrollPeriodRecord[] = [
-  { month: "Apr 2024", payDate: "31 May 2024", employees: 125, netPayroll: "₹ 34,15,000", status: "In Review" },
-  { month: "Mar 2024", payDate: "30 Apr 2024", employees: 125, netPayroll: "₹ 33,28,000", status: "Approved" },
-  { month: "Feb 2024", payDate: "31 Mar 2024", employees: 122, netPayroll: "₹ 32,74,500", status: "Approved" },
-  { month: "Jan 2024", payDate: "29 Feb 2024", employees: 120, netPayroll: "₹ 31,89,000", status: "Approved" },
-];
+const RECENT_PERIODS: PayrollPeriodRecord[] = [];
 
-const PAYROLL_SUMMARY_PIE = [
-  { name: "Basic Salary", value: 55, color: "#10B981" },
-  { name: "Allowances", value: 25, color: "#2563EB" },
-  { name: "Variable Pay", value: 10, color: "#F59E0B" },
-  { name: "Other Earnings", value: 10, color: "#EF4444" },
-];
+const PAYROLL_SUMMARY_PIE = [] as Array<{ name: string; value: number; color: string }>;
 
-const EARNINGS_VS_DEDUCTIONS_BAR = [
-  { name: "Gross", amount: 42.8, fill: "#10B981" },
-  { name: "Deductions", amount: 8.65, fill: "#EF4444" },
-  { name: "Net", amount: 34.15, fill: "#2563EB" },
-];
+const EARNINGS_VS_DEDUCTIONS_BAR = [] as Array<{ name: string; amount: number; fill: string }>;
 
-const DEPARTMENT_HEADCOUNT_PIE = [
-  { name: "Engineering", value: 48, percentage: "38.4%", color: "#2563EB" },
-  { name: "Manufacturing", value: 28, percentage: "22.4%", color: "#06B6D4" },
-  { name: "Sales", value: 20, percentage: "16.0%", color: "#F59E0B" },
-  { name: "Administration", value: 18, percentage: "14.4%", color: "#0A3C75" },
-  { name: "Finance", value: 11, percentage: "8.8%", color: "#EC4899" },
-];
+const DEPARTMENT_HEADCOUNT_PIE = [] as Array<{ name: string; value: number; percentage: string; color: string }>;
 
 function PayrollManagementPage() {
   const queryClient = useQueryClient();
@@ -255,7 +235,7 @@ function PayrollManagementPage() {
                 </span>
               </div>
               <div className="text-xs text-muted-foreground font-mono">
-                Payroll Number: <strong className="text-slate-800">PAY-2024-04-0001</strong>
+                Payroll Number: <strong className="text-slate-800">—</strong>
               </div>
               <div className="text-xs text-slate-500 font-medium">
                 Payroll Period: 01 Apr 2024 - 30 Apr 2024
@@ -271,7 +251,7 @@ function PayrollManagementPage() {
                 </div>
                 <div>
                   <div className="text-[10px] text-muted-foreground font-semibold">Employee Count</div>
-                  <div className="text-base font-extrabold text-slate-900 font-mono">125</div>
+                  <div className="text-base font-extrabold text-slate-900 font-mono">—</div>
                   <div className="text-[9px] text-muted-foreground">Employees</div>
                 </div>
               </div>
@@ -283,7 +263,7 @@ function PayrollManagementPage() {
                 </div>
                 <div>
                   <div className="text-[10px] text-muted-foreground font-semibold">Gross Payroll</div>
-                  <div className="text-sm font-extrabold text-slate-900 font-mono">₹ 42,80,000</div>
+                  <div className="text-sm font-extrabold text-slate-900 font-mono">—</div>
                 </div>
               </div>
 
@@ -294,7 +274,7 @@ function PayrollManagementPage() {
                 </div>
                 <div>
                   <div className="text-[10px] text-muted-foreground font-semibold">Total Deductions</div>
-                  <div className="text-sm font-extrabold text-rose-700 font-mono">₹ 8,65,000</div>
+                  <div className="text-sm font-extrabold text-rose-700 font-mono">—</div>
                 </div>
               </div>
 
@@ -305,7 +285,7 @@ function PayrollManagementPage() {
                 </div>
                 <div>
                   <div className="text-[10px] text-muted-foreground font-semibold">Net Payroll</div>
-                  <div className="text-sm font-extrabold text-emerald-700 font-mono">₹ 34,15,000</div>
+                  <div className="text-sm font-extrabold text-emerald-700 font-mono">—</div>
                 </div>
               </div>
 
@@ -316,7 +296,7 @@ function PayrollManagementPage() {
                 </div>
                 <div>
                   <div className="text-[10px] text-muted-foreground font-semibold">Employer Cost</div>
-                  <div className="text-sm font-extrabold text-primary font-mono">₹ 47,20,000</div>
+                  <div className="text-sm font-extrabold text-primary font-mono">—</div>
                 </div>
               </div>
             </div>
@@ -336,7 +316,7 @@ function PayrollManagementPage() {
               <Calendar className="h-3.5 w-3.5 text-primary" />
               <div>
                 <div className="text-[10px] text-muted-foreground">Processing Date</div>
-                <div className="font-semibold text-slate-900">14 May 2024 05:30 PM</div>
+                <div className="font-semibold text-slate-900">—</div>
               </div>
             </div>
 
@@ -344,7 +324,7 @@ function PayrollManagementPage() {
               <Clock className="h-3.5 w-3.5 text-emerald-600" />
               <div>
                 <div className="text-[10px] text-muted-foreground">Pay Date</div>
-                <div className="font-semibold text-slate-900">31 May 2024</div>
+                <div className="font-semibold text-slate-900">—</div>
               </div>
             </div>
 
@@ -438,7 +418,7 @@ function PayrollManagementPage() {
                     </RePieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-base font-extrabold text-slate-900 font-mono">₹42.80L</span>
+                    <span className="text-base font-extrabold text-slate-900 font-mono">—</span>
                     <span className="text-[8px] text-muted-foreground">Gross Payroll</span>
                   </div>
                 </div>
@@ -500,41 +480,41 @@ function PayrollManagementPage() {
                     <span className="text-slate-600 flex items-center gap-1">
                       <span className="h-2 w-2 rounded-full bg-emerald-500" /> Provident Fund (PF)
                     </span>
-                    <span className="font-mono font-bold text-slate-900">₹ 3,20,000</span>
+                    <span className="font-mono font-bold text-slate-900">—</span>
                   </div>
 
                   <div className="flex justify-between">
                     <span className="text-slate-600 flex items-center gap-1">
                       <span className="h-2 w-2 rounded-full bg-cyan-500" /> ESI Contribution
                     </span>
-                    <span className="font-mono font-bold text-slate-900">₹ 85,000</span>
+                    <span className="font-mono font-bold text-slate-900">—</span>
                   </div>
 
                   <div className="flex justify-between">
                     <span className="text-slate-600 flex items-center gap-1">
                       <span className="h-2 w-2 rounded-full bg-amber-500" /> Professional Tax
                     </span>
-                    <span className="font-mono font-bold text-slate-900">₹ 37,500</span>
+                    <span className="font-mono font-bold text-slate-900">—</span>
                   </div>
 
                   <div className="flex justify-between">
                     <span className="text-slate-600 flex items-center gap-1">
                       <span className="h-2 w-2 rounded-full bg-blue-500" /> TDS Deducted
                     </span>
-                    <span className="font-mono font-bold text-slate-900">₹ 5,50,000</span>
+                    <span className="font-mono font-bold text-slate-900">—</span>
                   </div>
 
                   <div className="flex justify-between">
                     <span className="text-slate-600 flex items-center gap-1">
                       <span className="h-2 w-2 rounded-full bg-blue-500" /> Gratuity
                     </span>
-                    <span className="font-mono font-bold text-slate-900">₹ 1,15,000</span>
+                    <span className="font-mono font-bold text-slate-900">—</span>
                   </div>
                 </div>
 
                 <div className="flex justify-between pt-1 border-t border-slate-100 text-[11px] font-bold">
                   <span className="text-slate-800">Total Statutory</span>
-                  <span className="font-mono text-primary">₹ 10,07,500</span>
+                  <span className="font-mono text-primary">—</span>
                 </div>
               </div>
 
@@ -549,21 +529,21 @@ function PayrollManagementPage() {
                     <span className="flex items-center gap-1.5 font-semibold text-slate-800">
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Input Collection
                     </span>
-                    <span className="font-mono text-slate-400">14 May 2024</span>
+                    <span className="font-mono text-slate-400">—</span>
                   </div>
 
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 font-semibold text-slate-800">
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Calculation
                     </span>
-                    <span className="font-mono text-slate-400">14 May 2024</span>
+                    <span className="font-mono text-slate-400">—</span>
                   </div>
 
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 font-semibold text-slate-800">
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Validation
                     </span>
-                    <span className="font-mono text-slate-400">14 May 2024</span>
+                    <span className="font-mono text-slate-400">—</span>
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -654,7 +634,7 @@ function PayrollManagementPage() {
                   <div>
                     <div className="flex justify-between text-slate-700 mb-0.5">
                       <span>TDS Deducted</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 5,50,000 <span className="text-slate-400 font-normal text-[10px]">(63.6%)</span></span>
+                      <span className="font-mono font-bold text-slate-900">— <span className="text-slate-400 font-normal text-[10px]">(63.6%)</span></span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                       <div className="h-full bg-rose-500 rounded-full w-[63.6%]" />
@@ -664,7 +644,7 @@ function PayrollManagementPage() {
                   <div>
                     <div className="flex justify-between text-slate-700 mb-0.5">
                       <span>Provident Fund</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 3,20,000 <span className="text-slate-400 font-normal text-[10px]">(37.0%)</span></span>
+                      <span className="font-mono font-bold text-slate-900">— <span className="text-slate-400 font-normal text-[10px]">(37.0%)</span></span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                       <div className="h-full bg-amber-500 rounded-full w-[37.0%]" />
@@ -674,7 +654,7 @@ function PayrollManagementPage() {
                   <div>
                     <div className="flex justify-between text-slate-700 mb-0.5">
                       <span>ESI Contribution</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 85,000 <span className="text-slate-400 font-normal text-[10px]">(9.8%)</span></span>
+                      <span className="font-mono font-bold text-slate-900">— <span className="text-slate-400 font-normal text-[10px]">(9.8%)</span></span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                       <div className="h-full bg-cyan-500 rounded-full w-[9.8%]" />
@@ -684,7 +664,7 @@ function PayrollManagementPage() {
                   <div>
                     <div className="flex justify-between text-slate-700 mb-0.5">
                       <span>Professional Tax</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 37,500 <span className="text-slate-400 font-normal text-[10px]">(4.3%)</span></span>
+                      <span className="font-mono font-bold text-slate-900">— <span className="text-slate-400 font-normal text-[10px]">(4.3%)</span></span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                       <div className="h-full bg-blue-500 rounded-full w-[4.3%]" />
@@ -694,7 +674,7 @@ function PayrollManagementPage() {
                   <div>
                     <div className="flex justify-between text-slate-700 mb-0.5">
                       <span>Other Deductions</span>
-                      <span className="font-mono font-bold text-slate-900">₹ 72,500 <span className="text-slate-400 font-normal text-[10px]">(8.4%)</span></span>
+                      <span className="font-mono font-bold text-slate-900">— <span className="text-slate-400 font-normal text-[10px]">(8.4%)</span></span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                       <div className="h-full bg-slate-400 rounded-full w-[8.4%]" />
@@ -729,7 +709,7 @@ function PayrollManagementPage() {
                     </RePieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-lg font-extrabold text-slate-900 font-mono">125</span>
+                    <span className="text-lg font-extrabold text-slate-900 font-mono">—</span>
                     <span className="text-[8px] text-muted-foreground">Employees</span>
                   </div>
                 </div>
@@ -776,22 +756,22 @@ function PayrollManagementPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                 <div className="font-bold text-slate-900">Employees' PF (EPF)</div>
-                <div className="text-lg font-bold font-mono text-primary">₹ 3,25,000</div>
+                <div className="text-lg font-bold font-mono text-primary">—</div>
                 <div className="text-[10px] text-slate-500">12% of Basic Salary</div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                 <div className="font-bold text-slate-900">ESIC Contribution</div>
-                <div className="text-lg font-bold font-mono text-primary">₹ 85,000</div>
+                <div className="text-lg font-bold font-mono text-primary">—</div>
                 <div className="text-[10px] text-slate-500">0.75% Employee + 3.25% Employer</div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                 <div className="font-bold text-slate-900">Income Tax (TDS)</div>
-                <div className="text-lg font-bold font-mono text-primary">₹ 4,30,000</div>
+                <div className="text-lg font-bold font-mono text-primary">—</div>
                 <div className="text-[10px] text-slate-500">Section 192 Monthly Withholding</div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                 <div className="font-bold text-slate-900">Professional Tax (PT)</div>
-                <div className="text-lg font-bold font-mono text-primary">₹ 25,000</div>
+                <div className="text-lg font-bold font-mono text-primary">—</div>
                 <div className="text-[10px] text-slate-500">Tamil Nadu State Slab</div>
               </div>
             </div>
@@ -824,11 +804,11 @@ function PayrollManagementPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div className="p-3.5 rounded-xl border border-slate-200 bg-emerald-50/40 space-y-1">
                 <span className="text-[10px] text-emerald-800 font-semibold">Total Work Days</span>
-                <div className="text-base font-bold font-mono text-emerald-900">31.0 Days</div>
+                <div className="text-base font-bold font-mono text-emerald-900">—</div>
               </div>
               <div className="p-3.5 rounded-xl border border-slate-200 bg-blue-50/40 space-y-1">
                 <span className="text-[10px] text-blue-800 font-semibold">Average Attendance</span>
-                <div className="text-base font-bold font-mono text-blue-900">98.4%</div>
+                <div className="text-base font-bold font-mono text-blue-900">—</div>
               </div>
               <div className="p-3.5 rounded-xl border border-slate-200 bg-amber-50/40 space-y-1">
                 <span className="text-[10px] text-amber-800 font-semibold">LOP Days Logged</span>
@@ -836,7 +816,7 @@ function PayrollManagementPage() {
               </div>
               <div className="p-3.5 rounded-xl border border-slate-200 bg-blue-50/40 space-y-1">
                 <span className="text-[10px] text-primary font-semibold">Total Overtime Hours</span>
-                <div className="text-base font-bold font-mono text-blue-900">142.5 Hours</div>
+                <div className="text-base font-bold font-mono text-blue-900">—</div>
               </div>
             </div>
           </div>
@@ -946,12 +926,12 @@ function PayrollManagementPage() {
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                 <div className="text-muted-foreground text-[11px] font-semibold">Total Payout Value</div>
-                <div className="text-lg font-bold font-mono text-emerald-700">₹ 34,15,000</div>
+                <div className="text-lg font-bold font-mono text-emerald-700">—</div>
                 <div className="text-[11px] text-slate-500">125 Accounts Credited on 31 May</div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                 <div className="text-muted-foreground text-[11px] font-semibold">ERP General Ledger Posting</div>
-                <div className="text-base font-bold text-slate-900">JV-2024-MAY-0091</div>
+                <div className="text-base font-bold text-slate-900">—</div>
                 <div className="text-[11px] text-blue-700 font-semibold">Auto-Synced to Accounting Module</div>
               </div>
             </div>

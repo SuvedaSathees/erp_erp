@@ -37,7 +37,7 @@ export function EquipmentInformationCard({
             <div className="w-full bg-emerald-950/80 rounded border border-emerald-600/50 px-2 py-1.5 flex flex-col items-end">
               <span className="text-[9px] text-emerald-400/80 font-mono">DC VOLTS</span>
               <span className="text-base font-bold font-mono tracking-widest text-emerald-300">
-                10.001
+                —
               </span>
             </div>
 

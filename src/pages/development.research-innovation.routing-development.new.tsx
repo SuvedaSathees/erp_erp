@@ -230,7 +230,7 @@ Cycle Time Optimization: ${record.aiAssessment.cycleTimeOptimization}
             </DialogHeader>
             <div className="p-4 rounded-lg bg-slate-900 text-slate-100 font-mono text-xs max-h-72 overflow-y-auto space-y-2">
               <p className="text-emerald-400 font-bold">=== AI ROUTING INTELLIGENCE ===</p>
-              <p>AI Health Score: <strong>84 / 100</strong></p>
+              <p>AI Health Score: <strong>—</strong></p>
               <div className="mt-3 p-3 rounded bg-slate-800/80 text-slate-300 font-sans text-xs space-y-1.5">
                 <p>• <strong>Throughput Gain:</strong> {record.aiAssessment.routingOptimization}</p>
                 <p>• <strong>Bottleneck Prediction:</strong> {record.aiAssessment.bottleneckPrediction}</p>

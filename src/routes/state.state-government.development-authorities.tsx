@@ -92,7 +92,7 @@ function DevelopmentAuthoritiesPage() {
   // 1. Identification state
   const [company, setCompany] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [city, setCity] = useState("");
   const [authorityName, setAuthorityName] = useState("");
   const [authorityType, setAuthorityType] = useState("Development Authority");
@@ -103,7 +103,7 @@ function DevelopmentAuthoritiesPage() {
   const [parentDepartment, setParentDepartment] = useState("");
   const [masterPlan, setMasterPlan] = useState("");
   const [website, setWebsite] = useState("");
-  const [businessRelevance, setBusinessRelevance] = useState("EV charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
 
   // 2. Contacts state
   const [contactName, setContactName] = useState("");
@@ -121,7 +121,7 @@ function DevelopmentAuthoritiesPage() {
   ]);
 
   // 4. Development Matter & Engagement Tracking
-  const [matter, setMatter] = useState("Development planning and EV charging site coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"High" | "Urgent" | "Normal" | "Low">("High");
   const [location, setLocation] = useState("");

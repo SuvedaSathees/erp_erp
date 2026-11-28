@@ -67,7 +67,7 @@ export function CapaLinkedRecordsCard({ record }: CapaLinkedRecordsCardProps) {
               <ShieldCheck className="w-4 h-4 text-primary" />
               <div>
                 <span className="font-semibold text-foreground group-hover:text-primary">
-                  AUD-2026-0018
+                  —
                 </span>
                 <span className="text-[11px] text-muted-foreground block">
                   Q3 Quality & Process Audit finding

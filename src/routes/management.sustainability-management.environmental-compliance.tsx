@@ -60,32 +60,13 @@ interface MonitoringResult {
 }
 
 
-const COMPLIANCE_TREND = [
-  { month: "Apr", compliant: 168, nonCompliant: 4 },
-  { month: "May", compliant: 172, nonCompliant: 3 },
-  { month: "Jun", compliant: 174, nonCompliant: 4 },
-  { month: "Jul", compliant: 176, nonCompliant: 2 },
-  { month: "Aug", compliant: 179, nonCompliant: 3 },
-  { month: "Sep", compliant: 182, nonCompliant: 2 },
-  { month: "Oct", compliant: 180, nonCompliant: 2 },
-  { month: "Nov", compliant: 184, nonCompliant: 1 },
-  { month: "Dec", compliant: 183, nonCompliant: 2 },
-  { month: "Jan", compliant: 185, nonCompliant: 1 },
-  { month: "Feb", compliant: 185, nonCompliant: 1 },
-  { month: "Mar", compliant: 186, nonCompliant: 0 },
-];
+const COMPLIANCE_TREND = [] as Array<{ month: string; compliant: number; nonCompliant: number }>;
 
-const DOMAIN_MIX = [
-  { name: "Air Quality & Stacks", value: 58, color: "#2563eb" },
-  { name: "Water & Effluent (ZLD)", value: 52, color: "#10b981" },
-  { name: "Hazardous Materials", value: 38, color: "#f59e0b" },
-  { name: "Noise & Vibration", value: 22, color: "#8b5cf6" },
-  { name: "E-Waste / Battery EPR", value: 16, color: "#ec4899" },
-];
+const DOMAIN_MIX = [] as Array<{ name: string; value: number; color: string }>;
 
 function EnvironmentalCompliancePage() {
   const [selectedPlant, setSelectedPlant] = useState("Gigafactory 1 - Chennai");
-  const [reportingYear, setReportingYear] = useState("FY 2024-25");
+  const [reportingYear, setReportingYear] = useState("");
   const [monitoringList, setMonitoringList] = usePersistentState<MonitoringResult[]>("sustainability-management.environmental-compliance", "Environmental Compliance", "monitoringList", []);
   const [showAddModal, setShowAddModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -197,7 +178,7 @@ function EnvironmentalCompliancePage() {
                 <FileCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">186</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-slate-500 mt-1">100% Tracked</div>
           </div>
 
@@ -209,10 +190,9 @@ function EnvironmentalCompliancePage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">95.8%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+1.2% vs. Target</span>
             </div>
           </div>
 
@@ -224,7 +204,7 @@ function EnvironmentalCompliancePage() {
                 <Award className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">18 / 18</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-emerald-600 mt-1">100% Up to Date</div>
           </div>
 
@@ -236,7 +216,7 @@ function EnvironmentalCompliancePage() {
                 <Activity className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">142</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-slate-500 mt-1">Stack & Effluent tests</div>
           </div>
 
@@ -248,7 +228,7 @@ function EnvironmentalCompliancePage() {
                 <AlertCircle className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">7</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-amber-700 mt-1">4 CAPA in progress</div>
           </div>
 
@@ -275,7 +255,7 @@ function EnvironmentalCompliancePage() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">Compliance Master</h3>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">
-                ENV-2024-001
+                —
               </span>
             </div>
 
@@ -388,7 +368,7 @@ function EnvironmentalCompliancePage() {
 
                 <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
                   <div className="text-[11px] text-emerald-800 font-bold">CGWA Extraction</div>
-                  <div className="text-xs font-bold text-emerald-900 mt-0.5">NOC-2023-91</div>
+                  <div className="text-xs font-bold text-emerald-900 mt-0.5">—</div>
                   <div className="text-[10px] text-emerald-600 mt-0.5 font-medium">Valid till 2026</div>
                 </div>
 
@@ -430,7 +410,7 @@ function EnvironmentalCompliancePage() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-base font-bold text-slate-900">95.8%</span>
+                  <span className="text-base font-bold text-slate-900">—</span>
                   <span className="text-[10px] text-slate-400 font-medium">Compliant</span>
                 </div>
               </div>

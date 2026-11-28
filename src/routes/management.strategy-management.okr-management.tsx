@@ -226,7 +226,7 @@ function OkrManagementPage() {
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-xl font-extrabold text-foreground">32</span>
+                <span className="text-xl font-extrabold text-foreground">—</span>
                 <span className="text-[10px] text-muted-foreground font-semibold">OKRs</span>
               </div>
             </div>
@@ -252,14 +252,7 @@ function OkrManagementPage() {
             </div>
 
             <div className="space-y-2.5 pt-1">
-              {[
-                { name: "Growth & Market Expansion", val: 82, color: "#3b82f6" },
-                { name: "Innovation & Technology", val: 76, color: "#10b981" },
-                { name: "Customer Excellence", val: 68, color: "#f59e0b" },
-                { name: "Operational Excellence", val: 62, color: "#ef4444" },
-                { name: "Sustainability & Impact", val: 58, color: "#14b8a6" },
-                { name: "People & Capability", val: 70, color: "#8b5cf6" },
-              ].map((theme, idx) => (
+              {([] as Array<{ name: string; val: number; color: string }>).map((theme, idx) => (
                 <div key={idx} className="space-y-0.5">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="text-muted-foreground truncate">{theme.name}</span>
@@ -401,13 +394,7 @@ function OkrManagementPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {[
-                    { id: 1, title: "Install 100 charging stations", cur: "78", tgt: "100", prog: 78, st: "On Track" },
-                    { id: 2, title: "Complete 30 kW prototype", cur: "90%", tgt: "100%", prog: 90, st: "On Track" },
-                    { id: 3, title: "Achieve 1,000 charging sessions/day", cur: "650", tgt: "1,000", prog: 65, st: "At Risk" },
-                    { id: 4, title: "Reduce unit cost by 15%", cur: "8%", tgt: "15%", prog: 53, st: "At Risk" },
-                    { id: 5, title: "Sign 10 franchise partners", cur: "4", tgt: "10", prog: 40, st: "Off Track" },
-                  ].map((kr) => (
+                  {([] as Array<{ id: number; title: string; cur: string; tgt: string; prog: number; st: string }>).map((kr) => (
                     <tr key={kr.id}>
                       <td className="py-2 px-2 text-muted-foreground">{kr.id}</td>
                       <td className="py-2 px-2 font-semibold text-foreground">{kr.title}</td>
@@ -595,22 +582,9 @@ function OkrManagementPage() {
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     <tr>
-                      <td className="py-1.5 px-2 font-medium">Revenue (₹ Cr)</td>
-                      <td className="py-1.5 px-2 text-muted-foreground">50</td>
-                      <td className="py-1.5 px-2 font-bold text-foreground">32.4</td>
-                      <td className="py-1.5 px-2 text-blue-600 font-bold">65%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1.5 px-2 font-medium">Charging Stations</td>
-                      <td className="py-1.5 px-2 text-muted-foreground">100</td>
-                      <td className="py-1.5 px-2 font-bold text-foreground">78</td>
-                      <td className="py-1.5 px-2 text-emerald-600 font-bold">78%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1.5 px-2 font-medium">Sessions/Day</td>
-                      <td className="py-1.5 px-2 text-muted-foreground">1,000</td>
-                      <td className="py-1.5 px-2 font-bold text-foreground">650</td>
-                      <td className="py-1.5 px-2 text-amber-600 font-bold">65%</td>
+                      <td colSpan={4} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>

@@ -370,7 +370,7 @@ function AssetLifecycleFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">428</span>
+              <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">—</span>
               <span className="block text-[10px] text-muted-foreground font-medium">All Assets</span>
             </div>
           </div>
@@ -384,9 +384,9 @@ function AssetLifecycleFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-600">18</span>
+              <span className="text-2xl font-bold font-mono text-emerald-600">—</span>
               <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
-                4.21% of Total
+                —
               </span>
             </div>
           </div>
@@ -400,7 +400,7 @@ function AssetLifecycleFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-blue-600">384</span>
+              <span className="text-2xl font-bold font-mono text-blue-600">—</span>
               <span className="block text-[10px] text-blue-700 dark:text-blue-400 font-medium">
                 89.7% of Lifecycle Fleet
               </span>
@@ -416,7 +416,7 @@ function AssetLifecycleFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-primary">20</span>
+              <span className="text-2xl font-bold font-mono text-primary">—</span>
               <span className="block text-[10px] text-primary dark:text-blue-400 font-medium">
                 Extending Life +5 Yrs
               </span>
@@ -432,7 +432,7 @@ function AssetLifecycleFormPage() {
               </div>
             </div>
             <div className="mt-1">
-              <span className="text-2xl font-bold font-mono text-rose-600">6</span>
+              <span className="text-2xl font-bold font-mono text-rose-600">—</span>
               <span className="block text-[10px] text-rose-700 dark:text-rose-400 font-medium">
                 Salvage Value ₹ 18.40 L
               </span>
@@ -480,7 +480,7 @@ function AssetLifecycleFormPage() {
                     <circle cx="50" cy="50" r="38" stroke="#ef4444" strokeWidth="10" fill="transparent" strokeDasharray="238.76" strokeDashoffset="230" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">428</span>
+                    <span className="text-sm font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Assets</span>
                   </div>
                 </div>
@@ -488,23 +488,23 @@ function AssetLifecycleFormPage() {
                 <div className="flex-1 space-y-1 text-[10px]">
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Operating</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">401</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-teal-400" /> Assigned</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">38</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-sky-400" /> Capitalized</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">24</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Acquisition</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">18</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Maintenance</span>
-                    <span className="font-mono font-semibold text-amber-600">12</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> Disposal</span>
@@ -514,8 +514,8 @@ function AssetLifecycleFormPage() {
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Active Ratio: <strong className="text-emerald-600 font-mono">93.7%</strong></span>
-                <span>Disposal Queue: <strong className="text-rose-600 font-mono">7 Units</strong></span>
+                <span>Active Ratio: <strong className="text-emerald-600 font-mono">—</strong></span>
+                <span>Disposal Queue: <strong className="text-rose-600 font-mono">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -545,26 +545,26 @@ function AssetLifecycleFormPage() {
                 <div className="flex-1 space-y-1 text-[10px]">
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Early (0-3 Yrs)</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">164</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-sky-400" /> Mid-Life (3-7 Yrs)</span>
-                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">182</span>
+                    <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Overhaul (7-10 Yrs)</span>
-                    <span className="font-mono font-semibold text-amber-600">58</span>
+                    <span className="font-mono font-semibold text-amber-600">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-1"><div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> EOL (&gt;10 Yrs)</span>
-                    <span className="font-mono font-semibold text-rose-600">24</span>
+                    <span className="font-mono font-semibold text-rose-600">—</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex justify-between items-center text-[9.5px] pt-1.5 border-t border-border/40 text-muted-foreground">
-                <span>Replacement Queue: <strong className="font-mono text-rose-600">6 Units</strong></span>
-                <span>Salvage Val: <strong className="font-mono text-emerald-600">₹18.40 L</strong></span>
+                <span>Replacement Queue: <strong className="font-mono text-rose-600">—</strong></span>
+                <span>Salvage Val: <strong className="font-mono text-emerald-600">—</strong></span>
               </div>
             </CardContent>
           </Card>
@@ -634,7 +634,7 @@ function AssetLifecycleFormPage() {
                 <div className="absolute inset-x-0 bottom-1 flex flex-col items-center justify-center">
                   <div className="flex items-baseline gap-0.5">
                     <span className="text-3xl font-black font-mono tracking-tight text-slate-900 dark:text-white">
-                      85
+                      —
                     </span>
                     <span className="text-xs font-semibold text-muted-foreground font-mono">/ 100</span>
                   </div>
@@ -649,21 +649,21 @@ function AssetLifecycleFormPage() {
               <div className="flex justify-between w-full text-[8.5px] font-mono text-muted-foreground px-3 -mt-1.5">
                 <span>0</span>
                 <span className="text-blue-600 font-semibold text-[8px]">Target: &ge;80</span>
-                <span>100</span>
+                <span>—</span>
               </div>
 
               <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[9.5px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Healthy</span>
-                  <span className="font-mono font-bold text-emerald-600">372</span>
+                  <span className="font-mono font-bold text-emerald-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-teal-500" /> Watch</span>
-                  <span className="font-mono font-bold text-teal-600">38</span>
+                  <span className="font-mono font-bold text-teal-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Service</span>
-                  <span className="font-mono font-bold text-amber-600">12</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300"><div className="h-1.5 w-1.5 rounded-full bg-rose-500" /> EOL Due</span>
@@ -690,11 +690,11 @@ function AssetLifecycleFormPage() {
             <CardContent className="p-3 space-y-1 text-[10.5px]">
               <div className="flex justify-between items-center px-2 py-0.5 rounded bg-blue-50/60 dark:bg-blue-950/20">
                 <span className="text-slate-800 dark:text-slate-200 truncate">Verification Audit</span>
-                <span className="font-mono font-bold text-blue-600">18</span>
+                <span className="font-mono font-bold text-blue-600">—</span>
               </div>
               <div className="flex justify-between items-center px-2 py-0.5 rounded bg-amber-50/60 dark:bg-amber-950/20">
                 <span className="text-slate-800 dark:text-slate-200 truncate">PM Due This Week</span>
-                <span className="font-mono font-bold text-amber-600">24</span>
+                <span className="font-mono font-bold text-amber-600">—</span>
               </div>
               <div className="flex justify-between items-center px-2 py-0.5 rounded bg-emerald-50/60 dark:bg-emerald-950/20">
                 <span className="text-slate-800 dark:text-slate-200 truncate">Warranties Expiring</span>
@@ -1049,19 +1049,19 @@ function AssetLifecycleFormPage() {
               <div className="space-y-2 text-[11.5px]">
                 <div className="flex justify-between items-center p-2 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/50">
                   <span className="text-slate-700 dark:text-slate-300 font-medium">Initial Capital Acquisition Cost</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 18.60 Cr</span>
+                  <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                 </div>
                 <div className="flex justify-between items-center p-2 rounded-lg bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/50">
                   <span className="text-slate-700 dark:text-slate-300 font-medium">Cumulative Depreciation (Straight-Line)</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 5.40 Cr</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div className="flex justify-between items-center p-2 rounded-lg bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50">
                   <span className="text-slate-700 dark:text-slate-300 font-medium">Cumulative Maintenance & Overhauls</span>
-                  <span className="font-mono font-bold text-amber-600">₹ 2.10 Cr</span>
+                  <span className="font-mono font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between items-center p-2.5 rounded-lg bg-primary/5 dark:bg-primary/10 border border-primary/20 font-bold text-slate-900 dark:text-white">
                   <span className="text-primary">Total Cost of Ownership (Lifecycle TCO)</span>
-                  <span className="font-mono text-primary text-sm">₹ 20.70 Cr</span>
+                  <span className="font-mono text-primary text-sm">—</span>
                 </div>
               </div>
 
@@ -1076,7 +1076,7 @@ function AssetLifecycleFormPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Est. Salvage Recovery:</span>
-                  <span className="font-mono">₹ 1.20 Cr (6.45%)</span>
+                  <span className="font-mono">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1107,37 +1107,23 @@ function AssetLifecycleFormPage() {
 
                   {/* Gross Value Line (Blue) */}
                   <polyline
-                    points="25,36 65,34 105,32 145,28 185,26 220,24"
+                    points=""
                     fill="none"
                     stroke="#2563eb"
                     strokeWidth="2"
                   />
-                  {[
-                    { x: 25, y: 36, val: "17.2" },
-                    { x: 65, y: 34, val: "17.5" },
-                    { x: 105, y: 32, val: "17.8" },
-                    { x: 145, y: 28, val: "18.2" },
-                    { x: 185, y: 26, val: "18.4" },
-                    { x: 220, y: 24, val: "18.6" },
-                  ].map((pt, i) => (
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <circle key={i} cx={pt.x} cy={pt.y} r="2.5" fill="#2563eb" />
                   ))}
 
                   {/* NBV Line (Green) */}
                   <polyline
-                    points="25,74 65,72 105,70 145,67 185,65 220,63"
+                    points=""
                     fill="none"
                     stroke="#10b981"
                     strokeWidth="2"
                   />
-                  {[
-                    { x: 25, y: 74, val: "12.1" },
-                    { x: 65, y: 72, val: "12.3" },
-                    { x: 105, y: 70, val: "12.5" },
-                    { x: 145, y: 67, val: "12.8" },
-                    { x: 185, y: 65, val: "13.0" },
-                    { x: 220, y: 63, val: "13.2" },
-                  ].map((pt, i) => (
+                  {([] as Array<{ x: number; y: number; val: string }>).map((pt, i) => (
                     <circle key={i} cx={pt.x} cy={pt.y} r="2.5" fill="#10b981" />
                   ))}
                 </svg>
@@ -1170,7 +1156,7 @@ function AssetLifecycleFormPage() {
                   <circle cx="50" cy="50" r="38" stroke="#0A3C75" strokeWidth="12" fill="transparent" strokeDasharray="238.76" strokeDashoffset="225" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">428</span>
+                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">—</span>
                   <span className="text-[7.5px] text-muted-foreground uppercase font-semibold">Total</span>
                 </div>
               </div>
@@ -1178,23 +1164,23 @@ function AssetLifecycleFormPage() {
               <div className="space-y-0.5 text-[9.5px]">
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-600" /> Production Machinery</span>
-                  <span className="font-mono font-bold">42%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-sky-400" /> Utility Equipment</span>
-                  <span className="font-mono font-bold">16%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Material Handling</span>
-                  <span className="font-mono font-bold">12%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Electrical Equipment</span>
-                  <span className="font-mono font-bold">10%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-blue-500" /> IT Equipment</span>
-                  <span className="font-mono font-bold">8%</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
               </div>
             </CardContent>
@@ -1210,15 +1196,15 @@ function AssetLifecycleFormPage() {
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-1.5 text-[10.5px]">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Monthly Depreciation</span>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 23.45 L</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">YTD Depreciation</span>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 1.98 Cr</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Accum. Depreciation</span>
-                <span className="font-mono font-bold text-rose-600">₹ 5.40 Cr</span>
+                <span className="font-mono font-bold text-rose-600">—</span>
               </div>
               <div className="flex justify-between text-[10px] text-muted-foreground pt-1 border-t border-border/40">
                 <span>Depreciation Rate</span>
@@ -1313,7 +1299,7 @@ function AssetLifecycleFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Asset Name *</Label>
-                  <Input defaultValue="CNC Vertical Machining Center" required className="h-8 text-xs" />
+                  <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Asset Category</Label>
@@ -1333,15 +1319,15 @@ function AssetLifecycleFormPage() {
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Serial Number</Label>
-                  <Input defaultValue="CNC-850-2026-0249" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Acquisition Cost (₹)</Label>
-                  <Input defaultValue="2800000" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Useful Life (Years)</Label>
-                  <Input defaultValue="10" className="h-8 text-xs font-mono" />
+                  <Input className="h-8 text-xs font-mono" />
                 </div>
               </div>
 
@@ -1352,7 +1338,7 @@ function AssetLifecycleFormPage() {
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Location</Label>
-                  <Input defaultValue="Plant 01 → Machine Shop" className="h-8 text-xs" />
+                  <Input className="h-8 text-xs" />
                 </div>
               </div>
 

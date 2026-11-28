@@ -173,36 +173,11 @@ const EMPTY_PIPELINE: PipelineRecord = {
   forecastAccuracy: 0,
 };
 
-const STAGE_CARDS_DATA = [
-  { num: 1, name: "Lead Qualified", value: "₹ 12,50,000", prob: "10%", count: "2 Opportunities", color: "border-slate-300 text-slate-700 bg-slate-100" },
-  { num: 2, name: "Opportunity Created", value: "₹ 25,20,000", prob: "20%", count: "3 Opportunities", color: "border-blue-300 text-blue-700 bg-blue-50" },
-  { num: 3, name: "Discovery", value: "₹ 32,40,000", prob: "30%", count: "4 Opportunities", color: "border-blue-300 text-primary bg-blue-50" },
-  { num: 4, name: "Requirement Confirmed", value: "₹ 45,80,000", prob: "40%", count: "4 Opportunities", color: "border-blue-300 text-primary bg-blue-50" },
-  { num: 5, name: "Solution / Demo", value: "₹ 51,75,000", prob: "60%", count: "3 Opportunities", color: "border-amber-300 text-amber-700 bg-amber-50" },
-  { num: 6, name: "Proposal / Quotation", value: "₹ 38,60,000", prob: "75%", count: "3 Opportunities", color: "border-orange-300 text-orange-700 bg-orange-50" },
-  { num: 7, name: "Commercial Negotiation", value: "₹ 25,20,000", prob: "85%", count: "2 Opportunities", color: "border-emerald-300 text-emerald-700 bg-emerald-50" },
-  { num: 8, name: "Final Approval", value: "₹ 11,30,000", prob: "90%", count: "1 Opportunity", color: "border-teal-300 text-teal-700 bg-teal-50" },
-  { num: 9, name: "Contract / PO", value: "₹ 5,45,000", prob: "95%", count: "1 Opportunity", color: "border-cyan-300 text-cyan-700 bg-cyan-50" },
-  { num: 10, name: "Closed Won", value: "₹ 48,20,000", prob: "100%", count: "1 Opportunity", color: "border-emerald-500 text-emerald-800 bg-emerald-100" },
-  { num: "✕", name: "Lost", value: "₹ 23,40,000", prob: "0%", count: "8 Lost", color: "border-rose-300 text-rose-700 bg-rose-50" },
-];
+const STAGE_CARDS_DATA = [] as Array<{ num: number | string; name: string; value: string; prob: string; count: string; color: string }>;
 
-const FORECAST_DONUT_DATA = [
-  { name: "Pipeline", value: 11020000, pct: "44.3%", color: "#2563eb" },
-  { name: "Best Case", value: 6540000, pct: "26.3%", color: "#10b981" },
-  { name: "Commit", value: 4980000, pct: "20.1%", color: "#f59e0b" },
-  { name: "Omitted", value: 1230000, pct: "5.0%", color: "#0A3C75" },
-  { name: "Closed Won", value: 4820000, pct: "19.4%", color: "#059669" },
-  { name: "Closed Lost", value: 2340000, pct: "9.4%", color: "#e11d48" },
-];
+const FORECAST_DONUT_DATA = [] as Array<{ name: string; value: number; pct: string; color: string }>;
 
-const TOP_OPPORTUNITIES = [
-  { num: "OPP-2024-00078", name: "PLC Automation Project", account: "Tata Steel Ltd.", stage: "Proposal / Quote", value: "₹ 18,60,000", prob: "75%", weighted: "₹ 13,95,000", stageColor: "bg-orange-100 text-orange-800" },
-  { num: "OPP-2024-00064", name: "SCADA System Upgrade", account: "Adani Power Ltd.", stage: "Solution / Demo", value: "₹ 15,40,000", prob: "60%", weighted: "₹ 9,24,000", stageColor: "bg-amber-100 text-amber-800" },
-  { num: "OPP-2024-00052", name: "Robotics Integration", account: "Mahindra & Mahindra", stage: "Negotiation", value: "₹ 11,20,000", prob: "85%", weighted: "₹ 9,52,000", stageColor: "bg-emerald-100 text-emerald-800" },
-  { num: "OPP-2024-00031", name: "Control Panel Supply", account: "Larsen & Toubro", stage: "Requirement Confirmed", value: "₹ 9,80,000", prob: "40%", weighted: "₹ 3,92,000", stageColor: "bg-blue-100 text-primary" },
-  { num: "OPP-2024-00019", name: "IoT Gateway Project", account: "Reliance Industries", stage: "Discovery", value: "₹ 7,50,000", prob: "30%", weighted: "₹ 2,28,000", stageColor: "bg-blue-100 text-blue-800" },
-];
+const TOP_OPPORTUNITIES = [] as Array<{ num: string; name: string; account: string; stage: string; value: string; prob: string; weighted: string; stageColor: string }>;
 
 const RECENT_ACTIVITIES: { time: string; opp: string; type: string; subject: string; outcome: string; color: string; nextAction: string; nextDate: string; owner: string }[] = [];
 
@@ -513,7 +488,7 @@ function SalesPipelineManagementPage() {
                       <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                         3. Pipeline by Forecast Category
                       </h3>
-                      <span className="text-[11px] font-semibold text-slate-500">Total: ₹ 2,48,50,000</span>
+                      <span className="text-[11px] font-semibold text-slate-500">Total: —</span>
                     </div>
 
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-6 py-2">
@@ -539,7 +514,7 @@ function SalesPipelineManagementPage() {
                         </ResponsiveContainer>
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
                           <span className="text-[10px] font-bold text-slate-400">Total</span>
-                          <span className="text-xs font-extrabold text-slate-900">₹ 2.48 Cr</span>
+                          <span className="text-xs font-extrabold text-slate-900">—</span>
                         </div>
                       </div>
 
@@ -618,41 +593,41 @@ function SalesPipelineManagementPage() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-3 text-xs">
                       <div className="p-3 bg-blue-50/60 rounded-lg border border-blue-200">
                         <div className="text-[11px] font-medium text-blue-700">Total Pipeline Value</div>
-                        <div className="text-base font-extrabold text-blue-900 mt-0.5">₹ 2,48,50,000</div>
+                        <div className="text-base font-extrabold text-blue-900 mt-0.5">—</div>
                       </div>
                       <div className="p-3 bg-emerald-50/60 rounded-lg border border-emerald-200">
                         <div className="text-[11px] font-medium text-emerald-700">Weighted Pipeline</div>
-                        <div className="text-base font-extrabold text-emerald-900 mt-0.5">₹ 1,49,80,000</div>
+                        <div className="text-base font-extrabold text-emerald-900 mt-0.5">—</div>
                       </div>
                       <div className="p-3 bg-blue-50/60 rounded-lg border border-blue-200">
                         <div className="text-[11px] font-medium text-primary">Open Opportunities</div>
-                        <div className="text-base font-extrabold text-blue-900 mt-0.5">23 Deals</div>
+                        <div className="text-base font-extrabold text-blue-900 mt-0.5">—</div>
                       </div>
 
                       <div className="p-3 bg-teal-50/60 rounded-lg border border-teal-200">
                         <div className="text-[11px] font-medium text-teal-700">Closed Won Value</div>
-                        <div className="text-base font-extrabold text-teal-900 mt-0.5">₹ 48,20,000</div>
+                        <div className="text-base font-extrabold text-teal-900 mt-0.5">—</div>
                       </div>
                       <div className="p-3 bg-rose-50/60 rounded-lg border border-rose-200">
                         <div className="text-[11px] font-medium text-rose-700">Closed Lost Value</div>
-                        <div className="text-base font-extrabold text-rose-900 mt-0.5">₹ 23,40,000</div>
+                        <div className="text-base font-extrabold text-rose-900 mt-0.5">—</div>
                       </div>
                       <div className="p-3 bg-emerald-50/60 rounded-lg border border-emerald-200">
                         <div className="text-[11px] font-medium text-emerald-700">Win Rate</div>
-                        <div className="text-base font-extrabold text-emerald-800 mt-0.5">64%</div>
+                        <div className="text-base font-extrabold text-emerald-800 mt-0.5">—</div>
                       </div>
 
                       <div className="p-3 bg-amber-50/60 rounded-lg border border-amber-200">
                         <div className="text-[11px] font-medium text-amber-700">Avg. Sales Cycle (Days)</div>
-                        <div className="text-base font-extrabold text-amber-900 mt-0.5">52 Days</div>
+                        <div className="text-base font-extrabold text-amber-900 mt-0.5">—</div>
                       </div>
                       <div className="p-3 bg-blue-50/60 rounded-lg border border-blue-200">
                         <div className="text-[11px] font-medium text-primary">Avg. Deal Size</div>
-                        <div className="text-base font-extrabold text-blue-900 mt-0.5">₹ 17,75,000</div>
+                        <div className="text-base font-extrabold text-blue-900 mt-0.5">—</div>
                       </div>
                       <div className="p-3 bg-blue-50/60 rounded-lg border border-blue-200">
                         <div className="text-[11px] font-medium text-blue-700">Forecast Accuracy</div>
-                        <div className="text-base font-extrabold text-blue-900 mt-0.5">85%</div>
+                        <div className="text-base font-extrabold text-blue-900 mt-0.5">—</div>
                       </div>
                     </div>
                   </div>
@@ -785,7 +760,7 @@ function SalesPipelineManagementPage() {
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-2">
                           <span className="text-lg font-extrabold text-slate-900 font-mono tracking-tight whitespace-nowrap">
-                            ₹ 2,48,50,000
+                            —
                           </span>
                           <span className="text-[11px] font-semibold text-slate-500 mt-0.5 whitespace-nowrap">
                             Total Pipeline Value
@@ -797,31 +772,31 @@ function SalesPipelineManagementPage() {
                     <div className="space-y-2 text-xs border-t border-slate-100 pt-3">
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-medium">Weighted Pipeline</span>
-                        <span className="font-extrabold text-emerald-700">₹ 1,49,80,000</span>
+                        <span className="font-extrabold text-emerald-700">—</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-medium">Open Opportunities</span>
-                        <span className="font-bold text-slate-800">23 Deals</span>
+                        <span className="font-bold text-slate-800">—</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-medium">Closed Won</span>
-                        <span className="font-bold text-emerald-600">14 Deals</span>
+                        <span className="font-bold text-emerald-600">—</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-medium">Closed Lost</span>
-                        <span className="font-bold text-rose-600">8 Deals</span>
+                        <span className="font-bold text-rose-600">—</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-medium">Win Rate</span>
-                        <span className="font-extrabold text-emerald-700">64%</span>
+                        <span className="font-extrabold text-emerald-700">—</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-medium">Average Deal Size</span>
-                        <span className="font-bold text-slate-900">₹ 17,75,000</span>
+                        <span className="font-bold text-slate-900">—</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-500 font-medium">Average Sales Cycle</span>
-                        <span className="font-semibold text-slate-800">52 Days</span>
+                        <span className="font-semibold text-slate-800">—</span>
                       </div>
                     </div>
 

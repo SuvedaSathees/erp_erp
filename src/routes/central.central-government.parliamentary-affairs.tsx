@@ -63,86 +63,43 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_PARLIAMENT = [
-  {
-    id: "PAR-2026-0001",
-    refNo: "LS-SQ-142",
-    title: "Deployment of Wireless EV Charging Corridors along National Expressways",
-    type: "Starred Question",
-    house: "Lok Sabha",
-    ministry: "Ministry of Power / MoRTH",
-    member: "Shri Rajesh Kumar, MP",
-    date: "2026-08-04",
-    status: "Minister Answered in House",
-    priority: "High",
-    impact: "High (Affirms Central Subsidy for Highway Wireless EV Hubs)",
-    website: "https://sansad.in/ls",
-  },
-  {
-    id: "PAR-2026-0002",
-    refNo: "BILL-2026/89",
-    title: "Electricity (Amendment) Bill 2026 — Open Access for EV Charging Entities",
-    type: "Government Bill",
-    house: "Rajya Sabha",
-    ministry: "Ministry of Power",
-    member: "Minister of Power",
-    date: "2026-09-12",
-    status: "Referred to Standing Committee",
-    priority: "High",
-    impact: "High (Guarantees Open Access Tariff Without Cross-Subsidy Surcharges)",
-    website: "https://sansad.in/rs",
-  },
-  {
-    id: "PAR-2026-0003",
-    refNo: "REP-IND-44",
-    title: "Standing Committee on Industry — Report on Electric Mobility Ecosystem & MSMEs",
-    type: "Committee Report",
-    house: "Parliamentary Standing Committee on Industry",
-    ministry: "Ministry of Heavy Industries / MSME",
-    member: "Standing Committee Chair",
-    date: "2026-07-20",
-    status: "Tabled in Both Houses",
-    priority: "Medium",
-    impact: "Medium (Recommends Extending PLI to Component Startups)",
-    website: "https://sansad.in",
-  },
-];
+const SAMPLE_PARLIAMENT: Array<{ id: string; refNo: string; title: string; type: string; house: string; ministry: string; member: string; date: string; status: string; priority: string; impact: string; website: string }> = [];
 
 export function ParliamentaryAffairsPage() {
-  const [selectedRecord, setSelectedRecord] = useState(SAMPLE_PARLIAMENT[0]);
+  const [selectedRecord, setSelectedRecord] = useState<(typeof SAMPLE_PARLIAMENT)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [recordId, setRecordId] = useState("PAR-2026-0001");
+  const [recordId, setRecordId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
   const [recordType, setRecordType] = useState("Starred Question");
-  const [title, setTitle] = useState(SAMPLE_PARLIAMENT[0].title);
+  const [title, setTitle] = useState("");
   const [house, setHouse] = useState("Lok Sabha");
-  const [session, setSession] = useState("Monsoon Session 2026");
-  const [refNumber, setRefNumber] = useState(SAMPLE_PARLIAMENT[0].refNo);
-  const [ministryDept, setMinistryDept] = useState(SAMPLE_PARLIAMENT[0].ministry);
-  const [memberName, setMemberName] = useState(SAMPLE_PARLIAMENT[0].member);
-  const [proceedingDate, setProceedingDate] = useState(SAMPLE_PARLIAMENT[0].date);
+  const [session, setSession] = useState("");
+  const [refNumber, setRefNumber] = useState("");
+  const [ministryDept, setMinistryDept] = useState("");
+  const [memberName, setMemberName] = useState("");
+  const [proceedingDate, setProceedingDate] = useState("");
   const [category, setCategory] = useState("EV / Clean Mobility & Energy");
   const [status, setStatus] = useState("Minister Answered in House");
   const [priority, setPriority] = useState("High");
-  const [officialUrl, setOfficialUrl] = useState(SAMPLE_PARLIAMENT[0].website);
+  const [officialUrl, setOfficialUrl] = useState("");
   const [proceedingSummary, setProceedingSummary] = useState(
-    "Minister of Power confirmed on the floor of the Lok Sabha that NHAI and CESL have allocated 1,200 km of expressway corridors for dynamic and stationary wireless charging pilot trials under PM E-DRIVE."
+    ""
   );
   const [businessImpact, setBusinessImpact] = useState(
-    "Direct validation of Magnertia's core business model. Provides statutory backing for our upcoming bids for Salem-Coimbatore-Bengaluru green highway charging concessions."
+    ""
   );
 
   // Monitoring Checklist
   const [checklist, setChecklist] = useState({
-    hansardTranscriptVerified: true,
-    officialMinistryReplyArchived: true,
-    standingCommitteeSubmissionsTracked: true,
-    amendmentClausesMapped: true,
-    impactNoteCirculatedToBoard: true,
+    hansardTranscriptVerified: false,
+    officialMinistryReplyArchived: false,
+    standingCommitteeSubmissionsTracked: false,
+    amendmentClausesMapped: false,
+    impactNoteCirculatedToBoard: false,
     policyInterventionRecommended: false,
-    statutoryGazetteNotificationTracked: true,
+    statutoryGazetteNotificationTracked: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -261,7 +218,7 @@ export function ParliamentaryAffairsPage() {
               <span>Monitored Proceedings</span>
               <Landmark className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">28 Records</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Questions, Bills & Reports</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -577,7 +534,7 @@ export function ParliamentaryAffairsPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedRecord.id === item.id && "bg-primary/5 font-semibold"
+                      selectedRecord?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

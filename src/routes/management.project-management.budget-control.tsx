@@ -121,7 +121,7 @@ function BudgetControlFormPage() {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   // Header Filters
-  const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
+  const [filterProject, setFilterProject] = useState("");
   const [filterWbs, setFilterWbs] = useState("All WBS");
   const [filterVersion, setFilterVersion] = useState("V1.0 - Original");
   const [filterType, setFilterType] = useState("Original");
@@ -129,7 +129,7 @@ function BudgetControlFormPage() {
   const [filterStatus, setFilterStatus] = useState("Approved");
   const [filterCurrency, setFilterCurrency] = useState("INR - ₹");
   const [filterOwner, setFilterOwner] = useState("");
-  const [filterController, setFilterController] = useState("Ramesh Babu");
+  const [filterController, setFilterController] = useState("");
 
   // Modals
   const [isCreateBudgetOpen, setIsCreateBudgetOpen] = useState(false);
@@ -147,23 +147,23 @@ function BudgetControlFormPage() {
   const [isVersionHistoryOpen, setIsVersionHistoryOpen] = useState(false);
 
   // New Budget Form State
-  const [newDirectCost, setNewDirectCost] = useState(142.0);
-  const [newIndirectCost, setNewIndirectCost] = useState(18.0);
+  const [newDirectCost, setNewDirectCost] = useState(0);
+  const [newIndirectCost, setNewIndirectCost] = useState(0);
   const [newContingency, setNewContingency] = useState(15.0);
 
   // Add Line Form State
-  const [newLineCode, setNewLineCode] = useState("2.4");
-  const [newLineDesc, setNewLineDesc] = useState("Thermal Interface Validation");
-  const [newLineBudget, setNewLineBudget] = useState(3.5);
+  const [newLineCode, setNewLineCode] = useState("");
+  const [newLineDesc, setNewLineDesc] = useState("");
+  const [newLineBudget, setNewLineBudget] = useState(0);
   const [newLineCommitted, setNewLineCommitted] = useState(1.2);
   const [newLineActual, setNewLineActual] = useState(0.8);
   const [newLineForecast, setNewLineForecast] = useState(3.4);
 
   // New Change Request Form State
   const [bcrWbs, setBcrWbs] = useState("2.0 Engineering");
-  const [bcrAmount, setBcrAmount] = useState(2.8);
+  const [bcrAmount, setBcrAmount] = useState(0);
   const [bcrReason, setBcrReason] = useState(
-    "Additional engineering effort caused by customer design scope changes.",
+    "",
   );
 
   const toggleExpand = (code: string) => {
@@ -422,7 +422,7 @@ ${wbsBudgets
                   Approved
                 </span>
                 <span className="hidden md:inline-block font-mono text-xs text-muted-foreground">
-                  PRJ-2026-0195
+                  —
                 </span>
               </div>
 
@@ -505,9 +505,7 @@ ${wbsBudgets
                       onChange={(e) => setFilterProject(e.target.value)}
                       className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                     >
-                      <option>Smart EV Charging Infrastructure</option>
-                      <option>Solar Energy Plant Phase 2</option>
-                      <option>Industrial Automation Hub</option>
+                      <option value="">All projects</option>
                     </select>
                   </div>
 
@@ -516,7 +514,7 @@ ${wbsBudgets
                       Project Code
                     </span>
                     <div className="h-8 px-2.5 flex items-center font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                      PRJ-2026-0195
+                      —
                     </div>
                   </div>
 
@@ -545,7 +543,7 @@ ${wbsBudgets
                       Baseline Date
                     </span>
                     <div className="h-8 px-2 flex items-center justify-between font-medium text-xs bg-slate-50 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                      <span>01 Sep 2026</span>
+                      <span>—</span>
                       <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground" />
                     </div>
                   </div>
@@ -639,8 +637,7 @@ ${wbsBudgets
                       onChange={(e) => setFilterOwner(e.target.value)}
                       className="h-8 w-full text-xs font-medium rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                     >
-                      <option>Arun Kumar</option>
-                      <option>Suresh Kumar</option>
+                      <option value="">All owners</option>
                     </select>
                   </div>
 
@@ -653,8 +650,7 @@ ${wbsBudgets
                       onChange={(e) => setFilterController(e.target.value)}
                       className="h-8 w-full text-xs font-medium rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                     >
-                      <option>Ramesh Babu</option>
-                      <option>Finance Operations</option>
+                      <option value="">All controllers</option>
                     </select>
                   </div>
 
@@ -677,7 +673,7 @@ ${wbsBudgets
                   <div>
                     <span className="text-muted-foreground text-[11px] block">Baseline ID</span>
                     <span className="font-mono font-bold text-slate-900 dark:text-white text-xs">
-                      BL-2026-001
+                      —
                     </span>
                   </div>
                   <div>
@@ -740,7 +736,7 @@ ${wbsBudgets
                   Approved Budget
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  ₹ 175.00 L
+                  —
                 </span>
                 <span className="text-[10px] text-primary font-semibold block mt-1">
                   100% of Baseline
@@ -767,10 +763,10 @@ ${wbsBudgets
                   Committed Cost
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  ₹ 128.50 L
+                  —
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
-                  73.43% of Budget
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -794,10 +790,10 @@ ${wbsBudgets
                   Actual Cost
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  ₹ 82.40 L
+                  —
                 </span>
                 <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold block mt-1">
-                  47.09% of Budget
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -821,10 +817,10 @@ ${wbsBudgets
                   Forecast Cost
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  ₹ 181.20 L
+                  —
                 </span>
                 <span className="text-[10px] text-primary dark:text-blue-400 font-semibold block mt-1">
-                  103.54% of Budget
+                  —
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary dark:bg-blue-500/20 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -869,7 +865,7 @@ ${wbsBudgets
                   Contingency Left
                 </span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  ₹ 8.50 L
+                  —
                 </span>
                 <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-semibold block mt-1">
                   56.67% of Contingency
@@ -983,7 +979,7 @@ ${wbsBudgets
                     <path d="M 10 50 A 40 40 0 0 1 50 10" fill="none" stroke="#0d9488" strokeWidth="10" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-end pb-1 text-center">
-                    <span className="text-base font-bold font-mono text-slate-900 dark:text-white">47.09%</span>
+                    <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                     <span className="text-[8px] text-muted-foreground uppercase font-semibold">Actual vs Budget</span>
                   </div>
                 </div>
@@ -997,21 +993,21 @@ ${wbsBudgets
                     className="flex justify-between items-center p-1 rounded hover:bg-muted/40 cursor-pointer transition-colors"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-teal-600" /> Actual Cost (₹ 82.40 L)</span>
-                    <span className="font-mono font-bold text-slate-700 dark:text-slate-300">47.09%</span>
+                    <span className="font-mono font-bold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div
                     onClick={() => setIsCommitmentsOpen(true)}
                     className="flex justify-between items-center p-1 rounded hover:bg-muted/40 cursor-pointer transition-colors"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-emerald-500" /> Committed Cost (₹ 128.50 L)</span>
-                    <span className="font-mono font-bold text-slate-700 dark:text-slate-300">73.43%</span>
+                    <span className="font-mono font-bold text-slate-700 dark:text-slate-300">—</span>
                   </div>
                   <div
                     onClick={() => setIsChangeRequestOpen(true)}
                     className="flex justify-between items-center p-1 rounded hover:bg-muted/40 cursor-pointer transition-colors"
                   >
                     <span className="flex items-center gap-1.5"><div className="h-2 w-2 rounded-full bg-blue-500" /> Forecast Cost (₹ 181.20 L)</span>
-                    <span className="font-mono font-bold text-primary">103.54%</span>
+                    <span className="font-mono font-bold text-primary">—</span>
                   </div>
                 </div>
               </CardContent>
@@ -1034,34 +1030,10 @@ ${wbsBudgets
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 text-[11px]">
-                    <tr
-                      onClick={() => toast.info("Direct Cost consists of Materials, Direct Labour, Subcontracts & Tooling.")}
-                      className="hover:bg-muted/30 cursor-pointer"
-                    >
-                      <td className="py-2 text-slate-800 dark:text-slate-200 font-medium">Direct Cost</td>
-                      <td className="py-2 font-mono font-semibold">₹ 142.00 L</td>
-                      <td className="py-2 pr-1 text-right font-mono">81.14%</td>
-                    </tr>
-                    <tr
-                      onClick={() => toast.info("Indirect Cost includes PMO, Compliance QA, and Project Overheads.")}
-                      className="hover:bg-muted/30 cursor-pointer"
-                    >
-                      <td className="py-2 text-slate-800 dark:text-slate-200 font-medium">Indirect Cost</td>
-                      <td className="py-2 font-mono font-semibold">₹ 18.00 L</td>
-                      <td className="py-2 pr-1 text-right font-mono">10.29%</td>
-                    </tr>
-                    <tr
-                      onClick={() => setIsContingencyOpen(true)}
-                      className="hover:bg-muted/30 cursor-pointer"
-                    >
-                      <td className="py-2 text-slate-800 dark:text-slate-200 font-medium">Contingency</td>
-                      <td className="py-2 font-mono font-semibold text-primary">₹ 15.00 L</td>
-                      <td className="py-2 pr-1 text-right font-mono">8.57%</td>
-                    </tr>
-                    <tr className="border-t-2 font-bold bg-muted/20">
-                      <td className="py-2 pl-1">Total Budget</td>
-                      <td className="py-2 font-mono text-primary">₹ 175.00 L</td>
-                      <td className="py-2 pr-1 text-right font-mono">100%</td>
+                    <tr>
+                      <td colSpan={3} className="py-6 text-center text-xs text-muted-foreground">
+                        Nothing recorded yet
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -1103,11 +1075,11 @@ ${wbsBudgets
                     <text x="10" y="114" fontSize="7" fill="#94a3b8">0</text>
 
                     {/* Forecast line (Navy) */}
-                    <polyline fill="none" stroke="#0A3C75" strokeWidth="1.5" points="35,58 75,54 115,49 155,42 195,35 245,30" />
+                    <polyline fill="none" stroke="#0A3C75" strokeWidth="1.5" points="" />
                     {/* Committed line (Green) */}
-                    <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="35,80 75,72 115,64 155,56 195,54 245,48" />
+                    <polyline fill="none" stroke="#10b981" strokeWidth="1.5" points="" />
                     {/* Actual line (Orange) */}
-                    <polyline fill="none" stroke="#f59e0b" strokeWidth="1.5" points="35,96 75,91 115,86 155,80 195,75 245,71" />
+                    <polyline fill="none" stroke="#f59e0b" strokeWidth="1.5" points="" />
 
                     <circle cx="245" cy="30" r="2.5" fill="#0A3C75" />
                     <circle cx="245" cy="48" r="2.5" fill="#10b981" />
@@ -1389,13 +1361,12 @@ ${wbsBudgets
                         <td className="p-2.5 pl-3" colSpan={2}>
                           Total Project Budget
                         </td>
-                        <td className="p-2.5 font-mono text-primary">₹ 175.00 L</td>
-                        <td className="p-2.5 font-mono">₹ 128.50 L</td>
-                        <td className="p-2.5 font-mono">₹ 82.40 L</td>
-                        <td className="p-2.5 font-mono">₹ 181.20 L</td>
+                        <td className="p-2.5 font-mono text-primary">—</td>
+                        <td className="p-2.5 font-mono">—</td>
+                        <td className="p-2.5 font-mono">—</td>
+                        <td className="p-2.5 font-mono">—</td>
                         <td className="p-2.5 font-mono text-rose-600">-₹ 6.20 L</td>
-                        <td className="p-2.5 font-mono text-rose-600">-3.54%</td>
-                        <td className="p-2.5 font-mono">47.09%</td>
+                        <td className="p-2.5 font-mono">—</td>
                         <td className="p-2.5">
                           <Badge variant="outline" className="text-[9px] bg-rose-50 text-rose-700 border-rose-300">
                             Over Budget
@@ -1651,14 +1622,7 @@ ${wbsBudgets
                   </svg>
                 </div>
                 <div className="space-y-1 text-[10.5px]">
-                  {[
-                    { name: "Material", val: "₹ 68.00 L (38.86%)", color: "bg-blue-500", wbs: "3.0" },
-                    { name: "Labour", val: "₹ 28.00 L (16.00%)", color: "bg-emerald-500", wbs: "2.0" },
-                    { name: "Subcontract", val: "₹ 25.00 L (14.29%)", color: "bg-cyan-500", wbs: "5.0" },
-                    { name: "Equipment", val: "₹ 18.00 L (10.29%)", color: "bg-amber-500", wbs: "4.0" },
-                    { name: "Other Costs", val: "₹ 21.00 L (12.00%)", color: "bg-yellow-500", wbs: "1.0" },
-                    { name: "Contingency", val: "₹ 15.00 L (8.57%)", color: "bg-blue-900", wbs: "All" },
-                  ].map((cat) => (
+                  {([] as Array<{ name: string; val: string; color: string; wbs: string }>).map((cat) => (
                     <div
                       key={cat.name}
                       onClick={() => {
@@ -1701,12 +1665,7 @@ ${wbsBudgets
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40 text-[11px]">
-                    {[
-                      { code: "2.0", desc: "Engineering", var: "-₹ 2.80 L", pct: "-15.56%", badge: "Over Budget", color: "text-rose-600" },
-                      { code: "3.0", desc: "Procurement", var: "-₹ 1.00 L", pct: "-1.18%", badge: "Over Budget", color: "text-rose-600" },
-                      { code: "4.0", desc: "Production", var: "-₹ 1.00 L", pct: "-3.13%", badge: "High Usage", color: "text-rose-600" },
-                      { code: "5.0", desc: "Installation", var: "+₹ 1.00 L", pct: "+5.56%", badge: "Monitor", color: "text-emerald-600" },
-                    ].map((v) => (
+                    {([] as Array<{ code: string; desc: string; var: string; pct: string; badge: string; color: string }>).map((v) => (
                       <tr
                         key={v.code}
                         onClick={() => {
@@ -1758,15 +1717,15 @@ ${wbsBudgets
                 <div className="space-y-1.5 text-[11px]">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Baseline Date:</span>
-                    <span className="font-mono font-semibold">01 Sep 2026</span>
+                    <span className="font-mono font-semibold">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Last Forecast Date:</span>
-                    <span className="font-mono font-semibold">01 Sep 2026</span>
+                    <span className="font-mono font-semibold">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Next Forecast Date:</span>
-                    <span className="font-mono font-semibold">15 Oct 2026</span>
+                    <span className="font-mono font-semibold">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-muted-foreground">Approval Status:</span>
@@ -2128,11 +2087,11 @@ ${wbsBudgets
                 <span className="font-bold text-slate-800 dark:text-slate-200 block">Impact Analysis:</span>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Schedule Impact:</span>
-                  <span className="font-bold text-amber-600">+2 Days</span>
+                  <span className="font-bold text-amber-600">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Resource Impact:</span>
-                  <span className="font-mono font-semibold">+160 Hours</span>
+                  <span className="font-mono font-semibold">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Contingency Drawdown:</span>
@@ -2166,19 +2125,19 @@ ${wbsBudgets
             <div className="grid grid-cols-2 gap-2.5 text-xs">
               <div className="p-2.5 border rounded-lg">
                 <span className="text-muted-foreground text-[10px] block">BAC (Budget at Completion)</span>
-                <span className="font-mono font-bold text-sm">₹ 175.0 L</span>
+                <span className="font-mono font-bold text-sm">—</span>
               </div>
               <div className="p-2.5 border rounded-lg">
                 <span className="text-muted-foreground text-[10px] block">PV (Planned Value)</span>
-                <span className="font-mono font-bold text-sm">₹ 96.0 L</span>
+                <span className="font-mono font-bold text-sm">—</span>
               </div>
               <div className="p-2.5 border rounded-lg">
                 <span className="text-muted-foreground text-[10px] block">EV (Earned Value)</span>
-                <span className="font-mono font-bold text-sm text-primary">₹ 91.0 L</span>
+                <span className="font-mono font-bold text-sm text-primary">—</span>
               </div>
               <div className="p-2.5 border rounded-lg">
                 <span className="text-muted-foreground text-[10px] block">AC (Actual Cost)</span>
-                <span className="font-mono font-bold text-sm text-amber-600">₹ 82.4 L</span>
+                <span className="font-mono font-bold text-sm text-amber-600">—</span>
               </div>
               <div className="p-2.5 border rounded-lg bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200">
                 <span className="text-muted-foreground text-[10px] block">CPI (Cost Performance Index)</span>
@@ -2190,7 +2149,7 @@ ${wbsBudgets
               </div>
               <div className="p-2.5 border rounded-lg">
                 <span className="text-muted-foreground text-[10px] block">EAC (Estimate at Completion)</span>
-                <span className="font-mono font-bold text-sm">₹ 159.1 L</span>
+                <span className="font-mono font-bold text-sm">—</span>
               </div>
               <div className="p-2.5 border rounded-lg">
                 <span className="text-muted-foreground text-[10px] block">VAC (Variance at Completion)</span>
@@ -2257,13 +2216,7 @@ ${wbsBudgets
               </DialogDescription>
             </DialogHeader>
             <div className="divide-y border rounded-lg p-2 text-xs">
-              {[
-                { po: "PO-2026-0811", vendor: "ABB Power Conversion", wbs: "3.1", desc: "SiC High-Voltage Power Modules", amount: "₹ 48.00 L", status: "Partially Incurred" },
-                { po: "PO-2026-0814", vendor: "Lapp India Cables", wbs: "3.2", desc: "DC Fast Charge Liquid-Cooled Cables", amount: "₹ 22.00 L", status: "Issued" },
-                { po: "PO-2026-0820", vendor: "Schneider Enclosures", wbs: "4.1", desc: "Weatherproof IP55 Powder Coated Cabinets", amount: "₹ 14.50 L", status: "In Production" },
-                { po: "PO-2026-0825", vendor: "Siemens Switchgear", wbs: "5.2", desc: "11kV Breakers & Isolators", amount: "₹ 8.00 L", status: "Pending Delivery" },
-                { po: "PO-2026-0830", vendor: "Tata Elxsi", wbs: "2.3", desc: "Firmware Compliance & OCPP Cloud Stack", amount: "₹ 3.00 L", status: "Milestone 1 Met" },
-              ].map((row) => (
+              {([] as Array<{ po: string; vendor: string; wbs: string; desc: string; amount: string; status: string }>).map((row) => (
                 <div key={row.po} className="py-2 flex items-center justify-between">
                   <div>
                     <span className="font-mono font-bold text-primary block">{row.po} — {row.vendor}</span>
@@ -2298,30 +2251,30 @@ ${wbsBudgets
               <div className="grid grid-cols-3 gap-2 text-center p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border">
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Allocated</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-white">₹ 15.00 L</span>
+                  <span className="font-mono font-bold text-slate-900 dark:text-white">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Utilized (BCRs)</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 6.50 L</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground block">Available</span>
-                  <span className="font-mono font-bold text-emerald-600">₹ 8.50 L</span>
+                  <span className="font-mono font-bold text-emerald-600">—</span>
                 </div>
               </div>
               <div className="space-y-1.5 border rounded-lg p-2.5">
                 <span className="font-bold text-muted-foreground text-[10px] uppercase block">Drawdown Log</span>
                 <div className="flex justify-between py-1 border-b">
                   <span>BCR-001 (Civil Ground Stabilization):</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 2.50 L</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div className="flex justify-between py-1 border-b">
                   <span>BCR-002 (Grid Substation Tariff Modification):</span>
-                  <span className="font-mono font-bold text-rose-600">₹ 4.00 L</span>
+                  <span className="font-mono font-bold text-rose-600">—</span>
                 </div>
                 <div className="flex justify-between py-1 text-primary">
                   <span>Pending BCR-004 (Engineering scope adjustment):</span>
-                  <span className="font-mono font-bold">₹ 2.80 L</span>
+                  <span className="font-mono font-bold">—</span>
                 </div>
               </div>
             </div>

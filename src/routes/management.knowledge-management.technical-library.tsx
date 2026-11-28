@@ -134,7 +134,7 @@ function TechnicalLibraryPage() {
   const [newParamName, setNewParamName] = useState("");
   const [newParamVal, setNewParamVal] = useState("");
   const [newParamUnit, setNewParamUnit] = useState("");
-  const [newParamTol, setNewParamTol] = useState("±5%");
+  const [newParamTol, setNewParamTol] = useState("");
 
   const [showMoreActions, setShowMoreActions] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(100);
@@ -657,7 +657,7 @@ function TechnicalLibraryPage() {
                     <div className="flex items-center gap-1 font-mono">
                       <span>1</span>
                       <span>/</span>
-                      <span>42</span>
+                      <span>—</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <button
@@ -967,7 +967,7 @@ function TechnicalLibraryPage() {
                     </div>
                     <div>
                       <div className="font-semibold text-slate-800">Draft</div>
-                      <div className="text-[10px] text-slate-400">10-Jul-2026</div>
+                      <div className="text-[10px] text-slate-400">—</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -976,7 +976,7 @@ function TechnicalLibraryPage() {
                     </div>
                     <div>
                       <div className="font-semibold text-slate-800">Technical Review</div>
-                      <div className="text-[10px] text-slate-400">20-Jul-2026</div>
+                      <div className="text-[10px] text-slate-400">—</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -985,7 +985,7 @@ function TechnicalLibraryPage() {
                     </div>
                     <div>
                       <div className="font-semibold text-slate-800">Quality Review</div>
-                      <div className="text-[10px] text-slate-400">25-Jul-2026</div>
+                      <div className="text-[10px] text-slate-400">—</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -994,7 +994,7 @@ function TechnicalLibraryPage() {
                     </div>
                     <div>
                       <div className="font-bold text-blue-700">Approved</div>
-                      <div className="text-[10px] text-blue-500 font-medium">01-Aug-2026</div>
+                      <div className="text-[10px] text-blue-500 font-medium">—</div>
                     </div>
                   </div>
                 </div>

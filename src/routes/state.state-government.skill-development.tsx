@@ -115,7 +115,7 @@ function SkillDevelopmentPage() {
   const [companyEntity, setCompanyEntity] = useState("Magnertia Private Limited");
   const [officialAgencyName, setOfficialAgencyName] = useState("");
   const [stateName, setStateName] = useState("Tamil Nadu");
-  const [districtServiceArea, setDistrictServiceArea] = useState("Namakkal");
+  const [districtServiceArea, setDistrictServiceArea] = useState("");
   const [agencyType, setAgencyType] = useState("State Skill Development Mission");
   const [adminDepartment, setAdminDepartment] = useState("");
   const [mandateServices, setMandateServices] = useState("");
@@ -138,13 +138,13 @@ function SkillDevelopmentPage() {
     "EV Charging Systems",
   ]);
   const [industrySector, setIndustrySector] = useState(
-    "EV Charging / Power Electronics / Robotics"
+    ""
   );
   const [targetProgramme, setTargetProgramme] = useState("");
   const [deliveryModel, setDeliveryModel] = useState("Industry-led practical training");
   const [expectedTrainees, setExpectedTrainees] = useState("");
   const [trainingDuration, setTrainingDuration] = useState("");
-  const [deliveryLocation, setDeliveryLocation] = useState("Coimbatore / Namakkal, Tamil Nadu");
+  const [deliveryLocation, setDeliveryLocation] = useState("");
 
   // 4. Funding, Certification & Placement
   const [fundingArrangement, setFundingArrangement] = useState("To be assessed");

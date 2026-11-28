@@ -128,45 +128,15 @@ export const Route = createFileRoute("/management/hrm-management/career-developm
 
 // --- Data Models ---
 
-const READINESS_BREAKDOWN_PIE = [
-  { name: "Performance", value: 90, color: "#10B981" },
-  { name: "Competencies", value: 72, color: "#2563EB" },
-  { name: "Skills", value: 75, color: "#06B6D4" },
-  { name: "Experience", value: 80, color: "#0A3C75" },
-  { name: "Leadership", value: 65, color: "#F59E0B" },
-  { name: "Certifications", value: 70, color: "#EC4899" },
-];
+const READINESS_BREAKDOWN_PIE = [] as Array<{ name: string; value: number; color: string }>;
 
-const SUCCESSOR_PIPELINE_PIE = [
-  { name: "Ready Now", value: 1, percentage: "17%", color: "#10B981" },
-  { name: "Ready in 1 Year", value: 2, percentage: "33%", color: "#2563EB" },
-  { name: "Ready in 2-3 Years", value: 2, percentage: "33%", color: "#F59E0B" },
-  { name: "Developing", value: 1, percentage: "17%", color: "#0A3C75" },
-];
+const SUCCESSOR_PIPELINE_PIE = [] as Array<{ name: string; value: number; percentage: string; color: string }>;
 
-const COMPETENCY_GAPS = [
-  { name: "Leadership & Mentoring", req: 4, cur: 3, gap: 1, priority: "High" },
-  { name: "Strategic Architectural Thinking", req: 4, cur: 3, gap: 1, priority: "High" },
-  { name: "Cross-Functional Influence", req: 4, cur: 3, gap: 1, priority: "Medium" },
-  { name: "Talent Bench Development", req: 4, cur: 3, gap: 1, priority: "Medium" },
-  { name: "Capital & R&D Budgeting", req: 3, cur: 2, gap: 1, priority: "Medium" },
-];
+const COMPETENCY_GAPS = [] as Array<{ name: string; req: number; cur: number; gap: number; priority: string }>;
 
-const DEVELOPMENT_PLANS = [
-  { area: "Architecture Rotation", plan: "Executive Architecture Shadowing with VP Engineering", target: "30 Sep 2024", progress: 70, status: "In Progress" },
-  { area: "Strategic Initiative", plan: "Lead Cross-Functional Electric Powertrain Pilot Team", target: "31 Aug 2024", progress: 60, status: "In Progress" },
-  { area: "Succession Bench", plan: "Key Role Succession Shadowing for Lead Mechanical Engineer", target: "30 Jun 2024", progress: 80, status: "In Progress" },
-  { area: "Enterprise Governance", plan: "Shadow FY25 R&D Budget Planning & Capital Allocation", target: "15 Nov 2024", progress: 40, status: "In Progress" },
-  { area: "Mentorship Cadence", plan: "Bi-Weekly Executive Leadership Mentoring with Arun Kumar", target: "Ongoing", progress: 75, status: "In Progress" },
-];
+const DEVELOPMENT_PLANS = [] as Array<{ area: string; plan: string; target: string; progress: number; status: string }>;
 
-const MILESTONES = [
-  { title: "Complete 6-Month Architecture Shadowing Rotation", target: "30 Sep 2024", progress: 70, status: "On Track" },
-  { title: "Deliver Lead Mechanical System Design Review for Alpha Prototype", target: "30 Jun 2024", progress: 80, status: "On Track" },
-  { title: "Conduct 3 Junior Engineer Mentorship Cohorts", target: "31 Jul 2024", progress: 40, status: "On Track" },
-  { title: "Attain Senior Engineering Board Readiness Clearance", target: "15 Nov 2024", progress: 20, status: "On Track" },
-  { title: "Promotion Gate Review for Lead Engineer Role", target: "30 Sep 2026", progress: 0, status: "Upcoming" },
-];
+const MILESTONES = [] as Array<{ title: string; target: string; progress: number; status: string }>;
 
 const CAREER_REVIEWS: { date: string; reviewer: string; readiness: string; recommendation: string }[] = [];
 
@@ -251,7 +221,7 @@ function CareerDevelopmentPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Plan Number</span>
-              <div className="font-mono font-bold text-slate-900 text-sm truncate">CDP-2024-00025</div>
+              <div className="font-mono font-bold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
@@ -271,7 +241,7 @@ function CareerDevelopmentPage() {
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Target Date</span>
-              <div className="font-mono font-semibold text-slate-900 text-sm truncate">30 Sep 2026</div>
+              <div className="font-mono font-semibold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-0.5">
@@ -289,7 +259,7 @@ function CareerDevelopmentPage() {
                   <path className="text-slate-200" strokeWidth="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                   <path className="text-emerald-600" strokeDasharray="78, 100" strokeWidth="3.5" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
-                <span className="absolute font-mono text-[10px] font-extrabold text-slate-900 tracking-tight">78%</span>
+                <span className="absolute font-mono text-[10px] font-extrabold text-slate-900 tracking-tight">—</span>
               </div>
               <div>
                 <div className="text-[10px] text-muted-foreground font-semibold">Overall Readiness</div>
@@ -304,7 +274,7 @@ function CareerDevelopmentPage() {
               </div>
               <div>
                 <div className="text-[10px] text-muted-foreground font-semibold">Career Progress</div>
-                <div className="text-sm font-extrabold text-slate-900 font-mono">72%</div>
+                <div className="text-sm font-extrabold text-slate-900 font-mono">—</div>
                 <div className="text-[9px] text-amber-700 font-semibold">On Track</div>
               </div>
             </div>
@@ -316,7 +286,7 @@ function CareerDevelopmentPage() {
               </div>
               <div>
                 <div className="text-[10px] text-muted-foreground font-semibold">Development Progress</div>
-                <div className="text-sm font-extrabold text-blue-700 font-mono">81%</div>
+                <div className="text-sm font-extrabold text-blue-700 font-mono">—</div>
                 <div className="text-[9px] text-blue-700 font-semibold">Good</div>
               </div>
             </div>
@@ -340,7 +310,7 @@ function CareerDevelopmentPage() {
               </div>
               <div>
                 <div className="text-[10px] text-muted-foreground font-semibold">Next Review Date</div>
-                <div className="text-xs font-bold text-slate-900 font-mono mt-0.5">30 Jun 2024</div>
+                <div className="text-xs font-bold text-slate-900 font-mono mt-0.5">—</div>
               </div>
             </div>
 
@@ -468,7 +438,7 @@ function CareerDevelopmentPage() {
                       </RePieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-xs font-extrabold text-slate-900 font-mono">78%</span>
+                      <span className="text-xs font-extrabold text-slate-900 font-mono">—</span>
                       <span className="text-[6px] text-muted-foreground">Overall</span>
                     </div>
                   </div>
@@ -1099,7 +1069,7 @@ function CareerDevelopmentPage() {
                 <input
                   type="date"
                   required
-                  defaultValue="2024-11-30"
+                  
                   className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                 />
               </div>
@@ -1154,7 +1124,7 @@ function CareerDevelopmentPage() {
                 <label className="block font-semibold text-slate-700 mb-1">Short Term Goal (1-2 Years)</label>
                 <input
                   type="text"
-                  defaultValue="Lead a critical project and develop leadership skills"
+                  
                   className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                 />
               </div>
@@ -1163,7 +1133,7 @@ function CareerDevelopmentPage() {
                 <label className="block font-semibold text-slate-700 mb-1">Medium Term Goal (2-4 Years)</label>
                 <input
                   type="text"
-                  defaultValue="Become a Technical Lead and manage small teams"
+                  
                   className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                 />
               </div>
@@ -1172,7 +1142,7 @@ function CareerDevelopmentPage() {
                 <label className="block font-semibold text-slate-700 mb-1">Long Term Goal (5+ Years)</label>
                 <input
                   type="text"
-                  defaultValue="Grow into Engineering Manager role"
+                  
                   className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                 />
               </div>

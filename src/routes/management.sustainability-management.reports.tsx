@@ -152,26 +152,10 @@ const CATEGORIES = [
 ] as const;
 
 // Trend data matching Finance Reports right sidebar
-const GENERATED_TREND_DATA = [
-  { month: "Jan", count: 24 },
-  { month: "Feb", count: 28 },
-  { month: "Mar", count: 32 },
-  { month: "Apr", count: 36 },
-  { month: "May", count: 42 },
-  { month: "Jun", count: 45 },
-  { month: "Jul", count: 48 },
-  { month: "Aug", count: 52 },
-  { month: "Sep", count: 58 },
-];
+const GENERATED_TREND_DATA = [] as Array<{ month: string; count: number }>;
 
 // Distribution data matching Finance Reports donut chart
-const CATEGORY_DISTRIBUTION = [
-  { name: "ESG Disclosures", value: 32, color: "#10B981" },
-  { name: "Carbon & GHG", value: 24, color: "#3B82F6" },
-  { name: "Energy & Power", value: 18, color: "#F59E0B" },
-  { name: "Water & ZLD", value: 12, color: "#06B6D4" },
-  { name: "Waste & Circular", value: 14, color: "#8B5CF6" },
-];
+const CATEGORY_DISTRIBUTION = [] as Array<{ name: string; value: number; color: string }>;
 
 const RECENT_ACTIVITIES: { user: string; action: string; time: string; avatar: string }[] = [];
 
@@ -266,7 +250,7 @@ function SustainabilityReportsPage() {
     purpose: "",
     frequency: "Quarterly" as SustainabilityReportRecord["frequency"],
     format: "PDF" as SustainabilityReportRecord["format"],
-    framework: "BRSR Core / GRI",
+    framework: "",
   });
 
   const [newScheduleInput, setNewScheduleInput] = useState({
@@ -534,7 +518,7 @@ function SustainabilityReportsPage() {
           />
           <StatCard
             label="Total Generations (YTD)"
-            value="348 Runs"
+            value="—"
             neutralText="↑ 24% vs Last Quarter"
             icon={<FileSpreadsheet className="h-5 w-5" />}
             iconBg="bg-purple-500/10"
@@ -1120,7 +1104,7 @@ function SustainabilityReportsPage() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-xs font-bold text-foreground">100%</span>
+                  <span className="text-xs font-bold text-foreground">—</span>
                   <span className="text-[9px] text-muted-foreground">Assurance</span>
                 </div>
               </div>
@@ -1522,15 +1506,15 @@ function SustainabilityReportsPage() {
                   <div className="space-y-1.5 font-mono text-[10px] text-muted-foreground">
                     <div className="flex justify-between py-1 border-b border-border/40">
                       <span>Scope 1 Stationary Combustion (Natural Gas / Diesel)</span>
-                      <span className="font-bold text-foreground">342.8 tCO2e</span>
+                      <span className="font-bold text-foreground">—</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-border/40">
                       <span>Scope 2 Grid Electricity Consumption (Location-Based)</span>
-                      <span className="font-bold text-foreground">905.2 tCO2e</span>
+                      <span className="font-bold text-foreground">—</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-border/40">
                       <span>Solar On-Site Wheeled Power Generation</span>
-                      <span className="font-bold text-emerald-600">842 MWh (48.2%)</span>
+                      <span className="font-bold text-emerald-600">—</span>
                     </div>
                     <div className="flex justify-between py-1">
                       <span>Total Campus Water Withdrawn vs. Recycled</span>

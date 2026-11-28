@@ -61,82 +61,29 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_CORRIDORS = [
-  {
-    id: "COR-2026-0001",
-    name: "Chennai-Bengaluru Industrial Corridor (CBIC)",
-    type: "Industrial Corridor",
-    state: "Tamil Nadu",
-    district: "Tiruvallur",
-    node: "Ponneri Industrial Node",
-    authority: "National Industrial Corridor Development Corporation (NICDC) / TIDCO",
-    status: "Land / Site Shortlisted",
-    investment: "₹45.00 Cr",
-    landArea: "15 Acres",
-    website: "https://www.nicdc.in",
-  },
-  {
-    id: "COR-2026-0002",
-    name: "Delhi-Mumbai Industrial Corridor (DMIC)",
-    type: "Special Investment Region (SIR)",
-    state: "Gujarat",
-    district: "Ahmedabad",
-    node: "Dholera Special Investment Region (DSIR)",
-    authority: "Dholera Industrial City Development Limited (DICDL)",
-    status: "Under Evaluation",
-    investment: "₹65.00 Cr",
-    landArea: "25 Acres",
-    website: "https://dholera.gujarat.gov.in",
-  },
-  {
-    id: "COR-2026-0003",
-    name: "Bengaluru-Mumbai Industrial Corridor (BMIC)",
-    type: "Industrial Node",
-    state: "Karnataka",
-    district: "Tumakuru",
-    node: "Vasanthanarasapura Industrial Area",
-    authority: "Karnataka Industrial Areas Development Board (KIADB) / NICDC",
-    status: "Identified",
-    investment: "₹30.00 Cr",
-    landArea: "10 Acres",
-    website: "https://kiadb.karnataka.gov.in",
-  },
-  {
-    id: "COR-2026-0004",
-    name: "Amritsar-Kolkata Industrial Corridor (AKIC)",
-    type: "Integrated Manufacturing Cluster (IMC)",
-    state: "Punjab",
-    district: "Fatehgarh Sahib",
-    node: "Rajpura Integrated Manufacturing Cluster",
-    authority: "Punjab Information & Communication Technology Corp (PICTC) / NICDC",
-    status: "On Hold",
-    investment: "₹20.00 Cr",
-    landArea: "8 Acres",
-    website: "https://www.nicdc.in",
-  },
-];
+const SAMPLE_CORRIDORS: Array<{ id: string; name: string; type: string; state: string; district: string; node: string; authority: string; status: string; investment: string; landArea: string; website: string }> = [];
 
 export function IndustrialCorridorsPage() {
-  const [selectedCorridor, setSelectedCorridor] = useState(SAMPLE_CORRIDORS[0]);
+  const [selectedCorridor, setSelectedCorridor] = useState<(typeof SAMPLE_CORRIDORS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [corridorId, setCorridorId] = useState("COR-2026-0001");
-  const [corridorName, setCorridorName] = useState(SAMPLE_CORRIDORS[0].name);
-  const [zoneType, setZoneType] = useState(SAMPLE_CORRIDORS[0].type);
-  const [country, setCountry] = useState("India");
-  const [stateUt, setStateUt] = useState(SAMPLE_CORRIDORS[0].state);
-  const [district, setDistrict] = useState(SAMPLE_CORRIDORS[0].district);
-  const [nodeName, setNodeName] = useState(SAMPLE_CORRIDORS[0].node);
-  const [nodalAuthority, setNodalAuthority] = useState(SAMPLE_CORRIDORS[0].authority);
-  const [website, setWebsite] = useState(SAMPLE_CORRIDORS[0].website);
-  const [contactPerson, setContactPerson] = useState("General Manager — Project Allotment");
+  const [corridorId, setCorridorId] = useState("");
+  const [corridorName, setCorridorName] = useState("");
+  const [zoneType, setZoneType] = useState("");
+  const [country, setCountry] = useState("");
+  const [stateUt, setStateUt] = useState("");
+  const [district, setDistrict] = useState("");
+  const [nodeName, setNodeName] = useState("");
+  const [nodalAuthority, setNodalAuthority] = useState("");
+  const [website, setWebsite] = useState("");
+  const [contactPerson, setContactPerson] = useState("");
   const [opportunityStatus, setOpportunityStatus] = useState("Land / Site Shortlisted");
-  const [requiredLandArea, setRequiredLandArea] = useState("15 Acres");
-  const [estimatedInvestment, setEstimatedInvestment] = useState("45,00,00,000");
+  const [requiredLandArea, setRequiredLandArea] = useState("");
+  const [estimatedInvestment, setEstimatedInvestment] = useState("");
   const [incentivesStatus, setIncentivesStatus] = useState("Potential Schemes Identified");
   const [notes, setNotes] = useState(
-    "Targeted for high-power DC fast-charger robotic assembly facility and automated wireless transmitter coil manufacturing. Subsidized power tariff eligible under state EV policy."
+    ""
   );
 
   // Objectives checklist
@@ -284,7 +231,7 @@ export function IndustrialCorridorsPage() {
               <span>Planned Capex</span>
               <TrendingUp className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹160.00 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">EVSE Gigafactory & R&D Hub</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -615,7 +562,7 @@ export function IndustrialCorridorsPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedCorridor.id === item.id && "bg-primary/5 font-semibold"
+                      selectedCorridor?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

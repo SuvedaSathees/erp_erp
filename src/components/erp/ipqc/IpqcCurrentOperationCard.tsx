@@ -145,7 +145,7 @@ export const IpqcCurrentOperationCard: React.FC<IpqcCurrentOperationCardProps> =
               <div className="p-2.5 rounded-lg border border-border/80 space-y-1">
                 <div className="flex items-center justify-between font-semibold">
                   <span>Step 1: Cable Stripping & Ferruling</span>
-                  <span className="text-[10px] text-muted-foreground font-mono">15 sec</span>
+                  <span className="text-[10px] text-muted-foreground font-mono">—</span>
                 </div>
                 <p className="text-muted-foreground text-[11px]">
                   Strip 32A charging cable sheath to 45mm. Crimp bootlace ferrules on L1, N, and PE using pneumatic crimper TOOL-04.
@@ -155,7 +155,7 @@ export const IpqcCurrentOperationCard: React.FC<IpqcCurrentOperationCardProps> =
               <div className="p-2.5 rounded-lg border border-border/80 space-y-1">
                 <div className="flex items-center justify-between font-semibold">
                   <span>Step 2: Terminal Lug Fastening & Torquing</span>
-                  <span className="text-[10px] text-muted-foreground font-mono">20 sec</span>
+                  <span className="text-[10px] text-muted-foreground font-mono">—</span>
                 </div>
                 <p className="text-muted-foreground text-[11px]">
                   Insert ferrules into contactor terminals. Torque screws to exactly <strong className="text-foreground">8.2 N·m (±1.0 N·m)</strong> using calibrated digital torque tool VTT-02.
@@ -165,7 +165,7 @@ export const IpqcCurrentOperationCard: React.FC<IpqcCurrentOperationCardProps> =
               <div className="p-2.5 rounded-lg border border-border/80 space-y-1">
                 <div className="flex items-center justify-between font-semibold">
                   <span>Step 3: Gland Nut Sealing & Pull Test</span>
-                  <span className="text-[10px] text-muted-foreground font-mono">10 sec</span>
+                  <span className="text-[10px] text-muted-foreground font-mono">—</span>
                 </div>
                 <p className="text-muted-foreground text-[11px]">
                   Tighten M25 IP67 cable gland nut until rubber gasket engages fully. Perform 50N axial pull verification.

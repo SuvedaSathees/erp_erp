@@ -107,7 +107,7 @@ function EventsManagementPage() {
                   Active
                 </span>
                 <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-0.5 text-xs font-mono font-bold text-foreground/80 border border-border">
-                  EVT-2026-009
+                  —
                 </span>
                 <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
                   v1.0
@@ -239,16 +239,7 @@ function EventsManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    {[
-                      { time: "09:30 AM", session: "Registration & Networking Breakfast", speaker: "Event Hospitality Team", type: "Reception", duration: "30 min", room: "Grand Foyer", status: "Ready" },
-                      { time: "10:00 AM", session: "Welcome Address & State of Indian EV Tech", speaker: "CEO / Executive Committee", type: "Opening", duration: "15 min", room: "Main Auditorium", status: "Confirmed" },
-                      { time: "10:15 AM", session: "Keynote: Megawatt Charging & Fleet Grid Demands", speaker: "Dr. R. Narayan (Keynote)", type: "Keynote", duration: "30 min", room: "Main Auditorium", status: "Confirmed" },
-                      { time: "10:45 AM", session: "Magnertia Showcase: Autonomous Inductive EVSE", speaker: "Product & R&D Leads", type: "Presentation", duration: "30 min", room: "Main Auditorium", status: "Approved" },
-                      { time: "11:15 AM", session: "Live Pad Demonstration: 150 kW Wireless Power", speaker: "Engineering Demo Crew", type: "Live Demo", duration: "30 min", room: "Demo Hall & Outdoor Bay", status: "Rehearsed" },
-                      { time: "11:45 AM", session: "Fleet Case Study: 40 Commercial EV Turnarounds", speaker: "Vikram Menon (CTO, EV Transit)", type: "Case Study", duration: "20 min", room: "Main Auditorium", status: "Confirmed" },
-                      { time: "12:05 PM", session: "Interactive CPO Panel & Audience Q&A", speaker: "Panel of 4 Industry Leaders", type: "Panel", duration: "25 min", room: "Main Auditorium", status: "Scheduled" },
-                      { time: "12:30 PM", session: "Executive Networking Lunch & B2B Matchmaking", speaker: "Delegates & Sponsors", type: "Networking", duration: "60 min", room: "Banquet Hall & Booths", status: "Catered" },
-                    ].map((row, idx) => (
+                    {([] as Array<{ time: string; session: string; speaker: string; type: string; duration: string; room: string; status: string }>).map((row, idx) => (
                       <tr key={idx} className="hover:bg-muted/30 transition-colors">
                         <td className="py-3 font-mono font-bold text-foreground">{row.time}</td>
                         <td className="py-3 font-semibold text-foreground">{row.session}</td>
@@ -350,12 +341,7 @@ function EventsManagementPage() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {[
-                  { tier: "Standard Delegate", price: "₹2,500", total: 350, sold: 310, checkin: "280 Checked in", color: "border-blue-500/40" },
-                  { tier: "VIP & Enterprise Pass", price: "₹7,500", total: 100, sold: 90, checkin: "85 Checked in", color: "border-purple-500/40" },
-                  { tier: "Exhibitor Booth Staff", price: "Complimentary", total: 50, sold: 50, checkin: "45 Checked in", color: "border-emerald-500/40" },
-                  { tier: "Student / Researcher", price: "₹500", total: 50, sold: 50, checkin: "40 Checked in", color: "border-amber-500/40" },
-                ].map((t, idx) => (
+                {([] as Array<{ tier: string; price: string; total: number; sold: number; checkin: string; color: string }>).map((t, idx) => (
                   <div key={idx} className={cn("rounded-xl border bg-card p-4 space-y-2", t.color)}>
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-sm text-foreground">{t.tier}</span>
@@ -459,13 +445,7 @@ function EventsManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    {[
-                      { role: "Event Management & Coordinators", planned: 10, actual: 10, shift: "08:00 - 18:00 Full Event", status: "Ready" },
-                      { role: "Front Desk & QR Registration Staff", planned: 3, actual: 3, shift: "08:00 - 13:00 Peak Reg", status: "Trained" },
-                      { role: "Technical AV, Audio & Streaming Crew", planned: 4, actual: 4, shift: "07:30 - 18:00 Full Event", status: "Rehearsed" },
-                      { role: "Enterprise Sales & B2B Matchmakers", planned: 6, actual: 6, shift: "09:30 - 17:30 Client Room", status: "Assigned" },
-                      { role: "Product Specialists & Demo Bay Techs", planned: 4, actual: 4, shift: "10:00 - 16:00 Outdoor Bay", status: "Hardware Ready" },
-                    ].map((r, idx) => (
+                    {([] as Array<{ role: string; planned: number; actual: number; shift: string; status: string }>).map((r, idx) => (
                       <tr key={idx} className="hover:bg-muted/30 transition-colors">
                         <td className="py-2.5 font-semibold text-foreground">{r.role}</td>
                         <td className="py-2.5 font-mono font-bold text-foreground">{r.planned}</td>

@@ -62,90 +62,29 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_PROJECTS = [
-  {
-    id: "SCM-2026-0001",
-    name: "Coimbatore Smart City Public EV Charging Network",
-    category: "EV Charging Infrastructure",
-    city: "Coimbatore",
-    state: "Tamil Nadu",
-    location: "RS Puram, Gandhipuram & Airport Nodes",
-    authority: "Coimbatore Smart City Limited (CSCL)",
-    rfpRef: "CSCL/EV/2026/RFP-09",
-    status: "Bid Preparation",
-    deadline: "2026-12-15",
-    projectCost: "₹18.50 Cr",
-    magnertiaBid: "₹14.20 Cr",
-    website: "https://smartcities.gov.in",
-  },
-  {
-    id: "SCM-2026-0002",
-    name: "Pune Smart City Fleet Wireless Charging Corridor",
-    category: "Smart Mobility & Transport",
-    city: "Pune",
-    state: "Maharashtra",
-    location: "Baner-Balewadi High Street & Bus Depots",
-    authority: "Pune Smart City Development Corporation (PSCDCL)",
-    rfpRef: "PSCDCL/MOB/2025/112",
-    status: "Tender Published",
-    deadline: "2026-11-30",
-    projectCost: "₹32.00 Cr",
-    magnertiaBid: "₹26.50 Cr",
-    website: "https://punesmartcity.in",
-  },
-  {
-    id: "SCM-2026-0003",
-    name: "Bhubaneswar Smart Energy & EV Hub Integration",
-    category: "Smart Energy Management",
-    city: "Bhubaneswar",
-    state: "Odisha",
-    location: "Railway Station Plaza & Infocity",
-    authority: "Bhubaneswar Smart City Limited (BSCL)",
-    rfpRef: "BSCL/ENERGY/44-A",
-    status: "Under Evaluation",
-    deadline: "2027-01-20",
-    projectCost: "₹12.00 Cr",
-    magnertiaBid: "₹9.80 Cr",
-    website: "https://smartcitybhubaneswar.gov.in",
-  },
-  {
-    id: "SCM-2026-0004",
-    name: "Surat Smart City IoT Microgrid Charging Infrastructure",
-    category: "IoT & Digital Infrastructure",
-    city: "Surat",
-    state: "Gujarat",
-    location: "BRTS Terminals & Diamond Bourse Complex",
-    authority: "Surat Smart City Development Ltd (SSCDL)",
-    rfpRef: "SSCDL/IOT-EV/2026/03",
-    status: "Awarded",
-    deadline: "2026-08-10",
-    projectCost: "₹24.00 Cr",
-    magnertiaBid: "₹19.50 Cr",
-    website: "https://suratsmartcity.com",
-  },
-];
+const SAMPLE_PROJECTS: Array<{ id: string; name: string; category: string; city: string; state: string; location: string; authority: string; rfpRef: string; status: string; deadline: string; projectCost: string; magnertiaBid: string; website: string }> = [];
 
 export function SmartCitiesMissionPage() {
-  const [selectedProject, setSelectedProject] = useState(SAMPLE_PROJECTS[0]);
+  const [selectedProject, setSelectedProject] = useState<(typeof SAMPLE_PROJECTS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [projectId, setProjectId] = useState("SCM-2026-0001");
-  const [projectName, setProjectName] = useState(SAMPLE_PROJECTS[0].name);
-  const [category, setCategory] = useState(SAMPLE_PROJECTS[0].category);
-  const [city, setCity] = useState(SAMPLE_PROJECTS[0].city);
-  const [stateUt, setStateUt] = useState(SAMPLE_PROJECTS[0].state);
-  const [location, setLocation] = useState(SAMPLE_PROJECTS[0].location);
-  const [authority, setAuthority] = useState(SAMPLE_PROJECTS[0].authority);
-  const [rfpRef, setRfpRef] = useState(SAMPLE_PROJECTS[0].rfpRef);
+  const [projectId, setProjectId] = useState("");
+  const [projectName, setProjectName] = useState("");
+  const [category, setCategory] = useState("");
+  const [city, setCity] = useState("");
+  const [stateUt, setStateUt] = useState("");
+  const [location, setLocation] = useState("");
+  const [authority, setAuthority] = useState("");
+  const [rfpRef, setRfpRef] = useState("");
   const [projectStatus, setProjectStatus] = useState("Bid Preparation");
-  const [deadline, setDeadline] = useState(SAMPLE_PROJECTS[0].deadline);
-  const [projectCost, setProjectCost] = useState("18,50,00,000");
-  const [magnertiaBid, setMagnertiaBid] = useState("14,20,00,000");
-  const [revenueModel, setRevenueModel] = useState("PPP Concession (Capex Subsidy + User Fee Sharing)");
-  const [subsidiesStatus, setSubsidiesStatus] = useState("Central Smart City Grant 50% + State ULB Equity");
-  const [website, setWebsite] = useState(SAMPLE_PROJECTS[0].website);
-  const [contactPerson, setContactPerson] = useState("Chief Technology Officer, Smart City SPV");
+  const [deadline, setDeadline] = useState("");
+  const [projectCost, setProjectCost] = useState("");
+  const [magnertiaBid, setMagnertiaBid] = useState("");
+  const [revenueModel, setRevenueModel] = useState("");
+  const [subsidiesStatus, setSubsidiesStatus] = useState("");
+  const [website, setWebsite] = useState("");
+  const [contactPerson, setContactPerson] = useState("");
 
   // Deliverables Checklist
   const [deliverables, setDeliverables] = useState({
@@ -163,14 +102,14 @@ export function SmartCitiesMissionPage() {
 
   // Due Diligence Checklist
   const [dueDiligence, setDueDiligence] = useState({
-    rfpDocumentStudied: true,
-    siteFeasibilityCompleted: true,
-    discomSubstationNOC: true,
-    emdBankGuaranteeReady: true,
-    consortiumMOUExecuted: true,
+    rfpDocumentStudied: false,
+    siteFeasibilityCompleted: false,
+    discomSubstationNOC: false,
+    emdBankGuaranteeReady: false,
+    consortiumMOUExecuted: false,
     technicalBidPrepared: false,
-    financialModelApproved: true,
-    cybersecurityAuditDone: true,
+    financialModelApproved: false,
+    cybersecurityAuditDone: false,
   });
 
   const toggleDeliverable = (k: keyof typeof deliverables) => {
@@ -295,7 +234,7 @@ export function SmartCitiesMissionPage() {
               <span>Smart Cities Tracked</span>
               <Building2 className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">100 Cities</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">12 RFP Opportunities Live</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -303,7 +242,7 @@ export function SmartCitiesMissionPage() {
               <span>Magnertia Pipeline Value</span>
               <TrendingUp className="h-4 w-4 text-blue-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹70.00 Cr</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Active Bids across 4 Municipalities</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -669,7 +608,7 @@ export function SmartCitiesMissionPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedProject.id === item.id && "bg-primary/5 font-semibold"
+                      selectedProject?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

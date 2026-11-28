@@ -136,12 +136,7 @@ export interface AttendanceException {
 
 
 
-const ATTENDANCE_DONUT = [
-  { name: "Present", value: 8.45, color: "#10B981" },
-  { name: "Break", value: 1.0, color: "#2563EB" },
-  { name: "Overtime", value: 0.95, color: "#F59E0B" },
-  { name: "Shortfall", value: 0.0, color: "#EF4444" },
-];
+const ATTENDANCE_DONUT = [] as Array<{ name: string; value: number; color: string }>;
 
 function AttendanceManagementPage() {
   const queryClient = useQueryClient();
@@ -161,7 +156,7 @@ function AttendanceManagementPage() {
 
   // Form State
   const [punchType, setPunchType] = useState<PunchRecord["type"]>("Check In");
-  const [punchTime, setPunchTime] = useState("09:45");
+  const [punchTime, setPunchTime] = useState("");
   const [regType, setRegType] = useState("Late Mark Correction");
   const [regReason, setRegReason] = useState("");
 
@@ -255,7 +250,7 @@ function AttendanceManagementPage() {
             {/* Employee Quick Identity */}
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono font-bold text-slate-900 text-sm">EMP-000125</span>
+                <span className="font-mono font-bold text-slate-900 text-sm">—</span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Active
                 </span>
@@ -328,7 +323,7 @@ function AttendanceManagementPage() {
               <CalendarDays className="h-4 w-4 text-blue-600" />
               <div>
                 <div className="text-[10px] text-muted-foreground">Work Schedule</div>
-                <div className="font-bold text-slate-900">5 Days</div>
+                <div className="font-bold text-slate-900">—</div>
               </div>
             </div>
 
@@ -588,11 +583,11 @@ function AttendanceManagementPage() {
                 <div className="space-y-1 text-[11px]">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Total Working Days</span>
-                    <span className="font-mono font-bold text-slate-900">22</span>
+                    <span className="font-mono font-bold text-slate-900">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Present Days</span>
-                    <span className="font-mono font-bold text-emerald-700">19</span>
+                    <span className="font-mono font-bold text-emerald-700">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Absent Days</span>
@@ -616,7 +611,7 @@ function AttendanceManagementPage() {
                   </div>
                   <div className="flex justify-between border-t border-slate-100 pt-0.5">
                     <span className="font-semibold text-slate-800">Attendance %</span>
-                    <span className="font-mono font-extrabold text-emerald-700 text-xs">90.91%</span>
+                    <span className="font-mono font-extrabold text-emerald-700 text-xs">—</span>
                   </div>
                 </div>
               </div>
@@ -802,7 +797,7 @@ function AttendanceManagementPage() {
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                       Submitted by Employee
                     </span>
-                    <span className="font-mono text-slate-500">16 May 2024 19:00</span>
+                    <span className="font-mono text-slate-500">—</span>
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -971,34 +966,9 @@ function AttendanceManagementPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  <tr className="hover:bg-slate-50/70">
-                    <td className="py-3 px-3 font-mono font-bold text-slate-900">16 May 2024</td>
-                    <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                        Late Mark (09:38)
-                      </span>
-                    </td>
-                    <td className="py-3 px-3 text-slate-700">Metro signal disruption between Gandhipuram & Tech Park</td>
-                    <td className="py-3 px-3 text-slate-600">Arun Kumar (Engineering Manager)</td>
-                    <td className="py-3 px-3 text-right">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                        Pending Approval
-                      </span>
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-slate-50/70">
-                    <td className="py-3 px-3 font-mono font-bold text-slate-900">08 May 2024</td>
-                    <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-primary border border-blue-200">
-                        On Duty / Client Visit
-                      </span>
-                    </td>
-                    <td className="py-3 px-3 text-slate-700">EV Fleet fast-charger site inspection at Pollachi Depot</td>
-                    <td className="py-3 px-3 text-slate-600">Arun Kumar (Engineering Manager)</td>
-                    <td className="py-3 px-3 text-right">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        Approved
-                      </span>
+                  <tr>
+                    <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                      Nothing recorded yet
                     </td>
                   </tr>
                 </tbody>
@@ -1076,11 +1046,11 @@ function AttendanceManagementPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 text-xs">
               <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
                 <span className="text-[10px] text-emerald-800 font-semibold">Present Days</span>
-                <div className="text-base font-bold font-mono text-emerald-900 mt-1">22.0 Days</div>
+                <div className="text-base font-bold font-mono text-emerald-900 mt-1">—</div>
               </div>
               <div className="p-3 bg-blue-50 rounded-xl border border-blue-200">
                 <span className="text-[10px] text-blue-800 font-semibold">Weekly Offs</span>
-                <div className="text-base font-bold font-mono text-blue-900 mt-1">4.0 Days</div>
+                <div className="text-base font-bold font-mono text-blue-900 mt-1">—</div>
               </div>
               <div className="p-3 bg-amber-50 rounded-xl border border-amber-200">
                 <span className="text-[10px] text-amber-800 font-semibold">Paid Leave</span>
@@ -1088,11 +1058,11 @@ function AttendanceManagementPage() {
               </div>
               <div className="p-3 bg-blue-50 rounded-xl border border-blue-200">
                 <span className="text-[10px] text-primary font-semibold">Comp Off Used</span>
-                <div className="text-base font-bold font-mono text-blue-900 mt-1">0.0 Days</div>
+                <div className="text-base font-bold font-mono text-blue-900 mt-1">—</div>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <span className="text-[10px] text-slate-600 font-semibold">Loss of Pay (LOP)</span>
-                <div className="text-base font-bold font-mono text-slate-800 mt-1">0.0 Days</div>
+                <div className="text-base font-bold font-mono text-slate-800 mt-1">—</div>
               </div>
               <div className="p-3 bg-blue-50 rounded-xl border border-blue-200">
                 <span className="text-[10px] text-primary font-semibold">Total Payable</span>

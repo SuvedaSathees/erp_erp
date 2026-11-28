@@ -128,13 +128,7 @@ export const Route = createFileRoute("/management/hrm-management/travel-expense"
 
 // --- Data Models ---
 
-const TRAVEL_COST_PIE = [
-  { name: "Airfare", value: 9200, percentage: "49.7%", color: "#2563EB" },
-  { name: "Hotel", value: 5000, percentage: "27.0%", color: "#10B981" },
-  { name: "Local Transport", value: 2300, percentage: "12.4%", color: "#F59E0B" },
-  { name: "Meals", value: 1500, percentage: "8.1%", color: "#EC4899" },
-  { name: "Other", value: 500, percentage: "2.8%", color: "#0A3C75" },
-];
+const TRAVEL_COST_PIE = [] as Array<{ name: string; value: number; percentage: string; color: string }>;
 
 const ITINERARY_LIST = [
   { date: "25 May 2024", from: "Coimbatore (CJB)", to: "Bengaluru (BLR)", mode: "Flight", dep: "08:30 AM", arr: "10:20 AM", ref: "6E-4521", status: "Confirmed" },
@@ -143,13 +137,7 @@ const ITINERARY_LIST = [
   { date: "27 May 2024", from: "Bengaluru (BLR)", to: "Coimbatore (CJB)", mode: "Flight", dep: "06:40 PM", arr: "08:15 PM", ref: "6E-4526", status: "Confirmed" },
 ];
 
-const TOP_EXPENSES = [
-  { category: "Airfare", date: "20 May 2024", amount: "9,200", status: "Booked" },
-  { category: "Hotel", date: "20 May 2024", amount: "5,000", status: "Booked" },
-  { category: "Local Transport", date: "-", amount: "2,300", status: "Estimated" },
-  { category: "Meals", date: "-", amount: "1,500", status: "Estimated" },
-  { category: "Other", date: "-", amount: "500", status: "Estimated" },
-];
+const TOP_EXPENSES = [] as Array<{ category: string; date: string; amount: string; status: string }>;
 
 function TravelManagementPage() {
   const [activeTab, setActiveTab] = useState<string>("itinerary");
@@ -248,7 +236,7 @@ function TravelManagementPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Travel Requisition</span>
-              <div className="font-mono font-bold text-slate-900 text-sm truncate">TRV-2024-00128</div>
+              <div className="font-mono font-bold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
@@ -268,12 +256,12 @@ function TravelManagementPage() {
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Cost Center</span>
-              <div className="font-mono font-semibold text-slate-900 text-sm truncate">CC-ENG-001</div>
+              <div className="font-mono font-semibold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-0.5">
               <span className="text-[10px] text-emerald-800 font-semibold uppercase tracking-wider">Charge Project</span>
-              <div className="font-mono font-bold text-emerald-700 text-sm truncate">PMP-00045</div>
+              <div className="font-mono font-bold text-emerald-700 text-sm truncate">—</div>
             </div>
           </div>
 
@@ -291,12 +279,12 @@ function TravelManagementPage() {
 
             <div>
               <div className="text-[10px] text-muted-foreground">Departure</div>
-              <div className="font-semibold text-slate-900 font-mono text-[11px]">25 May 2024, 08:30 AM</div>
+              <div className="font-semibold text-slate-900 font-mono text-[11px]">—</div>
             </div>
 
             <div>
               <div className="text-[10px] text-muted-foreground">Return</div>
-              <div className="font-semibold text-slate-900 font-mono text-[11px]">27 May 2024, 08:15 PM</div>
+              <div className="font-semibold text-slate-900 font-mono text-[11px]">—</div>
             </div>
 
             <div>
@@ -306,12 +294,12 @@ function TravelManagementPage() {
 
             <div>
               <div className="text-[10px] text-muted-foreground">Estimated Cost</div>
-              <div className="font-bold text-slate-900 font-mono">₹ 18,500</div>
+              <div className="font-bold text-slate-900 font-mono">—</div>
             </div>
 
             <div>
               <div className="text-[10px] text-muted-foreground">Advance</div>
-              <div className="font-bold text-emerald-700 font-mono">₹ 10,000</div>
+              <div className="font-bold text-emerald-700 font-mono">—</div>
             </div>
 
             <div>
@@ -409,7 +397,7 @@ function TravelManagementPage() {
                   </div>
                   <div>
                     <span className="text-slate-400 text-[9px]">Expected Return</span>
-                    <div className="font-bold text-slate-800">27 May 2024</div>
+                    <div className="font-bold text-slate-800">—</div>
                   </div>
                 </div>
               </div>
@@ -441,7 +429,7 @@ function TravelManagementPage() {
                       </RePieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-xs font-extrabold text-slate-900 font-mono">₹ 18,500</span>
+                      <span className="text-xs font-extrabold text-slate-900 font-mono">—</span>
                       <span className="text-[7px] text-muted-foreground">Total Cost</span>
                     </div>
                   </div>
@@ -473,11 +461,11 @@ function TravelManagementPage() {
                 <div className="space-y-1.5 text-[10px]">
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Advance Disbursed</span>
-                    <span className="font-mono font-bold text-slate-900">₹ 10,000</span>
+                    <span className="font-mono font-bold text-slate-900">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Estimated Total Cost</span>
-                    <span className="font-mono font-bold text-slate-900">₹ 18,500</span>
+                    <span className="font-mono font-bold text-slate-900">—</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Advance Mode</span>
@@ -485,11 +473,11 @@ function TravelManagementPage() {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Disbursed Date</span>
-                    <span className="font-mono text-slate-600">22 May 2024</span>
+                    <span className="font-mono text-slate-600">—</span>
                   </div>
                   <div className="flex justify-between items-center pt-1 border-t border-slate-100">
                     <span className="font-bold text-slate-700">Net Payable Balance</span>
-                    <span className="font-mono font-extrabold text-emerald-700">₹ 8,500</span>
+                    <span className="font-mono font-extrabold text-emerald-700">—</span>
                   </div>
                 </div>
 
@@ -519,11 +507,11 @@ function TravelManagementPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Hotel Check-In</span>
-                    <span className="font-mono text-slate-700">25 May 2024</span>
+                    <span className="font-mono text-slate-700">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Hotel Check-Out</span>
-                    <span className="font-mono text-slate-700">27 May 2024</span>
+                    <span className="font-mono text-slate-700">—</span>
                   </div>
                 </div>
 
@@ -607,7 +595,7 @@ function TravelManagementPage() {
                       <Plane className="h-3.5 w-3.5 text-blue-600" />
                       <div>
                         <div className="font-bold text-slate-900">Departure Flight 6E-4521</div>
-                        <div className="text-[9px] text-muted-foreground font-mono">25 May 2024, 08:30 AM</div>
+                        <div className="text-[9px] text-muted-foreground font-mono">—</div>
                       </div>
                     </div>
                     <span className="px-1.5 py-0.2 rounded-md font-bold bg-blue-50 text-blue-700 text-[9px]">Today</span>
@@ -618,7 +606,7 @@ function TravelManagementPage() {
                       <Calendar className="h-3.5 w-3.5 text-emerald-600" />
                       <div>
                         <div className="font-bold text-slate-900">Client Strategy Meeting</div>
-                        <div className="text-[9px] text-muted-foreground font-mono">25 May 2024, 11:00 AM</div>
+                        <div className="text-[9px] text-muted-foreground font-mono">—</div>
                       </div>
                     </div>
                     <span className="px-1.5 py-0.2 rounded-md font-bold bg-emerald-50 text-emerald-700 text-[9px]">Today</span>
@@ -629,7 +617,7 @@ function TravelManagementPage() {
                       <Users className="h-3.5 w-3.5 text-primary" />
                       <div>
                         <div className="font-bold text-slate-900">Project Review & Demo</div>
-                        <div className="text-[9px] text-muted-foreground font-mono">26 May 2024, 10:00 AM</div>
+                        <div className="text-[9px] text-muted-foreground font-mono">—</div>
                       </div>
                     </div>
                     <span className="px-1.5 py-0.2 rounded-md font-bold bg-blue-50 text-primary text-[9px]">Tomorrow</span>
@@ -640,7 +628,7 @@ function TravelManagementPage() {
                       <Plane className="h-3.5 w-3.5 text-primary" />
                       <div>
                         <div className="font-bold text-slate-900">Return Flight 6E-4528</div>
-                        <div className="text-[9px] text-muted-foreground font-mono">27 May 2024, 06:40 PM</div>
+                        <div className="text-[9px] text-muted-foreground font-mono">—</div>
                       </div>
                     </div>
                     <span className="px-1.5 py-0.2 rounded-md font-bold bg-slate-100 text-slate-600 text-[9px]">Day After</span>
@@ -737,7 +725,7 @@ function TravelManagementPage() {
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="font-bold text-slate-900">Finance Approval</div>
-                      <div className="text-[8px] text-slate-400 font-mono">21 May 2024, 10:15 AM</div>
+                      <div className="text-[8px] text-slate-400 font-mono">—</div>
                     </div>
                   </div>
 
@@ -745,7 +733,7 @@ function TravelManagementPage() {
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="font-bold text-slate-900">Manager Approval</div>
-                      <div className="text-[8px] text-slate-400 font-mono">20 May 2024, 05:20 PM</div>
+                      <div className="text-[8px] text-slate-400 font-mono">—</div>
                     </div>
                   </div>
 
@@ -753,7 +741,7 @@ function TravelManagementPage() {
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="font-bold text-slate-900">Submitted</div>
-                      <div className="text-[8px] text-slate-400 font-mono">20 May 2024, 04:30 PM</div>
+                      <div className="text-[8px] text-slate-400 font-mono">—</div>
                     </div>
                   </div>
 
@@ -761,7 +749,7 @@ function TravelManagementPage() {
                     <Clock className="h-3.5 w-3.5 text-slate-400 mt-0.5 shrink-0" />
                     <div>
                       <div className="font-medium text-slate-600">Draft Created</div>
-                      <div className="text-[8px] text-slate-400 font-mono">20 May 2024, 03:45 PM</div>
+                      <div className="text-[8px] text-slate-400 font-mono">—</div>
                     </div>
                   </div>
                 </div>
@@ -886,10 +874,7 @@ function TravelManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { flight: "6E-4521 (Indigo)", from: "Coimbatore (CJB)", to: "Bengaluru (BLR)", dep: "25 May 2024, 08:30 AM", arr: "25 May 2024, 09:25 AM", seat: "Economy • 14B", pnr: "PNR-984210", amount: "₹ 4,500", status: "Confirmed" },
-                      { flight: "6E-4528 (Indigo)", from: "Bengaluru (BLR)", to: "Coimbatore (CJB)", dep: "27 May 2024, 06:40 PM", arr: "27 May 2024, 07:35 PM", seat: "Economy • 12A", pnr: "PNR-984255", amount: "₹ 4,500", status: "Confirmed" },
-                    ].map((f) => (
+                    {([] as Array<{ flight: string; from: string; to: string; dep: string; arr: string; seat: string; pnr: string; amount: string; status: string }>).map((f) => (
                       <tr key={f.pnr} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-bold text-slate-900">{f.flight}</td>
                         <td className="py-3 px-3 text-slate-700 font-medium">{f.from} → {f.to}</td>
@@ -997,10 +982,7 @@ function TravelManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { route: "BLR Airport → Client Office (Whitefield)", vehicle: "Sedan EV Prime", time: "25 May 2024, 09:45 AM", ref: "CAB-9281", fare: "₹ 1,500", status: "Confirmed" },
-                      { route: "Client Office → BLR Airport", vehicle: "Sedan EV Prime", time: "27 May 2024, 04:30 PM", ref: "CAB-9294", fare: "₹ 1,500", status: "Confirmed" },
-                    ].map((c) => (
+                    {([] as Array<{ route: string; vehicle: string; time: string; ref: string; fare: string; status: string }>).map((c) => (
                       <tr key={c.ref} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-bold text-slate-900">{c.route}</td>
                         <td className="py-3 px-3 text-slate-700">{c.vehicle}</td>
@@ -1028,7 +1010,7 @@ function TravelManagementPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs space-y-2">
                 <div className="text-xs text-muted-foreground font-semibold">Advance Disbursed (Pre-Travel)</div>
-                <div className="text-2xl font-extrabold text-slate-900 font-mono">₹ 10,000</div>
+                <div className="text-2xl font-extrabold text-slate-900 font-mono">—</div>
                 <div className="flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
                   <CheckCircle className="h-3 w-3 text-emerald-600" />
                   Credited via NEFT on 22 May 2024
@@ -1037,7 +1019,7 @@ function TravelManagementPage() {
 
               <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs space-y-2">
                 <div className="text-xs text-muted-foreground font-semibold">Total Incurred / Estimated Cost</div>
-                <div className="text-2xl font-extrabold text-blue-700 font-mono">₹ 18,500</div>
+                <div className="text-2xl font-extrabold text-blue-700 font-mono">—</div>
                 <div className="text-[11px] text-slate-500">
                   Approved policy budget under Tier 2 Domestic
                 </div>
@@ -1045,7 +1027,7 @@ function TravelManagementPage() {
 
               <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs space-y-2 bg-emerald-50/20">
                 <div className="text-xs text-emerald-800 font-semibold">Net Balance to Employee</div>
-                <div className="text-2xl font-extrabold text-emerald-700 font-mono">₹ 8,500</div>
+                <div className="text-2xl font-extrabold text-emerald-700 font-mono">—</div>
                 <div className="text-[11px] text-emerald-700 font-semibold">
                   Payable upon post-travel settlement submission
                 </div>
@@ -1091,13 +1073,7 @@ function TravelManagementPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { cat: "Flight & Airfare", budget: "₹ 9,000", actual: "₹ 9,000", receipts: "2 Tax Invoices", mode: "Company Card", status: "Verified & Pre-paid" },
-                      { cat: "Hotel & Accommodation", budget: "₹ 6,500", actual: "₹ 6,500", receipts: "1 Hotel Folio", mode: "Direct Corporate", status: "Verified & Pre-paid" },
-                      { cat: "Meals & Per Diem", budget: "₹ 1,500", actual: "₹ 1,500", receipts: "3 Meal Bills", mode: "Travel Advance", status: "Adjusted from Advance" },
-                      { cat: "Local Cabs & Transit", budget: "₹ 1,000", actual: "₹ 1,000", receipts: "2 Cab E-Receipts", mode: "Travel Advance", status: "Adjusted from Advance" },
-                      { cat: "Client Entertainment / Other", budget: "₹ 500", actual: "₹ 500", receipts: "1 Bill", mode: "Employee Cash", status: "Reimbursable" },
-                    ].map((s) => (
+                    {([] as Array<{ cat: string; budget: string; actual: string; receipts: string; mode: string; status: string }>).map((s) => (
                       <tr key={s.cat} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-bold text-slate-900">{s.cat}</td>
                         <td className="py-3 px-3 font-mono text-slate-600">{s.budget}</td>
@@ -1161,7 +1137,7 @@ function TravelManagementPage() {
                   <input
                     type="date"
                     required
-                    defaultValue="2024-06-10"
+                    
                     className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                   />
                 </div>
@@ -1170,7 +1146,7 @@ function TravelManagementPage() {
                   <input
                     type="date"
                     required
-                    defaultValue="2024-06-12"
+                    
                     className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                   />
                 </div>
@@ -1313,7 +1289,7 @@ function TravelManagementPage() {
                 <label className="block font-semibold text-slate-700 mb-1">Justification</label>
                 <textarea
                   rows={2}
-                  defaultValue="Advance for hotel stay, meals and local transportation in Bengaluru."
+                  
                   className="w-full p-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden resize-none"
                 />
               </div>

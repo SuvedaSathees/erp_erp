@@ -158,10 +158,7 @@ function CommunicationReportsPage() {
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
-                <span className="text-2xl font-bold tracking-tight text-slate-900">97.8%</span>
-                <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
-                  +1.4%
-                </span>
+                <span className="text-2xl font-bold tracking-tight text-slate-900">—</span>
               </div>
               <p className="mt-1 text-[11px] text-slate-400">Target &gt; 95% met</p>
             </div>
@@ -175,10 +172,7 @@ function CommunicationReportsPage() {
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
-                <span className="text-2xl font-bold tracking-tight text-slate-900">4.2 hrs</span>
-                <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
-                  -30%
-                </span>
+                <span className="text-2xl font-bold tracking-tight text-slate-900">—</span>
               </div>
               <p className="mt-1 text-[11px] text-slate-400">Faster response SLA</p>
             </div>
@@ -192,7 +186,7 @@ function CommunicationReportsPage() {
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
-                <span className="text-2xl font-bold tracking-tight text-slate-900">87.5%</span>
+                <span className="text-2xl font-bold tracking-tight text-slate-900">—</span>
                 <span className="text-xs font-semibold text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded">
                   38 Open
                 </span>
@@ -209,7 +203,7 @@ function CommunicationReportsPage() {
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
-                <span className="text-2xl font-bold tracking-tight text-slate-900">100%</span>
+                <span className="text-2xl font-bold tracking-tight text-slate-900">—</span>
                 <span className="text-xs font-semibold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">
                   Verified
                 </span>
@@ -404,25 +398,9 @@ function CommunicationReportsPage() {
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         <tr>
-                          <td className="p-2 font-mono text-blue-600">EML-2026-0891</td>
-                          <td className="p-2">GreenFleet Solutions</td>
-                          <td className="p-2">Email</td>
-                          <td className="p-2 text-emerald-600 font-semibold">Delivered</td>
-                          <td className="p-2 text-slate-400">19-Sep-2026 10:24</td>
-                        </tr>
-                        <tr>
-                          <td className="p-2 font-mono text-blue-600">CHT-2026-0015</td>
-                          <td className="p-2">EV Charging Team</td>
-                          <td className="p-2">Chat</td>
-                          <td className="p-2 text-blue-600 font-semibold">Active</td>
-                          <td className="p-2 text-slate-400">19-Sep-2026 10:24</td>
-                        </tr>
-                        <tr>
-                          <td className="p-2 font-mono text-blue-600">MTG-2026-0145</td>
-                          <td className="p-2">Design Review</td>
-                          <td className="p-2">Video Meeting</td>
-                          <td className="p-2 text-emerald-600 font-semibold">Completed</td>
-                          <td className="p-2 text-slate-400">18-Sep-2026 11:30</td>
+                          <td colSpan={5} className="py-6 text-center text-xs text-muted-foreground">
+                            Nothing recorded yet
+                          </td>
                         </tr>
                       </tbody>
                     </table>

@@ -124,54 +124,9 @@ export const Route = createFileRoute("/management/supply-chain-management/invent
    Data Constants & Mock State for Inventory
    =========================================================================== */
 
-const WAREHOUSE_STOCK_ROWS = [
-  {
-    warehouse: "Main Warehouse (Pune Plant)",
-    available: 1250,
-    reserved: 150,
-    onHand: 1400,
-    inTransit: 180,
-    value: "₹ 1,22,92,000",
-    valueNum: 12292000,
-    status: "Healthy",
-  },
-  {
-    warehouse: "West Regional DC (Mumbai)",
-    available: 620,
-    reserved: 90,
-    onHand: 710,
-    inTransit: 120,
-    value: "₹ 61,96,000",
-    valueNum: 6196000,
-    status: "Healthy",
-  },
-  {
-    warehouse: "South Regional DC (Bengaluru)",
-    available: 430,
-    reserved: 60,
-    onHand: 490,
-    inTransit: 80,
-    value: "₹ 42,98,000",
-    valueNum: 4298000,
-    status: "Low Stock",
-  },
-  {
-    warehouse: "North Regional DC (Delhi Hub)",
-    available: 150,
-    reserved: 30,
-    onHand: 180,
-    inTransit: 40,
-    value: "₹ 15,78,000",
-    valueNum: 1578000,
-    status: "Critical",
-  },
-];
+const WAREHOUSE_STOCK_ROWS = [] as Array<{ warehouse: string; available: number; reserved: number; onHand: number; inTransit: number; value: string; valueNum: number; status: string }>;
 
-const INVENTORY_HEALTH_DATA = [
-  { name: "Healthy Stock", value: 70, count: 19915, color: "#10b981", desc: "Optimal stock levels" },
-  { name: "Low Stock", value: 20, count: 5690, color: "#f59e0b", desc: "Below reorder level" },
-  { name: "Critical Stock", value: 10, count: 2845, color: "#ef4444", desc: "Below safety stock" },
-];
+const INVENTORY_HEALTH_DATA = [] as Array<{ name: string; value: number; count: number; color: string; desc: string }>;
 
 const ITEM_CATEGORY_DISTRIBUTION = [
   { category: "Finished Goods", count: 1240, value: "₹ 14.8 Cr" },
@@ -180,88 +135,7 @@ const ITEM_CATEGORY_DISTRIBUTION = [
   { category: "Spare Parts", count: 350, value: "₹ 1.48 Cr" },
 ];
 
-const INITIAL_MOVEMENTS = [
-  {
-    id: "MOV-2026-0891",
-    type: "Stock In",
-    typeColor: "bg-emerald-500/10 text-emerald-700 border-emerald-200",
-    date: "24 Sep 2026, 10:30 AM",
-    item: "EV Charging Station 60KW",
-    warehouse: "Main Warehouse",
-    location: "Aisle 4, Rack B",
-    destination: "--",
-    quantity: 120,
-    uom: "Nos",
-    refType: "PO Receipt",
-    refNo: "GRN-2026-0412",
-    status: "Completed",
-    remarks: "Received from Plant Line 1 assembly batch",
-  },
-  {
-    id: "MOV-2026-0890",
-    type: "Transfer Out",
-    typeColor: "bg-purple-500/10 text-purple-700 border-purple-200",
-    date: "24 Sep 2026, 09:15 AM",
-    item: "EV Charging Station 60KW",
-    warehouse: "Main Warehouse",
-    location: "Dock 2",
-    destination: "South Regional DC",
-    quantity: -40,
-    uom: "Nos",
-    refType: "Stock Transfer",
-    refNo: "TRF-2026-0182",
-    status: "In Transit",
-    remarks: "Replenishment for Bengaluru fast charging corridor",
-  },
-  {
-    id: "MOV-2026-0889",
-    type: "Stock Out",
-    typeColor: "bg-blue-500/10 text-blue-700 border-blue-200",
-    date: "23 Sep 2026, 04:45 PM",
-    item: "EV Charging Station 60KW",
-    warehouse: "Main Warehouse",
-    location: "Aisle 4, Rack B",
-    destination: "Fleet Dispatch",
-    quantity: -25,
-    uom: "Nos",
-    refType: "Sales Order",
-    refNo: "SO-2026-0941",
-    status: "Dispatched",
-    remarks: "Delivery to Tata Power commercial fleet hub",
-  },
-  {
-    id: "MOV-2026-0888",
-    type: "Adjustment",
-    typeColor: "bg-amber-500/10 text-amber-700 border-amber-200",
-    date: "23 Sep 2026, 02:10 PM",
-    item: "EV Charging Station 60KW",
-    warehouse: "West Regional DC",
-    location: "Bin 14",
-    destination: "--",
-    quantity: 5,
-    uom: "Nos",
-    refType: "Audit Variance",
-    refNo: "CNT-2026-0041",
-    status: "Approved",
-    remarks: "Physical stock audit reconciliation adjustment",
-  },
-  {
-    id: "MOV-2026-0887",
-    type: "Quality Hold",
-    typeColor: "bg-rose-500/10 text-rose-700 border-rose-200",
-    date: "22 Sep 2026, 11:00 AM",
-    item: "EV Charging Station 60KW",
-    warehouse: "Main Warehouse",
-    location: "Quarantine Area",
-    destination: "IQC Testing",
-    quantity: -10,
-    uom: "Nos",
-    refType: "NCR Hold",
-    refNo: "NCR-2026-0082",
-    status: "Pending Inspection",
-    remarks: "Insulation resistance re-test mandatory",
-  },
-];
+const INITIAL_MOVEMENTS = [] as Array<{ id: string; type: string; typeColor: string; date: string; item: string; warehouse: string; location: string; destination: string; quantity: number; uom: string; refType: string; refNo: string; status: string; remarks: string }>;
 
 const BATCH_DATA = [
   { batchNo: "BAT-2026-0312", serialRange: "SN-60K-04100 to 04220", mfgDate: "10 Mar 2026", expiryDate: "10 Mar 2028", supplierBatch: "SUP-DLT-89", warehouse: "Main Warehouse", bin: "Aisle 4, Rack B", qty: 120, quality: "Passed", status: "Active" },
@@ -294,21 +168,21 @@ function InventoryPage() {
 
 
   // Inventory Header state
-  const [inventoryId, setInventoryId] = useState("INV-2026-000184");
-  const [itemCode, setItemCode] = useState("EVCH-60KW");
-  const [itemName, setItemName] = useState("EV Charging Station 60KW");
-  const [sku, setSku] = useState("SKU-EVCH-60-IND");
+  const [inventoryId, setInventoryId] = useState("");
+  const [itemCode, setItemCode] = useState("");
+  const [itemName, setItemName] = useState("");
+  const [sku, setSku] = useState("");
   const [itemCategory, setItemCategory] = useState("Finished Goods");
-  const [itemGroup, setItemGroup] = useState("DC Fast Chargers");
+  const [itemGroup, setItemGroup] = useState("");
   const [itemType, setItemType] = useState("Finished Goods");
-  const [brand, setBrand] = useState("Magnertia Electro");
+  const [brand, setBrand] = useState("");
   const [selectedWarehouse, setSelectedWarehouse] = useState("Main Warehouse");
-  const [binLocation, setBinLocation] = useState("Aisle 4, Rack B, Bin 12");
-  const [uom, setUom] = useState("Nos");
-  const [hsnCode, setHsnCode] = useState("85044090");
+  const [binLocation, setBinLocation] = useState("");
+  const [uom, setUom] = useState("");
+  const [hsnCode, setHsnCode] = useState("");
   const [valuationMethod, setValuationMethod] = useState("FIFO");
   const [inventoryStatus, setInventoryStatus] = useState("Healthy");
-  const [lastUpdated, setLastUpdated] = useState("Today, 11:45 AM");
+  const [lastUpdated, setLastUpdated] = useState("");
 
   // Stock Snapshot state
   const [availableStock, setAvailableStock] = useState(2450);
@@ -329,20 +203,20 @@ function InventoryPage() {
   const [showNewItemModal, setShowNewItemModal] = useState(false);
 
   // Stock In Form state
-  const [inQty, setInQty] = useState("50");
-  const [inSupplier, setInSupplier] = useState("Plant Line 1 Assembly");
-  const [inBatch, setInBatch] = useState("BAT-2026-0315");
-  const [inPo, setInPo] = useState("PO-2026-1042");
+  const [inQty, setInQty] = useState("");
+  const [inSupplier, setInSupplier] = useState("");
+  const [inBatch, setInBatch] = useState("");
+  const [inPo, setInPo] = useState("");
 
   // Stock Out Form state
-  const [outQty, setOutQty] = useState("20");
-  const [outCustomer, setOutCustomer] = useState("Tata Power CPO Hub");
-  const [outRef, setOutRef] = useState("SO-2026-0945");
+  const [outQty, setOutQty] = useState("");
+  const [outCustomer, setOutCustomer] = useState("");
+  const [outRef, setOutRef] = useState("");
 
   // Stock Transfer Form state
   const [trfFrom, setTrfFrom] = useState("Main Warehouse");
   const [trfTo, setTrfTo] = useState("North Regional DC");
-  const [trfQty, setTrfQty] = useState("30");
+  const [trfQty, setTrfQty] = useState("");
 
   // Move-in action handler
   const handleStockInSubmit = (e: React.FormEvent) => {
@@ -656,7 +530,7 @@ function InventoryPage() {
                 <span className="text-blue-600 font-bold">On-Hand 2,800 Nos</span>
                 <span className="text-foreground"> | </span>
                 <span>Available = 2,800 − Reserved (350) − Quality Hold (80) = </span>
-                <span className="text-emerald-600 font-bold">2,450 Nos</span>
+                <span className="text-emerald-600 font-bold">—</span>
               </div>
             </div>
 
@@ -680,7 +554,7 @@ function InventoryPage() {
           <div className="card-soft p-3.5 flex flex-col justify-between border-l-4 border-l-blue-600 hover:shadow-md transition-shadow">
             <span className="text-xs font-medium text-muted-foreground">Total Stock (All Warehouses)</span>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">28,450</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <span className="text-[11px] text-muted-foreground block mt-0.5">Nos across 56 SKUs</span>
             </div>
           </div>
@@ -688,7 +562,7 @@ function InventoryPage() {
           <div className="card-soft p-3.5 flex flex-col justify-between border-l-4 border-l-emerald-600 hover:shadow-md transition-shadow">
             <span className="text-xs font-medium text-muted-foreground">Available for Fulfillment</span>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-emerald-600">24,680</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-emerald-600">—</div>
               <span className="text-[11px] text-emerald-700 font-semibold block mt-0.5">86.7% Readiness</span>
             </div>
           </div>
@@ -696,7 +570,7 @@ function InventoryPage() {
           <div className="card-soft p-3.5 flex flex-col justify-between border-l-4 border-l-purple-600 hover:shadow-md transition-shadow">
             <span className="text-xs font-medium text-muted-foreground">Reserved Stock</span>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-purple-600">2,150</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-purple-600">—</div>
               <span className="text-[11px] text-muted-foreground block mt-0.5">Allocated to Active Orders</span>
             </div>
           </div>
@@ -704,7 +578,7 @@ function InventoryPage() {
           <div className="card-soft p-3.5 flex flex-col justify-between border-l-4 border-l-amber-600 hover:shadow-md transition-shadow">
             <span className="text-xs font-medium text-muted-foreground">Total Inventory Value</span>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">₹ 24.58 Cr</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <span className="text-[11px] text-muted-foreground block mt-0.5">Turnover: 6.45x · Margin: 28.6%</span>
             </div>
           </div>
@@ -760,11 +634,11 @@ function InventoryPage() {
                         ))}
                         <tr className="border-t-2 font-bold bg-muted/20">
                           <td className="py-2.5 font-bold text-foreground">Total</td>
-                          <td className="py-2.5 text-right font-mono text-emerald-600">2,450</td>
-                          <td className="py-2.5 text-right font-mono text-purple-600">330</td>
-                          <td className="py-2.5 text-right font-mono text-primary font-bold">2,780</td>
-                          <td className="py-2.5 text-right font-mono text-cyan-600">420</td>
-                          <td className="py-2.5 text-right font-mono font-bold text-foreground">₹ 2,45,87,000</td>
+                          <td className="py-2.5 text-right font-mono text-emerald-600">—</td>
+                          <td className="py-2.5 text-right font-mono text-purple-600">—</td>
+                          <td className="py-2.5 text-right font-mono text-primary font-bold">—</td>
+                          <td className="py-2.5 text-right font-mono text-cyan-600">—</td>
+                          <td className="py-2.5 text-right font-mono font-bold text-foreground">—</td>
                         </tr>
                       </tbody>
                     </table>
@@ -810,7 +684,7 @@ function InventoryPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-base font-bold tracking-tight text-foreground font-mono">70%</span>
+                      <span className="text-base font-bold tracking-tight text-foreground font-mono">—</span>
                       <span className="text-[9px] text-muted-foreground font-medium">Healthy</span>
                     </div>
                   </div>
@@ -1149,7 +1023,7 @@ function InventoryPage() {
               </div>
               <div>
                 <Label className="text-xs">Vehicle / Transporter</Label>
-                <Input defaultValue="VRL Logistics (MH-12-RN-4812)" className="mt-1 text-xs" />
+                <Input className="mt-1 text-xs" />
               </div>
             </div>
 
@@ -1184,7 +1058,7 @@ function InventoryPage() {
               </div>
               <div>
                 <Label className="text-xs">Actual Physical Count</Label>
-                <Input defaultValue="2,805" className="mt-1 font-mono text-xs font-bold" />
+                <Input className="mt-1 font-mono text-xs font-bold" />
               </div>
             </div>
             <div>
@@ -1233,7 +1107,7 @@ function InventoryPage() {
             </div>
             <div>
               <Label className="text-xs">Auditor / Counter</Label>
-              <Input defaultValue="Hemant Joshi (Internal Audit)" className="mt-1 text-xs" />
+              <Input className="mt-1 text-xs" />
             </div>
           </div>
           <DialogFooter>

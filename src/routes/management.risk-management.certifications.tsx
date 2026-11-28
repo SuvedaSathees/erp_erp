@@ -152,15 +152,15 @@ function CertificationsManagementPage() {
 
   // Inputs for modals
   const [newStdName, setNewStdName] = useState("");
-  const [newStdEdition, setNewStdEdition] = useState("2025");
+  const [newStdEdition, setNewStdEdition] = useState("");
   const [newStdScope, setNewStdScope] = useState("");
 
   const [newDocName, setNewDocName] = useState("");
   const [newDocType, setNewDocType] = useState<DocumentEvidenceItem["type"]>("Certificate");
 
   const [newPlanActivity, setNewPlanActivity] = useState("");
-  const [newPlanDate, setNewPlanDate] = useState("15-Nov-2026");
-  const [newPlanOwner, setNewPlanOwner] = useState("Quality Team");
+  const [newPlanDate, setNewPlanDate] = useState("");
+  const [newPlanOwner, setNewPlanOwner] = useState("");
 
   // Filtered reports
   const filteredReports = useMemo(() => {
@@ -287,7 +287,7 @@ function CertificationsManagementPage() {
                     Active
                   </span>
                   <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-900">
-                    CERT-2026-001
+                    —
                   </span>
                   <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
                     v1.0
@@ -416,15 +416,12 @@ function CertificationsManagementPage() {
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">18</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Total Certifications
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 20%
-            </span>
           </div>
 
           {/* 2. Active Certifications */}
@@ -434,15 +431,12 @@ function CertificationsManagementPage() {
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">12</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Active Certifications
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 9%
-            </span>
           </div>
 
           {/* 3. Expiring in 90 Days */}
@@ -452,15 +446,12 @@ function CertificationsManagementPage() {
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">3</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Expiring in 90 Days
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 rounded">
-              ↑ 50%
-            </span>
           </div>
 
           {/* 4. Expired Certifications */}
@@ -470,15 +461,12 @@ function CertificationsManagementPage() {
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">2</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Expired Certifications
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 px-1.5 py-0.5 rounded">
-              ↑ 100%
-            </span>
           </div>
 
           {/* 5. In Progress */}
@@ -488,15 +476,12 @@ function CertificationsManagementPage() {
                 <FileCheck className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">4</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   In Progress
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
-              ↓ 33%
-            </span>
           </div>
 
           {/* 6. Certification Compliance */}
@@ -506,15 +491,12 @@ function CertificationsManagementPage() {
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">94%</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">—</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
                   Certification Compliance
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">
-              ↑ 8%
-            </span>
           </div>
         </div>
 
@@ -1404,7 +1386,7 @@ function CertificationsManagementPage() {
                   {/* Center Text in Donut */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                     <span className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">
-                      18
+                      —
                     </span>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                       Certifications
@@ -1589,7 +1571,7 @@ function CertificationsManagementPage() {
                                 <span className="tabular-nums font-bold">{score}</span>
                                 {isCurrent && (
                                   <span className="text-[9px] uppercase tracking-wider font-extrabold bg-blue-700 text-white px-1 rounded">
-                                    CERT-001
+                                    —
                                   </span>
                                 )}
                               </div>
@@ -1615,13 +1597,7 @@ function CertificationsManagementPage() {
                 </div>
 
                 <div className="space-y-2.5 text-xs">
-                  {[
-                    { area: "Governance & Policies", readiness: 100, status: "Ready" },
-                    { area: "Process Documentation & SOPs", readiness: 98, status: "Ready" },
-                    { area: "Product & Laboratory Testing", readiness: 92, status: "Pass" },
-                    { area: "Training & Personnel Competency", readiness: 95, status: "Ready" },
-                    { area: "Internal Audit & Management Review", readiness: 100, status: "Closed" },
-                  ].map((item, idx) => (
+                  {([] as Array<{ area: string; readiness: number; status: string }>).map((item, idx) => (
                     <div key={idx} className="space-y-1">
                       <div className="flex justify-between font-medium">
                         <span className="text-slate-700 dark:text-slate-300">{item.area}</span>
@@ -2020,7 +1996,7 @@ function CertificationsManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
                   <span className="text-[11px] text-slate-500 uppercase font-semibold block">Clauses Assessed</span>
-                  <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block">54 / 54</span>
+                  <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block">—</span>
                   <span className="text-xs text-emerald-600 font-semibold mt-1 block">100% Scope Evaluated</span>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
@@ -2362,7 +2338,7 @@ function CertificationsManagementPage() {
                   </label>
                   <input
                     type="text"
-                    defaultValue="30-Nov-2026"
+                    
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                   />
                 </div>
@@ -2500,7 +2476,7 @@ function CertificationsManagementPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="15-Jan-2026"
+                  
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                 />
               </div>
@@ -2511,7 +2487,7 @@ function CertificationsManagementPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="TÜV SÜD Lead Auditor Team"
+                  
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                 />
               </div>

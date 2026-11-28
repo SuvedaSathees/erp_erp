@@ -145,11 +145,8 @@ function VideoMeetingsPage() {
                 <Calendar className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">32</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Total Meetings</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 18%
-                </div>
               </div>
             </div>
 
@@ -159,11 +156,8 @@ function VideoMeetingsPage() {
                 <Users className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">12</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">This Month</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 33%
-                </div>
               </div>
             </div>
 
@@ -173,11 +167,8 @@ function VideoMeetingsPage() {
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">28</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Completed</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 27%
-                </div>
               </div>
             </div>
 
@@ -187,7 +178,7 @@ function VideoMeetingsPage() {
                 <Clock className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">3</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">In Progress</div>
                 <div className="text-[10px] font-bold text-blue-600">Active Live</div>
               </div>
@@ -199,7 +190,7 @@ function VideoMeetingsPage() {
                 <Video className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">1</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Upcoming</div>
                 <div className="text-[10px] font-bold text-amber-600">In 35 mins</div>
               </div>
@@ -211,11 +202,8 @@ function VideoMeetingsPage() {
                 <Check className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-xl font-bold text-slate-900 leading-tight">92%</div>
+                <div className="text-xl font-bold text-slate-900 leading-tight">—</div>
                 <div className="text-[11px] font-semibold text-slate-500">Attendance Rate</div>
-                <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5">
-                  ↑ 5%
-                </div>
               </div>
             </div>
           </div>

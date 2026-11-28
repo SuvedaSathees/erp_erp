@@ -63,6 +63,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/business-transformation-development",
 )({
@@ -165,7 +166,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -596,15 +597,14 @@ function BusinessTransformationDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-9">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Good" size="normal" />
-          <ScoreGauge label="Current State" score={formData.currentStateScore} sub="Fair" size="normal" />
-          <ScoreGauge label="Future State" score={formData.futureStateReadiness} sub="Good" size="normal" />
-          <ScoreGauge label="Initiative Score" score={80} sub="Good" size="normal" />
-          <ScoreGauge label="Change Readiness" score={formData.changeReadinessScore} sub="Fair" size="normal" />
-          <ScoreGauge label="Technology Score" score={formData.technologyTransformationScore} sub="Good" size="normal" />
-          <ScoreGauge label="Value Realization" score={formData.valueRealizationScore} sub="Good" size="normal" />
-          <ScoreGauge label="Governance Score" score={formData.governanceScore} sub="Good" size="normal" />
-          <ScoreGauge label="AI Score" score={formData.aiTransformationScore} sub="Good" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Current State" score={formData.currentStateScore} size="normal" />
+          <ScoreGauge label="Future State" score={formData.futureStateReadiness} size="normal" />
+          <ScoreGauge label="Change Readiness" score={formData.changeReadinessScore} size="normal" />
+          <ScoreGauge label="Technology Score" score={formData.technologyTransformationScore} size="normal" />
+          <ScoreGauge label="Value Realization" score={formData.valueRealizationScore} size="normal" />
+          <ScoreGauge label="Governance Score" score={formData.governanceScore} size="normal" />
+          <ScoreGauge label="AI Score" score={formData.aiTransformationScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1416,11 +1416,11 @@ function BusinessTransformationDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Budget</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 500.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Expected Cost Savings</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 100.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1443,7 +1443,7 @@ function BusinessTransformationDevelopmentPageForm() {
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">3. Financial Model & Value Realization</h4>
-                <p className="text-muted-foreground"><strong>ROI:</strong> 28.5% | <strong>Payback:</strong> 24 Months | <strong>Productivity Improvement:</strong> 25%</p>
+                <p className="text-muted-foreground"><strong>ROI:</strong> 28.5% | <strong>Payback:</strong> 24 Months | <strong>Productivity Improvement:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Governance:</strong> Executive Transformation Steering Committee active.</p>
               </div>
             </div>

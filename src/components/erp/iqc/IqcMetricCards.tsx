@@ -28,9 +28,6 @@ export const IqcMetricCards: React.FC<IqcMetricCardsProps> = ({ stats }) => {
           <div className="text-lg font-bold text-foreground leading-tight truncate">
             {stats.totalInspections}
           </div>
-          <span className="text-[11px] text-emerald-600 font-semibold truncate block">
-            +12% vs last month
-          </span>
         </div>
       </div>
 
@@ -47,7 +44,7 @@ export const IqcMetricCards: React.FC<IqcMetricCardsProps> = ({ stats }) => {
             {stats.pendingCount}
           </div>
           <span className="text-[11px] text-amber-600 font-semibold truncate block">
-            {((stats.pendingCount / stats.totalInspections) * 100).toFixed(1)}%
+            {((stats.pendingCount / (stats.totalInspections || 1)) * 100).toFixed(1)}%
           </span>
         </div>
       </div>
@@ -65,7 +62,7 @@ export const IqcMetricCards: React.FC<IqcMetricCardsProps> = ({ stats }) => {
             {stats.passedCount}
           </div>
           <span className="text-[11px] text-emerald-600 font-semibold truncate block">
-            {((stats.passedCount / stats.totalInspections) * 100).toFixed(1)}%
+            {((stats.passedCount / (stats.totalInspections || 1)) * 100).toFixed(1)}%
           </span>
         </div>
       </div>
@@ -83,7 +80,7 @@ export const IqcMetricCards: React.FC<IqcMetricCardsProps> = ({ stats }) => {
             {stats.rejectedCount}
           </div>
           <span className="text-[11px] text-rose-600 font-semibold truncate block">
-            {((stats.rejectedCount / stats.totalInspections) * 100).toFixed(1)}%
+            {((stats.rejectedCount / (stats.totalInspections || 1)) * 100).toFixed(1)}%
           </span>
         </div>
       </div>
@@ -101,7 +98,7 @@ export const IqcMetricCards: React.FC<IqcMetricCardsProps> = ({ stats }) => {
             {stats.quarantineCount}
           </div>
           <span className="text-[11px] text-primary font-semibold truncate block">
-            {((stats.quarantineCount / stats.totalInspections) * 100).toFixed(1)}%
+            {((stats.quarantineCount / (stats.totalInspections || 1)) * 100).toFixed(1)}%
           </span>
         </div>
       </div>
@@ -118,9 +115,6 @@ export const IqcMetricCards: React.FC<IqcMetricCardsProps> = ({ stats }) => {
           <div className="text-lg font-bold text-foreground leading-tight truncate">
             {stats.passRate}%
           </div>
-          <span className="text-[11px] text-emerald-600 font-semibold truncate block">
-            +2.3% vs last month
-          </span>
         </div>
       </div>
     </div>

@@ -260,7 +260,7 @@ export function AiInsightsPage({
                 </PieChart>
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-xs font-bold text-foreground">568</span>
+                <span className="text-xs font-bold text-foreground">—</span>
                 <span className="text-[9px] text-muted-foreground">Insights</span>
               </div>
             </div>
@@ -293,7 +293,7 @@ export function AiInsightsPage({
                 </PieChart>
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-xs font-bold text-foreground">568</span>
+                <span className="text-xs font-bold text-foreground">—</span>
                 <span className="text-[9px] text-muted-foreground">Classified</span>
               </div>
             </div>
@@ -643,7 +643,7 @@ export function AiInsightsPage({
               <div className="rounded-lg border border-purple-500/30 bg-purple-50/30 p-3 text-xs leading-relaxed text-foreground dark:bg-purple-950/30">
                 <div className="flex items-center justify-between pb-1 font-semibold text-purple-700 dark:text-purple-300">
                   <span>AI Insight Generated (Explainable)</span>
-                  <span className="text-[10px]">Confidence: 94.2%</span>
+                  <span className="text-[10px]">Confidence: —</span>
                 </div>
                 <p>{activeAnswer}</p>
               </div>

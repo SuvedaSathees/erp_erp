@@ -128,7 +128,7 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">Q3 Revenue</span>
               <DollarSign className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">₹ 12.8 Cr</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-0.5 mt-0.5">
               <ArrowUpRight className="h-3 w-3" /> 18% vs Q2
             </span>
@@ -139,7 +139,7 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">EBITDA</span>
               <TrendingUp className="h-4 w-4 text-blue-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">₹ 2.9 Cr</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-blue-600 font-semibold flex items-center gap-0.5 mt-0.5">
               <ArrowUpRight className="h-3 w-3" /> 25% vs Q2
             </span>
@@ -150,7 +150,7 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">Net Profit</span>
               <Award className="h-4 w-4 text-purple-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">₹ 1.8 Cr</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-purple-600 font-semibold flex items-center gap-0.5 mt-0.5">
               <ArrowUpRight className="h-3 w-3" /> 32% vs Q2
             </span>
@@ -161,9 +161,9 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">Active Customers</span>
               <Target className="h-4 w-4 text-amber-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">146</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-amber-600 font-semibold flex items-center gap-0.5 mt-0.5">
-              <ArrowUpRight className="h-3 w-3" /> 12%
+              <ArrowUpRight className="h-3 w-3" /> —
             </span>
           </div>
 
@@ -172,7 +172,7 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">Active Projects</span>
               <Layers className="h-4 w-4 text-cyan-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">28</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-rose-500 font-semibold block mt-0.5">2 Delayed</span>
           </div>
 
@@ -181,9 +181,9 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">Compliance Score</span>
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">96.1%</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-0.5 mt-0.5">
-              <ArrowUpRight className="h-3 w-3" /> 4%
+              <ArrowUpRight className="h-3 w-3" /> —
             </span>
           </div>
 
@@ -192,9 +192,9 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">People Strength</span>
               <Users className="h-4 w-4 text-indigo-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">78</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-indigo-600 font-semibold flex items-center gap-0.5 mt-0.5">
-              <ArrowUpRight className="h-3 w-3" /> 6%
+              <ArrowUpRight className="h-3 w-3" /> —
             </span>
           </div>
 
@@ -212,7 +212,7 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">OEE / Efficiency</span>
               <Zap className="h-4 w-4 text-amber-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">82.7%</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-emerald-600 font-semibold block mt-0.5">Above Target</span>
           </div>
 
@@ -221,9 +221,9 @@ function ExecutiveOverviewPage() {
               <span className="text-[11px] font-medium text-muted-foreground">High Risks</span>
               <AlertTriangle className="h-4 w-4 text-yellow-600" />
             </div>
-            <div className="text-xl font-bold text-foreground mt-1">3</div>
+            <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-0.5 mt-0.5">
-              <ArrowDownRight className="h-3 w-3" /> 25%
+              <ArrowDownRight className="h-3 w-3" /> —
             </span>
           </div>
         </div>
@@ -259,7 +259,7 @@ function ExecutiveOverviewPage() {
           <div className="lg:col-span-3 bg-card border rounded-xl p-4 shadow-2xs">
             <div className="flex items-center justify-between border-b pb-2 mb-2">
               <h4 className="font-bold text-sm text-foreground">Revenue by Stream</h4>
-              <span className="text-xs text-muted-foreground font-semibold">₹ 12.8 Cr</span>
+              <span className="text-xs text-muted-foreground font-semibold">—</span>
             </div>
             <div className="h-44 w-full flex items-center">
               <ResponsiveContainer width="100%" height="100%">
@@ -300,13 +300,7 @@ function ExecutiveOverviewPage() {
               <span className="text-xs text-blue-600 font-semibold cursor-pointer">5 Objectives</span>
             </div>
             <div className="space-y-2 text-xs pt-1">
-              {[
-                { name: "Increase Market Share to 15%", pct: 92, color: "bg-emerald-500" },
-                { name: "Launch 3 New Products", pct: 76, color: "bg-blue-500" },
-                { name: "Achieve ₹120 Cr Revenue", pct: 84, color: "bg-indigo-500" },
-                { name: "Establish 3 Manufacturing Hubs", pct: 60, color: "bg-amber-500" },
-                { name: "ESG & Sustainability Targets", pct: 70, color: "bg-cyan-500" },
-              ].map((obj) => (
+              {([] as Array<{ name: string; pct: number; color: string }>).map((obj) => (
                 <div key={obj.name} className="space-y-1">
                   <div className="flex justify-between text-[11px]">
                     <span className="font-medium text-foreground">{obj.name}</span>
@@ -368,12 +362,7 @@ function ExecutiveOverviewPage() {
               <span className="text-xs text-muted-foreground font-semibold">Active Items</span>
             </div>
             <div className="space-y-2 text-xs">
-              {[
-                { text: "Finalize product launch plan", owner: "A. Khan", status: "On Track", pct: 80 },
-                { text: "Resolve supply chain delays", owner: "S. Ravi", status: "At Risk", pct: 40 },
-                { text: "Improve fleet customer onboarding", owner: "P. Nithya", status: "On Track", pct: 60 },
-                { text: "Close audit findings", owner: "R. Mani", status: "Delayed", pct: 30 },
-              ].map((a, i) => (
+              {([] as Array<{ text: string; owner: string; status: string; pct: number }>).map((a, i) => (
                 <div key={i} className="p-2 rounded-lg border bg-muted/20 flex items-center justify-between">
                   <div>
                     <div className="font-semibold text-foreground">{a.text}</div>

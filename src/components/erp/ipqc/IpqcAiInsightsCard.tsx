@@ -94,7 +94,7 @@ export const IpqcAiInsightsCard: React.FC<IpqcAiInsightsCardProps> = ({
             <div className="p-3 bg-muted/40 rounded-lg border border-border/70 space-y-1">
               <div className="flex justify-between font-semibold">
                 <span>Process Stability Index</span>
-                <span className="text-emerald-600 font-mono">98.2%</span>
+                <span className="text-emerald-600 font-mono">—</span>
               </div>
               <p className="text-muted-foreground text-[11px]">
                 Derived from last 50 machine cycles across SMT, wire stripping, and screw torquing stations.

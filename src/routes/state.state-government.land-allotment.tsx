@@ -103,8 +103,8 @@ function LandAllotmentPage() {
 
   // 2. Land Location & Allotting Authority
   const [stateName, setStateName] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
-  const [preferredLocation, setPreferredLocation] = useState("Namakkal / Coimbatore");
+  const [district, setDistrict] = useState("");
+  const [preferredLocation, setPreferredLocation] = useState("");
   const [surveyDetails, setSurveyDetails] = useState("");
   const [landAuthority, setLandAuthority] = useState("To be identified");
   const [competentAuthority, setCompetentAuthority] = useState("");
@@ -113,7 +113,7 @@ function LandAllotmentPage() {
 
   // 3. Project & Land Requirement
   const [proposedProject, setProposedProject] = useState(
-    "Autonomous robotic wireless EV charging equipment manufacturing and R&D facility"
+    ""
   );
   const [requiredArea, setRequiredArea] = useState("");
   const [areaUnit, setAreaUnit] = useState("Acres");

@@ -257,22 +257,22 @@ function PurchaseRequisitionPage() {
   // Reallocate Budget Form State
   const [reallocateForm, setReallocateForm] = useState({
     sourceCostCenter: "CC-CORP-01 (General Operational Buffer)",
-    targetCostCenter: "CC-ENG-01 (Smart EV Charging System)",
-    additionalAmount: 200000,
-    justification: "Additional budget allocation required for pilot destructive testing units.",
+    targetCostCenter: "",
+    additionalAmount: 0,
+    justification: "",
   });
 
   // Preferred Supplier State
   const [preferredSupplier, setPreferredSupplier] = useState({
-    supplierName: "Apex Power Systems Pvt Ltd",
-    supplierCode: "SUP-00241",
-    reason: "OEM Authorized Tier-1 partner with 99.2% on-time delivery track record and verified ISO 9001 compliance.",
-    previousPurchase: "PO-2025-00892",
-    previousPrice: "₹3,150.00 / Nos",
-    qualityRating: 5,
-    deliveryRating: 4.8,
+    supplierName: "",
+    supplierCode: "",
+    reason: "",
+    previousPurchase: "",
+    previousPrice: "",
+    qualityRating: 0,
+    deliveryRating: 0,
     contractAvailable: true,
-    justification: "Preferred partner due to validated connector pinout compatibility with existing chassis tooling.",
+    justification: "",
     approvalRequired: true,
     status: "Approved for Sourcing",
   });
@@ -281,29 +281,29 @@ function PurchaseRequisitionPage() {
   const [emergencyData, setEmergencyData] = useState({
     isEmergency: false,
     emergencyType: "Production Line Risk",
-    reason: "Immediate replenishment to safeguard pilot line ramp-up date against component lead-time volatility.",
-    businessImpact: "Risk of delayed OEM inspection window causing ₹2.5L scheduled lab penalty.",
+    reason: "",
+    businessImpact: "",
     productionImpact: "Medium",
-    estimatedLoss: "₹50,000 / day",
+    estimatedLoss: "",
     alternativeAvailable: false,
-    immediateSupplier: "Apex Power Systems",
-    emergencyApprover: "Arun Kumar (Engineering Lead)",
+    immediateSupplier: "",
+    emergencyApprover: "",
     status: "Standard High Priority",
   });
 
   // Procurement Review State
   const [procurementReview, setProcurementReview] = useState({
-    reviewId: "REV-2026-0041",
+    reviewId: "",
     officer: "",
     category: "Electrical Components",
     sourcingStrategy: "Competitive RFQ",
-    existingContract: "No (Open Spot Requisition)",
+    existingContract: "",
     preferredSupplierAvailable: true,
     rfqRequired: true,
     tenderRequired: false,
-    singleSourceJustification: "N/A - 3 Qualified vendors empaneled",
-    recommendation: "Proceed with competitive RFQ to 3 empaneled tier-1 vendors (Apex, Schneider Dist, ABB Channel) to secure bulk tier volume rebate.",
-    reviewDate: "27 Apr 2026",
+    singleSourceJustification: "",
+    recommendation: "",
+    reviewDate: "",
     status: "In Review",
   });
 
@@ -865,19 +865,19 @@ function PurchaseRequisitionPage() {
                 <div className="space-y-3 pt-2">
                   <div className="flex justify-between items-center text-xs p-2 rounded bg-muted/30">
                     <span className="text-muted-foreground">Annual Approved Budget:</span>
-                    <strong className="text-foreground">₹10,00,000.00</strong>
+                    <strong className="text-foreground">—</strong>
                   </div>
                   <div className="flex justify-between items-center text-xs p-2 rounded bg-muted/30">
                     <span className="text-muted-foreground">Allocated Budget to Date:</span>
-                    <strong className="text-foreground">₹8,00,000.00</strong>
+                    <strong className="text-foreground">—</strong>
                   </div>
                   <div className="flex justify-between items-center text-xs p-2 rounded bg-muted/30">
                     <span className="text-muted-foreground">Consumed / Incurred to Date:</span>
-                    <strong className="text-foreground">₹2,40,000.00</strong>
+                    <strong className="text-foreground">—</strong>
                   </div>
                   <div className="flex justify-between items-center text-xs p-2 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/20">
                     <span>Available Budget Before PR:</span>
-                    <span>₹5,60,000.00</span>
+                    <span>—</span>
                   </div>
                   <div className="flex justify-between items-center text-xs p-2 rounded bg-primary/10 text-primary font-bold border border-primary/20">
                     <span>Current PR Estimated Value:</span>
@@ -891,7 +891,7 @@ function PurchaseRequisitionPage() {
 
                 <div className="pt-3 border-t border-border text-xs text-muted-foreground flex items-center justify-between">
                   <span>Checked By: <strong>Vikas Jain (Financial Controller)</strong></span>
-                  <span>Validated: <strong>26 Apr 2026 11:30 AM</strong></span>
+                  <span>Validated: <strong>—</strong></span>
                 </div>
               </div>
 
@@ -1041,12 +1041,12 @@ function PurchaseRequisitionPage() {
               <div className="grid gap-3 sm:grid-cols-4 text-xs">
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                   <span className="text-muted-foreground text-[11px]">Active RFQ ID</span>
-                  <div className="font-bold text-foreground font-mono mt-0.5">RFQ-2026-00089</div>
+                  <div className="font-bold text-foreground font-mono mt-0.5">—</div>
                   <div className="text-[10px] text-muted-foreground">4 Suppliers Invited</div>
                 </div>
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                   <span className="text-muted-foreground text-[11px]">RFQ Date</span>
-                  <div className="font-bold text-foreground mt-0.5">27 Apr 2026</div>
+                  <div className="font-bold text-foreground mt-0.5">—</div>
                   <div className="text-[10px] text-muted-foreground">Due: 02 May 2026</div>
                 </div>
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
@@ -1099,7 +1099,7 @@ function PurchaseRequisitionPage() {
                         <td className="py-2.5 px-3 text-right font-bold text-amber-600">{item.quantity}</td>
                         <td className="py-2.5 px-3 font-mono text-[11px] text-muted-foreground">PO-Draft-Pending</td>
                         <td className="py-2.5 px-3 text-muted-foreground">TBD via RFQ</td>
-                        <td className="py-2.5 px-3 text-right font-medium">₹0.00</td>
+                        <td className="py-2.5 px-3 text-right font-medium">—</td>
                         <td className="py-2.5 px-3">
                           <span className="rounded-full bg-slate-500/10 px-2 py-0.2 text-[10px] font-semibold text-muted-foreground">
                             Not Ordered
@@ -1227,7 +1227,7 @@ function PurchaseRequisitionPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Requisition Title *</label>
                   <input
                     type="text"
-                    defaultValue="Electrical components for Smart EV Charging Infrastructure"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -1236,7 +1236,7 @@ function PurchaseRequisitionPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Requester Employee *</label>
                   <input
                     type="text"
-                    defaultValue="Rahul Sharma (EMP-000125)"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -1256,7 +1256,7 @@ function PurchaseRequisitionPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Cost Center *</label>
                   <input
                     type="text"
-                    defaultValue="CC-ENG-01"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-mono"
                   />
                 </div>
@@ -1275,7 +1275,7 @@ function PurchaseRequisitionPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Required Delivery Date *</label>
                   <input
                     type="date"
-                    defaultValue="2026-05-15"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer"
                   />
                 </div>
@@ -1284,7 +1284,7 @@ function PurchaseRequisitionPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Business Justification *</label>
                   <textarea
                     rows={2}
-                    defaultValue="Pilot rollout committed to OEM partner. Urgent procurement required."
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground"
                   />
                 </div>
@@ -1337,7 +1337,7 @@ function PurchaseRequisitionPage() {
                     id="new-item-name"
                     type="text"
                     placeholder="e.g. Industrial Sensor Module"
-                    defaultValue="High-Voltage DC Contactor"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -1348,7 +1348,7 @@ function PurchaseRequisitionPage() {
                     id="new-item-code"
                     type="text"
                     placeholder="ELEC-CON-002"
-                    defaultValue="ELEC-CON-002"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-mono"
                   />
                 </div>
@@ -1476,7 +1476,7 @@ function PurchaseRequisitionPage() {
                   <input
                     id="spec-param"
                     type="text"
-                    defaultValue="Insulation Resistance"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground"
                   />
                 </div>
@@ -1486,7 +1486,7 @@ function PurchaseRequisitionPage() {
                   <input
                     id="spec-val"
                     type="text"
-                    defaultValue="> 100 MΩ at 500V DC"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground"
                   />
                 </div>
@@ -1627,7 +1627,7 @@ function PurchaseRequisitionPage() {
                 <div className="p-3 rounded-lg bg-muted/20 border border-border/70 space-y-1.5">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Generated RFQ Code:</span>
-                    <strong className="font-mono text-primary">RFQ-2026-000145</strong>
+                    <strong className="font-mono text-primary">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Line Items Count:</span>

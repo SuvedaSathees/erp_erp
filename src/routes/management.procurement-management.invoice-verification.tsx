@@ -190,22 +190,22 @@ function InvoiceVerificationPage() {
   // New Verification Form
   const [newVerificationForm, setNewVerificationForm] = useState({
     vendor: "ElectroMax Solutions Pvt. Ltd.",
-    invoiceNumber: "INV-EM-2026-0845",
-    invoiceDate: "2026-05-18",
-    purchaseOrder: "PO-2026-000842",
-    grnNumber: "GRN-2026-000318",
+    invoiceNumber: "",
+    invoiceDate: "",
+    purchaseOrder: "",
+    grnNumber: "",
     invoiceType: "Tax Invoice (Standard)",
-    grossAmount: 558091.04,
+    grossAmount: 0,
     taxRate: 18,
     owner: "",
   });
 
   // Approval Form
   const [approvalForm, setApprovalForm] = useState({
-    approver: "Neha Gupta (Finance Controller)",
+    approver: "",
     paymentMethod: "NEFT Direct Credit",
-    dueDate: "2026-06-15",
-    remarks: "3-Way Match completed. Accepted quantities verified against GRN-2026-000318. Released for AP disbursement.",
+    dueDate: "",
+    remarks: "",
     decision: "Approve for AP (Disbursement Authorized)",
   });
 
@@ -776,7 +776,7 @@ function InvoiceVerificationPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Approved Net Payable:</span>
-                    <strong className="text-emerald-700 dark:text-emerald-300 font-black text-sm">₹ 4,97,259.00</strong>
+                    <strong className="text-emerald-700 dark:text-emerald-300 font-black text-sm">—</strong>
                   </div>
                 </div>
 
@@ -1163,11 +1163,11 @@ function InvoiceVerificationPage() {
                   </div>
                   <div>
                     <span className="text-muted-foreground text-[10px]">Invoice Total</span>
-                    <div className="font-bold text-foreground mt-0.5">₹ 5,58,091.04</div>
+                    <div className="font-bold text-foreground mt-0.5">—</div>
                   </div>
                   <div>
                     <span className="text-muted-foreground text-[10px]">Approved Net Payable</span>
-                    <div className="font-black text-emerald-600 dark:text-emerald-400 mt-0.5 text-sm">₹ 4,97,259.00</div>
+                    <div className="font-black text-emerald-600 dark:text-emerald-400 mt-0.5 text-sm">—</div>
                   </div>
                 </div>
 

@@ -51,6 +51,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/revenue-model-development",
 )({
@@ -153,7 +154,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -579,13 +580,13 @@ function RevenueModelDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          <ScoreGauge label="Overall Revenue Score" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Diversification Score" score={formData.revenueDiversificationScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Monetization Score" score={formData.monetizationScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Financial Health Score" score={formData.financialHealthScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Channel Score" score={formData.channelPerformanceScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Risk Score" score={formData.riskScore} sub="Fair" size="normal" />
-          <ScoreGauge label="AI Revenue Score" score={formData.aiRevenueScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Revenue Score" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Diversification Score" score={formData.revenueDiversificationScore} size="normal" />
+          <ScoreGauge label="Monetization Score" score={formData.monetizationScore} size="normal" />
+          <ScoreGauge label="Financial Health Score" score={formData.financialHealthScore} size="normal" />
+          <ScoreGauge label="Channel Score" score={formData.channelPerformanceScore} size="normal" />
+          <ScoreGauge label="Risk Score" score={formData.riskScore} size="normal" />
+          <ScoreGauge label="AI Revenue Score" score={formData.aiRevenueScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -788,27 +789,27 @@ function RevenueModelDevelopmentPageForm() {
                 <div className="sm:col-span-2 grid grid-cols-2 gap-3 sm:grid-cols-5 text-xs">
                   <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                     <span className="text-[11px] text-muted-foreground font-medium block">One-Time Revenue <MAICWBadge type="C" /></span>
-                    <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 18,50,000</span>
+                    <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                   </div>
 
                   <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                     <span className="text-[11px] text-muted-foreground font-medium block">Recurring Revenue <MAICWBadge type="C" /></span>
-                    <span className="text-sm font-bold text-emerald-600 font-mono mt-0.5 block">₹ 52,40,000</span>
+                    <span className="text-sm font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                   </div>
 
                   <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                     <span className="text-[11px] text-muted-foreground font-medium block">Transaction Revenue <MAICWBadge type="C" /></span>
-                    <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 22,30,000</span>
+                    <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                   </div>
 
                   <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                     <span className="text-[11px] text-muted-foreground font-medium block">Service Revenue <MAICWBadge type="C" /></span>
-                    <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 8,70,000</span>
+                    <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                   </div>
 
                   <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                     <span className="text-[11px] text-muted-foreground font-medium block">Licensing Revenue <MAICWBadge type="C" /></span>
-                    <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 4,10,000</span>
+                    <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                   </div>
                 </div>
               </div>
@@ -840,12 +841,12 @@ function RevenueModelDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-3 space-y-1">
                   <span className="text-[11px] font-semibold text-muted-foreground block">Customer Lifetime Value (CLV) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono block">₹ 1,25,000</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-3 space-y-1">
                   <span className="text-[11px] font-semibold text-muted-foreground block">Customer Acq. Cost (CAC) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-blue-600 font-mono block">₹ 8,500</span>
+                  <span className="text-base font-bold text-blue-600 font-mono block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 space-y-1 text-center">
@@ -905,37 +906,37 @@ function RevenueModelDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Annual Revenue Forecast <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 126.00 Cr</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Monthly Recurring (MRR) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-blue-600 font-mono mt-0.5 block">₹ 1.02 Cr</span>
+                  <span className="text-base font-bold text-blue-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Annual Recurring (ARR) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 12.24 Cr</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Gross Margin (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">41.5 %</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">EBITDA Margin (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">32.2 %</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Break-even Timeline <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">16 Months</span>
+                  <span className="text-base font-bold text-indigo-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5 sm:col-span-2">
                   <span className="text-[11px] text-muted-foreground font-medium block">Return on Investment (ROI) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">28.6 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -954,32 +955,32 @@ function RevenueModelDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Direct Sales Revenue <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 48,60,000</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Dealer Revenue <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 16,20,000</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Franchise Revenue <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 12,70,000</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Marketplace Revenue <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 7,80,000</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Subscription Revenue <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-emerald-600 font-mono mt-0.5 block">₹ 34,50,000</span>
+                  <span className="text-sm font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Digital Platform Revenue <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">₹ 7,50,000</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -1259,7 +1260,7 @@ function RevenueModelDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Annual Forecast</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 126.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">CAC : LTV Ratio</span>
@@ -1275,17 +1276,17 @@ function RevenueModelDevelopmentPageForm() {
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Revenue Streams & Diversification</h4>
                 <p className="text-muted-foreground"><strong>Primary Stream:</strong> Subscription | <strong>Secondary Streams:</strong> Transaction Fee, Service, AMC</p>
-                <p className="text-muted-foreground mt-1"><strong>Recurring Revenue:</strong> ₹ 52,40,000 | <strong>Transaction Revenue:</strong> ₹ 22,30,000</p>
+                <p className="text-muted-foreground mt-1"><strong>Recurring Revenue:</strong> ₹ 52,40,000 | <strong>Transaction Revenue:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">2. Customer Monetization & Metrics</h4>
-                <p className="text-muted-foreground"><strong>CLV:</strong> ₹ 1,25,000 | <strong>CAC:</strong> ₹ 8,500 | <strong>ARPU:</strong> ₹ 2,450 | <strong>Retention Rate:</strong> 92%</p>
+                <p className="text-muted-foreground"><strong>CLV:</strong> ₹ 1,25,000 | <strong>CAC:</strong> ₹ 8,500 | <strong>ARPU:</strong> ₹ 2,450 | <strong>Retention Rate:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">3. Financial Planning & Performance</h4>
-                <p className="text-muted-foreground"><strong>MRR:</strong> ₹ 1.02 Cr | <strong>ARR:</strong> ₹ 12.24 Cr | <strong>Gross Margin:</strong> 41.5% | <strong>EBITDA:</strong> 32.2%</p>
+                <p className="text-muted-foreground"><strong>MRR:</strong> ₹ 1.02 Cr | <strong>ARR:</strong> ₹ 12.24 Cr | <strong>Gross Margin:</strong> 41.5% | <strong>EBITDA:</strong> —</p>
               </div>
             </div>
 

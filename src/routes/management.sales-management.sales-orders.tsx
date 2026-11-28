@@ -56,56 +56,7 @@ export const Route = createFileRoute(
   component: SalesOrdersComponent,
 });
 
-const initialLineItems = [
-  {
-    id: 1,
-    itemCode: "ORD-PKG-RET-20",
-    description: "Commercial Retail Fast-Charger Package (22kW Dual AC Wallbox Units - Pack of 20)",
-    hsn: "85044090",
-    qty: 4,
-    uom: "PACK",
-    unitPrice: 480000,
-    discount: 5,
-    taxable: 1824000,
-    gstRate: 18,
-    gstAmount: 328320,
-    total: 2152320,
-    atpStatus: "In Stock (4/4 Packs)",
-    atpColor: "text-emerald-700 bg-emerald-50 border-emerald-200",
-  },
-  {
-    id: 2,
-    itemCode: "ACC-CABLE-05",
-    description: "High-Grade 5-Meter CCS2 Heavy Duty Charging Cable & Gun Assembly",
-    hsn: "85444299",
-    qty: 20,
-    uom: "NOS",
-    unitPrice: 18500,
-    discount: 0,
-    taxable: 370000,
-    gstRate: 18,
-    gstAmount: 66600,
-    total: 436600,
-    atpStatus: "In Stock (20/20)",
-    atpColor: "text-emerald-700 bg-emerald-50 border-emerald-200",
-  },
-  {
-    id: 3,
-    itemCode: "ACC-RFID-02",
-    description: "High-Durability Master RFID Cards & Smart Fleet Consoles",
-    hsn: "85235210",
-    qty: 10,
-    uom: "SET",
-    unitPrice: 9800,
-    discount: 0,
-    taxable: 98000,
-    gstRate: 18,
-    gstAmount: 17640,
-    total: 115640,
-    atpStatus: "Allocated (10/10)",
-    atpColor: "text-sky-700 bg-sky-50 border-sky-200",
-  },
-];
+const initialLineItems = [] as Array<{ id: number; itemCode: string; description: string; hsn: string; qty: number; uom: string; unitPrice: number; discount: number; taxable: number; gstRate: number; gstAmount: number; total: number; atpStatus: string; atpColor: string }>;
 
 const initialStepperSteps = [
   { id: 1, title: "Order Entry", status: "completed" },
@@ -147,7 +98,7 @@ function SalesOrdersComponent() {
   const [items, setItems] = useState(initialLineItems);
   const [stepperSteps, setStepperSteps] = useState(initialStepperSteps);
   const [orderStatus, setOrderStatus] = useState("Confirmed");
-  const [orderNo, setOrderNo] = useState("SO-2026-00123");
+  const [orderNo, setOrderNo] = useState("");
   const [dbApplied, setDbApplied] = useState(false);
 
   useEffect(() => {
@@ -165,13 +116,13 @@ function SalesOrdersComponent() {
   const [isAddItemOpen, setIsAddItemOpen] = useState(false);
   const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
   const [newItem, setNewItem] = useState({
-    itemCode: "ORD-PKG-RET-10",
-    description: "Compact Retail 11kW Fleet Bundle (Pack of 10)",
-    hsn: "85044090",
+    itemCode: "",
+    description: "",
+    hsn: "",
     qty: 5,
     uom: "PACK",
-    unitPrice: 240000,
-    discount: 5,
+    unitPrice: 0,
+    discount: 0,
   });
 
   // Dynamic calculations
@@ -377,7 +328,7 @@ function SalesOrdersComponent() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                   <div>
                     <span className="text-slate-400 block text-[11px]">Order Date</span>
-                    <span className="font-bold text-slate-800">06-Sep-2026</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Order Type</span>
@@ -386,13 +337,13 @@ function SalesOrdersComponent() {
                   <div>
                     <span className="text-slate-400 block text-[11px]">Linked Quotation</span>
                     <span className="font-bold text-[#0A3C75] hover:underline cursor-pointer">
-                      QT-2026-00782
+                      —
                     </span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">CRM Opportunity</span>
                     <span className="font-bold text-[#0A3C75] hover:underline cursor-pointer">
-                      OPP-2026-00419
+                      —
                     </span>
                   </div>
 
@@ -425,7 +376,7 @@ function SalesOrdersComponent() {
                     Customer & Consignee Information
                   </h3>
                   <span className="text-[11px] font-semibold text-slate-500">
-                    Customer ID: <strong className="text-slate-800">CUST-00219</strong>
+                    Customer ID: <strong className="text-slate-800">—</strong>
                   </span>
                 </div>
 
@@ -594,11 +545,11 @@ function SalesOrdersComponent() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                   <div>
                     <span className="text-slate-400 block text-[11px]">Target Dispatch Date</span>
-                    <span className="font-bold text-slate-800">22-Sep-2026</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Promised Site Handover</span>
-                    <span className="font-bold text-slate-800">25-Sep-2026</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Dispatch Warehouse</span>

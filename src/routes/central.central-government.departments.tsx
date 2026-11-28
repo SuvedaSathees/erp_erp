@@ -74,29 +74,25 @@ const FUNCTIONAL_DOMAINS = [
 ];
 
 export function DepartmentsPage() {
-  const [deptName, setDeptName] = useState("Department of Heavy Industry");
-  const [deptCode, setDeptCode] = useState("DHI");
-  const [acronym, setAcronym] = useState("DHI");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Heavy Industries");
+  const [deptName, setDeptName] = useState("");
+  const [deptCode, setDeptCode] = useState("");
+  const [acronym, setAcronym] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
   const [orgType, setOrgType] = useState("Department");
   const [functionalDomain, setFunctionalDomain] = useState("Industry & Enterprise");
   const [website, setWebsite] = useState("https://heavyindustries.gov.in");
-  const [sourceUrl, setSourceUrl] = useState("https://igod.gov.in/ug/E002/organizations");
-  const [adminHead, setAdminHead] = useState("Secretary to Government of India");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [sourceUrl, setSourceUrl] = useState("");
+  const [adminHead, setAdminHead] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [portfolio, setPortfolio] = useState(
-    "Policy formulation, industrial development, and promotion of automotive, capital goods, electrical engineering equipment, and EVSE standards.",
+    "",
   );
 
-  const [phone, setPhone] = useState("+91 11 2306 1234");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("sec-dhi@gov.in");
 
-  const [subUnits] = useState([
-    { id: "DIV-01", name: "Automobile & EVSE Wing", head: "Joint Secretary (Auto)", status: "Active" },
-    { id: "DIV-02", name: "Heavy Electrical Industry Section", head: "Director (HEI)", status: "Active" },
-    { id: "DIV-03", name: "Capital Goods & Machinery Division", head: "Deputy Secretary (CG)", status: "Active" },
-  ]);
+  const [subUnits] = useState([] as Array<{ id: string; name: string; head: string; status: string }>);
 
   const handleCopyDraft = () => {
     const data = {
@@ -172,7 +168,7 @@ export function DepartmentsPage() {
               <span className="text-xs font-semibold">Tracked Departments</span>
               <Building className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">93</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <p className="mt-1 text-[11px] text-muted-foreground">GoI Department Directory</p>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
@@ -188,7 +184,7 @@ export function DepartmentsPage() {
               <span className="text-xs font-semibold">Verification Status</span>
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-emerald-600">100%</div>
+            <div className="mt-2 text-2xl font-bold text-emerald-600">—</div>
             <p className="mt-1 text-[11px] text-muted-foreground">Source URL Validated</p>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
@@ -196,7 +192,7 @@ export function DepartmentsPage() {
               <span className="text-xs font-semibold">Allocated Portfolios</span>
               <Briefcase className="h-4 w-4 text-purple-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">12</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <p className="mt-1 text-[11px] text-muted-foreground">Allocation of Business 1961</p>
           </div>
         </div>

@@ -128,13 +128,7 @@ export function LegalNoticesPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<Array<typeof initialForm>>([
-    {
-      ...initialForm,
-      noticeId: "LGL-2026-0001",
-      workflowStatus: "Received — Review Pending",
-    },
-  ]);
+  const [register, setRegister] = useState<Array<typeof initialForm>>([]);
 
   const toggleChecklist = (idx: number) => {
     setChecklist((prev) => ({ ...prev, [idx]: !prev[idx] }));

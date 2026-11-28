@@ -37,7 +37,7 @@ function QualityDashboardOverviewPage() {
     partNumber: "",
     qty: "",
     disposition: "Quarantined",
-    inspector: "Current Quality Lead",
+    inspector: "",
   });
 
   const handleCreateIncident = (e: React.FormEvent) => {

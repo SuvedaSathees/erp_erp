@@ -312,9 +312,6 @@ function OperationalRiskPage() {
                     <Shield className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↑ 12%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-blue-400 rounded-t h-1.5" />
                       <span className="w-1 bg-blue-400 rounded-t h-2" />
@@ -324,7 +321,7 @@ function OperationalRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">36</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Total Operational Risks</div>
                 </div>
               </Card>
@@ -336,9 +333,6 @@ function OperationalRiskPage() {
                     <AlertTriangle className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-red-600 block">
-                      ↑ 33%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-red-300 rounded-t h-1.5" />
                       <span className="w-1 bg-red-400 rounded-t h-2" />
@@ -348,7 +342,7 @@ function OperationalRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">8</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Critical Risks</div>
                 </div>
               </Card>
@@ -360,9 +354,6 @@ function OperationalRiskPage() {
                     <AlertOctagon className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↓ 8%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-orange-400 rounded-t h-3" />
                       <span className="w-1 bg-orange-400 rounded-t h-2.5" />
@@ -372,7 +363,7 @@ function OperationalRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">12</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">High Risks</div>
                 </div>
               </Card>
@@ -396,7 +387,7 @@ function OperationalRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">10</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Medium Risks</div>
                 </div>
               </Card>
@@ -408,9 +399,6 @@ function OperationalRiskPage() {
                     <ShieldCheck className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↓ 25%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-emerald-400 rounded-t h-3" />
                       <span className="w-1 bg-emerald-400 rounded-t h-2" />
@@ -420,7 +408,7 @@ function OperationalRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">6</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Low Risks</div>
                 </div>
               </Card>
@@ -432,9 +420,6 @@ function OperationalRiskPage() {
                     <Layers className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-red-600 block">
-                      ↑ 40%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-purple-400 rounded-t h-1" />
                       <span className="w-1 bg-purple-400 rounded-t h-2" />
@@ -444,7 +429,7 @@ function OperationalRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">14</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground">Open Actions</div>
                 </div>
               </Card>
@@ -1043,7 +1028,7 @@ function OperationalRiskPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-xl font-extrabold text-foreground leading-none">36</span>
+                      <span className="text-xl font-extrabold text-foreground leading-none">—</span>
                       <span className="text-[10px] font-semibold text-muted-foreground">Total Risks</span>
                     </div>
                   </div>
@@ -1457,14 +1442,14 @@ function OperationalRiskPage() {
                   <div className="p-3 bg-muted/40 rounded-lg space-y-1.5 border border-border/40">
                     <div className="text-[11px] font-bold text-foreground">Operational Disruption Areas (1-5):</div>
                     <div className="grid grid-cols-4 gap-2 text-[10px]">
-                      <div>Production: <strong>5 / 5</strong></div>
-                      <div>Delivery: <strong>5 / 5</strong></div>
-                      <div>Quality: <strong>4 / 5</strong></div>
-                      <div>Safety: <strong>3 / 5</strong></div>
-                      <div>Customer: <strong>5 / 5</strong></div>
-                      <div>Cost: <strong>4 / 5</strong></div>
-                      <div>Technology: <strong>3 / 5</strong></div>
-                      <div>Compliance: <strong>3 / 5</strong></div>
+                      <div>Production: <strong>—</strong></div>
+                      <div>Delivery: <strong>—</strong></div>
+                      <div>Quality: <strong>—</strong></div>
+                      <div>Safety: <strong>—</strong></div>
+                      <div>Customer: <strong>—</strong></div>
+                      <div>Cost: <strong>—</strong></div>
+                      <div>Technology: <strong>—</strong></div>
+                      <div>Compliance: <strong>—</strong></div>
                     </div>
                   </div>
                 </CardContent>

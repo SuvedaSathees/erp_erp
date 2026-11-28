@@ -51,6 +51,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
+import { scoreBand } from "@/lib/formCompletion";
 
 export const Route = createFileRoute(
   "/development/business-development/fundraising-development",
@@ -154,7 +155,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -578,14 +579,14 @@ function FundraisingDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Capital Planning" score={formData.capitalPlanningScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Investor Readiness" score={formData.investorReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Execution Score" score={formData.executionScore} sub="Good" size="normal" />
-          <ScoreGauge label="Due Diligence Score" score={formData.dueDiligenceScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Negotiation Score" score={formData.negotiationScore} sub="Good" size="normal" />
-          <ScoreGauge label="Governance Score" score={formData.governanceScore} sub="Excellent" size="normal" />
-          <ScoreGauge label="AI Fundraising Score" score={formData.aiFundraisingScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Capital Planning" score={formData.capitalPlanningScore} size="normal" />
+          <ScoreGauge label="Investor Readiness" score={formData.investorReadinessScore} size="normal" />
+          <ScoreGauge label="Execution Score" score={formData.executionScore} size="normal" />
+          <ScoreGauge label="Due Diligence Score" score={formData.dueDiligenceScore} size="normal" />
+          <ScoreGauge label="Negotiation Score" score={formData.negotiationScore} size="normal" />
+          <ScoreGauge label="Governance Score" score={formData.governanceScore} size="normal" />
+          <ScoreGauge label="AI Fundraising Score" score={formData.aiFundraisingScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -948,12 +949,12 @@ function FundraisingDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Investor Meetings <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">15</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Pitches Completed <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">12</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
@@ -1383,11 +1384,11 @@ function FundraisingDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Capital Required</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 150.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Pre-Money Valuation</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 450.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1398,13 +1399,13 @@ function FundraisingDevelopmentPageForm() {
             <div className="space-y-4 text-xs">
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Capital Planning & Valuation</h4>
-                <p className="text-muted-foreground"><strong>Round:</strong> Series B | <strong>Pre-Money:</strong> ₹ 450 Cr | <strong>Post-Money:</strong> ₹ 600 Cr | <strong>Dilution:</strong> 18.00%</p>
+                <p className="text-muted-foreground"><strong>Round:</strong> Series B | <strong>Pre-Money:</strong> ₹ 450 Cr | <strong>Post-Money:</strong> ₹ 600 Cr | <strong>Dilution:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Runway:</strong> 24 Months | <strong>Utilization:</strong> Production expansion, R&D, working capital</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">2. Investor Traction & Execution</h4>
-                <p className="text-muted-foreground"><strong>Meetings:</strong> 15 | <strong>Pitches:</strong> 12 | <strong>LOIs:</strong> 4 | <strong>Committed:</strong> ₹ 60 Cr</p>
+                <p className="text-muted-foreground"><strong>Meetings:</strong> 15 | <strong>Pitches:</strong> 12 | <strong>LOIs:</strong> 4 | <strong>Committed:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Lead Investor:</strong> Sequoia Capital (₹ 75 Cr term sheet under negotiation at 16.67% equity).</p>
               </div>
 

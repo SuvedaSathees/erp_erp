@@ -219,7 +219,7 @@ export function ProductReleasePage({
   // New file input state for upload modal
   const [uploadFileName, setUploadFileName] = useState("");
   const [uploadCategory, setUploadCategory] = useState("Engineering");
-  const [uploadFileSize, setUploadFileSize] = useState("2.4 MB");
+  const [uploadFileSize, setUploadFileSize] = useState("");
 
   // New Reviewer input state
   const [newReviewerName, setNewReviewerName] = useState("");
@@ -265,12 +265,12 @@ export function ProductReleasePage({
     plannedReleaseDate: "",
     releasePriority: "High",
     distributionPartner: "",
-    inventoryAvailable: 2450,
+    inventoryAvailable: 0,
     rolloutStrategy: "",
     productPricing: "",
     approvalDecision: "Approved",
     reviewComments: "All departments are aligned. Proceed with product launch.",
-    approvalDate: "19 Jun 2024",
+    approvalDate: "",
     recommendation: "Ready for Product Launch",
   });
 
@@ -1079,7 +1079,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
                       <div className="grid grid-cols-2 gap-2 text-[11px]">
                         <div className="rounded-lg bg-white dark:bg-slate-900 p-2 border border-slate-200/80 dark:border-slate-800">
                           <span className="text-muted-foreground block text-[10px]">Stock Reserved</span>
-                          <span className="font-mono font-bold text-blue-600 dark:text-blue-400">2,450 Units</span>
+                          <span className="font-mono font-bold text-blue-600 dark:text-blue-400">—</span>
                         </div>
                         <div className="rounded-lg bg-white dark:bg-slate-900 p-2 border border-slate-200/80 dark:border-slate-800">
                           <span className="text-muted-foreground block text-[10px]">Target Markets</span>
@@ -1087,17 +1087,17 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
                         </div>
                         <div className="rounded-lg bg-white dark:bg-slate-900 p-2 border border-slate-200/80 dark:border-slate-800">
                           <span className="text-muted-foreground block text-[10px]">Release Date</span>
-                          <span className="font-bold text-slate-800 dark:text-slate-200">30 Jun 2024</span>
+                          <span className="font-bold text-slate-800 dark:text-slate-200">—</span>
                         </div>
                         <div className="rounded-lg bg-white dark:bg-slate-900 p-2 border border-slate-200/80 dark:border-slate-800">
                           <span className="text-muted-foreground block text-[10px]">Pricing Baseline</span>
-                          <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">₹ 23,999.00</span>
+                          <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">—</span>
                         </div>
                       </div>
 
                       <div className="flex items-center justify-between pt-1 text-[10px] text-muted-foreground">
                         <span>Digital Thread Linked</span>
-                        <span className="font-mono text-blue-600 dark:text-blue-400 font-semibold">DOC-2024-0087</span>
+                        <span className="font-mono text-blue-600 dark:text-blue-400 font-semibold">—</span>
                       </div>
                     </div>
                   </CardContent>

@@ -57,19 +57,19 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
 }
 
 export function MissionsPage() {
-  const [missionName, setMissionName] = useState("National Electric Mobility Mission (NEMMP)");
-  const [missionCode, setMissionCode] = useState("NEMMP");
-  const [missionType, setMissionType] = useState("National Initiative / Development Programme");
-  const [parentMinistry, setParentMinistry] = useState("Ministry of Heavy Industries");
-  const [parentDept, setParentDept] = useState("Department of Heavy Industry");
-  const [sponsoringAuth, setSponsoringAuth] = useState("National Council for Electric Mobility (NCEM)");
-  const [startDate, setStartDate] = useState("2013-01-01");
-  const [targetDate, setTargetDate] = useState("2030-03-31");
+  const [missionName, setMissionName] = useState("");
+  const [missionCode, setMissionCode] = useState("");
+  const [missionType, setMissionType] = useState("");
+  const [parentMinistry, setParentMinistry] = useState("");
+  const [parentDept, setParentDept] = useState("");
+  const [sponsoringAuth, setSponsoringAuth] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [targetDate, setTargetDate] = useState("");
   const [priority, setPriority] = useState("Critical");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
   const [mandate, setMandate] = useState(
-    "National mission to promote electric mobility adoption, domestic manufacturing of EV components and fast-charging infrastructure, reducing liquid fuel dependence.",
+    "",
   );
 
   const handleCopyDraft = () => {

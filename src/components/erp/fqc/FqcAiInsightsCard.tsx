@@ -80,7 +80,7 @@ export function FqcAiInsightsCard({ insights }: FqcAiInsightsCardProps) {
             <div className="p-3 bg-muted/40 rounded-lg border border-border/70 space-y-1">
               <div className="flex justify-between font-semibold">
                 <span>Predicted Field Reliability (12 Months)</span>
-                <span className="text-emerald-600 font-mono">99.2%</span>
+                <span className="text-emerald-600 font-mono">—</span>
               </div>
               <p className="text-muted-foreground text-[11px]">
                 Calculated using parametric test distributions of insulation resistance and pilot duty cycle.

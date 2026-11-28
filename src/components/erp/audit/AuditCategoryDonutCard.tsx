@@ -8,12 +8,7 @@ interface StandardSegment {
   count: number;
 }
 
-const STANDARDS: StandardSegment[] = [
-  { name: "ISO 9001:2015 QMS", percentage: 50, color: "#2563eb", count: 21 },
-  { name: "IATF 16949:2016 Auto", percentage: 25, color: "#059669", count: 11 },
-  { name: "ISO 14001:2015 EHS", percentage: 15, color: "#0A3C75", count: 6 },
-  { name: "ISO 45001:2018 Safety", percentage: 10, color: "#d97706", count: 4 },
-];
+const STANDARDS: StandardSegment[] = [];
 
 export function AuditCategoryDonutCard() {
   let accumulatedAngle = 0;
@@ -56,7 +51,7 @@ export function AuditCategoryDonutCard() {
             })}
           </svg>
           <div className="absolute text-center">
-            <span className="text-base font-bold font-mono text-foreground">42</span>
+            <span className="text-base font-bold font-mono text-foreground">—</span>
             <span className="block text-[9px] text-muted-foreground uppercase">Items</span>
           </div>
         </div>

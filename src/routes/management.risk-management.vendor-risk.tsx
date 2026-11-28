@@ -354,9 +354,6 @@ function VendorRiskPage() {
                     <Users className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↑ 15%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-blue-300 rounded-t h-1.5" />
                       <span className="w-1 bg-blue-400 rounded-t h-2" />
@@ -366,7 +363,7 @@ function VendorRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">48</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Total Vendor Risks
                   </div>
@@ -380,9 +377,6 @@ function VendorRiskPage() {
                     <AlertTriangle className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-red-600 block">
-                      ↑ 50%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-red-300 rounded-t h-1" />
                       <span className="w-1 bg-red-400 rounded-t h-2" />
@@ -392,7 +386,7 @@ function VendorRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">9</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Critical Risks
                   </div>
@@ -406,9 +400,6 @@ function VendorRiskPage() {
                     <AlertOctagon className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↑ 17%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-orange-300 rounded-t h-1.5" />
                       <span className="w-1 bg-orange-400 rounded-t h-2" />
@@ -418,7 +409,7 @@ function VendorRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">14</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     High Risks
                   </div>
@@ -432,9 +423,6 @@ function VendorRiskPage() {
                     <AlertCircle className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-amber-600 block">
-                      ↓ 11%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-amber-400 rounded-t h-3" />
                       <span className="w-1 bg-amber-400 rounded-t h-2.5" />
@@ -444,7 +432,7 @@ function VendorRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">16</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Medium Risks
                   </div>
@@ -458,9 +446,6 @@ function VendorRiskPage() {
                     <ShieldCheck className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↓ 25%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-emerald-400 rounded-t h-3" />
                       <span className="w-1 bg-emerald-400 rounded-t h-2" />
@@ -470,7 +455,7 @@ function VendorRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">9</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Low Risks
                   </div>
@@ -484,9 +469,6 @@ function VendorRiskPage() {
                     <Truck className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-red-600 block">
-                      ↑ 20%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-purple-300 rounded-t h-1.5" />
                       <span className="w-1 bg-purple-400 rounded-t h-2" />
@@ -496,7 +478,7 @@ function VendorRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">6</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Single Source
                   </div>
@@ -510,9 +492,6 @@ function VendorRiskPage() {
                     <Layers className="h-4 w-4" />
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-emerald-600 block">
-                      ↑ 18%
-                    </span>
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
                       <span className="w-1 bg-blue-300 rounded-t h-1.5" />
                       <span className="w-1 bg-blue-400 rounded-t h-2" />
@@ -522,7 +501,7 @@ function VendorRiskPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <div className="text-xl font-extrabold text-foreground">₹ 12.5 Cr</div>
+                  <div className="text-xl font-extrabold text-foreground">—</div>
                   <div className="text-[11px] font-semibold text-muted-foreground leading-tight">
                     Total Exposure
                   </div>
@@ -1052,7 +1031,7 @@ function VendorRiskPage() {
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-base font-black text-foreground">48</span>
+                      <span className="text-base font-black text-foreground">—</span>
                       <span className="text-[9px] font-bold text-muted-foreground">Total Risks</span>
                     </div>
                   </div>
@@ -1797,7 +1776,7 @@ function VendorRiskPage() {
                     <span className="text-[10px] text-muted-foreground font-bold uppercase">
                       Supplier OTIF Rate
                     </span>
-                    <div className="text-lg font-bold text-red-600 mt-1">72.0%</div>
+                    <div className="text-lg font-bold text-red-600 mt-1">—</div>
                     <div className="text-[10px] text-muted-foreground">Target: &gt; 85% (Breached)</div>
                   </div>
                   <div className="p-3 rounded-lg border border-border/60 bg-card">
@@ -1811,7 +1790,7 @@ function VendorRiskPage() {
                     <span className="text-[10px] text-muted-foreground font-bold uppercase">
                       CAPA Resolution SLA
                     </span>
-                    <div className="text-lg font-bold text-emerald-600 mt-1">92.5%</div>
+                    <div className="text-lg font-bold text-emerald-600 mt-1">—</div>
                     <div className="text-[10px] text-muted-foreground">Target: &gt; 90% (Compliant)</div>
                   </div>
                   <div className="p-3 rounded-lg border border-border/60 bg-card">
@@ -2033,11 +2012,11 @@ function VendorRiskPage() {
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="text-[11px] font-semibold text-muted-foreground">Vendor Name</label>
-                <Input id="new-vnd-vendor" defaultValue="ABC Components Pvt Ltd" className="h-8 text-xs mt-1" />
+                <Input id="new-vnd-vendor" className="h-8 text-xs mt-1" />
               </div>
               <div>
                 <label className="text-[11px] font-semibold text-muted-foreground">Category</label>
-                <Input id="new-vnd-category" defaultValue="Supply & Delivery" className="h-8 text-xs mt-1" />
+                <Input id="new-vnd-category" className="h-8 text-xs mt-1" />
               </div>
             </div>
           </div>

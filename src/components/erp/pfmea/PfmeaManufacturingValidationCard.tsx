@@ -37,7 +37,7 @@ export const PfmeaManufacturingValidationCard: React.FC<PfmeaManufacturingValida
 
           <div className="flex justify-between items-center">
             <span className="text-muted-foreground font-medium">Capability Study (Cp/Cpk)</span>
-            <span className="font-mono font-extrabold text-foreground">1.67 / 1.58</span>
+            <span className="font-mono font-extrabold text-foreground">—</span>
           </div>
 
           <div className="flex justify-between items-center">

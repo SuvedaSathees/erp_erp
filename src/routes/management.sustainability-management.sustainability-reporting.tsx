@@ -61,101 +61,15 @@ interface MaterialTopic {
   status: "On Track" | "Achieved" | "Needs Attention";
 }
 
-const MATERIAL_TOPICS: MaterialTopic[] = [
-  {
-    id: "mt-1",
-    topic: "Scope 1 & 2 GHG Decarbonization",
-    frameworkRef: "GRI 305-1/2 | BRSR P6",
-    category: "Environmental",
-    baseline: "14,200 tCO2e",
-    actualFY25: "8,940 tCO2e",
-    target2030: "Net Zero",
-    status: "On Track",
-  },
-  {
-    id: "mt-2",
-    topic: "Renewable Energy Transition",
-    frameworkRef: "GRI 302-1 | BRSR P6",
-    category: "Environmental",
-    baseline: "22.4%",
-    actualFY25: "58.4%",
-    target2030: "100% RE",
-    status: "On Track",
-  },
-  {
-    id: "mt-3",
-    topic: "Zero Liquid Discharge & Water Recirculation",
-    frameworkRef: "GRI 303-3 | BRSR P6",
-    category: "Environmental",
-    baseline: "45.0%",
-    actualFY25: "62.5%",
-    target2030: "85.0%",
-    status: "On Track",
-  },
-  {
-    id: "mt-4",
-    topic: "Zero Waste to Landfill (ZWTL)",
-    frameworkRef: "GRI 306-4 | BRSR P6",
-    category: "Environmental",
-    baseline: "64.0%",
-    actualFY25: "83.1%",
-    target2030: "95.0%",
-    status: "On Track",
-  },
-  {
-    id: "mt-5",
-    topic: "Battery Cell Life Cycle Safety & Recyclability",
-    frameworkRef: "GRI 416-1 | BRSR P9",
-    category: "Social",
-    baseline: "72.0%",
-    actualFY25: "94.2%",
-    target2030: "99.0%",
-    status: "Achieved",
-  },
-  {
-    id: "mt-6",
-    topic: "Diversity, Equity & Shopfloor Inclusion",
-    frameworkRef: "GRI 405-1 | BRSR P3",
-    category: "Social",
-    baseline: "18.5%",
-    actualFY25: "34.2%",
-    target2030: "45.0%",
-    status: "Needs Attention",
-  },
-  {
-    id: "mt-7",
-    topic: "Anti-Bribery & Whistleblower Conformance",
-    frameworkRef: "GRI 205-2 | BRSR P1",
-    category: "Governance",
-    baseline: "100%",
-    actualFY25: "100%",
-    target2030: "100%",
-    status: "Achieved",
-  },
-];
+const MATERIAL_TOPICS: MaterialTopic[] = [];
 
-const FIVE_YEAR_TREND = [
-  { year: "2021", environmental: 64, social: 72, governance: 85, composite: 73 },
-  { year: "2022", environmental: 71, social: 78, governance: 88, composite: 79 },
-  { year: "2023", environmental: 78, social: 84, governance: 92, composite: 84 },
-  { year: "2024", environmental: 84, social: 89, governance: 96, composite: 89 },
-  { year: "2025", environmental: 89, social: 94, governance: 98, composite: 93 },
-];
+const FIVE_YEAR_TREND = [] as Array<{ year: string; environmental: number; social: number; governance: number; composite: number }>;
 
-const MATERIALITY_RANKING = [
-  { name: "GHG & Climate Action", score: 98, color: "#2563eb" },
-  { name: "Renewable Energy Mix", score: 94, color: "#10b981" },
-  { name: "Circular Scrap & Recycling", score: 91, color: "#f59e0b" },
-  { name: "Water Stewardship (ZLD)", score: 88, color: "#14b8a6" },
-  { name: "Battery Safety & EHS", score: 85, color: "#8b5cf6" },
-  { name: "Supply Chain Auditing", score: 82, color: "#ec4899" },
-  { name: "Workforce Upskilling", score: 79, color: "#06b6d4" },
-  { name: "Board Ethics & Governance", score: 76, color: "#64748b" },
-];
+const MATERIALITY_RANKING = [] as Array<{ name: string; score: number; color: string }>;
 
 function SustainabilityReportingPage() {
   const [selectedPlant, setSelectedPlant] = useState("Gigafactory 1 - Chennai");
-  const [reportingCycle, setReportingCycle] = useState("FY 2024-25 (Annual)");
+  const [reportingCycle, setReportingCycle] = useState("");
   const [topics, setTopics] = useState<MaterialTopic[]>(MATERIAL_TOPICS);
   const [showAddModal, setShowAddModal] = useState(false);
   const [activeStage, setActiveStage] = useState("5. Assurance");
@@ -166,8 +80,8 @@ function SustainabilityReportingPage() {
     title: "",
     framework: "BRSR Core & GRI Standards",
     boundary: "All Facilities (Operational Control)",
-    assurancePartner: "DNV Business Assurance",
-    targetPublishDate: "2026-11-30",
+    assurancePartner: "",
+    targetPublishDate: "",
   });
 
   const showToast = (msg: string) => {
@@ -243,7 +157,7 @@ function SustainabilityReportingPage() {
                 <FileText className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">8</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-slate-500 mt-1">BRSR, GRI, TCFD, CSRD</div>
           </div>
 
@@ -255,7 +169,7 @@ function SustainabilityReportingPage() {
                 <Layers className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">486</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-emerald-600 mt-1">100% Signoff Complete</div>
           </div>
 
@@ -267,10 +181,9 @@ function SustainabilityReportingPage() {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">95.8%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+2.4% vs. PY</span>
             </div>
           </div>
 
@@ -282,7 +195,7 @@ function SustainabilityReportingPage() {
                 <Award className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">27 / 34</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-teal-600 mt-1">79.4% On Schedule</div>
           </div>
 
@@ -294,7 +207,7 @@ function SustainabilityReportingPage() {
                 <Sparkles className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">12</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-purple-600 mt-1">Across E, S & G</div>
           </div>
 
@@ -306,7 +219,7 @@ function SustainabilityReportingPage() {
                 <ShieldCheck className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">92.0%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="text-[11px] font-semibold text-cyan-700 mt-1">DNV Limited Assurance</div>
           </div>
         </div>
@@ -321,7 +234,7 @@ function SustainabilityReportingPage() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">Report Master</h3>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
-                REP-2024-001
+                —
               </span>
             </div>
 
@@ -358,7 +271,7 @@ function SustainabilityReportingPage() {
 
               <div>
                 <span className="text-slate-400 block text-[11px]">Scheduled Release</span>
-                <span className="font-semibold text-slate-800">November 30, 2026</span>
+                <span className="font-semibold text-slate-800">—</span>
               </div>
 
               <div className="pt-2 border-t border-slate-100">
@@ -426,15 +339,7 @@ function SustainabilityReportingPage() {
               </div>
 
               <div className="grid grid-cols-7 gap-1.5 pt-1 text-center">
-                {[
-                  { step: "1. Collect", pct: "100%", done: true },
-                  { step: "2. Validate", pct: "100%", done: true },
-                  { step: "3. Consolidate", pct: "100%", done: true },
-                  { step: "4. Review", pct: "100%", done: true },
-                  { step: "5. Assurance", pct: "92%", active: true },
-                  { step: "6. Approval", pct: "Pending", done: false },
-                  { step: "7. Publish", pct: "Nov 30", done: false },
-                ].map((s) => {
+                {([] as Array<{ step: string; pct: string; done?: boolean; active?: boolean }>).map((s) => {
                   const isCurrent = activeStage === s.step;
                   return (
                     <div

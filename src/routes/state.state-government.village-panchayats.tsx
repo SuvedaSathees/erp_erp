@@ -92,16 +92,16 @@ function VillagePanchayatsPage() {
   // 1. Identification state
   const [company, setCompany] = useState("Magnertia Private Limited");
   const [state, setState] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [block, setBlock] = useState("");
   const [village, setVillage] = useState("");
   const [panchayatName, setPanchayatName] = useState("");
-  const [jurisdiction, setJurisdiction] = useState("Village panchayat limits");
+  const [jurisdiction, setJurisdiction] = useState("");
   const [code, setCode] = useState("");
   const [habitations, setHabitations] = useState("");
   const [parentAuthority, setParentAuthority] = useState("");
   const [website, setWebsite] = useState("");
-  const [businessRelevance, setBusinessRelevance] = useState("EV charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
 
   // 2. Contacts state
   const [contactName, setContactName] = useState("");
@@ -119,7 +119,7 @@ function VillagePanchayatsPage() {
   ]);
 
   // 4. Rural Project / Representation & Follow-up
-  const [matter, setMatter] = useState("Rural infrastructure and potential site coordination");
+  const [matter, setMatter] = useState("");
   const [reference, setReference] = useState("");
   const [priority, setPriority] = useState<"High" | "Urgent" | "Normal" | "Low">("High");
   const [objective, setObjective] = useState("");

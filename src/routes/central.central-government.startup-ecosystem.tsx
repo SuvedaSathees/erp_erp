@@ -63,94 +63,45 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_PROGRAMS = [
-  {
-    id: "STP-2026-0001",
-    name: "DPIIT Startup India Recognition",
-    category: "DPIIT Recognition",
-    nodalAuthority: "Department for Promotion of Industry and Internal Trade (DPIIT)",
-    incubator: "Startup India Hub, Invest India",
-    refNo: "DIPP142891",
-    status: "Approved",
-    fundingType: "Tax Exemption (Sec 80-IAC) & Patent Fast-Track",
-    grantValue: "₹0 (Statutory Exemption)",
-    website: "https://www.startupindia.gov.in",
-  },
-  {
-    id: "STP-2026-0002",
-    name: "Startup India Seed Fund Scheme (SISFS)",
-    category: "Seed Fund",
-    nodalAuthority: "DPIIT / National Startup Advisory Council",
-    incubator: "IIT Madras Incubation Cell (IITMIC)",
-    refNo: "SISFS/IITM/EV-042",
-    status: "Approved",
-    fundingType: "Convertible Debenture / Seed Grant",
-    grantValue: "₹50.00 Lakhs",
-    website: "https://seedfund.startupindia.gov.in",
-  },
-  {
-    id: "STP-2026-0003",
-    name: "MeitY TIDE 2.0 Scale-up Grant",
-    category: "Innovation Program",
-    nodalAuthority: "Ministry of Electronics & Information Technology (MeitY)",
-    incubator: "Atal Incubation Centre (AIC-PECF)",
-    refNo: "MEITY/TIDE2/MAG-88",
-    status: "Application Submitted",
-    fundingType: "Product Commercialization Grant",
-    grantValue: "₹30.00 Lakhs",
-    website: "https://meitystartuphub.in",
-  },
-  {
-    id: "STP-2026-0004",
-    name: "Tamil Nadu Startup Seed Grant Fund (TANSEED 5.0)",
-    category: "Incubator",
-    nodalAuthority: "StartupTN / Tamil Nadu Startup and Innovation Mission (TANSIM)",
-    incubator: "TANSIM Regional Hub (Coimbatore)",
-    refNo: "TNSEED-2026-EV-19",
-    status: "Eligibility Verification",
-    fundingType: "Green Tech Seed Grant",
-    grantValue: "₹15.00 Lakhs",
-    website: "https://startuptn.in",
-  },
-];
+const SAMPLE_PROGRAMS: Array<{ id: string; name: string; category: string; nodalAuthority: string; incubator: string; refNo: string; status: string; fundingType: string; grantValue: string; website: string }> = [];
 
 export function StartupEcosystemPage() {
-  const [selectedProg, setSelectedProg] = useState(SAMPLE_PROGRAMS[0]);
+  const [selectedProg, setSelectedProg] = useState<(typeof SAMPLE_PROGRAMS)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [recordId, setRecordId] = useState("STP-2026-0001");
+  const [recordId, setRecordId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
-  const [cinNumber, setCinNumber] = useState("U29308TN2024PTC168921");
-  const [sector, setSector] = useState("EV Technology & Clean Mobility");
+  const [cinNumber, setCinNumber] = useState("");
+  const [sector, setSector] = useState("");
   const [startupStage, setStartupStage] = useState("Product Launch Stage");
   const [stateUt, setStateUt] = useState("Tamil Nadu");
-  const [cityDistrict, setCityDistrict] = useState("Namakkal / Chennai");
+  const [cityDistrict, setCityDistrict] = useState("");
   const [programCategory, setProgramCategory] = useState("DPIIT Recognition");
-  const [programName, setProgramName] = useState(SAMPLE_PROGRAMS[0].name);
-  const [nodalAuthority, setNodalAuthority] = useState(SAMPLE_PROGRAMS[0].nodalAuthority);
-  const [incubatorName, setIncubatorName] = useState(SAMPLE_PROGRAMS[0].incubator);
-  const [appNumber, setAppNumber] = useState(SAMPLE_PROGRAMS[0].refNo);
-  const [status, setStatus] = useState("Approved");
+  const [programName, setProgramName] = useState("");
+  const [nodalAuthority, setNodalAuthority] = useState("");
+  const [incubatorName, setIncubatorName] = useState("");
+  const [appNumber, setAppNumber] = useState("");
+  const [status, setStatus] = useState("Identified");
   const [fundingInstrument, setFundingInstrument] = useState("Seed Grant & Tax Exemption");
-  const [requestedAmount, setRequestedAmount] = useState("50,00,000");
-  const [approvedAmount, setApprovedAmount] = useState("50,00,000");
-  const [amountUtilized, setAmountUtilized] = useState("32,00,000");
+  const [requestedAmount, setRequestedAmount] = useState("");
+  const [approvedAmount, setApprovedAmount] = useState("");
+  const [amountUtilized, setAmountUtilized] = useState("");
   const [deliverables, setDeliverables] = useState(
-    "Field-validated prototype of 22kW bidirectional robotic wireless charger, complete with ARAI safety certification and BIS compliance."
+    ""
   );
-  const [website, setWebsite] = useState(SAMPLE_PROGRAMS[0].website);
+  const [website, setWebsite] = useState("");
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    dpitRecognized: true,
-    sec80iacApplied: true,
-    patentFastTrackFiled: true,
-    gemExemptionClaimed: true,
-    sisfsGrantSanctioned: true,
-    esopSchemeFramed: true,
-    angelTaxExemption: true,
-    auditedFinancialsUploaded: true,
+    dpitRecognized: false,
+    sec80iacApplied: false,
+    patentFastTrackFiled: false,
+    gemExemptionClaimed: false,
+    sisfsGrantSanctioned: false,
+    esopSchemeFramed: false,
+    angelTaxExemption: false,
+    auditedFinancialsUploaded: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -278,7 +229,7 @@ export function StartupEcosystemPage() {
               <span>Seed & Grant Capital</span>
               <DollarSign className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">₹95.00 L</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Sanctioned across SISFS & MeitY</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -675,7 +626,7 @@ export function StartupEcosystemPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedProg.id === item.id && "bg-primary/5 font-semibold"
+                      selectedProg?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

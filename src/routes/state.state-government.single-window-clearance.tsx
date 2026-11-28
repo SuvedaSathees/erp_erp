@@ -93,18 +93,18 @@ function SingleWindowClearancePage() {
   // 1. Single Window Portal & Project Identification
   const [companyEntity, setCompanyEntity] = useState("Magnertia Private Limited");
   const [stateName, setStateName] = useState("Tamil Nadu");
-  const [district, setDistrict] = useState("Namakkal");
+  const [district, setDistrict] = useState("");
   const [portalName, setPortalName] = useState("");
   const [portalUrl, setPortalUrl] = useState("");
   const [nodalAuthority, setNodalAuthority] = useState("");
   const [responsibleDept, setResponsibleDept] = useState("");
   const [projectDescription, setProjectDescription] = useState(
-    "EV charging equipment manufacturing and R&D facility"
+    ""
   );
-  const [projectSite, setProjectSite] = useState("Namakkal / Coimbatore, Tamil Nadu");
+  const [projectSite, setProjectSite] = useState("");
   const [siteStatus, setSiteStatus] = useState("Site selection in progress");
-  const [businessActivity, setBusinessActivity] = useState("Manufacturing and R&D");
-  const [siteOwnership, setSiteOwnership] = useState("To be determined");
+  const [businessActivity, setBusinessActivity] = useState("");
+  const [siteOwnership, setSiteOwnership] = useState("");
   const [estimatedInvestment, setEstimatedInvestment] = useState("");
 
   // 2. Facility & Technical Requirements

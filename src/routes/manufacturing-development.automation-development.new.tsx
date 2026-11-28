@@ -24,14 +24,14 @@ function AutomationDevelopmentNewPage() {
   // Form State
   const [plant, setPlant] = useState("Plant-01");
   const [line, setLine] = useState("Battery Assembly Line-02");
-  const [productProcess, setProductProcess] = useState("Battery Assembly");
-  const [projectTitle, setProjectTitle] = useState("Automated Battery Assembly & Testing Cell");
-  const [projectNumber, setProjectNumber] = useState("AP-BA-24-002");
+  const [productProcess, setProductProcess] = useState("");
+  const [projectTitle, setProjectTitle] = useState("");
+  const [projectNumber, setProjectNumber] = useState("");
   const [category, setCategory] = useState<any>("Industrial Robotics");
-  const [objective, setObjective] = useState("Automate battery module assembly and testing to improve productivity and quality.");
+  const [objective, setObjective] = useState("");
   const [roiInr, setRoiInr] = useState(487500000);
-  const [startDate, setStartDate] = useState("2024-05-05");
-  const [targetDeployment, setTargetDeployment] = useState("2024-08-30");
+  const [startDate, setStartDate] = useState("");
+  const [targetDeployment, setTargetDeployment] = useState("");
 
   const createMutation = useMutation({
     mutationFn: async () => {
@@ -179,10 +179,10 @@ function AutomationDevelopmentNewPage() {
               <span className="font-bold text-foreground block">Auto-Derived Line Context Snapshot</span>
               <div className="grid grid-cols-3 gap-2 text-muted-foreground">
                 <div>
-                  Current Manual Cycle: <span className="font-bold text-foreground">185 sec</span>
+                  Current Manual Cycle: <span className="font-bold text-foreground">—</span>
                 </div>
                 <div>
-                  Target Auto Cycle: <span className="font-bold text-emerald-600">42 sec</span>
+                  Target Auto Cycle: <span className="font-bold text-emerald-600">—</span>
                 </div>
                 <div>
                   Throughput Target: <span className="font-bold text-foreground">120 UPH</span>
@@ -194,7 +194,7 @@ function AutomationDevelopmentNewPage() {
                   Safety Risk: <span className="font-bold text-amber-600">Ergonomic Repetitive Strain</span>
                 </div>
                 <div>
-                  Quality Baseline FPY: <span className="font-bold text-foreground">92.4%</span>
+                  Quality Baseline FPY: <span className="font-bold text-foreground">—</span>
                 </div>
               </div>
             </div>

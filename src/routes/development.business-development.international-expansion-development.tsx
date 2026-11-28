@@ -54,6 +54,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/international-expansion-development",
 )({
@@ -156,7 +157,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -588,15 +589,15 @@ function InternationalExpansionDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-9">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Market Score" score={formData.marketAttractivenessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Country Score" score={formData.countryReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Regulatory Score" score={formData.regulatoryReadinessScore} sub="Excellent" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Supply Chain" score={formData.supplyChainReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Financial Score" score={formData.financialReadinessScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Risk Score" score={formData.overallRiskScore} sub="Good" size="normal" />
-          <ScoreGauge label="AI Expansion" score={formData.aiExpansionScore} sub="Very Good" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Market Score" score={formData.marketAttractivenessScore} size="normal" />
+          <ScoreGauge label="Country Score" score={formData.countryReadinessScore} size="normal" />
+          <ScoreGauge label="Regulatory Score" score={formData.regulatoryReadinessScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialReadinessScore} size="normal" />
+          <ScoreGauge label="Supply Chain" score={formData.supplyChainReadinessScore} size="normal" />
+          <ScoreGauge label="Financial Score" score={formData.financialReadinessScore} size="normal" />
+          <ScoreGauge label="Risk Score" score={formData.overallRiskScore} size="normal" />
+          <ScoreGauge label="AI Expansion" score={formData.aiExpansionScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -853,17 +854,17 @@ function InternationalExpansionDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Ease of Doing Business <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-emerald-600 font-mono mt-0.5 block">82%</span>
+                  <span className="text-sm font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Political Stability <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">76%</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Economic Stability <MAICWBadge type="C" /></span>
-                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">78%</span>
+                  <span className="text-sm font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
@@ -1473,11 +1474,11 @@ function InternationalExpansionDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Initial Investment</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">€ 5.00 M</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Projected Revenue (3-Yr)</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">€ 12.00 M</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1489,7 +1490,7 @@ function InternationalExpansionDevelopmentPageForm() {
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Market Opportunity & Country Environment</h4>
                 <p className="text-muted-foreground"><strong>Target:</strong> Germany (DACH Region) | <strong>Strategy:</strong> Wholly Owned Subsidiary</p>
-                <p className="text-muted-foreground mt-1"><strong>TAM:</strong> € 12B | <strong>SAM:</strong> € 2.5B | <strong>SOM:</strong> € 350M | <strong>CAGR:</strong> 6.8%</p>
+                <p className="text-muted-foreground mt-1"><strong>TAM:</strong> € 12B | <strong>SAM:</strong> € 2.5B | <strong>SOM:</strong> € 350M | <strong>CAGR:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">

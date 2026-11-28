@@ -63,31 +63,13 @@ interface RecyclingBatch {
 }
 
 
-const MONTHLY_RECYCLING_TREND = [
-  { month: "Apr", metal: 5.2, plastic: 2.8, paper: 1.8, ewaste: 0.8 },
-  { month: "May", metal: 5.6, plastic: 3.0, paper: 1.9, ewaste: 0.9 },
-  { month: "Jun", metal: 6.1, plastic: 3.2, paper: 2.1, ewaste: 1.0 },
-  { month: "Jul", metal: 5.8, plastic: 3.1, paper: 2.0, ewaste: 0.9 },
-  { month: "Aug", metal: 6.4, plastic: 3.4, paper: 2.2, ewaste: 1.1 },
-  { month: "Sep", metal: 7.2, plastic: 3.8, paper: 2.4, ewaste: 1.2 },
-  { month: "Oct", metal: 6.9, plastic: 3.6, paper: 2.3, ewaste: 1.1 },
-  { month: "Nov", metal: 7.6, plastic: 4.0, paper: 2.6, ewaste: 1.3 },
-  { month: "Dec", metal: 7.1, plastic: 3.9, paper: 2.5, ewaste: 1.2 },
-  { month: "Jan", metal: 7.9, plastic: 4.2, paper: 2.7, ewaste: 1.4 },
-  { month: "Feb", metal: 8.2, plastic: 4.4, paper: 2.8, ewaste: 1.4 },
-  { month: "Mar", metal: 8.8, plastic: 4.8, paper: 3.0, ewaste: 1.6 },
-];
+const MONTHLY_RECYCLING_TREND = [] as Array<{ month: string; metal: number; plastic: number; paper: number; ewaste: number }>;
 
-const MATERIAL_MIX = [
-  { name: "Metal Scrap", value: 54.2, color: "#2563eb" },
-  { name: "Plastic Polymers", value: 36.8, color: "#10b981" },
-  { name: "Paper & Cardboard", value: 21.4, color: "#f59e0b" },
-  { name: "E-Waste / Battery Mass", value: 13.8, color: "#8b5cf6" },
-];
+const MATERIAL_MIX = [] as Array<{ name: string; value: number; color: string }>;
 
 function RecyclingManagementPage() {
   const [selectedPlant, setSelectedPlant] = useState("Gigafactory 1 - Chennai");
-  const [reportingYear, setReportingYear] = useState("FY 2024-25");
+  const [reportingYear, setReportingYear] = useState("");
   const [batches, setBatches] = usePersistentState<RecyclingBatch[]>("sustainability-management.recycling-management", "Recycling Management", "batches", []);
   const [showAddModal, setShowAddModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -197,10 +179,9 @@ function RecyclingManagementPage() {
                 <Recycle className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">126.2 t</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+4.2% vs. PY</span>
             </div>
           </div>
 
@@ -212,10 +193,9 @@ function RecyclingManagementPage() {
                 <Layers className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">68.3%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+3.8% vs. PY</span>
             </div>
           </div>
 
@@ -227,10 +207,9 @@ function RecyclingManagementPage() {
                 <Flame className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">14.8%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+1.1% vs. PY</span>
             </div>
           </div>
 
@@ -242,10 +221,9 @@ function RecyclingManagementPage() {
                 <DollarSign className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">₹14.2 L</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+12.4% vs. PY</span>
             </div>
           </div>
 
@@ -257,10 +235,9 @@ function RecyclingManagementPage() {
                 <Scale className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">79.4 t</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+8.6% vs. PY</span>
             </div>
           </div>
 
@@ -272,10 +249,9 @@ function RecyclingManagementPage() {
                 <Award className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">83.1%</div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              <span>+4.5% vs. PY</span>
             </div>
           </div>
         </div>
@@ -290,7 +266,7 @@ function RecyclingManagementPage() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">Recycling Master</h3>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
-                RCY-2024-001
+                —
               </span>
             </div>
 
@@ -399,31 +375,31 @@ function RecyclingManagementPage() {
               <div className="grid grid-cols-5 gap-2 pt-1 items-center">
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
                   <div className="text-[10px] text-slate-500 font-semibold">1. Collection</div>
-                  <div className="text-sm font-bold text-slate-900 mt-0.5">126.2 t</div>
+                  <div className="text-sm font-bold text-slate-900 mt-0.5">—</div>
                   <div className="text-[9px] text-slate-400 mt-0.5">Shopfloor & bins</div>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 text-center">
                   <div className="text-[10px] text-blue-700 font-semibold">2. Segregation</div>
-                  <div className="text-sm font-bold text-blue-900 mt-0.5">122.4 t</div>
+                  <div className="text-sm font-bold text-blue-900 mt-0.5">—</div>
                   <div className="text-[9px] text-blue-600 mt-0.5">97% clean rate</div>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200 text-center">
                   <div className="text-[10px] text-teal-700 font-semibold">3. Sorting</div>
-                  <div className="text-sm font-bold text-teal-900 mt-0.5">108.6 t</div>
+                  <div className="text-sm font-bold text-teal-900 mt-0.5">—</div>
                   <div className="text-[9px] text-teal-600 mt-0.5">Optical & magnet</div>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-center">
                   <div className="text-[10px] text-amber-700 font-semibold">4. Processing</div>
-                  <div className="text-sm font-bold text-amber-900 mt-0.5">94.2 t</div>
+                  <div className="text-sm font-bold text-amber-900 mt-0.5">—</div>
                   <div className="text-[9px] text-amber-600 mt-0.5">Shred & melt</div>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-center">
                   <div className="text-[10px] text-emerald-700 font-semibold">5. Output</div>
-                  <div className="text-sm font-bold text-emerald-900 mt-0.5">79.4 t</div>
+                  <div className="text-sm font-bold text-emerald-900 mt-0.5">—</div>
                   <div className="text-[9px] text-emerald-600 mt-0.5">Certified product</div>
                 </div>
               </div>
@@ -459,7 +435,7 @@ function RecyclingManagementPage() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-base font-bold text-slate-900">126.2 t</span>
+                  <span className="text-base font-bold text-slate-900">—</span>
                   <span className="text-[10px] text-slate-400 font-medium">Total Recycled</span>
                 </div>
               </div>
@@ -487,22 +463,22 @@ function RecyclingManagementPage() {
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-100">
                   <span className="text-slate-700 font-medium">Aluminum Billets</span>
-                  <span className="font-bold text-blue-600">38.4 t</span>
+                  <span className="font-bold text-blue-600">—</span>
                 </div>
 
                 <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-100">
                   <span className="text-slate-700 font-medium">Reprocessed Polymer Pellets</span>
-                  <span className="font-bold text-emerald-600">24.2 t</span>
+                  <span className="font-bold text-emerald-600">—</span>
                 </div>
 
                 <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-100">
                   <span className="text-slate-700 font-medium">Recycled Fluteboard</span>
-                  <span className="font-bold text-amber-600">12.9 t</span>
+                  <span className="font-bold text-amber-600">—</span>
                 </div>
 
                 <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-100">
                   <span className="text-slate-700 font-medium">Refined Copper Wire</span>
-                  <span className="font-bold text-purple-600">3.9 t</span>
+                  <span className="font-bold text-purple-600">—</span>
                 </div>
               </div>
             </div>
@@ -579,12 +555,7 @@ function RecyclingManagementPage() {
               </div>
 
               <div className="space-y-2 text-xs">
-                {[
-                  { name: "Hindalco Secondary Smelters", score: "98.5%", rating: "Tier 1" },
-                  { name: "Supreme Petrochem Recyclers", score: "96.2%", rating: "Tier 1" },
-                  { name: "Sterlite Copper Refining", score: "94.8%", rating: "Tier 2" },
-                  { name: "Attero Advanced Hydromet", score: "99.1%", rating: "Tier 1" },
-                ].map((v) => (
+                {([] as Array<{ name: string; score: string; rating: string }>).map((v) => (
                   <div key={v.name} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
                     <div>
                       <div className="font-semibold text-slate-800">{v.name}</div>
@@ -606,7 +577,7 @@ function RecyclingManagementPage() {
               <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
                 <div className="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 text-center">
                   <div className="text-[10px] text-emerald-800 font-semibold">CO2e Avoided</div>
-                  <div className="text-base font-bold text-emerald-900 mt-0.5">412 t</div>
+                  <div className="text-base font-bold text-emerald-900 mt-0.5">—</div>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-blue-50/60 border border-blue-100 text-center">
@@ -616,12 +587,12 @@ function RecyclingManagementPage() {
 
                 <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-100 text-center">
                   <div className="text-[10px] text-amber-800 font-semibold">Energy Saved</div>
-                  <div className="text-base font-bold text-amber-900 mt-0.5">340 MWh</div>
+                  <div className="text-base font-bold text-amber-900 mt-0.5">—</div>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-purple-50/60 border border-purple-100 text-center">
                   <div className="text-[10px] text-purple-800 font-semibold">Virgin Ore Saved</div>
-                  <div className="text-base font-bold text-purple-900 mt-0.5">110 t</div>
+                  <div className="text-base font-bold text-purple-900 mt-0.5">—</div>
                 </div>
               </div>
             </div>

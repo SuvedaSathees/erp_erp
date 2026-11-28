@@ -232,7 +232,7 @@ function ExitManagementPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Exit Number</span>
-              <div className="font-mono font-bold text-slate-900 text-sm truncate">EX-2024-00125</div>
+              <div className="font-mono font-bold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
@@ -247,17 +247,17 @@ function ExitManagementPage() {
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Notice Period</span>
-              <div className="font-bold text-slate-900 text-sm truncate">30 Days</div>
+              <div className="font-bold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-0.5">
               <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Request Date</span>
-              <div className="font-mono font-semibold text-slate-900 text-sm truncate">01 Jun 2024</div>
+              <div className="font-mono font-semibold text-slate-900 text-sm truncate">—</div>
             </div>
 
             <div className="p-3 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-0.5">
               <span className="text-[10px] text-rose-800 font-semibold uppercase tracking-wider">Last Working Day</span>
-              <div className="font-mono font-bold text-rose-700 text-sm truncate">30 Jun 2024</div>
+              <div className="font-mono font-bold text-rose-700 text-sm truncate">—</div>
             </div>
           </div>
 
@@ -265,12 +265,12 @@ function ExitManagementPage() {
           <div className="pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <div>
               <div className="text-[10px] text-muted-foreground">Date of Joining</div>
-              <div className="font-semibold text-slate-900 font-mono">10 Jan 2022</div>
+              <div className="font-semibold text-slate-900 font-mono">—</div>
             </div>
 
             <div>
               <div className="text-[10px] text-muted-foreground">Notice Period</div>
-              <div className="font-bold text-slate-900 font-mono">30 Days</div>
+              <div className="font-bold text-slate-900 font-mono">—</div>
             </div>
 
             <div>
@@ -362,11 +362,11 @@ function ExitManagementPage() {
                 <div className="flex justify-between">
                   <div>
                     <span className="text-slate-400">Requested Last Working Date</span>
-                    <div className="font-bold text-slate-900 font-mono">30 Jun 2024</div>
+                    <div className="font-bold text-slate-900 font-mono">—</div>
                   </div>
                   <div>
                     <span className="text-slate-400">Notice Period</span>
-                    <div className="font-bold text-slate-900 font-mono">30 Days</div>
+                    <div className="font-bold text-slate-900 font-mono">—</div>
                   </div>
                 </div>
                 <div className="flex justify-between">
@@ -408,35 +408,35 @@ function ExitManagementPage() {
               <div className="space-y-1 text-[10px]">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Notice Start Date</span>
-                  <span className="font-mono font-bold text-slate-900">03 Jun 2024</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Notice End Date</span>
-                  <span className="font-mono font-bold text-slate-900">02 Jul 2024</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Notice Period (Required)</span>
-                  <span className="font-mono font-bold text-slate-900">30 Days</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Notice Served</span>
-                  <span className="font-mono font-bold text-emerald-700">27 Days</span>
+                  <span className="font-mono font-bold text-emerald-700">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Remaining Notice</span>
-                  <span className="font-mono font-bold text-amber-700">3 Days</span>
+                  <span className="font-mono font-bold text-amber-700">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Notice Waiver</span>
-                  <span className="font-mono font-bold text-slate-900">0 Days</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Leave During Notice</span>
-                  <span className="font-mono font-bold text-slate-900">2 Days</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between font-bold pt-1 border-t border-slate-100">
                   <span className="text-slate-800">Last Working Date</span>
-                  <span className="font-mono text-rose-600">30 Jun 2024</span>
+                  <span className="font-mono text-rose-600">—</span>
                 </div>
               </div>
 
@@ -462,19 +462,13 @@ function ExitManagementPage() {
                     <path className="text-emerald-600" strokeDasharray="76, 100" strokeWidth="3.5" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                   </svg>
                   <div className="absolute flex flex-col items-center justify-center">
-                    <span className="font-mono text-xs font-extrabold text-slate-900">76%</span>
+                    <span className="font-mono text-xs font-extrabold text-slate-900">—</span>
                     <span className="text-[6px] text-muted-foreground">Completed</span>
                   </div>
                 </div>
 
                 <div className="space-y-1 text-[9px] flex-1">
-                  {[
-                    { name: "Project Handover", pct: 80 },
-                    { name: "Document Handover", pct: 100 },
-                    { name: "Knowledge Transfer", pct: 70 },
-                    { name: "Client Handover", pct: 60 },
-                    { name: "System Handover", pct: 100 },
-                  ].map((h) => (
+                  {([] as Array<{ name: string; pct: number }>).map((h) => (
                     <div key={h.name} className="flex justify-between items-center">
                       <span className="text-slate-600 truncate max-w-[80px]">{h.name}</span>
                       <div className="flex items-center gap-1">
@@ -602,23 +596,23 @@ function ExitManagementPage() {
               <div className="space-y-1 text-[9px]">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Salary Payable</span>
-                  <span className="font-mono font-bold text-slate-900">₹ 82,000.00</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Leave Encashment</span>
-                  <span className="font-mono font-bold text-slate-900">₹ 18,500.00</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Bonus / Incentive</span>
-                  <span className="font-mono font-bold text-slate-900">₹ 10,000.00</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Reimbursements</span>
-                  <span className="font-mono font-bold text-slate-900">₹ 7,200.00</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between font-bold text-slate-900 pt-0.5 border-t border-slate-100">
                   <span>Gross Payable</span>
-                  <span className="font-mono">₹ 1,17,700.00</span>
+                  <span className="font-mono">—</span>
                 </div>
                 <div className="flex justify-between text-rose-600">
                   <span>Loan Recovery</span>
@@ -634,7 +628,7 @@ function ExitManagementPage() {
                 </div>
                 <div className="flex justify-between font-extrabold text-emerald-700 pt-1 border-t border-slate-200 text-[10px]">
                   <span>Net Settlement</span>
-                  <span className="font-mono">₹ 95,700.00</span>
+                  <span className="font-mono">—</span>
                 </div>
               </div>
 
@@ -655,7 +649,7 @@ function ExitManagementPage() {
               <div className="space-y-1.5 text-[10px]">
                 <div className="flex justify-between">
                   <span className="text-slate-400">Interview Date</span>
-                  <span className="font-mono font-bold text-slate-900">27 Jun 2024</span>
+                  <span className="font-mono font-bold text-slate-900">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Interviewer</span>
@@ -663,7 +657,7 @@ function ExitManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400">Overall Experience</span>
-                  <span className="font-mono font-bold text-slate-800 text-xs">4.0 / 5.0</span>
+                  <span className="font-mono font-bold text-slate-800 text-xs">—</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Would Recommend Company</span>
@@ -698,27 +692,27 @@ function ExitManagementPage() {
                 <div className="space-y-0.5 text-[8.5px]">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Notice Start Date</span>
-                    <span className="font-mono font-bold text-slate-800">03 Jun 2024</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Notice End Date</span>
-                    <span className="font-mono font-bold text-slate-800">02 Jul 2024</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Last Working Date</span>
-                    <span className="font-mono font-bold text-slate-800">30 Jun 2024</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Exit Interview Date</span>
-                    <span className="font-mono font-bold text-slate-800">27 Jun 2024</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Settlement Date</span>
-                    <span className="font-mono font-bold text-slate-800">01 Jul 2024</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Exit Effective Date</span>
-                    <span className="font-mono font-bold text-slate-800">30 Jun 2024</span>
+                    <span className="font-mono font-bold text-slate-800">—</span>
                   </div>
                 </div>
               </div>
@@ -845,7 +839,7 @@ function ExitManagementPage() {
                   <input
                     type="date"
                     required
-                    defaultValue="2024-06-01"
+                    
                     className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                   />
                 </div>
@@ -854,7 +848,7 @@ function ExitManagementPage() {
                   <input
                     type="date"
                     required
-                    defaultValue="2024-06-30"
+                    
                     className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden"
                   />
                 </div>
@@ -995,7 +989,7 @@ function ExitManagementPage() {
                 <label className="block font-semibold text-slate-700 mb-1">Key Feedback & Reflections *</label>
                 <textarea
                   rows={3}
-                  defaultValue="Good learning culture. Scope for improvement in career growth clarity."
+                  
                   className="w-full p-2.5 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden resize-none"
                 />
               </div>

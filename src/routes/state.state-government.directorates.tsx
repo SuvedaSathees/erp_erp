@@ -79,7 +79,7 @@ function DirectoratesPage() {
   const [parentDepartment, setParentDepartment] = useState("");
   const [officeType, setOfficeType] = useState("State Directorate");
   const [jurisdiction, setJurisdiction] = useState("State-wide");
-  const [businessRelevance, setBusinessRelevance] = useState("EV manufacturing and charging infrastructure");
+  const [businessRelevance, setBusinessRelevance] = useState("");
   const [internalCode, setInternalCode] = useState("");
   const [website, setWebsite] = useState("");
 

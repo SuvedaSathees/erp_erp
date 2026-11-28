@@ -184,23 +184,23 @@ function VendorQuotationPage() {
   // New Quotation Form State
   const [newQuoteForm, setNewQuoteForm] = useState({
     vendor: "ElectroMax Solutions Pvt. Ltd.",
-    vendorCode: "VEN-EMS-001",
-    rfqNumber: "RFQ-2026-000412",
-    quotationNumber: "EM-Q-2026-128",
-    quotationDate: "2026-05-18",
+    vendorCode: "",
+    rfqNumber: "",
+    quotationNumber: "",
+    quotationDate: "",
     paymentTerms: "30 Days Net",
-    deliveryPeriod: "15 Days",
-    validityDays: 60,
-    grossValue: 676507,
+    deliveryPeriod: "",
+    validityDays: 0,
+    grossValue: 0,
   });
 
   // Evaluation Form State
   const [evalForm, setEvalForm] = useState({
-    evaluator: "Rahul Sharma (Sourcing Lead)",
+    evaluator: "",
     evaluationStage: "Two-Envelope Technical & Commercial (QCBS)",
-    targetDate: "2026-05-25",
+    targetDate: "",
     priority: "High",
-    remarks: "Quotation validated against RFQ-2026-000412. All 6 line items, HSN codes, and GST rates verified. Forwarding for technical compliance committee review.",
+    remarks: "",
   });
 
   // Document Upload Form
@@ -506,7 +506,7 @@ function VendorQuotationPage() {
                     <tr>
                       <td colSpan={8} className="py-3 px-3 text-right text-xs">Total Basic Line Value:</td>
                       <td className="py-3 px-3 text-right text-sm font-extrabold text-foreground">
-                        ₹ 5,67,252.50
+                        —
                       </td>
                       <td></td>
                     </tr>
@@ -531,10 +531,10 @@ function VendorQuotationPage() {
               <div className="grid gap-6 sm:grid-cols-2 text-xs">
                 <div className="space-y-2 p-4 rounded-xl border border-border bg-muted/10">
                   <div className="font-bold text-foreground text-sm border-b border-border pb-2">Item Pricing & Charges</div>
-                  <div className="flex justify-between"><span>Basic Item Value:</span><strong>₹ 5,67,252.50</strong></div>
+                  <div className="flex justify-between"><span>Basic Item Value:</span><strong>—</strong></div>
                   <div className="flex justify-between text-rose-600"><span>Item Discount:</span><strong>- ₹ 7,941.50</strong></div>
                   <div className="flex justify-between text-rose-600"><span>Overall Special Discount:</span><strong>- ₹ 5,000.00</strong></div>
-                  <div className="flex justify-between font-bold border-t border-border pt-1"><span>Net Subtotal:</span><strong>₹ 5,54,311.00</strong></div>
+                  <div className="flex justify-between font-bold border-t border-border pt-1"><span>Net Subtotal:</span><strong>—</strong></div>
                   <div className="flex justify-between"><span>Freight & Transit Charges:</span><strong>+ ₹ 12,500.00</strong></div>
                   <div className="flex justify-between"><span>Packing & Forwarding:</span><strong>+ ₹ 3,000.00</strong></div>
                   <div className="flex justify-between"><span>Transit Insurance:</span><strong>+ ₹ 1,500.00</strong></div>
@@ -543,13 +543,13 @@ function VendorQuotationPage() {
 
                 <div className="space-y-2 p-4 rounded-xl border border-border bg-muted/10">
                   <div className="font-bold text-foreground text-sm border-b border-border pb-2">Tax Breakdown & Landed Total</div>
-                  <div className="flex justify-between"><span>Total Taxable Value:</span><strong>₹ 5,73,311.00</strong></div>
-                  <div className="flex justify-between"><span>CGST @ 9%:</span><strong>₹ 51,598.00</strong></div>
-                  <div className="flex justify-between"><span>SGST @ 9%:</span><strong>₹ 51,598.00</strong></div>
-                  <div className="flex justify-between font-bold border-t border-border pt-1"><span>Total Tax Outlay:</span><strong>₹ 1,03,196.00</strong></div>
+                  <div className="flex justify-between"><span>Total Taxable Value:</span><strong>—</strong></div>
+                  <div className="flex justify-between"><span>CGST @ 9%:</span><strong>—</strong></div>
+                  <div className="flex justify-between"><span>SGST @ 9%:</span><strong>—</strong></div>
+                  <div className="flex justify-between font-bold border-t border-border pt-1"><span>Total Tax Outlay:</span><strong>—</strong></div>
                   <div className="p-3 mt-3 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-between text-sm">
                     <span className="font-black text-foreground">FINAL GRAND TOTAL (INR):</span>
-                    <span className="font-black text-primary text-base">₹ 6,76,507.00</span>
+                    <span className="font-black text-primary text-base">—</span>
                   </div>
                 </div>
               </div>
@@ -703,7 +703,7 @@ function VendorQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Vendor Quote Reference No *</label>
                   <input
                     type="text"
-                    defaultValue="EM-Q-2026-126"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-mono font-bold"
                   />
                 </div>
@@ -712,7 +712,7 @@ function VendorQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Linked RFQ Number</label>
                   <input
                     type="text"
-                    defaultValue="RFQ-2026-000089"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-primary font-mono"
                   />
                 </div>
@@ -721,7 +721,7 @@ function VendorQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Quote Validity Date *</label>
                   <input
                     type="date"
-                    defaultValue="2026-06-30"
+                    
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer"
                   />
                 </div>

@@ -63,95 +63,46 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   );
 }
 
-const SAMPLE_COMPLIANCES = [
-  {
-    id: "CMP-2026-0001",
-    requirement: "ARAI / ICAT Type Approval for Dual-Gun DC Fast EVSE under IS 17017 Part 1 & 23",
-    domain: "Product & Technical Standards",
-    authority: "Automotive Research Association of India (ARAI) / MoRTH",
-    act: "Central Motor Vehicles Rules (CMVR) Rule 126",
-    frequency: "Model-Based (Annual Surveillance)",
-    deadline: "2027-02-15",
-    risk: "Critical",
-    status: "Complied & Certified",
-    certNo: "ARAI/TA/EVSE/2026/891",
-  },
-  {
-    id: "CMP-2026-0002",
-    requirement: "CEA Electrical Safety Officer Inspection & Substation Periodic Audit",
-    domain: "Factory & Electrical Safety",
-    authority: "Central Electricity Authority (Chief Electrical Inspectorate)",
-    act: "CEA (Measures Relating to Safety and Electric Supply) Reg 43",
-    frequency: "Annual",
-    deadline: "2026-12-31",
-    risk: "High",
-    status: "Audit Scheduled",
-    certNo: "CEA/CEI/AUDIT/2026",
-  },
-  {
-    id: "CMP-2026-0003",
-    requirement: "Phased Manufacturing Programme (PMP) 50% Domestic Value Addition Audit",
-    domain: "MSME & Industrial Policy",
-    authority: "Ministry of Heavy Industries (MHI / PMA)",
-    act: "PM E-DRIVE Phased Manufacturing Operational Guidelines",
-    frequency: "Quarterly Filing",
-    deadline: "2026-11-15",
-    risk: "High",
-    status: "In Progress",
-    certNo: "MHI/PMP/AUDIT/Q2",
-  },
-  {
-    id: "CMP-2026-0004",
-    requirement: "SPCB Consent to Operate (CTO) Air & Water Pollution Control Renewal",
-    domain: "Environmental & Pollution Control",
-    authority: "Tamil Nadu Pollution Control Board (TNPCB)",
-    act: "Air (Prevention & Control of Pollution) Act 1981",
-    frequency: "5-Year Renewal",
-    deadline: "2028-06-30",
-    risk: "Medium",
-    status: "Complied & Certified",
-    certNo: "TNPCB/CTO/NAM/2023/184",
-  },
-];
+const SAMPLE_COMPLIANCES: Array<{ id: string; requirement: string; domain: string; authority: string; act: string; frequency: string; deadline: string; risk: string; status: string; certNo: string }> = [];
 
 export function ComplianceMonitoringPage() {
-  const [selectedComp, setSelectedComp] = useState(SAMPLE_COMPLIANCES[0]);
+  const [selectedComp, setSelectedComp] = useState<(typeof SAMPLE_COMPLIANCES)[number] | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Form State
-  const [complianceId, setComplianceId] = useState("CMP-2026-0001");
+  const [complianceId, setComplianceId] = useState("");
   const [companyName, setCompanyName] = useState("Magnertia Private Limited");
-  const [requirementName, setRequirementName] = useState(SAMPLE_COMPLIANCES[0].requirement);
+  const [requirementName, setRequirementName] = useState("");
   const [domain, setDomain] = useState("Product & Technical Standards");
-  const [authority, setAuthority] = useState(SAMPLE_COMPLIANCES[0].authority);
-  const [governingAct, setGoverningAct] = useState(SAMPLE_COMPLIANCES[0].act);
+  const [authority, setAuthority] = useState("");
+  const [governingAct, setGoverningAct] = useState("");
   const [frequency, setFrequency] = useState("Model-Based (Annual Surveillance)");
-  const [applicability, setApplicability] = useState("Applicable — Verified Mandatory");
+  const [applicability, setApplicability] = useState("");
   const [status, setStatus] = useState("Complied & Certified");
-  const [deadline, setDeadline] = useState(SAMPLE_COMPLIANCES[0].deadline);
+  const [deadline, setDeadline] = useState("");
   const [riskLevel, setRiskLevel] = useState("Critical");
-  const [certNumber, setCertNumber] = useState(SAMPLE_COMPLIANCES[0].certNo);
+  const [certNumber, setCertNumber] = useState("");
   const [obligationDetails, setObligationDetails] = useState(
-    "Mandates formal laboratory type testing of high-power DC fast-charging dispensers, including insulation resistance, dielectric withstand, short circuit withstand, and automated ground monitoring."
+    ""
   );
   const [nonComplianceConsequence, setNonComplianceConsequence] = useState(
-    "Immediate forfeiture of manufacturing clearance, inability to bid on GeM tenders, and de-listing from PM E-DRIVE capital subsidy portals."
+    ""
   );
   const [actionPlan, setActionPlan] = useState(
-    "ARAI test bench certification completed with flying colors. Annual surveillance audit scheduled for Q1 2027. Dedicated digital copies stored in ERP Document Vault."
+    ""
   );
-  const [assignedOwner, setAssignedOwner] = useState("Quality & Regulatory Compliance Head");
+  const [assignedOwner, setAssignedOwner] = useState("");
 
   // Due Diligence Checklist
   const [checklist, setChecklist] = useState({
-    statutoryNotificationMapped: true,
-    accreditedLabTestReportsSecured: true,
-    certificateActiveOnNationalPortal: true,
-    internalAuditorSignOffDone: true,
-    automatedRenewalNoticeConfigured: true,
-    safetyOfficerLogBookUpdated: true,
-    boardRiskRegisterUpdated: true,
-    discomInspectorateNotified: true,
+    statutoryNotificationMapped: false,
+    accreditedLabTestReportsSecured: false,
+    certificateActiveOnNationalPortal: false,
+    internalAuditorSignOffDone: false,
+    automatedRenewalNoticeConfigured: false,
+    safetyOfficerLogBookUpdated: false,
+    boardRiskRegisterUpdated: false,
+    discomInspectorateNotified: false,
   });
 
   const toggleCheck = (k: keyof typeof checklist) => {
@@ -269,7 +220,7 @@ export function ComplianceMonitoringPage() {
               <span>Tracked Statutory Obligations</span>
               <ShieldCheck className="h-4 w-4 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">42 Items</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Technical, Safety, Tax & Factory</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -277,7 +228,7 @@ export function ComplianceMonitoringPage() {
               <span>Overall Compliance Score</span>
               <Award className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-foreground">98.4%</div>
+            <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Statutory Audit Ready</div>
           </div>
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -600,7 +551,7 @@ export function ComplianceMonitoringPage() {
                     onClick={() => handleSelect(item)}
                     className={cn(
                       "hover:bg-muted/50 cursor-pointer transition",
-                      selectedComp.id === item.id && "bg-primary/5 font-semibold"
+                      selectedComp?.id === item.id && "bg-primary/5 font-semibold"
                     )}
                   >
                     <td className="py-2.5 px-3 font-mono text-primary">{item.id}</td>

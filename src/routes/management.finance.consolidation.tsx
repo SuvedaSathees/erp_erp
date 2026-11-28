@@ -154,30 +154,11 @@ function ConsolidationPage() {
   );
 
   // Mapping Form State
-  const [mappings, setMappings] = useState<AccountMappingRecord[]>([
-    {
-      id: "MAP-001",
-      sourceAccount: "1100 - Accounts Receivable (Sub)",
-      targetAccount: "1105 - Consolidated Accounts Receivable",
-      entity: "Technologies Inc.",
-    },
-    {
-      id: "MAP-002",
-      sourceAccount: "2100 - Accounts Payable (Sub)",
-      targetAccount: "2105 - Consolidated Accounts Payable",
-      entity: "Solutions LLC",
-    },
-    {
-      id: "MAP-003",
-      sourceAccount: "4100 - Direct Sales Revenue",
-      targetAccount: "4000 - Consolidated Revenue",
-      entity: "Europe GmbH",
-    },
-  ]);
+  const [mappings, setMappings] = useState<AccountMappingRecord[]>([]);
   const [newMap, setNewMap] = useState({
     sourceAccount: "",
     targetAccount: "",
-    entity: "Technologies Inc.",
+    entity: "",
   });
 
   // Queries
@@ -1006,7 +987,7 @@ function ConsolidationPage() {
                     {formatCurrency(1245780.0)}
                   </span>
                   <div className="flex justify-between items-center text-[10px] text-muted-foreground mt-0.5">
-                    <span>Variance: ₹0</span>
+                    <span>Variance: —</span>
                     <span className="text-green-600 font-semibold flex items-center gap-0.5">
                       <Check className="h-3 w-3" /> All balances matched
                     </span>

@@ -115,7 +115,7 @@ function ProjectPlanningPage() {
   const [isAddWbsOpen, setIsAddWbsOpen] = useState(false);
   const [newWbsName, setNewWbsName] = useState("");
   const [newWbsCode, setNewWbsCode] = useState("");
-  const [newWbsWeightage, setNewWbsWeightage] = useState("5");
+  const [newWbsWeightage, setNewWbsWeightage] = useState("");
 
   // Handlers
   const handleRefresh = () => {
@@ -416,7 +416,7 @@ ${record.wbsList.map((w) => `${w.code} ${w.name} (${w.weightage}% weightage) - $
                   </span>
                   <div className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-white">
                     <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
-                    <span>10 Nov 2026</span>
+                    <span>—</span>
                   </div>
                 </div>
 
@@ -503,7 +503,7 @@ ${record.wbsList.map((w) => `${w.code} ${w.name} (${w.weightage}% weightage) - $
                   </span>
                   <div className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-white mt-0.5">
                     <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
-                    <span>01 Sep 2026</span>
+                    <span>—</span>
                   </div>
                 </div>
 
@@ -611,7 +611,7 @@ ${record.wbsList.map((w) => `${w.code} ${w.name} (${w.weightage}% weightage) - $
               <div>
                 <span className="text-[11px] text-muted-foreground font-medium block">Critical Path</span>
                 <span className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5 block">
-                  42 Days
+                  —
                 </span>
                 <span className="text-[10px] text-primary dark:text-blue-400 font-semibold block mt-1">
                   Zero Float (0.0% Var)
@@ -754,7 +754,7 @@ ${record.wbsList.map((w) => `${w.code} ${w.name} (${w.weightage}% weightage) - $
                 ))}
                 <div className="flex justify-between items-center pt-2 border-t border-border font-bold text-xs">
                   <span>Total</span>
-                  <span className="text-emerald-600 font-mono">100%</span>
+                  <span className="text-emerald-600 font-mono">—</span>
                 </div>
               </CardContent>
             </Card>
@@ -821,17 +821,7 @@ ${record.wbsList.map((w) => `${w.code} ${w.name} (${w.weightage}% weightage) - $
 
                 {/* Gantt Bars List */}
                 <div className="space-y-2 font-sans">
-                  {[
-                    { code: "1", task: "Project Management", barColor: "bg-blue-500", left: "0%", width: "95%" },
-                    { code: "2", task: "Requirements & Analysis", barColor: "bg-emerald-500", left: "2%", width: "18%" },
-                    { code: "2.2", task: "Design & Engineering", barColor: "bg-teal-600", left: "15%", width: "25%" },
-                    { code: "3", task: "Procurement", barColor: "bg-primary", left: "20%", width: "30%" },
-                    { code: "4", task: "Manufacturing", barColor: "bg-rose-500", left: "45%", width: "35%" },
-                    { code: "4.3", task: "Assembly & Testing", barColor: "bg-amber-500", left: "55%", width: "28%" },
-                    { code: "5", task: "Installation", barColor: "bg-cyan-600", left: "70%", width: "20%" },
-                    { code: "6", task: "Commissioning", barColor: "bg-primary", left: "85%", width: "12%" },
-                    { code: "7", task: "Project Closure", isMilestone: true, left: "97%" },
-                  ].map((row) => (
+                  {([] as Array<{ code: string; task: string; barColor?: string; left: string; width?: string; isMilestone?: boolean }>).map((row) => (
                     <div key={row.task} className="flex items-center gap-2 h-6">
                       <div className="w-32 truncate shrink-0 text-[11px] font-medium flex items-center gap-1.5">
                         <span className="font-mono text-slate-400 text-[10px]">{row.code}</span>
@@ -1033,35 +1023,7 @@ ${record.wbsList.map((w) => `${w.code} ${w.name} (${w.weightage}% weightage) - $
               <CardContent className="p-4 space-y-3">
                 {/* Scenario Option Tiles */}
                 <div className="space-y-2">
-                  {[
-                    {
-                      id: "baseline",
-                      title: "V1.0 Approved Baseline",
-                      duration: "71 Days",
-                      deltaDur: "0d",
-                      cost: "₹1.67 Cr",
-                      deltaCost: "Baseline",
-                      technique: "Sequential Finish-to-Start logic",
-                    },
-                    {
-                      id: "fastTrack",
-                      title: "Fast-Track & Crashing (+Overtime)",
-                      duration: "58 Days",
-                      deltaDur: "-13 Days",
-                      cost: "₹1.82 Cr",
-                      deltaCost: "+₹15 Lakhs",
-                      technique: "Air-freight busbars + dual-shift PCB assembly",
-                    },
-                    {
-                      id: "lowCost",
-                      title: "Economic Low-Cost Buffer",
-                      duration: "79 Days",
-                      deltaDur: "+8 Days",
-                      cost: "₹1.54 Cr",
-                      deltaCost: "-₹13 Lakhs",
-                      technique: "Consolidated freight + single-threaded testing",
-                    },
-                  ].map((sc) => (
+                  {([] as Array<{ id: string; title: string; duration: string; deltaDur: string; cost: string; deltaCost: string; technique: string }>).map((sc) => (
                     <div
                       key={sc.id}
                       onClick={() => setSelectedScenario(sc.id as any)}
@@ -1300,32 +1262,7 @@ ${record.wbsList.map((w) => `${w.code} ${w.name} (${w.weightage}% weightage) - $
               </DialogDescription>
             </DialogHeader>
             <div className="grid grid-cols-3 gap-3 text-xs">
-              {[
-                {
-                  id: "baseline",
-                  name: "Baseline Plan",
-                  duration: "71 Days",
-                  cost: "₹ 1.67 Cr",
-                  risk: "Balanced",
-                  desc: "Standard procurement lead times and single-shift manufacturing.",
-                },
-                {
-                  id: "fastTrack",
-                  name: "Fast Track",
-                  duration: "58 Days",
-                  cost: "₹ 1.82 Cr",
-                  risk: "Medium",
-                  desc: "Air freight on controller chipsets + dual shift assembly.",
-                },
-                {
-                  id: "lowCost",
-                  name: "Low Cost",
-                  duration: "79 Days",
-                  cost: "₹ 1.54 Cr",
-                  risk: "Low",
-                  desc: "Bulk sea procurement and staggered installation deployment.",
-                },
-              ].map((sc) => (
+              {([] as Array<{ id: string; name: string; duration: string; cost: string; risk: string; desc: string }>).map((sc) => (
                 <div
                   key={sc.id}
                   onClick={() => setSelectedScenario(sc.id as any)}

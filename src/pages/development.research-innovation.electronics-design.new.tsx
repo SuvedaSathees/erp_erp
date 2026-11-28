@@ -493,7 +493,7 @@ export function ElectronicsDesignNewPage({
                 </h4>
                 <p className="text-xs text-emerald-800 dark:text-emerald-300">
                   Downstream PCB Layout project{" "}
-                  <span className="font-bold font-mono">PCB-2024-0017</span>{" "}
+                  <span className="font-bold font-mono">—</span>{" "}
                   has been auto-created &amp; linked for routing.
                 </p>
               </div>

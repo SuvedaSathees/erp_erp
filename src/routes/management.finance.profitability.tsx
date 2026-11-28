@@ -140,11 +140,7 @@ function ProfitabilityAnalysisPage() {
   const [reportOpen, setReportOpen] = useState(false);
 
   // Allocation Form State
-  const [allocationRules, setAllocationRules] = useState<CostAllocationRule[]>([
-    { id: "AR-001", costCenter: "IT-005", allocationKey: "Headcount", weight: 45 },
-    { id: "AR-002", costCenter: "HR-006", allocationKey: "Headcount", weight: 25 },
-    { id: "AR-003", costCenter: "ADM-001", allocationKey: "Square Footage", weight: 30 },
-  ]);
+  const [allocationRules, setAllocationRules] = useState<CostAllocationRule[]>([]);
 
   // Queries
   const dashboardQuery = useQuery({
@@ -535,17 +531,11 @@ function ProfitabilityAnalysisPage() {
                       <span className="font-bold text-foreground text-sm block tabular">
                         {formatCurrency(data.summary.revenue)}
                       </span>
-                      <span className="text-green-600 block text-[10px] mt-0.5">
-                        ▲ 12.45% vs PYTD
-                      </span>
                     </div>
                     <div className="p-3 bg-secondary/30 rounded-xl border border-border">
                       <span className="text-muted-foreground block mb-0.5">Total COGS</span>
                       <span className="font-bold text-foreground text-sm block tabular">
                         {formatCurrency(data.summary.cogs)}
-                      </span>
-                      <span className="text-green-600 block text-[10px] mt-0.5">
-                        ▲ 9.18% vs PYTD
                       </span>
                     </div>
                     <div className="p-3 bg-secondary/30 rounded-xl border border-border">
@@ -553,17 +543,11 @@ function ProfitabilityAnalysisPage() {
                       <span className="font-bold text-foreground text-sm block tabular">
                         {formatCurrency(data.summary.grossProfit)}
                       </span>
-                      <span className="text-green-600 block text-[10px] mt-0.5">
-                        ▲ 15.62% vs PYTD
-                      </span>
                     </div>
                     <div className="p-3 bg-secondary/30 rounded-xl border border-border">
                       <span className="text-muted-foreground block mb-0.5">Net Profit</span>
                       <span className="font-bold text-primary text-sm block tabular">
                         {formatCurrency(data.summary.netProfit)}
-                      </span>
-                      <span className="text-green-600 block text-[10px] mt-0.5">
-                        ▲ 8.67% vs PYTD
                       </span>
                     </div>
                   </div>
@@ -736,7 +720,7 @@ function ProfitabilityAnalysisPage() {
                     <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
                       <div>
                         <div className="font-display text-[14px] font-bold text-foreground">
-                          18.99%
+                          —
                         </div>
                         <div className="text-[8px] text-muted-foreground uppercase tracking-wider">
                           Overall Margin

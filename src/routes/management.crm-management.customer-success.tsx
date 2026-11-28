@@ -210,27 +210,15 @@ const INITIAL_SUCCESS: CustomerSuccessRecord = {
   caseStudiesCount: 0,
 };
 
-const OBJECTIVES_DATA = [
-  { obj: "Increase Uptime to 98%", target: "98%", progress: "96%", status: "On Track", color: "bg-emerald-100 text-emerald-800" },
-  { obj: "Reduce OPEX by 15%", target: "15%", progress: "11%", status: "At Risk", color: "bg-amber-100 text-amber-800" },
-  { obj: "Improve User Satisfaction", target: "4.5/5", progress: "4.2/5", status: "On Track", color: "bg-emerald-100 text-emerald-800" },
-  { obj: "Expand to 20 Locations", target: "20", progress: "12", status: "On Track", color: "bg-emerald-100 text-emerald-800" },
-];
+const OBJECTIVES_DATA = [] as Array<{ obj: string; target: string; progress: string; status: string; color: string }>;
 
 const RECENT_ENGAGEMENTS: { date: string; type: string; topic: string; by: string; outcome: string; next: string }[] = [];
 
 const OPEN_SUCCESS_ACTIONS: { action: string; owner: string; due: string; priority: string; status: string; color: string }[] = [];
 
-const RISKS_DATA = [
-  { risk: "Low user adoption in new sites", impact: "High", prob: "Medium", score: 12, status: "Mitigation", color: "bg-amber-100 text-amber-800" },
-  { risk: "Upcoming contract renewal delay", impact: "High", prob: "Low", score: 6, status: "Monitor", color: "bg-blue-100 text-blue-800" },
-  { risk: "Competitor pricing pressure", impact: "Medium", prob: "Medium", score: 9, status: "Mitigation", color: "bg-amber-100 text-amber-800" },
-];
+const RISKS_DATA = [] as Array<{ risk: string; impact: string; prob: string; score: number; status: string; color: string }>;
 
-const ADOPTION_DONUT = [
-  { name: "Adopted", value: 78, color: "#0284c7" },
-  { name: "Unused", value: 22, color: "#cbd5e1" },
-];
+const ADOPTION_DONUT = [] as Array<{ name: string; value: number; color: string }>;
 
 function CustomerSuccessPage() {
   const [success, setSuccess] = useState<CustomerSuccessRecord>(INITIAL_SUCCESS);
@@ -657,7 +645,7 @@ function CustomerSuccessPage() {
                               </PieChart>
                             </ResponsiveContainer>
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                              <span className="text-sm font-extrabold text-blue-700">78%</span>
+                              <span className="text-sm font-extrabold text-blue-700">—</span>
                               <span className="text-[8px] font-bold text-slate-400">Adoption</span>
                             </div>
                           </div>
@@ -665,11 +653,11 @@ function CustomerSuccessPage() {
                           <div className="space-y-1 text-xs w-full">
                             <div className="flex justify-between">
                               <span className="text-slate-500 font-medium">Active Users</span>
-                              <span className="font-bold text-slate-800">156 / 200</span>
+                              <span className="font-bold text-slate-800">—</span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-slate-500 font-medium">Feature Utilization</span>
-                              <span className="font-bold text-slate-800">78%</span>
+                              <span className="font-bold text-slate-800">—</span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-slate-500 font-medium">Usage Frequency</span>
@@ -677,11 +665,11 @@ function CustomerSuccessPage() {
                             </div>
                             <div className="flex justify-between">
                               <span className="text-slate-500 font-medium">Last Active</span>
-                              <span className="font-semibold text-slate-800">15 Apr 2024</span>
+                              <span className="font-semibold text-slate-800">—</span>
                             </div>
                             <div className="flex justify-between items-center border-t border-slate-200 pt-1">
                               <span className="text-slate-500 font-medium">Onboarding Score</span>
-                              <span className="text-emerald-700 font-bold text-xs">4.2 / 5.0</span>
+                              <span className="text-emerald-700 font-bold text-xs">—</span>
                             </div>
                           </div>
                         </div>
@@ -697,22 +685,22 @@ function CustomerSuccessPage() {
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                         <div className="p-2.5 bg-white rounded-lg border border-slate-200">
                           <div className="text-[10px] text-slate-500 font-semibold">Uptime</div>
-                          <div className="text-base font-extrabold text-emerald-700">96%</div>
-                          <div className="text-[9px] text-slate-400">Target: 98%</div>
+                          <div className="text-base font-extrabold text-emerald-700">—</div>
+                          <div className="text-[9px] text-slate-400">Target: —</div>
                         </div>
                         <div className="p-2.5 bg-white rounded-lg border border-slate-200">
                           <div className="text-[10px] text-slate-500 font-semibold">Energy Savings</div>
-                          <div className="text-base font-extrabold text-emerald-700">₹ 8.4 Lakhs</div>
-                          <div className="text-[9px] text-slate-400">Target: ₹ 12 L</div>
+                          <div className="text-base font-extrabold text-emerald-700">—</div>
+                          <div className="text-[9px] text-slate-400">Target: —</div>
                         </div>
                         <div className="p-2.5 bg-white rounded-lg border border-slate-200">
                           <div className="text-[10px] text-slate-500 font-semibold">OPEX Reduction</div>
-                          <div className="text-base font-extrabold text-amber-700">11%</div>
-                          <div className="text-[9px] text-slate-400">Target: 15%</div>
+                          <div className="text-base font-extrabold text-amber-700">—</div>
+                          <div className="text-[9px] text-slate-400">Target: —</div>
                         </div>
                         <div className="p-2.5 bg-white rounded-lg border border-slate-200">
                           <div className="text-[10px] text-slate-500 font-semibold">User CSAT</div>
-                          <div className="text-base font-extrabold text-emerald-700">4.2 / 5.0</div>
+                          <div className="text-base font-extrabold text-emerald-700">—</div>
                           <div className="text-[9px] text-slate-400">Target: 4.5 / 5.0</div>
                         </div>
                       </div>
@@ -732,7 +720,7 @@ function CustomerSuccessPage() {
                       </div>
 
                       <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                        <div className="bg-primary h-full rounded-full" style={{ width: "74%" }} />
+                        <div className="bg-primary h-full rounded-full" style={{ width: "0%" }} />
                       </div>
 
                       <div className="w-full pt-1">
@@ -904,18 +892,18 @@ function CustomerSuccessPage() {
                           </div>
                           <div className="ml-auto text-right">
                             <div className="text-[10px] text-slate-500 font-semibold">Days to Renewal</div>
-                            <div className="text-base font-extrabold text-blue-700">199 Days</div>
+                            <div className="text-base font-extrabold text-blue-700">—</div>
                           </div>
                         </div>
 
                         <div className="space-y-1 text-xs">
                           <div className="flex justify-between">
                             <span className="text-slate-500 font-medium">Renewal Likelihood</span>
-                            <span className="font-extrabold text-emerald-700">88%</span>
+                            <span className="font-extrabold text-emerald-700">—</span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-slate-500 font-medium">Renewal Value</span>
-                            <span className="font-mono font-bold text-slate-900">₹ 48,00,000.00</span>
+                            <span className="font-mono font-bold text-slate-900">—</span>
                           </div>
                         </div>
                       </div>
@@ -979,32 +967,32 @@ function CustomerSuccessPage() {
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="p-2.5 bg-blue-50/60 rounded-lg border border-blue-200">
                       <div className="text-[10px] text-blue-700 font-semibold">Total Customers</div>
-                      <div className="text-lg font-extrabold text-blue-900">128</div>
+                      <div className="text-lg font-extrabold text-blue-900">—</div>
                     </div>
                     <div className="p-2.5 bg-emerald-50/60 rounded-lg border border-emerald-200">
                       <div className="text-[10px] text-emerald-700 font-semibold">Healthy Customers</div>
-                      <div className="text-lg font-extrabold text-emerald-900">86 (67%)</div>
+                      <div className="text-lg font-extrabold text-emerald-900">—</div>
                     </div>
                     <div className="p-2.5 bg-amber-50/60 rounded-lg border border-amber-200">
                       <div className="text-[10px] text-amber-700 font-semibold">At Risk Customers</div>
-                      <div className="text-lg font-extrabold text-amber-900">22 (17%)</div>
+                      <div className="text-lg font-extrabold text-amber-900">—</div>
                     </div>
                     <div className="p-2.5 bg-rose-50/60 rounded-lg border border-rose-200">
                       <div className="text-[10px] text-rose-700 font-semibold">Critical Customers</div>
-                      <div className="text-lg font-extrabold text-rose-900">6 (5%)</div>
+                      <div className="text-lg font-extrabold text-rose-900">—</div>
                     </div>
                     <div className="p-2.5 bg-blue-50/60 rounded-lg border border-blue-200">
                       <div className="text-[10px] text-primary font-semibold">Renewals Due (90d)</div>
-                      <div className="text-lg font-extrabold text-blue-900">14</div>
+                      <div className="text-lg font-extrabold text-blue-900">—</div>
                     </div>
                     <div className="p-2.5 bg-teal-50/60 rounded-lg border border-teal-200">
                       <div className="text-[10px] text-teal-700 font-semibold">Expansion Opps</div>
-                      <div className="text-lg font-extrabold text-teal-900">9</div>
+                      <div className="text-lg font-extrabold text-teal-900">—</div>
                     </div>
                     <div className="p-2.5 bg-blue-50/60 rounded-lg border border-blue-200 flex justify-between items-center">
                       <div>
                         <div className="text-[10px] text-primary font-semibold">Avg. Health Score</div>
-                        <div className="text-sm font-extrabold text-blue-900 font-mono">82%</div>
+                        <div className="text-sm font-extrabold text-blue-900 font-mono">—</div>
                       </div>
                       <div className="relative inline-flex items-center justify-center shrink-0">
                         <svg width="34" height="34" className="transform -rotate-90">
@@ -1021,12 +1009,12 @@ function CustomerSuccessPage() {
                             fill="transparent"
                           />
                         </svg>
-                        <span className="absolute text-[8px] font-bold font-mono text-primary">82%</span>
+                        <span className="absolute text-[8px] font-bold font-mono text-primary">—</span>
                       </div>
                     </div>
                     <div className="p-2.5 bg-slate-100 rounded-lg border border-slate-300">
                       <div className="text-[10px] text-slate-600 font-semibold">NRR (Retention)</div>
-                      <div className="text-sm font-extrabold text-slate-900">112%</div>
+                      <div className="text-sm font-extrabold text-slate-900">—</div>
                     </div>
                   </div>
                 </div>

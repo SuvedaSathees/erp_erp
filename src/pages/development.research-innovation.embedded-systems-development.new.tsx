@@ -498,7 +498,7 @@ export function EmbeddedDevelopmentNewPage({
                 </h4>
                 <p className="text-xs text-emerald-800 dark:text-emerald-300">
                   Downstream Firmware project{" "}
-                  <span className="font-bold font-mono">FWD-2024-0017</span>{" "}
+                  <span className="font-bold font-mono">—</span>{" "}
                   has been auto-created &amp; linked for FreeRTOS application implementation.
                 </p>
               </div>
@@ -1046,7 +1046,7 @@ export function EmbeddedDevelopmentNewPage({
                   </div>
                   <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-border rounded-lg text-center">
                     <span className="text-[10px] text-muted-foreground block font-semibold">Security Score</span>
-                    <span className="text-base font-black text-foreground mt-1 block">90/100</span>
+                    <span className="text-base font-black text-foreground mt-1 block">—</span>
                   </div>
                 </CardContent>
               </Card>

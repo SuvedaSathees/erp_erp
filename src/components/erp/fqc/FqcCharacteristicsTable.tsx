@@ -40,7 +40,7 @@ export function FqcCharacteristicsTable({
   const [newChar, setNewChar] = useState<Partial<FqcCharacteristic>>({
     category: "Functional",
     status: "Pass",
-    sampleSize: 50,
+    sampleSize: 0,
   });
 
   const categories = ["All", "Visual", "Dimensional", "Functional", "Electrical", "Safety"];

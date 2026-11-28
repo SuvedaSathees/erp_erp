@@ -49,12 +49,12 @@ export const IpqcCharacteristicsTable: React.FC<IpqcCharacteristicsTableProps> =
   const [newChar, setNewChar] = useState({
     characteristic: "",
     specification: "",
-    tolerance: "—",
+    tolerance: "",
     actual: "",
     unit: "—",
     method: "Visual",
     result: "Pass" as "Pass" | "Fail" | "Conditional",
-    remarks: "OK",
+    remarks: "",
   });
 
   const handleStartEdit = (char: IpqcCharacteristic) => {

@@ -50,6 +50,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { scoreBand } from "@/lib/formCompletion";
 export const Route = createFileRoute(
   "/development/business-development/partnership-development",
 )({
@@ -152,7 +153,7 @@ function ScoreGauge({
       <span className={cn("font-bold text-foreground truncate max-w-[120px]", isLarge ? "mt-2 text-xs" : "mt-1.5 text-[11px]")}>
         {label}
       </span>
-      {sub && <span className="text-[10px] text-muted-foreground font-medium">{sub}</span>}
+      <span className="text-[10px] text-muted-foreground font-medium">{scoreBand((score / max) * 100)}</span>
     </div>
   );
 }
@@ -580,14 +581,14 @@ function PartnershipDevelopmentPageForm() {
 
         {/* Scores & Health Gauges Banner */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          <ScoreGauge label="Overall Readiness" score={computedOverallScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Capability Score" score={formData.partnerCapabilityScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Evaluation Score" score={formData.evaluationScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Commercial Score" score={formData.commercialScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="Operations Score" score={formData.operationalReadinessScore} sub="Good" size="normal" />
-          <ScoreGauge label="Risk Score" score={formData.riskScore} sub="Fair" size="normal" />
-          <ScoreGauge label="Performance Score" score={formData.performanceScore} sub="Very Good" size="normal" />
-          <ScoreGauge label="AI Partnership Score" score={formData.aiPartnershipScore} sub="Excellent" size="normal" />
+          <ScoreGauge label="Overall Readiness" score={computedOverallScore} size="normal" />
+          <ScoreGauge label="Capability Score" score={formData.partnerCapabilityScore} size="normal" />
+          <ScoreGauge label="Evaluation Score" score={formData.evaluationScore} size="normal" />
+          <ScoreGauge label="Commercial Score" score={formData.commercialScore} size="normal" />
+          <ScoreGauge label="Operations Score" score={formData.operationalReadinessScore} size="normal" />
+          <ScoreGauge label="Risk Score" score={formData.riskScore} size="normal" />
+          <ScoreGauge label="Performance Score" score={formData.performanceScore} size="normal" />
+          <ScoreGauge label="AI Partnership Score" score={formData.aiPartnershipScore} size="normal" />
         </div>
 
         {/* Main Form Canvas */}
@@ -1106,32 +1107,32 @@ function PartnershipDevelopmentPageForm() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Revenue Contribution <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">₹ 25.00 Cr</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Business Growth (%) <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">18.5 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Project Success Rate <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">92 %</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">SLA Achievement <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">95 %</span>
+                  <span className="text-base font-bold text-emerald-600 font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Partner Satisfaction <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">4.6 / 5</span>
+                  <span className="text-base font-bold text-foreground font-mono mt-0.5 block">—</span>
                 </div>
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Strategic Value Score <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-purple-600 font-mono mt-0.5 block">87 / 100</span>
+                  <span className="text-base font-bold text-purple-600 font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -1359,11 +1360,11 @@ function PartnershipDevelopmentPageForm() {
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Revenue Opportunity</span>
-                <span className="text-lg font-bold text-emerald-600 font-mono">₹ 120.00 Cr</span>
+                <span className="text-lg font-bold text-emerald-600 font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Investment</span>
-                <span className="text-lg font-bold text-foreground font-mono">₹ 50.00 Cr</span>
+                <span className="text-lg font-bold text-foreground font-mono">—</span>
               </div>
               <div>
                 <span className="text-muted-foreground font-medium block">Recommendation</span>
@@ -1375,18 +1376,18 @@ function PartnershipDevelopmentPageForm() {
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">1. Partner Profile & Strategic Evaluation</h4>
                 <p className="text-muted-foreground"><strong>Partner:</strong> TechNova Systems Pvt. Ltd. | <strong>Domain:</strong> AI & ML, Cloud, IoT</p>
-                <p className="text-muted-foreground mt-1"><strong>Strategic Fit:</strong> Excellent | <strong>Capability Score:</strong> 88/100 | <strong>Evaluation Score:</strong> 86/100</p>
+                <p className="text-muted-foreground mt-1"><strong>Strategic Fit:</strong> Excellent | <strong>Capability Score:</strong> 88/100 | <strong>Evaluation Score:</strong> —</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">2. Commercial & Governance Structure</h4>
-                <p className="text-muted-foreground"><strong>Model:</strong> Revenue Sharing (15% share for 5 years) | <strong>Investment:</strong> ₹ 50 Cr</p>
+                <p className="text-muted-foreground"><strong>Model:</strong> Revenue Sharing (15% share for 5 years) | <strong>Investment:</strong> —</p>
                 <p className="text-muted-foreground mt-1"><strong>Governance:</strong> Joint committee established (Rahul Sharma, Anita Verma, John Miller).</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">3. Performance Metrics & AI Forecast</h4>
-                <p className="text-muted-foreground"><strong>Project Success Rate:</strong> 92% | <strong>SLA Achievement:</strong> 95% | <strong>Satisfaction:</strong> 4.6/5</p>
+                <p className="text-muted-foreground"><strong>Project Success Rate:</strong> 92% | <strong>SLA Achievement:</strong> 95% | <strong>Satisfaction:</strong> —</p>
               </div>
             </div>
 

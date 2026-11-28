@@ -127,155 +127,51 @@ interface ActionItem {
 
 function MinistriesPage() {
   // Form Master State
-  const [ministryName, setMinistryName] = useState("Ministry of Heavy Industries");
-  const [ministryCode, setMinistryCode] = useState("MHI");
-  const [acronym, setAcronym] = useState("MHI");
+  const [ministryName, setMinistryName] = useState("");
+  const [ministryCode, setMinistryCode] = useState("");
+  const [acronym, setAcronym] = useState("");
   const [orgType, setOrgType] = useState("Ministry");
-  const [parentGov] = useState("Government of India");
+  const [parentGov] = useState("");
   const [adminClassification, setAdminClassification] = useState("Union Cabinet Ministry");
   const [officialWebsite, setOfficialWebsite] = useState("https://heavyindustries.gov.in");
   const [officialSourceUrl, setOfficialSourceUrl] = useState("https://www.india.gov.in/directory/ministries");
-  const [mainAddress, setMainAddress] = useState("Udyog Bhawan, Rafi Marg");
-  const [city] = useState("New Delhi");
+  const [mainAddress, setMainAddress] = useState("");
+  const [city] = useState("");
   const [stateUt] = useState("Delhi");
-  const [pinCode, setPinCode] = useState("110011");
-  const [establishmentDate, setEstablishmentDate] = useState("1951-05-15");
+  const [pinCode, setPinCode] = useState("");
+  const [establishmentDate, setEstablishmentDate] = useState("");
   const [portfolio, setPortfolio] = useState(
-    "Administration of engineering, automotive sector, capital goods, electrical equipment, EV charging standards, and heavy industrial machinery.",
+    "",
   );
-  const [dataSource, setDataSource] = useState("India.gov.in & Cabinet Secretariat (Allocation of Business Rules, 1961)");
-  const [recordOwner, setRecordOwner] = useState("Govt Affairs Lead — Magnertia ERP");
-  const [recordStatus, setRecordStatus] = useState("Active / Verified");
-  const [policyClass, setPolicyClass] = useState("Industry & Enterprise");
+  const [dataSource, setDataSource] = useState("");
+  const [recordOwner, setRecordOwner] = useState("");
+  const [recordStatus, setRecordStatus] = useState("Draft");
+  const [policyClass, setPolicyClass] = useState("");
 
   // Contact Directory
-  const [generalPhone, setGeneralPhone] = useState("+91 11 2306 1234");
+  const [generalPhone, setGeneralPhone] = useState("");
   const [officialEmail, setOfficialEmail] = useState("sec-mhi@gov.in");
   const [publicContactPage, setPublicContactPage] = useState("https://heavyindustries.gov.in/contact-us");
-  const [rtiNodalOfficer, setRtiNodalOfficer] = useState("Under Secretary (Coordination & RTI), MHI");
+  const [rtiNodalOfficer, setRtiNodalOfficer] = useState("");
 
   // Officials State
-  const [officials, setOfficials] = useState<Official[]>([
-    {
-      id: "OFF-001",
-      position: "Union Cabinet Minister",
-      name: "Hon'ble Minister of Heavy Industries",
-      designation: "Minister of Heavy Industries & Steel",
-      division: "Minister's Office",
-      tenureStart: "2024-06-10",
-      tenureEnd: "Present",
-      status: "Active / Verified",
-    },
-    {
-      id: "OFF-002",
-      position: "Secretary",
-      name: "Kamran Rizvi, IAS",
-      designation: "Secretary to Government of India",
-      division: "Department of Heavy Industry",
-      tenureStart: "2023-01-15",
-      tenureEnd: "Present",
-      status: "Active / Verified",
-    },
-    {
-      id: "OFF-003",
-      position: "Joint Secretary",
-      name: "Dr. Hanif Qureshi, IPS",
-      designation: "Joint Secretary (Automobile & EVSE)",
-      division: "Auto Section",
-      tenureStart: "2022-09-01",
-      tenureEnd: "Present",
-      status: "Active / Verified",
-    },
-  ]);
+  const [officials, setOfficials] = useState<Official[]>([]);
 
   // Departments State
-  const [departments, setDepartments] = useState<MappedDept[]>([
-    {
-      id: "DEPT-MHI-01",
-      name: "Department of Heavy Industry",
-      code: "DHI",
-      domain: "Automotive, Capital Goods & EVSE",
-      website: "https://heavyindustries.gov.in",
-      head: "Secretary (Heavy Industry)",
-    },
-    {
-      id: "DEPT-MHI-02",
-      name: "Automotive Industry Division",
-      code: "AID",
-      domain: "EV Policy, Charging Standards & PLI",
-      website: "https://heavyindustries.gov.in/auto",
-      head: "Joint Secretary (Automobile)",
-    },
-  ]);
+  const [departments, setDepartments] = useState<MappedDept[]>([]);
 
   // Schemes State
-  const [schemes, setSchemes] = useState<SchemeItem[]>([
-    {
-      id: "SCH-001",
-      name: "PM E-DRIVE Scheme",
-      code: "PM-EDRIVE",
-      type: "Central Sector Scheme",
-      beneficiaries: "EV Manufacturers, Charging Point Operators (CPOs), Fleets",
-      benefit: "₹10,900 Cr allocation for EV adoption & charging infrastructure rollout",
-      status: "Active & Verified",
-    },
-    {
-      id: "SCH-002",
-      name: "Production Linked Incentive (PLI) for Auto & Components",
-      code: "PLI-AUTO",
-      type: "Incentive Programme",
-      beneficiaries: "OEMs and Advanced Automotive Technology component manufacturers",
-      benefit: "₹25,938 Cr budgetary outlay for localized EV and hardware production",
-      status: "Active & Enrolled",
-    },
-    {
-      id: "SCH-003",
-      name: "National Programme on Advanced Chemistry Cell (ACC)",
-      code: "PLI-ACC",
-      type: "Mission / Development Programme",
-      beneficiaries: "Battery cell and energy storage component manufacturers",
-      benefit: "₹18,100 Cr incentive for 50 GWh battery cell manufacturing in India",
-      status: "Active & Verified",
-    },
-  ]);
+  const [schemes, setSchemes] = useState<SchemeItem[]>([]);
 
   // Action Tracker State
-  const [actions, setActions] = useState<ActionItem[]>([
-    {
-      id: "ACT-2026-001",
-      title: "Submit PM E-DRIVE CPO fast-charging equipment compliance dossier",
-      owner: "Head of Govt Affairs",
-      priority: "Urgent",
-      dueDate: "2026-11-25",
-      progress: 75,
-      status: "In Progress",
-    },
-    {
-      id: "ACT-2026-002",
-      title: "File quarterly PLI investment & domestic value addition report to MHI nodal desk",
-      owner: "Finance & Compliance Lead",
-      priority: "High",
-      dueDate: "2026-12-15",
-      progress: 40,
-      status: "In Progress",
-    },
-    {
-      id: "ACT-2026-003",
-      title: "Representation on Harmonized EVSE Protocol with Bureau of Indian Standards (BIS)",
-      owner: "R&D Regulatory Specialist",
-      priority: "Medium",
-      dueDate: "2026-12-30",
-      progress: 20,
-      status: "Draft",
-    },
-  ]);
+  const [actions, setActions] = useState<ActionItem[]>([]);
 
   // New Official Modal State
   const [showAddOfficial, setShowAddOfficial] = useState(false);
   const [newOffName, setNewOffName] = useState("");
   const [newOffPos, setNewOffPos] = useState("Joint Secretary");
   const [newOffDesig, setNewOffDesig] = useState("");
-  const [newOffDiv, setNewOffDiv] = useState("Auto & EV Section");
+  const [newOffDiv, setNewOffDiv] = useState("");
 
   const handleAddOfficial = () => {
     if (!newOffName.trim() || !newOffDesig.trim()) {
@@ -447,7 +343,7 @@ function MinistriesPage() {
               <Building2 className="h-4 w-4 text-primary" />
             </div>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-bold tracking-tight text-foreground">53</span>
+              <span className="text-2xl font-bold tracking-tight text-foreground">—</span>
               <span className="text-[11px] text-muted-foreground">GoI Directory Ref</span>
             </div>
             <p className="mt-1 text-[11px] text-muted-foreground">Union Cabinet & Independent Ministries</p>
@@ -1029,7 +925,7 @@ function MinistriesPage() {
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div>
               <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-primary/10 text-primary text-xs font-bold">15</span>
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-primary/10 text-primary text-xs font-bold">—</span>
                 Government Action & Representation Tracker
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">

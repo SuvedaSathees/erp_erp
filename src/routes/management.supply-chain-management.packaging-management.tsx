@@ -143,6 +143,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { discardPageChanges, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
+import { useViewer } from "@/lib/viewer";
 
 export const Route = createFileRoute("/management/supply-chain-management/packaging-management")({
   head: () => ({
@@ -272,6 +273,8 @@ const QUALITY_INSPECTION_CHECKLIST = [
 ];
 
 function PackagingPage() {
+  const viewer = useViewer();
+  const signedInName = viewer?.name || viewer?.email || "";
   // Header State
   const [pkgNumber] = useState("PKG-2026-004821");
   const [pkgId] = useState("PKGID-0004821");
@@ -552,7 +555,7 @@ function PackagingPage() {
                     <Label className="text-muted-foreground font-medium text-[11px]">Created By</Label>
                     <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
                   </div>
-                  <Input value="Kavita Reddy" readOnly className="h-8 text-xs bg-muted/30" />
+                  <Input value={signedInName} readOnly className="h-8 text-xs bg-muted/30" />
                 </div>
 
                 <div>

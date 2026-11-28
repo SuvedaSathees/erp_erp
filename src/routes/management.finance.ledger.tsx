@@ -88,7 +88,8 @@ import type {
   TrialBalanceReport,
   AccountSummary,
 } from "@/services/types";
-import { exportPageReport } from "@/lib/recordExport";
+import { exportPageReport } from "@/lib/recordExport";
+import { useViewer } from "@/lib/viewer";
 
 export const Route = createFileRoute("/management/finance/ledger")({
   head: () => ({ meta: [{ title: "General Ledger · Magnertia" }] }),
@@ -247,6 +248,8 @@ function flattenTree(nodes: AccountNode[]): AccountNode[] {
 type LedgerTab = "chart" | "journal-entry" | "approval" | "reports";
 
 function GeneralLedgerPage() {
+  const viewer = useViewer();
+  const signedInName = viewer?.name || viewer?.email || "";
   const queryClient = useQueryClient();
   const [filters, setFilters] = useState<AccountFilters>(DEFAULT_FILTERS);
   const [page, setPage] = useState(1);
@@ -1766,7 +1769,7 @@ function GeneralLedgerPage() {
                       <Field label="Created By">
                         <input
                           disabled
-                          value="Priya Sharma"
+                          value={signedInName}
                           className="w-full rounded-lg border border-border bg-muted px-3 py-2 text-[13px] text-foreground opacity-60"
                         />
                       </Field>

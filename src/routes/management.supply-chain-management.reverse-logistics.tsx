@@ -149,6 +149,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { discardPageChanges, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
+import { useViewer } from "@/lib/viewer";
 
 export const Route = createFileRoute("/management/supply-chain-management/reverse-logistics")({
   head: () => ({
@@ -301,6 +302,8 @@ const RETURN_DOCUMENTS_LIST = [
 ];
 
 function ReverseLogisticsPage() {
+  const viewer = useViewer();
+  const signedInName = viewer?.name || viewer?.email || "";
   // Header State
   const [returnNumber] = useState("RMA-2026-004821");
   const [returnDate, setReturnDate] = useState("2026-04-26");
@@ -586,7 +589,7 @@ function ReverseLogisticsPage() {
                     <Label className="text-muted-foreground font-medium text-[11px]">Created By</Label>
                     <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
                   </div>
-                  <Input value="Deepak Chawla" readOnly className="h-8 text-xs bg-muted/30" />
+                  <Input value={signedInName} readOnly className="h-8 text-xs bg-muted/30" />
                 </div>
 
                 <div>

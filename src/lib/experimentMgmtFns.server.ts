@@ -13,6 +13,8 @@ import type {
   ExperimentSummary,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Experiment Management — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -50,7 +52,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-const CURRENT_USER = "Rohit Verma";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number) => Math.round(Number.isFinite(n) ? n : 0);
@@ -201,24 +202,9 @@ const LOOKUPS: ExperimentLookups = {
     "Conduct Additional Testing",
     "Close Experiment",
   ],
-  principalInvestigators: [
-    "Rohit Verma",
-    "Priya Sharma",
-    "Neha Sharma",
-    "Vikram Singh",
-    "Arjun Mehta",
-  ],
-  teamMembers: [
-    "Rohit Verma",
-    "Priya Sharma",
-    "Neha Sharma",
-    "Vikram Singh",
-    "Arjun Mehta",
-    "Ananya Rao",
-    "Karan Patel",
-    "Meera Iyer",
-  ],
-  technicalExperts: ["Dr. Anita Patel", "Sundar Rao", "Kavya Nair", "Deepak Menon", "Ritu Agarwal"],
+  principalInvestigators: [],
+  teamMembers: [],
+  technicalExperts: [],
   attachmentCategories: [
     "Experiment Protocol",
     "Test Reports",
@@ -423,10 +409,10 @@ function initialStages(): ExperimentStageState[] {
 }
 function initialReviewers(): ExperimentReviewer[] {
   return [
-    { role: "Laboratory Manager", name: "Neha Sharma", status: "pending", date: null },
-    { role: "Technical Reviewer", name: "Vikram Singh", status: "pending", date: null },
-    { role: "Quality Manager", name: "Arjun Mehta", status: "pending", date: null },
-    { role: "R&D Director", name: "Dr. Anita Patel", status: "pending", date: null },
+    { role: "Laboratory Manager", name: "", status: "pending", date: null },
+    { role: "Technical Reviewer", name: "", status: "pending", date: null },
+    { role: "Quality Manager", name: "", status: "pending", date: null },
+    { role: "R&D Director", name: "", status: "pending", date: null },
   ];
 }
 
@@ -479,7 +465,7 @@ function recordToInput(r: ExperimentProjectRecord): ExperimentFormInput {
 
 /* ============================= Read endpoints ============================= */
 export const getExperimentLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["principalInvestigators", "teamMembers", "technicalExperts"]) };
 });
 
 export const getExperimentListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -569,12 +555,12 @@ export const saveExperimentDraftFn = createServerFn({ method: "POST" })
           aiAssessment: ai,
           summary,
           attachments: data.input.attachments,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status, current.currentStage),
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved", stage: current.currentStage },
+            { at: now, actor: currentUserName(), event: "Draft saved", stage: current.currentStage },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -647,9 +633,9 @@ export const saveExperimentDraftFn = createServerFn({ method: "POST" })
         nextAction: computeNextAction("draft", "experiment_planning"),
         engineeringValidationId: null,
         engineeringValidationCode: null,
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -665,7 +651,7 @@ export const saveExperimentDraftFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Experiment Planning stage started",
             stage: "experiment_planning",
           },
@@ -733,13 +719,13 @@ export const completeExperimentStageFn = createServerFn({ method: "POST" })
         aiAssessment: ai,
         summary,
         nextAction: computeNextAction(status, advanced ? nextStage : data.stage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             stage: data.stage,
             fromStatus: current.status,
@@ -750,7 +736,7 @@ export const completeExperimentStageFn = createServerFn({ method: "POST" })
             ? [
                 {
                   at: now,
-                  actor: CURRENT_USER,
+                  actor: currentUserName(),
                   event: `${STAGE_LABEL[nextStage]} stage started`,
                   stage: nextStage,
                 },
@@ -798,13 +784,13 @@ export const submitExperimentFn = createServerFn({ method: "POST" })
           ? current.version + 1
           : current.version,
         nextAction: "Awaiting Technical Review Committee decision",
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Experiment report submitted to the Technical Review Committee",
             fromStatus: current.status,
             toStatus: "technical_review",

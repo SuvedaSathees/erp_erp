@@ -14,6 +14,7 @@ import type {
   OpportunityStatus,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 /* ===========================================================================
    Opportunity Discovery — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -52,7 +53,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-export const CURRENT_USER = "Priya Sharma";
 
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
@@ -547,12 +547,12 @@ export const saveOpportunityDraftFn = createServerFn({ method: "POST" })
           business,
           regulatoryESG: { ...data.input.regulatoryESG, esgScore },
           attachments: data.input.attachments,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status, current.reviewStage),
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved" },
+            { at: now, actor: currentUserName(), event: "Draft saved" },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -570,10 +570,10 @@ export const saveOpportunityDraftFn = createServerFn({ method: "POST" })
         priority: "Medium",
         nextAction: computeNextAction("draft", null),
         version: 1,
-        owner: CURRENT_USER,
-        createdBy: CURRENT_USER,
+        owner: currentUserName(),
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         discoveryDate: now,
         information: data.input.information,
@@ -590,7 +590,7 @@ export const saveOpportunityDraftFn = createServerFn({ method: "POST" })
         reviews: [],
         auditTrail: [
           { at: now, actor: "System", event: `Opportunity ${opportunityCode} created` },
-          { at: now, actor: CURRENT_USER, event: "Draft saved" },
+          { at: now, actor: currentUserName(), event: "Draft saved" },
         ],
         revisionNote: null,
         feasibilityProjectId: null,
@@ -677,13 +677,13 @@ export const submitOpportunityFn = createServerFn({ method: "POST" })
         reviews,
         revisionNote: qualified ? null : `Update required — missing: ${gaps.join(", ")}`,
         nextAction: computeNextAction(status, reviewStage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: resubmission ? "Re-submitted for review" : "Submitted for review",
             fromStatus: current.status,
             toStatus: status,
@@ -695,7 +695,7 @@ export const submitOpportunityFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: "Innovation Manager",
+            actor: currentUserName(),
             event: qualified
               ? "Initial review: qualified opportunity"
               : `Initial review: information incomplete (${gaps.length} field(s))`,

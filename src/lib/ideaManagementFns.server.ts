@@ -15,6 +15,8 @@ import type {
   FeasibilityProjectRecord,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Idea Management — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -49,7 +51,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-export const CURRENT_USER = "Priya Sharma";
 
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
@@ -119,16 +120,7 @@ const LOOKUPS: IdeaLookups = {
     "Sustainability",
     "Manufacturing Excellence",
   ],
-  employees: [
-    "Priya Sharma",
-    "Arjun Mehta",
-    "Neha Kapoor",
-    "Rohan Iyer",
-    "Sanjay Verma",
-    "Divya Nair",
-    "Karan Malhotra",
-    "Ananya Rao",
-  ],
+  employees: [],
   innovationTypes: ["Incremental", "Radical", "Disruptive", "Architectural"],
   innovationLevels: ["Component", "Product", "System", "Platform"],
   technologyAreas: [
@@ -357,7 +349,7 @@ async function notify(args: {
 
 /* ============================= Read endpoints ============================= */
 export const getIdeaLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["employees"]) };
 });
 
 export const getIdeasFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -420,11 +412,11 @@ export const saveIdeaDraftFn = createServerFn({ method: "POST" })
           updatedAt: now,
           history: [
             ...current.history,
-            { at: now, actor: CURRENT_USER, actorRole: "Employee", action: "Draft updated" },
+            { at: now, actor: currentUserName(), actorRole: "Employee", action: "Draft updated" },
           ],
           auditLog: [
             ...current.auditLog,
-            { at: now, actor: CURRENT_USER, event: "Idea draft saved" },
+            { at: now, actor: currentUserName(), event: "Idea draft saved" },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -439,7 +431,7 @@ export const saveIdeaDraftFn = createServerFn({ method: "POST" })
         status: "Draft",
         priority: "Medium",
         version: 1,
-        submittedBy: CURRENT_USER,
+        submittedBy: currentUserName(),
         dateSubmitted: null,
         createdAt: now,
         updatedAt: now,
@@ -465,11 +457,11 @@ export const saveIdeaDraftFn = createServerFn({ method: "POST" })
         workflow: [],
         approvals: [],
         history: [
-          { at: now, actor: CURRENT_USER, actorRole: "Employee", action: "Idea created (Draft)" },
+          { at: now, actor: currentUserName(), actorRole: "Employee", action: "Idea created (Draft)" },
         ],
         auditLog: [
           { at: now, actor: "System", event: `Idea number ${ideaCode} generated` },
-          { at: now, actor: CURRENT_USER, event: "Idea draft created" },
+          { at: now, actor: currentUserName(), event: "Idea draft created" },
         ],
         feasibilityProjectId: null,
       };
@@ -515,7 +507,7 @@ export const submitIdeaFn = createServerFn({ method: "POST" })
           toStatus: "Submitted" as IdeaStatus,
           action: resubmission ? "Re-submitted after revision" : "Idea submitted",
           actorRole: "Employee" as const,
-          actorName: CURRENT_USER,
+          actorName: currentUserName(),
           at: now,
         },
         {
@@ -540,7 +532,7 @@ export const submitIdeaFn = createServerFn({ method: "POST" })
           ...current.history,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             actorRole: "Employee",
             action: resubmission ? "Idea re-submitted" : "Idea submitted",
             detail: `Version ${version}`,

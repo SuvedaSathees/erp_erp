@@ -15,6 +15,8 @@ import type {
   PVValidationDecision,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Problem Validation — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -48,7 +50,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-export const CURRENT_USER = "Priya Sharma";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number) => Math.round(Number.isFinite(n) ? n : 0);
@@ -164,7 +165,7 @@ const LOOKUPS: ProblemValidationLookups = {
     "Mechanical",
     "Materials",
   ],
-  validationLeads: ["Priya Sharma", "Rohit Verma", "Neha Sharma", "Vikram Singh", "Arjun Mehta"],
+  validationLeads: [],
   businessUnits: [
     "Smart Manufacturing",
     "EV Powertrain",
@@ -375,9 +376,9 @@ function initialStages(): PVStageState[] {
 }
 function initialReviewers(): PVReviewer[] {
   return [
-    { role: "Innovation Manager", name: "Rohit Verma", status: "pending" },
-    { role: "Technical Reviewer", name: "Neha Sharma", status: "pending" },
-    { role: "Business Reviewer", name: "Vikram Singh", status: "pending" },
+    { role: "Innovation Manager", name: "", status: "pending" },
+    { role: "Technical Reviewer", name: "", status: "pending" },
+    { role: "Business Reviewer", name: "", status: "pending" },
   ];
 }
 
@@ -439,7 +440,7 @@ function dtGlance(doc: any): PVDesignThinkingGlance {
 
 /* ============================= Read endpoints ============================= */
 export const getPVLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["validationLeads"]) };
 });
 
 export const getPVListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -537,12 +538,12 @@ export const savePVDraftFn = createServerFn({ method: "POST" })
             ...summary,
             validationDecision: current.summary?.validationDecision ?? summary.validationDecision,
           },
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status, current.currentStage),
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved", stage: current.currentStage },
+            { at: now, actor: currentUserName(), event: "Draft saved", stage: current.currentStage },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -600,9 +601,9 @@ export const savePVDraftFn = createServerFn({ method: "POST" })
         reviewComments: null,
         approvalDate: null,
         nextAction: computeNextAction("in_progress", "problem_definition"),
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -617,7 +618,7 @@ export const savePVDraftFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Problem Definition stage started",
             stage: "problem_definition",
           },
@@ -683,13 +684,13 @@ export const completePVStageFn = createServerFn({ method: "POST" })
         nextAction: advanced
           ? computeNextAction("in_progress", nextStage)
           : "All stages complete — Submit for Review",
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             stage: data.stage,
           },
@@ -703,7 +704,7 @@ export const completePVStageFn = createServerFn({ method: "POST" })
             ? [
                 {
                   at: now,
-                  actor: CURRENT_USER,
+                  actor: currentUserName(),
                   event: `${STAGE_LABEL[nextStage]} stage started`,
                   stage: nextStage,
                 },
@@ -754,7 +755,7 @@ export const generatePVReportFn = createServerFn({ method: "POST" })
         aiValidation: ai,
         summary,
         updatedAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         auditTrail: [
           ...current.auditTrail,
           {
@@ -804,13 +805,13 @@ export const submitPVFn = createServerFn({ method: "POST" })
           ? current.version + 1
           : current.version,
         nextAction: computeNextAction("under_review", current.currentStage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Submitted validation report for review",
             fromStatus: current.status,
             toStatus: "under_review",
@@ -873,7 +874,7 @@ export const reviewPVFn = createServerFn({ method: "POST" })
         feasibilityProjectCode = projectCode;
         auditTrail.push({
           at: now,
-          actor: "Innovation Committee",
+          actor: currentUserName(),
           event: "Validation approved — Validated",
           fromStatus: current.status,
           toStatus: status,
@@ -892,7 +893,7 @@ export const reviewPVFn = createServerFn({ method: "POST" })
         status = "more_research_required";
         auditTrail.push({
           at: now,
-          actor: "Management Review",
+          actor: currentUserName(),
           event: `More research required${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -901,7 +902,7 @@ export const reviewPVFn = createServerFn({ method: "POST" })
         status = "revision_required";
         auditTrail.push({
           at: now,
-          actor: "Management Review",
+          actor: currentUserName(),
           event: `Revision required${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -910,7 +911,7 @@ export const reviewPVFn = createServerFn({ method: "POST" })
         status = "validation_failed";
         auditTrail.push({
           at: now,
-          actor: "Management Review",
+          actor: currentUserName(),
           event: `Validation failed${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,

@@ -19,6 +19,7 @@ import type {
   TopCustomer,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 async function getPrisma() {
   const mod = await import("./prisma.server");
   return mod.prisma;
@@ -254,7 +255,7 @@ export const createCreditMemoFn = createServerFn({ method: "POST" })
           taxRate: 0,
           activities: {
             create: {
-              user: "Finance Manager",
+              user: currentUserName(),
               action: "Credit Memo Created",
               description: `Credit memo ${invoiceNo} generated for ${data.customer} for ₹${Math.abs(amount).toLocaleString()}. Reason: ${data.reason}`,
               newStatus: "Credit Memo",
@@ -302,7 +303,7 @@ export const recordReceivableReceiptFn = createServerFn({ method: "POST" })
           status: newStatus,
           activities: {
             create: {
-              user: "Collections Team",
+              user: currentUserName(),
               action: "Payment Received",
               description: `Receipt of ₹${receiptAmount.toLocaleString()} collected via ${data.method || "Bank Transfer"}. Remaining due: ₹${newDueAmount.toLocaleString()}.`,
               prevStatus: fromPrismaReceivableStatus(invoice.status),
@@ -568,7 +569,7 @@ export const notifyReceivableCustomerFn = createServerFn({ method: "POST" })
         await prisma.receivableActivityLog.create({
           data: {
             invoiceId: invoice.id,
-            user: "Priya Sharma",
+            user: currentUserName(),
             action: "Reminder Triggered",
             description: `Payment reminder logged for invoice ${invoiceNo} (Customer: ${invoice.customerName}). Email delivery pending SMTP provider configuration.`,
             prevStatus: fromPrismaReceivableStatus(invoice.status),

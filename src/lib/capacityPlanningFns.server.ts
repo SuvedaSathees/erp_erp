@@ -8,6 +8,7 @@ import type {
   CapacityReviewer,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 const CAPACITY_INCLUDES = {
   attachments: { orderBy: { createdAt: "desc" as const } },
   approvals: { orderBy: { createdAt: "asc" as const } },
@@ -230,7 +231,7 @@ export const reviewCapacityFn = createServerFn({ method: "POST" })
     await prisma.capacityActivityLog.create({
       data: {
         planningId: updated.id,
-        user: "Current User",
+        user: currentUserName(),
         action: `Review Decision: ${data.decision}`,
         description: data.comments || `Approval decision updated to ${data.decision}`,
         newStatus: nextStatus,

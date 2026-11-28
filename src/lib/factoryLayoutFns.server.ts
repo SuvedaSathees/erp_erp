@@ -8,6 +8,7 @@ import type {
   FactoryReviewer,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 const FACTORY_INCLUDES = {
   attachments: { orderBy: { createdAt: "desc" as const } },
   approvals: { orderBy: { createdAt: "asc" as const } },
@@ -228,7 +229,7 @@ export const reviewFactoryLayoutFn = createServerFn({ method: "POST" })
     await prisma.factoryActivityLog.create({
       data: {
         layoutId: updated.id,
-        user: "Current User",
+        user: currentUserName(),
         action: `Review Decision: ${data.decision}`,
         description: data.comments || `Approval decision updated to ${data.decision}`,
         newStatus: nextStatus,

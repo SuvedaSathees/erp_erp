@@ -10,6 +10,7 @@ import type {
   SopStepItem,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 const SOP_INCLUDES = {
   steps: { orderBy: { stepNumber: "asc" as const } },
   resources: true,
@@ -265,7 +266,7 @@ export const reviewSopFn = createServerFn({ method: "POST" })
     await prisma.sopActivityLog.create({
       data: {
         sopRecordId: updated.id,
-        user: "Current User",
+        user: currentUserName(),
         action: `Review Decision: ${data.decision}`,
         description: data.comments || `Approval decision updated to ${data.decision}`,
         newStatus: nextStatus,

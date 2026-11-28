@@ -21,6 +21,8 @@ import type {
   PortfolioStatus,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Innovation Portfolio — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -71,7 +73,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-export const CURRENT_USER = "Priya Sharma";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number, dp = 0) => {
@@ -171,7 +172,7 @@ const LOOKUPS: PortfolioLookups = {
     "Not Approved",
   ],
   priorities: ["Strategic", "Critical", "High", "Medium", "Low"],
-  managers: ["Priya Sharma", "Arjun Mehta", "Rohit Verma", "Neha Sharma", "Vikram Singh"],
+  managers: [],
   businessUnits: [
     "Smart Manufacturing",
     "EV Powertrain",
@@ -770,15 +771,15 @@ async function buildComputed(input: PortfolioFormInput) {
 
 function initialReviewers(): PortfolioReviewer[] {
   return [
-    { role: "Innovation Director", name: "Arjun Mehta", status: "pending" },
-    { role: "CTO", name: "Vikram Singh", status: "pending" },
-    { role: "CFO", name: "Neha Sharma", status: "pending" },
+    { role: "Innovation Director", name: "", status: "pending" },
+    { role: "CTO", name: "", status: "pending" },
+    { role: "CFO", name: "", status: "pending" },
   ];
 }
 
 /* ============================= Read endpoints ============================= */
 export const getPortfolioLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["managers"]) };
 });
 
 export const getPortfolioListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -848,14 +849,14 @@ export const savePortfolioDraftFn = createServerFn({ method: "POST" })
           laboratoryAvailability: data.input.laboratoryAvailability,
           attachments: data.input.attachments,
           ...computed,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status),
           auditTrail: [
             ...current.auditTrail,
             {
               at: now,
-              actor: CURRENT_USER,
+              actor: currentUserName(),
               event: "Portfolio saved — rollup and analytics refreshed",
             },
           ],
@@ -912,9 +913,9 @@ export const savePortfolioDraftFn = createServerFn({ method: "POST" })
         reviewNotes: null,
         approvalDate: null,
         nextAction: computeNextAction("draft"),
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           { at: now, actor: "System", event: `Portfolio ${portfolioId} created` },
@@ -1049,13 +1050,13 @@ export const submitPortfolioFn = createServerFn({ method: "POST" })
         status: "under_review",
         version: current.status === "revision_required" ? current.version + 1 : current.version,
         nextAction: computeNextAction("under_review"),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Submitted for executive portfolio review",
             fromStatus: current.status,
             toStatus: "under_review",
@@ -1096,7 +1097,7 @@ export const reviewPortfolioFn = createServerFn({ method: "POST" })
         status = "active";
         auditTrail.push({
           at: now,
-          actor: "Executive Review",
+          actor: currentUserName(),
           event: `Portfolio ${data.decision}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1125,7 +1126,7 @@ export const reviewPortfolioFn = createServerFn({ method: "POST" })
         status = "revision_required";
         auditTrail.push({
           at: now,
-          actor: "Executive Review",
+          actor: currentUserName(),
           event: `Portfolio ${data.decision}${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1139,7 +1140,7 @@ export const reviewPortfolioFn = createServerFn({ method: "POST" })
         status = "archived";
         auditTrail.push({
           at: now,
-          actor: "Executive Review",
+          actor: currentUserName(),
           event: `Portfolio Rejected${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1158,7 +1159,7 @@ export const reviewPortfolioFn = createServerFn({ method: "POST" })
         status = "budget_review";
         auditTrail.push({
           at: now,
-          actor: "Finance Management",
+          actor: currentUserName(),
           event: "Additional Budget Required — routed to budget review",
         });
       }
@@ -1214,7 +1215,7 @@ export const resolveBudgetReviewFn = createServerFn({ method: "POST" })
           ...current.auditTrail,
           {
             at: now,
-            actor: "Finance Management",
+            actor: currentUserName(),
             event: `Budget decision: ${data.fundingDecision}`,
             fromStatus: current.status,
             toStatus: status,

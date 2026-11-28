@@ -17,6 +17,8 @@ import type {
   FSSectionScores,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Feasibility Study — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -65,7 +67,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-const CURRENT_USER = "Rohit Verma";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number) => Math.round(Number.isFinite(n) ? n : 0);
@@ -184,18 +185,9 @@ const LOOKUPS: FeasibilityLookups = {
     "Rejected",
   ],
   fundingApprovals: ["Pending", "Approved", "Rejected"],
-  projectManagers: ["Rohit Verma", "Priya Sharma", "Neha Sharma", "Vikram Singh", "Arjun Mehta"],
-  teamMembers: [
-    "Rohit Verma",
-    "Priya Sharma",
-    "Neha Sharma",
-    "Vikram Singh",
-    "Arjun Mehta",
-    "Ananya Rao",
-    "Karan Patel",
-    "Meera Iyer",
-  ],
-  internalExperts: ["Dr. Anita Patel", "Sundar Rao", "Kavya Nair", "Deepak Menon", "Ritu Agarwal"],
+  projectManagers: [],
+  teamMembers: [],
+  internalExperts: [],
   externalExperts: ["Prof. Rajesh Iyer", "Dr. Hans Weber", "Dr. Emily Carter", "Sarah Mitchell"],
   laboratories: [
     "Magnertia R&D Lab",
@@ -531,10 +523,10 @@ function initialStages(): FeasibilityStageState[] {
 }
 function initialReviewers(): FSReviewer[] {
   return [
-    { role: "Technical Reviewer", name: "Neha Sharma", status: "pending", date: null },
-    { role: "Finance Reviewer", name: "Vikram Singh", status: "pending", date: null },
-    { role: "Innovation Director", name: "Dr. Anita Patel", status: "pending", date: null },
-    { role: "CTO", name: "Arjun Mehta", status: "pending", date: null },
+    { role: "Technical Reviewer", name: "", status: "pending", date: null },
+    { role: "Finance Reviewer", name: "", status: "pending", date: null },
+    { role: "Innovation Director", name: "", status: "pending", date: null },
+    { role: "CTO", name: "", status: "pending", date: null },
     { role: "CEO", name: "Sankaran R.", status: "pending", date: null },
   ];
 }
@@ -600,7 +592,7 @@ function buildComputed(input: FeasibilityFormInput) {
 
 /* ============================= Read endpoints ============================= */
 export const getFeasibilityLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["projectManagers", "teamMembers", "internalExperts"]) };
 });
 
 export const getFeasibilityListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -695,12 +687,12 @@ export const saveFeasibilityDraftFn = createServerFn({ method: "POST" })
           aiAssessment: computed.ai,
           decisionSummary: computed.decisionSummary,
           attachments: data.input.attachments,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status, current.currentStage),
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved", stage: current.currentStage },
+            { at: now, actor: currentUserName(), event: "Draft saved", stage: current.currentStage },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -785,9 +777,9 @@ export const saveFeasibilityDraftFn = createServerFn({ method: "POST" })
         nextAction: computeNextAction("draft", "technical"),
         pocProjectId: null,
         pocProjectCode: null,
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -803,7 +795,7 @@ export const saveFeasibilityDraftFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Technical Feasibility stage started",
             stage: "technical",
           },
@@ -871,13 +863,13 @@ export const completeFeasibilityStageFn = createServerFn({ method: "POST" })
         aiAssessment: computed.ai,
         decisionSummary: computed.decisionSummary,
         nextAction: computeNextAction(status, advanced ? nextStage : data.stage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             stage: data.stage,
             fromStatus: current.status,
@@ -888,7 +880,7 @@ export const completeFeasibilityStageFn = createServerFn({ method: "POST" })
             ? [
                 {
                   at: now,
-                  actor: CURRENT_USER,
+                  actor: currentUserName(),
                   event: `${STAGE_LABEL[nextStage]} stage started`,
                   stage: nextStage,
                 },
@@ -936,13 +928,13 @@ export const submitFeasibilityFn = createServerFn({ method: "POST" })
           ? current.version + 1
           : current.version,
         nextAction: computeNextAction("under_review", current.currentStage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Feasibility report submitted for Executive Innovation Committee review",
             fromStatus: current.status,
             toStatus: "under_review",

@@ -8,6 +8,7 @@ import type {
   JigReviewer,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 const JIG_INCLUDES = {
   attachments: { orderBy: { createdAt: "desc" as const } },
   approvals: { orderBy: { createdAt: "asc" as const } },
@@ -231,7 +232,7 @@ export const reviewJigFn = createServerFn({ method: "POST" })
     await prisma.jigActivityLog.create({
       data: {
         jigId: updated.id,
-        user: "Current User",
+        user: currentUserName(),
         action: `Review Decision: ${data.decision}`,
         description: data.comments || `Approval step updated to ${data.decision}`,
         newStatus: data.decision,

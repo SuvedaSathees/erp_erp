@@ -15,6 +15,8 @@ import type {
   TechScoutingStatus,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Technology Scouting — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -47,7 +49,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-const CURRENT_USER = "Rohit Verma";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number) => Math.round(Number.isFinite(n) ? n : 0);
@@ -236,7 +237,7 @@ const LOOKUPS: TechScoutingLookups = {
     "Archive",
   ],
   approvalDecisions: ["Approved", "Monitor Technology", "Conduct Further Evaluation", "Rejected"],
-  scouts: ["Rohit Verma", "Priya Sharma", "Neha Sharma", "Vikram Singh", "Arjun Mehta"],
+  scouts: [],
   businessUnits: [
     "Smart Mobility",
     "EV Powertrain",
@@ -562,10 +563,10 @@ function initialStages(): TechScoutingStageState[] {
 }
 function initialReviewers(): TechScoutingReviewer[] {
   return [
-    { role: "R&D Manager", name: "Rohit Verma", status: "pending", date: null },
-    { role: "Technical Reviewer", name: "Neha Sharma", status: "pending", date: null },
-    { role: "Innovation Director", name: "Vikram Singh", status: "pending", date: null },
-    { role: "CTO", name: "Arjun Mehta", status: "pending", date: null },
+    { role: "R&D Manager", name: "", status: "pending", date: null },
+    { role: "Technical Reviewer", name: "", status: "pending", date: null },
+    { role: "Innovation Director", name: "", status: "pending", date: null },
+    { role: "CTO", name: "", status: "pending", date: null },
   ];
 }
 
@@ -645,7 +646,7 @@ async function refreshPortfolioRollups() {
 
 /* ============================= Read endpoints ============================= */
 export const getTechScoutingLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["scouts"]) };
 });
 
 export const getTechScoutingListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -747,12 +748,12 @@ export const saveTechScoutingDraftFn = createServerFn({ method: "POST" })
             targetProject: data.input.targetProject,
             followUpDate: data.input.followUpDate,
           },
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status, current.currentStage),
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved", stage: current.currentStage },
+            { at: now, actor: currentUserName(), event: "Draft saved", stage: current.currentStage },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -819,9 +820,9 @@ export const saveTechScoutingDraftFn = createServerFn({ method: "POST" })
         approvalDate: null,
         nextAction: computeNextAction("identified", "identification"),
         addedToPortfolioAt: null,
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -839,7 +840,7 @@ export const saveTechScoutingDraftFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Technology Identification stage started",
             stage: "identification",
           },
@@ -911,13 +912,13 @@ export const completeTechScoutingStageFn = createServerFn({ method: "POST" })
             current.decision.recommendedAction || defaultRecommendedAction(overall),
         },
         nextAction: computeNextAction(status, advanced ? nextStage : data.stage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             stage: data.stage,
             fromStatus: current.status,
@@ -928,7 +929,7 @@ export const completeTechScoutingStageFn = createServerFn({ method: "POST" })
             ? [
                 {
                   at: now,
-                  actor: CURRENT_USER,
+                  actor: currentUserName(),
                   event: `${STAGE_LABEL[nextStage]} stage started`,
                   stage: nextStage,
                 },
@@ -976,13 +977,13 @@ export const submitTechScoutingFn = createServerFn({ method: "POST" })
         status: "executive_review",
         reviewers,
         nextAction: computeNextAction("executive_review", current.currentStage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Technology evaluation submitted for executive review",
             fromStatus: current.status,
             toStatus: "executive_review",
@@ -1034,7 +1035,7 @@ export const reviewTechScoutingFn = createServerFn({ method: "POST" })
         monitoring = { ...monitoring, watchlisted: false, lastCheckedAt: now };
         auditTrail.push({
           at: now,
-          actor: "Executive Review",
+          actor: currentUserName(),
           event: `Technology approved${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1054,7 +1055,7 @@ export const reviewTechScoutingFn = createServerFn({ method: "POST" })
         monitoring = { ...monitoring, watchlisted: true, lastCheckedAt: now };
         auditTrail.push({
           at: now,
-          actor: "Executive Review",
+          actor: currentUserName(),
           event: `Decision: monitor technology${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1074,7 +1075,7 @@ export const reviewTechScoutingFn = createServerFn({ method: "POST" })
         version = current.version + 1;
         auditTrail.push({
           at: now,
-          actor: "Executive Review",
+          actor: currentUserName(),
           event: `Further evaluation requested${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1088,7 +1089,7 @@ export const reviewTechScoutingFn = createServerFn({ method: "POST" })
         status = "rejected";
         auditTrail.push({
           at: now,
-          actor: "Executive Review",
+          actor: currentUserName(),
           event: `Technology rejected${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1234,13 +1235,13 @@ export const closeTechScoutingFn = createServerFn({ method: "POST" })
         status: "closed",
         monitoring: { ...current.monitoring, watchlisted: false },
         nextAction: computeNextAction("closed", current.currentStage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Scouting record closed",
             fromStatus: current.status,
             toStatus: "closed",

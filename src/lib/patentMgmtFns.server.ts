@@ -16,6 +16,8 @@ import type {
   PatentSummary,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Patent Management — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -54,7 +56,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-const CURRENT_USER = "Rohit Verma";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number) => Math.round(Number.isFinite(n) ? n : 0);
@@ -237,17 +238,8 @@ const LOOKUPS: PatentLookups = {
     "Revision Required",
     "Abandon Patent",
   ],
-  patentManagers: ["Rohit Verma", "Priya Sharma", "Neha Sharma", "Vikram Singh", "Arjun Mehta"],
-  inventors: [
-    "Arjun Mehta",
-    "Vikram Singh",
-    "Neha Sharma",
-    "Aarav Patel",
-    "Rohit Verma",
-    "Priya Sharma",
-    "Ananya Rao",
-    "Karan Patel",
-  ],
+  patentManagers: [],
+  inventors: [],
   jurisdictions: [
     "USA",
     "Europe",
@@ -554,7 +546,7 @@ function initialReviewRows(): PatentReviewRow[] {
   return [
     {
       role: "Patent Manager",
-      person: "Rohit Verma",
+      person: "",
       decision: "Pending",
       comments: "",
       status: "Pending",
@@ -562,7 +554,7 @@ function initialReviewRows(): PatentReviewRow[] {
     },
     {
       role: "Patent Attorney",
-      person: "Neha Sharma",
+      person: "",
       decision: "Pending",
       comments: "",
       status: "Pending",
@@ -570,7 +562,7 @@ function initialReviewRows(): PatentReviewRow[] {
     },
     {
       role: "Legal Counsel",
-      person: "Amitabh Singh",
+      person: "",
       decision: "Pending",
       comments: "",
       status: "Pending",
@@ -578,7 +570,7 @@ function initialReviewRows(): PatentReviewRow[] {
     },
     {
       role: "R&D Director",
-      person: "Vikram Singh",
+      person: "",
       decision: "Pending",
       comments: "",
       status: "Pending",
@@ -586,7 +578,7 @@ function initialReviewRows(): PatentReviewRow[] {
     },
     {
       role: "CTO",
-      person: "Arjun Mehta",
+      person: "",
       decision: "Pending",
       comments: "",
       status: "Pending",
@@ -594,7 +586,7 @@ function initialReviewRows(): PatentReviewRow[] {
     },
     {
       role: "CEO",
-      person: "Sanjay Kapoor",
+      person: "",
       decision: "Pending",
       comments: "",
       status: "Pending",
@@ -648,7 +640,7 @@ function recordToInput(r: PatentRecord): PatentFormInput {
 
 /* ============================= Read endpoints ============================= */
 export const getPatentLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["patentManagers", "inventors"]) };
 });
 
 export const getPatentListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -747,13 +739,13 @@ export const savePatentDraftFn = createServerFn({ method: "POST" })
           deadlines: computed.deadlines,
           nextAction: computed.nextAction,
           attachments: data.input.attachments,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           auditTrail: [
             ...current.auditTrail,
             {
               at: now,
-              actor: CURRENT_USER,
+              actor: currentUserName(),
               event: "Draft saved",
               kind: "change",
               stage: current.currentStage,
@@ -829,9 +821,9 @@ export const savePatentDraftFn = createServerFn({ method: "POST" })
         portfolioEntryCode: null,
         licensingRecordId: null,
         licensingRecordCode: null,
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -848,7 +840,7 @@ export const savePatentDraftFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Patent Preparation stage started",
             kind: "workflow",
             stage: "preparation",
@@ -1016,13 +1008,13 @@ export const completePatentStageFn = createServerFn({ method: "POST" })
         portfolioEntryCode,
         licensingRecordId,
         licensingRecordCode,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             kind: "workflow",
             stage: data.stage,
@@ -1066,12 +1058,12 @@ export const submitOfficeActionResponseFn = createServerFn({ method: "POST" })
         deadlines: computed.deadlines,
         nextAction: computed.nextAction,
         updatedAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Office Action response submitted",
             kind: "activity",
             stage: current.currentStage,
@@ -1105,12 +1097,12 @@ export const payRenewalFeeFn = createServerFn({ method: "POST" })
         deadlines: computed.deadlines,
         nextAction: computed.nextAction,
         updatedAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `Renewal fee ₹${paidAmount.toLocaleString("en-IN")} paid — renewal calendar updated`,
             kind: "activity",
           },
@@ -1160,13 +1152,13 @@ export const submitPatentFn = createServerFn({ method: "POST" })
         reviewRows,
         version: current.status === "revision_required" ? current.version + 1 : current.version,
         nextAction: "Awaiting Patent Review Committee decision",
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Patent summary submitted for Executive Review",
             kind: "workflow",
           },

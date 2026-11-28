@@ -9,6 +9,7 @@ import type {
   WorkInstructionStepItem,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 const WI_INCLUDES = {
   steps: { orderBy: { stepNumber: "asc" as const } },
   attachments: { orderBy: { createdAt: "desc" as const } },
@@ -242,7 +243,7 @@ export const reviewWorkInstructionFn = createServerFn({ method: "POST" })
     await prisma.workInstructionActivityLog.create({
       data: {
         workInstructionId: updated.id,
-        user: "Current User",
+        user: currentUserName(),
         action: `Review Decision: ${data.decision}`,
         description: data.comments || `Approval decision updated to ${data.decision}`,
         newStatus: nextStatus,

@@ -13,6 +13,8 @@ import type {
   PrototypeSummary,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Prototype Development — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -49,7 +51,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-const CURRENT_USER = "Rohit Verma";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number) => Math.round(Number.isFinite(n) ? n : 0);
@@ -193,7 +194,7 @@ const LOOKUPS: PrototypeLookups = {
     "ElectroBuild Systems",
     "RapidCraft Manufacturing",
   ],
-  prototypeOwners: ["Rohit Verma", "Priya Sharma", "Neha Sharma", "Vikram Singh", "Arjun Mehta"],
+  prototypeOwners: [],
   businessUnits: [
     "Smart Mobility",
     "EV Powertrain",
@@ -444,10 +445,10 @@ function initialStages(): PrototypeStageState[] {
 }
 function initialReviewers(): PrototypeReviewer[] {
   return [
-    { role: "Engineering Manager", name: "Neha Sharma", status: "pending", date: null },
-    { role: "Quality Manager", name: "Vikram Singh", status: "pending", date: null },
-    { role: "Manufacturing Manager", name: "Arjun Mehta", status: "pending", date: null },
-    { role: "R&D Director", name: "Dr. Anita Patel", status: "pending", date: null },
+    { role: "Engineering Manager", name: "", status: "pending", date: null },
+    { role: "Quality Manager", name: "", status: "pending", date: null },
+    { role: "Manufacturing Manager", name: "", status: "pending", date: null },
+    { role: "R&D Director", name: "", status: "pending", date: null },
     { role: "CTO", name: "Sankaran R.", status: "pending", date: null },
   ];
 }
@@ -501,7 +502,7 @@ function recordToInput(r: PrototypeProjectRecord): PrototypeFormInput {
 
 /* ============================= Read endpoints ============================= */
 export const getPrototypeLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["prototypeOwners"]) };
 });
 
 export const getPrototypeListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -596,12 +597,12 @@ export const savePrototypeDraftFn = createServerFn({ method: "POST" })
           aiAssessment: ai,
           summary,
           attachments: data.input.attachments,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status, current.currentStage),
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved", stage: current.currentStage },
+            { at: now, actor: currentUserName(), event: "Draft saved", stage: current.currentStage },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -685,9 +686,9 @@ export const savePrototypeDraftFn = createServerFn({ method: "POST" })
         nextAction: computeNextAction("draft", "engineering_design"),
         engineeringValidationId: null,
         engineeringValidationCode: null,
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -703,7 +704,7 @@ export const savePrototypeDraftFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Engineering Design stage started",
             stage: "engineering_design",
           },
@@ -770,13 +771,13 @@ export const completePrototypeStageFn = createServerFn({ method: "POST" })
         aiAssessment: ai,
         summary,
         nextAction: computeNextAction(status, advanced ? nextStage : data.stage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             stage: data.stage,
             fromStatus: current.status,
@@ -787,7 +788,7 @@ export const completePrototypeStageFn = createServerFn({ method: "POST" })
             ? [
                 {
                   at: now,
-                  actor: CURRENT_USER,
+                  actor: currentUserName(),
                   event: `${STAGE_LABEL[nextStage]} stage started`,
                   stage: nextStage,
                 },
@@ -835,13 +836,13 @@ export const submitPrototypeFn = createServerFn({ method: "POST" })
           ? current.version + 1
           : current.version,
         nextAction: "Awaiting Engineering Review Committee decision",
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Prototype package submitted to the Engineering Review Committee",
             fromStatus: current.status,
             toStatus: "engineering_review",

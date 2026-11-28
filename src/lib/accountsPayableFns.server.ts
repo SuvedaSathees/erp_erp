@@ -17,6 +17,7 @@ import type {
   VendorProfile,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 async function getPrisma() {
   const mod = await import("./prisma.server");
   return mod.prisma;
@@ -269,7 +270,7 @@ export const updatePayableApprovalStatusFn = createServerFn({ method: "POST" })
           approved: data.approved,
           activities: {
             create: {
-              user: "Finance Manager",
+              user: currentUserName(),
               action: data.approved ? "Approved" : "Approval Revoked",
               description: `Invoice ${data.invoiceNo} ${data.approved ? "approved" : "unapproved"}.`,
             },

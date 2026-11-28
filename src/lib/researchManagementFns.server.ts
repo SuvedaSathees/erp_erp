@@ -16,6 +16,8 @@ import type {
   ResearchTRL,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Research Management — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -59,7 +61,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-const CURRENT_USER = "Arjun Mehta";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number) => Math.round(Number.isFinite(n) ? n : 0);
@@ -229,23 +230,8 @@ const LOOKUPS: ResearchLookups = {
     "Publish Findings",
     "Close Research Project",
   ],
-  principalInvestigators: [
-    "Arjun Mehta",
-    "Priya Sharma",
-    "Rohit Verma",
-    "Neha Sharma",
-    "Vikram Singh",
-  ],
-  researchTeamMembers: [
-    "Arjun Mehta",
-    "Priya Sharma",
-    "Rohit Verma",
-    "Neha Sharma",
-    "Vikram Singh",
-    "Ananya Rao",
-    "Karan Patel",
-    "Meera Iyer",
-  ],
+  principalInvestigators: [],
+  researchTeamMembers: [],
   universities: [
     "IIT Madras",
     "Anna University",
@@ -537,10 +523,10 @@ function initialStages(): ResearchStageState[] {
 }
 function initialReviewers(): ResearchReviewer[] {
   return [
-    { role: "Research Supervisor", name: "Rohit Verma", status: "pending", date: null },
-    { role: "Technical Reviewer", name: "Neha Sharma", status: "pending", date: null },
-    { role: "Innovation Director", name: "Vikram Singh", status: "pending", date: null },
-    { role: "CTO", name: "Arjun Mehta", status: "pending", date: null },
+    { role: "Research Supervisor", name: "", status: "pending", date: null },
+    { role: "Technical Reviewer", name: "", status: "pending", date: null },
+    { role: "Innovation Director", name: "", status: "pending", date: null },
+    { role: "CTO", name: "", status: "pending", date: null },
   ];
 }
 
@@ -597,7 +583,7 @@ function recordToInput(r: ResearchManagementRecord): ResearchFormInput {
 
 /* ============================= Read endpoints ============================= */
 export const getResearchLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["principalInvestigators", "researchTeamMembers"]) };
 });
 
 export const getResearchListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -719,12 +705,12 @@ export const saveResearchDraftFn = createServerFn({ method: "POST" })
           aiAnalytics: ai,
           kpis,
           linkedInnovationPortfolioId: data.input.overview.linkedInnovationPortfolioId,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status, current.currentStage),
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved", stage: current.currentStage },
+            { at: now, actor: currentUserName(), event: "Draft saved", stage: current.currentStage },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -818,9 +804,9 @@ export const saveResearchDraftFn = createServerFn({ method: "POST" })
         nextAction: computeNextAction("planning", "research_planning"),
         feasibilityProjectId: null,
         feasibilityProjectCode: null,
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -838,7 +824,7 @@ export const saveResearchDraftFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Research Planning stage started",
             stage: "research_planning",
           },
@@ -907,13 +893,13 @@ export const completeResearchStageFn = createServerFn({ method: "POST" })
         aiAnalytics: ai,
         kpis,
         nextAction: computeNextAction(status, advanced ? nextStage : data.stage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             stage: data.stage,
             fromStatus: current.status,
@@ -924,7 +910,7 @@ export const completeResearchStageFn = createServerFn({ method: "POST" })
             ? [
                 {
                   at: now,
-                  actor: CURRENT_USER,
+                  actor: currentUserName(),
                   event: `${STAGE_LABEL[nextStage]} stage started`,
                   stage: nextStage,
                 },
@@ -973,13 +959,13 @@ export const submitResearchFn = createServerFn({ method: "POST" })
           ? current.version + 1
           : current.version,
         nextAction: computeNextAction("under_review", current.currentStage),
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Research report submitted for Innovation Committee review",
             fromStatus: current.status,
             toStatus: "under_review",
@@ -1047,7 +1033,7 @@ export const reviewResearchFn = createServerFn({ method: "POST" })
         feasibilityProjectCode = projectCode;
         auditTrail.push({
           at: now,
-          actor: "Innovation Committee",
+          actor: currentUserName(),
           event: `Research approved${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1068,7 +1054,7 @@ export const reviewResearchFn = createServerFn({ method: "POST" })
         reviewConditions = data.conditions ?? data.comments ?? null;
         auditTrail.push({
           at: now,
-          actor: "Innovation Committee",
+          actor: currentUserName(),
           event: `Approved with conditions${reviewConditions ? ` — ${reviewConditions}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1082,7 +1068,7 @@ export const reviewResearchFn = createServerFn({ method: "POST" })
         status = "revision_required";
         auditTrail.push({
           at: now,
-          actor: "Innovation Committee",
+          actor: currentUserName(),
           event: `Revision required${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,
@@ -1096,7 +1082,7 @@ export const reviewResearchFn = createServerFn({ method: "POST" })
         status = "rejected";
         auditTrail.push({
           at: now,
-          actor: "Innovation Committee",
+          actor: currentUserName(),
           event: `Research rejected${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,

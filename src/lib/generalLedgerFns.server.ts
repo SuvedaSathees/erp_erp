@@ -18,12 +18,12 @@ import type {
   JournalMetadata,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
 async function getPrisma() {
   const mod = await import("./prisma.server");
   return mod.prisma;
 }
 
-export const CURRENT_USER = "Priya Sharma";
 const CEO_THRESHOLD = 1_00_00_000; // ₹1 Crore
 
 const BASE_APPROVAL_LEVELS: ApprovalLevelName[] = [
@@ -147,9 +147,9 @@ function shapeJournal(j: any): JournalRecord {
       approvalRecord: { status: "Not Attached" },
     },
     metadataInfo: {
-      createdBy: CURRENT_USER,
+      createdBy: currentUserName(),
       createdDate: j.createdAt instanceof Date ? j.createdAt.toISOString() : new Date().toISOString(),
-      lastModifiedBy: CURRENT_USER,
+      lastModifiedBy: currentUserName(),
       lastModifiedDate: j.updatedAt instanceof Date ? j.updatedAt.toISOString() : new Date().toISOString(),
       journalVersion: 1,
       erpReferenceNumber: j.voucherNumber || `ERP-REF-${j.journalNumber}`,
@@ -470,7 +470,7 @@ export const createJournalFn = createServerFn({ method: "POST" })
           approvalSteps: {
             create: levels.map((level) => ({
               level: toPrismaApprovalLevel(level),
-              approverName: CURRENT_USER,
+              approverName: currentUserName(),
               status: "Pending",
             })),
           },

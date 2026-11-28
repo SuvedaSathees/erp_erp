@@ -16,6 +16,8 @@ import type {
   ContinuousInnovationRecord,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Continuous Innovation — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -57,7 +59,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-const CURRENT_USER = "Rohit Verma";
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const round = (n: number) => Math.round(Number.isFinite(n) ? n : 0);
@@ -178,17 +179,8 @@ const LOOKUPS: CILookups = {
     "Revision Required",
     "Rejected",
   ],
-  innovationManagers: ["Rohit Verma", "Priya Sharma", "Neha Sharma", "Vikram Singh", "Arjun Mehta"],
-  teamMembers: [
-    "Rohit Verma",
-    "Priya Sharma",
-    "Neha Sharma",
-    "Vikram Singh",
-    "Arjun Mehta",
-    "Ananya Rao",
-    "Karan Patel",
-    "Meera Iyer",
-  ],
+  innovationManagers: [],
+  teamMembers: [],
   businessUnits: [
     "Smart Mobility Division",
     "EV Powertrain",
@@ -408,12 +400,12 @@ function defaultMilestones(): CIMilestone[] {
 }
 function initialReviewRows(): CIReviewRow[] {
   return [
-    { role: "Innovation Manager", person: "Rohit Verma", decision: "Pending", status: "Pending", date: null },
-    { role: "Product Manager", person: "Neha Sharma", decision: "Pending", status: "Pending", date: null },
-    { role: "R&D Director", person: "Vikram Singh", decision: "Pending", status: "Pending", date: null },
-    { role: "Operations Head", person: "Arjun Mehta", decision: "Pending", status: "Pending", date: null },
-    { role: "CTO", person: "Dr. Anil Patel", decision: "Pending", status: "Pending", date: null },
-    { role: "CEO", person: "Sanjay Kapoor", decision: "Pending", status: "Pending", date: null },
+    { role: "Innovation Manager", person: "", decision: "Pending", status: "Pending", date: null },
+    { role: "Product Manager", person: "", decision: "Pending", status: "Pending", date: null },
+    { role: "R&D Director", person: "", decision: "Pending", status: "Pending", date: null },
+    { role: "Operations Head", person: "", decision: "Pending", status: "Pending", date: null },
+    { role: "CTO", person: "", decision: "Pending", status: "Pending", date: null },
+    { role: "CEO", person: "", decision: "Pending", status: "Pending", date: null },
   ];
 }
 
@@ -463,7 +455,7 @@ function recordToInput(r: ContinuousInnovationRecord): CIFormInput {
 
 /* ============================= Read endpoints ============================= */
 export const getCILookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["innovationManagers", "teamMembers"]) };
 });
 
 export const getCIListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -491,61 +483,13 @@ export const getCIFn = createServerFn({ method: "GET" })
 
 /** Seeded launched products that carry the CRM/service/market/finance context a
  *  cycle rolls up. Idempotent — inserts only when the collection is empty. */
-const SEED_PRODUCTS = [
-  {
-    productCode: "PROD-2026-0042",
-    productName: "Magnertia FastCharge DC-180",
-    currentVersion: "v2.1",
-    commercializationPlanId: null,
-    commercializationPlanCode: "CMP-2026-0031",
-    customerFeedbackId: null,
-    customerFeedbackCode: "CRM-FB-2026-0442",
-    improvementProjectId: null,
-    improvementProjectCode: "IMP-2026-0058",
-    feedbackRecords: 1240,
-    serviceTickets: 386,
-    marketGrowthRate: 18,
-    revenue: 42000000,
-    businessUnit: "Charging Infrastructure",
-  },
-  {
-    productCode: "PROD-2026-0037",
-    productName: "Magnertia PowerCell BX-90 Battery Pack",
-    currentVersion: "v1.4",
-    commercializationPlanId: null,
-    commercializationPlanCode: "CMP-2026-0027",
-    customerFeedbackId: null,
-    customerFeedbackCode: "CRM-FB-2026-0391",
-    improvementProjectId: null,
-    improvementProjectCode: "IMP-2026-0044",
-    feedbackRecords: 720,
-    serviceTickets: 512,
-    marketGrowthRate: 22,
-    revenue: 68000000,
-    businessUnit: "Battery Systems",
-  },
-  {
-    productCode: "PROD-2026-0051",
-    productName: "Magnertia DriveCore e-Powertrain",
-    currentVersion: "v3.0",
-    commercializationPlanId: null,
-    commercializationPlanCode: "CMP-2026-0039",
-    customerFeedbackId: null,
-    customerFeedbackCode: "CRM-FB-2026-0503",
-    improvementProjectId: null,
-    improvementProjectCode: "IMP-2026-0071",
-    feedbackRecords: 940,
-    serviceTickets: 274,
-    marketGrowthRate: 15,
-    revenue: 91000000,
-    businessUnit: "EV Powertrain",
-  },
-];
+// Products come from the product records the team enters; nothing is pre-loaded.
+const SEED_PRODUCTS: Record<string, unknown>[] = [];
 
 async function ensureProductSeed() {
   const coll = await getSourceCollection();
   const count = await coll.countDocuments();
-  if (count === 0) {
+  if (count === 0 && SEED_PRODUCTS.length) {
     await coll.insertMany(SEED_PRODUCTS.map((p) => ({ ...p, createdAt: nowISO() })));
   }
 }
@@ -640,11 +584,11 @@ export const saveCIDraftFn = createServerFn({ method: "POST" })
           health: c.health,
           keyInsights: c.keyInsights,
           attachments: data.input.attachments,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved", kind: "change", stage: current.currentStage },
+            { at: now, actor: currentUserName(), event: "Draft saved", kind: "change", stage: current.currentStage },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -742,9 +686,9 @@ export const saveCIDraftFn = createServerFn({ method: "POST" })
         nextReleaseCode: null,
         roadmapEntryId: null,
         roadmapEntryCode: null,
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -761,7 +705,7 @@ export const saveCIDraftFn = createServerFn({ method: "POST" })
           },
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Opportunity Identification stage started",
             kind: "workflow",
             stage: "opportunity_identification",
@@ -826,13 +770,13 @@ export const completeCIStageFn = createServerFn({ method: "POST" })
         summary: c.summary,
         health: c.health,
         keyInsights: c.keyInsights,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             kind: "workflow",
             stage: data.stage,
@@ -877,12 +821,12 @@ export const toggleCIMilestoneFn = createServerFn({ method: "POST" })
         health: c.health,
         keyInsights: c.keyInsights,
         updatedAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `Milestone "${milestones.find((m) => m.id === data.milestoneId)?.label}" ${milestones.find((m) => m.id === data.milestoneId)?.completed ? "completed" : "reopened"} — execution score ${c.health.executionScore}%`,
             kind: "activity",
           },
@@ -922,11 +866,11 @@ export const submitCIFn = createServerFn({ method: "POST" })
         ...current,
         reviewRows,
         version: ["approved_with_improvements", "revision_required"].includes(current.status) ? current.version + 1 : current.version,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
-          { at: now, actor: CURRENT_USER, event: "Innovation performance report submitted to the Review Committee", kind: "workflow" },
+          { at: now, actor: currentUserName(), event: "Innovation performance report submitted to the Review Committee", kind: "workflow" },
           { at: now, actor: "System", event: "Innovation Manager, Product Manager and R&D Director sign-off recorded", kind: "activity" },
         ],
       };

@@ -13,6 +13,8 @@ import type {
   ProblemValidationRecord,
 } from "@/services/types";
 
+import { currentUserName } from "./actor.server";
+import { withPeople } from "./people.server";
 /* ===========================================================================
    Design Thinking — server functions (MongoDB-backed, live)
    ---------------------------------------------------------------------------
@@ -47,7 +49,6 @@ async function newObjectId(id: string) {
   return new mod.ObjectId(id);
 }
 
-export const CURRENT_USER = "Priya Sharma";
 
 const nowISO = () => new Date().toISOString();
 const clamp = (n: number, lo = 0, hi = 10) => Math.max(lo, Math.min(hi, n));
@@ -127,7 +128,7 @@ const LOOKUPS: DesignThinkingLookups = {
     "Robotics",
     "Materials Science",
   ],
-  facilitators: ["Priya Sharma", "Rohit Verma", "Arjun Mehta", "Neha Kapoor", "Divya Nair"],
+  facilitators: [],
   projects: [
     "R&D-2026-045: Smart Mobility Platform",
     "R&D-2026-051: Battery Analytics",
@@ -424,7 +425,7 @@ async function loadGlance(opportunityId: string | null): Promise<DTOpportunityGl
 
 /* ============================= Read endpoints ============================= */
 export const getDesignThinkingLookupsFn = createServerFn({ method: "GET" }).handler(async () => {
-  return { success: true as const, data: LOOKUPS };
+  return { success: true as const, data: await withPeople(LOOKUPS, ["facilitators"]) };
 });
 
 export const getDesignThinkingListFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -519,12 +520,12 @@ export const saveDesignThinkingDraftFn = createServerFn({ method: "POST" })
           test: data.input.test,
           attachments: data.input.attachments,
           assessment,
-          lastModifiedBy: CURRENT_USER,
+          lastModifiedBy: currentUserName(),
           updatedAt: now,
           nextAction: computeNextAction(current.status, current.currentStage),
           auditTrail: [
             ...current.auditTrail,
-            { at: now, actor: CURRENT_USER, event: "Draft saved", stage: current.currentStage },
+            { at: now, actor: currentUserName(), event: "Draft saved", stage: current.currentStage },
           ],
         };
         await coll.updateOne({ _id: await newObjectId(data.id) }, { $set: updated });
@@ -570,9 +571,9 @@ export const saveDesignThinkingDraftFn = createServerFn({ method: "POST" })
         attachments: data.input.attachments,
         reviewComments: null,
         nextAction: computeNextAction("in_progress", "empathize"),
-        createdBy: CURRENT_USER,
+        createdBy: currentUserName(),
         createdAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           {
@@ -581,7 +582,7 @@ export const saveDesignThinkingDraftFn = createServerFn({ method: "POST" })
             event: `Design Thinking project ${formCode} created from ${glance?.opportunityCode ?? "opportunity"}`,
           },
           { at: now, actor: "System", event: "Idea, opportunity and customer context retrieved" },
-          { at: now, actor: CURRENT_USER, event: "Empathize stage started", stage: "empathize" },
+          { at: now, actor: currentUserName(), event: "Empathize stage started", stage: "empathize" },
         ],
         problemValidationId: null,
         problemValidationCode: null,
@@ -658,13 +659,13 @@ export const completeStageFn = createServerFn({ method: "POST" })
         nextAction: advanced
           ? computeNextAction("in_progress", nextStage)
           : "All stages complete — Submit for Review",
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: `${STAGE_LABEL[data.stage]} completed`,
             stage: data.stage,
           },
@@ -678,7 +679,7 @@ export const completeStageFn = createServerFn({ method: "POST" })
             ? [
                 {
                   at: now,
-                  actor: CURRENT_USER,
+                  actor: currentUserName(),
                   event: `${STAGE_LABEL[nextStage]} stage started`,
                   stage: nextStage,
                 },
@@ -728,7 +729,7 @@ export const generateAIInsightsFn = createServerFn({ method: "POST" })
         assessment,
         aiAssistant,
         updatedAt: now,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         auditTrail: [
           ...current.auditTrail,
           { at: now, actor: "System", event: "AI insights generated", stage: current.currentStage },
@@ -771,13 +772,13 @@ export const submitDesignThinkingFn = createServerFn({ method: "POST" })
         status: "under_review",
         nextAction: computeNextAction("under_review", current.currentStage),
         version: current.status === "revision_required" ? current.version + 1 : current.version,
-        lastModifiedBy: CURRENT_USER,
+        lastModifiedBy: currentUserName(),
         updatedAt: now,
         auditTrail: [
           ...current.auditTrail,
           {
             at: now,
-            actor: CURRENT_USER,
+            actor: currentUserName(),
             event: "Submitted for Review",
             fromStatus: current.status,
             toStatus: "under_review",
@@ -840,7 +841,7 @@ export const reviewDesignThinkingFn = createServerFn({ method: "POST" })
         problemValidationCode = projectCode;
         auditTrail.push({
           at: now,
-          actor: "Innovation Committee",
+          actor: currentUserName(),
           event: "Design review: Approved",
           fromStatus: current.status,
           toStatus: status,
@@ -869,7 +870,7 @@ export const reviewDesignThinkingFn = createServerFn({ method: "POST" })
         });
         auditTrail.push({
           at: now,
-          actor: "Design Review",
+          actor: currentUserName(),
           event: `Design review: Revision Required — returned to ${STAGE_LABEL[back]}${data.comments ? ` (${data.comments})` : ""}`,
           stage: back,
           fromStatus: current.status,
@@ -879,7 +880,7 @@ export const reviewDesignThinkingFn = createServerFn({ method: "POST" })
         status = "rejected";
         auditTrail.push({
           at: now,
-          actor: "Design Review",
+          actor: currentUserName(),
           event: `Design review: Rejected${data.comments ? ` — ${data.comments}` : ""}`,
           fromStatus: current.status,
           toStatus: status,

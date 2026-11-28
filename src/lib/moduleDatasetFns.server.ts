@@ -20,15 +20,10 @@ export const getModuleDatasetFn = createServerFn({ method: "GET" })
 export const saveModuleDatasetFieldFn = createServerFn({ method: "POST" })
   .validator((d: { key: string; title: string; field: string; json: string }) => d)
   .handler(async ({ data: { key, title, field, json } }): Promise<string> => {
-    const value = JSON.parse(json);
-    const existing = await prisma.developmentRecord.findUnique({
+    JSON.parse(json); // reject anything that isn't JSON before it reaches the database
+    await prisma.developmentRecord.upsert({
       where: { recordCode: code(key) },
-      select: { formData: true },
-    });
-    const formData = { ...((existing?.formData as Record<string, unknown>) ?? {}), [field]: value };
-    const row = await prisma.developmentRecord.upsert({
-      where: { recordCode: code(key) },
-      update: { formData },
+      update: {},
       create: {
         moduleType: code(key),
         recordCode: code(key),
@@ -36,11 +31,20 @@ export const saveModuleDatasetFieldFn = createServerFn({ method: "POST" })
         projectName: title,
         ownerName: "System",
         workflowStatus: "Active",
-        formData,
+        formData: {},
       },
+    });
+    // One statement, so two lists on the same page saved at the same moment can't overwrite each other.
+    await prisma.$executeRaw`
+      UPDATE "DevelopmentRecord"
+      SET "formData" = COALESCE("formData", '{}'::jsonb) || jsonb_build_object(${field}::text, ${json}::jsonb),
+          "updatedAt" = now()
+      WHERE "recordCode" = ${code(key)}`;
+    const row = await prisma.developmentRecord.findUnique({
+      where: { recordCode: code(key) },
       select: { formData: true },
     });
-    return JSON.stringify(row.formData);
+    return JSON.stringify(row?.formData ?? {});
   });
 
 export const seedModuleDatasetFn = createServerFn({ method: "POST" })
@@ -81,7 +85,16 @@ export const seedModuleDatasetFn = createServerFn({ method: "POST" })
 
 /** Append one item to a list field of a module dataset (e.g. a page's activity log or uploaded files). */
 export const appendModuleDatasetItemFn = createServerFn({ method: "POST" })
-  .validator((d: { key: string; title: string; field: string; json: string; limit?: number; unique?: boolean }) => d)
+  .validator(
+    (d: {
+      key: string;
+      title: string;
+      field: string;
+      json: string;
+      limit?: number;
+      unique?: boolean;
+    }) => d,
+  )
   .handler(async ({ data: { key, title, field, json, limit, unique } }): Promise<string> => {
     const item = JSON.parse(json);
     const existing = await prisma.developmentRecord.findUnique({

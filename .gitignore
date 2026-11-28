@@ -36,3 +36,6 @@ dist-ssr
 
 # Prisma / env
 .env
+
+# Local database backups (may contain business data)
+db-backups/

@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { WidgetPreferencesDoc, WidgetPreferencesPatch } from "@/widgets/types";
 
+import { currentUserId } from "./actor.server";
 /* ===========================================================================
    Widget preferences — server functions
    ---------------------------------------------------------------------------
@@ -14,12 +15,8 @@ import type { WidgetPreferencesDoc, WidgetPreferencesPatch } from "@/widgets/typ
        value undefined"). This is a hard rule, not a preference.
    =========================================================================== */
 
-/**
- * Stand-in identity until real auth exists. Deliberately declared here rather
- * than imported from generalLedgerFns.server.ts so this module has no coupling
- * to the GL module's lifecycle.
- */
-export const WIDGETS_CURRENT_USER = "Priya Sharma";
+// Client-side cache label only; the server keeps each signed-in person's layout under their own email.
+export const WIDGETS_CURRENT_USER = "me";
 
 const docId = (userId: string) => `widget_preferences::${userId}`;
 
@@ -62,7 +59,7 @@ async function getCollection() {
 export const getWidgetPreferencesFn = createServerFn({ method: "GET" }).handler(async () => {
   try {
     const coll = await getCollection();
-    const userId = WIDGETS_CURRENT_USER;
+    const userId = currentUserId();
     const existing = await coll.findOne({ _id: docId(userId) as any });
 
     if (!existing) {
@@ -90,7 +87,7 @@ export const updateWidgetPreferencesFn = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     try {
       const coll = await getCollection();
-      const userId = WIDGETS_CURRENT_USER;
+      const userId = currentUserId();
       const id = docId(userId);
 
       const patch: Record<string, unknown> = { updatedAt: new Date().toISOString(), userId };

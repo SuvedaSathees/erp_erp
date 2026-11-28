@@ -67,7 +67,8 @@ const dataAccessMiddleware = createMiddleware({ type: "function" }).server(async
   else if (need && need !== "admin" && !viewer.isAdmin && !viewer.modules.includes(need)) {
     refuse(403, "You don't have access to this module.");
   }
-  return next();
+  const { actorStore } = await import("./lib/actor.server");
+  return actorStore.run(viewer, () => next());
 });
 
 export const startInstance = createStart(() => ({

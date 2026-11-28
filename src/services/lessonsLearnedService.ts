@@ -84,7 +84,7 @@ export const PRIMARY_LESSON_RECORD: LessonRecord = {
   department: "R&D",
   process: "Prototype Testing",
   project: "Autonomous EVSE Pilot",
-  lessonOwner: "Ramesh S",
+  lessonOwner: "",
   organization: "Magnertia Private Limited",
   branchSite: "Coimbatore - Dev Centre",
   dateCaptured: "15-Aug-2026",
@@ -137,11 +137,7 @@ export const LESSONS_EXECUTIVE_KPIS: LessonsKPIs = {
   implementationRateChange: 12,
 };
 
-export const LESSON_ACTIONS_LIST: ActionItem[] = [
-  { id: 1, description: "Recalibrate sensors", owner: "Ramesh S", dueDate: "25-Aug-2026", status: "Completed" },
-  { id: 2, description: "Update alignment algorithm", owner: "Priya Sharma", dueDate: "10-Sep-2026", status: "In Progress" },
-  { id: 3, description: "Conduct extended field test", owner: "Arun Kumar", dueDate: "30-Sep-2026", status: "Pending" },
-];
+export const LESSON_ACTIONS_LIST: ActionItem[] = [];
 
 export const LESSONS_BY_CATEGORY: CategoryDistributionItem[] = [
   { name: "Engineering", count: 32 },
@@ -173,7 +169,7 @@ export const LESSONS_MASTER_REGISTER: LessonRecord[] = [
     department: "Power Electronics",
     process: "Inverter Commissioning",
     project: "FastCharger 350kW Rollout",
-    lessonOwner: "Dr. Arvind R",
+    lessonOwner: "",
     organization: "Magnertia Private Limited",
     branchSite: "Development Centre",
     dateCaptured: "20-Jul-2026",

@@ -216,7 +216,7 @@ export const PRIMARY_ACTIVE_RISK: EnterpriseRiskRecord = {
   coordinator: "",
   identificationDate: "",
   reviewDate: "",
-  status: "",
+  status: "Draft",
   priority: "Medium",
   version: "1.0",
   confidentiality: "",
@@ -237,7 +237,7 @@ export const PRIMARY_ACTIVE_RISK: EnterpriseRiskRecord = {
   residualImpact: 0,
   residualScore: 0,
   residualLevel: "",
-  trend: "",
+  trend: "Stable",
   appetiteStatus: "",
   treatmentStrategy: "",
 };
@@ -258,13 +258,13 @@ export const RISK_TREATMENT_ACTIONS: RiskActionItem[] = [];
 export const PRIMARY_RISK_CONTROLS: ControlItem[] = [];
 
 // Quick Insights matching Screenshot (1 to 6 AI-Powered)
-export const AI_QUICK_INSIGHTS = [];
+export const AI_QUICK_INSIGHTS: { id: number; text: string; tone: string }[] = [];
 
 // Category Distribution matching Screenshot Donut
-export const CATEGORY_DISTRIBUTION = [];
+export const CATEGORY_DISTRIBUTION: { name: string; percentage: number; count: number; color: string }[] = [];
 
 // Monthly Trend matching Screenshot Line Chart
-export const RISK_TREND_DATA = [];
+export const RISK_TREND_DATA: { month: string; totalRisks: number; highCritical: number; medium: number; low: number }[] = [];
 
 // Executive KPI summary numbers
 export const ENTERPRISE_RISK_KPIS = {

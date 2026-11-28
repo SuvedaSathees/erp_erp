@@ -183,7 +183,7 @@ export const saveApiDevelopmentDraftFn = createServerFn({ method: "POST" })
       input: updatedInput,
       ...scores,
       projectName: (base as any).apiProjectName ?? "",
-      ownerName: (base as any).apiArchitectName ?? "Rahul Sharma",
+      ownerName: (base as any).apiArchitectName ?? "",
       recordCode: (base as any).id ?? (base as any).apiDevelopmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

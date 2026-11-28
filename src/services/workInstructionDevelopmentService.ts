@@ -61,7 +61,7 @@ export async function uploadAttachment(file: {
     fileType: file.name.endsWith(".mp4") ? "mp4" : file.name.endsWith(".vsdx") ? "vsdx" : "pdf",
     documentType: file.documentType || "Instruction Document",
     version: "v2.0",
-    uploadedBy: "Rahul Sharma",
+    uploadedBy: "",
     uploadedDate: new Date().toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",

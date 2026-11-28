@@ -83,8 +83,8 @@ export const PRIMARY_TEMPLATE_RECORD: TemplateRecord = {
   description: "Standard template for product final inspection checklist with acceptance criteria.",
   department: "Quality",
   process: "Final Inspection",
-  processOwner: "Ramesh S",
-  templateOwner: "Priya Sharma",
+  processOwner: "",
+  templateOwner: "",
   organization: "Magnertia Private Limited",
   branchSite: "Coimbatore - Development Centre",
   version: "v2.1",
@@ -127,12 +127,7 @@ export const TEMPLATE_REQUIRED_FIELDS: RequiredFieldItem[] = [
   { fieldName: "Inspector Name", fieldType: "Employee", mandatory: true, defaultValue: "-", validationRule: "From employee master", status: "Active" },
 ];
 
-export const TEMPLATE_VERSION_HISTORY: TemplateVersionItem[] = [
-  { version: "v2.1", date: "01-Sep-2026", changedBy: "Priya Sharma", changeDescription: "Added packaging section", status: "Published" },
-  { version: "v2.0", date: "15-Jan-2026", changedBy: "Ramesh S", changeDescription: "Updated test criteria", status: "Published" },
-  { version: "v1.1", date: "10-Aug-2025", changedBy: "Anitha R", changeDescription: "Minor formatting changes", status: "Published" },
-  { version: "v1.0", date: "15-Feb-2025", changedBy: "Ramesh S", changeDescription: "Initial version", status: "Published" },
-];
+export const TEMPLATE_VERSION_HISTORY: TemplateVersionItem[] = [];
 
 export const TEMPLATE_RELATED_ITEMS: RelatedTemplateItem[] = [
   { templateCode: "TPL-QA-018", templateName: "Defect Report Form", type: "Form", category: "Quality", relationship: "Related Form" },
@@ -162,8 +157,8 @@ export const TEMPLATE_MASTER_REGISTER: TemplateRecord[] = [
     description: "Multi-disciplinary gate review checklist covering thermal, electromagnetic, mechanical tolerance, and component lifecycle.",
     department: "Engineering R&D",
     process: "Design Verification",
-    processOwner: "Dr. Arvind R",
-    templateOwner: "Meera Nair",
+    processOwner: "",
+    templateOwner: "",
     organization: "Magnertia Private Limited",
     branchSite: "Development Centre",
     version: "v1.8",
@@ -183,8 +178,8 @@ export const TEMPLATE_MASTER_REGISTER: TemplateRecord[] = [
     description: "VDA 6.3 compliant audit template for evaluating Tier 1 supplier manufacturing lines, traceability and statistical process control.",
     department: "Procurement",
     process: "Supplier Onboarding",
-    processOwner: "Manoj Kumar",
-    templateOwner: "Priya Sharma",
+    processOwner: "",
+    templateOwner: "",
     organization: "Magnertia Private Limited",
     branchSite: "Central Procurement",
     version: "v2.0",

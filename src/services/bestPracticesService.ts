@@ -82,8 +82,8 @@ export const PRIMARY_BEST_PRACTICE_RECORD: BestPracticeRecord = {
   description: "Proven method for multi-sensor based autonomous docking alignment to improve charging success rate and reduce alignment time in EV charging stations.",
   department: "R&D",
   process: "Assembly & Testing",
-  processOwner: "Ramesh S",
-  practiceOwner: "Priya Sharma",
+  processOwner: "",
+  practiceOwner: "",
   organization: "Magnertia Private Limited",
   branchSite: "Coimbatore - Dev Centre",
   version: "v2.1",
@@ -137,11 +137,7 @@ export const BEST_PRACTICE_IMPACT_METRICS: PerformanceImpactItem[] = [
   { kpi: "Customer Satisfaction", before: "3.8", after: "4.7", improvement: "24%", isPositive: true },
 ];
 
-export const BEST_PRACTICE_ACTIONS: PracticeActionItem[] = [
-  { id: 1, actionDescription: "Improve camera calibration", owner: "Ramesh S", dueDate: "30-Aug-2026", status: "Completed" },
-  { id: 2, actionDescription: "Add alignment markers", owner: "Priya Sharma", dueDate: "15-Sep-2026", status: "In Progress" },
-  { id: 3, actionDescription: "Update user interface", owner: "Arun Kumar", dueDate: "30-Sep-2026", status: "Not Started" },
-];
+export const BEST_PRACTICE_ACTIONS: PracticeActionItem[] = [];
 
 export const BEST_PRACTICE_AI_INSIGHTS: string[] = [
   "Practice shows 24% higher success rate than similar projects.",
@@ -165,7 +161,7 @@ export const BEST_PRACTICES_MASTER_REGISTER: BestPracticeRecord[] = [
     department: "Manufacturing",
     process: "Automated Mechanical Fastening",
     processOwner: "Karthik Raja",
-    practiceOwner: "Devan M",
+    practiceOwner: "",
     organization: "Magnertia Private Limited",
     branchSite: "Plant 1",
     version: "v1.5",

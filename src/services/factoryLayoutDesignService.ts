@@ -61,7 +61,7 @@ export async function uploadAttachment(file: {
     fileType: file.name.endsWith(".dwg") ? "dwg" : file.name.endsWith(".zip") ? "zip" : "pdf",
     documentType: file.documentType || "Factory Document",
     version: "v1.0",
-    uploadedBy: "Rahul Sharma",
+    uploadedBy: "",
     uploadedDate: new Date().toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",

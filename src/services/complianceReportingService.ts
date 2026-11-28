@@ -131,12 +131,12 @@ export const PRIMARY_COMPLIANCE_REPORT: ComplianceReportingRecord = {
   department: "Finance",
   process: "Tax Compliance",
   responsibleOwner: {
-    name: "Ramesh S",
+    name: "",
     initials: "RS",
     email: "ramesh.s@magnertia.com",
   },
   reviewer: {
-    name: "Priya Sharma",
+    name: "",
     initials: "PS",
     email: "priya.sharma@magnertia.com",
   },

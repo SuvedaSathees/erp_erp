@@ -174,9 +174,9 @@ export const PRIMARY_REGULATORY_RECORD: RegulatoryComplianceRecord = {
   businessFunction: "Finance",
   department: "Finance & Accounts",
   process: "Tax Filing",
-  complianceOwner: "Ramesh S",
+  complianceOwner: "",
   complianceOwnerAvatar: "RS",
-  complianceCoordinator: "Priya Sharma",
+  complianceCoordinator: "",
   complianceCoordinatorAvatar: "PS",
   effectiveDate: "01-Jan-2026",
   reviewDate: "01-Jan-2027",
@@ -214,40 +214,7 @@ export const PRIMARY_REGULATORY_RECORD: RegulatoryComplianceRecord = {
   obligationStatus: "On Track",
 
   // 4. Compliance Controls
-  controls: [
-    {
-      id: "C-001",
-      name: "Data validation before filing",
-      type: "Preventive",
-      frequency: "Monthly",
-      owner: "Ramesh S",
-      status: "Effective",
-    },
-    {
-      id: "C-002",
-      name: "Management review",
-      type: "Detective",
-      frequency: "Monthly",
-      owner: "Priya Sharma",
-      status: "Effective",
-    },
-    {
-      id: "C-003",
-      name: "System reconciliation",
-      type: "Automated",
-      frequency: "Monthly",
-      owner: "IT Team",
-      status: "Effective",
-    },
-    {
-      id: "C-004",
-      name: "Document retention",
-      type: "Manual",
-      frequency: "Monthly",
-      owner: "Finance Team",
-      status: "Effective",
-    },
-  ],
+  controls: [],
 
   // 5. Compliance Evidence
   evidence: [
@@ -394,7 +361,7 @@ export const FULL_COMPLIANCE_RECORDS: RegulatoryComplianceRecord[] = [
     process: "Plant Safety Management",
     complianceOwner: "Suresh Patil",
     complianceOwnerAvatar: "SP",
-    complianceCoordinator: "Kavita Rao",
+    complianceCoordinator: "",
     complianceCoordinatorAvatar: "KR",
     effectiveDate: "01-Apr-2025",
     reviewDate: "01-Mar-2026",
@@ -499,7 +466,7 @@ export const FULL_COMPLIANCE_RECORDS: RegulatoryComplianceRecord[] = [
     process: "Product Certification & Market Release",
     complianceOwner: "Dr. Vikram Seth",
     complianceOwnerAvatar: "VS",
-    complianceCoordinator: "Ananya Nair",
+    complianceCoordinator: "",
     complianceCoordinatorAvatar: "AN",
     effectiveDate: "15-Oct-2025",
     reviewDate: "15-Oct-2026",
@@ -604,7 +571,7 @@ export const FULL_COMPLIANCE_RECORDS: RegulatoryComplianceRecord[] = [
     process: "Waste Disposal & EPR Target Fulfillment",
     complianceOwner: "Rajesh Kannan",
     complianceOwnerAvatar: "RK",
-    complianceCoordinator: "Deepa Verma",
+    complianceCoordinator: "",
     complianceCoordinatorAvatar: "DV",
     effectiveDate: "01-Jan-2025",
     reviewDate: "01-Nov-2025",
@@ -874,7 +841,7 @@ export const REGULATORY_REPORT_DEFINITIONS: ReportDefinition[] = [
     status: "Available",
     columns: ["Compliance ID", "Obligation Name", "Domain", "Accountable Owner", "Due Date", "Current State"],
     sampleData: [
-      { "Compliance ID": "RC-2026-001", "Obligation Name": "GST Return Filing (GSTR-3B)", "Domain": "Taxation", "Accountable Owner": "Ramesh S", "Due Date": "20-Apr-2026", "Current State": "Compliant" },
+      { "Compliance ID": "RC-2026-001", "Obligation Name": "GST Return Filing (GSTR-3B)", "Domain": "Taxation", "Accountable Owner": "", "Due Date": "20-Apr-2026", "Current State": "Compliant" },
       { "Compliance ID": "RC-2026-002", "Obligation Name": "Factory License Annual Renewal", "Domain": "Labour", "Accountable Owner": "Suresh Patil", "Due Date": "31-Mar-2026", "Current State": "Due Soon" },
       { "Compliance ID": "RC-2026-003", "Obligation Name": "ARAI EVSE Type 2 Certification", "Domain": "Product Safety", "Accountable Owner": "Dr. Vikram Seth", "Due Date": "15-Oct-2026", "Current State": "Compliant" },
       { "Compliance ID": "RC-2026-004", "Obligation Name": "CPCB Hazardous E-Waste Manifest", "Domain": "Environment", "Accountable Owner": "Rajesh Kannan", "Due Date": "30-Jun-2026", "Current State": "Compliant" },
@@ -913,7 +880,7 @@ export const REGULATORY_REPORT_DEFINITIONS: ReportDefinition[] = [
     sampleData: [
       { "Gap ID": "GAP-2026-01", "Obligation Ref": "RC-2026-002", "Gap Description": "Updated digital fire safety NOC pending final signature", "Risk Severity": "High", "Action Plan": "Submit physical inspection sign-off", "Owner": "Suresh Patil" },
       { "Gap ID": "GAP-2026-02", "Obligation Ref": "RC-2026-005", "Gap Description": "Vendor sub-processor data transfer agreement renewal", "Risk Severity": "Medium", "Action Plan": "Execute updated DPA addendum", "Owner": "Meera Sen" },
-      { "Gap ID": "GAP-2026-03", "Obligation Ref": "RC-2026-001", "Gap Description": "Vendor reconciliation mismatch in GSTR-2B input credit", "Risk Severity": "High", "Action Plan": "Issue reconciliation letters to tier-1 suppliers", "Owner": "Ramesh S" },
+      { "Gap ID": "GAP-2026-03", "Obligation Ref": "RC-2026-001", "Gap Description": "Vendor reconciliation mismatch in GSTR-2B input credit", "Risk Severity": "High", "Action Plan": "Issue reconciliation letters to tier-1 suppliers", "Owner": "" },
     ],
   },
   {

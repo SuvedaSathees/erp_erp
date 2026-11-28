@@ -340,18 +340,9 @@ const MD_LEDGER_TABS: { id: MdLedgerTab; label: string }[] = [
   { id: "control", label: "Control Plans & PFMEA" },
 ];
 
-const mockApqpGates = [
-  { id: "APQP-2026-041", title: "Dual 240kW Charger Enclosure Assembly Line", phase: "Phase 3 Process Validation", lead: "Karthik Subramanian", targetLaunch: "2026-10-15", cpk: "1.74", status: "On Track" },
-  { id: "APQP-2026-038", title: "SMT Inverter Control Board High-Speed Line", phase: "Phase 4 Product & Process Validation", lead: "Anita Sharma", targetLaunch: "2026-09-30", cpk: "1.82", status: "Approved" },
-  { id: "APQP-2026-035", title: "Liquid Cooled Cable Retractor Assembly", phase: "Phase 2 Product Design & Dev", lead: "David Miller", targetLaunch: "2026-11-20", cpk: "1.65", status: "In Review" },
-  { id: "APQP-2026-029", title: "Power Distribution Unit Modular Sub-Rack", phase: "Phase 3 Process Validation", lead: "Hiroshi Tanaka", targetLaunch: "2026-10-01", cpk: "1.78", status: "On Track" },
-];
+const mockApqpGates: { id: string; title: string; phase: string; lead: string; targetLaunch: string; cpk: string; status: string }[] = [];
 
-const mockPilotRuns = [
-  { id: "PILOT-2026-012", title: "Batch A: 50 Units Pre-Series Build", line: "Line 2 - High Voltage", targetQty: 50, completedQty: 50, fpy: "98.0%", lead: "Karthik Subramanian", status: "Completed" },
-  { id: "PILOT-2026-015", title: "Batch B: 200 Units Full Speed Trial", line: "Line 1 - SMT Robotics", targetQty: 200, completedQty: 185, fpy: "99.1%", lead: "Anita Sharma", status: "Active Run" },
-  { id: "PILOT-2026-018", title: "Batch C: 20 Units Thermal Test Run", line: "Line 3 - Enclosure Fab", targetQty: 20, completedQty: 10, fpy: "97.5%", lead: "David Miller", status: "In Progress" },
-];
+const mockPilotRuns: { id: string; title: string; line: string; targetQty: number; completedQty: number; fpy: string; lead: string; status: string }[] = [];
 
 const mockPpap = [
   { id: "PPAP-2026-004", part: "240kW SiC Power Inverter Subassembly", customer: "Tata Power / EV Hub", level: "Level 3", warrantStatus: "Signed", pswDate: "2026-08-28", status: "Approved" },

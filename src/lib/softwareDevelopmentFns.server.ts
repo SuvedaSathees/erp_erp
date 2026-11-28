@@ -279,7 +279,7 @@ export const saveSoftwareDevelopmentDraftFn = createServerFn({ method: "POST" })
       input: updatedInput,
       ...scores,
       projectName: (base as any).softwareProjectName ?? "",
-      ownerName: (base as any).softwareArchitectName ?? "Rahul Sharma",
+      ownerName: (base as any).softwareArchitectName ?? "",
       recordCode: (base as any).id ?? (base as any).softwareId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -308,7 +308,7 @@ export const advanceSoftwareDevelopmentStageFn = createServerFn({ method: "POST"
         return { ...stg, status: "pending" };
       }),
       projectName: base.softwareProjectName ?? "",
-      ownerName: base.softwareArchitectName ?? "Rahul Sharma",
+      ownerName: base.softwareArchitectName ?? "",
       recordCode: base.id ?? base.softwareId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

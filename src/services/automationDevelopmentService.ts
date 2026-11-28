@@ -48,7 +48,7 @@ export async function applyExecutiveDecision(
   record: AutomationDevelopment,
   decision: AutomationApprovalDecision,
   comments: string,
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<{ record: AutomationDevelopment; message: string }> {
   const result = handleWorkflowTransition(record, decision, comments, actor);
   await saveAutomationDevelopment(result.record);
@@ -62,7 +62,7 @@ export async function executeDeploymentReleaseAction(
     | "registerAutomationAssets"
     | "archiveAutomationDocumentation"
     | "markProductionDeploymentApproved",
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<AutomationDevelopment> {
   const updated = fireDeploymentReleaseAction(record, actionKey, actor);
   await saveAutomationDevelopment(updated);

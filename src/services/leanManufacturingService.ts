@@ -45,7 +45,7 @@ export async function applyExecutiveDecision(
   record: LeanManufacturing,
   decision: LeanApprovalDecision,
   comments: string,
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<{ record: LeanManufacturing; message: string }> {
   const result = handleWorkflowTransition(record, decision, comments, actor);
   await saveLeanManufacturing(result.record);
@@ -55,7 +55,7 @@ export async function applyExecutiveDecision(
 export async function executeStandardWorkAction(
   record: LeanManufacturing,
   actionKey: "releaseStandardWork" | "deployNewStandards" | "initiateContinuousImprovement",
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<LeanManufacturing> {
   const updated = fireStandardWorkReleaseAction(record, actionKey, actor);
   await saveLeanManufacturing(updated);

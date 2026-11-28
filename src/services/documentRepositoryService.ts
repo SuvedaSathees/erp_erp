@@ -89,8 +89,8 @@ export const PRIMARY_DOCUMENT_RECORD: DocumentRecord = {
   description: "Standard operating procedure for final inspection of EV charging station assembly including test checklist, acceptance criteria and documentation.",
   department: "Quality",
   process: "Final Inspection",
-  processOwner: "Ramesh S",
-  documentOwner: "Priya Sharma",
+  processOwner: "",
+  documentOwner: "",
   branchSite: "Coimbatore - Development Centre",
   confidentiality: "Internal",
   effectiveDate: "01-Sep-2026",
@@ -120,13 +120,7 @@ export const DOCUMENT_REPOSITORY_KPIS: DocumentRepositoryKPIs = {
   obsoleteChange: 0,
 };
 
-export const DOCUMENT_APPROVAL_STEPS: DocumentApprovalStep[] = [
-  { role: "Created by", person: "Priya Sharma", date: "25-Aug-2026", status: "Completed" },
-  { role: "Reviewed by", person: "Ramesh S", date: "27-Aug-2026", status: "Completed" },
-  { role: "EHS Review", person: "Suresh K", date: "28-Aug-2026", status: "Completed" },
-  { role: "Quality Review", person: "Anitha R", date: "29-Aug-2026", status: "Completed" },
-  { role: "Approved by", person: "Quality Head", date: "Pending", status: "Pending" },
-];
+export const DOCUMENT_APPROVAL_STEPS: DocumentApprovalStep[] = [{ role: "Created by", person: "", date: "", status: "Pending" }, { role: "Reviewed by", person: "", date: "", status: "Pending" }, { role: "EHS Review", person: "", date: "", status: "Pending" }, { role: "Quality Review", person: "", date: "", status: "Pending" }, { role: "Approved by", person: "", date: "", status: "Pending" }];
 
 export const DOCUMENT_ACCESS_RULES: AccessControlRule[] = [
   { id: "AC-1", userGroup: "Quality Team", role: "User", accessLevel: "View", download: true, print: true, share: false, status: "Active" },
@@ -171,7 +165,7 @@ export const DOCUMENT_MASTER_REGISTER: DocumentRecord[] = [
     department: "Information Technology",
     process: "Cybersecurity Governance",
     processOwner: "Vikram Seth",
-    documentOwner: "Arun Kumar",
+    documentOwner: "",
     branchSite: "Corporate HQ",
     confidentiality: "Confidential",
     effectiveDate: "01-Jan-2026",
@@ -197,7 +191,7 @@ export const DOCUMENT_MASTER_REGISTER: DocumentRecord[] = [
     department: "Manufacturing",
     process: "Cabinet Sub-Assembly",
     processOwner: "Karthik Raja",
-    documentOwner: "Devan M",
+    documentOwner: "",
     branchSite: "Plant 1",
     confidentiality: "Internal",
     effectiveDate: "15-May-2026",
@@ -223,7 +217,7 @@ export const DOCUMENT_MASTER_REGISTER: DocumentRecord[] = [
     department: "Legal & Regulatory",
     process: "Contract Execution",
     processOwner: "Adv. Rajesh K",
-    documentOwner: "Priya Sharma",
+    documentOwner: "",
     branchSite: "Regional Offices",
     confidentiality: "Restricted",
     effectiveDate: "10-Jul-2026",

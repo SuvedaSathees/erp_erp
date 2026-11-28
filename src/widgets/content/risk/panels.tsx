@@ -120,7 +120,7 @@ export function RiskDetailsPanel() {
               <div className="h-5 w-5 rounded-full bg-amber-500/20 text-amber-600 font-bold flex items-center justify-center text-[10px]">
                 PS
               </div>
-              <span className="font-medium text-foreground">{risk?.coordinator ?? "Priya Sharma"}</span>
+              <span className="font-medium text-foreground">{risk?.coordinator ?? ""}</span>
             </div>
           </div>
           <div>

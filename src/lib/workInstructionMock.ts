@@ -61,7 +61,7 @@ export const DEFAULT_WORK_INSTRUCTION_RECORD: WorkInstructionRecord = {
   aiTrainingRecommendation: "",
   attachments: [],
   reviewers: [{ role: "Process Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Plant Head", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }],
-  approvalDecision: "",
+  approvalDecision: "Pending",
   reviewComments: "",
   approvalDate: "",
   createdBy: "",

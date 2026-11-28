@@ -58,7 +58,7 @@ export const DEFAULT_CAPACITY_PLANNING_RECORD: CapacityPlanningRecord = {
   recommendation: "",
   attachments: [],
   reviewers: [{ role: "Capacity Planning Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Plant Head", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }],
-  approvalDecision: "",
+  approvalDecision: "Pending",
   reviewComments: "",
   approvalDate: "",
   createdBy: "",

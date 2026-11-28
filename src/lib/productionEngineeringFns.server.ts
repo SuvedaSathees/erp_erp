@@ -166,7 +166,7 @@ export const saveProductionEngineeringDraftFn = createServerFn({ method: "POST" 
       ...data.input,
       ...scores,
       projectName: (base as any).projectName ?? "",
-      ownerName: (base as any).productionEngineerName ?? "Vikram Singh",
+      ownerName: (base as any).productionEngineerName ?? "",
       recordCode: (base as any).id ?? (base as any).productionEngineeringId ?? "",
     };
     const result = (withDefaults(DEFAULT_PRODUCTION_ENGINEERING_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

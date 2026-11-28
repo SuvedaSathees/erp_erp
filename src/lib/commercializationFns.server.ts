@@ -196,7 +196,7 @@ async function saveRecord(record: any): Promise<CommercializationRecord> {
   const r = {
     ...record,
     projectName: record.commercializationProject ?? "",
-    ownerName: record.commercializationManager ?? "Rohit Verma",
+    ownerName: record.commercializationManager ?? "",
     recordCode: record.id ?? record.commercializationPlanId ?? "",
   };
   return ((withDefaults(DEFAULT_COMMERCIALIZATION_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record: r } })) as any)) as any;
@@ -219,7 +219,7 @@ export const getCommercializationLookupsFn = createServerFn({ method: "GET" }).h
       pricingStrategies: ["Value-Based Pricing", "Cost-Plus Margin", "Tiered Subscription + Hardware", "Competitive Skimming"],
       partnershipStatuses: ["MoU Executed", "Definitive Agreement", "In Negotiation", "Active Partnership"],
       businessUnits: ["Smart Mobility Division", "Robotics & Mechatronics", "Clean Energy Solutions", "Advanced R&D Center"],
-      commercializationManagers: ["Rohit Verma", "Neha Sharma", "Vikram Singh", "Amitabh Shah", "Arjun Mehta", "Dr. Anil Patel"],
+      commercializationManagers: [],
       recommendedActions: ["Proceed to Product Launch", "Refine Go-to-Market Strategy", "Expand Pilot Testing", "Hold / Re-evaluate Strategy"],
     };
   },
@@ -281,7 +281,7 @@ export const saveCommercializationDraftFn = createServerFn({ method: "POST" })
       riskAssessment: input.riskAssessment,
       aiAnalytics, summary,
       attachments: input.attachments,
-      lastModifiedBy: "Rohit Verma",
+      lastModifiedBy: "",
       updatedAt: new Date().toISOString().replace("T", " ").substring(0, 19),
     };
     return await saveRecord(updated);

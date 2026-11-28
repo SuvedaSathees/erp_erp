@@ -266,7 +266,7 @@ export const saveMobileDevelopmentDraftFn = createServerFn({ method: "POST" })
       input: updatedInput,
       ...scores,
       projectName: (base as any).mobileProjectName ?? "",
-      ownerName: (base as any).mobileArchitectName ?? "Rahul Sharma",
+      ownerName: (base as any).mobileArchitectName ?? "",
       recordCode: (base as any).id ?? (base as any).mobileId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -295,7 +295,7 @@ export const advanceMobileDevelopmentStageFn = createServerFn({ method: "POST" }
         return { ...stg, status: "pending" };
       }),
       projectName: base.mobileProjectName ?? "",
-      ownerName: base.mobileArchitectName ?? "Rahul Sharma",
+      ownerName: base.mobileArchitectName ?? "",
       recordCode: base.id ?? base.mobileId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

@@ -144,7 +144,7 @@ export const PRIMARY_PROJECT_RISK: ProjectRiskRecord = {
   projectId: "",
   projectName: "",
   projectType: "",
-  projectPhase: "",
+  projectPhase: "Planning",
   projectManager: "",
   riskOwner: "",
   riskOwnerAvatar: "",
@@ -155,7 +155,7 @@ export const PRIMARY_PROJECT_RISK: ProjectRiskRecord = {
   milestone: "",
   identificationDate: "",
   reviewDate: "",
-  status: "",
+  status: "Draft",
   priority: "Medium",
   version: "1.0",
   confidentiality: "",
@@ -178,12 +178,12 @@ export const PRIMARY_PROJECT_RISK: ProjectRiskRecord = {
   residualImpact: 0,
   residualScore: 0,
   residualLevel: "",
-  controlEffectiveness: "",
+  controlEffectiveness: "Not Tested",
   treatmentStrategy: "",
 };
 
 // TOP 5 PROJECT RISKS (SCREENSHOT MATCH)
-export const TOP_PROJECT_RISKS = [];
+export const TOP_PROJECT_RISKS: { id: string; title: string; category: string; inherent: number; residual: number; status: string }[] = [];
 
 // KEY RISK INDICATORS TABLE (SCREENSHOT MATCH)
 export const PROJECT_KRIS: ProjectKRI[] = [];
@@ -192,13 +192,13 @@ export const PROJECT_KRIS: ProjectKRI[] = [];
 export const PROJECT_TREATMENT_ACTIONS: ProjectActionItem[] = [];
 
 // RISK TREND (INHERENT VS RESIDUAL) OVER 6 MONTHS (SCREENSHOT MATCH)
-export const PROJECT_RISK_TREND = [];
+export const PROJECT_RISK_TREND: { month: string; inherent: number; residual: number }[] = [];
 
 // RISK BY CATEGORY DONUT DISTRIBUTION (SCREENSHOT MATCH: 28 TOTAL RISKS)
-export const PROJECT_CATEGORY_DISTRIBUTION = [];
+export const PROJECT_CATEGORY_DISTRIBUTION: { name: string; percentage: number; count: number; color: string }[] = [];
 
 // AI PROJECT RISK INSIGHTS (SCREENSHOT MATCH: 5 BULLETS)
-export const PROJECT_AI_INSIGHTS = [];
+export const PROJECT_AI_INSIGHTS: { num: number; color: string; text: string }[] = [];
 
 // FULL REGISTER OF 28 PROJECT RISKS
 export const FULL_PROJECT_RISKS: ProjectRiskRecord[] = [];

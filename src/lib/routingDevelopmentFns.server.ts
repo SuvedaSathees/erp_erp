@@ -114,7 +114,7 @@ export const saveRoutingDraftFn = createServerFn({ method: "POST" })
       ...base,
       ...data.record,
       projectName: (data.record as any).routingName ?? (base as any).routingName ?? "",
-      ownerName: (data.record as any).processOwner ?? (base as any).processOwner ?? "Rahul Sharma",
+      ownerName: (data.record as any).processOwner ?? (base as any).processOwner ?? "",
       recordCode: (base as any).id ?? (base as any).routingId ?? "",
     };
     const result = (withDefaults(INITIAL_ROUTING_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -141,7 +141,7 @@ export const addRoutingOperationFn = createServerFn({ method: "POST" })
       operations,
       totalOperationsCount: operations.length,
       projectName: base.routingName ?? "",
-      ownerName: base.processOwner ?? "Rahul Sharma",
+      ownerName: base.processOwner ?? "",
       recordCode: base.id ?? base.routingId ?? "",
     };
     const result = (withDefaults(INITIAL_ROUTING_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

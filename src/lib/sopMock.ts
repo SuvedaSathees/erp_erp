@@ -63,7 +63,7 @@ export const DEFAULT_SOP_RECORD: SopRecord = {
   aiRevisionRecommendation: "",
   attachments: [],
   reviewers: [{ role: "Process Owner", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "COO", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }],
-  approvalDecision: "",
+  approvalDecision: "Pending",
   reviewComments: "",
   approvalDate: "",
   createdBy: "",

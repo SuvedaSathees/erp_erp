@@ -183,7 +183,7 @@ export const PRIMARY_FINANCIAL_RISK: FinancialRiskRecord = {
   coordinatorAvatar: "",
   identificationDate: "",
   reviewDate: "",
-  status: "",
+  status: "Draft",
   priority: "Medium",
   currency: "INR (₹)",
   version: "1.0",
@@ -209,12 +209,12 @@ export const PRIMARY_FINANCIAL_RISK: FinancialRiskRecord = {
   residualImpact: 0,
   residualScore: 0,
   residualLevel: "",
-  controlEffectiveness: "",
+  controlEffectiveness: "Not Tested",
   treatmentStrategy: "",
 };
 
 // TOP 5 FINANCIAL RISKS TABLE (SCREENSHOT MATCH)
-export const TOP_FINANCIAL_RISKS = [];
+export const TOP_FINANCIAL_RISKS: { id: string; title: string; category: string; inherent: number; residual: number; trend: string; trendColor: string; status: string }[] = [];
 
 // KEY RISK INDICATORS TABLE (SCREENSHOT MATCH)
 export const FINANCIAL_KRIS: FinancialKRI[] = [];
@@ -223,13 +223,13 @@ export const FINANCIAL_KRIS: FinancialKRI[] = [];
 export const FINANCIAL_TREATMENT_ACTIONS: FinancialActionItem[] = [];
 
 // EXPOSURE TREND (₹ Cr) OVER 6 MONTHS (SCREENSHOT MATCH)
-export const FINANCIAL_EXPOSURE_TREND = [];
+export const FINANCIAL_EXPOSURE_TREND: { month: string; totalExposure: number; potentialLoss: number; recoveredMitigated: number }[] = [];
 
 // RISK BY CATEGORY DONUT DISTRIBUTION (SCREENSHOT MATCH: 52 TOTAL RISKS)
-export const FINANCIAL_CATEGORY_DISTRIBUTION = [];
+export const FINANCIAL_CATEGORY_DISTRIBUTION: { name: string; percentage: number; count: number; color: string }[] = [];
 
 // AI FINANCIAL RISK INSIGHTS (SCREENSHOT MATCH: 6 POINTS)
-export const FINANCIAL_AI_INSIGHTS = [];
+export const FINANCIAL_AI_INSIGHTS: { num: number; color: string; text: string }[] = [];
 
 // FULL REGISTER DATASET (52 FINANCIAL RISKS)
 export const FULL_FINANCIAL_RISKS: FinancialRiskRecord[] = [];

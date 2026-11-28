@@ -205,7 +205,7 @@ export const PRIMARY_EMAIL_RECORD: EmailRecord = {
   department: "",
   process: "",
   owner: "",
-  status: "",
+  status: "Draft",
   priority: "Medium",
   confidentiality: "",
   createdDate: "",
@@ -317,7 +317,7 @@ export const PRIMARY_ANNOUNCEMENT_RECORD: AnnouncementRecord = {
   publisher: "",
   effectiveDate: "",
   expiryDate: "",
-  status: "",
+  status: "Draft",
   confidentiality: "",
   headline: "",
   summary: "",
@@ -512,9 +512,9 @@ export const MOCK_SOCIAL_POSTS: SocialFeedPost[] = [];
 
 export const MOCK_SOCIAL_EVENTS: SocialEventItem[] = [];
 
-export const MOCK_TRENDING_TOPICS = [];
+export const MOCK_TRENDING_TOPICS: { tag: string; posts: string; change: string }[] = [];
 
-export const MOCK_PEOPLE_TO_FOLLOW = [];
+export const MOCK_PEOPLE_TO_FOLLOW: { id: string; name: string; role: string; avatar: string; isFollowing: boolean }[] = [];
 
 // ==========================================
 // 8. Collaboration Workspace Models & Data
@@ -549,13 +549,13 @@ export const MOCK_WORKSPACE_DETAILS: WorkspaceDetails = {
   completionPercentage: 0,
 };
 
-export const MOCK_WORKSPACE_TASKS = [];
+export const MOCK_WORKSPACE_TASKS: { id: string; title: string; priority: string; dueDate: string; assignee: string; completed: boolean }[] = [];
 
-export const MOCK_WORKSPACE_DOCS = [];
+export const MOCK_WORKSPACE_DOCS: { id: string; name: string; size: string; time: string; author: string }[] = [];
 
-export const MOCK_WORKSPACE_MEMBERS = [];
+export const MOCK_WORKSPACE_MEMBERS: { id: string; name: string; role: string; avatar: string; online: boolean }[] = [];
 
-export const MOCK_WORKSPACE_MEETINGS = [];
+export const MOCK_WORKSPACE_MEETINGS: { id: string; title: string; time: string; attendees: number }[] = [];
 
 // -------------------------------------------------------------
 // COMMUNICATION OVERVIEW & SHARED EXPORTS
@@ -579,7 +579,7 @@ export const MOCK_COMMUNICATION_KPIS = {
   overdueResponses: 0,
 };
 
-export const MOCK_COMMUNICATION_RECORDS = [];
+export const MOCK_COMMUNICATION_RECORDS: { id: string; refId: string; type: string; title: string; module: string; contextRecord: string; sender: string; recipient: string; priority: string; status: string; timestamp: string }[] = [];
 
 // Reports definitions
 export interface CommunicationReportDef {
@@ -662,6 +662,6 @@ export const MOCK_NOTIFICATION_RECORDS = NOTIFICATIONS_MASTER_LIST;
 export const MOCK_NOTIFICATION_KPIS = NOTIFICATIONS_KPIS;
 export type NotificationMaster = NotificationRecord;
 export const INITIAL_ANNOUNCEMENT_RECORD = PRIMARY_ANNOUNCEMENT_RECORD;
-export const MOCK_AUDIENCE_RECIPIENTS = [];
+export const MOCK_AUDIENCE_RECIPIENTS: { id: string; type: string; name: string; count: number }[] = [];
 
 

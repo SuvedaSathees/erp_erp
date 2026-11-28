@@ -154,7 +154,7 @@ export const PRIMARY_OP_RISK: OpRiskRecord = {
   coordinator: "",
   identificationDate: "",
   reviewDate: "",
-  status: "",
+  status: "Draft",
   priority: "Medium",
   version: "1.0",
   confidentiality: "",
@@ -173,7 +173,7 @@ export const PRIMARY_OP_RISK: OpRiskRecord = {
   residualImpact: 0,
   residualScore: 0,
   residualLevel: "",
-  trend: "",
+  trend: "Stable",
   appetiteStatus: "",
 };
 
@@ -193,13 +193,13 @@ export const OP_TREATMENT_ACTIONS: OpActionItem[] = [];
 export const OP_INCIDENTS: OpIncidentItem[] = [];
 
 // 7. Risk by Category matching Screenshot Donut
-export const OP_CATEGORY_DISTRIBUTION = [];
+export const OP_CATEGORY_DISTRIBUTION: { name: string; percentage: number; count: number; color: string }[] = [];
 
 // 8. Monthly Inherent vs Residual Trend matching Screenshot Line Chart
-export const OP_RISK_TREND = [];
+export const OP_RISK_TREND: { month: string; inherentRisk: number; residualRisk: number }[] = [];
 
 // 9. AI Risk Insights matching Screenshot
-export const OP_AI_INSIGHTS = [];
+export const OP_AI_INSIGHTS: { id: number; icon: string; color: string; text: string }[] = [];
 
 // 10. Existing Operational Controls for Primary Risk
 export const PRIMARY_OP_CONTROLS: OpControlItem[] = [];

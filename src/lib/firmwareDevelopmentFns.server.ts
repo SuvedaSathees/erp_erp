@@ -253,7 +253,7 @@ export const saveFirmwareDevelopmentDraftFn = createServerFn({ method: "POST" })
       input: updatedInput,
       ...scores,
       projectName: (base as any).firmwareProjectName ?? "",
-      ownerName: (base as any).firmwareLeadName ?? "Rajesh Varma",
+      ownerName: (base as any).firmwareLeadName ?? "",
       recordCode: (base as any).id ?? (base as any).firmwareId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -282,7 +282,7 @@ export const advanceFirmwareDevelopmentStageFn = createServerFn({ method: "POST"
         return { ...stg, status: "pending" };
       }),
       projectName: base.firmwareProjectName ?? "",
-      ownerName: base.firmwareLeadName ?? "Rajesh Varma",
+      ownerName: base.firmwareLeadName ?? "",
       recordCode: base.id ?? base.firmwareId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

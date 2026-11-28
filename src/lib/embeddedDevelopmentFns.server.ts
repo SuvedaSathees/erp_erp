@@ -265,7 +265,7 @@ export const saveEmbeddedDevelopmentDraftFn = createServerFn({ method: "POST" })
       input: updatedInput,
       ...scores,
       projectName: (base as any).developmentProjectName ?? "",
-      ownerName: (base as any).embeddedEngineerName ?? "Kavita Sharma",
+      ownerName: (base as any).embeddedEngineerName ?? "",
       recordCode: (base as any).id ?? (base as any).developmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -294,7 +294,7 @@ export const advanceEmbeddedDevelopmentStageFn = createServerFn({ method: "POST"
         return { ...stg, status: "pending" };
       }),
       projectName: base.developmentProjectName ?? "",
-      ownerName: base.embeddedEngineerName ?? "Kavita Sharma",
+      ownerName: base.embeddedEngineerName ?? "",
       recordCode: base.id ?? base.developmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

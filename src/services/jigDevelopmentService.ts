@@ -67,7 +67,7 @@ export async function uploadAttachment(file: {
       : "file",
     documentType: file.documentType || "Engineered Drawing",
     version: "v1.0",
-    uploadedBy: "Rahul Sharma",
+    uploadedBy: "",
     uploadedDate: new Date().toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",

@@ -159,7 +159,7 @@ export const saveIotDraftFn = createServerFn({ method: "POST" })
       ...data.input,
       ...scores,
       projectName: (base as any).iotProjectName ?? "",
-      ownerName: (base as any).iotArchitect?.name ?? "Rahul Sharma",
+      ownerName: (base as any).iotArchitect?.name ?? "",
       recordCode: (base as any).id ?? (base as any).iotDevelopmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_IOT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -214,7 +214,7 @@ export const advanceIotStageFn = createServerFn({ method: "POST" })
       stage: data.targetStage,
       workflowStageLabel: stageLabels[data.targetStage],
       projectName: base.iotProjectName ?? "",
-      ownerName: base.iotArchitect?.name ?? "Rahul Sharma",
+      ownerName: base.iotArchitect?.name ?? "",
       recordCode: base.id ?? base.iotDevelopmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_IOT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -252,7 +252,7 @@ export const toggleIotChecklistFn = createServerFn({ method: "POST" })
       ...base,
       ...updates,
       projectName: base.iotProjectName ?? "",
-      ownerName: base.iotArchitect?.name ?? "Rahul Sharma",
+      ownerName: base.iotArchitect?.name ?? "",
       recordCode: base.id ?? base.iotDevelopmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_IOT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

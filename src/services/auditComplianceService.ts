@@ -138,16 +138,11 @@ export const PRIMARY_AUDIT_RECORD: AuditComplianceRecord = {
   department: "Quality",
   process: "EVSE Assembly & Testing",
   leadAuditor: {
-    name: "Ramesh S",
+    name: "",
     initials: "RS",
     email: "ramesh.s@magnertia.com",
   },
-  auditTeam: [
-    { name: "Priya Sharma", initials: "PS" },
-    { name: "Arun Kumar", initials: "AK" },
-    { name: "Vikram M", initials: "VM" },
-    { name: "Divya N", initials: "DN" },
-  ],
+  auditTeam: [],
   auditStatus: "In Progress",
   priority: "High",
   plannedStart: "15-Sep-2026 09:00",
@@ -297,7 +292,7 @@ export const AUDIT_RECENT_FINDINGS: AuditFindingItem[] = [
     severity: "Major",
     status: "Open",
     clause: "7.5.3",
-    owner: "Ramesh S",
+    owner: "",
     dueDate: "30-Sep-2026",
   },
   {
@@ -307,7 +302,7 @@ export const AUDIT_RECENT_FINDINGS: AuditFindingItem[] = [
     severity: "Minor",
     status: "In Progress",
     clause: "7.2",
-    owner: "Priya S",
+    owner: "",
     dueDate: "05-Oct-2026",
   },
   {
@@ -317,7 +312,7 @@ export const AUDIT_RECENT_FINDINGS: AuditFindingItem[] = [
     severity: "Major",
     status: "Open",
     clause: "7.1.5",
-    owner: "Arun K",
+    owner: "",
     dueDate: "10-Oct-2026",
   },
   {
@@ -327,7 +322,7 @@ export const AUDIT_RECENT_FINDINGS: AuditFindingItem[] = [
     severity: "Minor",
     status: "Open",
     clause: "8.5.1",
-    owner: "Ramesh S",
+    owner: "",
     dueDate: "20-Sep-2026",
   },
   {
@@ -337,7 +332,7 @@ export const AUDIT_RECENT_FINDINGS: AuditFindingItem[] = [
     severity: "Observation",
     status: "Open",
     clause: "7.5.3",
-    owner: "Priya S",
+    owner: "",
     dueDate: "30-Sep-2026",
   },
 ];

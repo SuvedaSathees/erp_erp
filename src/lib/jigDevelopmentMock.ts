@@ -90,7 +90,7 @@ export const DEFAULT_JIG_RECORD: JigRecord = {
   recommendation: "",
   attachments: [],
   reviewers: [{ role: "Jig Design Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Manufacturing Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Production Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Quality Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Maintenance Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Plant Head", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "COO", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "CEO", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }],
-  approvalDecision: "",
+  approvalDecision: "Pending",
   reviewComments: "",
   approvalDate: "",
   createdBy: "",

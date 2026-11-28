@@ -119,7 +119,7 @@ export const saveSmartFactoryDraftFn = createServerFn({ method: "POST" })
       ...base,
       ...data.record,
       projectName: (data.record as any).smartFactoryProjectTitle ?? (base as any).smartFactoryProjectTitle ?? "",
-      ownerName: (data.record as any).projectManager ?? (base as any).projectManager ?? "Vikram Singh",
+      ownerName: (data.record as any).projectManager ?? (base as any).projectManager ?? "",
       recordCode: (base as any).id ?? (base as any).smartFactoryProjectId ?? "",
     };
     const result = (withDefaults(INITIAL_SMART_FACTORY_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

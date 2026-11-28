@@ -12,7 +12,7 @@ export const INITIAL_CAPA_RECORD: CapaRecord = {
   severity: "",
   owner: "",
   department: "",
-  status: "",
+  status: "Open",
   workflowStatus: "Draft",
   productName: "",
   partNumber: "",

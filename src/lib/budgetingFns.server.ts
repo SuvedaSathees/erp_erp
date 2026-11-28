@@ -125,7 +125,7 @@ export const createBudgetFn = createServerFn({ method: "POST" })
           type: (input.type as any) || "Original",
           status: (input.status as any) || "Active",
           totalBudget,
-          createdBy: input.createdBy || "Amit Mehra",
+          createdBy: input.createdBy || "",
         },
       });
 
@@ -159,7 +159,7 @@ export const createBudgetVersionFn = createServerFn({ method: "POST" })
           type: (input.type as any) || "Revision",
           status: "Draft",
           totalBudget,
-          createdBy: input.createdBy || "Amit Mehra",
+          createdBy: input.createdBy || "",
           parentVersionId: parentRecordId,
         },
       });

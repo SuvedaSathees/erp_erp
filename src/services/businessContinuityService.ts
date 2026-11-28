@@ -147,11 +147,11 @@ export const PRIMARY_BCP_RECORD: BusinessContinuityRecord = {
   businessProcess: "Charging Station Operations",
   businessUnit: "EV Business",
   location: "Chennai Plant",
-  planOwner: "Ramesh S",
+  planOwner: "",
   planOwnerAvatar: "RS",
-  bcpCoordinator: "Priya Sharma",
+  bcpCoordinator: "",
   bcpCoordinatorAvatar: "PS",
-  riskOwner: "Vikram K",
+  riskOwner: "",
   riskOwnerAvatar: "VK",
   effectiveDate: "01-Jan-2026",
   reviewDate: "01-Jan-2027",
@@ -287,53 +287,7 @@ export const BCP_RECOVERY_OBJECTIVES: BCPRecoveryObjective[] = [
 ];
 
 // OPEN ACTIONS (SCREENSHOT MATCH)
-export const BCP_ACTION_ITEMS: BCPActionItem[] = [
-  {
-    id: "ACT-BCP-01",
-    action: "Close BCP Gap on South Regional Contractor SLA",
-    owner: "Priya Sharma",
-    dueDate: "15-Oct-2026",
-    priority: "High",
-    status: "Open",
-    evidence: "Drafted 2-hour mobilization SLA with third-party technical agency",
-  },
-  {
-    id: "ACT-BCP-02",
-    action: "Update Recovery Procedure for Telematics Gateway",
-    owner: "Vikram K",
-    dueDate: "20-Oct-2026",
-    priority: "High",
-    status: "In Progress",
-    evidence: "SOP-IT-08 updated with automated DNS route53 failover instructions",
-  },
-  {
-    id: "ACT-BCP-03",
-    action: "Conduct BCP Full Simulation Drill for Chennai Plant",
-    owner: "Ramesh S",
-    dueDate: "15-Mar-2026",
-    priority: "High",
-    status: "Open",
-    evidence: "Drill scenario docket prepared with safety marshal involvement",
-  },
-  {
-    id: "ACT-BCP-04",
-    action: "Qualify Alternate Generator Fuel Supply Partner",
-    owner: "Procurement Desk",
-    dueDate: "30-Nov-2026",
-    priority: "Critical",
-    status: "Open",
-    evidence: "Float RFQ for 4-hour emergency diesel delivery contract",
-  },
-  {
-    id: "ACT-BCP-05",
-    action: "Cross-Train Service Technicians on Backup Inverter Bypass",
-    owner: "HR & Training Desk",
-    dueDate: "10-Nov-2026",
-    priority: "Medium",
-    status: "In Progress",
-    evidence: "8 technicians completed Level 2 hardware bypass training",
-  },
-];
+export const BCP_ACTION_ITEMS: BCPActionItem[] = [];
 
 // TEST EXERCISE HISTORY
 export const BCP_TEST_HISTORY: BCPTestRecord[] = [
@@ -364,7 +318,7 @@ export const BCP_TEST_HISTORY: BCPTestRecord[] = [
 // EMERGENCY CONTACT REGISTER
 export const BCP_EMERGENCY_CONTACTS: BCPContactItem[] = [
   { role: "Crisis Leader", primaryContact: "Arun Kumar (GM)", backupContact: "Ramesh S (Ops Head)", contactMethod: "Satellite Phone / Mobile 24x7", availability: "24x7 Continuous" },
-  { role: "Operations Lead", primaryContact: "Ramesh S", backupContact: "Karthik R", contactMethod: "Emergency Radio / WhatsApp Crisis Cell", availability: "24x7 Continuous" },
+  { role: "Operations Lead", primaryContact: "", backupContact: "", contactMethod: "Emergency Radio / WhatsApp Crisis Cell", availability: "24x7 Continuous" },
   { role: "IT & DR Coordinator", primaryContact: "Vikram K (IT Head)", backupContact: "Lead DevOps Engineer", contactMethod: "PagerDuty / Direct Hotline", availability: "24x7 Continuous" },
   { role: "Cybersecurity Incident Lead", primaryContact: "Security Operations Center", backupContact: "CISO", contactMethod: "SOC Hotline / Signal Encrypted Call", availability: "24x7 Continuous" },
   { role: "Supply Chain & Logistics", primaryContact: "Sourcing Manager", backupContact: "Warehouse Lead", contactMethod: "Mobile / Fleet Radio", availability: "Business Hours + On Call" },
@@ -383,7 +337,7 @@ export const FULL_BCP_PLANS: BusinessContinuityRecord[] = [
     businessProcess: "ERP Operations & Database Services",
     businessUnit: "Enterprise IT",
     location: "Data Center Mumbai",
-    planOwner: "Vikram K",
+    planOwner: "",
     planOwnerAvatar: "VK",
     bcpCoordinator: "DevOps Lead",
     bcpCoordinatorAvatar: "DL",
@@ -423,9 +377,9 @@ export const FULL_BCP_PLANS: BusinessContinuityRecord[] = [
     businessProcess: "Cell Module Sourcing",
     businessUnit: "Manufacturing",
     location: "Hosur Plant",
-    planOwner: "Karthik R",
+    planOwner: "",
     planOwnerAvatar: "KR",
-    bcpCoordinator: "Priya Sharma",
+    bcpCoordinator: "",
     bcpCoordinatorAvatar: "PS",
     effectiveDate: "15-Jan-2026",
     reviewDate: "15-Jan-2027",

@@ -14,7 +14,7 @@ export const INITIAL_AUDIT_RECORD: AuditRecord = {
   auditScope: "",
   auditLocation: "",
   departmentAudited: "",
-  auditStatus: "",
+  auditStatus: "Draft",
   workflowStatus: "Draft",
   conformanceRate: 0,
   totalItems: 0,

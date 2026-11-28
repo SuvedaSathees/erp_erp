@@ -425,43 +425,7 @@ export function viewRecentReportActivity(
 ): Promise<
   { id: string; reportName: string; activity: string; performedBy: string; timestamp: string }[]
 > {
-  return apiRequest(`/api/financial/analytics/reports/activities?fy=${query.fiscalYear}`, () => [
-    {
-      id: "ACT-001",
-      reportName: "Balance Sheet",
-      activity: "Generated YTD Balance Sheet",
-      performedBy: "Amit Mehra",
-      timestamp: "May 20, 2025 10:15 AM",
-    },
-    {
-      id: "ACT-002",
-      reportName: "Profit & Loss Statement",
-      activity: "Generated Monthly P&L Statement",
-      performedBy: "Amit Mehra",
-      timestamp: "May 20, 2025 10:15 AM",
-    },
-    {
-      id: "ACT-003",
-      reportName: "Cash Flow Statement",
-      activity: "Scheduled Monthly PDF Delivery",
-      performedBy: "Neha Sharma",
-      timestamp: "May 19, 2025 04:30 PM",
-    },
-    {
-      id: "ACT-004",
-      reportName: "Budget vs Actual Report",
-      activity: "Exported XLSX spreadsheet",
-      performedBy: "Rohit Verma",
-      timestamp: "May 18, 2025 11:20 AM",
-    },
-    {
-      id: "ACT-005",
-      reportName: "Trial Balance",
-      activity: "Viewed HTML report details",
-      performedBy: "Rohit Verma",
-      timestamp: "May 18, 2025 11:20 AM",
-    },
-  ]);
+  return apiRequest(`/api/financial/analytics/reports/activities?fy=${query.fiscalYear}`, () => ([] as { id: string; reportName: string; activity: string; performedBy: string; timestamp: string }[]));
 }
 
 export function generateTaxLiabilityByType(

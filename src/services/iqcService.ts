@@ -33,7 +33,7 @@ export const INITIAL_IQC_RECORD: IqcRecord = {
   disposition: "",
   inventoryStatus: "",
   remarks: "",
-  status: "",
+  status: "Pending",
   overallResult: "",
   characteristics: [],
   documents: [],

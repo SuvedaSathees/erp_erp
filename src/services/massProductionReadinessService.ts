@@ -50,7 +50,7 @@ export async function applyExecutiveDecision(
   record: MassProductionReadiness,
   decision: ReadinessApprovalDecision,
   comments: string,
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<{ record: MassProductionReadiness; message: string }> {
   const result = handleWorkflowTransition(record, decision, comments, actor);
   await saveMassProductionReadiness(result.record);
@@ -60,7 +60,7 @@ export async function applyExecutiveDecision(
 export async function executeSopAction(
   record: MassProductionReadiness,
   actionKey: "releaseProductionOrders" | "authorizeSupplierDeliveries" | "releaseProductionMaterials" | "releaseSop",
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<MassProductionReadiness> {
   const updated = fireSopReleaseAction(record, actionKey, actor);
   await saveMassProductionReadiness(updated);

@@ -96,7 +96,7 @@ async function saveRecord(record: any): Promise<any> {
   const r = {
     ...record,
     projectName: record.strategyProject ?? "",
-    ownerName: record.strategyOwner ?? "Rahul Sharma",
+    ownerName: record.strategyOwner ?? "",
     recordCode: record.id ?? record.strategyId ?? "",
   };
   return withDefaults(DEFAULT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record: r } })) as any;

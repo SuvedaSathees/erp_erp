@@ -17,7 +17,7 @@ export const INITIAL_COMPLIANCE_RECORD: ComplianceRecord = {
   assessmentFrequency: "",
   registrationDate: "",
   nextAssessmentDate: "",
-  complianceStatus: "",
+  complianceStatus: "Pending Review",
   workflowStatus: "Draft",
   complianceScore: 0,
   description: "",

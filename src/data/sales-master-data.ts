@@ -88,8 +88,4 @@ export const SALES_REGIONS_MASTER = [
   { code: "REG-EAST-01", name: "East & Central Region", hq: "Kolkata", quota: "₹6.00 Cr", reps: 6 },
 ];
 
-export const SALES_REVIEW_BOARD = [
-  { role: "Sales Director", name: "Priya S", focus: "Commercial strategy & quota realization", status: "Approved" },
-  { role: "Operations Head", name: "Vikram Verma", focus: "Production capacity & supply fulfillment", status: "Approved" },
-  { role: "Finance Controller", name: "Ramesh Iyer", focus: "Gross margin safeguard & budget clearance", status: "Approved" },
-];
+export const SALES_REVIEW_BOARD = [{ role: "Sales Director", name: "", focus: "", status: "Pending" }, { role: "Operations Head", name: "", focus: "", status: "Pending" }, { role: "Finance Controller", name: "", focus: "", status: "Pending" }];

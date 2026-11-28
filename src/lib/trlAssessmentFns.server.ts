@@ -179,7 +179,7 @@ async function saveRecord(record: any): Promise<TrlAssessmentRecord> {
   const r = {
     ...record,
     projectName: record.assessmentTitle ?? "",
-    ownerName: record.createdBy ?? "Rohit Verma",
+    ownerName: record.createdBy ?? "",
     recordCode: record.id ?? record.trlAssessmentId ?? "",
   };
   return ((withDefaults(DEFAULT_TRL_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record: r } })) as any)) as any;
@@ -266,7 +266,7 @@ export const saveTrlDraftFn = createServerFn({ method: "POST" })
       aiAssessment,
       summary,
       attachments: input.attachments,
-      lastModifiedBy: "Rohit Verma",
+      lastModifiedBy: "",
       updatedAt: new Date().toISOString().replace("T", " ").substring(0, 19),
     };
     return await saveRecord(updated);

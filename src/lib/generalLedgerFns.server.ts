@@ -92,7 +92,7 @@ function shapeJournal(j: any): JournalRecord {
 
   const approvalSteps = (j.approvalSteps || []).map((s: any) => ({
     level: fromPrismaApprovalLevel(s.level),
-    approverName: s.approverName || "Priya Sharma",
+    approverName: s.approverName || "",
     status: s.status as ApprovalStepStatusValue,
     date: s.date instanceof Date ? s.date.toISOString() : s.date || null,
   }));

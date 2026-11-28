@@ -366,7 +366,7 @@ const mockReleases = [
 const mockChanges = [
   { id: "ECO-2026-029", title: "Inductor Core Thermal Dissipation Upgrade", priority: "High", requestedBy: "Marcus Sterling", costImpact: "₹ -140/unit", status: "Approved" },
   { id: "ECO-2026-031", title: "Switch to Automotive-Grade CAN Transceiver", priority: "Critical", requestedBy: "Elena Rostova", costImpact: "₹ +85/unit", status: "In Review" },
-  { id: "ECR-2026-044", title: "Enclosure Top-Cover Quick-Release Latch", priority: "Medium", requestedBy: "Karthik Subramanian", costImpact: "₹ -320/unit", status: "Analysis" },
+  { id: "ECR-2026-044", title: "Enclosure Top-Cover Quick-Release Latch", priority: "Medium", requestedBy: "", costImpact: "₹ -320/unit", status: "Analysis" },
 ];
 
 const mockVerification = [

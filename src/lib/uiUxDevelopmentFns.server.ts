@@ -167,7 +167,7 @@ export const saveUiUxDevelopmentDraftFn = createServerFn({ method: "POST" })
       input: updatedInput,
       ...scores,
       projectName: (base as any).uiUxProjectName ?? "",
-      ownerName: (base as any).designerName ?? "Rahul Sharma",
+      ownerName: (base as any).designerName ?? "",
       recordCode: (base as any).id ?? (base as any).uiUxDevelopmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

@@ -19,7 +19,7 @@ export const INITIAL_FQC_RECORD: FqcRecord = {
   inspectionStage: "",
   inspector: "",
   qualityEngineer: "",
-  inspectionStatus: "",
+  inspectionStatus: "Draft",
   overallResult: "",
   customerOrder: "",
   customer: "",
@@ -43,7 +43,7 @@ export const INITIAL_FQC_RECORD: FqcRecord = {
     quantityCertified: 0,
     authorizedSignatory: "",
     digitalSealVerified: false,
-    status: "",
+    status: "Pending",
   },
   aiInsights: [],
 };

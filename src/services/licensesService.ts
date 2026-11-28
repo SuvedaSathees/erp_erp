@@ -123,12 +123,12 @@ export const PRIMARY_LICENSE_RECORD: LicenseRecord = {
   department: "Administration",
   process: "Facility Management",
   licenseOwner: {
-    name: "Ramesh S",
+    name: "",
     initials: "RS",
     email: "ramesh.s@magnertia.com",
   },
   complianceCoordinator: {
-    name: "Priya Sharma",
+    name: "",
     initials: "PS",
     email: "priya.sharma@magnertia.com",
   },

@@ -30,7 +30,7 @@ export function saveReportTemplate(input: NewReportInput): Promise<ReportRecord>
         minute: "2-digit",
         hour12: true,
       }),
-      lastModifiedBy: "Amit Mehra",
+      lastModifiedBy: "",
       isFavorite: false,
     };
     reports.unshift(newRep);

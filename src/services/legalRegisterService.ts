@@ -142,7 +142,7 @@ export const PRIMARY_LEGAL_RECORD: LegalRegisterRecord = {
   effectiveDate: "",
   reviewDate: "",
   status: "",
-  applicability: "",
+  applicability: "Not Applicable",
   complianceStatus: "",
   riskLevel: "",
   requirementDescription: "",
@@ -212,7 +212,7 @@ export const LEGAL_EXECUTIVE_KPIS = [
 ];
 
 // Key Dates (Section 4)
-export const LEGAL_KEY_DATES = [];
+export const LEGAL_KEY_DATES: { label: string; date: string }[] = [];
 
 // Related Legal Obligations (Section 6)
 export const RELATED_OBLIGATIONS: LegalObligationItem[] = [];
@@ -461,7 +461,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "100%",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -471,7 +471,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "100%",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -481,7 +481,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "0",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -491,7 +491,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "100%",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -501,7 +501,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "0",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -511,7 +511,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "< 25",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -521,7 +521,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "100%",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -531,7 +531,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "100%",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -541,7 +541,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "100%",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -551,7 +551,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "0%",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -561,7 +561,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "≥ 90%",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -571,7 +571,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "0",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -581,7 +581,7 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "≤ 3",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
   {
@@ -591,10 +591,10 @@ export const LEGAL_KPI_MASTER: LegalKPIMetric[] = [
     target: "₹0",
     actual: "",
     variance: "",
-    trend: "",
+    trend: "neutral",
     status: "",
   },
 ];
 
 // Sample Inventory for Live Table View
-export const SAMPLE_LEGAL_REGISTER = [];
+export const SAMPLE_LEGAL_REGISTER: { id: string; code: string; name: string; category: string; authority: string; location: string; risk: string; status: string }[] = [];

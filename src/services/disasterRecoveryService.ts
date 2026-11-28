@@ -157,11 +157,11 @@ export const PRIMARY_DRP_RECORD: DisasterRecoveryRecord = {
   department: "IT",
   itService: "Magnertia ERP",
   application: "Magnertia ERP",
-  systemOwner: "Ramesh S",
+  systemOwner: "",
   systemOwnerAvatar: "RS",
-  drOwner: "Priya Kumar",
+  drOwner: "",
   drOwnerAvatar: "PK",
-  recoveryCoordinator: "Vikram K",
+  recoveryCoordinator: "",
   recoveryCoordinatorAvatar: "VK",
   primarySite: "Chennai Data Center",
   drSite: "Bangalore Cloud Region",
@@ -364,63 +364,10 @@ export const STANDARD_DR_RUNBOOK_STEPS: DRRunbookStep[] = [
 ];
 
 // OPEN ACTIONS (MATCHING SCREENSHOT KPI: 5 OPEN ACTIONS)
-export const DR_ACTION_ITEMS: DRActionItem[] = [
-  {
-    id: "ACT-DR-01",
-    action: "Automate secondary Aurora DB promotion script to trim 15 mins off RTO",
-    owner: "DevOps DBA Cell",
-    dueDate: "15-Oct-2026",
-    priority: "High",
-    status: "In Progress",
-    evidence: "Lambda trigger authored; dry run scheduled in staging environment",
-  },
-  {
-    id: "ACT-DR-02",
-    action: "Upgrade cross-region interconnect bandwidth from 5Gbps to 10Gbps",
-    owner: "Network Lead",
-    dueDate: "20-Oct-2026",
-    priority: "Critical",
-    status: "Open",
-    evidence: "Awaiting telecom ISP circuit commissioning at Chennai Plant",
-  },
-  {
-    id: "ACT-DR-03",
-    action: "Conduct scheduled Full Simulation DR drill for Q4",
-    owner: "Priya Kumar",
-    dueDate: "15-Mar-2026",
-    priority: "High",
-    status: "Open",
-    evidence: "Drill docket submitted to Risk Review Board",
-  },
-  {
-    id: "ACT-DR-04",
-    action: "Deploy immutable air-gapped backup storage for ransomware containment",
-    owner: "Cybersecurity Lead",
-    dueDate: "30-Nov-2026",
-    priority: "Critical",
-    status: "In Progress",
-    evidence: "AWS S3 Object Lock compliance retention configured",
-  },
-  {
-    id: "ACT-DR-05",
-    action: "Complete cross-training for 4 secondary recovery coordinators",
-    owner: "Vikram K",
-    dueDate: "10-Nov-2026",
-    priority: "Medium",
-    status: "Open",
-    evidence: "Training curriculum drafted and published on LMS",
-  },
-];
+export const DR_ACTION_ITEMS: DRActionItem[] = [];
 
 // EMERGENCY CONTACT REGISTER (SECTION 31 OF PROMPT)
-export const DR_EMERGENCY_CONTACTS: DREmergencyContact[] = [
-  { role: "DR Manager", primaryContact: "Priya Kumar", backupContact: "Ramesh S", contactMethod: "Satellite Phone / Emergency Mobile", availability: "24x7 Continuous" },
-  { role: "IT Infrastructure Lead", primaryContact: "Suresh Balan", backupContact: "Lead SRE", contactMethod: "Emergency Hotline / PagerDuty", availability: "24x7 Continuous" },
-  { role: "Database Lead", primaryContact: "Anand Rajan", backupContact: "Sr. DBA", contactMethod: "Mobile / WhatsApp Crisis Cell", availability: "24x7 Continuous" },
-  { role: "Application Lead", primaryContact: "Vikram K", backupContact: "Lead Software Architect", contactMethod: "Direct Extension / Signal Call", availability: "24x7 Continuous" },
-  { role: "Cybersecurity Incident Lead", primaryContact: "Security Operations Center", backupContact: "CISO", contactMethod: "SOC Bridge 24x7", availability: "24x7 Continuous" },
-  { role: "Cloud Provider Liaison", primaryContact: "AWS Enterprise Support Concierge", backupContact: "TAM Lead", contactMethod: "Direct Severity 1 Hotline", availability: "24x7 Continuous" },
-];
+export const DR_EMERGENCY_CONTACTS: DREmergencyContact[] = [];
 
 // SECTION 1: MAICW CLASSIFICATION FIELDS
 export const DR_MAICW_FIELDS = [
@@ -491,7 +438,7 @@ export const FULL_DR_PLANS: DisasterRecoveryRecord[] = [
     systemOwnerAvatar: "DB",
     drOwner: "Anand Rajan",
     drOwnerAvatar: "AR",
-    recoveryCoordinator: "Vikram K",
+    recoveryCoordinator: "",
     recoveryCoordinatorAvatar: "VK",
     primarySite: "Chennai Data Center",
     drSite: "Bangalore Cloud Region",
@@ -532,9 +479,9 @@ export const FULL_DR_PLANS: DisasterRecoveryRecord[] = [
     application: "Charging Mgmt",
     systemOwner: "EV Operations IT",
     systemOwnerAvatar: "EV",
-    drOwner: "Priya Kumar",
+    drOwner: "",
     drOwnerAvatar: "PK",
-    recoveryCoordinator: "Vikram K",
+    recoveryCoordinator: "",
     recoveryCoordinatorAvatar: "VK",
     primarySite: "AWS Mumbai",
     drSite: "AWS Singapore Secondary",

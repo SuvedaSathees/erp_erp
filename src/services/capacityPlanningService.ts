@@ -61,7 +61,7 @@ export async function uploadAttachment(file: {
     fileType: file.name.endsWith(".xlsx") ? "xlsx" : file.name.endsWith(".pdf") ? "pdf" : "doc",
     documentType: file.documentType || "Capacity Document",
     version: "v1.0",
-    uploadedBy: "Rahul Sharma",
+    uploadedBy: "",
     uploadedDate: new Date().toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",

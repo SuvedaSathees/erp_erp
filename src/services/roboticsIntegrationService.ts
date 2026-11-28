@@ -48,7 +48,7 @@ export async function applyExecutiveDecision(
   record: RoboticsIntegration,
   decision: RoboticsApprovalDecision,
   comments: string,
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<{ record: RoboticsIntegration; message: string }> {
   const result = handleWorkflowTransition(record, decision, comments, actor);
   await saveRoboticsIntegration(result.record);
@@ -62,7 +62,7 @@ export async function executeDeploymentReleaseAction(
     | "registerRoboticAssets"
     | "archiveRobotPrograms"
     | "markProductionDeploymentApproved",
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<RoboticsIntegration> {
   const updated = fireDeploymentReleaseAction(record, actionKey, actor);
   await saveRoboticsIntegration(updated);

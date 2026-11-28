@@ -130,12 +130,12 @@ export const PRIMARY_ISO_RECORD: ISOComplianceRecord = {
   department: "Quality Management",
   process: "All Core Processes",
   complianceOwner: {
-    name: "Ramesh S",
+    name: "",
     initials: "RS",
     email: "ramesh.s@magnertia.com",
   },
   complianceCoordinator: {
-    name: "Priya Sharma",
+    name: "",
     initials: "PS",
     email: "priya.sharma@magnertia.com",
   },

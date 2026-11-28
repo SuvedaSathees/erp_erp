@@ -139,7 +139,7 @@ export const reviewProductReleaseFn = createServerFn({ method: "POST" })
         decision: data.decision,
         comments: data.comments,
         reviewerRole: "Executive Board",
-        reviewerName: "Sankaran R.",
+        reviewerName: "",
       },
     })) as any);
     return { success: true, data: result };

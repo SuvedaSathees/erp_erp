@@ -269,7 +269,7 @@ export const saveIndustrialDesignDraftFn = createServerFn({ method: "POST" })
       input: updatedInput,
       ...scores,
       projectName: (base as any).designProjectName ?? "",
-      ownerName: (base as any).industrialDesignerName ?? "Rohit Verma",
+      ownerName: (base as any).industrialDesignerName ?? "",
       recordCode: (base as any).id ?? (base as any).designId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -299,7 +299,7 @@ export const advanceIndustrialDesignStageFn = createServerFn({ method: "POST" })
         return { ...stg, completed: false, active: false, status: "pending" };
       }),
       projectName: base.designProjectName ?? "",
-      ownerName: base.industrialDesignerName ?? "Rohit Verma",
+      ownerName: base.industrialDesignerName ?? "",
       recordCode: base.id ?? base.designId ?? "",
     };
     const result = (withDefaults(DEFAULT_MOCK_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

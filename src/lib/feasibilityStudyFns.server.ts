@@ -527,7 +527,7 @@ function initialReviewers(): FSReviewer[] {
     { role: "Finance Reviewer", name: "", status: "pending", date: null },
     { role: "Innovation Director", name: "", status: "pending", date: null },
     { role: "CTO", name: "", status: "pending", date: null },
-    { role: "CEO", name: "Sankaran R.", status: "pending", date: null },
+    { role: "CEO", name: "", status: "pending", date: null },
   ];
 }
 

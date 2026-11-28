@@ -5,7 +5,7 @@ export const INITIAL_CALIBRATION_RECORD: CalibrationRecord = {
   calibrationNumber: "",
   calibrationDate: "",
   calibrationType: "",
-  calibrationStatus: "",
+  calibrationStatus: "Draft",
   equipmentName: "",
   equipmentId: "",
   equipmentType: "",

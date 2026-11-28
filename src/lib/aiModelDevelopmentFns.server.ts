@@ -193,7 +193,7 @@ export const saveAiModelDevelopmentDraftFn = createServerFn({ method: "POST" })
       ...merged,
       ...scores,
       projectName: (base as any).aiProjectName ?? "",
-      ownerName: (base as any).aiLeadEngineerName ?? "Rahul Sharma",
+      ownerName: (base as any).aiLeadEngineerName ?? "",
       recordCode: (base as any).id ?? (base as any).aiModelDevelopmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

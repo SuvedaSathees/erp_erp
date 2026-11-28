@@ -210,7 +210,7 @@ export const saveCloudPlatformDevelopmentDraftFn = createServerFn({ method: "POS
       input: updatedInput,
       ...scores,
       projectName: (base as any).cloudProjectName ?? "",
-      ownerName: (base as any).cloudArchitectName ?? "Rahul Sharma",
+      ownerName: (base as any).cloudArchitectName ?? "",
       recordCode: (base as any).id ?? (base as any).cloudPlatformDevelopmentId ?? "",
     };
     const result = (withDefaults(DEFAULT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

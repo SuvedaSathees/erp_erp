@@ -85,7 +85,7 @@ export const PRIMARY_SOP_RECORD: SOPRecord = {
   effectiveDate: "",
   reviewDate: "",
   priority: "Medium",
-  status: "",
+  status: "Draft",
   version: "1.0",
   confidentiality: "",
   description: "",

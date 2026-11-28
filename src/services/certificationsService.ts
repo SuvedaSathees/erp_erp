@@ -125,12 +125,12 @@ export const PRIMARY_CERTIFICATION_RECORD: CertificationRecord = {
   department: "Quality Management",
   process: "All QMS Processes",
   certificationOwner: {
-    name: "Ramesh S",
+    name: "",
     initials: "RS",
     email: "ramesh.s@magnertia.com",
   },
   complianceCoordinator: {
-    name: "Priya Sharma",
+    name: "",
     initials: "PS",
     email: "priya.sharma@magnertia.com",
   },
@@ -321,29 +321,7 @@ export const AUDIT_HISTORY: AuditHistoryItem[] = [
 ];
 
 // Renewal Plan (Section 10)
-export const RENEWAL_PLAN: RenewalPlanItem[] = [
-  {
-    id: "REN-001",
-    planDate: "01-Jul-2026",
-    activity: "Gap Review",
-    owner: "Quality Team",
-    status: "Planned",
-  },
-  {
-    id: "REN-002",
-    planDate: "01-Aug-2026",
-    activity: "Documentation Update",
-    owner: "Priya Sharma",
-    status: "Planned",
-  },
-  {
-    id: "REN-003",
-    planDate: "30-Sep-2026",
-    activity: "Submit Renewal Application",
-    owner: "Ramesh S",
-    status: "Planned",
-  },
-];
+export const RENEWAL_PLAN: RenewalPlanItem[] = [];
 
 // Compliance & Risk (Section 8)
 export const CERTIFICATION_RISK: CertificationRiskInfo = {

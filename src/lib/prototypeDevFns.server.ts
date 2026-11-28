@@ -449,7 +449,7 @@ function initialReviewers(): PrototypeReviewer[] {
     { role: "Quality Manager", name: "", status: "pending", date: null },
     { role: "Manufacturing Manager", name: "", status: "pending", date: null },
     { role: "R&D Director", name: "", status: "pending", date: null },
-    { role: "CTO", name: "Sankaran R.", status: "pending", date: null },
+    { role: "CTO", name: "", status: "pending", date: null },
   ];
 }
 

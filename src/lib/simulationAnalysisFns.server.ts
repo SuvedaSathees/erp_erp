@@ -180,7 +180,7 @@ export const saveSimulationAnalysisDraftFn = createServerFn({ method: "POST" })
       input: updatedInput,
       ...scores,
       projectName: (base as any).simulationProjectName ?? "",
-      ownerName: (base as any).simulationEngineerName ?? "Rahul Sharma",
+      ownerName: (base as any).simulationEngineerName ?? "",
       recordCode: (base as any).id ?? (base as any).simulationId ?? "",
     };
     const result = (withDefaults(DEFAULT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

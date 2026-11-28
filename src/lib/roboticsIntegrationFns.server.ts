@@ -176,7 +176,7 @@ export const saveRoboticsIntegrationFn = createServerFn({ method: "POST" })
       ...base,
       ...data.record,
       projectName: (data.record as any).roboticsProjectTitle ?? (base as any).roboticsProjectTitle ?? "",
-      ownerName: (data.record as any).roboticsEngineer ?? (base as any).roboticsEngineer ?? "Vikram Singh",
+      ownerName: (data.record as any).roboticsEngineer ?? (base as any).roboticsEngineer ?? "",
       recordCode: (base as any).id ?? "",
     };
     const result = (withDefaults(MOCK_ROBOTICS_RECORD_35, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

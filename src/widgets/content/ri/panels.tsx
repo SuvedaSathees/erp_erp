@@ -345,11 +345,7 @@ const RI_LEDGER_TABS: { id: RiLedgerTab; label: string }[] = [
   { id: "cert", label: "Certification Gates" },
 ];
 
-const mockFlagships = [
-  { id: "PROD-EV-7KW", name: "Smart EV Charger AC 7kW (Dual Type-2)", stage: "Certification Gate", lead: "Rahul Sharma", submodules: "Certification, UI/UX, Testing", readiness: "94%", status: "On Track" },
-  { id: "PROD-EV-240KW", name: "Ultra-Fast DC 240kW Power Hub", stage: "HIL Integration", lead: "Dr. Aris Vance", submodules: "Simulation, Tooling, Inverter", readiness: "91%", status: "Active" },
-  { id: "GRID-GW-04", name: "Smart Grid Gateway Telemetry Node", stage: "Process Validation", lead: "Elena Rostova", submodules: "Cloud, Cyber, Embedded", readiness: "96%", status: "Approved" },
-];
+const mockFlagships: { id: string; name: string; stage: string; lead: string; submodules: string; readiness: string; status: string }[] = [];
 
 const mockCae = [
   { id: "SIM-2024-0027", title: "W-EVSE Thermal Liquid Cold Plate CFD", solver: "OpenFOAM Multi-Region", elements: "4.8M Cells", deltaT: "4.2°C Max", convergence: "1e-6", status: "Converged" },
@@ -357,11 +353,7 @@ const mockCae = [
   { id: "SIM-2024-0035", title: "EMC High-Frequency Radiation Simulation", solver: "HFSS Electromagnetic", elements: "1.4M Mesh", deltaT: "-18dB Margin", convergence: "Passed", status: "Passed" },
 ];
 
-const mockCyber = [
-  { id: "CSE-2024-0018", title: "OCPP 2.0.1 Mutual TLS STRIDE Threat Model", tier: "Cloud & Telemetry", tester: "Rahul Sharma", findings: "0 Critical / 1 Low", mitigation: "Key Rotation Enforced", status: "Hardened" },
-  { id: "CSE-2024-0022", title: "Embedded MCU CAN-FD Bus Injection Pentest", tier: "Firmware", tester: "Security Audit Team", findings: "0 Critical / 0 High", mitigation: "Hardware Secure Boot", status: "Verified" },
-  { id: "CSE-2024-0026", title: "Mobile App Companion API Rate Limiting", tier: "API & Mobile", tester: "DevSecOps Rig", findings: "0 Critical", mitigation: "Token Bucket Enforced", status: "Hardened" },
-];
+const mockCyber: { id: string; title: string; tier: string; tester: string; findings: string; mitigation: string; status: string }[] = [];
 
 const mockUiUx = [
   { id: "UIUX-2024-0017", title: "Smart EV Charger 7-Inch Touch Handoff v3.2", screen: "Charging Status Screen", tokens: "420 Tokens", compliance: "WCAG 2.1 AA", status: "Approved" },

@@ -73,7 +73,7 @@ export const DEFAULT_FACTORY_LAYOUT_RECORD: FactoryLayoutRecord = {
   recommendation: "",
   attachments: [],
   reviewers: [{ role: "Factory Layout Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Manufacturing Engineer", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Facility Manager", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }, { role: "Plant Head", person: "", decision: "Pending", date: "", comments: "", status: "Pending" }],
-  approvalDecision: "",
+  approvalDecision: "Pending",
   reviewComments: "",
   approvalDate: "",
   createdBy: "",

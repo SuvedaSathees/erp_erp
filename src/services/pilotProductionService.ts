@@ -43,7 +43,7 @@ export async function applyWorkflowDecision(
   record: PilotProductionRecord,
   decision: ApprovalDecision,
   comments: string,
-  actor = "Rahul Sharma"
+  actor = ""
 ): Promise<{ record: PilotProductionRecord; newChildRecord?: PilotProductionRecord; message: string }> {
   const result = handleWorkflowTransition(record, decision, comments, actor);
   await savePilotProductionRecord(result.record);

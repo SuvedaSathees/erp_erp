@@ -119,7 +119,7 @@ export const saveProcessValidationDraftFn = createServerFn({ method: "POST" })
       ...base,
       ...data.record,
       projectName: (data.record as any).validationTitle ?? (base as any).validationTitle ?? "",
-      ownerName: (data.record as any).processOwnerName ?? (base as any).processOwnerName ?? "Vikram Singh",
+      ownerName: (data.record as any).processOwnerName ?? (base as any).processOwnerName ?? "",
       recordCode: (base as any).id ?? (base as any).validationId ?? "",
     };
     const result = (withDefaults(INITIAL_PROCESS_VALIDATION_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);
@@ -144,7 +144,7 @@ export const updateTrialRunSummaryFn = createServerFn({ method: "POST" })
       ...base,
       trialRunSummary: data.trialRuns,
       projectName: base.validationTitle ?? "",
-      ownerName: base.processOwnerName ?? "Vikram Singh",
+      ownerName: base.processOwnerName ?? "",
       recordCode: base.id ?? base.validationId ?? "",
     };
     const result = (withDefaults(INITIAL_PROCESS_VALIDATION_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

@@ -183,7 +183,7 @@ export const saveCybersecurityEngineeringDraftFn = createServerFn({ method: "POS
       input: updatedInput,
       ...scores,
       projectName: (base as any).securityProjectName ?? "",
-      ownerName: (base as any).securityArchitectName ?? "Rahul Sharma",
+      ownerName: (base as any).securityArchitectName ?? "",
       recordCode: (base as any).id ?? (base as any).cybersecurityEngineeringId ?? "",
     };
     const result = (withDefaults(DEFAULT_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

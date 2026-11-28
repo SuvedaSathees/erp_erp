@@ -64,8 +64,8 @@ export const PRIMARY_WIKI_ARTICLE: WikiArticleRecord = {
   module: "Product Development",
   department: "R&D",
   process: "Technology Development",
-  articleOwner: "Ramesh S",
-  subjectMatterExpert: "Priya Sharma",
+  articleOwner: "",
+  subjectMatterExpert: "",
   organization: "Magnertia Private Limited",
   branchSite: "Coimbatore - Dev Centre",
   version: "v1.0",
@@ -126,11 +126,7 @@ export const WIKI_MEDIA_FILES: WikiMediaItem[] = [
   { fileName: "Demo_Video.mp4", type: "MP4", size: "12.4 MB", uploadedOn: "13-Sep-2026" },
 ];
 
-export const WIKI_VERSION_HISTORY: WikiVersionHistoryItem[] = [
-  { version: "v1.0", date: "15-Sep-2026", changedBy: "Ramesh S", changeDescription: "Initial version" },
-  { version: "v0.9", date: "12-Sep-2026", changedBy: "Priya Sharma", changeDescription: "Added diagrams" },
-  { version: "v0.8", date: "01-Sep-2026", changedBy: "Arun Kumar", changeDescription: "Updated content" },
-];
+export const WIKI_VERSION_HISTORY: WikiVersionHistoryItem[] = [];
 
 export const WIKI_RELATED_KNOWLEDGE = [
   { title: "WPT Coil Design Guidelines", type: "Tech Note", category: "article" },

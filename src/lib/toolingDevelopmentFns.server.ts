@@ -159,7 +159,7 @@ export const saveToolingDraftFn = createServerFn({ method: "POST" })
       ...data.input,
       ...scores,
       projectName: (base as any).projectName ?? "",
-      ownerName: (base as any).toolingEngineerName ?? "Vikram Singh",
+      ownerName: (base as any).toolingEngineerName ?? "",
       recordCode: (base as any).id ?? (base as any).toolingId ?? "",
     };
     const result = (withDefaults(DEFAULT_TOOLING_RECORD, await saveDevelopmentDraftFn({ data: { moduleType: MODULE_TYPE, record } })) as any);

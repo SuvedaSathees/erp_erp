@@ -1047,7 +1047,7 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
                   <Target className="h-4 w-4 text-primary" /> API Readiness Recommendation
                 </CardTitle>
                 <Badge variant="outline" className="text-[10px] font-bold bg-primary/5 text-primary border-primary/20">
-                  Readiness 89%
+                  Readiness {current.overallApiScore ?? 0}%
                 </Badge>
               </div>
             </CardHeader>

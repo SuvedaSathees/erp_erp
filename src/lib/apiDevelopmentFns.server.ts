@@ -13,31 +13,36 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "api-development";
 
+/** Scores are form completion per section (share of fields filled in). */
 export function calculateApiDevelopmentScores(input: Partial<ApiDevelopmentFormInput>) {
-  const designReadiness = 92;
-  const securityReadiness = 90;
-  const testingReadiness = 88;
-  const deploymentReadiness = 89;
-  const operationalScore = 89;
-
-  const overallApiScore = Math.round(
-    designReadiness * 0.25 +
-      securityReadiness * 0.25 +
-      testingReadiness * 0.2 +
-      deploymentReadiness * 0.15 +
-      operationalScore * 0.15
-  );
-
+  const { pct, overallPct } = scoreSections(input, {
+    design: {
+      label: "Design",
+      fields: [
+        "apiName", "businessObjective", "functionalDescription", "apiCategory", "apiStyle", "protocol",
+        "endpointStructure", "uriNamingConvention", "versionStrategy", "deprecationPolicy",
+        "integrationConfig", "documentationInfo",
+      ],
+    },
+    security: { label: "Security", fields: ["authMethod", "authorizationModel", "tokenExpiryMinutes", "rateLimit", "securityPolicy"] },
+    validation: { label: "Testing", fields: ["testSummary"] },
+    deployment: {
+      label: "Deployment",
+      fields: ["deploymentEnvironment", "primaryDataSource", "databaseConnection", "cicdPipeline", "apiGateway", "deploymentConfig"],
+    },
+    operations: { label: "Operations", fields: ["monitoringSummary"] },
+  });
   return {
-    designReadinessScore: designReadiness,
-    securityScore: securityReadiness,
-    validationScore: testingReadiness,
-    deploymentReadinessScore: deploymentReadiness,
-    operationalScore,
-    overallApiScore,
+    designReadinessScore: pct.design,
+    securityScore: pct.security,
+    validationScore: pct.validation,
+    deploymentReadinessScore: pct.deployment,
+    operationalScore: pct.operations,
+    overallApiScore: overallPct,
   };
 }
 

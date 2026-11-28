@@ -13,31 +13,29 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "cybersecurity-engineering";
 
+/** Scores are form completion per section (share of fields filled in). */
 export function calculateCybersecurityScores(input: Partial<CybersecurityFormInput>) {
-  const threatReadiness = 90;
-  const architectureSecurity = 92;
-  const secureDevelopment = 89;
-  const compliance = 93;
-  const monitoring = 91;
-
-  const overallScore = Math.round(
-    threatReadiness * 0.2 +
-      architectureSecurity * 0.25 +
-      secureDevelopment * 0.2 +
-      compliance * 0.2 +
-      monitoring * 0.15
-  );
-
+  const { pct, overallPct } = scoreSections(input, {
+    threat: {
+      label: "Threat model",
+      fields: ["securityProjectName", "businessObjective", "securityScope", "productCategory", "criticalityLevel", "targetDeployment", "threatModelConfig"],
+    },
+    architecture: { label: "Security architecture", fields: ["architectureConfig", "iamConfig"] },
+    secureDev: { label: "Secure development", fields: ["secureDevConfig", "testingConfig"] },
+    compliance: { label: "Compliance", fields: ["complianceConfig"] },
+    monitoring: { label: "Monitoring", fields: ["monitoringConfig"] },
+  });
   return {
-    threatReadinessScore: threatReadiness,
-    architectureSecurityScore: architectureSecurity,
-    secureDevelopmentScore: secureDevelopment,
-    governanceScore: compliance,
-    monitoringScore: monitoring,
-    overallCybersecurityScore: overallScore,
+    threatReadinessScore: pct.threat,
+    architectureSecurityScore: pct.architecture,
+    secureDevelopmentScore: pct.secureDev,
+    governanceScore: pct.compliance,
+    monitoringScore: pct.monitoring,
+    overallCybersecurityScore: overallPct,
   };
 }
 

@@ -14,50 +14,51 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "embedded-development";
 
+/** Scores are form completion per section (share of fields filled in); there is no AI review behind them yet. */
 export function calculateEmbeddedDevelopmentScores(input: Partial<EmbeddedDevelopmentFormInput>) {
-  const firmwareReadiness = 88;
-  const hardwareCompatibility = 90;
-  const performanceScore = 87;
-  const securityScore = input.securityReadinessScore ?? 90;
-
-  const overallEmbeddedScore = Math.round(
-    firmwareReadiness * 0.25 +
-      hardwareCompatibility * 0.25 +
-      performanceScore * 0.25 +
-      securityScore * 0.25
-  );
-
-  const aiFirmwareQualityScore = Math.min(99, Math.max(75, Math.round(overallEmbeddedScore * 1.02)));
-  const aiCodeOptimization = 88;
-  const aiMemoryOptimization = 89;
-  const aiTimingAnalysis = 87;
-  const aiOverallEmbeddedScore = overallEmbeddedScore;
-
-  const highlights: string[] = [];
-  highlights.push("Optimized task scheduling improves CPU utilization by 12%");
-  highlights.push("Memory usage optimized, 18% more free SRAM");
-  highlights.push("MISRA-C compliance score: 96%");
-  highlights.push("Security enhanced with Secure Boot and Encryption");
-  highlights.push("All critical modules passed HIL testing");
+  const { pct, overall, overallPct, highlights } = scoreSections(input, {
+    general: {
+      label: "Project overview",
+      fields: ["productName", "embeddedSystemName", "developmentObjective", "firmwareScope", "applicableStandards", "developmentMethodology", "developmentStatus"],
+    },
+    hardware: {
+      label: "Hardware platform",
+      fields: ["microcontrollerSoc", "cpuArchitecture", "clockFrequency", "flashMemory", "sram", "externalMemory", "hardwareStatus", "interfacesList", "wirelessInterfaces"],
+    },
+    firmware: {
+      label: "Firmware architecture",
+      fields: ["firmwareArchitecture", "bootloader", "bsp", "deviceDrivers", "middlewareComponents", "applicationModules", "firmwareStatus", "functionalModulesList"],
+    },
+    rtos: {
+      label: "RTOS and scheduling",
+      fields: ["rtosPlatform", "numberOfTasks", "schedulingMethod", "taskPriorities", "interruptManagement", "memoryManagement", "rtosStatus", "taskDistribution", "high", "medium", "low"],
+    },
+    security: {
+      label: "Security and safety",
+      fields: ["secureBoot", "firmwareEncryption", "secureKeyStorage", "watchdogConfiguration", "functionalSafetyStandards", "cybersecurityStandards"],
+    },
+    testing: { label: "Testing", fields: ["testItems", "codeCoverage", "testReportSummary"] },
+  });
 
   return {
     summary: {
-      overallEmbeddedScore,
-      firmwareReadiness,
-      hardwareCompatibility,
-      performanceScore,
-      securityScore,
-      recommendation: "Proceed to Firmware Development",
+      overallEmbeddedScore: overallPct,
+      firmwareReadiness: pct.firmware,
+      hardwareCompatibility: pct.hardware,
+      performanceScore: pct.rtos,
+      securityScore: pct.security,
+      recommendation: completionRecommendation(overall, "Proceed to Firmware Development"),
     },
     aiAssessment: {
-      aiOverallEmbeddedScore,
-      aiFirmwareQualityScore,
-      aiCodeOptimization,
-      aiMemoryOptimization,
-      aiTimingAnalysis,
+      aiOverallEmbeddedScore: overallPct,
+      aiFirmwareQualityScore: pct.firmware,
+      aiCodeOptimization: pct.testing,
+      aiMemoryOptimization: pct.rtos,
+      aiTimingAnalysis: pct.rtos,
     },
     keyHighlights: highlights,
   };

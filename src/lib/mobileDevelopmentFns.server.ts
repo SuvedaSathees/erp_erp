@@ -14,55 +14,56 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "mobile-development";
 
+/** Scores are form completion per section (share of fields filled in); there is no AI review behind them yet. */
 export function calculateMobileDevelopmentScores(input: Partial<MobileDevelopmentFormInput>) {
-  const developmentProgress = 88;
-  const uiReadiness = input.uiReadinessScore ?? 92;
-  const performanceReadiness = 87;
-  const storeReadiness = input.deviceIntegrationScore ?? 85;
-
-  const overallMobileScore = Math.round(
-    developmentProgress * 0.25 +
-      uiReadiness * 0.25 +
-      performanceReadiness * 0.25 +
-      storeReadiness * 0.25
-  );
-
-  const aiCodeQualityScore = 89;
-  const aiUiReview = uiReadiness;
-  const aiPerformanceAnalysis = performanceReadiness;
-  const aiSecurityReview = input.securityScore ?? 88;
-  const aiCrashPrediction = 85;
-  const aiUxSuggestions = 90;
-  const aiOverallMobileScore = overallMobileScore;
-
-  const highlights: string[] = [];
-  highlights.push("Cross platform support (Android & iOS)");
-  highlights.push("Offline mode with auto sync");
-  highlights.push("Secure authentication implemented");
-  highlights.push("Push notifications enabled");
-  highlights.push("API integration completed");
-  highlights.push("All critical and major tests passed");
+  const { pct, overall, overallPct, highlights } = scoreSections(input, {
+    development: {
+      label: "App and architecture",
+      fields: [
+        "productName", "mobileApplicationName", "projectObjective", "targetUsersTags", "developmentStatus",
+        "architecturePattern", "mobileFramework", "platform", "stateManagement", "navigationArchitecture", "offlineStrategy", "architectureStatus",
+      ],
+    },
+    ui: {
+      label: "UI and design",
+      fields: ["uiFramework", "designSystem", "responsiveDesign", "accessibilityCompliance", "themeSupport", "localizationSupport"],
+    },
+    integration: {
+      label: "APIs and device",
+      fields: ["apiIntegrationList", "integrationStatus", "totalApisIntegrated", "successfulCallsPct", "lastSync", "deviceCapabilitiesList"],
+    },
+    performance: {
+      label: "Security and performance",
+      fields: ["authenticationMethod", "dataEncryption", "offlineStorage", "apiSecurity", "performanceOptimization", "batteryOptimization"],
+    },
+    testing: { label: "Testing", fields: ["testItems", "codeCoverage"] },
+    store: {
+      label: "Store release",
+      fields: ["androidPackageName", "androidPackageSize", "iosPackageName", "iosPackageSize", "googlePlayStatus", "appleAppStoreStatus", "versionCode", "releaseStatus"],
+    },
+  });
 
   return {
     summary: {
-      overallMobileScore,
-      developmentProgress,
-      uiReadiness,
-      performanceReadiness,
-      storeReadiness,
-      recommendation: "Proceed to App Store Release",
+      overallMobileScore: overallPct,
+      developmentProgress: pct.development,
+      uiReadiness: pct.ui,
+      performanceReadiness: pct.performance,
+      storeReadiness: pct.store,
+      recommendation: completionRecommendation(overall, "Proceed to App Store Release"),
     },
     aiAssessment: {
-      aiOverallMobileScore,
-      aiCodeQualityScore,
-      aiUiReview,
-      aiPerformanceAnalysis,
-      aiSecurityReview,
-      aiCrashPrediction,
-      aiUxSuggestions,
+      aiOverallMobileScore: overallPct,
+      aiCodeQualityScore: pct.testing,
+      aiUiReview: pct.ui,
+      aiPerformanceAnalysis: pct.performance,
+      aiSecurityReview: pct.performance,
+      aiCrashPrediction: pct.testing,
+      aiUxSuggestions: pct.ui,
     },
     keyHighlights: highlights,
   };

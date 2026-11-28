@@ -14,41 +14,59 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "electrical-design";
 
+/** Scores are form completion per section (share of fields filled in); there is no AI review behind them yet. */
 export function calculateElectricalDesignScores(input: Partial<ElectricalDesignFormInput>) {
-  const powerSystemReadiness = 88;
-  const circuitReadiness = input.pcbLayerCount && input.pcbLayerCount >= 6 ? 85 : 80;
-  const electricalSafetyScore = input.electricalSafetyScore ?? 88;
-  const complianceScore = input.complianceScore ?? 85;
-
-  const overallElectricalDesignScore = Math.round(
-    powerSystemReadiness * 0.25 + circuitReadiness * 0.25 + electricalSafetyScore * 0.25 + complianceScore * 0.25
-  );
-
-  const aiDesignQualityScore = Math.min(99, Math.max(75, Math.round(overallElectricalDesignScore * 1.02)));
-  const aiPowerOptimization = 85;
-  const aiCircuitReview = 87;
-  const aiThermalAssessment = 84;
-  const aiEmcRecommendations = 86;
-  const aiReliabilityPrediction = 85;
-  const aiOverallElectricalScore = overallElectricalDesignScore;
-
-  const highlights: string[] = [];
-  highlights.push("High efficiency power architecture designed");
-  highlights.push("EMC design complies with IEC 61000 series");
-  highlights.push(`Electrical safety design meets target score (${electricalSafetyScore}/100)`);
-  highlights.push("AI optimization reduced power loss by 8.7%");
+  const { pct, overall, overallPct, highlights } = scoreSections(input, {
+    general: {
+      label: "Design overview",
+      fields: ["productName", "electricalDesignObjective", "designScope", "applicableStandards", "designMethodology", "productCategory", "designStatus"],
+    },
+    power: {
+      label: "Power system",
+      fields: [
+        "electricalArchitectureName", "systemVoltage", "powerRating", "acDcConfiguration", "powerDistributionTopology",
+        "electricalInterfaces", "architectureStatus", "powerSource", "powerSupplyDesign", "converterType",
+        "inverterSpecification", "transformerCoilSpecification", "powerEfficiencyTarget", "thermalLoad",
+      ],
+    },
+    circuit: {
+      label: "PCB and harness",
+      fields: [
+        "pcbName", "pcbRevision", "pcbLayerCount", "circuitCategory", "majorComponents", "connectorTypes", "pcbStatus",
+        "harnessName", "cableType", "wireGauge", "connectorStandard", "routingDescription", "harnessLength", "harnessStatus",
+      ],
+    },
+    safety: {
+      label: "Electrical safety",
+      fields: ["fuseSpecification", "circuitBreaker", "isolationMethod", "earthingMethod", "surgeProtection", "functionalSafetyStandard"],
+    },
+    compliance: {
+      label: "EMC and compliance",
+      fields: ["emcStandard", "emiMitigationStrategy", "shieldingMethod", "groundingStrategy", "complianceStatus", "testPlan", "simulations", "validationMethod", "validationStatus"],
+    },
+  });
 
   return {
     summary: {
-      overallElectricalDesignScore, powerSystemReadiness, circuitReadiness,
-      electricalSafetyScore, complianceScore, recommendation: "Proceed to PCB Layout Design",
+      overallElectricalDesignScore: overallPct,
+      powerSystemReadiness: pct.power,
+      circuitReadiness: pct.circuit,
+      electricalSafetyScore: pct.safety,
+      complianceScore: pct.compliance,
+      recommendation: completionRecommendation(overall, "Proceed to PCB Layout Design"),
     },
     aiAssessment: {
-      aiOverallElectricalScore, aiDesignQualityScore, aiPowerOptimization,
-      aiCircuitReview, aiThermalAssessment, aiEmcRecommendations, aiReliabilityPrediction,
+      aiOverallElectricalScore: overallPct,
+      aiDesignQualityScore: pct.general,
+      aiPowerOptimization: pct.power,
+      aiCircuitReview: pct.circuit,
+      aiThermalAssessment: pct.power,
+      aiEmcRecommendations: pct.compliance,
+      aiReliabilityPrediction: pct.safety,
     },
     keyHighlights: highlights,
   };

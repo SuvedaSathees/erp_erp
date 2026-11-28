@@ -14,42 +14,56 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "firmware-development";
 
+/** Scores are form completion per section (share of fields filled in); there is no AI review behind them yet. */
 export function calculateFirmwareDevelopmentScores(input: Partial<FirmwareDevelopmentFormInput>) {
-  const firmwareReadiness = 90;
-  const codeQuality = input.codeCoverage && input.codeCoverage >= 90 ? 92 : 86;
-  const securityReadiness = input.securityScore ?? 92;
-  const testCoverage = Math.round(input.codeCoverage ?? 94.6);
-
-  const overallFirmwareScore = Math.round(
-    firmwareReadiness * 0.25 + codeQuality * 0.25 + securityReadiness * 0.25 + testCoverage * 0.25
-  );
-
-  const aiCodeQualityScore = codeQuality;
-  const aiPerformanceOptimization = 90;
-  const aiMemoryOptimization = 89;
-  const aiSecurityAnalysis = securityReadiness;
-  const aiBugPrediction = 88;
-  const aiMaintainabilityScore = 91;
-  const aiOverallFirmwareScore = overallFirmwareScore;
-
-  const highlights: string[] = [];
-  highlights.push("All critical modules implemented");
-  highlights.push(`Code coverage achieved ${testCoverage}%`);
-  highlights.push("Secure boot and OTA enabled");
-  highlights.push("MISRA-C compliance 98%");
-  highlights.push("No high severity vulnerabilities");
+  const { pct, overall, overallPct, highlights } = scoreSections(input, {
+    general: {
+      label: "Project overview",
+      fields: ["productName", "firmwareName", "firmwareObjective", "developmentScope", "supportedHardware", "programmingLanguage", "developmentStatus"],
+    },
+    architecture: {
+      label: "Architecture and protocols",
+      fields: [
+        "firmwareArchitecture", "bootloaderVersion", "halVersion", "bspVersion", "middlewareStack", "applicationFramework",
+        "architectureStatus", "modules", "communicationInterfacesList", "wirelessTags", "protocolStackStatus",
+      ],
+    },
+    diagnostics: {
+      label: "Diagnostics and safety",
+      fields: ["selfTestFunctions", "dtcSupportCount", "faultHandling", "watchdogStrategy", "errorRecovery", "functionalSafetyText"],
+    },
+    security: {
+      label: "Security",
+      fields: ["secureBoot", "firmwareSigning", "secureOtaUpdate", "encryptionMethod", "authenticationMethod", "vulnerabilityAssessment"],
+    },
+    testing: { label: "Testing", fields: ["testItems", "codeCoverage", "memoryLeakAnalysis", "testStatus"] },
+    release: {
+      label: "Release",
+      fields: ["releaseType", "buildNumber", "gitCommitReference", "otaPackageName", "otaPackageSize", "releaseDate", "releaseStatus"],
+    },
+  });
 
   return {
     summary: {
-      overallFirmwareScore, firmwareReadiness, codeQuality, securityReadiness, testCoverage,
-      recommendation: "Proceed to Hardware Bring-up",
+      overallFirmwareScore: overallPct,
+      firmwareReadiness: pct.architecture,
+      codeQuality: pct.diagnostics,
+      securityReadiness: pct.security,
+      testCoverage: pct.testing,
+      recommendation: completionRecommendation(overall, "Proceed to Hardware Bring-up"),
     },
     aiAssessment: {
-      aiOverallFirmwareScore, aiCodeQualityScore, aiPerformanceOptimization,
-      aiMemoryOptimization, aiSecurityAnalysis, aiBugPrediction, aiMaintainabilityScore,
+      aiOverallFirmwareScore: overallPct,
+      aiCodeQualityScore: pct.diagnostics,
+      aiPerformanceOptimization: pct.architecture,
+      aiMemoryOptimization: pct.testing,
+      aiSecurityAnalysis: pct.security,
+      aiBugPrediction: pct.testing,
+      aiMaintainabilityScore: pct.release,
     },
     keyHighlights: highlights,
   };

@@ -13,34 +13,31 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "ai-model-development";
 
+/** Scores are form completion per section (share of fields filled in); there is no AI review behind them yet. */
 export function calculateAiModelDevelopmentScores(input: Partial<AiModelFormInput>) {
-  const datasetReadiness = 87;
-  const modelReadiness = 90;
-  const deploymentReadiness = 89;
-  const governanceReadiness = 91;
-  const performanceScore = 93;
-
-  const overallAiModelScore = Math.round(
-    datasetReadiness * 0.2 +
-      modelReadiness * 0.25 +
-      deploymentReadiness * 0.2 +
-      governanceReadiness * 0.15 +
-      performanceScore * 0.2
-  );
-
+  const { pct, overallPct } = scoreSections(input, {
+    dataset: { label: "Dataset", fields: ["datasetName", "datasetConfig"] },
+    features: { label: "Features", fields: ["featureConfig"] },
+    design: { label: "Model design", fields: ["modelType", "framework", "architectureConfig"] },
+    training: { label: "Training", fields: ["hyperparameters", "trainingMetrics"] },
+    evaluation: { label: "Evaluation", fields: ["evaluationMetrics"] },
+    governance: { label: "Governance", fields: ["governancePolicy"] },
+    deployment: { label: "Deployment", fields: ["deploymentPlatform", "inferenceEndpoint", "mlopsDeployment"] },
+  });
   return {
-    datasetReadinessScore: datasetReadiness,
-    featureReadinessScore: 88,
-    modelDesignScore: modelReadiness,
-    trainingScore: 91,
-    evaluationScore: 91,
-    governanceScore: governanceReadiness,
-    deploymentReadinessScore: deploymentReadiness,
-    aiOverallScore: 92,
-    overallAiModelScore: overallAiModelScore,
+    datasetReadinessScore: pct.dataset,
+    featureReadinessScore: pct.features,
+    modelDesignScore: pct.design,
+    trainingScore: pct.training,
+    evaluationScore: pct.evaluation,
+    governanceScore: pct.governance,
+    deploymentReadinessScore: pct.deployment,
+    aiOverallScore: overallPct,
+    overallAiModelScore: overallPct,
   };
 }
 

@@ -13,35 +13,32 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "simulation-analysis";
 
+/** Scores are form completion per section (share of fields filled in). */
 export function calculateSimulationScores(input: Partial<SimulationFormInput>) {
-  const modelReadiness = 90;
-  const configuration = 93;
-  const analysisCompletion = 95;
-  const validation = 93;
-  const optimization = 89;
-  const aiEngineering = 92;
-
-  const overallScore = Math.round(
-    modelReadiness * 0.2 +
-      configuration * 0.15 +
-      analysisCompletion * 0.2 +
-      validation * 0.2 +
-      optimization * 0.15 +
-      aiEngineering * 0.1
-  );
-
+  const { pct, overallPct } = scoreSections(input, {
+    model: {
+      label: "Model preparation",
+      fields: ["simulationProjectName", "simulationType", "engineeringDomain", "simulationPurpose", "operatingScenario", "targetProduct", "modelPrepConfig"],
+    },
+    configuration: { label: "Configuration", fields: ["configurationConfig"] },
+    boundary: { label: "Boundary conditions", fields: ["boundaryConditionsConfig"] },
+    analysis: { label: "Analysis", fields: ["analysisCategoriesConfig"] },
+    validation: { label: "Results", fields: ["resultsConfig"] },
+    optimization: { label: "Optimization", fields: ["optimizationConfig"] },
+  });
   return {
-    modelReadinessScore: modelReadiness,
-    configurationScore: configuration,
-    boundaryConditionScore: 92,
-    analysisCompletionScore: analysisCompletion,
-    validationScore: validation,
-    optimizationScore: optimization,
-    aiEngineeringScore: aiEngineering,
-    overallSimulationScore: overallScore,
+    modelReadinessScore: pct.model,
+    configurationScore: pct.configuration,
+    boundaryConditionScore: pct.boundary,
+    analysisCompletionScore: pct.analysis,
+    validationScore: pct.validation,
+    optimizationScore: pct.optimization,
+    aiEngineeringScore: overallPct,
+    overallSimulationScore: overallPct,
   };
 }
 

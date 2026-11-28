@@ -14,54 +14,59 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "software-development";
 
+/** Scores are form completion per section (share of fields filled in); there is no AI review behind them yet. */
 export function calculateSoftwareDevelopmentScores(input: Partial<SoftwareDevelopmentFormInput>) {
-  const developmentProgress = 88;
-  const architectureReadiness = input.technologyReadinessScore ?? 87;
-  const testingReadiness = Math.round(input.codeCoverage ?? 87.5);
-  const deploymentReadiness = input.securityScore ?? 90;
-
-  const overallSoftwareScore = Math.round(
-    developmentProgress * 0.25 +
-      architectureReadiness * 0.25 +
-      testingReadiness * 0.25 +
-      deploymentReadiness * 0.25
-  );
-
-  const aiCodeQualityScore = 88;
-  const aiArchitectureAssessment = architectureReadiness;
-  const aiPerformanceOptimization = 86;
-  const aiSecurityAssessment = deploymentReadiness;
-  const aiMaintainabilityAnalysis = 88;
-  const aiTechnicalDebtAnalysis = 85;
-  const aiOverallSoftwareScore = overallSoftwareScore;
-
-  const highlights: string[] = [];
-  highlights.push("Microservices architecture implemented");
-  highlights.push("CI/CD pipeline with 95% automation");
-  highlights.push(`Code coverage achieved ${testingReadiness}%`);
-  highlights.push("Security score improved by 12%");
-  highlights.push("All critical and major tests passed");
+  const { pct, overall, overallPct, highlights } = scoreSections(input, {
+    requirements: {
+      label: "Requirements",
+      fields: ["productName", "softwareName", "developmentObjective", "businessRequirements", "functionalRequirements", "nonFunctionalRequirements", "developmentStatus"],
+    },
+    architecture: {
+      label: "Architecture and stack",
+      fields: [
+        "architectureStyle", "applicationArchitecture", "backendArchitecture", "frontendArchitecture", "microservicesCount", "middleware",
+        "architectureStatus", "frontendFramework", "backendFramework", "programmingLanguages", "database", "cloudPlatform", "containerPlatform",
+      ],
+    },
+    data: {
+      label: "APIs and data",
+      fields: [
+        "apiTypesList", "apiGateway", "thirdPartyApis", "erpIntegration", "apiStatus", "databaseType", "databaseSchemaLink",
+        "masterTablesCount", "transactionTablesCount", "dataRetentionPolicy", "backupStrategy",
+      ],
+    },
+    devops: {
+      label: "DevOps",
+      fields: ["sourceCodeRepository", "branchStrategy", "cicdPlatform", "buildPipeline", "deploymentStrategy", "monitoringPlatform", "devOpsStatus", "pipelineStages", "environments"],
+    },
+    security: {
+      label: "Security",
+      fields: ["authenticationMethod", "authorizationModel", "encryptionStandard", "apiSecurity", "secureCodingStandard", "regulatoryComplianceTags"],
+    },
+    testing: { label: "Testing", fields: ["testItems", "codeCoverage"] },
+  });
 
   return {
     summary: {
-      overallSoftwareScore,
-      developmentProgress,
-      architectureReadiness,
-      testingReadiness,
-      deploymentReadiness,
-      recommendation: "Proceed to System Integration",
+      overallSoftwareScore: overallPct,
+      developmentProgress: pct.requirements,
+      architectureReadiness: pct.architecture,
+      testingReadiness: pct.testing,
+      deploymentReadiness: pct.devops,
+      recommendation: completionRecommendation(overall, "Proceed to System Integration"),
     },
     aiAssessment: {
-      aiOverallSoftwareScore,
-      aiCodeQualityScore,
-      aiArchitectureAssessment,
-      aiPerformanceOptimization,
-      aiSecurityAssessment,
-      aiMaintainabilityAnalysis,
-      aiTechnicalDebtAnalysis,
+      aiOverallSoftwareScore: overallPct,
+      aiCodeQualityScore: pct.testing,
+      aiArchitectureAssessment: pct.architecture,
+      aiPerformanceOptimization: pct.devops,
+      aiSecurityAssessment: pct.security,
+      aiMaintainabilityAnalysis: pct.data,
+      aiTechnicalDebtAnalysis: pct.testing,
     },
     keyHighlights: highlights,
   };

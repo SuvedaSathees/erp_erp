@@ -295,7 +295,7 @@ export function AiModelDevelopmentNewPage({
 
   // Drift Scan State
   const [isDriftScanning, setIsDriftScanning] = useState(false);
-  const [driftStatusText, setDriftStatusText] = useState("Low drift expected for next 30 days (KS p-val: 0.42).");
+  const [driftStatusText, setDriftStatusText] = useState("");
 
   // Fetch initial record
   const { data: recordData, isLoading } = useQuery<AiModelRecord>({
@@ -317,68 +317,48 @@ export function AiModelDevelopmentNewPage({
         problemStatement: recordData.problemStatement,
         expectedBusinessOutcome: recordData.expectedBusinessOutcome,
         aiUseCase: recordData.aiUseCase,
-        approvalDecision: recordData.approvalDecision || "Approved with Conditions",
-        reviewComments:
-          recordData.reviewComments ||
-          "Overall model is good. Please improve explainability and add more test cases.",
+        approvalDecision: recordData.approvalDecision || "",
+        reviewComments: recordData.reviewComments || "",
       });
-      if (recordData.featureConfig?.featureReadinessScore) {
-        setFeatureList([
-          { name: "historical_kwh_usage", score: 0.38, type: "Numeric" },
-          { name: "hour_of_day", score: 0.24, type: "Categorical" },
-          { name: "temperature_celsius", score: 0.16, type: "Numeric" },
-          { name: "is_holiday", score: 0.12, type: "Binary" },
-          { name: "charger_type_kw", score: 0.10, type: "Categorical" },
-        ]);
-      }
-      if (recordData.datasetConfig) {
-        setPartitions([
-          { type: "Training Dataset", file: recordData.datasetConfig.trainDataset || "ev_train.parquet", size: "1.68 TB", records: "48,500,000 rows", status: "Verified" },
-          { type: "Validation Dataset", file: recordData.datasetConfig.valDataset || "ev_val.parquet", size: "360 GB", records: "10,200,000 rows", status: "Verified" },
-          { type: "Test Dataset", file: recordData.datasetConfig.testDataset || "ev_test.parquet", size: "360 GB", records: "10,200,000 rows", status: "Holdout Protected" },
-        ]);
+      const ds = recordData.datasetConfig;
+      if (ds) {
+        // Only the dataset files someone has named; size and row counts are not tracked yet.
+        setPartitions(
+          [
+            { type: "Training Dataset", file: ds.trainDataset },
+            { type: "Validation Dataset", file: ds.valDataset },
+            { type: "Test Dataset", file: ds.testDataset },
+          ]
+            .filter((p) => p.file)
+            .map((p) => ({ ...p, file: p.file as string, size: "—", records: "—", status: "Not verified" })),
+        );
       }
     }
   }, [recordData, record]);
 
   // Form State
   const [formData, setFormData] = useState<Partial<AiModelFormInput & { modelVersion?: string }>>({
-    aiProjectName: "EV Demand Forecasting Model",
-    modelVersion: "v1.2.0",
-    businessObjective:
-      "Predict short-term demand for EV charging stations using historical usage, weather, and calendar data.",
-    problemStatement:
-      "Accurate demand prediction is needed to optimize station availability and reduce operational costs.",
-    expectedBusinessOutcome:
-      "15% reduction in idle stations and improved customer satisfaction.",
-    aiUseCase: "Forecasting",
-    approvalDecision: "Approved with Conditions",
-    reviewComments:
-      "Overall model is good. Please improve explainability and add more test cases.",
+    aiProjectName: "",
+    modelVersion: "",
+    businessObjective: "",
+    problemStatement: "",
+    expectedBusinessOutcome: "",
+    aiUseCase: "",
+    approvalDecision: "",
+    reviewComments: "",
   });
 
   // Stakeholders tags
-  const [stakeholders, setStakeholders] = useState<string[]>([
-    "Operations Team",
-    "Data Analysts",
-  ]);
+  const [stakeholders, setStakeholders] = useState<string[]>([]);
   const [newStakeholder, setNewStakeholder] = useState("");
 
   // Features List State
-  const [featureList, setFeatureList] = useState([
-    { name: "historical_kwh_usage", score: 0.38, type: "Numeric" },
-    { name: "hour_of_day", score: 0.24, type: "Categorical" },
-    { name: "temperature_celsius", score: 0.16, type: "Numeric" },
-    { name: "is_holiday", score: 0.12, type: "Binary" },
-    { name: "charger_type_kw", score: 0.10, type: "Categorical" },
-  ]);
+  const [featureList, setFeatureList] = useState<{ name: string; score: number; type: string }[]>([]);
 
   // Datasets Partitions State
-  const [partitions, setPartitions] = useState([
-    { type: "Training Dataset", file: "ev_train.parquet", size: "1.68 TB", records: "48,500,000 rows", status: "Verified" },
-    { type: "Validation Dataset", file: "ev_val.parquet", size: "360 GB", records: "10,200,000 rows", status: "Verified" },
-    { type: "Test Dataset", file: "ev_test.parquet", size: "360 GB", records: "10,200,000 rows", status: "Holdout Protected" },
-  ]);
+  const [partitions, setPartitions] = useState<
+    { type: string; file: string; size: string; records: string; status: string }[]
+  >([]);
 
   // Mutations
   const saveDraftMutation = useMutation({
@@ -1883,7 +1863,7 @@ export function AiModelDevelopmentNewPage({
                         Approval Decision <span className="text-red-500">*</span>
                       </label>
                       <select
-                        value={formData.approvalDecision || record.approvalDecision || "Approved with Conditions"}
+                        value={formData.approvalDecision || record.approvalDecision || ""}
                         onChange={(e) =>
                           setFormData((prev) => ({
                             ...prev,
@@ -1892,6 +1872,9 @@ export function AiModelDevelopmentNewPage({
                         }
                         className="w-full h-8 rounded-md border border-input bg-background px-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
+                        <option value="" disabled>
+                          Choose a decision
+                        </option>
                         <option value="Approved">Approved (Production Ready)</option>
                         <option value="Approved with Conditions">Approved with Conditions</option>
                         <option value="Changes Requested">Changes Requested</option>
@@ -1919,11 +1902,11 @@ export function AiModelDevelopmentNewPage({
                       onClick={() =>
                         reviewDecisionMutation.mutate({
                           id: record.id,
-                          decision: (formData.approvalDecision as AiModelApprovalDecision) || record.approvalDecision || "Approved with Conditions",
+                          decision: ((formData.approvalDecision || record.approvalDecision) as AiModelApprovalDecision),
                           comments: formData.reviewComments || record.reviewComments || "",
                         })
                       }
-                      disabled={reviewDecisionMutation.isPending}
+                      disabled={reviewDecisionMutation.isPending || !(formData.approvalDecision || record.approvalDecision)}
                       className="bg-blue-600 hover:bg-blue-700 text-white gap-1.5 h-8 font-bold text-xs cursor-pointer shadow-xs"
                     >
                       <CheckCircle2 className="h-4 w-4" />

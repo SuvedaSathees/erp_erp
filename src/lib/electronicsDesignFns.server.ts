@@ -14,54 +14,59 @@ import {
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
 
+import { completionRecommendation, scoreSections } from "./formCompletion";
 import { currentUserName } from "./actor.server";
 const MODULE_TYPE = "electronics-design";
 
+/** Scores are form completion per section (share of fields filled in); there is no AI review behind them yet. */
 export function calculateElectronicsDesignScores(input: Partial<ElectronicsDesignFormInput>) {
-  const architectureReadiness = 88;
-  const circuitReadiness = input.estimatedLayerCount && input.estimatedLayerCount >= 6 ? 85 : 82;
-  const hardwareInterfaceScore = input.hardwareInterfaceScore ?? 87;
-  const reliabilityScore = input.reliabilityScore ?? 86;
-
-  const overallElectronicsDesignScore = Math.round(
-    architectureReadiness * 0.25 +
-      circuitReadiness * 0.25 +
-      hardwareInterfaceScore * 0.25 +
-      reliabilityScore * 0.25
-  );
-
-  const aiDesignQualityScore = Math.min(99, Math.max(75, Math.round(overallElectronicsDesignScore * 1.02)));
-  const aiComponentOptimization = 85;
-  const aiCircuitReview = 87;
-  const aiSignalIntegrityAnalysis = 86;
-  const aiThermalRecommendations = 84;
-  const aiReliabilityPrediction = 88;
-  const aiOverallElectronicsScore = overallElectronicsDesignScore;
-
-  const highlights: string[] = [];
-  highlights.push("Optimized component selection reduced cost by 8%");
-  highlights.push("High-speed signal design up to 500 MHz");
-  highlights.push("Power integrity within target limits");
-  highlights.push("Excellent reliability with MTBF > 100,000 hrs");
-  highlights.push("AI analysis improved efficiency by 7.5%");
+  const { pct, overall, overallPct, highlights } = scoreSections(input, {
+    general: {
+      label: "Design overview",
+      fields: ["productName", "electronicsDesignObjective", "designScope", "applicableStandards", "designMethodology", "productCategory", "designStatus"],
+    },
+    architecture: {
+      label: "Architecture and components",
+      fields: [
+        "electronicSystemName", "functionalBlocks", "boardArchitecture", "signalInterfaces", "communicationInterfaces",
+        "powerDomains", "architectureStatus", "microcontrollerProcessor", "memoryDevices", "powerDevices",
+        "passiveComponents", "sensors", "communicationModules", "componentLifecycleStatus",
+      ],
+    },
+    circuit: {
+      label: "Circuit and PCB",
+      fields: [
+        "circuitName", "circuitCategory", "inputVoltage", "outputVoltage", "operatingFrequency", "currentRating", "circuitStatus",
+        "pcbType", "estimatedLayerCount", "boardDimensions", "componentPlacementStrategy", "thermalManagementMethod", "highSpeedSignalDesign",
+      ],
+    },
+    interfaces: {
+      label: "Hardware interfaces",
+      fields: ["gpioInterfaces", "adcDacInterfaces", "pwmOutputs", "canInterfaceStatus", "ethernetInterfaceStatus", "busInterfaces", "hardwareInterfaceStatus"],
+    },
+    reliability: {
+      label: "Signal integrity and reliability",
+      fields: ["signalIntegrityAnalysis", "powerIntegrityAnalysis", "noiseReductionStrategy", "clockDistribution", "reliabilityTarget", "mtbfTarget", "verifications"],
+    },
+  });
 
   return {
     summary: {
-      overallElectronicsDesignScore,
-      architectureReadiness,
-      circuitReadiness,
-      hardwareInterfaceScore,
-      reliabilityScore,
-      recommendation: "Proceed to PCB Layout Design",
+      overallElectronicsDesignScore: overallPct,
+      architectureReadiness: pct.architecture,
+      circuitReadiness: pct.circuit,
+      hardwareInterfaceScore: pct.interfaces,
+      reliabilityScore: pct.reliability,
+      recommendation: completionRecommendation(overall, "Proceed to PCB Layout Design"),
     },
     aiAssessment: {
-      aiOverallElectronicsScore,
-      aiDesignQualityScore,
-      aiComponentOptimization,
-      aiCircuitReview,
-      aiSignalIntegrityAnalysis,
-      aiThermalRecommendations,
-      aiReliabilityPrediction,
+      aiOverallElectronicsScore: overallPct,
+      aiDesignQualityScore: pct.general,
+      aiComponentOptimization: pct.architecture,
+      aiCircuitReview: pct.circuit,
+      aiSignalIntegrityAnalysis: pct.reliability,
+      aiThermalRecommendations: pct.circuit,
+      aiReliabilityPrediction: pct.reliability,
     },
     keyHighlights: highlights,
   };

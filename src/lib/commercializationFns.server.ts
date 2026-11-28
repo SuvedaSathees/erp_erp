@@ -18,6 +18,7 @@ import {
   reviewDevelopmentFn,
 } from "./developmentCrud.server";
 import { withDefaults } from "./developmentTransform";
+import { completionRecommendation, scoreSections } from "./formCompletion";
 
 const MODULE_TYPE = "commercialization";
 
@@ -147,42 +148,56 @@ const DEFAULT_COMMERCIALIZATION_RECORD: CommercializationRecord = {
   auditTrail: [],
 } as any;
 
+/**
+ * Margin and ROI come from the figures entered; the readiness scores are form completion per
+ * section (share of fields filled in). Nothing here is an AI forecast yet.
+ */
 function computeDerivedFinancialsAndScores(input: CommercializationFormInput): {
   grossMarginPct: number; roiPct: number; aiAnalytics: CommercializationAIAnalytics; summary: CommercializationSummary;
 } {
   const fp = input.financialPlanning;
-  const cost = fp.manufacturingCostPerUnit || 1;
-  const price = fp.sellingPricePerUnit || 1;
-  const inv = fp.initialInvestment || 1;
+  const cost = fp.manufacturingCostPerUnit || 0;
+  const price = fp.sellingPricePerUnit || 0;
+  const inv = fp.initialInvestment || 0;
   const rev = fp.revenueProjection5Yr || 0;
-  const grossMarginPct = price > 0 ? Number((((price - cost) / price) * 100).toFixed(2)) : 0;
-  const roiPct = inv > 0 ? Math.round(((rev - inv) / inv) * 100) : 0;
+  const grossMarginPct = price > 0 && cost > 0 ? Number((((price - cost) / price) * 100).toFixed(2)) : 0;
+  const roiPct = inv > 0 && rev > 0 ? Math.round(((rev - inv) / inv) * 100) : 0;
+
+  // Risk control only once every risk has a 1-5 rating.
   const ra = input.riskAssessment;
-  const riskStarsAvg = (ra.technicalRisk + ra.marketRisk + ra.financialRisk + ra.operationalRisk + ra.regulatoryRisk) / 5;
-  const computedRiskScore = Math.round((riskStarsAvg / 5) * 60 + 10);
-  const riskControlScore = 100 - computedRiskScore;
-  const productReadinessScore = input.productReadiness.launchReadinessScore || 82;
-  const marketReadinessScore = 88;
-  const financialReadinessScore = Math.min(98, Math.max(50, Math.round(grossMarginPct * 1.2 + roiPct / 10)));
-  const commercializationScore = Math.round((productReadinessScore + marketReadinessScore + financialReadinessScore) / 3);
-  const overallLaunchReadiness = Math.round(productReadinessScore * 0.3 + marketReadinessScore * 0.25 + financialReadinessScore * 0.25 + riskControlScore * 0.2);
+  const ratings = [ra.technicalRisk, ra.marketRisk, ra.financialRisk, ra.operationalRisk, ra.regulatoryRisk];
+  const riskControlScore = ratings.every((r) => r > 0)
+    ? 100 - Math.round((ratings.reduce((x, y) => x + y, 0) / 5 / 5) * 60 + 10)
+    : 0;
+
+  const { pct, overall, overallPct } = scoreSections(input, {
+    product: { label: "Product", fields: ["commercializationProject", "businessUnit", "commercializationManager", "launchTargetDate", "productOverview", "productReadiness"] },
+    market: { label: "Market", fields: ["marketAnalysis", "salesMarketing", "partnerships"] },
+    financial: { label: "Financial plan", fields: ["financialPlanning", "manufacturingSupplyChain"] },
+  });
+  const commercializationScore = Math.round((pct.product + pct.market + pct.financial) / 3);
+  const recommendation = completionRecommendation(overall, "Proceed to Product Launch");
 
   return {
     grossMarginPct, roiPct,
     aiAnalytics: {
-      aiMarketOpportunityScore: Math.min(99, Math.round(marketReadinessScore * 1.02)),
-      aiLaunchReadinessScore: overallLaunchReadiness,
-      aiRevenueForecast5Yr: Math.round(rev * 1.09),
-      aiCustomerAdoptionPredictionPct: 76,
-      aiCompetitivePositionScore: 84,
-      aiGrowthStrategy: "Accelerate B2B enterprise partnerships and expand OEM co-development.",
-      aiRecommendations: "Proceed to product launch with pilot fleet partners.",
+      aiMarketOpportunityScore: pct.market,
+      aiLaunchReadinessScore: overallPct,
+      aiRevenueForecast5Yr: rev,
+      aiCustomerAdoptionPredictionPct: 0,
+      aiCompetitivePositionScore: pct.market,
+      aiGrowthStrategy: "",
+      aiRecommendations: recommendation,
     },
     summary: {
-      productReadinessScore, marketReadinessScore, financialReadinessScore, commercializationScore,
-      riskControlScore, overallLaunchReadiness,
-      recommendedAction: "Proceed to Product Launch",
-      recommendationText: "Proceed to Product Launch",
+      productReadinessScore: pct.product,
+      marketReadinessScore: pct.market,
+      financialReadinessScore: pct.financial,
+      commercializationScore,
+      riskControlScore,
+      overallLaunchReadiness: overallPct,
+      recommendedAction: overallPct >= 100 ? "Proceed to Product Launch" : "",
+      recommendationText: recommendation,
     },
   };
 }

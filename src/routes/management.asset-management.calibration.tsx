@@ -59,6 +59,7 @@ import { toast } from "sonner";
 import { openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/asset-management/calibration")({
   head: () => ({
     meta: [
@@ -110,53 +111,31 @@ const BASE_CALIB_TEMPLATES = [
   { name: "Hydraulic Deadweight Tester", type: "Pressure", mfr: "Budenberg", model: "BGH-700", std: "Primary Deadweight Column", limit: "±0.015 %", room: "Metrology Lab" },
 ];
 
-const INITIAL_CALIBRATIONS: CalibrationItem[] = Array.from({ length: 86 }, (_, i) => {
-  const tpl = BASE_CALIB_TEMPLATES[i % BASE_CALIB_TEMPLATES.length];
-  const numStr = String(i + 1).padStart(5, "0");
-  const calNum = 884 + i;
-  const status: "Valid" | "Due Soon" | "Restricted" =
-    i % 9 === 0 ? "Due Soon" :
-    i % 14 === 0 ? "Restricted" : "Valid";
-
-  const result: "Passed" | "Failed" | "Conditional" =
-    status === "Restricted" ? "Failed" :
-    status === "Due Soon" ? "Conditional" : "Passed";
-
-  const day = ((i * 3) % 28) + 1;
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const calDate = `${String(day).padStart(2, "0")} ${months[i % 12]} 2026`;
-  const nextDueDate = `${String(day).padStart(2, "0")} ${months[(i + 6) % 12]} 2027`;
-  const certNo = `CAL-CERT-2026-${String(calNum).padStart(5, "0")}`;
-
-  return {
-    id: `CAL-2026-${String(calNum).padStart(5, "0")}`,
-    instrumentName: i < BASE_CALIB_TEMPLATES.length ? tpl.name : `${tpl.name} #${Math.floor(i / BASE_CALIB_TEMPLATES.length) + 1}`,
-    type: tpl.type as any,
-    serialNo: `SN-${tpl.mfr.substring(0, 3).toUpperCase()}-${numStr}`,
-    calDate,
-    calibDate: calDate,
-    nextDueDate,
-    dueDate: nextDueDate,
-    result,
-    status,
-    technician: `Eng. ${["Arun Verma", "S. Mohan", "R. Kumar", "K. Suresh"][i % 4]}`,
-    manufacturer: tpl.mfr,
-    model: tpl.model,
-    assetTag: `EQ-CAL-${numStr}`,
-    toolRoom: tpl.room,
-    custodian: "Quality Manager",
-    certNo,
-    certificateNo: certNo,
-    agency: "NABL Accredited Metrology Lab",
-    refStandard: tpl.std,
-    maxError: status === "Restricted" ? "+0.080 mm" : "+0.010 mm",
-    acceptanceLimit: tpl.limit,
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_CALIBRATION: CalibrationItem = {
+  id: "",
+  instrumentName: "",
+  type: "",
+  serialNo: "",
+  calDate: "",
+  nextDueDate: "",
+  result: "Passed",
+  status: "Valid",
+  technician: "",
+  manufacturer: "",
+  model: "",
+  assetTag: "",
+  toolRoom: "",
+  custodian: "",
+  certNo: "",
+  refStandard: "",
+  maxError: "",
+  acceptanceLimit: "",
+};
 
 function CalibrationFormPage() {
-  const [calibrations, setCalibrations] = useState<CalibrationItem[]>(INITIAL_CALIBRATIONS);
-  const [activeCalib, setActiveCalib] = useState<CalibrationItem>(INITIAL_CALIBRATIONS[0]);
+  const [calibrations, setCalibrations] = usePersistentState<CalibrationItem[]>("asset-management.calibration", "Calibration Form", "calibrations", []);
+  const [activeCalib, setActiveCalib] = useState<CalibrationItem>(EMPTY_CALIBRATION);
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

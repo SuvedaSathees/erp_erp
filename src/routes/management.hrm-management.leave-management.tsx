@@ -94,6 +94,7 @@ import { toast } from "sonner";
 import { exportPageReport } from "@/lib/recordExport";
 import { openPageForm, openQuickActions, savePageForm } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/hrm-management/leave-management")({
   head: () => ({
     meta: [
@@ -133,11 +134,6 @@ export interface PendingApprovalItem {
 
 const FALLBACK_REQUESTS: LeaveRequestItem[] = [];
 
-const INITIAL_APPROVALS: PendingApprovalItem[] = [
-  { id: "APP-01", employee: "Priya Nair", leaveType: "Annual Leave", fromDate: "22 May 2024", days: 3.0, level: "Manager", status: "Pending" },
-  { id: "APP-02", employee: "Karthik S", leaveType: "Sick Leave", fromDate: "21 May 2024", days: 1.0, level: "HR", status: "Pending" },
-  { id: "APP-03", employee: "Vikram R", leaveType: "Casual Leave", fromDate: "20 May 2024", days: 0.5, level: "HR", status: "Pending" },
-];
 
 const LEAVE_BALANCES = [
   { type: "Annual Leave", entitlement: 30.0, taken: 16.5, balance: 13.5 },
@@ -184,7 +180,7 @@ function LeaveManagementPage() {
     status: (r.status === "Pending" ? "Submitted" : r.status) as LeaveRequestItem["status"],
     approvedBy: r.approvedBy ?? "-",
   }));
-  const [approvals, setApprovals] = useState<PendingApprovalItem[]>(INITIAL_APPROVALS);
+  const [approvals, setApprovals] = usePersistentState<PendingApprovalItem[]>("hrm-management.leave-management", "Leave Management", "approvals", []);
 
   // Form State (Matching Screenshot)
   const [leaveType, setLeaveType] = useState("Annual Leave");

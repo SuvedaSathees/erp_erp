@@ -47,6 +47,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/administration-management/master-data-management")({
   head: () => ({
     meta: [
@@ -154,12 +155,7 @@ function MasterDataManagementPage() {
   ]);
 
   // Dynamic Master Registry Records
-  const [masterRegistryList, setMasterRegistryList] = useState([
-    { id: "MD-001", code: "CUST-000245", name: "ABC Technologies Pvt. Ltd.", type: "CUSTOMER", mod: "CRM", steward: "Kavita Shah", ver: "v1.2", status: "Active" },
-    { id: "MD-002", code: "SUPP-000102", name: "Delta Global Hardware Corp", type: "SUPPLIER", mod: "Procurement", steward: "Tanvi Saxena", ver: "v2.0", status: "Active" },
-    { id: "MD-003", code: "PROD-000891", name: "Enterprise ERP Cloud License", type: "PRODUCT", mod: "Inventory", steward: "Dinesh Patil", ver: "v1.0", status: "Active" },
-    { id: "MD-004", code: "GL-000450", name: "Accounts Receivable - Domestic", type: "CHART OF ACCOUNT", mod: "Finance", steward: "Raghavan Sundaram", ver: "v3.1", status: "Active" },
-  ]);
+  const [masterRegistryList, setMasterRegistryList] = usePersistentState<{ id: string; code: string; name: string; type: string; mod: string; steward: string; ver: string; status: string }[]>("administration-management.master-data-management", "Master Data Management", "masterRegistryList", []);
 
   const [showAddAttrModal, setShowAddAttrModal] = useState(false);
   const [newAttrForm, setNewAttrForm] = useState({

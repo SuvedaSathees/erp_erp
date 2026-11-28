@@ -51,6 +51,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/dealer-network-development",
 )({
@@ -237,24 +238,10 @@ function DealerNetworkDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Dealer_Application.pdf", type: "PDF Document", size: "512 KB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Business_Registration.pdf", type: "PDF Document", size: "378 KB", date: "16 May 2024", uploader: "Vikram Singh" },
-    { id: "3", name: "Financial_Statements.pdf", type: "PDF Document", size: "2.1 MB", date: "16 May 2024", uploader: "Anita Verma" },
-    { id: "4", name: "Dealer_Agreement.pdf", type: "PDF Document", size: "256 KB", date: "15 May 2024", uploader: "Arjun Mehta" },
-    { id: "5", name: "Infrastructure_Report.pdf", type: "PDF Document", size: "420 KB", date: "14 May 2024", uploader: "Manish Gupta" },
-    { id: "6", name: "Training_Certificate.pdf", type: "PDF Document", size: "298 KB", date: "13 May 2024", uploader: "Neha Kapoor" },
-    { id: "7", name: "Territory_Map.pdf", type: "PDF Document", size: "330 KB", date: "12 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.dealer-network-development", "Dealer Network Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "03:45 PM", user: "Rahul Sharma", action: "Updated Revenue Forecast (₹12.5 Cr) and AI Dealer Intelligence Score (89/100)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Arjun Mehta", action: "Uploaded Dealer_Agreement.pdf and Business_Registration.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Dealer Intelligence Score (89/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Neha Kapoor", action: "Service Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:30 AM", user: "Rahul Sharma", action: "Dealer Network Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.dealer-network-development", "Dealer Network Development", "activityHistory", []);
 
   // Calculate Overall Dealer Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

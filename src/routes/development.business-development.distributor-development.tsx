@@ -51,6 +51,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/distributor-development",
 )({
@@ -237,24 +238,10 @@ function DistributorDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Distributor_Application.pdf", type: "PDF Document", size: "612 KB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Company_Registration.pdf", type: "PDF Document", size: "452 KB", date: "16 May 2024", uploader: "Vikram Mehta" },
-    { id: "3", name: "Financial_Statements.pdf", type: "PDF Document", size: "3.1 MB", date: "16 May 2024", uploader: "Amit Joshi" },
-    { id: "4", name: "Warehouse_Assessment.pdf", type: "PDF Document", size: "520 KB", date: "15 May 2024", uploader: "Anita Verma" },
-    { id: "5", name: "Distributor_Agreement.pdf", type: "PDF Document", size: "380 KB", date: "14 May 2024", uploader: "Rohan Kapoor" },
-    { id: "6", name: "Training_Certificates.pdf", type: "PDF Document", size: "1.2 MB", date: "13 May 2024", uploader: "Neha Mehta" },
-    { id: "7", name: "Territory_Map.pdf", type: "PDF Document", size: "330 KB", date: "12 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.distributor-development", "Distributor Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "03:50 PM", user: "Rahul Sharma", action: "Updated Annual Sales Target (₹12 Cr) and AI Distributor Score (88/100)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Rohan Kapoor", action: "Uploaded Distributor_Agreement.pdf and Warehouse_Assessment.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Distributor Score (88/100)", status: "AI System" },
-    { id: "a4", date: "13 May 2024", time: "02:30 PM", user: "Rohan Kapoor", action: "Legal Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:40 AM", user: "Rahul Sharma", action: "Distributor Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.distributor-development", "Distributor Development", "activityHistory", []);
 
   // Calculate Overall Distributor Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

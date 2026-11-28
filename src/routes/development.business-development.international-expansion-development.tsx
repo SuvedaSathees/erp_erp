@@ -53,6 +53,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/international-expansion-development",
 )({
@@ -239,26 +240,10 @@ function InternationalExpansionDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Market_Research_Report.pdf", type: "PDF Document", size: "2.4 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Country_Analysis.pdf", type: "PDF Document", size: "1.8 MB", date: "16 May 2024", uploader: "Anita Verma" },
-    { id: "3", name: "Regulatory_Documents.pdf", type: "PDF Document", size: "3.1 MB", date: "16 May 2024", uploader: "Neha Kapoor" },
-    { id: "4", name: "Financial_Model.xlsx", type: "Excel Spreadsheet", size: "1.6 MB", date: "15 May 2024", uploader: "Vikram Mehta" },
-    { id: "5", name: "Business_Plan.pdf", type: "PDF Document", size: "2.7 MB", date: "14 May 2024", uploader: "Rahul Sharma" },
-    { id: "6", name: "Distribution_Agreements.pdf", type: "PDF Document", size: "1.2 MB", date: "13 May 2024", uploader: "Arjun Patel" },
-    { id: "7", name: "Risk_Assessment.pdf", type: "PDF Document", size: "1.1 MB", date: "12 May 2024", uploader: "Rahul Sharma" },
-    { id: "8", name: "Localization_Plan.pdf", type: "PDF Document", size: "1.4 MB", date: "11 May 2024", uploader: "Anita Verma" },
-    { id: "9", name: "Supporting_Documents.zip", type: "ZIP Archive", size: "3.2 MB", date: "10 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.international-expansion-development", "International Expansion Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "04:20 PM", user: "Rahul Sharma", action: "Updated Initial Investment (€5M) and Revenue Projection (€12M)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Neha Kapoor", action: "Uploaded Regulatory_Documents.pdf and Country_Analysis.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Expansion Score (86/100)", status: "AI System" },
-    { id: "a4", date: "11 May 2024", time: "02:30 PM", user: "Neha Kapoor", action: "Legal Head Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "10:15 AM", user: "Rahul Sharma", action: "International Expansion Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.international-expansion-development", "International Expansion Development", "activityHistory", []);
 
   // Calculate Overall Expansion Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

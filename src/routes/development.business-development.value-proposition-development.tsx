@@ -44,6 +44,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/value-proposition-development",
 )({
@@ -202,24 +203,9 @@ function ValuePropositionDevelopmentPageForm() {
   });
 
 
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "VP_Canvas.pdf", size: "2.1 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Customer_Research.pdf", size: "5.4 MB", date: "16 May 2024", uploader: "Neha Reddy" },
-    { id: "3", name: "Market_Research.pdf", size: "8.2 MB", date: "15 May 2024", uploader: "Neha Reddy" },
-    { id: "4", name: "Competitor_Analysis.pdf", size: "3.5 MB", date: "13 May 2024", uploader: "Vikram Singh" },
-    { id: "5", name: "Customer_Interviews.pdf", size: "4.1 MB", date: "12 May 2024", uploader: "Rahul Sharma" },
-    { id: "6", name: "Survey_Results.xlsx", size: "1.8 MB", date: "12 May 2024", uploader: "Priya Nair" },
-    { id: "7", name: "Sales_Presentation.pdf", size: "6.7 MB", date: "11 May 2024", uploader: "Vikram Singh" },
-    { id: "8", name: "Supporting_Documents.zip", size: "12.4 MB", date: "11 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; size: string; date: string; uploader: string }[]>("development.business-development.value-proposition-development", "Value Proposition Development", "attachments", []);
 
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "1", user: "Rahul Sharma", action: "Updated Value Proposition Statement and Customer Gains", date: "17 May 2024", time: "03:45 PM" },
-    { id: "2", user: "Neha Reddy", action: "Uploaded Customer_Research.pdf with survey data", date: "16 May 2024", time: "11:20 AM" },
-    { id: "3", user: "AI Neural Engine", action: "Generated AI Assessment Score (91/100)", date: "14 May 2024", time: "05:10 PM" },
-    { id: "4", user: "Priya Nair", action: "Customer Success Review Completed - Decision: Approved", date: "11 May 2024", time: "02:30 PM" },
-    { id: "5", user: "Rahul Sharma", action: "Value Proposition Form Created - Version 1.0", date: "08 May 2024", time: "10:00 AM" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; user: string; action: string; date: string; time: string }[]>("development.business-development.value-proposition-development", "Value Proposition Development", "activityHistory", []);
 
   const computedOverallScore = useMemo(() => {
     const weights = {

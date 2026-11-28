@@ -72,6 +72,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { savePageState } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 // Invoice Verification & 3-Way Match Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/invoice-verification")({
   head: () => ({
@@ -135,83 +136,38 @@ interface IVDocument {
 // --- INITIAL MOCK DATA ---
 
 const INITIAL_IV_HEADER = {
-  verificationId: "IV-ID-2180",
-  verificationNumber: "IV-2026-000218",
-  verificationDate: "08 Jun 2026 11:20 AM",
-  invoiceType: "Material",
-  verificationStatus: "Under Verification" as const,
-  vendor: "ElectroMax Solutions Pvt. Ltd.",
-  vendorCode: "VEND-00452",
-  purchaseOrder: "PO-2026-000152",
-  grnNumber: "GRN-2026-000421",
+  verificationId: "",
+  verificationNumber: "",
+  verificationDate: "",
+  invoiceType: "",
+  verificationStatus: "",
+  vendor: "",
+  vendorCode: "",
+  purchaseOrder: "",
+  grnNumber: "",
   currency: "INR",
-  invoiceNumber: "INV-EM-2026-0842",
-  invoiceDate: "08 Jun 2026",
-  verificationOwner: "Neha Gupta",
-  department: "Engineering",
-  project: "Smart EV Charging System",
-  priority: "High" as const,
-  invoiceAmount: 558091.04,
-  verifiedAmount: 502282.0,
-  amountOnHold: 55809.04,
-  exceptionsCount: 2,
-  overallMatch: "Partially Verified",
-  approvedAmount: 502282.0,
-  tdsDeduction: 5023.0,
-  otherDeductions: 0.0,
-  netPayable: 497259.0,
-  paymentDueDate: "18 Jun 2026",
-  paymentStatus: "Pending Approval" as const,
+  invoiceNumber: "",
+  invoiceDate: "",
+  verificationOwner: "",
+  department: "",
+  project: "",
+  priority: "Medium",
+  invoiceAmount: 0,
+  verifiedAmount: 0,
+  amountOnHold: 0,
+  exceptionsCount: 0,
+  overallMatch: "",
+  approvedAmount: 0,
+  tdsDeduction: 0,
+  otherDeductions: 0,
+  netPayable: 0,
+  paymentDueDate: "",
+  paymentStatus: "",
 };
 
-const INITIAL_SUMMARY_ROWS: IVSummaryRow[] = [
-  { particulars: "Basic Value", poAmount: 485900.0, grnAmount: 452120.0, invoiceAmount: 489000.0, varianceAmount: 36880.0, variancePercent: 8.16 },
-  { particulars: "Discount", poAmount: 7941.5, grnAmount: 7200.0, invoiceAmount: 7500.0, varianceAmount: 300.0, variancePercent: 4.17 },
-  { particulars: "Taxable Value", poAmount: 477958.5, grnAmount: 444920.0, invoiceAmount: 481500.0, varianceAmount: 36580.0, variancePercent: 8.22 },
-  { particulars: "Tax Amount", poAmount: 85132.54, grnAmount: 79561.2, invoiceAmount: 86591.04, varianceAmount: 7029.84, variancePercent: 8.84 },
-  { particulars: "TDS Amount", poAmount: 0.0, grnAmount: 0.0, invoiceAmount: 5023.0, varianceAmount: 5023.0, variancePercent: 0 },
-];
 
-const INITIAL_EXCEPTIONS: IVException[] = [
-  {
-    id: 1,
-    type: "Quantity Variance",
-    itemService: "Power Contactor (32A)",
-    expected: "10 Nos (9 Acc)",
-    actual: "10 Nos Billed",
-    variance: 3136.0,
-    severity: "High",
-    status: "Open",
-  },
-  {
-    id: 2,
-    type: "Price Variance",
-    itemService: "MCB (3P 63A)",
-    expected: "₹ 841.50",
-    actual: "₹ 900.00",
-    variance: 58.5,
-    severity: "Medium",
-    status: "Open",
-  },
-];
 
-const INITIAL_LINE_ITEMS: IVLineItem[] = [
-  { id: 1, itemService: "Power Contactor (32A)", itemCode: "ELC-CON-32A", uom: "Nos", poQty: 50, grnAcceptedQty: 9, invoiceQty: 10, poUnitPrice: 3136, invoiceUnitPrice: 3136, poValue: 156800, grnValue: 28224, invoiceValue: 31360, result: "Variance" },
-  { id: 2, itemService: "Energy Meter (3 Phase)", itemCode: "ELC-EM-3P", uom: "Nos", poQty: 25, grnAcceptedQty: 24, invoiceQty: 24, poUnitPrice: 4432.5, invoiceUnitPrice: 4432.5, poValue: 110812.5, grnValue: 106380, invoiceValue: 106380, result: "Match" },
-  { id: 3, itemService: "Control Components Kit", itemCode: "ELC-CCK", uom: "Set", poQty: 50, grnAcceptedQty: 5, invoiceQty: 5, poUnitPrice: 2450, invoiceUnitPrice: 2450, poValue: 122500, grnValue: 12250, invoiceValue: 12250, result: "Match" },
-  { id: 4, itemService: "MCB (3P 63A)", itemCode: "ELC-MCB-63A", uom: "Nos", poQty: 100, grnAcceptedQty: 4, invoiceQty: 5, poUnitPrice: 841.5, invoiceUnitPrice: 900, poValue: 84150, grnValue: 3366, invoiceValue: 4500, result: "Variance" },
-  { id: 5, itemService: "Cable Lug (16mm)", itemCode: "ELC-LUG-16", uom: "Nos", poQty: 200, grnAcceptedQty: 3, invoiceQty: 3, poUnitPrice: 45, invoiceUnitPrice: 45, poValue: 9000, grnValue: 135, invoiceValue: 135, result: "Match" },
-  { id: 6, itemService: "Electrical Accessories", itemCode: "ELC-ACC", uom: "Lot", poQty: 1, grnAcceptedQty: 0, invoiceQty: 0, poUnitPrice: 83990, invoiceUnitPrice: 83990, poValue: 83990, grnValue: 0, invoiceValue: 0, result: "Match" },
-];
 
-const INITIAL_DOCUMENTS: IVDocument[] = [
-  { id: 1, name: "INV-EM-2026-0842.pdf", size: "191 KB", date: "08 Jun 2026" },
-  { id: 2, name: "Delivery Challan_DC-EM-2026-0482.pdf", size: "142 KB", date: "05 Jun 2026" },
-  { id: 3, name: "GRN-2026-000421.pdf", size: "168 KB", date: "05 Jun 2026" },
-  { id: 4, name: "E-Way Bill_7859654321.pdf", size: "96 KB", date: "06 Jun 2026" },
-  { id: 5, name: "Tax Invoice_Signed.pdf", size: "132 KB", date: "06 Jun 2026" },
-  { id: 6, name: "Quality Report_QC-000421.pdf", size: "110 KB", date: "05 Jun 2026" },
-];
 
 function InvoiceVerificationPage() {
   // Navigation & Active Tab
@@ -219,10 +175,10 @@ function InvoiceVerificationPage() {
 
   // State
   const [header, setHeader] = useState(INITIAL_IV_HEADER);
-  const [summaryRows, setSummaryRows] = useState<IVSummaryRow[]>(INITIAL_SUMMARY_ROWS);
-  const [exceptions, setExceptions] = useState<IVException[]>(INITIAL_EXCEPTIONS);
-  const [lineItems, setLineItems] = useState<IVLineItem[]>(INITIAL_LINE_ITEMS);
-  const [documents, setDocuments] = useState<IVDocument[]>(INITIAL_DOCUMENTS);
+  const [summaryRows, setSummaryRows] = usePersistentState<IVSummaryRow[]>("procurement-management.invoice-verification", "Invoice Verification", "summaryRows", []);
+  const [exceptions, setExceptions] = usePersistentState<IVException[]>("procurement-management.invoice-verification", "Invoice Verification", "exceptions", []);
+  const [lineItems, setLineItems] = usePersistentState<IVLineItem[]>("procurement-management.invoice-verification", "Invoice Verification", "lineItems", []);
+  const [documents, setDocuments] = usePersistentState<IVDocument[]>("procurement-management.invoice-verification", "Invoice Verification", "documents", []);
 
   // Modals
   const [showNewModal, setShowNewModal] = useState<boolean>(false);

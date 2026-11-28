@@ -1869,16 +1869,16 @@ function ProjectRiskPage() {
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div>
                   <span className="text-[10px] text-muted-foreground font-bold">Schedule Slippage:</span>
-                  <p className="font-mono font-bold text-red-600">{selectedScenario.scheduleImpact}</p>
+                  <p className="font-mono font-bold text-red-600">{selectedScenario?.scheduleImpact}</p>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground font-bold">Cost Impact:</span>
-                  <p className="font-mono font-bold text-amber-600">{selectedScenario.costImpact}</p>
+                  <p className="font-mono font-bold text-amber-600">{selectedScenario?.costImpact}</p>
                 </div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground font-bold">Recommended Mitigation:</span>
-                <p className="text-[11px] text-foreground mt-0.5">{selectedScenario.responsePlan}</p>
+                <p className="text-[11px] text-foreground mt-0.5">{selectedScenario?.responsePlan}</p>
               </div>
             </div>
           </div>

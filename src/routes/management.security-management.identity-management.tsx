@@ -73,24 +73,9 @@ export const Route = createFileRoute("/management/security-management/identity-m
 });
 
 
-const IDENTITY_TYPES_PIE = [
-  { name: "Employee", value: 56, color: "#3B82F6" },
-  { name: "Contractor", value: 14, color: "#06B6D4" },
-  { name: "Vendor", value: 8, color: "#F59E0B" },
-  { name: "Customer", value: 6, color: "#EC4899" },
-  { name: "Service Account", value: 8, color: "#8B5CF6" },
-  { name: "Application", value: 5, color: "#10B981" },
-  { name: "API Identity", value: 2, color: "#6366F1" },
-  { name: "Others", value: 1, color: "#94A3B8" },
-];
+const IDENTITY_TYPES_PIE = [];
 
-const IDENTITY_STATUS_BARS = [
-  { status: "Active", count: 486, color: "#10B981" },
-  { status: "Suspended", count: 24, color: "#F59E0B" },
-  { status: "Dormant", count: 16, color: "#F97316" },
-  { status: "Pending", count: 9, color: "#06B6D4" },
-  { status: "Deactivated", count: 7, color: "#EF4444" },
-];
+const IDENTITY_STATUS_BARS = [];
 
 const PAGE_DATASET = { IDENTITY_TYPES_PIE, IDENTITY_STATUS_BARS };
 

@@ -6,6 +6,7 @@ import { AlertTriangle, CheckCircle2, Clock, Plus, Download, ArrowUpRight, Exter
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export interface GapRemediationItem {
   id: string;
   clauseRef: string;
@@ -19,44 +20,9 @@ export interface GapRemediationItem {
   linkedCapa?: string;
 }
 
-const INITIAL_REMEDIATIONS: GapRemediationItem[] = [
-  {
-    id: "REM-001",
-    clauseRef: "8.5.1 (c)",
-    gapSummary: "Work instruction revision WI-042 pending engineering release.",
-    actionPlan: "Update SMT reflow profile tolerances and release ECN-2026-042.",
-    owner: "Priya S (Quality Lead)",
-    dueDate: "18-Sep-2026",
-    severity: "Minor Gap",
-    status: "In Progress",
-    linkedNcr: "NCR-2026-0047",
-    linkedCapa: "CAPA-2026-0012",
-  },
-  {
-    id: "REM-002",
-    clauseRef: "8.5.2",
-    gapSummary: "Barcode tag scanner missing at station 3 for serialized tracking.",
-    actionPlan: "Procure and commission industrial 2D optical scanner ASM-003.",
-    owner: "Rajesh K (Manufacturing)",
-    dueDate: "15-Sep-2026",
-    severity: "Minor Gap",
-    status: "Open",
-    linkedCapa: "CAPA-2026-0012",
-  },
-  {
-    id: "REM-003",
-    clauseRef: "8.5.1 (f)",
-    gapSummary: "Thermal profile periodic re-validation report sign-off pending.",
-    actionPlan: "Execute annual 12-point thermal profiling run on wave-solder line 2.",
-    owner: "Dr. Anita Desai (Lead Auditor)",
-    dueDate: "25-Sep-2026",
-    severity: "Minor Gap",
-    status: "Resolved",
-  },
-];
 
 export function ComplianceGapRemediationCard() {
-  const [remediations, setRemediations] = useState<GapRemediationItem[]>(INITIAL_REMEDIATIONS);
+  const [remediations, setRemediations] = usePersistentState<GapRemediationItem[]>("quality-management.compliance", "Compliance", "remediations", []);
 
   const cycleStatus = (id: string) => {
     setRemediations((prev) =>

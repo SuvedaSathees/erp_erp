@@ -23,6 +23,7 @@ import {
   Meh,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/crm-management/customer-feedback")({
   head: () => ({
     meta: [
@@ -57,49 +58,30 @@ interface FeedbackRecord {
   assignedOwner: string;
 }
 
-const INITIAL_FEEDBACKS: FeedbackRecord[] = [
-  {
-    id: "FDB-001",
-    feedbackNumber: "FDB-2024-0042",
-    customerName: "Larsen & Toubro Ltd.",
-    contactPerson: "Vikram Sengupta",
-    email: "v.sengupta@larsentoubro.com",
-    phone: "+91 98222 11445",
-    productService: "Turnkey Substation Automation",
-    orderNumber: "ORD-2024-0062",
-    channel: "Executive QBR",
-    csatRating: 5,
-    npsScore: 10,
-    cesScore: 5,
-    sentiment: "Positive",
-    feedbackText: "Outstanding project delivery! Commissioning was finished 2 weeks ahead of schedule. Post-launch support responsiveness has been best in class.",
-    submittedDate: "10 May 2024",
-    followUpStatus: "Advocacy Referral",
-    assignedOwner: "Rahul Sharma",
-  },
-  {
-    id: "FDB-002",
-    feedbackNumber: "FDB-2024-0043",
-    customerName: "Mahindra Heavy Ind.",
-    contactPerson: "Kavita Rao",
-    email: "kavita.r@mahindra.com",
-    phone: "+91 98333 77889",
-    productService: "SCADA Industrial Telemetry",
-    orderNumber: "ORD-2024-0071",
-    channel: "Email Survey",
-    csatRating: 4,
-    npsScore: 8,
-    cesScore: 4,
-    sentiment: "Positive",
-    feedbackText: "Good software reliability. Would appreciate faster documentation download times on the client portal.",
-    submittedDate: "12 May 2024",
-    followUpStatus: "Resolved / Acknowledged",
-    assignedOwner: "Neha Kapoor",
-  },
-];
+// Shown when nothing has been entered yet.
+const EMPTY_FEEDBACK_RECORD: FeedbackRecord = {
+  id: "",
+  feedbackNumber: "",
+  customerName: "",
+  contactPerson: "",
+  email: "",
+  phone: "",
+  productService: "",
+  orderNumber: "",
+  channel: "Email Survey",
+  csatRating: 0,
+  npsScore: 0,
+  cesScore: 0,
+  sentiment: "Positive",
+  feedbackText: "",
+  submittedDate: "",
+  followUpStatus: "Follow-up Required",
+  assignedOwner: "",
+};
+
 
 function CustomerFeedbackPage() {
-  const [feedbacks, setFeedbacks] = useState<FeedbackRecord[]>(INITIAL_FEEDBACKS);
+  const [feedbacks, setFeedbacks] = usePersistentState<FeedbackRecord[]>("crm-management.customer-feedback", "Customer Feedback", "feedbacks", []);
   const [selectedId, setSelectedId] = useState<string>("FDB-001");
   const [activeTab, setActiveTab] = useState<"ratings" | "sentiment" | "actions" | "analytics">("ratings");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -109,7 +91,7 @@ function CustomerFeedbackPage() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const current = feedbacks.find((f) => f.id === selectedId) || feedbacks[0];
+  const current = feedbacks.find((f) => f.id === selectedId) || feedbacks[0] || EMPTY_FEEDBACK_RECORD;
   const [formState, setFormState] = useState<FeedbackRecord>(current);
 
   const handleSelect = (id: string) => {

@@ -75,29 +75,9 @@ export const Route = createFileRoute("/management/security-management/access-con
 });
 
 
-const ACCESS_TREND_DATA = [
-  { month: "Jan", granted: 120, modified: 60, revoked: 20, total: 410 },
-  { month: "Feb", granted: 140, modified: 70, revoked: 25, total: 430 },
-  { month: "Mar", granted: 160, modified: 65, revoked: 30, total: 450 },
-  { month: "Apr", granted: 150, modified: 80, revoked: 22, total: 460 },
-  { month: "May", granted: 175, modified: 85, revoked: 28, total: 470 },
-  { month: "Jun", granted: 160, modified: 90, revoked: 35, total: 475 },
-  { month: "Jul", granted: 180, modified: 95, revoked: 24, total: 480 },
-  { month: "Aug", granted: 170, modified: 80, revoked: 30, total: 482 },
-  { month: "Sep", granted: 190, modified: 88, revoked: 20, total: 486 },
-];
+const ACCESS_TREND_DATA = [];
 
-const ROLES_PIE_DATA = [
-  { name: "Standard User", value: 32, color: "#3B82F6" },
-  { name: "Manager", value: 18, color: "#10B981" },
-  { name: "Approver", value: 12, color: "#F59E0B" },
-  { name: "Administrator", value: 8, color: "#EF4444" },
-  { name: "Security Admin", value: 6, color: "#8B5CF6" },
-  { name: "Auditor", value: 5, color: "#EC4899" },
-  { name: "Developer", value: 4, color: "#06B6D4" },
-  { name: "Service Account", value: 7, color: "#64748B" },
-  { name: "Others", value: 8, color: "#94A3B8" },
-];
+const ROLES_PIE_DATA = [];
 
 const PAGE_DATASET = { ACCESS_TREND_DATA, ROLES_PIE_DATA };
 

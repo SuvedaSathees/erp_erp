@@ -59,6 +59,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { logPageAction, openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { usePersistentState } from "@/services/moduleDatasetService";
 // HMR verified: all Lucide icons defined
 
 export const Route = createFileRoute("/management/asset-management/predictive-maintenance")({
@@ -111,41 +112,21 @@ const BASE_PRED_TEMPLATES = [
   { asset: "Robotic MIG Cell", mode: "Harmonic Drive Backlash", prob: 59, risk: "Medium" as const, rul: "14", unit: "Days", act: "Schedule PM" as const, conf: "90%" },
 ];
 
-const INITIAL_PREDICTIONS: PredictionItem[] = Array.from({ length: 64 }, (_, i) => {
-  const tpl = BASE_PRED_TEMPLATES[i % BASE_PRED_TEMPLATES.length];
-  const numStr = String(481 + i).padStart(5, "0");
-  const day = ((i * 3) % 28) + 1;
-  const status: "Alert" | "Monitoring" | "Action" | "Closed" =
-    i % 6 === 0 ? "Alert" :
-    i % 7 === 0 ? "Action" :
-    i % 9 === 0 ? "Closed" : "Monitoring";
-
-  const assetName = i < BASE_PRED_TEMPLATES.length ? tpl.asset : `${tpl.asset} Unit #${Math.floor(i / BASE_PRED_TEMPLATES.length) + 1}`;
-
-  return {
-    id: `PDM-2026-${numStr}`,
-    asset: assetName,
-    assetName,
-    assetId: `FA-EQP-${numStr}`,
-    location: "Plant 01 - Machine Shop",
-    model: `MOD-${tpl.asset.slice(0, 3).toUpperCase()}`,
-    failureMode: tpl.mode,
-    failureProb: `${tpl.prob}%`,
-    probNum: tpl.prob,
-    risk: tpl.risk,
-    riskLevel: tpl.risk as any,
-    rul: tpl.rul,
-    rulHours: `${tpl.rul} ${tpl.unit}`,
-    rulUnit: tpl.unit,
-    predictionDate: `${String(day).padStart(2, "0")} Sep 2026 10:15`,
-    recommendedDate: `${String(Math.min(28, day + 3)).padStart(2, "0")} Sep 2026`,
-    status,
-    confidence: tpl.conf,
-    action: tpl.act,
-    recommendedAction: tpl.act,
-    anomalyScore: `${(0.7 + (tpl.prob / 350)).toFixed(2)}`,
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_PREDICTION: PredictionItem = {
+  id: "",
+  asset: "",
+  failureMode: "",
+  failureProb: "",
+  probNum: 0,
+  riskLevel: "Critical",
+  rul: "",
+  rulUnit: "Hours",
+  predictionDate: "",
+  status: "Alert",
+  confidence: "",
+  action: "Inspect",
+};
 
 const HIGH_RISK_LIST = [
   { asset: "CNC VMC-850", id: "EQ-CNC-00241", mode: "Spindle Bearing", prob: "72%", rul: "126 Hrs", color: "bg-rose-50 text-rose-700 border-rose-200" },
@@ -156,8 +137,8 @@ const HIGH_RISK_LIST = [
 ];
 
 function PredictiveMaintenanceFormPage() {
-  const [predictions, setPredictions] = useState<PredictionItem[]>(INITIAL_PREDICTIONS);
-  const [activeItem, setActiveItem] = useState<PredictionItem>(INITIAL_PREDICTIONS[0]);
+  const [predictions, setPredictions] = usePersistentState<PredictionItem[]>("asset-management.predictive-maintenance", "Predictive Maintenance Form", "predictions", []);
+  const [activeItem, setActiveItem] = useState<PredictionItem>(EMPTY_PREDICTION);
   const [selectedFilter, setSelectedFilter] = useState("All (64)");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

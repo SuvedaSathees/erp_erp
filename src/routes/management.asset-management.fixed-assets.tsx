@@ -61,6 +61,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { openPageFiles, logPageAction, openPageViewer, refreshPageData } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { usePersistentState } from "@/services/moduleDatasetService";
 // HMR verified: all Lucide icons defined
 
 export const Route = createFileRoute("/management/asset-management/fixed-assets")({
@@ -132,69 +133,27 @@ const BASE_ASSET_TEMPLATES = [
   { name: "Retired Logistics Pickup 2016", category: "Vehicles", location: "Disposal Bay", gross: 7.5, dep: 7.2, custodian: "Fleet Supervisor", model: "Pickup-2016", life: 8, status: "Disposed" },
 ];
 
-const INITIAL_ASSETS: FixedAsset[] = Array.from({ length: 428 }, (_, i) => {
-  const baseTpl = BASE_ASSET_TEMPLATES[i % BASE_ASSET_TEMPLATES.length];
-  const numStr = String(i + 1).padStart(5, "0");
-  const prefix =
-    baseTpl.category === "Plant & Machinery" ? "PLT" :
-    baseTpl.category === "Material Handling" ? "MH" :
-    baseTpl.category === "EV Infrastructure" ? "EV" :
-    baseTpl.category === "IT Equipment" ? "IT" :
-    baseTpl.category === "Vehicles" ? "VH" :
-    baseTpl.category === "Buildings" ? "BLD" :
-    baseTpl.category === "Renewable Energy" ? "SOL" : "FUR";
-  const id = `FA-${prefix}-${numStr}`;
-  const costScale = 1 + ((i * 17) % 40) / 100;
-  const grossValNum = Number((baseTpl.gross * costScale).toFixed(2));
-  const depValNum = Number((baseTpl.dep * costScale).toFixed(2));
-  const nbvValNum = Number(Math.max(0.1, grossValNum - depValNum).toFixed(2));
-
-  const isCr = grossValNum >= 100;
-  const grossValue = isCr ? `₹ ${(grossValNum / 100).toFixed(2)} Cr` : `₹ ${grossValNum.toFixed(2)} L`;
-  const accumDep = isCr ? `₹ ${(depValNum / 100).toFixed(2)} Cr` : `₹ ${depValNum.toFixed(2)} L`;
-  const nbv = isCr ? `₹ ${(nbvValNum / 100).toFixed(2)} Cr` : `₹ ${nbvValNum.toFixed(2)} L`;
-
-  const day = ((i * 7) % 28) + 1;
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const month = months[i % 12];
-  const year = 2026 - (i % 6);
-  const purchaseDate = `${String(day).padStart(2, "0")} ${month} ${year}`;
-
-  const status: "Active" | "Maintenance" | "Idle" | "Disposed" =
-    i % 35 === 0 ? "Disposed" :
-    i % 25 === 0 ? "Maintenance" :
-    i % 30 === 0 ? "Idle" : "Active";
-
-  const condition: "New" | "Good" | "Fair" | "Poor" =
-    status === "Disposed" ? "Poor" :
-    status === "Maintenance" ? "Fair" :
-    i % 5 === 0 ? "New" : "Good";
-
-  return {
-    id,
-    code: id,
-    name: i < BASE_ASSET_TEMPLATES.length ? baseTpl.name : `${baseTpl.name} #${Math.floor(i / BASE_ASSET_TEMPLATES.length) + 1}`,
-    category: baseTpl.category as any,
-    location: baseTpl.location,
-    purchaseDate,
-    nbv,
-    nbvNum: nbvValNum,
-    netBookValue: nbv,
-    grossValue,
-    capitalizedCost: grossValue,
-    accumDep,
-    accumulatedDep: accumDep,
-    status,
-    custodian: baseTpl.custodian,
-    serialNo: `${baseTpl.model.split("-")[0]}-${year}-${numStr}`,
-    model: baseTpl.model,
-    usefulLife: `${baseTpl.life} Years`,
-    condition,
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_ASSET: FixedAsset = {
+  id: "",
+  name: "",
+  category: "",
+  location: "",
+  purchaseDate: "",
+  nbv: "",
+  nbvNum: 0,
+  grossValue: "",
+  accumDep: "",
+  status: "Active",
+  custodian: "",
+  serialNo: "",
+  model: "",
+  usefulLife: "",
+  condition: "New",
+};
 
 function FixedAssetsFormPage() {
-  const [assets, setAssets] = useState<FixedAsset[]>(INITIAL_ASSETS);
+  const [assets, setAssets] = usePersistentState<FixedAsset[]>("asset-management.fixed-assets", "Fixed Assets Form", "assets", []);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedStatus, setSelectedStatus] = useState("All");
@@ -240,7 +199,7 @@ function FixedAssetsFormPage() {
   const [isTransferOpen, setIsTransferOpen] = useState(false);
   const [isVerifyOpen, setIsVerifyOpen] = useState(false);
   const [isDisposalOpen, setIsDisposalOpen] = useState(false);
-  const [activeAsset, setActiveAsset] = useState<FixedAsset>(INITIAL_ASSETS[0]);
+  const [activeAsset, setActiveAsset] = useState<FixedAsset>(EMPTY_ASSET);
 
   // Form State for Create Fixed Asset
   const [newAsset, setNewAsset] = useState({

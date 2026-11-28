@@ -76,46 +76,13 @@ export const Route = createFileRoute("/management/security-management/informatio
 });
 
 
-const ASSETS_BY_TYPE_DATA = [
-  { name: "Documents", value: 28, color: "#3B82F6" },
-  { name: "Database", value: 18, color: "#10B981" },
-  { name: "Engineering Data", value: 12, color: "#06B6D4" },
-  { name: "Source Code", value: 10, color: "#8B5CF6" },
-  { name: "Customer Data", value: 8, color: "#F59E0B" },
-  { name: "Financial Data", value: 6, color: "#EC4899" },
-  { name: "HR Data", value: 6, color: "#6366F1" },
-  { name: "IoT / EVSE Data", value: 6, color: "#14B8A6" },
-  { name: "Emails", value: 4, color: "#64748B" },
-  { name: "Others", value: 2, color: "#94A3B8" },
-];
+const ASSETS_BY_TYPE_DATA = [];
 
-const CLASSIFICATION_BARS = [
-  { name: "Internal", count: 842, color: "#10B981" },
-  { name: "Confidential", count: 684, color: "#F59E0B" },
-  { name: "Restricted", count: 142, color: "#EF4444" },
-  { name: "Critical", count: 38, color: "#881337" },
-  { name: "Public", count: 780, color: "#3B82F6" },
-];
+const CLASSIFICATION_BARS = [];
 
-const LIFECYCLE_PIE_DATA = [
-  { name: "Create", value: 6, color: "#3B82F6" },
-  { name: "Classify", value: 18, color: "#06B6D4" },
-  { name: "Store", value: 32, color: "#10B981" },
-  { name: "Use", value: 20, color: "#8B5CF6" },
-  { name: "Share", value: 8, color: "#F59E0B" },
-  { name: "Retain", value: 8, color: "#EC4899" },
-  { name: "Archive", value: 5, color: "#64748B" },
-  { name: "Dispose", value: 3, color: "#EF4444" },
-];
+const LIFECYCLE_PIE_DATA = [];
 
-const INCIDENT_TREND = [
-  { month: "Apr", incidents: 8, resolved: 7 },
-  { month: "May", incidents: 10, resolved: 9 },
-  { month: "Jun", incidents: 12, resolved: 11 },
-  { month: "Jul", incidents: 7, resolved: 8 },
-  { month: "Aug", incidents: 9, resolved: 8 },
-  { month: "Sep", incidents: 5, resolved: 7 },
-];
+const INCIDENT_TREND = [];
 
 const PAGE_DATASET = { ASSETS_BY_TYPE_DATA, CLASSIFICATION_BARS, LIFECYCLE_PIE_DATA, INCIDENT_TREND };
 

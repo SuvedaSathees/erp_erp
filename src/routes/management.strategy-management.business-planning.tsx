@@ -80,29 +80,11 @@ const PLANNING_STAGES = [
   { id: 8, name: "Closed", status: "pending" },
 ];
 
-const FORECAST_DATA = [
-  { year: "FY25", revenue: 85, ebitda: 22, netProfit: 14 },
-  { year: "FY26", revenue: 115, ebitda: 31, netProfit: 21 },
-  { year: "FY27", revenue: 155, ebitda: 44, netProfit: 30 },
-  { year: "FY28", revenue: 205, ebitda: 60, netProfit: 42 },
-  { year: "FY29", revenue: 270, ebitda: 82, netProfit: 58 },
-];
+const FORECAST_DATA = [];
 
-const BUDGET_VS_ACTUAL_DATA = [
-  { category: "Capex", planned: 45, actual: 40 },
-  { category: "Opex", planned: 28, actual: 26 },
-  { category: "R&D", planned: 18, actual: 15 },
-  { category: "Marketing", planned: 12, actual: 11 },
-  { category: "Operations", planned: 22, actual: 20 },
-];
+const BUDGET_VS_ACTUAL_DATA = [];
 
-const PLAN_OBJECTIVES = [
-    { id: 1, name: "Achieve ₹120 Cr Revenue", category: "Financial", target: "120 Cr", progress: 65, status: "On Track" },
-    { id: 2, name: "Achieve 15% EBITDA Margin", category: "Financial", target: "15%", progress: 60, status: "On Track" },
-    { id: 3, name: "Deploy 5,000 Charging Stations", category: "Customer", target: "5,000", progress: 40, status: "At Risk" },
-    { id: 4, name: "Launch 3 New Products", category: "Innovation", target: "3", progress: 33, status: "At Risk" },
-    { id: 5, name: "Achieve 90% Customer Satisfaction", category: "Customer", target: "90%", progress: 75, status: "On Track" },
-  ];
+const PLAN_OBJECTIVES = [];
 
 const PAGE_DATASET = { PLANNING_STAGES, FORECAST_DATA, BUDGET_VS_ACTUAL_DATA, objectives: PLAN_OBJECTIVES };
 
@@ -134,13 +116,7 @@ function BusinessPlanningPage() {
   const [objectives, setObjectives] = usePersistentState("strategy-management.business-planning", "Business Planning", "objectives", PLAN_OBJECTIVES);
 
   // Strategic Initiatives
-  const [initiatives] = useState([
-    { id: 1, name: "Highway Charging Network", owner: "S. Ravi", budget: 35.0, progress: 70, status: "On Track" },
-    { id: 2, name: "Manufacturing Scale-up", owner: "M. Prakash", budget: 18.0, progress: 50, status: "At Risk" },
-    { id: 3, name: "Franchise Expansion", owner: "K. Meena", budget: 12.0, progress: 45, status: "At Risk" },
-    { id: 4, name: "Product R&D (Gen 2)", owner: "A. Khan", budget: 10.0, progress: 30, status: "At Risk" },
-    { id: 5, name: "Digital Platform & IoT", owner: "P. Nithya", budget: 8.0, progress: 60, status: "On Track" },
-  ]);
+  const [initiatives] = usePersistentState<{ id: number; name: string; owner: string; budget: number; progress: number; status: string }[]>("strategy-management.business-planning", "Business Planning", "initiatives", []);
 
   // Plan Milestones
   const [milestones] = useState([

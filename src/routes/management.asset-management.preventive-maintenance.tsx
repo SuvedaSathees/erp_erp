@@ -62,6 +62,7 @@ import { toast } from "sonner";
 import { openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 import { openAssistant } from "@/lib/assistant";
+import { usePersistentState } from "@/services/moduleDatasetService";
 // HMR verified: all Lucide icons defined
 
 export const Route = createFileRoute("/management/asset-management/preventive-maintenance")({
@@ -109,41 +110,23 @@ const BASE_PM_TEMPLATES = [
   { asset: "Laser Cutting Machine 6kW", act: "Optical Lens & Gas Purge", freq: "7 Days", prio: "Critical" as const, team: "Specialized OEM", comp: 99 },
 ];
 
-const INITIAL_PM_PLANS: PMPlanItem[] = Array.from({ length: 86 }, (_, i) => {
-  const tpl = BASE_PM_TEMPLATES[i % BASE_PM_TEMPLATES.length];
-  const numStr = String(682 + i).padStart(5, "0");
-  const day = ((i * 3) % 28) + 1;
-  const status: "Due" | "Scheduled" | "Overdue" | "In Progress" | "Completed" | "Suspended" =
-    i % 7 === 0 ? "Due" :
-    i % 8 === 0 ? "Overdue" :
-    i % 9 === 0 ? "In Progress" :
-    i % 10 === 0 ? "Completed" : "Scheduled";
-
-  const assetName = i < BASE_PM_TEMPLATES.length ? tpl.asset : `${tpl.asset} Unit #${Math.floor(i / BASE_PM_TEMPLATES.length) + 1}`;
-  const nextDueDate = `${String(day).padStart(2, "0")} Sep 2026`;
-
-  return {
-    id: `PM-2026-${numStr}`,
-    asset: assetName,
-    equipmentName: assetName,
-    assetTag: `TAG-${tpl.asset.slice(0, 3).toUpperCase()}-${numStr.slice(-3)}`,
-    activity: tpl.act,
-    interval: tpl.freq,
-    frequency: tpl.freq,
-    lastDone: `${String(((day + 10) % 28) + 1).padStart(2, "0")} Aug 2026`,
-    nextDue: nextDueDate,
-    nextDueDate,
-    priority: tpl.prio,
-    status,
-    team: tpl.team,
-    compliance: `${tpl.comp}%`,
-    complianceNum: tpl.comp,
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_PM_PLAN: PMPlanItem = {
+  id: "",
+  asset: "",
+  activity: "",
+  frequency: "",
+  nextDueDate: "",
+  priority: "Critical",
+  status: "Due",
+  team: "",
+  compliance: "",
+  complianceNum: 0,
+};
 
 function PreventiveMaintenanceFormPage() {
-  const [pmPlans, setPmPlans] = useState<PMPlanItem[]>(INITIAL_PM_PLANS);
-  const [activePlan, setActivePlan] = useState<PMPlanItem>(INITIAL_PM_PLANS[0]);
+  const [pmPlans, setPmPlans] = usePersistentState<PMPlanItem[]>("asset-management.preventive-maintenance", "Preventive Maintenance Form", "pmPlans", []);
+  const [activePlan, setActivePlan] = useState<PMPlanItem>(EMPTY_PM_PLAN);
   const [selectedFilter, setSelectedFilter] = useState("All 682");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

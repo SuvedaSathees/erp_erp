@@ -49,6 +49,7 @@ import {
   CartesianGrid,
 } from "recharts";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/crm-management/sales-pipeline-management")({
   head: () => ({
     meta: [
@@ -108,35 +109,69 @@ export interface PipelineRecord {
   forecastAccuracy: number;
 }
 
-const INITIAL_PIPELINES: PipelineRecord[] = [
-  {
-    id: "PIPE-001",
-    pipelineNumber: "PIPE-2024-00045",
-    pipelineName: "Q2 FY 2024 Pipeline",
-    pipelineType: "Enterprise Sales",
-    period: "Quarterly",
-    status: "Active",
-    businessUnit: "Industrial Solutions",
-    salesTeam: "Industrial Sales Team",
-    branch: "Mumbai Branch",
-    territory: "West Zone",
-    pipelineOwner: { name: "Rahul Sharma", avatar: "RS", email: "rahul.sharma@magnertia.com" },
-    startDate: "2024-04-01",
-    endDate: "2024-06-30",
-    currency: "INR - Indian Rupee",
-    description: "Q2 Pipeline for Industrial Automation & Control Systems across West Zone.",
-
-    totalPipelineValue: 24850000,
-    weightedPipelineValue: 14980000,
-    openOpportunities: 23,
-    closedWonValue: 4820000,
-    closedLostValue: 2340000,
-    winRate: 64,
-    avgDealSize: 1775000,
-    avgSalesCycleDays: 52,
-    forecastAccuracy: 85,
+// Shown when nothing has been entered yet.
+const EMPTY_PIPELINE_RECORD: PipelineRecord = {
+  id: "",
+  pipelineNumber: "",
+  pipelineName: "",
+  pipelineType: "Enterprise Sales",
+  period: "Monthly",
+  status: "Active",
+  businessUnit: "",
+  salesTeam: "",
+  branch: "",
+  territory: "",
+  pipelineOwner: {
+    name: "",
+    avatar: "",
+    email: "",
   },
-];
+  startDate: "",
+  endDate: "",
+  currency: "",
+  description: "",
+  totalPipelineValue: 0,
+  weightedPipelineValue: 0,
+  openOpportunities: 0,
+  closedWonValue: 0,
+  closedLostValue: 0,
+  winRate: 0,
+  avgDealSize: 0,
+  avgSalesCycleDays: 0,
+  forecastAccuracy: 0,
+};
+
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_PIPELINE: PipelineRecord = {
+  id: "",
+  pipelineNumber: "",
+  pipelineName: "",
+  pipelineType: "Enterprise Sales",
+  period: "Monthly",
+  status: "Active",
+  businessUnit: "",
+  salesTeam: "",
+  branch: "",
+  territory: "",
+  pipelineOwner: {
+    name: "",
+    avatar: "",
+    email: "",
+  },
+  startDate: "",
+  endDate: "",
+  currency: "",
+  description: "",
+  totalPipelineValue: 0,
+  weightedPipelineValue: 0,
+  openOpportunities: 0,
+  closedWonValue: 0,
+  closedLostValue: 0,
+  winRate: 0,
+  avgDealSize: 0,
+  avgSalesCycleDays: 0,
+  forecastAccuracy: 0,
+};
 
 const STAGE_CARDS_DATA = [
   { num: 1, name: "Lead Qualified", value: "₹ 12,50,000", prob: "10%", count: "2 Opportunities", color: "border-slate-300 text-slate-700 bg-slate-100" },
@@ -186,7 +221,7 @@ const PIPELINE_BY_OWNER_DATA = [
 ];
 
 function SalesPipelineManagementPage() {
-  const [pipelines, setPipelines] = useState<PipelineRecord[]>(INITIAL_PIPELINES);
+  const [pipelines, setPipelines] = usePersistentState<PipelineRecord[]>("crm-management.sales-pipeline-management", "Sales Pipeline Management", "pipelines", []);
   const [selectedPipeId, setSelectedPipeId] = useState<string>("PIPE-001");
 
   // Modal Dialogs
@@ -200,7 +235,7 @@ function SalesPipelineManagementPage() {
   };
 
   const currentPipe = useMemo(() => {
-    return pipelines.find((p) => p.id === selectedPipeId) || pipelines[0];
+    return pipelines.find((p) => p.id === selectedPipeId) || pipelines[0] || EMPTY_PIPELINE_RECORD;
   }, [pipelines, selectedPipeId]);
 
   const [formState, setFormState] = useState<PipelineRecord>(currentPipe);
@@ -845,7 +880,7 @@ function SalesPipelineManagementPage() {
                   onClick={() => {
                     const name = (document.getElementById("new-pipe-name") as HTMLInputElement)?.value || "New Pipeline";
                     const newObj: PipelineRecord = {
-                      ...INITIAL_PIPELINES[0],
+                      ...EMPTY_PIPELINE,
                       id: `PIPE-00${Math.floor(Math.random() * 900 + 100)}`,
                       pipelineNumber: `PIPE-2024-000${Math.floor(Math.random() * 900 + 100)}`,
                       pipelineName: name,

@@ -71,6 +71,7 @@ import {
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/procurement-management/vendor-evaluation")({
   head: () => ({
     meta: [
@@ -170,40 +171,29 @@ const EVALUATION_VENDORS = [
 ];
 
 const INITIAL_VENDOR_HEADER = {
-  vendorName: "ElectroMax Solutions Pvt. Ltd.",
-  vendorBadge: "Verified Supplier",
-  supplierId: "SUP-000184",
-  supplierCode: "EMS-184",
-  sinceDate: "15 Mar 2022",
-  overallScore: 88.5,
-  stars: 5,
-  classification: "Preferred Supplier (Tier 1)",
-  accountStatus: "Approved & Certified",
-  auditPeriod: "FY 2026-27 (Annual Audit Cycle)",
-  auditLead: "Quality & Sourcing Audit Council",
-  auditDate: "26 Aug 2026",
-  // Evaluation Performance Metrics
-  qualityScore: 92,
-  qualityPpm: "142 PPM",
-  otifScore: 88,
-  otifPercent: "94.8%",
-  priceScore: 85,
-  priceSavings: "-3.2% vs Benchmark",
-  complianceScore: 95,
-  capaSummary: "1 In Progress, 1 Resolved",
+  vendorName: "",
+  vendorBadge: "",
+  supplierId: "",
+  supplierCode: "",
+  sinceDate: "",
+  overallScore: 0,
+  stars: 0,
+  classification: "",
+  accountStatus: "",
+  auditPeriod: "",
+  auditLead: "",
+  auditDate: "",
+  qualityScore: 0,
+  qualityPpm: "",
+  otifScore: 0,
+  otifPercent: "",
+  priceScore: 0,
+  priceSavings: "",
+  complianceScore: 0,
+  capaSummary: "",
 };
 
-const INITIAL_DOC_EXPIRIES: VendorDocExpiry[] = [
-  { id: 1, name: "ISO 9001:2015 Certificate", expiryDate: "15 Jun 2027", status: "Valid", action: "View" },
-  { id: 2, name: "MSME Certificate", expiryDate: "31 Mar 2027", status: "Expiring Soon", action: "Upload" },
-  { id: 3, name: "Insurance Certificate", expiryDate: "12 Sep 2026", status: "Expiring", action: "Upload" },
-  { id: 4, name: "Factory License", expiryDate: "10 Dec 2026", status: "Valid", action: "View" },
-];
 
-const INITIAL_OPEN_POS: VendorOpenPO[] = [
-  { poNumber: "PO-2026-00421", poDate: "20 Aug 2026", buyer: "Magnertia Manufacturing Ltd.", totalValue: 2450000.0, deliverBy: "15 Sep 2026", orderStatus: "Partially Delivered" },
-  { poNumber: "PO-2026-00418", poDate: "18 Aug 2026", buyer: "Magnertia Manufacturing Ltd.", totalValue: 1180000.0, deliverBy: "05 Sep 2026", orderStatus: "Accepted" },
-];
 
 interface CAPTicket {
   id: number;
@@ -216,28 +206,6 @@ interface CAPTicket {
   owner: string;
 }
 
-const INITIAL_CAP_TICKETS: CAPTicket[] = [
-  {
-    id: 1,
-    ticketNo: "CAP-2026-0012",
-    issue: "Calibration certificate renewal for batch testing multimeters",
-    category: "Quality",
-    severity: "Minor",
-    targetDate: "15 Jul 2026",
-    status: "Resolved",
-    owner: "Amit Verma (Vendor QA)",
-  },
-  {
-    id: 2,
-    ticketNo: "CAP-2026-0015",
-    issue: "Lead-time adherence for high-voltage contactors during peak order cycles",
-    category: "Delivery",
-    severity: "Major",
-    targetDate: "30 Sep 2026",
-    status: "In Progress",
-    owner: "Supply Chain Team",
-  },
-];
 
 function VendorEvaluationPage() {
   // Navigation & Active Tab
@@ -245,9 +213,9 @@ function VendorEvaluationPage() {
 
   // State
   const [vendor, setVendor] = useState(INITIAL_VENDOR_HEADER);
-  const [docExpiries, setDocExpiries] = useState<VendorDocExpiry[]>(INITIAL_DOC_EXPIRIES);
-  const [openPos, setOpenPos] = useState<VendorOpenPO[]>(INITIAL_OPEN_POS);
-  const [capTickets, setCapTickets] = useState<CAPTicket[]>(INITIAL_CAP_TICKETS);
+  const [docExpiries, setDocExpiries] = usePersistentState<VendorDocExpiry[]>("procurement-management.vendor-evaluation", "Vendor Evaluation", "docExpiries", []);
+  const [openPos, setOpenPos] = usePersistentState<VendorOpenPO[]>("procurement-management.vendor-evaluation", "Vendor Evaluation", "openPos", []);
+  const [capTickets, setCapTickets] = usePersistentState<CAPTicket[]>("procurement-management.vendor-evaluation", "Vendor Evaluation", "capTickets", []);
 
   // Modals
   const [showNewEvalModal, setShowNewEvalModal] = useState<boolean>(false);

@@ -65,6 +65,7 @@ import {
 import { toast } from "sonner";
 import { emailPageReport, savePageState, openPageFiles } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export interface WbsBudgetChildItem {
   code: string;
   desc: string;
@@ -92,274 +93,7 @@ export interface WbsBudgetRegisterItem {
   children?: WbsBudgetChildItem[];
 }
 
-const INITIAL_WBS_BUDGETS: WbsBudgetRegisterItem[] = [
-  {
-    code: "1.0",
-    desc: "Project Management",
-    budget: 12.0,
-    committed: 8.0,
-    actual: 3.0,
-    forecast: 11.0,
-    variance: 1.0,
-    variancePct: 8.33,
-    utilization: 25.0,
-    status: "Monitor",
-    children: [
-      {
-        code: "1.1",
-        desc: "PMO & Project Controls",
-        budget: 7.0,
-        committed: 5.0,
-        actual: 2.0,
-        forecast: 6.5,
-        variance: 0.5,
-        variancePct: 7.14,
-        utilization: 28.57,
-        status: "Monitor",
-      },
-      {
-        code: "1.2",
-        desc: "Steering Committee & Audits",
-        budget: 5.0,
-        committed: 3.0,
-        actual: 1.0,
-        forecast: 4.5,
-        variance: 0.5,
-        variancePct: 10.0,
-        utilization: 20.0,
-        status: "On Track",
-      },
-    ],
-  },
-  {
-    code: "2.0",
-    desc: "Engineering",
-    budget: 18.0,
-    committed: 14.0,
-    actual: 9.0,
-    forecast: 20.8,
-    variance: -2.8,
-    variancePct: -15.56,
-    utilization: 50.0,
-    status: "Over Budget",
-    children: [
-      {
-        code: "2.1",
-        desc: "Electrical Architecture & Schematics",
-        budget: 6.5,
-        committed: 5.8,
-        actual: 3.8,
-        forecast: 7.6,
-        variance: -1.1,
-        variancePct: -16.92,
-        utilization: 58.46,
-        status: "Over Budget",
-      },
-      {
-        code: "2.2",
-        desc: "Mechanical CAD & CFD Enclosure",
-        budget: 6.5,
-        committed: 5.2,
-        actual: 3.4,
-        forecast: 7.4,
-        variance: -0.9,
-        variancePct: -13.85,
-        utilization: 52.31,
-        status: "Over Budget",
-      },
-      {
-        code: "2.3",
-        desc: "Firmware & CAN Telemetry",
-        budget: 5.0,
-        committed: 3.0,
-        actual: 1.8,
-        forecast: 5.8,
-        variance: -0.8,
-        variancePct: -16.0,
-        utilization: 36.0,
-        status: "Over Budget",
-      },
-    ],
-  },
-  {
-    code: "3.0",
-    desc: "Procurement",
-    budget: 85.0,
-    committed: 70.0,
-    actual: 42.0,
-    forecast: 86.0,
-    variance: -1.0,
-    variancePct: -1.18,
-    utilization: 49.41,
-    status: "Over Budget",
-    children: [
-      {
-        code: "3.1",
-        desc: "SiC Power Converter Assemblies",
-        budget: 55.0,
-        committed: 48.0,
-        actual: 30.0,
-        forecast: 55.8,
-        variance: -0.8,
-        variancePct: -1.45,
-        utilization: 54.55,
-        status: "Over Budget",
-      },
-      {
-        code: "3.2",
-        desc: "High Voltage Cables & Contactors",
-        budget: 30.0,
-        committed: 22.0,
-        actual: 12.0,
-        forecast: 30.2,
-        variance: -0.2,
-        variancePct: -0.67,
-        utilization: 40.0,
-        status: "Monitor",
-      },
-    ],
-  },
-  {
-    code: "4.0",
-    desc: "Production",
-    budget: 32.0,
-    committed: 24.0,
-    actual: 18.0,
-    forecast: 33.0,
-    variance: -1.0,
-    variancePct: -3.13,
-    utilization: 56.25,
-    status: "High Usage",
-    children: [
-      {
-        code: "4.1",
-        desc: "Sheet Metal & CNC Milling",
-        budget: 18.0,
-        committed: 14.5,
-        actual: 11.2,
-        forecast: 18.8,
-        variance: -0.8,
-        variancePct: -4.44,
-        utilization: 62.22,
-        status: "High Usage",
-      },
-      {
-        code: "4.2",
-        desc: "PCB Surface Mount & Loom Harnessing",
-        budget: 14.0,
-        committed: 9.5,
-        actual: 6.8,
-        forecast: 14.2,
-        variance: -0.2,
-        variancePct: -1.43,
-        utilization: 48.57,
-        status: "Monitor",
-      },
-    ],
-  },
-  {
-    code: "5.0",
-    desc: "Installation",
-    budget: 18.0,
-    committed: 8.0,
-    actual: 6.0,
-    forecast: 17.0,
-    variance: 1.0,
-    variancePct: 5.56,
-    utilization: 33.33,
-    status: "Monitor",
-    children: [
-      {
-        code: "5.1",
-        desc: "Civil Foundation & Rigging",
-        budget: 10.0,
-        committed: 5.0,
-        actual: 4.0,
-        forecast: 9.5,
-        variance: 0.5,
-        variancePct: 5.0,
-        utilization: 40.0,
-        status: "Monitor",
-      },
-      {
-        code: "5.2",
-        desc: "Grid Interconnection & Substation",
-        budget: 8.0,
-        committed: 3.0,
-        actual: 2.0,
-        forecast: 7.5,
-        variance: 0.5,
-        variancePct: 6.25,
-        utilization: 25.0,
-        status: "On Track",
-      },
-    ],
-  },
-  {
-    code: "6.0",
-    desc: "Commissioning",
-    budget: 8.0,
-    committed: 4.5,
-    actual: 2.4,
-    forecast: 8.0,
-    variance: 0.0,
-    variancePct: 0.0,
-    utilization: 30.0,
-    status: "On Track",
-    children: [
-      {
-        code: "6.1",
-        desc: "Dielectric Safety & Telemetry Sync",
-        budget: 4.0,
-        committed: 2.5,
-        actual: 1.4,
-        forecast: 4.0,
-        variance: 0.0,
-        variancePct: 0.0,
-        utilization: 35.0,
-        status: "On Track",
-      },
-      {
-        code: "6.2",
-        desc: "OCPP Central Cloud Validation",
-        budget: 4.0,
-        committed: 2.0,
-        actual: 1.0,
-        forecast: 4.0,
-        variance: 0.0,
-        variancePct: 0.0,
-        utilization: 25.0,
-        status: "On Track",
-      },
-    ],
-  },
-  {
-    code: "7.0",
-    desc: "Project Closure",
-    budget: 2.0,
-    committed: 0.0,
-    actual: 0.0,
-    forecast: 2.0,
-    variance: 0.0,
-    variancePct: 0.0,
-    utilization: 0.0,
-    status: "On Track",
-    children: [
-      {
-        code: "7.1",
-        desc: "As-Built Dossier & Warranty Handover",
-        budget: 2.0,
-        committed: 0.0,
-        actual: 0.0,
-        forecast: 2.0,
-        variance: 0.0,
-        variancePct: 0.0,
-        utilization: 0.0,
-        status: "On Track",
-      },
-    ],
-  },
-];
+
 
 export const Route = createFileRoute("/management/project-management/budget-control")({
   head: () => ({
@@ -375,7 +109,7 @@ export const Route = createFileRoute("/management/project-management/budget-cont
 });
 
 function BudgetControlFormPage() {
-  const [wbsBudgets, setWbsBudgets] = useState<WbsBudgetRegisterItem[]>(INITIAL_WBS_BUDGETS);
+  const [wbsBudgets, setWbsBudgets] = usePersistentState<WbsBudgetRegisterItem[]>("project-management.budget-control", "Budget Control Form", "wbsBudgets", []);
   const [expandedCodes, setExpandedCodes] = useState<Set<string>>(new Set(["2.0"]));
   const [isFavorite, setIsFavorite] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -458,7 +192,6 @@ function BudgetControlFormPage() {
     setIsRefreshing(true);
     setTimeout(() => {
       setIsRefreshing(false);
-      setWbsBudgets(INITIAL_WBS_BUDGETS);
       handleClearFilters();
       toast.success("Budget baseline, PO commitments and actuals refreshed from SAP/ERP.");
     }, 450);

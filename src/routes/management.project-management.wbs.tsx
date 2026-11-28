@@ -71,6 +71,37 @@ import {
 } from "@/services/projectPlanningService";
 import { savePageState, emailPageReport } from "@/lib/pageActions";
 
+// Shown when nothing has been entered yet.
+const EMPTY_WBS_ELEMENT: WbsElement = {
+  id: "",
+  code: "",
+  name: "",
+  type: "Phase",
+  level: 0,
+  parentCode: "",
+  version: "",
+  status: "Planned",
+  percent: 0,
+  owner: "",
+  department: "",
+  businessUnit: "",
+  plannedStart: "",
+  plannedFinish: "",
+  duration: "",
+  calendar: "",
+  priority: "Critical",
+  critical: false,
+  budget: "",
+  budgetValue: 0,
+  committed: "",
+  actual: "",
+  remaining: "",
+  description: "",
+  deliverables: [],
+  activities: [],
+  weightage: 0,
+};
+
 export const Route = createFileRoute("/management/project-management/wbs")({
   head: () => ({
     meta: [
@@ -140,7 +171,7 @@ function WbsFormPage() {
   });
 
   const selectedWbs = useMemo(() => {
-    return wbsList.find((w) => w.code === selectedWbsCode) || wbsList[0];
+    return wbsList.find((w) => w.code === selectedWbsCode) || wbsList[0] || EMPTY_WBS_ELEMENT;
   }, [wbsList, selectedWbsCode]);
 
   // Filtered WBS list

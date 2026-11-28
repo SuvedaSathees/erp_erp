@@ -52,6 +52,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/vendor-ecosystem-development",
 )({
@@ -238,24 +239,10 @@ function VendorEcosystemDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Vendor_Registration.pdf", type: "PDF Document", size: "512 KB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Company_Profile.pdf", type: "PDF Document", size: "740 KB", date: "16 May 2024", uploader: "Vikram Mehta" },
-    { id: "3", name: "Financial_Statements.pdf", type: "PDF Document", size: "2.3 MB", date: "16 May 2024", uploader: "Neha Jain" },
-    { id: "4", name: "Quality_Certificates.pdf", type: "PDF Document", size: "956 KB", date: "15 May 2024", uploader: "Neha Singh" },
-    { id: "5", name: "Audit_Report.pdf", type: "PDF Document", size: "1.1 MB", date: "14 May 2024", uploader: "Neha Singh" },
-    { id: "6", name: "NDA_Contracts.pdf", type: "PDF Document", size: "1.8 MB", date: "13 May 2024", uploader: "Rajat Kapoor" },
-    { id: "7", name: "ESG_Report.pdf", type: "PDF Document", size: "860 KB", date: "12 May 2024", uploader: "Anita Verma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.vendor-ecosystem-development", "Vendor Ecosystem Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "04:20 PM", user: "Rahul Sharma", action: "Updated Procurement Spend (₹50 Cr) and AI Cost Optimization (₹4.2 Cr)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Rajat Kapoor", action: "Uploaded NDA_Contracts.pdf and Audit_Report.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Vendor Score (89/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Neha Jain", action: "Finance Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "10:15 AM", user: "Rahul Sharma", action: "Vendor Ecosystem Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.vendor-ecosystem-development", "Vendor Ecosystem Development", "activityHistory", []);
 
   // Calculate Overall Vendor Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

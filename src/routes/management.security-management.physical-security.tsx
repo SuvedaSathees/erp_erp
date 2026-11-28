@@ -75,38 +75,13 @@ export const Route = createFileRoute("/management/security-management/physical-s
   component: PhysicalSecurityPage,
 });
 
-const ACCESS_ACTIVITY_7DAYS = [
-  { day: "22 Sep", employee: 380, visitor: 22, contractor: 15 },
-  { day: "23 Sep", employee: 420, visitor: 28, contractor: 18 },
-  { day: "24 Sep", employee: 450, visitor: 32, contractor: 20 },
-  { day: "25 Sep", employee: 440, visitor: 25, contractor: 16 },
-  { day: "26 Sep", employee: 460, visitor: 30, contractor: 19 },
-  { day: "27 Sep", employee: 240, visitor: 12, contractor: 8 },
-  { day: "28 Sep", employee: 486, visitor: 27, contractor: 18 },
-];
+const ACCESS_ACTIVITY_7DAYS = [];
 
-const INCIDENT_STATUS_DATA = [
-  { name: "Unauthorized Access", count: 2, color: "#EF4444" },
-  { name: "Theft", count: 1, color: "#F97316" },
-  { name: "Vandalism", count: 1, color: "#FBBF24" },
-  { name: "CCTV Failure", count: 1, color: "#06B6D4" },
-];
+const INCIDENT_STATUS_DATA = [];
 
-const CCTV_HEALTH_DATA = [
-  { name: "Online", count: 94, pct: "97.9%", color: "#10B981" },
-  { name: "Offline", count: 2, pct: "2.1%", color: "#EF4444" },
-  { name: "Maintenance", count: 0, pct: "0%", color: "#F59E0B" },
-];
+const CCTV_HEALTH_DATA = [];
 
-const PATROL_COMPLIANCE_DATA = [
-  { day: "22 Sep", scheduled: 24, completed: 23, compliance: 95.8 },
-  { day: "23 Sep", scheduled: 24, completed: 24, compliance: 100 },
-  { day: "24 Sep", scheduled: 24, completed: 22, compliance: 91.6 },
-  { day: "25 Sep", scheduled: 24, completed: 23, compliance: 95.8 },
-  { day: "26 Sep", scheduled: 24, completed: 24, compliance: 100 },
-  { day: "27 Sep", scheduled: 24, completed: 24, compliance: 100 },
-  { day: "28 Sep", scheduled: 24, completed: 23, compliance: 97.2 },
-];
+const PATROL_COMPLIANCE_DATA = [];
 
 const PAGE_DATASET = { ACCESS_ACTIVITY_7DAYS, INCIDENT_STATUS_DATA, CCTV_HEALTH_DATA, PATROL_COMPLIANCE_DATA };
 

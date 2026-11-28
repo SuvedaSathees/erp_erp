@@ -111,6 +111,7 @@ import {
   type ComplianceEvidenceItem,
 } from "@/services/regulatoryComplianceService";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/management/risk-management/regulatory-compliance"
 )({
@@ -207,11 +208,7 @@ function RegulatoryCompliancePage() {
     remarks: "Timely monthly filing with reconciled input tax credit",
   });
 
-  const [actionsList, setActionsList] = useState([
-    { id: "CAPA-2026-01", description: "Reconcile vendor ITC mis-matches on GSTR-2B", owner: "K. Ramanathan", dueDate: "2026-03-31", status: "In Progress", priority: "High" },
-    { id: "CAPA-2026-02", description: "Implement automated HSN validation on outward sales invoice", owner: "S. Priya", dueDate: "2026-04-10", status: "Open", priority: "Medium" },
-    { id: "CAPA-2026-03", description: "Audit trail archival verification for FY 2024-25 records", owner: "D. Mehra", dueDate: "2026-04-25", status: "Verified", priority: "Low" },
-  ]);
+  const [actionsList, setActionsList] = usePersistentState<{ id: string; description: string; owner: string; dueDate: string; status: string; priority: string }[]>("risk-management.regulatory-compliance", "Regulatory Compliance", "actionsList", []);
 
   const [inspectionsList, setInspectionsList] = useState([
     { id: "INS-2026-01", agency: "Central GST Commissionerate", date: "2026-01-15", auditor: "Superintendent Range-IV", scope: "Input Tax Credit Audit", result: "Conform", findings: 0 },

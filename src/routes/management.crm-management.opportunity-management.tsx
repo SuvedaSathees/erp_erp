@@ -69,6 +69,7 @@ import {
   CartesianGrid,
 } from "recharts";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/crm-management/opportunity-management")({
   head: () => ({
     meta: [
@@ -177,122 +178,121 @@ export interface OpportunityRecord {
   proposalDueDate: string;
 }
 
-const INITIAL_OPPORTUNITIES: OpportunityRecord[] = [
-  {
-    id: "OPP-001",
-    opportunityNumber: "OPP-2024-000256",
-    opportunityName: "Industrial Automation Project",
-    opportunityType: "New Business",
-    status: "Active",
-    stage: "Solution / Demo",
-    owner: { name: "Rahul Sharma", avatar: "RS", email: "rahul.sharma@magnertia.com" },
-    accountName: "Acme Automation Pvt. Ltd.",
-    salesTeam: "Industrial Sales Team",
-    businessUnit: "Industrial Solutions",
-    branch: "Mumbai Branch",
-    territory: "West Zone",
-    sourceLead: "LEAD-2024-000485",
-    createdDate: "15 Apr 2024 09:30 AM",
-    expectedCloseDate: "2024-06-30",
-    probability: 60,
-    forecastCategory: "Pipeline",
-    description: "Supply and implementation of PLC, SCADA and HMI systems for new manufacturing line. Includes integration, installation and training.",
-
-    productValue: 4250000,
-    serviceValue: 500000,
-    installationValue: 200000,
-    amcValue: 120000,
-    otherValue: 0,
-    grossValue: 5070000,
-    discountValue: 250000,
-    netOpportunityValue: 4820000,
-    expectedRevenue: 2892000,
-    currency: "INR",
-
-    needRating: 5,
-    authorityRating: 4,
-    budgetRating: 3,
-    timelineRating: 4,
-    strategicFitRating: 5,
-    technicalFitRating: 5,
-    commercialFitRating: 4,
-    qualificationScore: 78,
-    qualificationStatus: "Qualified",
-
-    nextAction: "Product Demo at Site",
-    nextActionDate: "22 May 2024 11:00 AM",
-    nextActionPriority: "High",
-    assignedTo: "Rahul Sharma",
-
-    topRisk: "Competitor Price Pressure",
-    riskScore: 12,
-    riskSeverity: "Medium",
-    winStrategy: "Superior Technical Solution & Turnkey Execution",
-    relationshipStrength: 4.2,
-
-    stageEnteredOn: "15 May 2024",
-    lastActivityOn: "18 May 2024",
-    nextFollowUpDate: "22 May 2024",
-    proposalDueDate: "31 May 2024",
+// Shown when nothing has been entered yet.
+const EMPTY_OPPORTUNITY_RECORD: OpportunityRecord = {
+  id: "",
+  opportunityNumber: "",
+  opportunityName: "",
+  opportunityType: "New Business",
+  status: "Active",
+  stage: "Lead Qualified",
+  owner: {
+    name: "",
+    avatar: "",
+    email: "",
   },
-  {
-    id: "OPP-002",
-    opportunityNumber: "OPP-2024-000257",
-    opportunityName: "Robotic Arm Line Expansion",
-    opportunityType: "Expansion",
-    status: "Active",
-    stage: "Proposal / Quotation",
-    owner: { name: "Priya Nair", avatar: "PN", email: "priya.nair@magnertia.com" },
-    accountName: "Zenith Robotics Corp",
-    salesTeam: "Robotics Sales Team",
-    businessUnit: "Robotics & AI",
-    branch: "Bengaluru Branch",
-    territory: "South Zone",
-    sourceLead: "LEAD-2024-000486",
-    createdDate: "16 Apr 2024 10:15 AM",
-    expectedCloseDate: "2024-05-30",
-    probability: 80,
-    forecastCategory: "Commit",
-    description: "4 Units of 6-axis robotic integration arms with vision feedback feedback for warehouse automation line.",
+  accountName: "",
+  salesTeam: "",
+  businessUnit: "",
+  branch: "",
+  territory: "",
+  sourceLead: "",
+  createdDate: "",
+  expectedCloseDate: "",
+  probability: 0,
+  forecastCategory: "Pipeline",
+  description: "",
+  productValue: 0,
+  serviceValue: 0,
+  installationValue: 0,
+  amcValue: 0,
+  otherValue: 0,
+  grossValue: 0,
+  discountValue: 0,
+  netOpportunityValue: 0,
+  expectedRevenue: 0,
+  currency: "",
+  needRating: 0,
+  authorityRating: 0,
+  budgetRating: 0,
+  timelineRating: 0,
+  strategicFitRating: 0,
+  technicalFitRating: 0,
+  commercialFitRating: 0,
+  qualificationScore: 0,
+  qualificationStatus: "Qualified",
+  nextAction: "",
+  nextActionDate: "",
+  nextActionPriority: "Low",
+  assignedTo: "",
+  topRisk: "",
+  riskScore: 0,
+  riskSeverity: "Low",
+  winStrategy: "",
+  relationshipStrength: 0,
+  stageEnteredOn: "",
+  lastActivityOn: "",
+  nextFollowUpDate: "",
+  proposalDueDate: "",
+};
 
-    productValue: 16000000,
-    serviceValue: 1500000,
-    installationValue: 500000,
-    amcValue: 500000,
-    otherValue: 0,
-    grossValue: 18500000,
-    discountValue: 500000,
-    netOpportunityValue: 18000000,
-    expectedRevenue: 14400000,
-    currency: "INR",
-
-    needRating: 5,
-    authorityRating: 5,
-    budgetRating: 5,
-    timelineRating: 5,
-    strategicFitRating: 5,
-    technicalFitRating: 5,
-    commercialFitRating: 5,
-    qualificationScore: 95,
-    qualificationStatus: "Qualified",
-
-    nextAction: "Final Contract Sign-off",
-    nextActionDate: "24 May 2024 02:00 PM",
-    nextActionPriority: "Critical",
-    assignedTo: "Priya Nair",
-
-    topRisk: "Delivery Lead Time",
-    riskScore: 8,
-    riskSeverity: "Low",
-    winStrategy: "Guaranteed 4-week delivery SLA",
-    relationshipStrength: 4.8,
-
-    stageEnteredOn: "18 May 2024",
-    lastActivityOn: "19 May 2024",
-    nextFollowUpDate: "24 May 2024",
-    proposalDueDate: "20 May 2024",
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_OPPORTUNITY: OpportunityRecord = {
+  id: "",
+  opportunityNumber: "",
+  opportunityName: "",
+  opportunityType: "New Business",
+  status: "Active",
+  stage: "Lead Qualified",
+  owner: {
+    name: "",
+    avatar: "",
+    email: "",
   },
-];
+  accountName: "",
+  salesTeam: "",
+  businessUnit: "",
+  branch: "",
+  territory: "",
+  sourceLead: "",
+  createdDate: "",
+  expectedCloseDate: "",
+  probability: 0,
+  forecastCategory: "Pipeline",
+  description: "",
+  productValue: 0,
+  serviceValue: 0,
+  installationValue: 0,
+  amcValue: 0,
+  otherValue: 0,
+  grossValue: 0,
+  discountValue: 0,
+  netOpportunityValue: 0,
+  expectedRevenue: 0,
+  currency: "",
+  needRating: 0,
+  authorityRating: 0,
+  budgetRating: 0,
+  timelineRating: 0,
+  strategicFitRating: 0,
+  technicalFitRating: 0,
+  commercialFitRating: 0,
+  qualificationScore: 0,
+  qualificationStatus: "Qualified",
+  nextAction: "",
+  nextActionDate: "",
+  nextActionPriority: "Low",
+  assignedTo: "",
+  topRisk: "",
+  riskScore: 0,
+  riskSeverity: "Low",
+  winStrategy: "",
+  relationshipStrength: 0,
+  stageEnteredOn: "",
+  lastActivityOn: "",
+  nextFollowUpDate: "",
+  proposalDueDate: "",
+};
 
 const CONTACTS_MAPPED = [
   {
@@ -404,7 +404,7 @@ function OpportunityManagementPage() {
   });
 
   const dbOpps: OpportunityRecord[] = (oppsQuery.data ?? []).map((o: any) => ({
-    ...INITIAL_OPPORTUNITIES[0],
+    ...EMPTY_OPPORTUNITY,
     id: o.id,
     opportunityNumber: o.opportunityNumber,
     opportunityName: o.name,
@@ -419,7 +419,7 @@ function OpportunityManagementPage() {
     productService: o.productService ?? "",
     createdDate: new Date(o.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
   }));
-  const [opportunities, setOpportunities] = useState<OpportunityRecord[]>(INITIAL_OPPORTUNITIES);
+  const [opportunities, setOpportunities] = usePersistentState<OpportunityRecord[]>("crm-management.opportunity-management", "Opportunity Management", "opportunities", []);
   const mergedOpps = dbOpps.length > 0 ? dbOpps : opportunities;
   const [selectedOppId, setSelectedOppId] = useState<string>("OPP-001");
 
@@ -431,7 +431,7 @@ function OpportunityManagementPage() {
 
   // Active Record Object
   const currentOpp = useMemo(() => {
-    return mergedOpps.find((o) => o.id === selectedOppId) || mergedOpps[0];
+    return mergedOpps.find((o) => o.id === selectedOppId) || mergedOpps[0] || EMPTY_OPPORTUNITY_RECORD;
   }, [mergedOpps, selectedOppId]);
 
   const [formState, setFormState] = useState<OpportunityRecord>(currentOpp);
@@ -1392,7 +1392,7 @@ function OpportunityManagementPage() {
                     const acc = (document.getElementById("new-opp-account") as HTMLInputElement)?.value || "Account";
                     const val = Number((document.getElementById("new-opp-value") as HTMLInputElement)?.value) || 2500000;
                     const newObj: OpportunityRecord = {
-                      ...INITIAL_OPPORTUNITIES[0],
+                      ...EMPTY_OPPORTUNITY,
                       id: `OPP-00${Math.floor(Math.random() * 900 + 100)}`,
                       opportunityNumber: `OPP-2024-000${Math.floor(Math.random() * 900 + 100)}`,
                       opportunityName: name,

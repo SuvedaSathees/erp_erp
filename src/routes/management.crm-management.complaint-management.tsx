@@ -23,6 +23,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/crm-management/complaint-management")({
   head: () => ({
     meta: [
@@ -58,51 +59,31 @@ interface ComplaintRecord {
   capaProgress: number;
 }
 
-const INITIAL_COMPLAINTS: ComplaintRecord[] = [
-  {
-    id: "CMP-001",
-    complaintNumber: "CMP-2024-0018",
-    customerName: "Tata Steel Ltd.",
-    contactPerson: "Amit Verma",
-    phone: "+91 98765 43210",
-    email: "amit.verma@tatasteel.com",
-    productName: "High-Capacity PLC Panel Series-X",
-    orderNumber: "ORD-2024-0089",
-    severity: "Critical",
-    status: "CAPA In Progress",
-    category: "Hardware Overheating",
-    assignedEngineer: "Rajesh Kulkarni",
-    loggedDate: "12 May 2024",
-    targetResolutionDate: "18 May 2024",
-    rcaCategory: "Component Defect (Diode Thermal Dissipation)",
-    rootCauseSummary: "Secondary cooling fan RPM throttled under 45°C ambient load causing thermal cutoff trips.",
-    capaAction: "Replace auxiliary thermal sync and upgrade firmware sensor calibration curve to v2.4.",
-    capaProgress: 75,
-  },
-  {
-    id: "CMP-002",
-    complaintNumber: "CMP-2024-0019",
-    customerName: "Bharat Forge Ltd.",
-    contactPerson: "Priya Nair",
-    phone: "+91 98111 22334",
-    email: "priya.n@bharatforge.com",
-    productName: "Industrial Sensor Hub v3",
-    orderNumber: "ORD-2024-0094",
-    severity: "Medium",
-    status: "Under Investigation",
-    category: "Communication Timeout",
-    assignedEngineer: "Sandeep Iyer",
-    loggedDate: "14 May 2024",
-    targetResolutionDate: "20 May 2024",
-    rcaCategory: "Network Protocol Latency",
-    rootCauseSummary: "Modbus TCP packets dropped during heavy RF noise interference.",
-    capaAction: "Install shielded CAT6A STP cabling and ferrite core clamp on input bus.",
-    capaProgress: 35,
-  },
-];
+// Shown when nothing has been entered yet.
+const EMPTY_COMPLAINT_RECORD: ComplaintRecord = {
+  id: "",
+  complaintNumber: "",
+  customerName: "",
+  contactPerson: "",
+  phone: "",
+  email: "",
+  productName: "",
+  orderNumber: "",
+  severity: "Critical",
+  status: "Under Investigation",
+  category: "",
+  assignedEngineer: "",
+  loggedDate: "",
+  targetResolutionDate: "",
+  rcaCategory: "",
+  rootCauseSummary: "",
+  capaAction: "",
+  capaProgress: 0,
+};
+
 
 function ComplaintManagementPage() {
-  const [complaints, setComplaints] = useState<ComplaintRecord[]>(INITIAL_COMPLAINTS);
+  const [complaints, setComplaints] = usePersistentState<ComplaintRecord[]>("crm-management.complaint-management", "Complaint Management", "complaints", []);
   const [selectedId, setSelectedId] = useState<string>("CMP-001");
   const [activeTab, setActiveTab] = useState<"investigation" | "rca" | "capa" | "sla" | "history">("investigation");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -112,7 +93,7 @@ function ComplaintManagementPage() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const current = complaints.find((c) => c.id === selectedId) || complaints[0];
+  const current = complaints.find((c) => c.id === selectedId) || complaints[0] || EMPTY_COMPLAINT_RECORD;
   const [formState, setFormState] = useState<ComplaintRecord>(current);
 
   const handleSelect = (id: string) => {

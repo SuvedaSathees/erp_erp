@@ -71,6 +71,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { openPageForm, savePageState } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 // Contract Management Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/contract-management")({
   head: () => ({
@@ -118,78 +119,59 @@ interface ContractDoc {
 // --- INITIAL MASTER DATA ---
 
 const INITIAL_CONTRACT_HEADER = {
-  contractId: "CNT-ID-8400",
-  contractNumber: "CNT-2026-000084",
-  contractTitle: "Smart EV Charging Infrastructure Supply Agreement",
-  contractType: "Supply Agreement",
-  contractStatus: "Active" as const,
-  vendor: "ElectroMax Solutions Pvt. Ltd.",
-  vendorCode: "VEND-00452",
-  contractOwner: "Rahul Sharma",
-  department: "Procurement",
-  project: "EV Infrastructure Project",
-  costCenter: "CC-ELEC-402",
+  contractId: "",
+  contractNumber: "",
+  contractTitle: "",
+  contractType: "",
+  contractStatus: "",
+  vendor: "",
+  vendorCode: "",
+  contractOwner: "",
+  department: "",
+  project: "",
+  costCenter: "",
   currency: "INR - Indian Rupee",
-  effectiveDate: "01 Jun 2026",
-  expiryDate: "31 May 2027",
-  contractDuration: "12 Months",
-  contractPriority: "High" as const,
-  // Commercials
-  contractValue: 24800000.0,
-  minimumCommitment: 10000000.0,
-  maximumCommitment: 30000000.0,
-  taxIncluded: "GST @ 18%",
-  paymentTerms: "30 Days Credit",
-  advancePayment: 2480000.0,
-  advancePercent: 10,
-  performanceGuarantee: 1240000.0,
-  guaranteePercent: 5,
-  noticePeriod: "60 Days",
-  autoRenewal: "No",
-  renewalOption: "Yes",
-  nextReviewDate: "01 Nov 2026",
-  // Utilization
-  committedValue: 14200000.0,
-  deliveredValue: 9600000.0,
-  invoicedValue: 8250000.0,
-  paidValue: 7500000.0,
-  remainingValue: 10600000.0,
-  utilizationPercent: 71,
-  // Contracting Party
-  legalName: "ElectroMax Solutions Pvt. Ltd.",
-  gstin: "07AABCE1234F1Z5",
-  pan: "AABCE1234F",
-  contactPerson: "Amit Verma",
-  email: "amit.verma@electromax.com",
-  phone: "+91 98765 43210",
-  authorizedSignatory: "Amit Verma",
-  designation: "Director - Operations",
-  // Performance
-  overallRating: 4.6,
-  onTimeDelivery: 94,
-  qualityAcceptance: 97,
-  slaCompliance: 96,
-  costCompliance: 98,
-  safetyCompliance: 100,
+  effectiveDate: "",
+  expiryDate: "",
+  contractDuration: "",
+  contractPriority: "",
+  contractValue: 0,
+  minimumCommitment: 0,
+  maximumCommitment: 0,
+  taxIncluded: "",
+  paymentTerms: "",
+  advancePayment: 0,
+  advancePercent: 0,
+  performanceGuarantee: 0,
+  guaranteePercent: 0,
+  noticePeriod: "",
+  autoRenewal: "",
+  renewalOption: "",
+  nextReviewDate: "",
+  committedValue: 0,
+  deliveredValue: 0,
+  invoicedValue: 0,
+  paidValue: 0,
+  remainingValue: 0,
+  utilizationPercent: 0,
+  legalName: "",
+  gstin: "",
+  pan: "",
+  contactPerson: "",
+  email: "",
+  phone: "",
+  authorizedSignatory: "",
+  designation: "",
+  overallRating: 0,
+  onTimeDelivery: 0,
+  qualityAcceptance: 0,
+  slaCompliance: 0,
+  costCompliance: 0,
+  safetyCompliance: 0,
 };
 
-const INITIAL_MILESTONES: ContractMilestone[] = [
-  { id: 1, milestoneName: "Design Approval", plannedDate: "15 Jun 2026", value: 1240000.0, paymentPercent: 5, status: "Pending", progressPercent: 0 },
-  { id: 2, milestoneName: "Prototype Delivery", plannedDate: "30 Jun 2026", value: 2480000.0, paymentPercent: 10, status: "Pending", progressPercent: 0 },
-  { id: 3, milestoneName: "Phase 1 Supply", plannedDate: "31 Aug 2026", value: 7440000.0, paymentPercent: 30, status: "In Progress", progressPercent: 45 },
-  { id: 4, milestoneName: "Phase 2 Supply", plannedDate: "30 Nov 2026", value: 6200000.0, paymentPercent: 25, status: "Pending", progressPercent: 0 },
-  { id: 5, milestoneName: "Final Delivery & Handover", plannedDate: "31 Mar 2027", value: 7440000.0, paymentPercent: 30, status: "Pending", progressPercent: 0 },
-];
 
-const INITIAL_AMENDMENTS: ContractAmendment[] = [
-  { amendmentNo: "AMND-2026-0001", type: "Price Revision", effectiveDate: "01 Apr 2026", valueChange: 500000.0, status: "Approved" },
-];
 
-const INITIAL_DOCS: ContractDoc[] = [
-  { id: 1, name: "Smart_EV_Contract_Final.pdf", version: "1.0", uploadedOn: "25 May 2026", status: "Signed" },
-  { id: 2, name: "Scope_of_Work.pdf", version: "1.0", uploadedOn: "20 May 2026", status: "Approved" },
-  { id: 3, name: "Legal_Review_Report.pdf", version: "1.0", uploadedOn: "20 May 2026", status: "Approved" },
-];
 
 function ContractManagementPage() {
   // Navigation & Active Tab
@@ -197,9 +179,9 @@ function ContractManagementPage() {
 
   // State
   const [header, setHeader] = useState(INITIAL_CONTRACT_HEADER);
-  const [milestones, setMilestones] = useState<ContractMilestone[]>(INITIAL_MILESTONES);
-  const [amendments, setAmendments] = useState<ContractAmendment[]>(INITIAL_AMENDMENTS);
-  const [documents, setDocuments] = useState<ContractDoc[]>(INITIAL_DOCS);
+  const [milestones, setMilestones] = usePersistentState<ContractMilestone[]>("procurement-management.contract-management", "Contract Management", "milestones", []);
+  const [amendments, setAmendments] = usePersistentState<ContractAmendment[]>("procurement-management.contract-management", "Contract Management", "amendments", []);
+  const [documents, setDocuments] = usePersistentState<ContractDoc[]>("procurement-management.contract-management", "Contract Management", "documents", []);
 
   // Modals
   const [showNewModal, setShowNewModal] = useState<boolean>(false);

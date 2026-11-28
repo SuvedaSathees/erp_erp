@@ -35,6 +35,7 @@ import {
   History,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/administration-management/approval-matrix-management")({
   head: () => ({
     meta: [
@@ -143,12 +144,7 @@ function ApprovalMatrixManagementPage() {
   const levelsList = dbLevels.length > 0 ? dbLevels : fallbackLevels;
 
   // Dynamic Live Requests
-  const [requestsList, setRequestsList] = useState([
-    { id: "APR-2024-01576", tx: "Capex Machinery Acquisition", amount: "₹ 75,00,000", initiator: "Dinesh Patil", level: "Level 4", approver: "CFO & Capex Board", status: "Pending", due: "15 May 2024 05:00 PM" },
-    { id: "APR-2024-01575", tx: "Vendor Service Agreement", amount: "₹ 18,50,000", initiator: "Tanvi Saxena", level: "Level 2", approver: "Legal & CFO", status: "Pending", due: "15 May 2024 02:00 PM" },
-    { id: "APR-2024-01574", tx: "Cloud Infrastructure Expansion", amount: "₹ 14,20,000", initiator: "Priya Menon", level: "Level 3", approver: "CTO (Vikram Singh)", status: "Approved", due: "14 May 2024 06:00 PM" },
-    { id: "APR-2024-01573", tx: "Executive Talent Onboarding", amount: "₹ 3,40,000", initiator: "Karan Johar", level: "Level 1", approver: "VP - HR (Meera Nair)", status: "Approved", due: "14 May 2024 11:00 AM" },
-  ]);
+  const [requestsList, setRequestsList] = usePersistentState<{ id: string; tx: string; amount: string; initiator: string; level: string; approver: string; status: string; due: string }[]>("administration-management.approval-matrix-management", "Approval Matrix Management", "requestsList", []);
 
   const [conditionsList, setConditionsList] = useState([
     { id: "CND-1", name: "Amount Threshold Rule", field: "PO Amount", operator: "Greater Than", value: "₹ 1,00,000", logic: "AND", active: true },

@@ -47,6 +47,7 @@ import { SustainabilitySubmoduleHeader } from "@/components/erp/SustainabilitySu
 import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 interface RecyclingBatch {
   id: string;
   batchNo: string;
@@ -61,73 +62,6 @@ interface RecyclingBatch {
   status: "Completed" | "In Process" | "Dispatched";
 }
 
-const INITIAL_BATCHES: RecyclingBatch[] = [
-  {
-    id: "b-1",
-    batchNo: "RCY-2024-041",
-    date: "2026-09-25",
-    materialStream: "Aluminum Stamping Scrap",
-    grossWeightTons: 18.5,
-    yieldPct: 94.2,
-    processedOutputTons: 17.4,
-    outputProduct: "Secondary Extrusion Billets",
-    recycledVendor: "Hindalco Recycling Division",
-    economicValue: "₹4,12,000",
-    status: "Completed",
-  },
-  {
-    id: "b-2",
-    batchNo: "RCY-2024-040",
-    date: "2026-09-22",
-    materialStream: "High-Density Polyethylene (HDPE)",
-    grossWeightTons: 12.0,
-    yieldPct: 88.5,
-    processedOutputTons: 10.6,
-    outputProduct: "Reprocessed Resin Pellets",
-    recycledVendor: "Supreme Petrochem Recyclers",
-    economicValue: "₹1,85,000",
-    status: "Completed",
-  },
-  {
-    id: "b-3",
-    batchNo: "RCY-2024-039",
-    date: "2026-09-20",
-    materialStream: "Copper Bushings & Turnings",
-    grossWeightTons: 6.8,
-    yieldPct: 96.0,
-    processedOutputTons: 6.5,
-    outputProduct: "High-Conductivity Wire Rods",
-    recycledVendor: "Sterlite Secondary Copper",
-    economicValue: "₹4,88,000",
-    status: "In Process",
-  },
-  {
-    id: "b-4",
-    batchNo: "RCY-2024-038",
-    date: "2026-09-17",
-    materialStream: "Corrugated Flute Board",
-    grossWeightTons: 14.2,
-    yieldPct: 91.0,
-    processedOutputTons: 12.9,
-    outputProduct: "Recycled Kraft Linerboard",
-    recycledVendor: "ITC Paper & Packaging",
-    economicValue: "₹1,42,000",
-    status: "Completed",
-  },
-  {
-    id: "b-5",
-    batchNo: "RCY-2024-037",
-    date: "2026-09-14",
-    materialStream: "Lithium Black Mass Scrap",
-    grossWeightTons: 4.5,
-    yieldPct: 76.5,
-    processedOutputTons: 3.4,
-    outputProduct: "Cobalt & Nickel Carbonate Salts",
-    recycledVendor: "Attero Advanced Hydromet",
-    economicValue: "₹1,95,000",
-    status: "Completed",
-  },
-];
 
 const MONTHLY_RECYCLING_TREND = [
   { month: "Apr", metal: 5.2, plastic: 2.8, paper: 1.8, ewaste: 0.8 },
@@ -154,7 +88,7 @@ const MATERIAL_MIX = [
 function RecyclingManagementPage() {
   const [selectedPlant, setSelectedPlant] = useState("Gigafactory 1 - Chennai");
   const [reportingYear, setReportingYear] = useState("FY 2024-25");
-  const [batches, setBatches] = useState<RecyclingBatch[]>(INITIAL_BATCHES);
+  const [batches, setBatches] = usePersistentState<RecyclingBatch[]>("sustainability-management.recycling-management", "Recycling Management", "batches", []);
   const [showAddModal, setShowAddModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 

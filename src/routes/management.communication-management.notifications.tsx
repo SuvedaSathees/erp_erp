@@ -51,6 +51,26 @@ import {
   NotificationMaster,
 } from "@/services/communicationManagementService";
 
+// Shown when no notification has been set up yet.
+const EMPTY_NOTIFICATION: NotificationMaster = {
+  id: "",
+  notificationId: "",
+  title: "",
+  type: "",
+  module: "",
+  priority: "Low",
+  status: "Queued",
+  createdOn: "",
+  category: "",
+  owner: "",
+  effectiveFrom: "",
+  effectiveTo: "",
+  subject: "",
+  preview: "",
+  channels: { inApp: false, email: false, sms: false, whatsapp: false },
+  recipientsCount: 0,
+};
+
 export const Route = createFileRoute("/management/communication-management/notifications")({
   head: () => ({
     meta: [
@@ -99,7 +119,7 @@ function NotificationsManagementPage() {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [selectedNotification, setSelectedNotification] = useState<NotificationMaster>(
-    MOCK_NOTIFICATION_RECORDS[1] // NTF-2026-002 matching Screenshot 4
+    MOCK_NOTIFICATION_RECORDS[0] ?? EMPTY_NOTIFICATION,
   );
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 

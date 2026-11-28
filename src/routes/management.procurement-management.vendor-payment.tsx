@@ -72,6 +72,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { savePageState } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 // Vendor Payment & Disbursement Governance Module · Magnertia ERP
 export const Route = createFileRoute("/management/procurement-management/vendor-payment")({
   head: () => ({
@@ -121,87 +122,46 @@ interface PaymentDocument {
 // --- INITIAL MASTER DATA ---
 
 const INITIAL_VP_HEADER = {
-  paymentId: "VP-ID-1840",
-  paymentNumber: "VP-2026-000184",
-  paymentDate: "14 Jun 2026",
-  paymentType: "Regular",
-  paymentStatus: "Approved" as const,
-  priority: "High" as const,
-  vendor: "ElectroMax Solutions Pvt. Ltd.",
-  vendorLegalName: "ElectroMax Solutions Private Limited",
-  vendorCode: "VEND-00452",
-  vendorInvoice: "INV-EM-2026-0842",
-  invoiceVerification: "IV-2026-000218",
-  purchaseOrder: "PO-2026-000152",
-  grnNumber: "GRN-2026-000421",
-  paymentCurrency: "INR - Indian Rupee",
-  paymentOwner: "Neha Gupta",
-  paymentReference: "PAY-EM-14062026",
-  invoiceAmount: 502282.0,
-  netPayable: 497259.0,
-  totalDeductions: 5023.0,
-  paidAmount: 497259.0,
-  balance: 0.0,
-  overallStatus: "Ready for Processing",
-  // Bank Details
-  bankAccountName: "ElectroMax Solutions Pvt. Ltd.",
-  bankName: "HDFC Bank Limited",
-  accountNumber: "**** **** **** 4821",
-  ifscCode: "HDFC0001234",
-  branch: "Okhla Industrial Area, Delhi",
-  bankVerificationStatus: "Verified",
-  lastVerifiedDate: "02 May 2026",
-  // Payment Method
-  paymentMethod: "NEFT",
-  paymentInstrument: "NEFT",
-  paymentAccount: "HDFC Bank - 4821",
-  scheduledPaymentDate: "14 Jun 2026",
-  transactionReference: "NEFT-14062026-EM",
-  actualPaymentDate: "—",
-  utrNumber: "—",
+  paymentId: "",
+  paymentNumber: "",
+  paymentDate: "",
+  paymentType: "",
+  paymentStatus: "",
+  priority: "Medium",
+  vendor: "",
+  vendorLegalName: "",
+  vendorCode: "",
+  vendorInvoice: "",
+  invoiceVerification: "",
+  purchaseOrder: "",
+  grnNumber: "",
+  paymentCurrency: "",
+  paymentOwner: "",
+  paymentReference: "",
+  invoiceAmount: 0,
+  netPayable: 0,
+  totalDeductions: 0,
+  paidAmount: 0,
+  balance: 0,
+  overallStatus: "",
+  bankAccountName: "",
+  bankName: "",
+  accountNumber: "",
+  ifscCode: "",
+  branch: "",
+  bankVerificationStatus: "",
+  lastVerifiedDate: "",
+  paymentMethod: "",
+  paymentInstrument: "",
+  paymentAccount: "",
+  scheduledPaymentDate: "",
+  transactionReference: "",
+  actualPaymentDate: "",
+  utrNumber: "",
 };
 
-const INITIAL_ALLOCATIONS: PaymentAllocationItem[] = [
-  {
-    id: 1,
-    invoiceNumber: "INV-EM-2026-0842",
-    invoiceDate: "08 Jun 2026",
-    dueDate: "15 Jun 2026",
-    outstandingAmount: 502282.0,
-    allocateAmount: 251141.0,
-    discount: 0.0,
-    tds: 2511.0,
-    netSettlement: 248630.0,
-    status: "Allocated",
-  },
-  {
-    id: 2,
-    invoiceNumber: "INV-EM-2026-0756",
-    invoiceDate: "20 May 2026",
-    dueDate: "10 Jun 2026",
-    outstandingAmount: 241935.0,
-    allocateAmount: 246118.0,
-    discount: 0.0,
-    tds: 2512.0,
-    netSettlement: 243606.0,
-    status: "Allocated",
-  },
-];
 
-const INITIAL_APPROVALS: PaymentApprovalStep[] = [
-  { level: 1, approver: "Amit Verma", role: "Accounts Payable", status: "Approved", decisionDate: "12 Jun 2026 10:25 AM", comments: "Verified" },
-  { level: 2, approver: "Neha Gupta", role: "Finance Manager", status: "Approved", decisionDate: "13 Jun 2026 11:15 AM", comments: "Approved" },
-  { level: 3, approver: "Sunil Deshmukh", role: "CFO", status: "Approved", decisionDate: "13 Jun 2026 04:40 PM", comments: "Approved" },
-  { level: 4, approver: "Rakesh Kumar", role: "Authorized Signatory", status: "Approved", decisionDate: "14 Jun 2026 09:30 AM", comments: "Approved" },
-];
 
-const INITIAL_DOCUMENTS: PaymentDocument[] = [
-  { id: 1, name: "INV-EM-2026-0842.pdf", size: "152 KB", date: "08 Jun 2026" },
-  { id: 2, name: "IV-2026-000218_Verification.pdf", size: "196 KB", date: "10 Jun 2026" },
-  { id: 3, name: "PO-2026-000152.pdf", size: "145 KB", date: "05 May 2026" },
-  { id: 4, name: "GRN-2026-000421.pdf", size: "168 KB", date: "05 Jun 2026" },
-  { id: 5, name: "TDS Certificate - May 2026.pdf", size: "98 KB", date: "01 Jun 2026" },
-];
 
 function VendorPaymentPage() {
   // Navigation & Active Tab
@@ -209,9 +169,9 @@ function VendorPaymentPage() {
 
   // State
   const [header, setHeader] = useState(INITIAL_VP_HEADER);
-  const [allocations, setAllocations] = useState<PaymentAllocationItem[]>(INITIAL_ALLOCATIONS);
-  const [approvals, setApprovals] = useState<PaymentApprovalStep[]>(INITIAL_APPROVALS);
-  const [documents, setDocuments] = useState<PaymentDocument[]>(INITIAL_DOCUMENTS);
+  const [allocations, setAllocations] = usePersistentState<PaymentAllocationItem[]>("procurement-management.vendor-payment", "Vendor Payment", "allocations", []);
+  const [approvals, setApprovals] = usePersistentState<PaymentApprovalStep[]>("procurement-management.vendor-payment", "Vendor Payment", "approvals", []);
+  const [documents, setDocuments] = usePersistentState<PaymentDocument[]>("procurement-management.vendor-payment", "Vendor Payment", "documents", []);
 
   // Modals
   const [showNewModal, setShowNewModal] = useState<boolean>(false);

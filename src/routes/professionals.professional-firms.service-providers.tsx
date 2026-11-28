@@ -32,6 +32,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { ProfessionalFirmsTabBar } from "@/components/erp/ProfessionalFirmsTabBar";
 import { cn } from "@/lib/utils";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/professionals/professional-firms/service-providers")({
   head: () => ({
     meta: [
@@ -128,38 +129,7 @@ export function ServiceProvidersPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "SP-2026-0001",
-      providerName: "Trident Integrated Facility Services",
-      category: "Facility Management Services",
-      specialisation: "Factory Housekeeping & High-Voltage Bay Care",
-      contactPerson: "M. Senthil Nathan",
-      phone: "+91 94441 55678",
-      email: "senthil@tridentfacility.com",
-      status: "Empaneled",
-      engagementType: "Annual Contract",
-      contractValue: "₹36,00,000 / yr",
-      checklistScore: "9/9",
-      rating: "4.7 / 5.0",
-      validTill: "31 Dec 2026",
-    },
-    {
-      id: "SP-2026-0002",
-      providerName: "SafeGuard Industrial Security Systems",
-      category: "Security Services (Manned & Electronic)",
-      specialisation: "Factory Perimeter & Access Control",
-      contactPerson: "Col. R. Nair (Retd.)",
-      phone: "+91 98410 88765",
-      email: "nair@safeguardsecurity.in",
-      status: "Active",
-      engagementType: "Monthly Contract",
-      contractValue: "₹1,85,000 / mo",
-      checklistScore: "9/9",
-      rating: "4.9 / 5.0",
-      validTill: "31 Mar 2027",
-    },
-  ]);
+  const [register, setRegister] = usePersistentState<any[]>("professionals.professional-firms.service-providers", "Service Providers Management", "register", []);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

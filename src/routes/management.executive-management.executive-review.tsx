@@ -85,34 +85,53 @@ const REVIEW_PROCESS_STAGES = [
 ];
 
 // Financial Performance Quarterly Bar Chart Data
-const FINANCIAL_QUARTERLY_DATA = [
-  { quarter: "Q3 FY25", revenue: 8.5, ebitda: 1.8, netProfit: 0.9 },
-  { quarter: "Q4 FY25", revenue: 9.2, ebitda: 1.9, netProfit: 1.0 },
-  { quarter: "Q1 FY26", revenue: 10.8, ebitda: 2.3, netProfit: 1.4 },
-  { quarter: "Q2 FY26", revenue: 10.9, ebitda: 2.4, netProfit: 1.4 },
-  { quarter: "Q3 FY26", revenue: 12.8, ebitda: 2.9, netProfit: 1.8 },
-];
+const FINANCIAL_QUARTERLY_DATA = [];
 
 // Revenue by Segment Donut
-const REVENUE_SEGMENT_DATA = [
-  { name: "Public Charging", value: 42, color: "#3b82f6" },
-  { name: "Fleet Solutions", value: 22, color: "#10b981" },
-  { name: "Residential", value: 15, color: "#f59e0b" },
-  { name: "Commercial", value: 12, color: "#8b5cf6" },
-  { name: "AMC & Services", value: 6, color: "#06b6d4" },
-  { name: "Others", value: 3, color: "#64748b" },
-];
+const REVENUE_SEGMENT_DATA = [];
 
 // KPI Category Breakdown
 const KPI_CATEGORY_DATA = [
-  { category: "Financial", target: 85, actual: 92 },
-  { category: "Customer", target: 80, actual: 88 },
-  { category: "Operations", target: 80, actual: 82 },
-  { category: "People", target: 75, actual: 78 },
-  { category: "Projects", target: 80, actual: 76 },
-  { category: "Quality", target: 90, actual: 96 },
-  { category: "Compliance", target: 95, actual: 96 },
-  { category: "Sustainability", target: 70, actual: 68 },
+  {
+    category: "Financial",
+    target: 85,
+    actual: 0,
+  },
+  {
+    category: "Customer",
+    target: 80,
+    actual: 0,
+  },
+  {
+    category: "Operations",
+    target: 80,
+    actual: 0,
+  },
+  {
+    category: "People",
+    target: 75,
+    actual: 0,
+  },
+  {
+    category: "Projects",
+    target: 80,
+    actual: 0,
+  },
+  {
+    category: "Quality",
+    target: 90,
+    actual: 0,
+  },
+  {
+    category: "Compliance",
+    target: 95,
+    actual: 0,
+  },
+  {
+    category: "Sustainability",
+    target: 70,
+    actual: 0,
+  },
 ];
 
 const PAGE_DATASET = { REVIEW_PROCESS_STAGES, FINANCIAL_QUARTERLY_DATA, REVENUE_SEGMENT_DATA, KPI_CATEGORY_DATA, decisions: EXEC_DECISIONS, actions: EXEC_ACTIONS };

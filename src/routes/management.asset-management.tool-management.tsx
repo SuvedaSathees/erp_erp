@@ -61,6 +61,7 @@ import { toast } from "sonner";
 import { openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/asset-management/tool-management")({
   head: () => ({
     meta: [
@@ -111,43 +112,29 @@ const BASE_TOOL_TEMPLATES = [
   { code: "MT-104", name: "Digital Height Gauge 600mm", category: "Measuring Tools", location: "Metrology Lab", val: 28500, mfr: "Mitutoyo", model: "LH-600E", crit: "Critical" as const },
 ];
 
-const INITIAL_TOOLS: ToolItem[] = Array.from({ length: 120 }, (_, i) => {
-  const tpl = BASE_TOOL_TEMPLATES[i % BASE_TOOL_TEMPLATES.length];
-  const numStr = String(i + 1).padStart(6, "0");
-  const codeNum = String(100 + i);
-  const id = `TL-${tpl.category === "Cutting Tools" ? "CT" : tpl.category === "Measuring Tools" ? "MT" : tpl.category === "Hand Tools" ? "HT" : tpl.category === "Power Tools" ? "PT" : "FX"}-${numStr}`;
-  const status: "Available" | "Issued" | "In Maintenance" | "Calibration Due" =
-    i % 15 === 0 ? "Calibration Due" :
-    i % 11 === 0 ? "In Maintenance" :
-    i % 3 === 0 ? "Issued" : "Available";
-
-  const isCalibOverdue = status === "Calibration Due" || (i % 22 === 0);
-
-  return {
-    id,
-    code: `${tpl.code.split("-")[0]}-${codeNum}`,
-    name: i < BASE_TOOL_TEMPLATES.length ? tpl.name : `${tpl.name} #${Math.floor(i / BASE_TOOL_TEMPLATES.length) + 1}`,
-    category: tpl.category as any,
-    location: tpl.location,
-    status,
-    issuedTo: status === "Issued" ? `Technician ${(i % 12) + 1}` : "-",
-    calibrationDue: `${((i * 4) % 28) + 1} Oct 2026`,
-    isCalibOverdue,
-    value: tpl.val.toLocaleString(),
-    valueNum: tpl.val,
-    manufacturer: tpl.mfr,
-    model: tpl.model,
-    serialNo: `SN-${tpl.code.split("-")[0]}-${numStr}`,
-    assetId: `FA-TLS-${numStr}`,
-    custodian: "Tool Crib Incharge",
-    criticality: tpl.crit,
-    issueDate: status === "Issued" ? "10 Sep 2026" : undefined,
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_TOOL: ToolItem = {
+  id: "",
+  code: "",
+  name: "",
+  category: "",
+  location: "",
+  status: "Available",
+  issuedTo: "",
+  calibrationDue: "",
+  value: "",
+  valueNum: 0,
+  manufacturer: "",
+  model: "",
+  serialNo: "",
+  assetId: "",
+  custodian: "",
+  criticality: "Critical",
+};
 
 function ToolManagementFormPage() {
-  const [tools, setTools] = useState<ToolItem[]>(INITIAL_TOOLS);
-  const [activeTool, setActiveTool] = useState<ToolItem>(INITIAL_TOOLS[1]); // Default to Digital Caliper
+  const [tools, setTools] = usePersistentState<ToolItem[]>("asset-management.tool-management", "Tool Management", "tools", []);
+  const [activeTool, setActiveTool] = useState<ToolItem>(EMPTY_TOOL);
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

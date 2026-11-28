@@ -57,47 +57,15 @@ export const Route = createFileRoute("/management/strategy-management/strategic-
   component: StrategicInitiativesPage,
 });
 
-const portfolioDonutData = [
-  { name: "In Progress", value: 16, percentage: 62, color: "#3b82f6" },
-  { name: "At Risk", value: 4, percentage: 15, color: "#f59e0b" },
-  { name: "On Hold", value: 2, percentage: 8, color: "#ef4444" },
-  { name: "Completed", value: 4, percentage: 15, color: "#10b981" },
-];
+const portfolioDonutData = [];
 
-const themeWiseData = [
-  { name: "Growth & Expansion", count: 7 },
-  { name: "Innovation & Tech", count: 5 },
-  { name: "Operational Excellence", count: 4 },
-  { name: "Customer Experience", count: 3 },
-  { name: "Sustainability & ESG", count: 3 },
-  { name: "Risk & Compliance", count: 2 },
-  { name: "People & Capability", count: 2 },
-];
+const themeWiseData = [];
 
-const budgetVsActualData = [
-  { quarter: "Q1", budget: 8.5, actual: 6.2 },
-  { quarter: "Q2", budget: 12.0, actual: 10.8 },
-  { quarter: "Q3", budget: 15.0, actual: 13.5 },
-  { quarter: "Q4", budget: 13.0, actual: 6.5 },
-];
+const budgetVsActualData = [];
 
-const benefitsDonutData = [
-  { name: "Revenue Growth", value: 40, color: "#3b82f6" },
-  { name: "Cost Savings", value: 25, color: "#10b981" },
-  { name: "Operational Efficiency", value: 15, color: "#f59e0b" },
-  { name: "Customer Value", value: 10, color: "#06b6d4" },
-  { name: "Sustainability / ESG", value: 10, color: "#14b8a6" },
-];
+const benefitsDonutData = [];
 
-const INITIATIVE_REGISTER = [
-  { id: 1, code: "SI-2026-001", name: "Expand EV Charging Network", cat: "Growth", obj: "SO-01", owner: "S. Ravi", start: "01 Jul 2026", end: "31 Dec 2027", prog: 75, st: "In Progress" },
-  { id: 2, code: "SI-2026-002", name: "Autonomous W-EVSE R&D", cat: "Innovation", obj: "SO-03", owner: "R. Kumar", start: "15 Jun 2026", end: "30 Jun 2027", prog: 60, st: "In Progress" },
-  { id: 3, code: "SI-2026-003", name: "Manufacturing Scale-up", cat: "Operations", obj: "SO-02", owner: "M. Prakash", start: "01 Aug 2026", end: "31 Dec 2027", prog: 45, st: "At Risk" },
-  { id: 4, code: "SI-2026-004", name: "Strategic Partnership (OEM)", cat: "Partnership", obj: "SO-05", owner: "K. Meena", start: "01 Jul 2026", end: "30 Jun 2027", prog: 30, st: "On Hold" },
-  { id: 5, code: "SI-2026-005", name: "Digital Platform & IoT", cat: "Technology", obj: "SO-04", owner: "A. Khan", start: "01 May 2026", end: "31 Mar 2027", prog: 80, st: "In Progress" },
-  { id: 6, code: "SI-2026-006", name: "Sustainability & ESG Program", cat: "Sustainability", obj: "SO-06", owner: "P. Nithya", start: "01 Jul 2026", end: "31 Dec 2028", prog: 25, st: "Planned" },
-  { id: 7, code: "SI-2026-007", name: "Cost Optimization Program", cat: "Cost Optimization", obj: "SO-05", owner: "V. Suresh", start: "01 Jun 2026", end: "31 Mar 2027", prog: 90, st: "In Progress" },
-];
+const INITIATIVE_REGISTER = [];
 
 const PAGE_DATASET = { portfolioDonutData, themeWiseData, budgetVsActualData, benefitsDonutData, initiatives: INITIATIVE_REGISTER };
 

@@ -33,6 +33,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { ProfessionalFirmsTabBar } from "@/components/erp/ProfessionalFirmsTabBar";
 import { cn } from "@/lib/utils";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/professionals/professional-firms/market-research-partners")({
   head: () => ({
     meta: [
@@ -122,38 +123,7 @@ export function MarketResearchPartnersPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "MKT-2026-0001",
-      partnerName: "BloombergNEF (BNEF)",
-      category: "Automotive & EV Specialist Research (BloombergNEF, S&P Global)",
-      specialisation: "Electric Vehicle Outlook & EVSE Infrastructure Economics",
-      contactPerson: "Colin McKerracher",
-      phone: "+44 20 7330 8900",
-      email: "cmckerracher@bloomberg.net",
-      status: "Active Subscription",
-      engagementType: "Enterprise Annual Subscription",
-      contractValue: "₹18,50,000 / yr",
-      checklistScore: "9/9",
-      rating: "5.0 / 5.0",
-      validTill: "31 Dec 2026",
-    },
-    {
-      id: "MKT-2026-0002",
-      partnerName: "Nomura Research Institute India",
-      category: "Custom Market Intelligence & Feasibility Agency",
-      specialisation: "Commercial EV depot charging habits and fleet economics",
-      contactPerson: "Preetesh Singh",
-      phone: "+91 124 488 4000",
-      email: "preetesh.singh@nri.com",
-      status: "Project Completed",
-      engagementType: "Commissioned Feasibility Study",
-      contractValue: "₹9,20,000",
-      checklistScore: "9/9",
-      rating: "4.8 / 5.0",
-      validTill: "30 Jun 2026",
-    },
-  ]);
+  const [register, setRegister] = usePersistentState<any[]>("professionals.professional-firms.market-research-partners", "Market Research Partners Management", "register", []);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

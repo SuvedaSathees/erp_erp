@@ -45,6 +45,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/customer-validation",
 )({
@@ -231,25 +232,10 @@ function CustomerValidationPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Interview_Report.pdf", type: "PDF Document", size: "3.4 MB", date: "12 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Survey_Results.xlsx", type: "Excel Spreadsheet", size: "2.1 MB", date: "14 May 2024", uploader: "Neha Reddy" },
-    { id: "3", name: "Pilot_Report.pdf", type: "PDF Document", size: "4.8 MB", date: "15 May 2024", uploader: "Rahul Sharma" },
-    { id: "4", name: "Product_Demo.mp4", type: "MP4 Video", size: "18.2 MB", date: "16 May 2024", uploader: "Vikram Singh" },
-    { id: "5", name: "Validation_Report.pdf", type: "PDF Document", size: "5.1 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "6", name: "Customer_Stories.pdf", type: "PDF Document", size: "2.9 MB", date: "17 May 2024", uploader: "Sneha Iyer" },
-    { id: "7", name: "Market_Analysis.pdf", type: "PDF Document", size: "6.3 MB", date: "17 May 2024", uploader: "Neha Reddy" },
-    { id: "8", name: "Supporting_Documents.zip", type: "ZIP Archive", size: "14.5 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.customer-validation", "Customer Validation", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "03:45 PM", user: "Rahul Sharma", action: "Updated Validation Results and Pilot Success Metrics", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Vikram Singh", action: "Uploaded Product_Demo.mp4 for executive preview", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Calculated AI Validation Score (91/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Ankita Verma", action: "Customer Success Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:20 AM", user: "Rahul Sharma", action: "Customer Validation Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.customer-validation", "Customer Validation", "activityHistory", []);
 
   // Calculate Overall Validation Score dynamically
   const computedOverallScore = useMemo(() => {

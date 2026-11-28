@@ -413,26 +413,7 @@ export function CertificationReadinessNewPage({
   } | null>(null);
 
   // CAPA actions interactive state
-  const [capaActions, setCapaActions] = useState([
-    {
-      id: "CAPA-2024-004",
-      title: "Thermal Sensor Calibration Adjustment",
-      description: "Recalibrate temperature sensor offset near 70°C prior to final TÜV Rheinland submission.",
-      status: "In Progress",
-      assignedTo: "Vikram Singh",
-      priority: "Critical",
-      dueDate: "24 Jun 2024",
-    },
-    {
-      id: "CAPA-2024-005",
-      title: "Class B Radiated Emissions Snubber Verification",
-      description: "Ensure capacitor snubbers on switching FETs attenuate 120MHz peak below FCC Class B limit.",
-      status: "Closed",
-      assignedTo: "Rahul Sharma",
-      priority: "Medium",
-      dueDate: "19 Jun 2024",
-    },
-  ]);
+  const [capaActions, setCapaActions] = useState<{ id: string; title: string; description: string; status: string; assignedTo: string; priority: string; dueDate: string }[]>([]);
 
   // Data Fetching
   const { data: record, isLoading } = useQuery<CertificationReadinessRecord>({

@@ -57,6 +57,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/export-development",
 )({
@@ -243,27 +244,10 @@ function ExportDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Export_Business_Plan.pdf", type: "PDF Document", size: "2.4 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Commercial_Invoice.pdf", type: "PDF Document", size: "1.5 MB", date: "16 May 2024", uploader: "Anita Verma" },
-    { id: "3", name: "Packing_List.pdf", type: "PDF Document", size: "850 KB", date: "16 May 2024", uploader: "Vikram Singh" },
-    { id: "4", name: "Purchase_Order.pdf", type: "PDF Document", size: "1.2 MB", date: "15 May 2024", uploader: "Michael Chang" },
-    { id: "5", name: "Shipping_Bill.pdf", type: "PDF Document", size: "1.8 MB", date: "14 May 2024", uploader: "Vikram Singh" },
-    { id: "6", name: "Bill_of_Lading_AWB.pdf", type: "PDF Document", size: "1.4 MB", date: "13 May 2024", uploader: "Vikram Singh" },
-    { id: "7", name: "Certificate_of_Origin.pdf", type: "PDF Document", size: "900 KB", date: "12 May 2024", uploader: "Neha Kapoor" },
-    { id: "8", name: "Insurance_Certificate.pdf", type: "PDF Document", size: "1.1 MB", date: "11 May 2024", uploader: "Anita Verma" },
-    { id: "9", name: "Export_Licenses.pdf", type: "PDF Document", size: "2.8 MB", date: "10 May 2024", uploader: "Neha Kapoor" },
-    { id: "10", name: "Supporting_Documents.zip", type: "ZIP Archive", size: "3.5 MB", date: "09 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.export-development", "Export Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "04:30 PM", user: "Rahul Sharma", action: "Updated Container Number (MSCU1234567) and Delivery Status (In Transit)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Vikram Singh", action: "Uploaded Bill_of_Lading_AWB.pdf and Shipping_Bill.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Export Score (88/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Neha Kapoor", action: "Compliance Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "10:15 AM", user: "Rahul Sharma", action: "Export Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.export-development", "Export Development", "activityHistory", []);
 
   // Calculate Overall Export Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

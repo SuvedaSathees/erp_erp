@@ -59,6 +59,7 @@ import { toast } from "sonner";
 import { logPageAction, openPageForm, openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/asset-management/maintenance")({
   head: () => ({
     meta: [
@@ -106,40 +107,20 @@ const BASE_WO_TEMPLATES = [
   { asset: "Substation Transformer 11kV", type: "Preventive" as const, prio: "High" as const, eng: "Eng. M. David", cost: 8400, dt: "4.0 h" },
 ];
 
-const INITIAL_WORK_ORDERS: WorkOrderItem[] = Array.from({ length: 42 }, (_, i) => {
-  const tpl = BASE_WO_TEMPLATES[i % BASE_WO_TEMPLATES.length];
-  const numStr = String(418 + i).padStart(5, "0");
-  const day = ((i * 2) % 28) + 1;
-  const status: "Open" | "In Progress" | "Awaiting Parts" | "On Hold" | "Completed" | "Scheduled" =
-    i % 5 === 0 ? "Open" :
-    i % 5 === 1 ? "In Progress" :
-    i % 5 === 2 ? "Awaiting Parts" :
-    i % 5 === 3 ? "Scheduled" : "Completed";
-
-  const plannedStart = `${String(day).padStart(2, "0")} Sep 2026 09:30`;
-  const dueDate = `${String(Math.min(28, day + 2)).padStart(2, "0")} Sep 2026`;
-
-  return {
-    id: `MO-2026-${numStr}`,
-    asset: i < BASE_WO_TEMPLATES.length ? tpl.asset : `${tpl.asset} #${Math.floor(i / BASE_WO_TEMPLATES.length) + 1}`,
-    assetTag: `TAG-${tpl.asset.slice(0, 3).toUpperCase()}-${numStr.slice(-3)}`,
-    type: tpl.type,
-    priority: tpl.prio,
-    status,
-    assignedTo: tpl.eng,
-    technician: tpl.eng,
-    plannedStart,
-    startDate: plannedStart,
-    scheduledDate: plannedStart,
-    dueDate,
-    targetDate: dueDate,
-    downtime: status === "Open" ? "-" : tpl.dt,
-    estHours: tpl.dt.replace(" h", ""),
-    cost: status === "Open" ? "-" : tpl.cost.toLocaleString(),
-    estCost: tpl.cost.toLocaleString(),
-    costNum: status === "Open" ? 0 : tpl.cost,
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_WORK_ORDER: WorkOrderItem = {
+  id: "",
+  asset: "",
+  type: "Corrective",
+  priority: "Critical",
+  status: "In Progress",
+  assignedTo: "",
+  plannedStart: "",
+  dueDate: "",
+  downtime: "",
+  cost: "",
+  costNum: 0,
+};
 
 interface MaintenanceRequestItem {
   id: string;
@@ -158,8 +139,8 @@ const INITIAL_REQUESTS: MaintenanceRequestItem[] = [
 ];
 
 function MaintenanceFormPage() {
-  const [workOrders, setWorkOrders] = useState<WorkOrderItem[]>(INITIAL_WORK_ORDERS);
-  const [activeWO, setActiveWO] = useState<WorkOrderItem>(INITIAL_WORK_ORDERS[0]);
+  const [workOrders, setWorkOrders] = usePersistentState<WorkOrderItem[]>("asset-management.maintenance", "Maintenance Form", "workOrders", []);
+  const [activeWO, setActiveWO] = useState<WorkOrderItem>(EMPTY_WORK_ORDER);
   const [selectedFilter, setSelectedFilter] = useState("All 42");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

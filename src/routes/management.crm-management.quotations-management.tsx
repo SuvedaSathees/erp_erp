@@ -38,6 +38,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/crm-management/quotations-management")({
   head: () => ({
     meta: [
@@ -137,102 +138,45 @@ export interface QuotationRecord {
   nextActionPriority: "Low" | "Medium" | "High" | "Critical";
 }
 
-const INITIAL_ITEMS: QuotationItem[] = [
-  {
-    id: "ITEM-001",
-    productName: "PLC Controller",
-    description: "Siemens S7-1200 CPU 1214C",
-    quantity: 2,
-    uom: "Nos",
-    unitPrice: 65000,
-    discountPct: 5,
-    taxRate: 18,
-    deliveryTime: "7 Days",
-  },
-  {
-    id: "ITEM-002",
-    productName: "HMI Panel",
-    description: "Siemens KTP700 Basic Panel",
-    quantity: 2,
-    uom: "Nos",
-    unitPrice: 38500,
-    discountPct: 5,
-    taxRate: 18,
-    deliveryTime: "7 Days",
-  },
-  {
-    id: "ITEM-003",
-    productName: "SCADA Software",
-    description: "WinCC Runtime Professional",
-    quantity: 1,
-    uom: "Nos",
-    unitPrice: 75000,
-    discountPct: 10,
-    taxRate: 18,
-    deliveryTime: "3 Days",
-  },
-  {
-    id: "ITEM-004",
-    productName: "I/O Modules",
-    description: "Digital & Analog I/O Modules",
-    quantity: 5,
-    uom: "Nos",
-    unitPrice: 15000,
-    discountPct: 5,
-    taxRate: 18,
-    deliveryTime: "7 Days",
-  },
-  {
-    id: "ITEM-005",
-    productName: "Installation & Commissioning",
-    description: "On-site Installation & Testing",
-    quantity: 1,
-    uom: "Lot",
-    unitPrice: 50000,
-    discountPct: 0,
-    taxRate: 18,
-    deliveryTime: "15 Days",
-  },
-];
 
 const INITIAL_QUOTATION: QuotationRecord = {
-  id: "QTN-001",
-  quotationNumber: "QTN-2024-000245",
-  quotationType: "Project Quotation",
-  status: "Approved",
-  quotationDate: "2024-04-15",
-  validUntil: "2024-04-30",
-  opportunityNumber: "OPP-2024-00078",
-  leadNumber: "LEAD-2024-000485",
-  customerName: "Acme Automation Pvt. Ltd.",
-  contactPerson: "Ankit Verma",
+  id: "",
+  quotationNumber: "",
+  quotationType: "",
+  status: "",
+  quotationDate: "",
+  validUntil: "",
+  opportunityNumber: "",
+  leadNumber: "",
+  customerName: "",
+  contactPerson: "",
   currency: "INR - Indian Rupee",
-  salesOwner: { name: "Rahul Sharma", avatar: "RS", email: "rahul.sharma@magnertia.com" },
-  salesTeam: "Industrial Sales Team",
-  businessUnit: "Industrial Solutions",
-  branch: "Mumbai Branch",
-  description: "Supply and installation of PLC, SCADA & HMI system for new manufacturing line.",
-
-  freightCharges: 5000,
-  installationCharges: 25000,
+  salesOwner: {
+    name: "",
+    avatar: "",
+    email: "",
+  },
+  salesTeam: "",
+  businessUnit: "",
+  branch: "",
+  description: "",
+  freightCharges: 0,
+  installationCharges: 0,
   otherCharges: 0,
-
-  paymentTerms: "50% Advance, 50% Before Delivery",
-  deliveryTerms: "Ex-Works",
-  deliveryPeriod: "30 Days from PO",
-  warrantyTerms: "12 Months from Installation",
-  validityTerms: "15 Days from Quotation Date",
-
-  submittedDate: "15 Apr 2024 03:25 PM",
-  submittedBy: "Rahul Sharma",
-  submissionChannel: "Email",
-  recipientEmail: "ankit.verma@acmeauto.com",
-  deliveryStatus: "Delivered",
-
-  nextAction: "Commercial Discussion",
-  nextActionDate: "22 Apr 2024 11:00 AM",
-  assignedTo: "Rahul Sharma",
-  nextActionPriority: "High",
+  paymentTerms: "",
+  deliveryTerms: "",
+  deliveryPeriod: "",
+  warrantyTerms: "",
+  validityTerms: "",
+  submittedDate: "",
+  submittedBy: "",
+  submissionChannel: "",
+  recipientEmail: "",
+  deliveryStatus: "",
+  nextAction: "",
+  nextActionDate: "",
+  assignedTo: "",
+  nextActionPriority: "",
 };
 
 const APPROVALS_DATA = [
@@ -257,7 +201,7 @@ function QuotationsManagementPage() {
   });
 
   const [quotation, setQuotation] = useState<QuotationRecord>(INITIAL_QUOTATION);
-  const [items, setItems] = useState<QuotationItem[]>(INITIAL_ITEMS);
+  const [items, setItems] = usePersistentState<QuotationItem[]>("crm-management.quotations-management", "Quotations Management", "items", []);
   const [activeTab, setActiveTab] = useState<string>("items");
 
   // Modals

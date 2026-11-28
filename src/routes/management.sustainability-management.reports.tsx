@@ -70,6 +70,7 @@ import { cn } from "@/lib/utils";
 import { exportPageReport, exportRecords, recordToRows, formatFrom } from "@/lib/recordExport";
 import { refreshPageData, logPageAction } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/management/sustainability-management/reports"
 )({
@@ -108,136 +109,37 @@ export interface SustainabilityReportRecord {
   isFavorite?: boolean;
 }
 
-const INITIAL_REPORTS: SustainabilityReportRecord[] = [
-  {
-    id: "rep-1",
-    code: "REP-SUS-001",
-    name: "SEBI BRSR Core Comprehensive Disclosures",
-    category: "ESG",
-    purpose:
-      "Mandatory Business Responsibility and Sustainability Report for top listed entities with assurance parameters.",
-    frequency: "Annual",
-    lastGenerated: "2026-09-26",
-    generatedBy: "Dr. Vikram Patel",
-    format: "PDF",
-    recordCount: 186,
-    confidentiality: "Public / SEBI",
-    framework: "BRSR Core (SEBI Circular 2023)",
-    isFavorite: true,
-  },
-  {
-    id: "rep-2",
-    code: "REP-SUS-002",
-    name: "Corporate GHG Inventory & Scopes 1, 2 & 3 Ledger",
-    category: "Carbon & GHG",
-    purpose:
-      "Comprehensive emissions breakdown by scope, emission factors, stationary combustion, grid and value chain.",
-    frequency: "Quarterly",
-    lastGenerated: "2026-09-25",
-    generatedBy: "Priya Sharma",
-    format: "XLSX",
-    recordCount: 64,
-    confidentiality: "Internal",
-    framework: "GHG Protocol / ISO 14064",
-    isFavorite: true,
-  },
-  {
-    id: "rep-3",
-    code: "REP-SUS-003",
-    name: "ISO 50001 Energy Performance & Specific Consumption",
-    category: "Energy",
-    purpose:
-      "Machine-level energy intensity, peak load distribution, solar-wheel transition and EnPI baseline variances.",
-    frequency: "Monthly",
-    lastGenerated: "2026-09-24",
-    generatedBy: "Rajesh Kannan",
-    format: "PDF",
-    recordCount: 128,
-    confidentiality: "Internal",
-    framework: "ISO 50001:2018",
-    isFavorite: false,
-  },
-  {
-    id: "rep-4",
-    code: "REP-SUS-004",
-    name: "Water Balance & Zero Liquid Discharge (ZLD) Audit",
-    category: "Water & ZLD",
-    purpose:
-      "Campus water balance flow, borehole withdrawal, RO recovery yields, and ETP effluent recirculation ledger.",
-    frequency: "Monthly",
-    lastGenerated: "2026-09-23",
-    generatedBy: "Dr. Vikram Patel",
-    format: "PDF",
-    recordCount: 38,
-    confidentiality: "Internal",
-    framework: "GRI 303 / CGWA Guidelines",
-    isFavorite: false,
-  },
-  {
-    id: "rep-5",
-    code: "REP-SUS-005",
-    name: "Hazardous & Non-Hazardous Waste Manifest Register",
-    category: "Waste & Recycling",
-    purpose:
-      "Controlled Form 10 yellow manifests, authorized recycler certificates, weighbridge tickets and co-processing manifests.",
-    frequency: "Monthly",
-    lastGenerated: "2026-09-22",
-    generatedBy: "Suresh Menon",
-    format: "XLSX",
-    recordCount: 92,
-    confidentiality: "Internal",
-    framework: "Hazardous Waste Rules 2016",
-    isFavorite: false,
-  },
-  {
-    id: "rep-6",
-    code: "REP-SUS-006",
-    name: "Circular Economy & Material Reprocessing Yield",
-    category: "Waste & Recycling",
-    purpose:
-      "Recovered aluminum, copper, polymer and battery black mass economics, landfill diversion rates and vendor passes.",
-    frequency: "Quarterly",
-    lastGenerated: "2026-09-20",
-    generatedBy: "Priya Sharma",
-    format: "PDF",
-    recordCount: 48,
-    confidentiality: "Internal",
-    framework: "Circular Economy KPI Index",
-    isFavorite: true,
-  },
-  {
-    id: "rep-7",
-    code: "REP-SUS-007",
-    name: "Statutory CTO / CTE Environmental Conditions Dossier",
-    category: "Compliance & Legal",
-    purpose:
-      "Pollution Control Board Consent to Operate tracking, stack emission testing, ambient noise and legal compliance status.",
-    frequency: "Quarterly",
-    lastGenerated: "2026-09-18",
-    generatedBy: "Dr. Vikram Patel",
-    format: "PDF",
-    recordCount: 186,
-    confidentiality: "Restricted",
-    framework: "Air & Water Acts (SPCB/CPCB)",
-    isFavorite: false,
-  },
-  {
-    id: "rep-8",
-    code: "REP-SUS-008",
-    name: "GRI Standards 2021 Multi-Framework Cross-Reference",
-    category: "ESG",
-    purpose:
-      "GRI content index mapping disclosure numbers, management approaches, boundaries and verified page numbers.",
-    frequency: "Annual",
-    lastGenerated: "2026-09-15",
-    generatedBy: "Priya Sharma",
-    format: "PDF",
-    recordCount: 84,
-    confidentiality: "Public / SEBI",
-    framework: "GRI Universal Standards 2021",
-    isFavorite: false,
-  },
-];
+// Shown when nothing has been entered yet.
+const EMPTY_SUSTAINABILITY_REPORT_RECORD: SustainabilityReportRecord = {
+  id: "",
+  code: "",
+  name: "",
+  category: "ESG",
+  purpose: "",
+  frequency: "Monthly",
+  lastGenerated: "",
+  generatedBy: "",
+  format: "PDF",
+  recordCount: 0,
+  confidentiality: "Public / SEBI",
+  framework: "",
+};
+
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_REPORT: SustainabilityReportRecord = {
+  id: "",
+  code: "",
+  name: "",
+  category: "ESG",
+  purpose: "",
+  frequency: "Monthly",
+  lastGenerated: "",
+  generatedBy: "",
+  format: "PDF",
+  recordCount: 0,
+  confidentiality: "Public / SEBI",
+  framework: "",
+};
 
 const CATEGORIES = [
   "All Reports",
@@ -409,7 +311,7 @@ function SustainabilityReportsPage() {
   const [sortBy, setSortBy] = useState("name-asc");
 
   // State lists
-  const [reportsList, setReportsList] = useState<SustainabilityReportRecord[]>(INITIAL_REPORTS);
+  const [reportsList, setReportsList] = usePersistentState<SustainabilityReportRecord[]>("sustainability-management.reports", "Sustainability Reports", "reportsList", []);
   const [scheduledList, setScheduledList] = useState(SCHEDULED_REPORTS_DATA);
 
   // Dialog States
@@ -430,14 +332,14 @@ function SustainabilityReportsPage() {
   });
 
   const [newScheduleInput, setNewScheduleInput] = useState({
-    reportId: INITIAL_REPORTS[0].id,
+    reportId: EMPTY_REPORT.id,
     frequency: "Monthly",
     format: "PDF",
     recipients: "",
   });
 
   const [newShareInput, setNewShareInput] = useState({
-    reportId: INITIAL_REPORTS[0].id,
+    reportId: EMPTY_REPORT.id,
     sharedWith: "",
     accessLevel: "View & Export",
     message: "",
@@ -499,7 +401,7 @@ function SustainabilityReportsPage() {
       toast.error("Please enter recipient emails.");
       return;
     }
-    const matched = reportsList.find((r) => r.id === newScheduleInput.reportId) || reportsList[0];
+    const matched = reportsList.find((r) => r.id === newScheduleInput.reportId) || reportsList[0] || EMPTY_SUSTAINABILITY_REPORT_RECORD;
     const newSch = {
       id: `sch-${Date.now()}`,
       name: `${matched.name} (${newScheduleInput.frequency})`,

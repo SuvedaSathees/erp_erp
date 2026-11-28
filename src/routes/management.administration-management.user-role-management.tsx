@@ -42,6 +42,7 @@ import {
   History,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/administration-management/user-role-management")({
   head: () => ({
     meta: [
@@ -108,13 +109,7 @@ function UserRoleManagementPage() {
   });
 
   // Dynamic Users List State
-  const [usersList, setUsersList] = useState([
-    { code: "USR-VIK-001", name: "Vikram Singh", email: "vikram.singh@magnertia.com", role: "Chief Technology Officer", dept: "Technology & Engineering", type: "Management", status: "Active" },
-    { code: "USR-ANI-002", name: "Anita Verma", email: "anita.verma@magnertia.com", role: "Chief Financial Officer", dept: "Finance & Accounts", type: "Management", status: "Active" },
-    { code: "USR-RAJ-003", name: "Rajeev Malhotra", email: "rajeev.m@magnertia.com", role: "Chief Executive Officer", dept: "Executive Office", type: "Management", status: "Active" },
-    { code: "USR-PRI-004", name: "Priya Menon", email: "priya.menon@magnertia.com", role: "Lead Systems Architect", dept: "R&D Systems", type: "Employee", status: "Active" },
-    { code: "USR-ROH-005", name: "Rohan Kapoor", email: "rohan.k@magnertia.com", role: "Accounts Controller", dept: "Finance & Accounts", type: "Employee", status: "Active" },
-  ]);
+  const [usersList, setUsersList] = usePersistentState<{ code: string; name: string; email: string; role: string; dept: string; type: string; status: string }[]>("administration-management.user-role-management", "User & Role Management", "usersList", []);
 
   // Dynamic Roles List State
   const [rolesList, setRolesList] = useState([

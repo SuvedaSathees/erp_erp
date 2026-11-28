@@ -1519,9 +1519,9 @@ export function AiModelDevelopmentNewPage({
                         </thead>
                         <tbody className="divide-y divide-border/60">
                           {[
-                            { label: "Low Demand", vals: record.evaluationMetrics.confusionMatrix[0], total: 850 },
-                            { label: "Med Demand", vals: record.evaluationMetrics.confusionMatrix[1], total: 558 },
-                            { label: "High Demand", vals: record.evaluationMetrics.confusionMatrix[2], total: 557 },
+                            { label: "Low Demand", vals: record.evaluationMetrics.confusionMatrix?.[0] ?? [0, 0, 0] },
+                            { label: "Med Demand", vals: record.evaluationMetrics.confusionMatrix?.[1] ?? [0, 0, 0] },
+                            { label: "High Demand", vals: record.evaluationMetrics.confusionMatrix?.[2] ?? [0, 0, 0] },
                           ].map((row, rIdx) => (
                             <tr key={rIdx}>
                               <td className="p-2 bg-slate-50/40 dark:bg-slate-950/40 font-bold text-left">{row.label}</td>
@@ -1534,7 +1534,7 @@ export function AiModelDevelopmentNewPage({
                                       : "bg-red-500/5 text-red-600 dark:text-red-400"
                                   }`}
                                 >
-                                  {confusionMode === "counts" ? val : `${((val / row.total) * 100).toFixed(1)}%`}
+                                  {confusionMode === "counts" ? val : `${(((val / (row.vals.reduce((x, y) => x + y, 0) || 1)) * 100)).toFixed(1)}%`}
                                 </td>
                               ))}
                             </tr>

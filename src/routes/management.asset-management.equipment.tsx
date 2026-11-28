@@ -69,6 +69,7 @@ import { toast } from "sonner";
 import { openPageFiles, openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/asset-management/equipment")({
   head: () => ({
     meta: [
@@ -125,52 +126,33 @@ const BASE_EQUIPMENT_TEMPLATES = [
   { name: "High Voltage Transformer 11kV", category: "Electrical Equipment", location: "Substation 01", model: "XFR-11K", prefix: "XFR", crit: "Critical" as const, hours: 8760 },
 ];
 
-const INITIAL_EQUIPMENT: EquipmentItem[] = Array.from({ length: 186 }, (_, i) => {
-  const tpl = BASE_EQUIPMENT_TEMPLATES[i % BASE_EQUIPMENT_TEMPLATES.length];
-  const numStr = String(i + 1).padStart(5, "0");
-  const id = `EQ-${tpl.prefix}-${numStr}`;
-  const year = 2026 - (i % 5);
-  const status: "Active" | "Maintenance" | "Idle" =
-    i % 16 === 0 ? "Maintenance" :
-    i % 19 === 0 ? "Idle" : "Active";
-
-  const condition: "Good" | "Fair" | "Poor" =
-    status === "Maintenance" ? "Fair" :
-    status === "Idle" ? "Fair" : "Good";
-
-  const utilization =
-    status === "Active" ? 75 + (i % 23) :
-    status === "Maintenance" ? 10 : 0;
-
-  return {
-    id,
-    code: id,
-    name: i < BASE_EQUIPMENT_TEMPLATES.length ? tpl.name : `${tpl.name} Unit #${Math.floor(i / BASE_EQUIPMENT_TEMPLATES.length) + 1}`,
-    category: tpl.category as any,
-    location: tpl.location,
-    operator: `Operator ${(i % 18) + 1}`,
-    utilization,
-    condition,
-    status,
-    nextMaintenance: `${((i * 3) % 28) + 1} Oct 2026`,
-    model: tpl.model,
-    serialNo: `${tpl.prefix}-${year}-${numStr}`,
-    assetId: `FA-EQP-${numStr}`,
-    installDate: `15 Jan ${year}`,
-    commissionDate: `20 Jan ${year}`,
-    custodian: "Plant Superintendent",
-    operatingHours: tpl.hours + (i * 45),
-    nextCalibration: `${((i * 5) % 28) + 1} Nov 2026`,
-    warrantyExpiry: `15 Jan ${year + 4}`,
-    criticality: tpl.crit,
-    manufacturer: "Haas Automation",
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_EQUIPMENT: EquipmentItem = {
+  id: "",
+  name: "",
+  category: "",
+  location: "",
+  operator: "",
+  utilization: 0,
+  condition: "New",
+  status: "Active",
+  nextMaintenance: "",
+  model: "",
+  serialNo: "",
+  assetId: "",
+  installDate: "",
+  commissionDate: "",
+  custodian: "",
+  operatingHours: 0,
+  nextCalibration: "",
+  warrantyExpiry: "",
+  criticality: "Critical",
+};
 
 function EquipmentFormPage() {
   const navigate = useNavigate();
-  const [equipmentList, setEquipmentList] = useState<EquipmentItem[]>(INITIAL_EQUIPMENT);
-  const [activeItem, setActiveItem] = useState<EquipmentItem>(INITIAL_EQUIPMENT[0]);
+  const [equipmentList, setEquipmentList] = usePersistentState<EquipmentItem[]>("asset-management.equipment", "Equipment Form", "equipmentList", []);
+  const [activeItem, setActiveItem] = useState<EquipmentItem>(EMPTY_EQUIPMENT);
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

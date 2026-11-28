@@ -50,27 +50,11 @@ export const Route = createFileRoute("/management/strategy-management/corporate-
   component: CorporateGovernancePage,
 });
 
-const BOARD_COMPOSITION = [
-  { name: "Executive Directors", value: 3, percentage: 37.5, color: "#3b82f6" },
-  { name: "Independent Directors", value: 3, percentage: 37.5, color: "#10b981" },
-  { name: "Nominee Directors", value: 1, percentage: 12.5, color: "#8b5cf6" },
-  { name: "Women Directors", value: 1, percentage: 12.5, color: "#f59e0b" },
-];
+const BOARD_COMPOSITION = [];
 
-const SHAREHOLDING_DATA = [
-  { name: "Promoters", value: 52, color: "#3b82f6" },
-  { name: "Institutional Investors", value: 24, color: "#10b981" },
-  { name: "Public & Retail", value: 16, color: "#f59e0b" },
-  { name: "Employees / ESOP", value: 8, color: "#8b5cf6" },
-];
+const SHAREHOLDING_DATA = [];
 
-const GOVERNANCE_RESOLUTIONS = [
-    { id: "BR-2026-011", subject: "Approve Q2 Budget", date: "01 Jul 2026", status: "Completed" },
-    { id: "BR-2026-012", subject: "Approve New Product Launch", date: "15 Jul 2026", status: "In Progress" },
-    { id: "BR-2026-013", subject: "Re-appoint Independent Director", date: "30 Jul 2026", status: "Approved" },
-    { id: "BR-2026-014", subject: "Change in Banking Authority", date: "12 Aug 2026", status: "Pending" },
-    { id: "BR-2026-015", subject: "ESG Sustainability Initiative", date: "25 Aug 2026", status: "Approved" },
-  ];
+const GOVERNANCE_RESOLUTIONS = [];
 
 const PAGE_DATASET = { BOARD_COMPOSITION, SHAREHOLDING_DATA, resolutions: GOVERNANCE_RESOLUTIONS };
 

@@ -88,6 +88,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { openPageViewer } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/supply-chain-management/demand-planning")({
   head: () => ({
     meta: [
@@ -141,52 +142,6 @@ const ACCURACY_DISTRIBUTION = [
   { name: "< 70%", value: 4, count: 1, color: "#ef4444", rating: "Needs Improvement" },
 ];
 
-const INITIAL_ADJUSTMENTS = [
-  {
-    id: "ADJ-2026-0012",
-    product: "DC Fast 60kW",
-    period: "May 2026",
-    originalForecast: 10200,
-    adjustment: 800,
-    revisedForecast: 11000,
-    reason: "New Project",
-    status: "Pending",
-    requestedBy: "Karan Singhal (Sales)",
-  },
-  {
-    id: "ADJ-2026-0011",
-    product: "DC Fast 120kW",
-    period: "Jun 2026",
-    originalForecast: 8500,
-    adjustment: -500,
-    revisedForecast: 8000,
-    reason: "Market Decline",
-    status: "Approved",
-    requestedBy: "Rajesh Rao (Marketing)",
-  },
-  {
-    id: "ADJ-2026-0010",
-    product: "AC Charger 22kW",
-    period: "Apr 2026",
-    originalForecast: 6400,
-    adjustment: 300,
-    revisedForecast: 6700,
-    reason: "Promotion",
-    status: "Approved",
-    requestedBy: "Vikram Mehta (Commercial)",
-  },
-  {
-    id: "ADJ-2026-0009",
-    product: "DC Fast 60kW",
-    period: "Jul 2026",
-    originalForecast: 11800,
-    adjustment: 1000,
-    revisedForecast: 12800,
-    reason: "Customer Order",
-    status: "Pending",
-    requestedBy: "Ananya Iyer (Enterprise Key Accounts)",
-  },
-];
 
 const TOP_DEMAND_DRIVERS = [
   { name: "Customer Orders", impact: "High", source: "CRM / ERP", weight: 95 },
@@ -587,7 +542,7 @@ function DemandPlanningPage() {
   }, [baseForecast, plannerAdjustment]);
 
   // Adjustments list state
-  const [adjustments, setAdjustments] = useState(INITIAL_ADJUSTMENTS);
+  const [adjustments, setAdjustments] = usePersistentState<any[]>("supply-chain-management.demand-planning", "Demand Planning", "adjustments", []);
 
   // Modals state
   const [showNewPlanModal, setShowNewPlanModal] = useState(false);

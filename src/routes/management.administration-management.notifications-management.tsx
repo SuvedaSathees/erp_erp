@@ -49,6 +49,7 @@ import {
   FileText,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/administration-management/notifications-management")({
   head: () => ({
     meta: [
@@ -137,12 +138,7 @@ function NotificationsManagementPage() {
   ]);
 
   // Dynamic Dispatch Logs
-  const [dispatchLogs, setDispatchLogs] = useState([
-    { id: "NTF-0003487", recipient: "Raghavan Sundaram (Finance Head)", channel: "Email", event: "Q1 Budget Allocation", status: "Delivered", sentAt: "15 Apr 2024 09:00 AM" },
-    { id: "NTF-0003488", recipient: "Anita Verma (CFO)", channel: "In-App", event: "Capex Board Request", status: "Read", sentAt: "15 Apr 2024 09:01 AM" },
-    { id: "NTF-0003489", recipient: "Sanjay Mathur (Delhi GM)", channel: "Email", event: "Branch Audit Digest", status: "Delivered", sentAt: "15 Apr 2024 09:02 AM" },
-    { id: "NTF-0003490", recipient: "Meera Nair (VP HR)", channel: "SMS", event: "Policy Acknowledgment Milestone", status: "Sent", sentAt: "15 Apr 2024 09:03 AM" },
-  ]);
+  const [dispatchLogs, setDispatchLogs] = usePersistentState<{ id: string; recipient: string; channel: string; event: string; status: string; sentAt: string }[]>("administration-management.notifications-management", "Notifications Management", "dispatchLogs", []);
 
   const [showAddTemplateModal, setShowAddTemplateModal] = useState(false);
   const [newTemplateForm, setNewTemplateForm] = useState({

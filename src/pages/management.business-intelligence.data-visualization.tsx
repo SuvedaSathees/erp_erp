@@ -97,36 +97,11 @@ const CHART_TYPES = [
   { name: "KPI Card", id: "kpi" },
 ];
 
-const trendData = [
-  { month: "Jan", ac: 1600, dcFast: 800, wireless: 200 },
-  { month: "Feb", ac: 1800, dcFast: 950, wireless: 250 },
-  { month: "Mar", ac: 1750, dcFast: 1100, wireless: 300 },
-  { month: "Apr", ac: 1900, dcFast: 1250, wireless: 320 },
-  { month: "May", ac: 2050, dcFast: 1400, wireless: 380 },
-  { month: "Jun", ac: 2200, dcFast: 1550, wireless: 420 },
-  { month: "Jul", ac: 2100, dcFast: 1680, wireless: 490 },
-  { month: "Aug", ac: 2350, dcFast: 1800, wireless: 540 },
-  { month: "Sep", ac: 2500, dcFast: 1950, wireless: 600 },
-];
+const trendData = [];
 
-const revenueModelData = [
-  { name: "Charging-as-a-Service", value: 42, color: "#3B82F6" },
-  { name: "Hardware Sales", value: 24, color: "#10B981" },
-  { name: "Franchise Royalty", value: 16, color: "#F59E0B" },
-  { name: "AMC", value: 10, color: "#EC4899" },
-  { name: "Advertising", value: 6, color: "#8B5CF6" },
-  { name: "Others", value: 2, color: "#64748B" },
-];
+const revenueModelData = [];
 
-const dailyDistributionData = [
-  { day: "Mon", ac: 1200, dcFast: 900, wireless: 250 },
-  { day: "Tue", ac: 1350, dcFast: 1050, wireless: 280 },
-  { day: "Wed", ac: 1500, dcFast: 1150, wireless: 310 },
-  { day: "Thu", ac: 1600, dcFast: 1250, wireless: 350 },
-  { day: "Fri", ac: 1900, dcFast: 1500, wireless: 420 },
-  { day: "Sat", ac: 2200, dcFast: 1800, wireless: 550 },
-  { day: "Sun", ac: 2400, dcFast: 2000, wireless: 600 },
-];
+const dailyDistributionData = [];
 
 const PAGE_DATASET = { DV_KPIS, DV_CATALOG_ITEMS, CHART_TYPES, trendData, revenueModelData, dailyDistributionData };
 

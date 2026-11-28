@@ -50,6 +50,7 @@ import { SustainabilitySubmoduleHeader } from "@/components/erp/SustainabilitySu
 import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 interface WasteRecord {
   id: string;
   manifestNo: string;
@@ -63,80 +64,6 @@ interface WasteRecord {
   manifestStatus: "Completed" | "In Transit" | "Dispatched" | "Pending SPCB Signoff";
 }
 
-const INITIAL_WASTE_RECORDS: WasteRecord[] = [
-  {
-    id: "rec-1",
-    manifestNo: "MAN-2024-089",
-    date: "2026-09-24",
-    wasteType: "Lithium-ion Battery Anode Trim",
-    category: "Hazardous",
-    quantityTons: 4.8,
-    treatmentMethod: "Recycled",
-    authorizedVendor: "Attero Recycling Ltd",
-    destination: "Roorkee Recovery Facility",
-    manifestStatus: "Completed",
-  },
-  {
-    id: "rec-2",
-    manifestNo: "MAN-2024-088",
-    date: "2026-09-22",
-    wasteType: "Alloy Sheet Offcuts",
-    category: "Non-Hazardous",
-    quantityTons: 12.4,
-    treatmentMethod: "Recycled",
-    authorizedVendor: "Hindalco Secondary Metals",
-    destination: "Belagavi Smelter",
-    manifestStatus: "Completed",
-  },
-  {
-    id: "rec-3",
-    manifestNo: "MAN-2024-087",
-    date: "2026-09-20",
-    wasteType: "ETP Dewatered Sludge",
-    category: "Hazardous",
-    quantityTons: 8.6,
-    treatmentMethod: "Co-processing",
-    authorizedVendor: "UltraTech Cement Works",
-    destination: "Arakkonam Kiln",
-    manifestStatus: "In Transit",
-  },
-  {
-    id: "rec-4",
-    manifestNo: "MAN-2024-086",
-    date: "2026-09-18",
-    wasteType: "Corrugated Cardboard & Paper",
-    category: "Non-Hazardous",
-    quantityTons: 6.2,
-    treatmentMethod: "Recycled",
-    authorizedVendor: "ITC Paperboards Ltd",
-    destination: "Bhadrachalam Mill",
-    manifestStatus: "Completed",
-  },
-  {
-    id: "rec-5",
-    manifestNo: "MAN-2024-085",
-    date: "2026-09-15",
-    wasteType: "Used Hydraulic & Coolant Oil",
-    category: "Hazardous",
-    quantityTons: 3.5,
-    treatmentMethod: "Energy Recovery",
-    authorizedVendor: "Bharat Petroleum Re-refiners",
-    destination: "Manali Plant",
-    manifestStatus: "Completed",
-  },
-  {
-    id: "rec-6",
-    manifestNo: "MAN-2024-084",
-    date: "2026-09-12",
-    wasteType: "Mixed Canteen & Municipal Solid",
-    category: "Non-Hazardous",
-    quantityTons: 2.1,
-    treatmentMethod: "Landfill",
-    authorizedVendor: "Greater Chennai Corp",
-    destination: "Kodungaiyur Landfill Site",
-    manifestStatus: "Completed",
-  },
-];
 
 // Monthly generation stacked chart data
 const GENERATION_TREND = [
@@ -166,7 +93,7 @@ const CATEGORY_MIX = [
 function WasteManagementPage() {
   const [selectedPlant, setSelectedPlant] = useState("Gigafactory 1 - Chennai");
   const [reportingYear, setReportingYear] = useState("FY 2024-25");
-  const [records, setRecords] = useState<WasteRecord[]>(INITIAL_WASTE_RECORDS);
+  const [records, setRecords] = usePersistentState<WasteRecord[]>("sustainability-management.waste-management", "Waste Management", "records", []);
   const [showAddModal, setShowAddModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 

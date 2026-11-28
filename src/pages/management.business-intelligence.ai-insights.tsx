@@ -76,49 +76,13 @@ const AI_TABS = [
   "Configuration",
 ] as const;
 
-const trendData = [
-  { month: "Jan", generated: 38, highImpact: 8, critical: 2 },
-  { month: "Feb", generated: 45, highImpact: 11, critical: 3 },
-  { month: "Mar", generated: 52, highImpact: 14, critical: 2 },
-  { month: "Apr", generated: 60, highImpact: 16, critical: 4 },
-  { month: "May", generated: 68, highImpact: 19, critical: 3 },
-  { month: "Jun", generated: 74, highImpact: 22, critical: 5 },
-  { month: "Jul", generated: 82, highImpact: 26, critical: 4 },
-  { month: "Aug", generated: 90, highImpact: 31, critical: 6 },
-  { month: "Sep", generated: 98, highImpact: 36, critical: 5 },
-];
+const trendData = [];
 
-const domainData = [
-  { name: "Operations", value: 24, color: "#3B82F6" },
-  { name: "Finance", value: 16, color: "#10B981" },
-  { name: "Sales", value: 14, color: "#F59E0B" },
-  { name: "Supply Chain", value: 12, color: "#06B6D4" },
-  { name: "Customer", value: 10, color: "#EC4899" },
-  { name: "Manufacturing", value: 8, color: "#8B5CF6" },
-  { name: "Quality", value: 6, color: "#14B8A6" },
-  { name: "Product", value: 6, color: "#F97316" },
-  { name: "HR", value: 5, color: "#6366F1" },
-];
+const domainData = [];
 
-const impactData = [
-  { name: "Critical", value: 6, color: "#EF4444" },
-  { name: "High", value: 18, color: "#F97316" },
-  { name: "Medium", value: 48, color: "#3B82F6" },
-  { name: "Low", value: 20, color: "#10B981" },
-  { name: "Informational", value: 8, color: "#64748B" },
-];
+const impactData = [];
 
-const aiAccuracyTrend = [
-  { month: "Jan", accuracy: 89.2, resolved: 32 },
-  { month: "Feb", accuracy: 91.5, resolved: 41 },
-  { month: "Mar", accuracy: 92.8, resolved: 49 },
-  { month: "Apr", accuracy: 94.1, resolved: 58 },
-  { month: "May", accuracy: 95.4, resolved: 65 },
-  { month: "Jun", accuracy: 96.2, resolved: 71 },
-  { month: "Jul", accuracy: 96.8, resolved: 79 },
-  { month: "Aug", accuracy: 97.4, resolved: 86 },
-  { month: "Sep", accuracy: 98.2, resolved: 94 },
-];
+const aiAccuracyTrend = [];
 
 const PAGE_DATASET = { AI_INSIGHT_KPIS, AI_TOP_INSIGHTS, AI_ANOMALIES, AI_MODELS_MONITORING, AI_RECENT_REQUESTS, trendData, domainData, impactData, aiAccuracyTrend };
 

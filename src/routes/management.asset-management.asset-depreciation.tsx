@@ -62,6 +62,7 @@ import { toast } from "sonner";
 import { logPageAction, openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/asset-management/asset-depreciation")({
   head: () => ({
     meta: [
@@ -107,41 +108,26 @@ const BASE_DEP_TEMPLATES = [
   { name: "Substation Transformer 11kV", category: "Power Equipment", method: "Straight Line" as const, cap: 1800000, acc: 270000, life: "15 Years", res: 100000 },
 ];
 
-const INITIAL_DEPRECIATION_ITEMS: DepreciationItem[] = Array.from({ length: 428 }, (_, i) => {
-  const tpl = BASE_DEP_TEMPLATES[i % BASE_DEP_TEMPLATES.length];
-  const numStr = String(i + 1).padStart(5, "0");
-  const costScale = 1 + ((i * 11) % 30) / 100;
-  const capVal = Math.round(tpl.cap * costScale);
-  const accVal = tpl.acc === tpl.cap ? capVal : Math.min(capVal, Math.round(tpl.acc * costScale));
-  const nbvVal = capVal - accVal;
-  const status: "Active" | "Suspended" | "Fully Dep." | "Draft" =
-    nbvVal <= 0 ? "Fully Dep." :
-    i % 17 === 0 ? "Suspended" :
-    i % 23 === 0 ? "Draft" : "Active";
-
-  return {
-    id: `FA-PLT-${numStr}`,
-    name: i < BASE_DEP_TEMPLATES.length ? tpl.name : `${tpl.name} #${Math.floor(i / BASE_DEP_TEMPLATES.length) + 1}`,
-    category: tpl.category,
-    method: tpl.method,
-    capCost: capVal.toLocaleString(),
-    cost: capVal.toLocaleString(),
-    grossValue: capVal.toLocaleString(),
-    accumDep: accVal.toLocaleString(),
-    nbv: nbvVal.toLocaleString(),
-    rate: "10% p.a.",
-    usefulLife: tpl.life,
-    status,
-    nextRun: status === "Active" ? "31-Oct-2026" : "-",
-    capDate: `${((i * 3) % 28) + 1} Sep 2026`,
-    depStartDate: "01 Sep 2026",
-    residualVal: `₹ ${tpl.res.toLocaleString()}`,
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_DEPRECIATION_ITEM: DepreciationItem = {
+  id: "",
+  name: "",
+  category: "",
+  method: "Straight Line",
+  capCost: "",
+  accumDep: "",
+  nbv: "",
+  usefulLife: "",
+  status: "Active",
+  nextRun: "",
+  capDate: "",
+  depStartDate: "",
+  residualVal: "",
+};
 
 function AssetDepreciationFormPage() {
-  const [items, setItems] = useState<DepreciationItem[]>(INITIAL_DEPRECIATION_ITEMS);
-  const [activeItem, setActiveItem] = useState<DepreciationItem>(INITIAL_DEPRECIATION_ITEMS[0]);
+  const [items, setItems] = usePersistentState<DepreciationItem[]>("asset-management.asset-depreciation", "Asset Depreciation Form", "items", []);
+  const [activeItem, setActiveItem] = useState<DepreciationItem>(EMPTY_DEPRECIATION_ITEM);
   const [selectedFilter, setSelectedFilter] = useState("All 428");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

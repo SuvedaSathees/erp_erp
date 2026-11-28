@@ -45,6 +45,7 @@ import { SustainabilitySubmoduleHeader } from "@/components/erp/SustainabilitySu
 import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 interface MonitoringResult {
   id: string;
   parameter: string;
@@ -58,80 +59,6 @@ interface MonitoringResult {
   testedBy: string;
 }
 
-const INITIAL_MONITORING: MonitoringResult[] = [
-  {
-    id: "mon-1",
-    parameter: "Stack Particulate Matter (PM10)",
-    domain: "Air Quality",
-    samplingPoint: "Boiler Stack 01",
-    observedValue: "28.4",
-    prescribedLimit: "< 50.0",
-    unit: "mg/Nm3",
-    status: "Compliant",
-    lastTested: "2026-09-24",
-    testedBy: "SGS India Lab",
-  },
-  {
-    id: "mon-2",
-    parameter: "ETP Outlet Biochemical Oxygen Demand (BOD)",
-    domain: "Effluent / Water",
-    samplingPoint: "ZLD Effluent Treatment Plant",
-    observedValue: "18.2",
-    prescribedLimit: "< 30.0",
-    unit: "mg/L",
-    status: "Compliant",
-    lastTested: "2026-09-25",
-    testedBy: "TNPCB Board Lab",
-  },
-  {
-    id: "mon-3",
-    parameter: "ETP Chemical Oxygen Demand (COD)",
-    domain: "Effluent / Water",
-    samplingPoint: "ZLD Final Discharge Sump",
-    observedValue: "142.0",
-    prescribedLimit: "< 250.0",
-    unit: "mg/L",
-    status: "Compliant",
-    lastTested: "2026-09-25",
-    testedBy: "TNPCB Board Lab",
-  },
-  {
-    id: "mon-4",
-    parameter: "Effluent Potential of Hydrogen (pH)",
-    domain: "Effluent / Water",
-    samplingPoint: "Neutralization Pit",
-    observedValue: "7.4",
-    prescribedLimit: "6.5 - 8.5",
-    unit: "pH",
-    status: "Compliant",
-    lastTested: "2026-09-26",
-    testedBy: "Internal Quality Lab",
-  },
-  {
-    id: "mon-5",
-    parameter: "Ambient Daytime Noise Level",
-    domain: "Noise Level",
-    samplingPoint: "Boundary Wall North (Near Substation)",
-    observedValue: "68.2",
-    prescribedLimit: "< 75.0",
-    unit: "dB(A)",
-    status: "Compliant",
-    lastTested: "2026-09-22",
-    testedBy: "Bureau Veritas",
-  },
-  {
-    id: "mon-6",
-    parameter: "Volatile Organic Compounds (VOC)",
-    domain: "Air Quality",
-    samplingPoint: "Battery Anode Slurry Mix Booth",
-    observedValue: "4.8",
-    prescribedLimit: "< 10.0",
-    unit: "ppm",
-    status: "Compliant",
-    lastTested: "2026-09-20",
-    testedBy: "TUV Rheinland",
-  },
-];
 
 const COMPLIANCE_TREND = [
   { month: "Apr", compliant: 168, nonCompliant: 4 },
@@ -159,7 +86,7 @@ const DOMAIN_MIX = [
 function EnvironmentalCompliancePage() {
   const [selectedPlant, setSelectedPlant] = useState("Gigafactory 1 - Chennai");
   const [reportingYear, setReportingYear] = useState("FY 2024-25");
-  const [monitoringList, setMonitoringList] = useState<MonitoringResult[]>(INITIAL_MONITORING);
+  const [monitoringList, setMonitoringList] = usePersistentState<MonitoringResult[]>("sustainability-management.environmental-compliance", "Environmental Compliance", "monitoringList", []);
   const [showAddModal, setShowAddModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 

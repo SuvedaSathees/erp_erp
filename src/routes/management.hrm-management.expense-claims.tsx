@@ -107,6 +107,7 @@ import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, savePageState } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/hrm-management/expense-claims")({
   head: () => ({
     meta: [
@@ -135,18 +136,10 @@ interface ExpenseItem {
   receiptStatus: "Verified" | "Partial" | "Missing";
 }
 
-const INITIAL_EXPENSES: ExpenseItem[] = [
-  { id: 1, date: "20 May 2024", category: "Internet & Mobile", description: "High-Speed Fiber Broadband - May 2024", merchant: "Airtel Xstream Fiber", amount: 1499.0, eligible: 1499.0, disallowed: 0.0, receiptStatus: "Verified" },
-  { id: 2, date: "21 May 2024", category: "Office Supplies", description: "Ergonomic Peripherals & Work Desk Supplies", merchant: "Amazon Business India", amount: 3450.0, eligible: 3450.0, disallowed: 0.0, receiptStatus: "Verified" },
-  { id: 3, date: "22 May 2024", category: "Client Hospitality", description: "Strategic Partner Working Luncheon", merchant: "The Bistro Hub", amount: 2800.0, eligible: 2500.0, disallowed: 300.0, receiptStatus: "Partial" },
-  { id: 4, date: "23 May 2024", category: "Software & SaaS", description: "JetBrains Team IDE Cloud License (Pro-rated)", merchant: "JetBrains s.r.o.", amount: 8900.0, eligible: 8900.0, disallowed: 0.0, receiptStatus: "Verified" },
-  { id: 5, date: "24 May 2024", category: "Certification & Training", description: "AWS Solutions Architect Exam Voucher", merchant: "Pearson VUE", amount: 12500.0, eligible: 12500.0, disallowed: 0.0, receiptStatus: "Verified" },
-  { id: 6, date: "25 May 2024", category: "Courier & Logistics", description: "Expedited Legal Contract Document Dispatch", merchant: "BlueDart Express", amount: 650.0, eligible: 500.0, disallowed: 150.0, receiptStatus: "Partial" },
-];
 
 function ExpenseClaimsPage() {
   const [activeTab, setActiveTab] = useState<string>("expenses");
-  const [expenses, setExpenses] = useState<ExpenseItem[]>(INITIAL_EXPENSES);
+  const [expenses, setExpenses] = usePersistentState<ExpenseItem[]>("hrm-management.expense-claims", "Expense Claims (General & Non-Travel)", "expenses", []);
 
   // Modals
   const [isAddExpenseModalOpen, setIsAddExpenseModalOpen] = useState(false);

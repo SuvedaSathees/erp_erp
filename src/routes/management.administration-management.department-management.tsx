@@ -46,6 +46,7 @@ import {
   Target,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/administration-management/department-management")({
   head: () => ({
     meta: [
@@ -128,16 +129,7 @@ function DepartmentManagementPage() {
   });
 
   // Dynamic Departments List State
-  const [departmentsList, setDepartmentsList] = useState([
-    { code: "DEPT-ACC-01", name: "Corporate Accounts & General Ledger", fn: "Finance", head: "Rohan Kapoor", count: 82, cc: "CC-FIN-ACC", status: "Active" },
-    { code: "DEPT-TRS-02", name: "Treasury & Cash Management", fn: "Finance", head: "Sunil Joshi", count: 48, cc: "CC-FIN-TRS", status: "Active" },
-    { code: "DEPT-PRD-03", name: "Plant Production Line A/B", fn: "Operations", head: "Dinesh Patil", count: 214, cc: "CC-OPS-PRD", status: "Active" },
-    { code: "DEPT-QA-04", name: "Quality Assurance & Testing", fn: "Operations", head: "Anjali Gupta", count: 142, cc: "CC-OPS-QA", status: "Active" },
-    { code: "DEPT-DEV-05", name: "Core Product Development", fn: "R&D", head: "Siddharth Roy", count: 172, cc: "CC-RD-DEV", status: "Active" },
-    { code: "DEPT-ENG-06", name: "Systems & Cloud Engineering", fn: "R&D", head: "Priya Menon", count: 126, cc: "CC-RD-ENG", status: "Active" },
-    { code: "DEPT-TA-07", name: "Talent Acquisition & Sourcing", fn: "HR", head: "Karan Johar", count: 68, cc: "CC-HR-TA", status: "Active" },
-    { code: "DEPT-ER-08", name: "Employee Relations & Payroll", fn: "HR", head: "Deepa Nair", count: 86, cc: "CC-HR-ER", status: "Active" },
-  ]);
+  const [departmentsList, setDepartmentsList] = usePersistentState<{ code: string; name: string; fn: string; head: string; count: number; cc: string; status: string }[]>("administration-management.department-management", "Department Management", "departmentsList", []);
 
   // Dynamic Positions List State
   const [positionsList, setPositionsList] = useState([
@@ -149,13 +141,7 @@ function DepartmentManagementPage() {
   ]);
 
   // Department People Roster State
-  const [peopleRoster, setPeopleRoster] = useState([
-    { id: "EMP-101", name: "Raghavan Sundaram", role: "Head - Finance & Accounts", email: "raghavan.s@magnertia.com", phone: "+91 98112 34567", rating: "4.8/5", status: "Active" },
-    { id: "EMP-102", name: "Priya Malhotra", role: "Senior Finance Controller", email: "priya.m@magnertia.com", phone: "+91 98112 34568", rating: "4.7/5", status: "Active" },
-    { id: "EMP-103", name: "Rohit Verma", role: "Tax & Compliance Lead", email: "rohit.v@magnertia.com", phone: "+91 98112 34569", rating: "4.9/5", status: "Active" },
-    { id: "EMP-104", name: "Sunil Yadav", role: "Treasury Manager", email: "sunil.y@magnertia.com", phone: "+91 98112 34570", rating: "4.6/5", status: "Active" },
-    { id: "EMP-105", name: "Kavita Sharma", role: "Accounts Executive", email: "kavita.s@magnertia.com", phone: "+91 98112 34571", rating: "4.5/5", status: "Active" },
-  ]);
+  const [peopleRoster, setPeopleRoster] = usePersistentState<{ id: string; name: string; role: string; email: string; phone: string; rating: string; status: string }[]>("administration-management.department-management", "Department Management", "peopleRoster", []);
 
   const [showAddDeptModal, setShowAddDeptModal] = useState(false);
   const [showAddPosModal, setShowAddPosModal] = useState(false);

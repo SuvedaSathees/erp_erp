@@ -61,6 +61,7 @@ import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 import { openAssistant } from "@/lib/assistant";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/business-scaling-development",
 )({
@@ -247,26 +248,10 @@ function BusinessScalingDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Business_Plan.pdf", type: "PDF Document", size: "2.4 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Strategic_Plan.pdf", type: "PDF Document", size: "1.8 MB", date: "16 May 2024", uploader: "Vikram Mehta" },
-    { id: "3", name: "Financial_Projection.pdf", type: "PDF Document", size: "2.1 MB", date: "16 May 2024", uploader: "Vikram Mehta" },
-    { id: "4", name: "Growth_Roadmap.pdf", type: "PDF Document", size: "1.5 MB", date: "15 May 2024", uploader: "Rahul Sharma" },
-    { id: "5", name: "Organization_Chart.pdf", type: "PDF Document", size: "1.2 MB", date: "14 May 2024", uploader: "Neha Kapoor" },
-    { id: "6", name: "Investment_Plan.pdf", type: "PDF Document", size: "1.9 MB", date: "13 May 2024", uploader: "Vikram Mehta" },
-    { id: "7", name: "Risk_Assessment.pdf", type: "PDF Document", size: "1.4 MB", date: "12 May 2024", uploader: "Rahul Sharma" },
-    { id: "8", name: "KPI_Dashboard.pdf", type: "PDF Document", size: "2.6 MB", date: "11 May 2024", uploader: "Anita Verma" },
-    { id: "9", name: "Supporting_Documents.zip", type: "ZIP Archive", size: "3.2 MB", date: "10 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.business-scaling-development", "Business Scaling Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "04:35 PM", user: "Rahul Sharma", action: "Updated Target Revenue (₹500 Cr) and Employee Growth (850 → 2,500)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Vikram Mehta", action: "Uploaded Financial_Projection.pdf and Strategic_Plan.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Scaling Score (88/100)", status: "AI System" },
-    { id: "a4", date: "11 May 2024", time: "02:30 PM", user: "Neha Kapoor", action: "CHRO Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "10:20 AM", user: "Rahul Sharma", action: "Business Scaling Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.business-scaling-development", "Business Scaling Development", "activityHistory", []);
 
   // Calculate Overall Business Scaling Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

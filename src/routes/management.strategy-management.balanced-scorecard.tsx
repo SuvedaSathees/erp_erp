@@ -54,29 +54,53 @@ export const Route = createFileRoute("/management/strategy-management/balanced-s
 });
 
 const perspectives = [
-  { name: "Financial", ach: 82, weight: 25, color: "bg-emerald-500" },
-  { name: "Customer", ach: 76, weight: 20, color: "bg-blue-500" },
-  { name: "Internal Process", ach: 68, weight: 20, color: "bg-amber-500" },
-  { name: "Learning & Growth", ach: 62, weight: 15, color: "bg-purple-500" },
-  { name: "Innovation & Technology", ach: 58, weight: 10, color: "bg-rose-500" },
-  { name: "Risk, Security & Compliance", ach: 72, weight: 5, color: "bg-cyan-500" },
-  { name: "Sustainability & ESG", ach: 65, weight: 5, color: "bg-teal-500" },
+  {
+    name: "Financial",
+    ach: 0,
+    weight: 0,
+    color: "bg-emerald-500",
+  },
+  {
+    name: "Customer",
+    ach: 0,
+    weight: 0,
+    color: "bg-blue-500",
+  },
+  {
+    name: "Internal Process",
+    ach: 0,
+    weight: 0,
+    color: "bg-amber-500",
+  },
+  {
+    name: "Learning & Growth",
+    ach: 0,
+    weight: 0,
+    color: "bg-purple-500",
+  },
+  {
+    name: "Innovation & Technology",
+    ach: 0,
+    weight: 0,
+    color: "bg-rose-500",
+  },
+  {
+    name: "Risk, Security & Compliance",
+    ach: 0,
+    weight: 0,
+    color: "bg-cyan-500",
+  },
+  {
+    name: "Sustainability & ESG",
+    ach: 0,
+    weight: 0,
+    color: "bg-teal-500",
+  },
 ];
 
-const trendData = [
-  { period: "Q4 2025", score: 58 },
-  { period: "Q1 2026", score: 64 },
-  { period: "Q2 2026", score: 67 },
-  { period: "Q3 2026", score: 72 },
-];
+const trendData = [];
 
-const SCORECARD_OBJECTIVES = [
-  { id: 1, name: "Increase Revenue by 15%", p: "Financial", prog: 82, st: "On Track" },
-  { id: 2, name: "Achieve OEE > 85%", p: "Internal Process", prog: 68, st: "At Risk" },
-  { id: 3, name: "Improve NPS to > 60", p: "Customer", prog: 76, st: "On Track" },
-  { id: 4, name: "Launch 3 New Products", p: "Innovation", prog: 58, st: "At Risk" },
-  { id: 5, name: "Reduce Carbon by 30%", p: "Sustainability", prog: 65, st: "On Track" },
-];
+const SCORECARD_OBJECTIVES = [];
 
 const PAGE_DATASET = { perspectives, trendData, objectives: SCORECARD_OBJECTIVES };
 

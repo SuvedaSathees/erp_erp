@@ -2136,27 +2136,27 @@ function FinancialRiskPage() {
                 <Badge
                   className={cn(
                     "text-[10px]",
-                    selectedScenario.covenantStatus === "Safe"
+                    selectedScenario?.covenantStatus === "Safe"
                       ? "bg-emerald-500/10 text-emerald-600"
                       : "bg-red-500/10 text-red-600",
                   )}
                 >
-                  {selectedScenario.covenantStatus}
+                  {selectedScenario?.covenantStatus}
                 </Badge>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div>
                   <span className="text-[10px] text-muted-foreground font-bold">Revenue Shock:</span>
-                  <p className="font-mono font-bold text-red-600">{selectedScenario.revenueImpact}</p>
+                  <p className="font-mono font-bold text-red-600">{selectedScenario?.revenueImpact}</p>
                 </div>
                 <div>
                   <span className="text-[10px] text-muted-foreground font-bold">Cash Impact:</span>
-                  <p className="font-mono font-bold text-red-600">{selectedScenario.cashImpact}</p>
+                  <p className="font-mono font-bold text-red-600">{selectedScenario?.cashImpact}</p>
                 </div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground font-bold">Recommended Mitigation:</span>
-                <p className="text-[11px] text-foreground mt-0.5">{selectedScenario.recoveryPlan}</p>
+                <p className="text-[11px] text-foreground mt-0.5">{selectedScenario?.recoveryPlan}</p>
               </div>
             </div>
           </div>

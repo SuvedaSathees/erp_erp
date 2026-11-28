@@ -61,6 +61,7 @@ import { toast } from "sonner";
 import { logPageAction, openPageViewer, openPageHistory } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/asset-management/asset-tracking")({
   head: () => ({
     meta: [
@@ -101,33 +102,24 @@ const BASE_TRACK_TEMPLATES = [
   { name: "Overhead Crane 10T", location: "Heavy Bay 02", dept: "Logistics", cust: "Crane Operator", status: "Operational" as const },
 ];
 
-const INITIAL_TRACKED_ASSETS: TrackedAsset[] = Array.from({ length: 428 }, (_, i) => {
-  const tpl = BASE_TRACK_TEMPLATES[i % BASE_TRACK_TEMPLATES.length];
-  const numStr = String(i + 1).padStart(5, "0");
-  const day = ((i * 3) % 28) + 1;
-  const status: "Operational" | "In Transit" | "Under Maintenance" | "Idle" =
-    i % 11 === 0 ? "Under Maintenance" :
-    i % 13 === 0 ? "In Transit" :
-    i % 17 === 0 ? "Idle" : "Operational";
-
-  return {
-    id: `FA-PLT-${numStr}`,
-    name: i < BASE_TRACK_TEMPLATES.length ? tpl.name : `${tpl.name} #${Math.floor(i / BASE_TRACK_TEMPLATES.length) + 1}`,
-    qrCode: `QR-FA-${numStr}`,
-    location: tpl.location,
-    department: tpl.dept,
-    custodian: tpl.cust,
-    status,
-    lastMovement: `${String(day).padStart(2, "0")}-Sep-2026 11:${String((i * 7) % 60).padStart(2, "0")}`,
-    serialNumber: `SN-${tpl.dept.substring(0, 3).toUpperCase()}-2026-${numStr}`,
-    lastVerified: `${String(Math.max(1, day - 3)).padStart(2, "0")}-Sep-2026`,
-    nextVerification: `${String(Math.min(28, day + 14)).padStart(2, "0")}-Sep-2026`,
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_TRACKED_ASSET: TrackedAsset = {
+  id: "",
+  name: "",
+  qrCode: "",
+  location: "",
+  department: "",
+  custodian: "",
+  status: "Operational",
+  lastMovement: "",
+  serialNumber: "",
+  lastVerified: "",
+  nextVerification: "",
+};
 
 function AssetTrackingDashboardPage() {
-  const [assets, setAssets] = useState<TrackedAsset[]>(INITIAL_TRACKED_ASSETS);
-  const [activeAsset, setActiveAsset] = useState<TrackedAsset>(INITIAL_TRACKED_ASSETS[0]);
+  const [assets, setAssets] = usePersistentState<TrackedAsset[]>("asset-management.asset-tracking", "Asset Tracking Form", "assets", []);
+  const [activeAsset, setActiveAsset] = useState<TrackedAsset>(EMPTY_TRACKED_ASSET);
   const [selectedFilter, setSelectedFilter] = useState("All 428");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

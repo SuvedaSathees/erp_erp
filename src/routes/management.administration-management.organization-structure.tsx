@@ -38,6 +38,7 @@ import {
   Lock,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/administration-management/organization-structure")({
   head: () => ({
     meta: [
@@ -92,34 +93,13 @@ function OrganizationStructurePage() {
   });
 
   // Business Units State (Fully Interactive)
-  const [businessUnits, setBusinessUnits] = useState([
-    { code: "BU-PROD", name: "Product Business", head: "Amit Desai", loc: "Bengaluru HQ", count: 1024, cc: "CC-BU-PROD", pc: "PC-BU-PROD", status: "Active" },
-    { code: "BU-TECH", name: "Technology Business", head: "Vikram Singh", loc: "Hyderabad Tech Center", count: 856, cc: "CC-BU-TECH", pc: "PC-BU-TECH", status: "Active" },
-    { code: "BU-SRV", name: "Services Business", head: "Sandeep Iyer", loc: "Noida Regional Hub", count: 732, cc: "CC-BU-SRV", pc: "PC-BU-SRV", status: "Active" },
-    { code: "BU-INTL", name: "International Business", head: "Arjun Mehta", loc: "Singapore Hub", count: 644, cc: "CC-BU-INTL", pc: "PC-BU-INTL", status: "Active" },
-  ]);
+  const [businessUnits, setBusinessUnits] = usePersistentState<{ code: string; name: string; head: string; loc: string; count: number; cc: string; pc: string; status: string }[]>("administration-management.organization-structure", "Organization Structure", "businessUnits", []);
 
   // Functions State (Fully Interactive)
-  const [functionsList, setFunctionsList] = useState([
-    { name: "Finance & Accounting", lead: "Anita Verma (CFO)", count: 186, depts: 3, budget: "₹ 14.5 Cr", theme: "border-amber-500/30 bg-amber-500/5" },
-    { name: "Operations & Quality", lead: "Sandeep Iyer (COO)", count: 356, depts: 4, budget: "₹ 38.0 Cr", theme: "border-emerald-500/30 bg-emerald-500/5" },
-    { name: "R&D & Engineering", lead: "Vikram Singh (CTO)", count: 298, depts: 5, budget: "₹ 42.5 Cr", theme: "border-blue-500/30 bg-blue-500/5" },
-    { name: "Human Resources", lead: "Meera Nair (CHRO)", count: 154, depts: 3, budget: "₹ 8.2 Cr", theme: "border-rose-500/30 bg-rose-500/5" },
-    { name: "Sales & Marketing", lead: "Arjun Mehta (CSO)", count: 412, depts: 4, budget: "₹ 24.0 Cr", theme: "border-orange-500/30 bg-orange-500/5" },
-    { name: "Manufacturing", lead: "Ramesh Sharma (VP Mfg)", count: 864, depts: 3, budget: "₹ 62.0 Cr", theme: "border-blue-500/30 bg-blue-500/5" },
-    { name: "Supply Chain", lead: "Kavita Rao (VP SCM)", count: 404, depts: 3, budget: "₹ 31.5 Cr", theme: "border-teal-500/30 bg-teal-500/5" },
-    { name: "Legal & Governance", lead: "Pooja Hegde (GC)", count: 582, depts: 2, budget: "₹ 6.8 Cr", theme: "border-primary/30 bg-primary/5" },
-  ]);
+  const [functionsList, setFunctionsList] = usePersistentState<{ name: string; lead: string; count: number; depts: number; budget: string; theme: string }[]>("administration-management.organization-structure", "Organization Structure", "functionsList", []);
 
   // Corporate Governance & Steering Committees State
-  const [departmentsList, setDepartmentsList] = useState([
-    { code: "COMM-AUD-01", name: "Board Audit & Risk Oversight Committee", fn: "Statutory Audit & Risk Governance", head: "Justice R. Swaminathan", count: 5, cc: "CC-GOV-AUD", status: "Active" },
-    { code: "COMM-NRC-02", name: "Nomination & Executive Remuneration Committee", fn: "CXO Appraisal & Board Appointments", head: "Meera Nair (CHRO)", count: 4, cc: "CC-GOV-NRC", status: "Active" },
-    { code: "COMM-ESG-03", name: "Sustainability, ESG & Net-Zero Council", fn: "Clean EV Infra & Decarbonization", head: "Dr. Anand Murthy", count: 6, cc: "CC-GOV-ESG", status: "Active" },
-    { code: "COMM-CAP-04", name: "Capex & M&A Steering Council", fn: "Capital Allocation & Plant Expansion", head: "Anita Verma (CFO)", count: 5, cc: "CC-GOV-CAP", status: "Active" },
-    { code: "COMM-TECH-05", name: "Technology & AI Ethics Advisory Board", fn: "Firmware Safety & Cloud Architecture", head: "Vikram Singh (CTO)", count: 7, cc: "CC-GOV-TECH", status: "Active" },
-    { code: "COMM-ETH-06", name: "Ethics, Compliance & POSH Redressal Council", fn: "Corporate Whistleblower & Conduct", head: "Pooja Hegde (GC)", count: 4, cc: "CC-GOV-ETH", status: "Active" },
-  ]);
+  const [departmentsList, setDepartmentsList] = usePersistentState<{ code: string; name: string; fn: string; head: string; count: number; cc: string; status: string }[]>("administration-management.organization-structure", "Organization Structure", "departmentsList", []);
 
   // Positions State (Fully Interactive)
   const [positionsList, setPositionsList] = useState([
@@ -133,12 +113,7 @@ function OrganizationStructurePage() {
   ]);
 
   // Corporate Legal Entities & Global Subsidiaries State
-  const [locationsList, setLocationsList] = useState([
-    { name: "Magnertia Global Technologies Pvt. Ltd.", type: "Parent Operating Company (India ROC)", count: 2150, area: "Bengaluru Corp HQ", head: "Rajeev Malhotra (CEO)", status: "Active" },
-    { name: "Magnertia Americas Inc.", type: "Wholly-Owned Subsidiary (Delaware, USA)", count: 480, area: "Silicon Valley Hub", head: "Amit Desai (President NA)", status: "Active" },
-    { name: "Magnertia European Mobility GmbH", type: "European Operations & Engineering (Munich)", count: 390, area: "Bavaria Tech Campus", head: "Vikram Singh (Director)", status: "Active" },
-    { name: "Magnertia APAC Pte. Ltd.", type: "Regional Holding & Treasury (Singapore ACRA)", count: 230, area: "Marina Bay Financial Centre", head: "Arjun Mehta (MD APAC)", status: "Active" },
-  ]);
+  const [locationsList, setLocationsList] = usePersistentState<{ name: string; type: string; count: number; area: string; head: string; status: string }[]>("administration-management.organization-structure", "Organization Structure", "locationsList", []);
 
   // Calculated Metrics
   const calculatedTotalEmployees = useMemo(() => {

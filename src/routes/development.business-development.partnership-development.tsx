@@ -49,6 +49,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/partnership-development",
 )({
@@ -235,24 +236,10 @@ function PartnershipDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Partnership_Proposal.pdf", type: "PDF Document", size: "4.2 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Business_Case.pdf", type: "PDF Document", size: "5.1 MB", date: "16 May 2024", uploader: "Ankit Verma" },
-    { id: "3", name: "NDA_TechNova.pdf", type: "PDF Document", size: "2.1 MB", date: "16 May 2024", uploader: "Neha Singh" },
-    { id: "4", name: "MoU_TechNova.pdf", type: "PDF Document", size: "3.8 MB", date: "15 May 2024", uploader: "Neha Singh" },
-    { id: "5", name: "Due_Diligence_Report.pdf", type: "PDF Document", size: "6.3 MB", date: "14 May 2024", uploader: "Rahul Sharma" },
-    { id: "6", name: "Financial_Assessment.pdf", type: "PDF Document", size: "4.7 MB", date: "13 May 2024", uploader: "Vikas Mehta" },
-    { id: "7", name: "Integration_Plan.pdf", type: "PDF Document", size: "3.4 MB", date: "12 May 2024", uploader: "Arjun Patel" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.partnership-development", "Partnership Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "03:45 PM", user: "Rahul Sharma", action: "Updated Revenue Opportunity (₹120 Cr) and AI Partnership Score (89/100)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Neha Singh", action: "Uploaded MoU_TechNova.pdf and NDA_TechNova.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Partnership Score (89/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Vikas Mehta", action: "Finance Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:15 AM", user: "Rahul Sharma", action: "Partnership Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.partnership-development", "Partnership Development", "activityHistory", []);
 
   // Calculate Overall Partnership Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

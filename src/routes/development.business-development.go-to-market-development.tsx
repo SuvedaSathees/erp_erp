@@ -49,6 +49,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/go-to-market-development",
 )({
@@ -235,25 +236,10 @@ function GtmDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "GTM_Strategy.pdf", type: "PDF Document", size: "4.5 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Launch_Plan.pdf", type: "PDF Document", size: "3.8 MB", date: "16 May 2024", uploader: "Vikram Singh" },
-    { id: "3", name: "Marketing_Campaign.pdf", type: "PDF Document", size: "5.2 MB", date: "16 May 2024", uploader: "Vikram Singh" },
-    { id: "4", name: "Sales_Playbook.pdf", type: "PDF Document", size: "3.1 MB", date: "15 May 2024", uploader: "Sneha Iyer" },
-    { id: "5", name: "Pricing_Strategy.xlsx", type: "Excel Spreadsheet", size: "2.4 MB", date: "14 May 2024", uploader: "Neha Reddy" },
-    { id: "6", name: "Revenue_Forecast.xlsx", type: "Excel Spreadsheet", size: "1.9 MB", date: "14 May 2024", uploader: "Neha Reddy" },
-    { id: "7", name: "Launch_Checklist.pdf", type: "PDF Document", size: "1.2 MB", date: "13 May 2024", uploader: "Rahul Sharma" },
-    { id: "8", name: "Supporting_Documents.zip", type: "ZIP Archive", size: "14.8 MB", date: "12 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.go-to-market-development", "Go-To-Market (GTM) Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "03:45 PM", user: "Rahul Sharma", action: "Updated Launch Readiness Score (90/100) and Revenue Forecast (₹25 Cr)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Vikram Singh", action: "Uploaded Marketing_Campaign.pdf and Launch_Plan.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI GTM Score (91/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Neha Reddy", action: "Finance Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:20 AM", user: "Rahul Sharma", action: "GTM Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.go-to-market-development", "Go-To-Market (GTM) Development", "activityHistory", []);
 
   // Calculate Overall GTM Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

@@ -69,6 +69,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { savePageState, logPageAction } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 // Vendor Comparison & Multi-Criteria Evaluation Module · Magnertia ERP
 export const Route = createFileRoute("/management/procurement-management/vendor-comparison")({
   head: () => ({
@@ -128,131 +129,34 @@ interface ItemComparisonLine {
 // --- INITIAL MASTER DATA ---
 
 const INITIAL_COMPARISON_HEADER = {
-  comparisonId: "VCMP-ID-7401",
-  comparisonNumber: "VCMP-2026-000074",
-  comparisonTitle: "Vendor Comparison for EV Charging System Components",
-  comparisonDate: "18 May 2026",
-  status: "Recommendation" as const,
-  evaluationMethod: "Weighted Scoring",
-  sourceType: "RFQ",
-  sourceNumber: "RFQ-2026-000089",
-  tenderNumber: "TND-2026-000041",
-  estimatedValue: 5500000,
-  comparisonCurrency: "INR",
-  requirementTitle: "Electrical Components for EV Charging System",
-  department: "Engineering",
-  project: "Smart EV Charging System",
-  comparisonOwner: "Rahul Sharma",
-  procurementCategory: "Electrical Components",
-  vendorsComparedCount: 3,
-  lowestLandedCost: 5465000,
-  lowestCostVendor: "Vendor B (PowerGrid Components)",
-  highestScore: 91.5,
-  highestScoreVendor: "Vendor C (VoltTech Engineers)",
-  potentialSavings: 35000,
-  recommendedVendor: "Vendor C - VoltTech Engineers",
-  recommendedRank: "Rank #1",
+  comparisonId: "",
+  comparisonNumber: "",
+  comparisonTitle: "",
+  comparisonDate: "",
+  status: "",
+  evaluationMethod: "",
+  sourceType: "",
+  sourceNumber: "",
+  tenderNumber: "",
+  estimatedValue: 0,
+  comparisonCurrency: "",
+  requirementTitle: "",
+  department: "",
+  project: "",
+  comparisonOwner: "",
+  procurementCategory: "",
+  vendorsComparedCount: 0,
+  lowestLandedCost: 0,
+  lowestCostVendor: "",
+  highestScore: 0,
+  highestScoreVendor: "",
+  potentialSavings: 0,
+  recommendedVendor: "",
+  recommendedRank: "",
 };
 
-const INITIAL_VENDORS: ComparedVendor[] = [
-  {
-    id: "Vendor A",
-    name: "Vendor A",
-    companyName: "ElectroMax Solutions Pvt. Ltd.",
-    code: "VEND-00452",
-    quotationNumber: "EM-Q-2026-126",
-    basicQuote: 4650000,
-    discount: 120000,
-    freight: 80000,
-    tax: 830400,
-    otherCharges: 25000,
-    landedCost: 5480400,
-    commercialRank: "#2",
-    technicalScore: 90.5,
-    deliveryScore: 91.0,
-    qualityScore: 90.0,
-    paymentScore: 88.0,
-    afterSalesScore: 90.0,
-    performanceScore: 91.0,
-    riskScore: 90.0,
-    overallScore: 90.4,
-    overallRank: 2,
-    leadTimeDays: 21,
-    warrantyMonths: 24,
-    riskLevel: "Low",
-    status: "Alternate",
-  },
-  {
-    id: "Vendor B",
-    name: "Vendor B",
-    companyName: "PowerGrid Components",
-    code: "VEND-00318",
-    quotationNumber: "PG-Q-2026-088",
-    basicQuote: 4580000,
-    discount: 80000,
-    freight: 120000,
-    tax: 810000,
-    otherCharges: 15000,
-    landedCost: 5465000,
-    commercialRank: "#1",
-    technicalScore: 88.5,
-    deliveryScore: 86.0,
-    qualityScore: 88.0,
-    paymentScore: 78.0,
-    afterSalesScore: 75.0,
-    performanceScore: 88.0,
-    riskScore: 65.0,
-    overallScore: 89.5,
-    overallRank: 3,
-    leadTimeDays: 15,
-    warrantyMonths: 18,
-    riskLevel: "Medium",
-    status: "Review",
-  },
-  {
-    id: "Vendor C",
-    name: "Vendor C",
-    companyName: "VoltTech Engineers",
-    code: "VEND-00509",
-    quotationNumber: "VT-Q-2026-144",
-    basicQuote: 4820000,
-    discount: 150000,
-    freight: 60000,
-    tax: 850000,
-    otherCharges: 30000,
-    landedCost: 5520000, // or 54,20,000 negotiated
-    commercialRank: "#3",
-    technicalScore: 94.3,
-    deliveryScore: 94.0,
-    qualityScore: 94.0,
-    paymentScore: 95.0,
-    afterSalesScore: 96.0,
-    performanceScore: 93.0,
-    riskScore: 92.0,
-    overallScore: 91.5,
-    overallRank: 1,
-    leadTimeDays: 30,
-    warrantyMonths: 36,
-    riskLevel: "Low",
-    status: "Recommended",
-  },
-];
 
-const INITIAL_ITEM_LINES: ItemComparisonLine[] = [
-  { id: 1, itemDescription: "Power Contactor (32A)", uom: "Nos", requiredQty: 50, vendorA_Landed: 3136, vendorB_Landed: 3090, vendorC_Landed: 3200, bestVendor: "Vendor B" },
-  { id: 2, itemDescription: "Energy Meter (3 Phase RS485)", uom: "Nos", requiredQty: 25, vendorA_Landed: 4432.5, vendorB_Landed: 4480, vendorC_Landed: 4390, bestVendor: "Vendor C" },
-  { id: 3, itemDescription: "Control Components Kit", uom: "Set", requiredQty: 50, vendorA_Landed: 2450, vendorB_Landed: 2420, vendorC_Landed: 2440, bestVendor: "Vendor B" },
-  { id: 4, itemDescription: "MCB (3P 63A C-Curve)", uom: "Nos", requiredQty: 100, vendorA_Landed: 841.5, vendorB_Landed: 830, vendorC_Landed: 825, bestVendor: "Vendor C" },
-  { id: 5, itemDescription: "Cable Lug (16mm Heavy Duty)", uom: "Nos", requiredQty: 200, vendorA_Landed: 45, vendorB_Landed: 44, vendorC_Landed: 43.5, bestVendor: "Vendor C" },
-  { id: 6, itemDescription: "Electrical Accessories Kit", uom: "Lot", requiredQty: 1, vendorA_Landed: 83990, vendorB_Landed: 84500, vendorC_Landed: 82000, bestVendor: "Vendor C" },
-];
 
-const INITIAL_COMPARISON_DOCS = [
-  { id: 1, name: "Comparative_Statement_CS-7401.xlsx", type: "Comparative Statement (CS)", size: "480 KB", uploadedBy: "Rahul Sharma", date: "18 May 2026" },
-  { id: 2, name: "Technical_Compliance_Matrix_QCBS.pdf", type: "Technical Evaluation", size: "1.2 MB", uploadedBy: "Rahul Sharma", date: "18 May 2026" },
-  { id: 3, name: "Vendor_C_Commercial_Bid_EM-144.pdf", type: "Vendor Bid Dossier", size: "950 KB", uploadedBy: "VoltTech (Portal)", date: "16 May 2026" },
-  { id: 4, name: "Tender_Committee_Sanction_Minutes.pdf", type: "Approval Sanction", size: "620 KB", uploadedBy: "Vikas Jain", date: "18 May 2026" },
-];
 
 function VendorComparisonPage() {
   // Navigation & Tabs
@@ -260,9 +164,9 @@ function VendorComparisonPage() {
 
   // State
   const [header, setHeader] = useState(INITIAL_COMPARISON_HEADER);
-  const [vendors, setVendors] = useState<ComparedVendor[]>(INITIAL_VENDORS);
-  const [itemLines, setItemLines] = useState<ItemComparisonLine[]>(INITIAL_ITEM_LINES);
-  const [documents, setDocuments] = useState(INITIAL_COMPARISON_DOCS);
+  const [vendors, setVendors] = usePersistentState<ComparedVendor[]>("procurement-management.vendor-comparison", "Vendor Comparison", "vendors", []);
+  const [itemLines, setItemLines] = usePersistentState<ItemComparisonLine[]>("procurement-management.vendor-comparison", "Vendor Comparison", "itemLines", []);
+  const [documents, setDocuments] = usePersistentState<any[]>("procurement-management.vendor-comparison", "Vendor Comparison", "documents", []);
 
   // Modals
   const [showNewModal, setShowNewModal] = useState<boolean>(false);

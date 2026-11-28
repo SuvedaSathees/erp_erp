@@ -52,6 +52,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/investor-relations-development",
 )({
@@ -238,27 +239,10 @@ function InvestorRelationsDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Pitch_Deck.pdf", type: "PDF Document", size: "2.4 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Business_Plan.pdf", type: "PDF Document", size: "1.8 MB", date: "16 May 2024", uploader: "Amit Mehta" },
-    { id: "3", name: "Financial_Model.xlsx", type: "Excel Spreadsheet", size: "3.2 MB", date: "16 May 2024", uploader: "Anita Verma" },
-    { id: "4", name: "Valuation_Report.pdf", type: "PDF Document", size: "1.6 MB", date: "15 May 2024", uploader: "Anita Verma" },
-    { id: "5", name: "Cap_Table.xlsx", type: "Excel Spreadsheet", size: "520 KB", date: "14 May 2024", uploader: "Vikram Singh" },
-    { id: "6", name: "Term_Sheet.pdf", type: "PDF Document", size: "750 KB", date: "13 May 2024", uploader: "Neha Kapoor" },
-    { id: "7", name: "Due_Diligence_Docs.pdf", type: "PDF Document", size: "5.1 MB", date: "12 May 2024", uploader: "Neha Kapoor" },
-    { id: "8", name: "Board_Presentation.pdf", type: "PDF Document", size: "1.4 MB", date: "11 May 2024", uploader: "Rahul Sharma" },
-    { id: "9", name: "Investor_Updates.pdf", type: "PDF Document", size: "580 KB", date: "10 May 2024", uploader: "Rahul Sharma" },
-    { id: "10", name: "Supporting_Docs.pdf", type: "PDF Document", size: "1.7 MB", date: "09 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.investor-relations-development", "Investor Relations Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "04:20 PM", user: "Rahul Sharma", action: "Updated Proposed Investment (₹120 Cr) and Valuation (₹650 Cr)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Neha Kapoor", action: "Uploaded Term_Sheet.pdf and Due_Diligence_Docs.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Investor Score (88/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Amit Mehta", action: "CEO Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:45 AM", user: "Rahul Sharma", action: "Investor Relations Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.investor-relations-development", "Investor Relations Development", "activityHistory", []);
 
   // Calculate Overall Investor Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

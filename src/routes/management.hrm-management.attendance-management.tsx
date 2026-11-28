@@ -98,6 +98,7 @@ import {
 import { exportPageReport } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/hrm-management/attendance-management")({
   head: () => ({
     meta: [
@@ -133,17 +134,7 @@ export interface AttendanceException {
   status: "Open" | "Regularized" | "Approved";
 }
 
-const INITIAL_PUNCHES: PunchRecord[] = [
-  { id: "1", type: "Check In", time: "09:38:12", device: "Bio-Device-01", location: "Main Entrance", source: "Biometric", status: "Valid" },
-  { id: "2", type: "Break Start", time: "13:00:05", device: "Web App", location: "Head Office", source: "Manual", status: "Valid" },
-  { id: "3", type: "Break End", time: "14:00:03", device: "Web App", location: "Head Office", source: "Manual", status: "Valid" },
-  { id: "4", type: "Check Out", time: "18:55:22", device: "Bio-Device-01", location: "Main Entrance", source: "Biometric", status: "Valid" },
-];
 
-const INITIAL_EXCEPTIONS: AttendanceException[] = [
-  { id: "EX-01", type: "Late Arrival", details: "Arrived after grace period", duration: "00:08", severity: "Low", status: "Open" },
-  { id: "EX-02", type: "Early Departure", details: "Left before scheduled time", duration: "00:25", severity: "Low", status: "Open" },
-];
 
 const ATTENDANCE_DONUT = [
   { name: "Present", value: 8.45, color: "#10B981" },
@@ -160,8 +151,8 @@ function AttendanceManagementPage() {
   });
 
   const [activeTab, setActiveTab] = useState<string>("daily");
-  const [punches, setPunches] = useState<PunchRecord[]>(INITIAL_PUNCHES);
-  const [exceptions, setExceptions] = useState<AttendanceException[]>(INITIAL_EXCEPTIONS);
+  const [punches, setPunches] = usePersistentState<PunchRecord[]>("hrm-management.attendance-management", "Attendance Management", "punches", []);
+  const [exceptions, setExceptions] = usePersistentState<AttendanceException[]>("hrm-management.attendance-management", "Attendance Management", "exceptions", []);
   const [selectedDate, setSelectedDate] = useState("2024-05-16");
 
   // Modals

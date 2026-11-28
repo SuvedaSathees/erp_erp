@@ -44,6 +44,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { openPageForm, savePageState } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/hrm-management/performance-management")({
   head: () => ({
     meta: [
@@ -103,12 +104,7 @@ function PerformanceManagementPage() {
   ]);
 
   // Actions Live Table
-  const [actions, setActions] = useState([
-    { id: 1, name: "Complete product testing", owner: "Ravi Kumar", dueDate: "30 Nov 2026", status: "In Progress" },
-    { id: 2, name: "Publish technical paper", owner: "Ravi Kumar", dueDate: "15 Dec 2026", status: "Not Started" },
-    { id: 3, name: "Mentor junior engineer", owner: "Ravi Kumar", dueDate: "31 Dec 2026", status: "On Track" },
-    { id: 4, name: "Submit patent draft", owner: "Ravi Kumar", dueDate: "15 Jan 2027", status: "On Track" },
-  ]);
+  const [actions, setActions] = usePersistentState<{ id: number; name: string; owner: string; dueDate: string; status: string }[]>("hrm-management.performance-management", "Performance Review", "actions", []);
 
   // Modals
   const [isGoalModalOpen, setIsGoalModalOpen] = useState(false);

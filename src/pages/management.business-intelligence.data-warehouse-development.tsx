@@ -73,32 +73,11 @@ const DW_TABS = [
   "Analytics",
 ] as const;
 
-const volumeData = [
-  { month: "Jan", volume: 3.2 },
-  { month: "Feb", volume: 4.5 },
-  { month: "Mar", volume: 5.8 },
-  { month: "Apr", volume: 7.1 },
-  { month: "May", volume: 8.6 },
-  { month: "Jun", volume: 9.9 },
-  { month: "Jul", volume: 10.8 },
-  { month: "Aug", volume: 11.5 },
-  { month: "Sep", volume: 12.6 },
-];
+const volumeData = [];
 
-const pipelinePieData = [
-  { name: "Successful", value: 24, percent: "85.7%", color: "#10B981" },
-  { name: "Failed", value: 2, percent: "7.1%", color: "#EF4444" },
-  { name: "Running", value: 2, percent: "7.1%", color: "#3B82F6" },
-];
+const pipelinePieData = [];
 
-const qualityMetrics = [
-  { name: "Completeness", score: "98.1%" },
-  { name: "Accuracy", score: "95.4%" },
-  { name: "Consistency", score: "96.8%" },
-  { name: "Validity", score: "94.7%" },
-  { name: "Uniqueness", score: "98.9%" },
-  { name: "Timeliness", score: "93.4%" },
-];
+const qualityMetrics = [];
 
 const PAGE_DATASET = { DW_MILESTONES, DW_RECENT_PIPELINES, DW_TOP_SOURCES, volumeData, pipelinePieData, qualityMetrics };
 

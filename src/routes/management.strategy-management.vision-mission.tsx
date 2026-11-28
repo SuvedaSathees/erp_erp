@@ -67,54 +67,26 @@ export const Route = createFileRoute("/management/strategy-management/vision-mis
   component: VisionMissionPage,
 });
 
-const alignmentData = [
-  { name: "Vision Alignment", value: 85, color: "#3b82f6" },
-  { name: "Mission Alignment", value: 78, color: "#10b981" },
-  { name: "Values Alignment", value: 70, color: "#f59e0b" },
-  { name: "Theme Alignment", value: 68, color: "#ef4444" },
-  { name: "Objective Alignment", value: 62, color: "#8b5cf6" },
-  { name: "Stakeholder Alignment", value: 75, color: "#06b6d4" },
-];
+const alignmentData = [];
 
-const objectivesProgressData = [
-  { theme: "Growth", target: 80, actual: 65 },
-  { theme: "Innovation", target: 75, actual: 70 },
-  { theme: "Customer", target: 70, actual: 60 },
-  { theme: "Operations", target: 68, actual: 55 },
-  { theme: "Sustainability", target: 70, actual: 60 },
-  { theme: "Digital", target: 75, actual: 70 },
-  { theme: "People", target: 65, actual: 50 },
-];
+const objectivesProgressData = [];
 
-const stakeholdersData = [
-  { group: "Customers", rate: 88, color: "bg-blue-500" },
-  { group: "Employees", rate: 82, color: "bg-indigo-500" },
-  { group: "Investors", rate: 76, color: "bg-emerald-500" },
-  { group: "Suppliers", rate: 70, color: "bg-amber-500" },
-  { group: "Government", rate: 65, color: "bg-cyan-500" },
-  { group: "Communities", rate: 72, color: "bg-teal-500" },
-  { group: "Environment", rate: 68, color: "bg-green-600" },
-  { group: "Industry", rate: 60, color: "bg-purple-500" },
-];
+const stakeholdersData = [];
 
 const VM_DETAILS = {
-  formCode: "VM-2026-001",
+  formCode: "",
   version: "1.0",
-  organization: "BharatMandeer",
-  businessUnit: "EV Charging Infra",
-  horizon: "10 Years",
-  effectiveDate: "31 Aug 2027",
-  owner: "Sankaranarayanan R",
-  status: "Active",
-  vision: "Deploy intelligent charging stations every 3 km across highways & urban spaces.",
-  mission: "Deliver innovative wireless charging through technology and franchise partnerships.",
+  organization: "",
+  businessUnit: "",
+  horizon: "",
+  effectiveDate: "",
+  owner: "",
+  status: "",
+  vision: "",
+  mission: "",
 };
 
-const VM_VERSIONS = [
-  { id: 1, version: "1.0", date: "01 Sep 2026", status: "Active", by: "Board of Directors" },
-  { id: 2, version: "0.9", date: "01 Sep 2025", status: "Archived", by: "Board of Directors" },
-  { id: 3, version: "0.8", date: "01 Sep 2024", status: "Archived", by: "Executive Team" },
-];
+const VM_VERSIONS = [];
 
 const PAGE_DATASET = { alignmentData, objectivesProgressData, stakeholdersData, details: VM_DETAILS, versions: VM_VERSIONS };
 

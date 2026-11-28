@@ -80,26 +80,9 @@ export const Route = createFileRoute(
   component: SurveillanceManagementPage,
 });
 
-const EVENT_TREND_DATA = [
-  { day: "15 Sep", motion: 38, intrusion: 12, tampering: 5, vehicle: 22, other: 8 },
-  { day: "17 Sep", motion: 42, intrusion: 15, tampering: 4, vehicle: 25, other: 9 },
-  { day: "19 Sep", motion: 45, intrusion: 14, tampering: 6, vehicle: 24, other: 11 },
-  { day: "21 Sep", motion: 40, intrusion: 10, tampering: 3, vehicle: 20, other: 7 },
-  { day: "23 Sep", motion: 48, intrusion: 18, tampering: 7, vehicle: 28, other: 12 },
-  { day: "25 Sep", motion: 52, intrusion: 16, tampering: 5, vehicle: 30, other: 10 },
-  { day: "27 Sep", motion: 46, intrusion: 14, tampering: 4, vehicle: 26, other: 8 },
-  { day: "28 Sep", motion: 55, intrusion: 19, tampering: 6, vehicle: 32, other: 11 },
-];
+const EVENT_TREND_DATA = [];
 
-const ZONE_STATUS_DATA = [
-  { zone: "Main Gate", online: 10, offline: 0, maintenance: 0, total: 10 },
-  { zone: "Parking", online: 14, offline: 1, maintenance: 1, total: 16 },
-  { zone: "Office", online: 12, offline: 0, maintenance: 0, total: 12 },
-  { zone: "Manufacturing", online: 20, offline: 1, maintenance: 1, total: 22 },
-  { zone: "R&D Lab", online: 12, offline: 0, maintenance: 0, total: 12 },
-  { zone: "Warehouse", online: 16, offline: 0, maintenance: 1, total: 17 },
-  { zone: "Perimeter", online: 12, offline: 0, maintenance: 0, total: 12 },
-];
+const ZONE_STATUS_DATA = [];
 
 const STORAGE_DATA = [
   { name: "Used Storage", value: 4.3, color: "#f59e0b" },

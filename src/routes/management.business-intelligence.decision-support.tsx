@@ -87,27 +87,9 @@ const DECISION_TABS = [
   "Outcome",
 ] as const;
 
-const impactData = [
-  { metric: "Revenue (₹ Cr)", current: 15, optionA: 32, optionB: 28.5, optionC: 20 },
-  { metric: "Cost (₹ Cr)", current: 10, optionA: 18, optionB: 12, optionC: 6 },
-  { metric: "Payback (Yrs)", current: 4, optionA: 3.5, optionB: 2.5, optionC: 3.0 },
-  { metric: "ROI (%)", current: 18, optionA: 28, optionB: 35, optionC: 30 },
-];
+const impactData = [];
 
-const forecastDemandData = [
-  { month: "Jan", historical: 20000, forecast: null, upper: null, lower: null },
-  { month: "Feb", historical: 24000, forecast: null, upper: null, lower: null },
-  { month: "Mar", historical: 26000, forecast: null, upper: null, lower: null },
-  { month: "Apr", historical: 31000, forecast: null, upper: null, lower: null },
-  { month: "May", historical: 35000, forecast: null, upper: null, lower: null },
-  { month: "Jun", historical: 39000, forecast: null, upper: null, lower: null },
-  { month: "Jul", historical: 41000, forecast: 41000, upper: 44000, lower: 38000 },
-  { month: "Aug", historical: null, forecast: 46000, upper: 51000, lower: 42000 },
-  { month: "Sep", historical: null, forecast: 52000, upper: 58000, lower: 47000 },
-  { month: "Oct", historical: null, forecast: 59000, upper: 66000, lower: 53000 },
-  { month: "Nov", historical: null, forecast: 65000, upper: 73000, lower: 58000 },
-  { month: "Dec", historical: null, forecast: 71000, upper: 80000, lower: 63000 },
-];
+const forecastDemandData = [];
 
 const PAGE_DATASET = { DSS_KPIS, DSS_RECENT_DECISIONS, DSS_OPTIONS, DSS_RISKS, DSS_ACTIONS, impactData, forecastDemandData };
 
@@ -298,7 +280,7 @@ function DecisionSupportPage() {
                     }}
                     className={cn(
                       "hover:bg-muted/40 cursor-pointer transition-all",
-                      selectedDecision.id === d.id && "bg-muted/50 font-semibold"
+                      selectedDecision?.id === d.id && "bg-muted/50 font-semibold"
                     )}
                   >
                     <td className="py-2 text-[11px] font-medium text-foreground truncate max-w-[110px]">{d.topic}</td>
@@ -338,11 +320,11 @@ function DecisionSupportPage() {
               <div>
                 <h3 className="text-xs font-bold text-foreground">Decision Details</h3>
                 <h4 className="text-sm font-bold text-foreground mt-0.5 truncate max-w-[220px]">
-                  {selectedDecision.topic}
+                  {selectedDecision?.topic}
                 </h4>
               </div>
               <button
-                onClick={() => showToast(`Editing decision ${selectedDecision.id}...`)}
+                onClick={() => showToast(`Editing decision ${selectedDecision?.id}...`)}
                 className="rounded border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-muted cursor-pointer"
               >
                 Edit
@@ -369,48 +351,48 @@ function DecisionSupportPage() {
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div>
                 <span className="text-[10px] text-muted-foreground">Decision ID</span>
-                <div className="font-semibold text-foreground font-mono mt-0.5">{selectedDecision.id}</div>
+                <div className="font-semibold text-foreground font-mono mt-0.5">{selectedDecision?.id}</div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground">Business Area</span>
-                <div className="font-semibold text-foreground mt-0.5">{selectedDecision.businessArea}</div>
+                <div className="font-semibold text-foreground mt-0.5">{selectedDecision?.businessArea}</div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground">Priority</span>
-                <div className="font-bold text-rose-600 mt-0.5">{selectedDecision.priority}</div>
+                <div className="font-bold text-rose-600 mt-0.5">{selectedDecision?.priority}</div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground">Status</span>
-                <div className="font-semibold text-blue-600 mt-0.5">{selectedDecision.status}</div>
+                <div className="font-semibold text-blue-600 mt-0.5">{selectedDecision?.status}</div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground">Decision Owner</span>
-                <div className="font-semibold text-foreground mt-0.5">{selectedDecision.owner}</div>
+                <div className="font-semibold text-foreground mt-0.5">{selectedDecision?.owner}</div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground">Required Date</span>
-                <div className="font-semibold text-foreground mt-0.5">{selectedDecision.dueDate}</div>
+                <div className="font-semibold text-foreground mt-0.5">{selectedDecision?.dueDate}</div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground">Estimated Investment</span>
-                <div className="font-bold text-foreground mt-0.5">{selectedDecision.investment}</div>
+                <div className="font-bold text-foreground mt-0.5">{selectedDecision?.investment}</div>
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground">Expected Benefit</span>
-                <div className="font-bold text-emerald-600 mt-0.5">{selectedDecision.expectedBenefit}</div>
+                <div className="font-bold text-emerald-600 mt-0.5">{selectedDecision?.expectedBenefit}</div>
               </div>
             </div>
 
             {/* Actions button */}
             <div className="flex gap-2 pt-2 border-t border-border">
               <button
-                onClick={() => showToast(`Approved decision ${selectedDecision.id}. Action pipeline unlocked.`)}
+                onClick={() => showToast(`Approved decision ${selectedDecision?.id}. Action pipeline unlocked.`)}
                 className="flex-1 rounded bg-emerald-600 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
               >
                 Approve Decision
               </button>
               <button
-                onClick={() => showToast(`Decision ${selectedDecision.id} returned for further risk analysis.`)}
+                onClick={() => showToast(`Decision ${selectedDecision?.id} returned for further risk analysis.`)}
                 className="flex-1 rounded border border-border bg-background py-1.5 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
               >
                 Request Analysis

@@ -62,6 +62,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/business-transformation-development",
 )({
@@ -248,27 +249,10 @@ function BusinessTransformationDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Transformation_Charter.pdf", type: "PDF Document", size: "2.4 MB", date: "17 May 2024", uploader: "Anita Verma" },
-    { id: "2", name: "Business_Case.pdf", type: "PDF Document", size: "3.1 MB", date: "16 May 2024", uploader: "Vikram Mehta" },
-    { id: "3", name: "Roadmap.pdf", type: "PDF Document", size: "3.2 MB", date: "16 May 2024", uploader: "Vikram Mehta" },
-    { id: "4", name: "AS-IS_Assessment.pdf", type: "PDF Document", size: "2.6 MB", date: "15 May 2024", uploader: "Arjun Desai" },
-    { id: "5", name: "TO-BE_Blueprint.pdf", type: "PDF Document", size: "4.2 MB", date: "14 May 2024", uploader: "Amit Verma" },
-    { id: "6", name: "Process_Maps.pdf", type: "PDF Document", size: "4.1 MB", date: "13 May 2024", uploader: "Rahul Sharma" },
-    { id: "7", name: "Financial_Model.pdf", type: "PDF Document", size: "2.8 MB", date: "12 May 2024", uploader: "Manish Gupta" },
-    { id: "8", name: "Risk_Register.pdf", type: "PDF Document", size: "1.9 MB", date: "11 May 2024", uploader: "Sneha Nair" },
-    { id: "9", name: "Comm_Plan.pdf", type: "PDF Document", size: "1.4 MB", date: "10 May 2024", uploader: "Sneha Nair" },
-    { id: "10", name: "Training_Materials.pdf", type: "PDF Document", size: "2.2 MB", date: "09 May 2024", uploader: "Sneha Nair" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.business-transformation-development", "Business Transformation Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "04:08 PM", user: "Vikram Mehta", action: "Updated Transformation Budget (₹500 Cr) and Initiative Milestones", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Anita Verma", action: "Uploaded Transformation_Charter.pdf and TO-BE_Blueprint.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Transformation Score (76/100) and 78% Success Probability", status: "AI System" },
-    { id: "a4", date: "13 May 2024", time: "02:30 PM", user: "Sneha Nair", action: "CHRO Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "10:15 AM", user: "Rahul Sharma", action: "Business Transformation Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.business-transformation-development", "Business Transformation Development", "activityHistory", []);
 
   // Calculate Overall Transformation Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

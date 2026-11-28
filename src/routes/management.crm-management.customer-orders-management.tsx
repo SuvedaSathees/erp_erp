@@ -43,6 +43,7 @@ import {
   Lock,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/crm-management/customer-orders-management")({
   head: () => ({
     meta: [
@@ -153,117 +154,55 @@ export interface CustomerOrderRecord {
   nextActionPriority: "Low" | "Medium" | "High" | "Critical";
 }
 
-const INITIAL_ITEMS: OrderItem[] = [
-  {
-    id: "ITEM-101",
-    productName: "PLC Controller",
-    description: "Siemens S7-1200 CPU 1214C",
-    quantity: 2,
-    uom: "Nos",
-    unitPrice: 65000,
-    discountPct: 5,
-    taxRate: 18,
-    deliveryDate: "30 Apr 2024",
-    status: "Confirmed",
-  },
-  {
-    id: "ITEM-102",
-    productName: "HMI Panel",
-    description: "Siemens KTP700 Basic Panel",
-    quantity: 2,
-    uom: "Nos",
-    unitPrice: 38500,
-    discountPct: 5,
-    taxRate: 18,
-    deliveryDate: "30 Apr 2024",
-    status: "Confirmed",
-  },
-  {
-    id: "ITEM-103",
-    productName: "SCADA Software",
-    description: "WinCC Runtime Professional",
-    quantity: 1,
-    uom: "Nos",
-    unitPrice: 75000,
-    discountPct: 10,
-    taxRate: 18,
-    deliveryDate: "30 Apr 2024",
-    status: "Confirmed",
-  },
-  {
-    id: "ITEM-104",
-    productName: "I/O Modules",
-    description: "Digital & Analog I/O Modules",
-    quantity: 5,
-    uom: "Nos",
-    unitPrice: 15000,
-    discountPct: 5,
-    taxRate: 18,
-    deliveryDate: "30 Apr 2024",
-    status: "In Progress",
-  },
-  {
-    id: "ITEM-105",
-    productName: "Installation & Comm.",
-    description: "On-site Installation & Testing",
-    quantity: 1,
-    uom: "Lot",
-    unitPrice: 50000,
-    discountPct: 0,
-    taxRate: 18,
-    deliveryDate: "02 May 2024",
-    status: "Pending",
-  },
-];
 
 const INITIAL_ORDER: CustomerOrderRecord = {
-  id: "SO-001",
-  orderNumber: "SO-2024-000256",
-  orderType: "Standard Sales Order",
-  status: "Confirmed",
-  orderDate: "2024-04-16",
-  poNumber: "PO/ACME/24-0456",
-  poDate: "2024-04-15",
-  quotationNumber: "QTN-2024-000245",
-  opportunityNumber: "OPP-2024-00078",
-  customerName: "Acme Automation Pvt. Ltd.",
-  customerId: "CUST-000156",
-  contactPerson: "Ankit Verma",
-  salesOwner: { name: "Rahul Sharma", avatar: "RS", email: "rahul.sharma@magnertia.com" },
-  salesTeam: "Industrial Sales Team",
-  businessUnit: "Industrial Solutions",
-  branch: "Mumbai Branch",
+  id: "",
+  orderNumber: "",
+  orderType: "",
+  status: "",
+  orderDate: "",
+  poNumber: "",
+  poDate: "",
+  quotationNumber: "",
+  opportunityNumber: "",
+  customerName: "",
+  customerId: "",
+  contactPerson: "",
+  salesOwner: {
+    name: "",
+    avatar: "",
+    email: "",
+  },
+  salesTeam: "",
+  businessUnit: "",
+  branch: "",
   currency: "INR - Indian Rupee",
-  requestedDeliveryDate: "2024-04-30",
-  description: "Supply of PLC, SCADA system and installation & commissioning as per the attached BOQ and terms.",
-
-  customerType: "Corporate",
-  industry: "Manufacturing",
-  gstin: "27AABCA1234A1Z5",
-  pan: "AABCA1234A",
-  billingAddress: "Acme Automation Pvt. Ltd., Unit No. 12, MIDC Industrial Area, Andheri (E), Mumbai - 400093, Maharashtra, India.",
-  shippingAddress: "Acme Automation Pvt. Ltd., Warehouse No. 4, MIDC Industrial Area, Andheri (E), Mumbai - 400093, Maharashtra, India.",
-  creditStatus: "Approved",
-
-  freightCharges: 5000,
-  installationCharges: 25000,
-  otherCharges: 3000,
-
-  deliveryLocation: "Acme Automation Pvt. Ltd., Warehouse No. 4, MIDC Industrial Area, Andheri (E), Mumbai - 400093",
-  deliveryMethod: "Road",
-  promisedDeliveryDate: "02 May 2024",
-  installationRequired: true,
-  shippingMethod: "Surface",
-  freightResponsibility: "In-scope",
-  paymentTerms: "50% Advance, 50% Before Delivery",
-  advanceReceived: 69443,
-  paidAmount: 69443,
-  balanceDue: 277772,
-  paymentStatus: "Partial",
-
-  nextAction: "Confirm installation schedule",
-  nextActionDate: "16 Apr 2024 10:00 AM",
-  nextActionPriority: "High",
+  requestedDeliveryDate: "",
+  description: "",
+  customerType: "",
+  industry: "",
+  gstin: "",
+  pan: "",
+  billingAddress: "",
+  shippingAddress: "",
+  creditStatus: "",
+  freightCharges: 0,
+  installationCharges: 0,
+  otherCharges: 0,
+  deliveryLocation: "",
+  deliveryMethod: "",
+  promisedDeliveryDate: "",
+  installationRequired: false,
+  shippingMethod: "",
+  freightResponsibility: "",
+  paymentTerms: "",
+  advanceReceived: 0,
+  paidAmount: 0,
+  balanceDue: 0,
+  paymentStatus: "",
+  nextAction: "",
+  nextActionDate: "",
+  nextActionPriority: "",
 };
 
 const APPROVALS_DATA = [
@@ -281,7 +220,7 @@ const LINKED_DOCUMENTS = [
 
 function CustomerOrdersManagementPage() {
   const [order, setOrder] = useState<CustomerOrderRecord>(INITIAL_ORDER);
-  const [items, setItems] = useState<OrderItem[]>(INITIAL_ITEMS);
+  const [items, setItems] = usePersistentState<OrderItem[]>("crm-management.customer-orders-management", "Customer Orders Management", "items", []);
   const [activeTab, setActiveTab] = useState<string>("details");
 
   // Modals

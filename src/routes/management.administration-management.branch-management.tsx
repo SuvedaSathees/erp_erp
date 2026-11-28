@@ -32,6 +32,7 @@ import {
   CheckSquare,
 } from "lucide-react";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/administration-management/branch-management")({
   head: () => ({
     meta: [
@@ -83,12 +84,7 @@ function BranchManagementPage() {
   });
 
   // Dynamic Branches Directory State
-  const [branchesList, setBranchesList] = useState([
-    { code: "BR-DEL-001", name: "Delhi Corporate Branch", city: "Noida, UP", head: "Sanjay Mathur", count: 156, cc: "CC-BR-DEL-001", pc: "PC-BR-DEL-001", status: "Active" },
-    { code: "BR-BLR-002", name: "Bengaluru Innovation Hub", city: "Bengaluru, KA", head: "Karthik Nambiar", count: 1256, cc: "CC-BR-BLR-002", pc: "PC-BR-BLR-002", status: "Active" },
-    { code: "BR-HYD-003", name: "Hyderabad Engineering Center", city: "Hyderabad, TS", head: "Sandeep Iyer", count: 856, cc: "CC-BR-HYD-003", pc: "PC-BR-HYD-003", status: "Active" },
-    { code: "BR-PNE-004", name: "Pune Production Complex", city: "Pune, MH", head: "Ramesh Sharma", count: 872, cc: "CC-BR-PNE-004", pc: "PC-BR-PNE-004", status: "Active" },
-  ]);
+  const [branchesList, setBranchesList] = usePersistentState<{ code: string; name: string; city: string; head: string; count: number; cc: string; pc: string; status: string }[]>("administration-management.branch-management", "Branch Management", "branchesList", []);
 
   const [showAddBranchModal, setShowAddBranchModal] = useState(false);
   const [newBranchForm, setNewBranchForm] = useState({

@@ -50,6 +50,8 @@ import {
   SocialFeedPost,
 } from "@/services/communicationManagementService";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
+import { useViewer, initials } from "@/lib/viewer";
 export const Route = createFileRoute("/management/communication-management/collaboration-workspace")({
   head: () => ({
     meta: [
@@ -63,53 +65,7 @@ export const Route = createFileRoute("/management/communication-management/colla
   component: CollaborationWorkspacePage,
 });
 
-const WORKSPACE_PROJECT_POSTS: SocialFeedPost[] = [
-  {
-    id: "wsp-1",
-    author: "Priya Sharma",
-    authorRole: "R&D Engineer",
-    authorAvatar: "PS",
-    timeAgo: "2 hours ago",
-    content: "Prototype Test Successful! ⚡ We have successfully completed the prototype test of the 3.3 kW wireless charging module. The efficiency achieved is 92.4% at 150 mm air gap. Great teamwork by the R&D team!",
-    tags: ["#EVCharging", "#WPT", "#Prototype", "#Testing"],
-    hasImages: true,
-    bannerType: "prototype",
-    metrics: {
-      efficiency: "92.4%",
-      power: "3.31 kW",
-    },
-    likes: 48,
-    comments: 12,
-    shares: 4,
-    isLiked: true,
-  },
-  {
-    id: "wsp-2",
-    author: "Ramesh S",
-    authorRole: "Head - Engineering",
-    authorAvatar: "RS",
-    timeAgo: "4 hours ago",
-    content: "Thermal Simulation & BOM Review 🛠️ Thermal dissipation report has been verified under continuous 30 kW peak load. Please review the updated BOM draft before our manufacturing sign-off tomorrow.",
-    tags: ["#ThermalAnalysis", "#BOM", "#EngineeringReview"],
-    likes: 34,
-    comments: 8,
-    shares: 2,
-    isLiked: false,
-  },
-  {
-    id: "wsp-3",
-    author: "Vijay K",
-    authorRole: "Project Manager",
-    authorAvatar: "VK",
-    timeAgo: "Yesterday",
-    content: "Component Procurement Update 📦 High-frequency ferrite cores and power electronics modules have arrived from ElectroDrive. Inspection scheduled for tomorrow morning at the Coimbatore plant.",
-    tags: ["#Procurement", "#Hardware", "#Milestone"],
-    likes: 29,
-    comments: 5,
-    shares: 1,
-    isLiked: true,
-  },
-];
+
 
 function CollaborationWorkspacePage() {
   const { data: dbRecord } = useQuery({
@@ -118,11 +74,13 @@ function CollaborationWorkspacePage() {
   });
 
   const [feedTab, setFeedTab] = useState<string>("all");
-  const [posts, setPosts] = useState<SocialFeedPost[]>(WORKSPACE_PROJECT_POSTS);
+  const viewer = useViewer();
+  const myName = viewer?.name || viewer?.email || "";
+  const [posts, setPosts] = usePersistentState<SocialFeedPost[]>("communication-management.collaboration-workspace", "Collaboration Workspace", "posts", []);
   const [newUpdateText, setNewUpdateText] = useState<string>("");
-  const [tasks, setTasks] = useState(MOCK_WORKSPACE_TASKS);
-  const [documents, setDocuments] = useState(MOCK_WORKSPACE_DOCS);
-  const [meetings, setMeetings] = useState(MOCK_WORKSPACE_MEETINGS);
+  const [tasks, setTasks] = usePersistentState<typeof MOCK_WORKSPACE_TASKS>("communication-management.collaboration-workspace", "Collaboration Workspace", "tasks", []);
+  const [documents, setDocuments] = usePersistentState<typeof MOCK_WORKSPACE_DOCS>("communication-management.collaboration-workspace", "Collaboration Workspace", "documents", []);
+  const [meetings, setMeetings] = usePersistentState<typeof MOCK_WORKSPACE_MEETINGS>("communication-management.collaboration-workspace", "Collaboration Workspace", "meetings", []);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -134,16 +92,16 @@ function CollaborationWorkspacePage() {
     if (!newUpdateText.trim()) return;
     const newPost: SocialFeedPost = {
       id: "post-" + Date.now(),
-      author: "Arun Kumar",
-      authorRole: "Project Manager",
-      authorAvatar: "AK",
+      author: myName,
+      authorRole: viewer?.isAdmin ? "Administrator" : "Team member",
+      authorAvatar: myName ? initials(myName) : "",
       timeAgo: "Just now",
       content: newUpdateText.trim(),
-      tags: ["#EVCharging", "#Update"],
-      likes: 1,
+      tags: ["#Update"],
+      likes: 0,
       comments: 0,
       shares: 0,
-      isLiked: true,
+      isLiked: false,
     };
     setPosts([newPost, ...posts]);
     setNewUpdateText("");

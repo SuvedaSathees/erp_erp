@@ -41,6 +41,7 @@ import {
   MOCK_ACTIVE_MEETING,
 } from "@/services/communicationManagementService";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/communication-management/video-meetings")({
   head: () => ({
     meta: [
@@ -67,24 +68,7 @@ function VideoMeetingsPage() {
   const [isSharing, setIsSharing] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [chatInput, setChatInput] = useState<string>("");
-  const [meetingChat, setMeetingChat] = useState([
-    {
-      sender: "Priya Sharma",
-      time: "10:12 AM",
-      text: "Sharing the latest test results.",
-      attachment: "WPT_Test_Results.pdf (2.4 MB)",
-    },
-    {
-      sender: "Ramesh S",
-      time: "10:15 AM",
-      text: "The efficiency is above 92%. Let's discuss the next steps.",
-    },
-    {
-      sender: "Sankaranarayanan",
-      time: "10:18 AM",
-      text: "I'll share the commercialization roadmap.",
-    },
-  ]);
+  const [meetingChat, setMeetingChat] = usePersistentState<{ sender: string; time: string; text: string; attachment: string }[]>("communication-management.video-meetings", "Video Meetings", "meetingChat", []);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = (msg: string) => {

@@ -55,7 +55,7 @@ export const NewExcellenceInitiativeDialog: React.FC<NewExcellenceInitiativeDial
   const [number, setNumber] = useState(`MEX-INIT-24-${Math.floor(100 + Math.random() * 900)}`);
   const [plant, setPlant] = useState("Plant-01");
   const [unit, setUnit] = useState("EVSE Manufacturing");
-  const [owner, setOwner] = useState("Rahul Sharma");
+  const [owner, setOwner] = useState("");
   const [category, setCategory] = useState<InitiativeCategory>("Operational Excellence");
   const [objective, setObjective] = useState("");
 

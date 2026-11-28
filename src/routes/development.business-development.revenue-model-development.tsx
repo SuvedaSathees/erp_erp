@@ -50,6 +50,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/revenue-model-development",
 )({
@@ -236,23 +237,10 @@ function RevenueModelDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Revenue_Model_Canvas.pdf", type: "PDF Document", size: "4.2 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Financial_Forecast.xlsx", type: "Excel Spreadsheet", size: "5.6 MB", date: "16 May 2024", uploader: "Neha Reddy" },
-    { id: "3", name: "Pricing_Strategy.pdf", type: "PDF Document", size: "3.8 MB", date: "15 May 2024", uploader: "Rahul Sharma" },
-    { id: "4", name: "Revenue_Projection.docx", type: "Word Document", size: "2.1 MB", date: "14 May 2024", uploader: "Vikram Singh" },
-    { id: "5", name: "Subscription_Plan.pdf", type: "PDF Document", size: "3.2 MB", date: "13 May 2024", uploader: "Sneha Iyer" },
-    { id: "6", name: "Franchise_Revenue_Plan.pdf", type: "PDF Document", size: "2.9 MB", date: "12 May 2024", uploader: "Ankit Patel" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.revenue-model-development", "Revenue Model Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "03:45 PM", user: "Rahul Sharma", action: "Updated MRR (₹1.02 Cr) and ARR (₹12.24 Cr) forecasts", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Neha Reddy", action: "Uploaded Financial_Forecast.xlsx with 1:14.7 CLV:CAC validation", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Revenue Score (91/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Ankit Patel", action: "BD Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:20 AM", user: "Rahul Sharma", action: "Revenue Model Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.revenue-model-development", "Revenue Model Development", "activityHistory", []);
 
   // Calculate Overall Revenue Model Score dynamically
   const computedOverallScore = useMemo(() => {

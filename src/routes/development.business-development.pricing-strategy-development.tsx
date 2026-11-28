@@ -49,6 +49,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/pricing-strategy-development",
 )({
@@ -235,23 +236,10 @@ function PricingStrategyDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Cost_Sheet.xlsx", type: "Excel Spreadsheet", size: "3.4 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Competitor_Pricing.pdf", type: "PDF Document", size: "4.1 MB", date: "16 May 2024", uploader: "Vikram Singh" },
-    { id: "3", name: "Financial_Model.xlsx", type: "Excel Spreadsheet", size: "5.8 MB", date: "15 May 2024", uploader: "Neha Reddy" },
-    { id: "4", name: "Pricing_Calculator.xlsx", type: "Excel Spreadsheet", size: "2.8 MB", date: "14 May 2024", uploader: "Rahul Sharma" },
-    { id: "5", name: "Approval_Docs.pdf", type: "PDF Document", size: "1.9 MB", date: "13 May 2024", uploader: "Sneha Iyer" },
-    { id: "6", name: "Supporting_Documents.zip", type: "ZIP Archive", size: "13.6 MB", date: "12 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.pricing-strategy-development", "Pricing Strategy Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "03:45 PM", user: "Rahul Sharma", action: "Updated Selling Price (₹59,900) and Total Cost structure (₹36,900)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Neha Reddy", action: "Uploaded Financial_Model.xlsx with 25.4% margin calculation", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Pricing Score (91/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Sneha Iyer", action: "Marketing Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:20 AM", user: "Rahul Sharma", action: "Pricing Strategy Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.pricing-strategy-development", "Pricing Strategy Development", "activityHistory", []);
 
   // Calculate Overall Pricing Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

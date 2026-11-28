@@ -31,6 +31,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { ProfessionalFirmsTabBar } from "@/components/erp/ProfessionalFirmsTabBar";
 import { cn } from "@/lib/utils";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/professionals/professional-firms/agencies")({
   head: () => ({
     meta: [
@@ -127,38 +128,7 @@ export function AgenciesPage() {
 
   const [form, setForm] = useState(initialForm);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
-  const [register, setRegister] = useState<any[]>([
-    {
-      id: "AGY-2026-0001",
-      agencyName: "Vortex Creative Studios Pvt Ltd",
-      category: "Marketing & Branding Agency",
-      specialisation: "Industrial Brand Identity & Product Launch",
-      contactPerson: "Rajesh Kumar",
-      phone: "+91 98401 22345",
-      email: "rajesh@vortexcreatives.com",
-      status: "Active Retainer",
-      engagementType: "Monthly Retainer",
-      contractValue: "₹2,50,000 / mo",
-      checklistScore: "9/9",
-      rating: "4.8 / 5.0",
-      validTill: "31 Dec 2026",
-    },
-    {
-      id: "AGY-2026-0002",
-      agencyName: "TalentGrid Search Partners",
-      category: "Recruitment & Executive Search Agency",
-      specialisation: "Power Electronics & Embedded Firmware Engineers",
-      contactPerson: "Sunita Iyer",
-      phone: "+91 97908 44321",
-      email: "s.iyer@talentgrid.in",
-      status: "Empaneled",
-      engagementType: "Success Fee (8.33%)",
-      contractValue: "Per Hire",
-      checklistScore: "8/9",
-      rating: "4.5 / 5.0",
-      validTill: "30 Jun 2026",
-    },
-  ]);
+  const [register, setRegister] = usePersistentState<any[]>("professionals.professional-firms.agencies", "Agencies Management", "register", []);
 
   const checkedCount = Object.values(checklist).filter(Boolean).length;
   const checklistTotal = CHECKLIST_ITEMS.length;

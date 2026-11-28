@@ -92,41 +92,11 @@ const PURPOSE_COLORS = [
 const STATUS_COLORS = ["#10b981", "#3b82f6", "#f59e0b", "#ef4444"];
 const BADGE_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#64748b"];
 
-const PURPOSE_DATA = [
-  { name: "Meeting", value: 32 },
-  { name: "Customer Visit", value: 18 },
-  { name: "Vendor/Supplier", value: 14 },
-  { name: "Audit/Inspection", value: 11 },
-  { name: "Training", value: 7 },
-  { name: "Maintenance", value: 7 },
-  { name: "Interview", value: 4 },
-  { name: "Others", value: 7 },
-];
+const PURPOSE_DATA = [];
 
-const FACILITY_VISITOR_DATA = [
-  { facility: "Plant 2 - Coimbatore", count: 10 },
-  { facility: "Head Office - Namakkal", count: 7 },
-  { facility: "R&D Centre", count: 5 },
-  { facility: "Warehouse", count: 3 },
-  { facility: "Charging Station Site", count: 2 },
-];
+const FACILITY_VISITOR_DATA = [];
 
-const VISITOR_TREND_DATA = [
-  { day: "15 Sep", expected: 20, checkedIn: 18, checkedOut: 16 },
-  { day: "16 Sep", expected: 22, checkedIn: 20, checkedOut: 19 },
-  { day: "17 Sep", expected: 25, checkedIn: 23, checkedOut: 21 },
-  { day: "18 Sep", expected: 21, checkedIn: 19, checkedOut: 17 },
-  { day: "19 Sep", expected: 24, checkedIn: 22, checkedOut: 20 },
-  { day: "20 Sep", expected: 18, checkedIn: 16, checkedOut: 15 },
-  { day: "21 Sep", expected: 28, checkedIn: 25, checkedOut: 23 },
-  { day: "22 Sep", expected: 30, checkedIn: 27, checkedOut: 25 },
-  { day: "23 Sep", expected: 26, checkedIn: 24, checkedOut: 22 },
-  { day: "24 Sep", expected: 29, checkedIn: 26, checkedOut: 24 },
-  { day: "25 Sep", expected: 32, checkedIn: 28, checkedOut: 26 },
-  { day: "26 Sep", expected: 35, checkedIn: 30, checkedOut: 28 },
-  { day: "27 Sep", expected: 28, checkedIn: 25, checkedOut: 23 },
-  { day: "28 Sep", expected: 31, checkedIn: 27, checkedOut: 19 },
-];
+const VISITOR_TREND_DATA = [];
 
 const BADGE_DISTRIBUTION = [
   { name: "Employee", value: 342 },

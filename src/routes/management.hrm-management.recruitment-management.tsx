@@ -73,6 +73,7 @@ import { toast } from "sonner";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 import { savePageForm, logPageAction, openPageForm, openPageFiles, savePageState } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/hrm-management/recruitment-management")({
   head: () => ({
     meta: [
@@ -229,127 +230,34 @@ export interface RecentActivityItem {
 
 // Initial Mock Data
 const INITIAL_MASTER: RecruitmentMaster = {
-  recruitmentId: "REC-2024-8890",
-  recruitmentNumber: "REC-2024-00056",
-  position: "Senior Software Engineer",
-  recruitmentStatus: "Interview",
-  targetJoiningDate: "2024-06-30",
-  recruitmentType: "Replacement",
-  jobRole: "Software Development",
-  branch: "Head Office",
-  createdDate: "2024-04-15",
-  workforcePlan: "Annual Workforce Plan 2024-25",
-  businessUnit: "Product Development",
+  recruitmentId: "",
+  recruitmentNumber: "",
+  position: "",
+  recruitmentStatus: "",
+  targetJoiningDate: "",
+  recruitmentType: "",
+  jobRole: "",
+  branch: "",
+  createdDate: "",
+  workforcePlan: "",
+  businessUnit: "",
   recruiter: {
-    name: "Neha Kapoor",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80",
-    email: "neha.kapoor@magnertia.com",
+    name: "",
+    avatar: "",
+    email: "",
   },
-  priority: "High",
-  department: "Engineering",
+  priority: "Medium",
+  department: "",
   hiringManager: {
-    name: "Arun Kumar",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80",
-    email: "arun.kumar@magnertia.com",
+    name: "",
+    avatar: "",
+    email: "",
   },
-  requiredHeadcount: 2,
-  location: "Coimbatore",
-  recruitmentObjective:
-    "To fill the vacant positions of Senior Software Engineer due to employee attrition and to strengthen our product development team.",
+  requiredHeadcount: 0,
+  location: "",
+  recruitmentObjective: "",
 };
 
-const INITIAL_CANDIDATES: CandidateApplication[] = [
-  {
-    id: "APP-01",
-    candidateNumber: "CAN-2024-0101",
-    name: "Raghav Verma",
-    email: "raghav.verma@gmail.com",
-    mobile: "+91 98765 43210",
-    currentCompany: "Infosys Labs",
-    designation: "Senior Software Engineer",
-    experience: "5.5 Years",
-    source: "Employee Referral",
-    appliedDate: "16 Apr 2024",
-    score: 92,
-    ratingStar: true,
-    avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80",
-    status: "Interview",
-    stage: "Interview Scheduled (Round 2)",
-    skills: "React, TypeScript, Node.js, Microservices, AWS",
-  },
-  {
-    id: "APP-02",
-    candidateNumber: "CAN-2024-0102",
-    name: "Sanjana Nair",
-    email: "sanjana.nair@outlook.com",
-    mobile: "+91 98456 12345",
-    currentCompany: "Thoughtworks",
-    designation: "Software Engineer",
-    experience: "4.8 Years",
-    source: "LinkedIn",
-    appliedDate: "16 Apr 2024",
-    score: 88,
-    ratingStar: true,
-    avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=120&auto=format&fit=crop&q=80",
-    status: "Interview",
-    stage: "Assessment Completed (Score: 90%)",
-    skills: "Go, Kubernetes, Postgres, Redis, GraphQL",
-  },
-  {
-    id: "APP-03",
-    candidateNumber: "CAN-2024-0103",
-    name: "Karthik Subramanian",
-    email: "karthik.sub@gmail.com",
-    mobile: "+91 97123 45678",
-    currentCompany: "Zoho Corporation",
-    designation: "Senior Software Engineer",
-    experience: "6.0 Years",
-    source: "Job Portal",
-    appliedDate: "15 Apr 2024",
-    score: 84,
-    ratingStar: true,
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&auto=format&fit=crop&q=80",
-    status: "Interview",
-    stage: "Application Shortlisted",
-    skills: "Java, Spring Boot, Kafka, Docker, Distributed Systems",
-  },
-  {
-    id: "APP-04",
-    candidateNumber: "CAN-2024-0104",
-    name: "Priyanka Sharma",
-    email: "priyanka.s@gmail.com",
-    mobile: "+91 99887 76655",
-    currentCompany: "Wipro Technologies",
-    designation: "Lead Developer",
-    experience: "7.0 Years",
-    source: "Employee Referral",
-    appliedDate: "15 Apr 2024",
-    score: 95,
-    ratingStar: true,
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80",
-    status: "Offered",
-    stage: "Offer Released",
-    skills: "Full Stack, React, Python, FastAPI, Azure",
-  },
-  {
-    id: "APP-05",
-    candidateNumber: "CAN-2024-0105",
-    name: "Abhishek Reddy",
-    email: "abhishek.reddy@gmail.com",
-    mobile: "+91 91234 56789",
-    currentCompany: "TCS Innovation",
-    designation: "Software Engineer",
-    experience: "3.5 Years",
-    source: "Company Website",
-    appliedDate: "14 Apr 2024",
-    score: 76,
-    ratingStar: false,
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80",
-    status: "Screening",
-    stage: "New Application Received",
-    skills: "JavaScript, Express, MongoDB, HTML5, Tailwind",
-  },
-];
 
 const RECENT_ACTIVITIES: RecentActivityItem[] = [
   {
@@ -397,7 +305,7 @@ const RECENT_ACTIVITIES: RecentActivityItem[] = [
 function RecruitmentManagementPage() {
   const [activeTab, setActiveTab] = useState<string>("requisition");
   const [master, setMaster] = useState<RecruitmentMaster>(INITIAL_MASTER);
-  const [candidates, setCandidates] = useState<CandidateApplication[]>(INITIAL_CANDIDATES);
+  const [candidates, setCandidates] = usePersistentState<CandidateApplication[]>("hrm-management.recruitment-management", "Recruitment Management", "candidates", []);
   const [searchTerm, setSearchTerm] = useState("");
 
   // Modal State

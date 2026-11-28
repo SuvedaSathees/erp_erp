@@ -88,34 +88,13 @@ const LIFECYCLE_STAGES = [
   { id: 11, name: "Improve" },
 ];
 
-const COMPOSITION_DATA = [
-  { name: "Initiatives", value: 12, color: "#3b82f6" },
-  { name: "Projects", value: 8, color: "#10b981" },
-  { name: "Products", value: 5, color: "#8b5cf6" },
-  { name: "Programs", value: 3, color: "#f59e0b" },
-];
+const COMPOSITION_DATA = [];
 
-const CATEGORY_INVESTMENTS = [
-  { category: "Infrastructure & Charging", amount: 45, pct: 38 },
-  { category: "Manufacturing & Robotics", amount: 35, pct: 29 },
-  { category: "Digital & IoT Cloud", amount: 22, pct: 18 },
-  { category: "Market Expansion", amount: 18, pct: 15 },
-];
+const CATEGORY_INVESTMENTS = [];
 
-const BUDGET_VS_ACTUAL = [
-  { name: "Q1", planned: 28, actual: 26 },
-  { name: "Q2", planned: 32, actual: 30 },
-  { name: "Q3", planned: 35, actual: 31 },
-  { name: "Q4", planned: 25, actual: 20 },
-];
+const BUDGET_VS_ACTUAL = [];
 
-const PORTFOLIO_INVESTMENTS = [
-    { id: 1, name: "Autonomous Charging Stations", type: "Initiative", amount: 45, benefit: 80, roi: 28, status: "In Progress" },
-    { id: 2, name: "Manufacturing Scale-up", type: "Project", amount: 25, benefit: 40, roi: 20, status: "In Progress" },
-    { id: 3, name: "Digital Platform & IoT", type: "Project", amount: 12, benefit: 25, roi: 32, status: "On Track" },
-    { id: 4, name: "Market Expansion (South India)", type: "Initiative", amount: 10, benefit: 18, roi: 25, status: "At Risk" },
-    { id: 5, name: "Product R&D (Gen 2)", type: "Project", amount: 8, benefit: 15, roi: 25, status: "On Track" },
-  ];
+const PORTFOLIO_INVESTMENTS = [];
 
 const PAGE_DATASET = { LIFECYCLE_STAGES, COMPOSITION_DATA, CATEGORY_INVESTMENTS, BUDGET_VS_ACTUAL, investments: PORTFOLIO_INVESTMENTS };
 

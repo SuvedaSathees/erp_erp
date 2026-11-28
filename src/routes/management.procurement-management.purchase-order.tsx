@@ -72,6 +72,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { savePageState, emailPageReport } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 // Purchase Order Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/purchase-order")({
   head: () => ({
@@ -133,157 +134,40 @@ interface POApprovalStep {
 // --- INITIAL MOCK DATA ---
 
 const INITIAL_PO_HEADER = {
-  poId: "PO-ID-1520",
-  poNumber: "PO-2026-000152",
-  poDate: "18 May 2026",
-  requiredByDate: "05 Jun 2026",
-  vendor: "ElectroMax Solutions Pvt. Ltd.",
-  vendorCode: "VEND-00452",
-  vendorContact: "Mr. Vivek Patel",
-  vendorPhone: "+91 98765 43210",
-  vendorEmail: "vivek.patel@electromax.com",
-  department: "Engineering",
-  project: "Smart EV Charging System",
-  poType: "Material",
+  poId: "",
+  poNumber: "",
+  poDate: "",
+  requiredByDate: "",
+  vendor: "",
+  vendorCode: "",
+  vendorContact: "",
+  vendorPhone: "",
+  vendorEmail: "",
+  department: "",
+  project: "",
+  poType: "",
   currency: "INR",
-  paymentTerms: "30% Advance, 70% on Delivery",
-  deliveryTerms: "DAP (Delivered at Place)",
-  sourceType: "RFQ",
-  sourceNumber: "RFQ-2026-000089",
-  refQuotation: "VQ-2026-000186",
-  buyer: "Rahul Sharma",
-  poStatus: "Approved" as const,
-  approvalStatus: "Approved" as const,
-  approverName: "Rahul Sharma",
-  gstin: "27AAACE1234E1Z5",
-  pan: "AAACE1234E",
-  vendorAddress: "Plot No. 45, Phase-2, Industrial Area, Pune - 411028, Maharashtra, India",
-  bankName: "HDFC Bank",
-  bankAccount: "502000012345678",
-  ifscCode: "HDFC0001234",
+  paymentTerms: "",
+  deliveryTerms: "",
+  sourceType: "",
+  sourceNumber: "",
+  refQuotation: "",
+  buyer: "",
+  poStatus: "",
+  approvalStatus: "",
+  approverName: "",
+  gstin: "",
+  pan: "",
+  vendorAddress: "",
+  bankName: "",
+  bankAccount: "",
+  ifscCode: "",
 };
 
-const INITIAL_PO_LINES: POLineItem[] = [
-  {
-    id: 1,
-    itemService: "Power Contactor (32A)",
-    itemCode: "ELC-CON-32A",
-    uom: "Nos",
-    orderedQty: 50,
-    receivedQty: 0,
-    pendingQty: 50,
-    unitPrice: 3136.0,
-    discountPercent: 2.0,
-    taxPercent: 18,
-    lineTotal: 156800.0,
-    deliveryDate: "25 May 2026",
-    status: "Approved",
-  },
-  {
-    id: 2,
-    itemService: "Energy Meter (3 Phase)",
-    itemCode: "ELC-EM-3P",
-    uom: "Nos",
-    orderedQty: 25,
-    receivedQty: 0,
-    pendingQty: 25,
-    unitPrice: 4432.5,
-    discountPercent: 1.5,
-    taxPercent: 18,
-    lineTotal: 110812.5,
-    deliveryDate: "27 May 2026",
-    status: "Approved",
-  },
-  {
-    id: 3,
-    itemService: "Control Components Kit",
-    itemCode: "ELC-CCK",
-    uom: "Set",
-    orderedQty: 50,
-    receivedQty: 0,
-    pendingQty: 50,
-    unitPrice: 2450.0,
-    discountPercent: 2.0,
-    taxPercent: 18,
-    lineTotal: 122500.0,
-    deliveryDate: "28 May 2026",
-    status: "Approved",
-  },
-  {
-    id: 4,
-    itemService: "MCB (3P 63A)",
-    itemCode: "ELC-MCB-63A",
-    uom: "Nos",
-    orderedQty: 100,
-    receivedQty: 0,
-    pendingQty: 100,
-    unitPrice: 841.5,
-    discountPercent: 1.0,
-    taxPercent: 18,
-    lineTotal: 84150.0,
-    deliveryDate: "25 May 2026",
-    status: "Approved",
-  },
-  {
-    id: 5,
-    itemService: "Cable Lug (16mm)",
-    itemCode: "ELC-LUG-16",
-    uom: "Nos",
-    orderedQty: 200,
-    receivedQty: 0,
-    pendingQty: 200,
-    unitPrice: 45.0,
-    discountPercent: 0.0,
-    taxPercent: 18,
-    lineTotal: 9000.0,
-    deliveryDate: "30 May 2026",
-    status: "Approved",
-  },
-  {
-    id: 6,
-    itemService: "Electrical Accessories",
-    itemCode: "ELC-ACC",
-    uom: "Lot",
-    orderedQty: 1,
-    receivedQty: 0,
-    pendingQty: 1,
-    unitPrice: 83990.0,
-    discountPercent: 1.18,
-    taxPercent: 18,
-    lineTotal: 83990.0,
-    deliveryDate: "02 Jun 2026",
-    status: "Approved",
-  },
-];
 
-const INITIAL_DELIVERY_SCHEDULE: PODeliveryScheduleItem[] = [
-  { id: 1, itemService: "Power Contactor (32A)", quantity: "50 Nos", promisedBy: "25 May 2026", deliveryTerms: "25 May 2026" },
-  { id: 2, itemService: "Energy Meter (3 Phase)", quantity: "25 Nos", promisedBy: "27 May 2026", deliveryTerms: "27 May 2026" },
-  { id: 3, itemService: "Control Components Kit", quantity: "50 Set", promisedBy: "28 May 2026", deliveryTerms: "28 May 2026" },
-  { id: 4, itemService: "MCB (3P 63A)", quantity: "100 Nos", promisedBy: "25 May 2026", deliveryTerms: "25 May 2026" },
-  { id: 5, itemService: "Cable Lug (16mm)", quantity: "200 Nos", promisedBy: "30 May 2026", deliveryTerms: "30 May 2026" },
-  { id: 6, itemService: "Electrical Accessories", quantity: "1 Lot", promisedBy: "02 Jun 2026", deliveryTerms: "02 Jun 2026" },
-];
 
-const INITIAL_PAYMENT_SCHEDULE: POPaymentMilestone[] = [
-  { id: 1, milestone: "Advance", percentage: 30, amount: 167427.31, payableOn: "Within 7 days" },
-  { id: 2, milestone: "On Delivery", percentage: 60, amount: 334854.62, payableOn: "On Delivery" },
-  { id: 3, milestone: "Retention", percentage: 10, amount: 55809.11, payableOn: "After 30 days" },
-];
 
-const INITIAL_APPROVALS: POApprovalStep[] = [
-  { level: 1, approver: "Rahul Sharma", role: "Procurement Officer", decision: "Approved", dateTime: "18 May 2026 11:20 AM", comments: "Verified & Approved" },
-  { level: 2, approver: "Amit Verma", role: "Department Head", decision: "Approved", dateTime: "18 May 2026 12:05 PM", comments: "OK" },
-  { level: 3, approver: "Neha Gupta", role: "Finance Manager", decision: "Approved", dateTime: "18 May 2026 12:45 PM", comments: "Approved" },
-  { level: 4, approver: "Sanjeev Kumar", role: "Purchase Head", decision: "Approved", dateTime: "18 May 2026 01:10 PM", comments: "Proceed" },
-];
 
-const INITIAL_PO_DOCUMENTS = [
-  { id: 1, name: "Purchase_Order_PO-152_Signed.pdf", type: "Signed PO Docket", size: "450 KB", date: "18 May 2026", user: "Rahul Sharma" },
-  { id: 2, name: "Vendor_Acknowledgement_Slip.pdf", type: "Vendor Acceptance", size: "280 KB", date: "19 May 2026", user: "ElectroMax Portal" },
-  { id: 3, name: "Approved_Quotation_EM-126.pdf", type: "Commercial Quotation", size: "1.1 MB", date: "18 May 2026", user: "Rahul Sharma" },
-  { id: 4, name: "Technical_Specifications_SpecSheet.pdf", type: "Technical Spec", size: "820 KB", date: "18 May 2026", user: "Rahul Sharma" },
-];
 
 function PurchaseOrderPage() {
   const queryClient = useQueryClient();
@@ -297,11 +181,11 @@ function PurchaseOrderPage() {
 
   // State
   const [poHeader, setPoHeader] = useState(INITIAL_PO_HEADER);
-  const [lines, setLines] = useState<POLineItem[]>(INITIAL_PO_LINES);
-  const [deliverySchedule, setDeliverySchedule] = useState<PODeliveryScheduleItem[]>(INITIAL_DELIVERY_SCHEDULE);
-  const [paymentSchedule, setPaymentSchedule] = useState<POPaymentMilestone[]>(INITIAL_PAYMENT_SCHEDULE);
-  const [approvals, setApprovals] = useState<POApprovalStep[]>(INITIAL_APPROVALS);
-  const [documents, setDocuments] = useState(INITIAL_PO_DOCUMENTS);
+  const [lines, setLines] = usePersistentState<POLineItem[]>("procurement-management.purchase-order", "Purchase Order", "lines", []);
+  const [deliverySchedule, setDeliverySchedule] = usePersistentState<PODeliveryScheduleItem[]>("procurement-management.purchase-order", "Purchase Order", "deliverySchedule", []);
+  const [paymentSchedule, setPaymentSchedule] = usePersistentState<POPaymentMilestone[]>("procurement-management.purchase-order", "Purchase Order", "paymentSchedule", []);
+  const [approvals, setApprovals] = usePersistentState<POApprovalStep[]>("procurement-management.purchase-order", "Purchase Order", "approvals", []);
+  const [documents, setDocuments] = usePersistentState<any[]>("procurement-management.purchase-order", "Purchase Order", "documents", []);
 
   // Modals
   const [showNewPoModal, setShowNewPoModal] = useState<boolean>(false);

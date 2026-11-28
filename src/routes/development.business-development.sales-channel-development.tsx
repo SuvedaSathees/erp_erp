@@ -49,6 +49,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/sales-channel-development",
 )({
@@ -235,25 +236,10 @@ function SalesChannelDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Channel_Strategy.pdf", type: "PDF Document", size: "4.5 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Partner_Agreement.pdf", type: "PDF Document", size: "3.2 MB", date: "16 May 2024", uploader: "Vikram Singh" },
-    { id: "3", name: "Territory_Map.pdf", type: "PDF Document", size: "5.1 MB", date: "15 May 2024", uploader: "Rahul Sharma" },
-    { id: "4", name: "Pricing_Structure.xlsx", type: "Excel Spreadsheet", size: "2.7 MB", date: "14 May 2024", uploader: "Neha Reddy" },
-    { id: "5", name: "Commission_Policy.pdf", type: "PDF Document", size: "1.8 MB", date: "13 May 2024", uploader: "Neha Reddy" },
-    { id: "6", name: "Training_Materials.pdf", type: "PDF Document", size: "6.4 MB", date: "12 May 2024", uploader: "Sneha Iyer" },
-    { id: "7", name: "Sales_Forecast.xlsx", type: "Excel Spreadsheet", size: "3.9 MB", date: "11 May 2024", uploader: "Vikram Singh" },
-    { id: "8", name: "Supporting_Document.zip", type: "ZIP Archive", size: "12.8 MB", date: "10 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.sales-channel-development", "Sales Channel Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "03:45 PM", user: "Rahul Sharma", action: "Updated Revenue Forecast (₹52.5 Cr) and Market Coverage (68.5%)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Vikram Singh", action: "Uploaded Partner_Agreement.pdf and Territory_Map.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Sales Intelligence Score (91/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Neha Reddy", action: "Finance Manager Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "09:20 AM", user: "Rahul Sharma", action: "Sales Channel Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.sales-channel-development", "Sales Channel Development", "activityHistory", []);
 
   // Calculate Overall Sales Channel Score dynamically
   const computedOverallScore = useMemo(() => {

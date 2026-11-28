@@ -45,6 +45,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/customer-discovery",
 )({
@@ -164,23 +165,9 @@ function CustomerDiscoveryPageForm() {
   });
 
 
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Interview_Notes.pdf", size: "2.4 MB", date: "12 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Survey_Results.xlsx", size: "1.8 MB", date: "13 May 2024", uploader: "Neha Reddy" },
-    { id: "3", name: "Observation_Report.pdf", size: "3.1 MB", date: "13 May 2024", uploader: "Vikram Singh" },
-    { id: "4", name: "Persona_Canvas.pdf", size: "1.2 MB", date: "14 May 2024", uploader: "Rahul Sharma" },
-    { id: "5", name: "JTBD_Canvas.pdf", size: "950 KB", date: "14 May 2024", uploader: "Rahul Sharma" },
-    { id: "6", name: "Market_Analysis.pdf", size: "4.5 MB", date: "15 May 2024", uploader: "Anil Kumar" },
-    { id: "7", name: "Research_Report.pdf", size: "5.2 MB", date: "15 May 2024", uploader: "Rahul Sharma" },
-    { id: "8", name: "Supporting_Documents.zip", size: "14.8 MB", date: "15 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; size: string; date: string; uploader: string }[]>("development.business-development.customer-discovery", "Customer Discovery", "attachments", []);
 
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "1", user: "Rahul Sharma", action: "Completed 28 Customer Interviews and updated JTBD canvas", date: "17 May 2024", time: "03:45 PM" },
-    { id: "2", user: "Neha Reddy", action: "Consolidated 166 Survey responses into Survey_Results.xlsx", date: "16 May 2024", time: "11:20 AM" },
-    { id: "3", user: "Vikram Singh", action: "Conducted 12 field observations across Bangalore & Mumbai hubs", date: "15 May 2024", time: "04:10 PM" },
-    { id: "4", user: "Rahul Sharma", action: "Initiated Customer Discovery Phase & uploaded Research Dossier", date: "05 May 2024", time: "09:20 AM" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; user: string; action: string; date: string; time: string }[]>("development.business-development.customer-discovery", "Customer Discovery", "activityHistory", []);
 
   const updateField = (field: string, value: any) => {
     setFormData((prev) => ({ ...prev, [field]: value }));

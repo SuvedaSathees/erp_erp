@@ -66,6 +66,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { savePageState } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 // Vendor Quotation Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/vendor-quotation")({
   head: () => ({
@@ -124,176 +125,41 @@ interface VendorClarification {
 // --- INITIAL MOCK DATA ---
 
 const INITIAL_QUOTATION_HEADER = {
-  quotationId: "VQ-ID-9186",
-  quotationNumber: "VQ-2026-000186",
-  vendorQuotationRef: "EM-Q-2026-126",
-  quotationDate: "12 May 2026",
-  receivedDate: "12 May 2026 16:20",
-  rfqNumber: "RFQ-2026-000089",
-  tenderNumber: "TND-2026-000041",
-  vendor: "ElectroMax Solutions Pvt. Ltd.",
-  vendorCode: "VEND-00452",
-  contactPerson: "Mr. Vivek Patel",
-  vendorEmail: "vivek.patel@electromax.com",
-  vendorPhone: "+91 98765 43210",
-  vendorCategory: "Authorized OEM Distributor",
-  vendorRating: 4.9,
-  gstin: "29AABCE1234F1Z8",
-  pan: "AABCE1234F",
-  msmeStatus: "MSME Registered (Medium)",
-  startupStatus: "No",
+  quotationId: "",
+  quotationNumber: "",
+  vendorQuotationRef: "",
+  quotationDate: "",
+  receivedDate: "",
+  rfqNumber: "",
+  tenderNumber: "",
+  vendor: "",
+  vendorCode: "",
+  contactPerson: "",
+  vendorEmail: "",
+  vendorPhone: "",
+  vendorCategory: "",
+  vendorRating: 0,
+  gstin: "",
+  pan: "",
+  msmeStatus: "",
+  startupStatus: "",
   currency: "INR",
-  exchangeRate: 1.0,
-  validUntil: "30 Jun 2026",
-  submissionMethod: "Vendor Portal",
-  quotationStatus: "Under Validation" as const,
-  deliveryLocation: "Mumbai Warehouse (Bhiwandi Hub)",
-  deliveryLeadTime: 21,
-  partialDelivery: "Allowed",
-  paymentTerms: "30% Advance, 70% on Delivery",
-  warranty: "24 Months Comprehensive OEM Warranty",
-  incoterms: "DAP (Delivered at Place)",
-  sellersRemarks:
-    "We confirm our best offer as per the technical specifications and terms mentioned in the RFQ. All items will be delivered within the committed lead time with full warranty and quality assurance.",
-  authorizedBy: "Vivek Patel (Sales Manager)",
+  exchangeRate: 0,
+  validUntil: "",
+  submissionMethod: "",
+  quotationStatus: "",
+  deliveryLocation: "",
+  deliveryLeadTime: 0,
+  partialDelivery: "",
+  paymentTerms: "",
+  warranty: "",
+  incoterms: "",
+  sellersRemarks: "",
+  authorizedBy: "",
 };
 
-const INITIAL_LINE_ITEMS: VendorQuoteLineItem[] = [
-  {
-    id: 1,
-    itemService: "Power Contactor (32A)",
-    uom: "Nos",
-    rfqQty: 50,
-    quotedQty: 50,
-    unitPrice: 3200,
-    discountPercent: 2.0,
-    netUnitPrice: 3136,
-    lineValue: 156800,
-    deliveryDays: 21,
-    status: "Compliant",
-    brand: "Schneider Electric",
-    model: "TeSys D LC1D32M7",
-    hsnSac: "8536",
-    taxRate: 18,
-  },
-  {
-    id: 2,
-    itemService: "Energy Meter (3 Phase)",
-    uom: "Nos",
-    rfqQty: 25,
-    quotedQty: 25,
-    unitPrice: 4500,
-    discountPercent: 1.5,
-    netUnitPrice: 4432.5,
-    lineValue: 110812.5,
-    deliveryDays: 18,
-    status: "Compliant",
-    brand: "Secure Meters",
-    model: "Elite 440 Modbus",
-    hsnSac: "9028",
-    taxRate: 18,
-  },
-  {
-    id: 3,
-    itemService: "Control Components Kit",
-    uom: "Set",
-    rfqQty: 50,
-    quotedQty: 50,
-    unitPrice: 2500,
-    discountPercent: 2.0,
-    netUnitPrice: 2450,
-    lineValue: 122500,
-    deliveryDays: 21,
-    status: "Compliant",
-    brand: "Phoenix Contact",
-    model: "RIF-1 Module Pack",
-    hsnSac: "8537",
-    taxRate: 18,
-  },
-  {
-    id: 4,
-    itemService: "MCB (3P 63A)",
-    uom: "Nos",
-    rfqQty: 100,
-    quotedQty: 100,
-    unitPrice: 850,
-    discountPercent: 1.0,
-    netUnitPrice: 841.5,
-    lineValue: 84150,
-    deliveryDays: 15,
-    status: "Compliant",
-    brand: "Schneider Acti9",
-    model: "iC60N 63A C-Curve",
-    hsnSac: "8536",
-    taxRate: 18,
-  },
-  {
-    id: 5,
-    itemService: "Cable Lug (16mm)",
-    uom: "Nos",
-    rfqQty: 200,
-    quotedQty: 200,
-    unitPrice: 45,
-    discountPercent: 0.0,
-    netUnitPrice: 45,
-    lineValue: 9000,
-    deliveryDays: 10,
-    status: "Compliant",
-    brand: "Dowells",
-    model: "Heavy Duty Tin Copper",
-    hsnSac: "8538",
-    taxRate: 18,
-  },
-  {
-    id: 6,
-    itemService: "Electrical Accessories",
-    uom: "Lot",
-    rfqQty: 1,
-    quotedQty: 1,
-    unitPrice: 85000,
-    discountPercent: 1.18,
-    netUnitPrice: 83990,
-    lineValue: 83990,
-    deliveryDays: 20,
-    status: "Compliant",
-    brand: "Lapp / Wago",
-    model: "Accessories Lot Rev3",
-    hsnSac: "8538",
-    taxRate: 18,
-  },
-];
 
-const INITIAL_ATTACHMENTS: VendorAttachment[] = [
-  { id: 1, name: "Commercial_Offer.pdf", type: "Commercial Bid", size: "652 KB", uploadedDate: "12 May 2026", uploadedBy: "Vivek Patel", status: "Verified" },
-  { id: 2, name: "Technical_Proposal.pdf", type: "Technical Offer", size: "1.3 MB", uploadedDate: "12 May 2026", uploadedBy: "Vivek Patel", status: "Verified" },
-  { id: 3, name: "Gate_Certificate.pdf", type: "Quality Cert", size: "289 KB", uploadedDate: "12 May 2026", uploadedBy: "Vivek Patel", status: "Verified" },
-  { id: 4, name: "GST_Certificate.pdf", type: "Statutory", size: "412 KB", uploadedDate: "12 May 2026", uploadedBy: "Vivek Patel", status: "Verified" },
-  { id: 5, name: "MSME_Registration_Cert.pdf", type: "Statutory", size: "320 KB", uploadedDate: "12 May 2026", uploadedBy: "Vivek Patel", status: "Verified" },
-  { id: 6, name: "Energy_Meter_Calibration_Report.pdf", type: "Test Report", size: "890 KB", uploadedDate: "12 May 2026", uploadedBy: "Vivek Patel", status: "Verified" },
-  { id: 7, name: "Contactor_Endurance_Test_Cert.pdf", type: "Test Report", size: "750 KB", uploadedDate: "12 May 2026", uploadedBy: "Vivek Patel", status: "Verified" },
-  { id: 8, name: "Bank_Mandate_Form.pdf", type: "Financial", size: "210 KB", uploadedDate: "12 May 2026", uploadedBy: "Vivek Patel", status: "Verified" },
-];
 
-const INITIAL_CLARIFICATIONS: VendorClarification[] = [
-  {
-    id: 1,
-    queryNumber: "Q-01",
-    query: "Please confirm the warranty period.",
-    askedOn: "11 May 2026",
-    status: "Answered",
-    response: "We confirm 24 months standard OEM comprehensive replacement warranty from the date of commissioning.",
-    responseDate: "11 May 2026 18:00",
-  },
-  {
-    id: 2,
-    queryNumber: "Q-02",
-    query: "Kindly provide test certificate for Energy Meter.",
-    askedOn: "12 May 2026",
-    status: "Answered",
-    response: "NABL calibrated laboratory test certificate attached under Technical Dossier (Doc Ref: Energy_Meter_Calibration_Report.pdf).",
-    responseDate: "12 May 2026 15:40",
-  },
-];
 
 function VendorQuotationPage() {
   // Navigation & Tabs
@@ -301,9 +167,9 @@ function VendorQuotationPage() {
 
   // State
   const [header, setHeader] = useState(INITIAL_QUOTATION_HEADER);
-  const [lineItems, setLineItems] = useState<VendorQuoteLineItem[]>(INITIAL_LINE_ITEMS);
-  const [attachments, setAttachments] = useState<VendorAttachment[]>(INITIAL_ATTACHMENTS);
-  const [clarifications, setClarifications] = useState<VendorClarification[]>(INITIAL_CLARIFICATIONS);
+  const [lineItems, setLineItems] = usePersistentState<VendorQuoteLineItem[]>("procurement-management.vendor-quotation", "Vendor Quotation", "lineItems", []);
+  const [attachments, setAttachments] = usePersistentState<VendorAttachment[]>("procurement-management.vendor-quotation", "Vendor Quotation", "attachments", []);
+  const [clarifications, setClarifications] = usePersistentState<VendorClarification[]>("procurement-management.vendor-quotation", "Vendor Quotation", "clarifications", []);
 
   // Modals
   const [showNewQuoteModal, setShowNewQuoteModal] = useState<boolean>(false);

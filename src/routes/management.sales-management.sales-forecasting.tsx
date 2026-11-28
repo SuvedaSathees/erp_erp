@@ -46,6 +46,7 @@ import {
 import { exportPageReport } from "@/lib/recordExport";
 import { savePageForm, discardPageChanges, openPageViewer, openPageFiles } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/sales-management/sales-forecasting")({
   head: () => ({
     meta: [
@@ -107,17 +108,11 @@ const STEPPER_STAGES = [
   { id: 7, name: "Monitor & Reforecast", status: "Pending" },
 ];
 
-const INITIAL_FORECAST_LINES = [
-  { id: 1, product: "W-EVSE 7kW", territory: "Tamil Nadu", channel: "Direct", histSales: "₹1.20 Cr", pipeline: "₹80.0 L", aiForecast: "₹1.80 Cr", finalForecast: "₹1.88 Cr", confidence: "92%" },
-  { id: 2, product: "W-EVSE 11kW", territory: "Tamil Nadu", channel: "Dealer", histSales: "₹80.0 L", pipeline: "₹70.0 L", aiForecast: "₹1.60 Cr", finalForecast: "₹1.70 Cr", confidence: "88%" },
-  { id: 3, product: "Installation", territory: "Tamil Nadu", channel: "Direct", histSales: "₹30.0 L", pipeline: "₹20.0 L", aiForecast: "₹45.0 L", finalForecast: "₹50.0 L", confidence: "85%" },
-  { id: 4, product: "AMC (3 Years)", territory: "Tamil Nadu", channel: "Dealer", histSales: "₹12.0 L", pipeline: "₹15.0 L", aiForecast: "₹35.0 L", finalForecast: "₹42.0 L", confidence: "80%" },
-];
 
 function SalesForecastingPage() {
   const [status, setStatus] = useState<"In Review" | "Approved" | "Released">("In Review");
   const [stages, setStages] = useState(STEPPER_STAGES);
-  const [lines, setLines] = useState(INITIAL_FORECAST_LINES);
+  const [lines, setLines] = usePersistentState<any[]>("sales-management.sales-forecasting", "Sales Forecasting", "lines", []);
   const [searchQuery, setSearchQuery] = useState("");
   const [channelFilter, setChannelFilter] = useState("All");
   const [isAddLineOpen, setIsAddLineOpen] = useState(false);

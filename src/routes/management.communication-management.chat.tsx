@@ -73,7 +73,7 @@ function ChatManagementPage() {
     MOCK_CHAT_CONVERSATIONS.find((c) => c.id === selectedChatId) ||
     MOCK_ACTIVE_CHAT ||
     MOCK_CHAT_CONVERSATIONS[0];
-  const [messages, setMessages] = useState<ChatMessage[]>(activeChat?.messages || MOCK_ACTIVE_CHAT.messages);
+  const [messages, setMessages] = useState<ChatMessage[]>(activeChat?.messages ?? []);
   const [newMessage, setNewMessage] = useState<string>("");
   const [activeTab, setActiveTab] = useState<string>("chat");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -249,10 +249,10 @@ function ChatManagementPage() {
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 leading-tight">
-                      {activeChat?.details?.title ?? activeChat?.title ?? "EV Charging Project Team"}
+                      {activeChat?.details?.title ?? activeChat?.title ?? "Select a conversation"}
                     </h3>
                     <p className="text-[11px] text-slate-500">
-                      8 members · Project: <span className="font-mono text-blue-700">{activeChat?.details?.relatedProject ?? activeChat?.project ?? "PRJ-2026-0032"}</span> · Wireless EV Charging Station
+                      {(activeChat?.participants ?? []).length} members · Project: <span className="font-mono text-blue-700">{activeChat?.details?.relatedProject ?? activeChat?.project ?? "—"}</span>
                     </p>
                   </div>
                 </div>
@@ -449,45 +449,45 @@ function ChatManagementPage() {
                 <div className="space-y-1.5 text-[11px]">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Chat ID:</span>
-                    <span className="font-mono text-slate-800">{activeChat?.details?.chatId ?? activeChat?.id ?? "CHAT-2026-0015"}</span>
+                    <span className="font-mono text-slate-800">{activeChat?.details?.chatId ?? activeChat?.id ?? "—"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Chat Type:</span>
-                    <span className="font-medium text-slate-800">{activeChat?.details?.chatType ?? activeChat?.type ?? "Group"}</span>
+                    <span className="font-medium text-slate-800">{activeChat?.details?.chatType ?? activeChat?.type ?? "—"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Category:</span>
-                    <span className="font-medium text-slate-800">{activeChat?.details?.category ?? activeChat?.category ?? "Engineering"}</span>
+                    <span className="font-medium text-slate-800">{activeChat?.details?.category ?? activeChat?.category ?? "—"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Owner:</span>
-                    <span className="font-medium text-slate-800">{activeChat?.details?.owner ?? activeChat?.owner ?? "Arun Kumar"}</span>
+                    <span className="font-medium text-slate-800">{activeChat?.details?.owner ?? activeChat?.owner ?? "—"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Department:</span>
-                    <span className="font-medium text-slate-800">{activeChat?.details?.department ?? activeChat?.department ?? "R&D"}</span>
+                    <span className="font-medium text-slate-800">{activeChat?.details?.department ?? activeChat?.department ?? "—"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Related Project:</span>
-                    <span className="font-mono text-blue-700">{activeChat?.details?.relatedProject ?? activeChat?.project ?? "PRJ-2026-0032"}</span>
+                    <span className="font-mono text-blue-700">{activeChat?.details?.relatedProject ?? activeChat?.project ?? "—"}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Priority:</span>
                     <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">
-                      {activeChat?.details?.priority ?? activeChat?.priority ?? "High"}
+                      {activeChat?.details?.priority ?? activeChat?.priority ?? "—"}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Confidentiality:</span>
-                    <span className="font-medium text-slate-800">{activeChat?.details?.confidentiality ?? activeChat?.confidentiality ?? "Internal"}</span>
+                    <span className="font-medium text-slate-800">{activeChat?.details?.confidentiality ?? activeChat?.confidentiality ?? "—"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Created On:</span>
-                    <span className="text-slate-700">{activeChat?.details?.createdOn ?? "12-Sep-2026"}</span>
+                    <span className="text-slate-700">{activeChat?.details?.createdOn ?? "—"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Last Activity:</span>
-                    <span className="text-slate-700">{activeChat?.details?.lastActivity ?? activeChat?.lastMessageTime ?? "10:24 AM"}</span>
+                    <span className="text-slate-700">{activeChat?.details?.lastActivity ?? activeChat?.lastMessageTime ?? "—"}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Status:</span>
@@ -506,7 +506,7 @@ function ChatManagementPage() {
                 </div>
 
                 <div className="space-y-2">
-                  {(activeChat?.participants || MOCK_ACTIVE_CHAT.participants || []).map((p, idx) => (
+                  {(activeChat?.participants ?? []).map((p, idx) => (
                     <div key={idx} className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="h-6 w-6 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-[10px]">
@@ -534,7 +534,7 @@ function ChatManagementPage() {
                 </div>
 
                 <div className="space-y-2">
-                  {(activeChat?.sharedFiles || MOCK_ACTIVE_CHAT.sharedFiles || []).map((file, idx) => (
+                  {(activeChat?.sharedFiles ?? []).map((file, idx) => (
                     <div key={idx} className="p-2 rounded-lg border border-slate-200 bg-white space-y-0.5">
                       <div className="font-medium text-slate-800 truncate text-[11px]">{file.name}</div>
                       <div className="text-[10px] text-slate-400">{file.size} · {file.date}</div>

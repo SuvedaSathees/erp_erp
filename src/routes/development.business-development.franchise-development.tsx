@@ -51,6 +51,7 @@ import {
 import { cn } from "@/lib/utils";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
   "/development/business-development/franchise-development",
 )({
@@ -237,26 +238,10 @@ function FranchiseDevelopmentPageForm() {
 
 
   // Attachments State
-  const [attachments, setAttachments] = useState([
-    { id: "1", name: "Business_Plan.pdf", type: "PDF Document", size: "2.4 MB", date: "17 May 2024", uploader: "Rahul Sharma" },
-    { id: "2", name: "Operations_Manual.pdf", type: "PDF Document", size: "5.8 MB", date: "16 May 2024", uploader: "Arjun Desai" },
-    { id: "3", name: "Franchise_Agreement.pdf", type: "PDF Document", size: "1.8 MB", date: "16 May 2024", uploader: "Neha Kapoor" },
-    { id: "4", name: "SOP_Handbook.pdf", type: "PDF Document", size: "3.2 MB", date: "15 May 2024", uploader: "Rahul Sharma" },
-    { id: "5", name: "Model_Financials.xlsx", type: "Excel Spreadsheet", size: "1.6 MB", date: "14 May 2024", uploader: "Manish Gupta" },
-    { id: "6", name: "Legal_Compliance.pdf", type: "PDF Document", size: "1.4 MB", date: "13 May 2024", uploader: "Neha Kapoor" },
-    { id: "7", name: "Market_Research.pdf", type: "PDF Document", size: "2.1 MB", date: "12 May 2024", uploader: "Sneha Nair" },
-    { id: "8", name: "Site_Layout.pdf", type: "PDF Document", size: "3.5 MB", date: "11 May 2024", uploader: "Arjun Desai" },
-    { id: "9", name: "Training_Program.pdf", type: "PDF Document", size: "1.9 MB", date: "10 May 2024", uploader: "Rahul Sharma" },
-  ]);
+  const [attachments, setAttachments] = usePersistentState<{ id: string; name: string; type: string; size: string; date: string; uploader: string }[]>("development.business-development.franchise-development", "Franchise Development", "attachments", []);
 
   // Activity History State
-  const [activityHistory, setActivityHistory] = useState([
-    { id: "a1", date: "17 May 2024", time: "04:20 PM", user: "Rahul Sharma", action: "Updated Outlets Target (150) and Revenue Forecast (₹25 Cr)", status: "Modified" },
-    { id: "a2", date: "16 May 2024", time: "11:20 AM", user: "Neha Kapoor", action: "Uploaded Franchise_Agreement.pdf and Legal_Compliance.pdf", status: "Attachment" },
-    { id: "a3", date: "15 May 2024", time: "04:15 PM", user: "AI Neural Engine", action: "Generated AI Intelligence Score (86/100)", status: "AI System" },
-    { id: "a4", date: "12 May 2024", time: "02:30 PM", user: "Manish Gupta", action: "CFO Approval Completed - Decision: Approved", status: "Approved" },
-    { id: "a5", date: "05 May 2024", time: "10:20 AM", user: "Rahul Sharma", action: "Franchise Development Project Initialized - Version 1.0", status: "Created" },
-  ]);
+  const [activityHistory, setActivityHistory] = usePersistentState<{ id: string; date: string; time: string; user: string; action: string; status: string }[]>("development.business-development.franchise-development", "Franchise Development", "activityHistory", []);
 
   // Calculate Overall Franchise Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

@@ -70,6 +70,7 @@ import {
 import { toast } from "sonner";
 import { emailPageReport, savePageState } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export interface BillingItem {
   id: string;
   code: string;
@@ -85,260 +86,37 @@ export interface BillingItem {
   receivedAmount: number;
 }
 
-const INITIAL_BILLINGS: BillingItem[] = [
-  {
-    id: "PB-2026-0001",
-    code: "PB-001",
-    milestoneDesc: "M-001 Project Kickoff",
-    type: "Milestone",
-    billingDate: "15 Apr 2026",
-    grossAmount: 2500000,
-    tax: 450000,
-    retention: 125000,
-    netAmount: 2825000,
-    invoiceNo: "INV-2026-0001",
-    status: "Paid",
-    receivedAmount: 2825000,
-  },
-  {
-    id: "PB-2026-0002",
-    code: "PB-002",
-    milestoneDesc: "M-002 Design Complete",
-    type: "Milestone",
-    billingDate: "15 May 2026",
-    grossAmount: 3000000,
-    tax: 540000,
-    retention: 150000,
-    netAmount: 3390000,
-    invoiceNo: "INV-2026-0002",
-    status: "Paid",
-    receivedAmount: 3390000,
-  },
-  {
-    id: "PB-2026-0003",
-    code: "PB-003",
-    milestoneDesc: "M-003 Procurement Complete",
-    type: "Milestone",
-    billingDate: "15 Jul 2026",
-    grossAmount: 4500000,
-    tax: 810000,
-    retention: 225000,
-    netAmount: 5085000,
-    invoiceNo: "INV-2026-0003",
-    status: "Partially Paid",
-    receivedAmount: 810000,
-  },
-  {
-    id: "PB-2026-0004",
-    code: "PB-004",
-    milestoneDesc: "Progress Billing - Production",
-    type: "Progress",
-    billingDate: "30 Sep 2026",
-    grossAmount: 2450000,
-    tax: 441000,
-    retention: 122500,
-    netAmount: 2768500,
-    invoiceNo: "-",
-    status: "Pending Approval",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-0005",
-    code: "PB-005",
-    milestoneDesc: "Progress Billing - Installation",
-    type: "Progress",
-    billingDate: "15 Oct 2026",
-    grossAmount: 1800000,
-    tax: 324000,
-    retention: 90000,
-    netAmount: 2034000,
-    invoiceNo: "-",
-    status: "Draft",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-0006",
-    code: "PB-006",
-    milestoneDesc: "Mobilization Advance Received",
-    type: "Advance",
-    billingDate: "01 Mar 2026",
-    grossAmount: 2000000,
-    tax: 360000,
-    retention: 0,
-    netAmount: 2360000,
-    invoiceNo: "INV-2026-ADV-1",
-    status: "Paid",
-    receivedAmount: 2360000,
-  },
-  {
-    id: "PB-2026-0007",
-    code: "PB-007",
-    milestoneDesc: "Retention Invoice - M-003",
-    type: "Retention",
-    billingDate: "15 Aug 2026",
-    grossAmount: 225000,
-    tax: 40500,
-    retention: 0,
-    netAmount: 265500,
-    invoiceNo: "-",
-    status: "Draft",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-0008",
-    code: "PB-008",
-    milestoneDesc: "Engineering Change Order ECO-01",
-    type: "T&M",
-    billingDate: "20 Jun 2026",
-    grossAmount: 320000,
-    tax: 57600,
-    retention: 0,
-    netAmount: 377600,
-    invoiceNo: "INV-2026-0008",
-    status: "Overdue",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-0009",
-    code: "PB-009",
-    milestoneDesc: "Site Pre-commissioning Survey",
-    type: "T&M",
-    billingDate: "10 Aug 2026",
-    grossAmount: 250000,
-    tax: 45000,
-    retention: 0,
-    netAmount: 295000,
-    invoiceNo: "INV-2026-0009",
-    status: "Overdue",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-010",
-    code: "PB-010",
-    milestoneDesc: "M-004 Hardware FAT Complete",
-    type: "Milestone",
-    billingDate: "28 Aug 2026",
-    grossAmount: 1500000,
-    tax: 270000,
-    retention: 75000,
-    netAmount: 1695000,
-    invoiceNo: "INV-2026-0010",
-    status: "Invoiced",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-011",
-    code: "PB-011",
-    milestoneDesc: "Civil Foundation & Conduits",
-    type: "Progress",
-    billingDate: "12 Jul 2026",
-    grossAmount: 1200000,
-    tax: 216000,
-    retention: 60000,
-    netAmount: 1356000,
-    invoiceNo: "INV-2026-0011",
-    status: "Paid",
-    receivedAmount: 1356000,
-  },
-  {
-    id: "PB-2026-012",
-    code: "PB-012",
-    milestoneDesc: "High Voltage Cable Laying",
-    type: "Progress",
-    billingDate: "25 Aug 2026",
-    grossAmount: 950000,
-    tax: 171000,
-    retention: 47500,
-    netAmount: 1073500,
-    invoiceNo: "INV-2026-0012",
-    status: "Invoiced",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-013",
-    code: "PB-013",
-    milestoneDesc: "Substation Transformer Hookup",
-    type: "Progress",
-    billingDate: "05 Sep 2026",
-    grossAmount: 1400000,
-    tax: 252000,
-    retention: 70000,
-    netAmount: 1582000,
-    invoiceNo: "-",
-    status: "Pending Approval",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-014",
-    code: "PB-014",
-    milestoneDesc: "SCADA Integration Software License",
-    type: "Milestone",
-    billingDate: "18 Jun 2026",
-    grossAmount: 800000,
-    tax: 144000,
-    retention: 0,
-    netAmount: 944000,
-    invoiceNo: "INV-2026-0014",
-    status: "Paid",
-    receivedAmount: 944000,
-  },
-  {
-    id: "PB-2026-015",
-    code: "PB-015",
-    milestoneDesc: "Specialized Field Technician Support",
-    type: "T&M",
-    billingDate: "28 Jul 2026",
-    grossAmount: 420000,
-    tax: 75600,
-    retention: 0,
-    netAmount: 495600,
-    invoiceNo: "INV-2026-0015",
-    status: "Paid",
-    receivedAmount: 495600,
-  },
-  {
-    id: "PB-2026-016",
-    code: "PB-016",
-    milestoneDesc: "Retention Release - M-001 Kickoff",
-    type: "Retention",
-    billingDate: "15 Jun 2026",
-    grossAmount: 125000,
-    tax: 22500,
-    retention: 0,
-    netAmount: 147500,
-    invoiceNo: "INV-2026-RET-1",
-    status: "Paid",
-    receivedAmount: 147500,
-  },
-  {
-    id: "PB-2026-017",
-    code: "PB-017",
-    milestoneDesc: "Charger Dispenser Unit Batch A",
-    type: "Progress",
-    billingDate: "02 Sep 2026",
-    grossAmount: 1650000,
-    tax: 297000,
-    retention: 82500,
-    netAmount: 1864500,
-    invoiceNo: "-",
-    status: "Draft",
-    receivedAmount: 0,
-  },
-  {
-    id: "PB-2026-018",
-    code: "PB-018",
-    milestoneDesc: "Site Safety & Earthing Audit",
-    type: "T&M",
-    billingDate: "14 Sep 2026",
-    grossAmount: 180000,
-    tax: 32400,
-    retention: 0,
-    netAmount: 212400,
-    invoiceNo: "-",
-    status: "Draft",
-    receivedAmount: 0,
-  },
-];
+// Shown when nothing has been entered yet.
+const EMPTY_BILLING_ITEM: BillingItem = {
+  id: "",
+  code: "",
+  milestoneDesc: "",
+  type: "Milestone",
+  billingDate: "",
+  grossAmount: 0,
+  tax: 0,
+  retention: 0,
+  netAmount: 0,
+  invoiceNo: "",
+  status: "Paid",
+  receivedAmount: 0,
+};
+
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_BILLING: BillingItem = {
+  id: "",
+  code: "",
+  milestoneDesc: "",
+  type: "Milestone",
+  billingDate: "",
+  grossAmount: 0,
+  tax: 0,
+  retention: 0,
+  netAmount: 0,
+  invoiceNo: "",
+  status: "Paid",
+  receivedAmount: 0,
+};
 
 export const Route = createFileRoute("/management/project-management/project-billing")({
   head: () => ({
@@ -354,8 +132,8 @@ export const Route = createFileRoute("/management/project-management/project-bil
 });
 
 function ProjectBillingFormPage() {
-  const [billings, setBillings] = useState<BillingItem[]>(INITIAL_BILLINGS);
-  const [selectedBilling, setSelectedBilling] = useState<BillingItem>(INITIAL_BILLINGS[3]);
+  const [billings, setBillings] = usePersistentState<BillingItem[]>("project-management.project-billing", "Project Billing Form", "billings", []);
+  const [selectedBilling, setSelectedBilling] = useState<BillingItem>(EMPTY_BILLING);
   const [isFavorite, setIsFavorite] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -410,8 +188,7 @@ function ProjectBillingFormPage() {
     setIsRefreshing(true);
     setTimeout(() => {
       setIsRefreshing(false);
-      setBillings(INITIAL_BILLINGS);
-      setSelectedBilling(INITIAL_BILLINGS[3]);
+      setSelectedBilling(EMPTY_BILLING);
       handleClearFilters();
       toast.success("Billing register and accounts receivable synchronized from ERP.");
     }, 450);
@@ -456,7 +233,7 @@ function ProjectBillingFormPage() {
   const handleDeleteBilling = (id: string) => {
     setBillings((prev) => prev.filter((b) => b.id !== id));
     if (selectedBilling.id === id) {
-      setSelectedBilling(billings[1] || billings[0]);
+      setSelectedBilling(billings[1] || billings[0] || EMPTY_BILLING_ITEM);
     }
     toast.success(`Removed billing record ${id}.`);
   };

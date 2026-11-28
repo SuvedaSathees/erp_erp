@@ -33,43 +33,9 @@ const TONE_CLASSES: Record<Tone, string> = {
   primary: "bg-primary/10 text-primary",
 };
 
-const DEMO_NOTIFICATIONS: Notification[] = [
-  {
-    id: "n1",
-    title: "3 invoices pending approval",
-    body: "Accounts Payable has 3 vendor invoices awaiting your review.",
-    when: "12 min ago",
-    tone: "warning",
-    read: false,
-  },
-  {
-    id: "n2",
-    title: "GSTR-3B filing due",
-    body: "Monthly GSTR-3B filing is due in 5 days.",
-    when: "2 hr ago",
-    tone: "info",
-    read: false,
-  },
-  {
-    id: "n3",
-    title: "Bank reconciliation complete",
-    body: "October bank statement reconciled with 0 unmatched entries.",
-    when: "Yesterday",
-    tone: "success",
-    read: false,
-  },
-  {
-    id: "n4",
-    title: "Revenue up 12.6% vs. PY",
-    body: "Q3 revenue closed at ₹2.46Cr — 12.6% above prior year.",
-    when: "2 days ago",
-    tone: "primary",
-    read: true,
-  },
-];
 
 export function NotificationsBell() {
-  const [items, setItems] = useState<Notification[]>(DEMO_NOTIFICATIONS);
+  const [items, setItems] = useState<Notification[]>([]);
   const unread = items.filter((n) => !n.read).length;
 
   const markAllRead = () => setItems((xs) => xs.map((n) => ({ ...n, read: true })));

@@ -94,32 +94,11 @@ const AUDIT_TYPE_COLORS = [
   "#64748b",
 ];
 
-const AUDIT_STATUS_BY_TYPE = [
-  { name: "Physical Security", count: 6 },
-  { name: "Information Security", count: 5 },
-  { name: "Cybersecurity", count: 4 },
-  { name: "Surveillance", count: 3 },
-  { name: "Access Control", count: 2 },
-  { name: "Visitor Management", count: 2 },
-  { name: "Incident Management", count: 1 },
-  { name: "Others", count: 1 },
-];
+const AUDIT_STATUS_BY_TYPE = [];
 
-const FINDINGS_SEVERITY_DATA = [
-  { severity: "Critical", count: 1, fill: "#ef4444" },
-  { severity: "Major", count: 3, fill: "#f97316" },
-  { severity: "Minor", count: 8, fill: "#f59e0b" },
-  { severity: "Observation", count: 6, fill: "#3b82f6" },
-];
+const FINDINGS_SEVERITY_DATA = [];
 
-const COMPLIANCE_TREND_DATA = [
-  { month: "Apr", completion: 74, evidence: 65 },
-  { month: "May", completion: 78, evidence: 69 },
-  { month: "Jun", completion: 82, evidence: 74 },
-  { month: "Jul", completion: 85, evidence: 79 },
-  { month: "Aug", completion: 88, evidence: 83 },
-  { month: "Sep", completion: 91, evidence: 86 },
-];
+const COMPLIANCE_TREND_DATA = [];
 
 const PAGE_DATASET = { AUDIT_STATUS_BY_TYPE, FINDINGS_SEVERITY_DATA, COMPLIANCE_TREND_DATA };
 

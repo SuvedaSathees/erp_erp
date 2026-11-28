@@ -5,6 +5,8 @@
 import React, { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useViewer, initials } from "@/lib/viewer";
+import { usePersistentState } from "@/services/moduleDatasetService";
 import { getCommunicationManagementRecordFn } from "@/lib/communicationManagementFns.server";
 import {
   Image,
@@ -64,19 +66,30 @@ export const Route = createFileRoute("/management/communication-management/inter
 });
 
 function InternalSocialNetworkPage() {
+  // The profile card and new posts belong to whoever is signed in.
+  const viewer = useViewer();
+  const myName = viewer?.name || viewer?.email || "";
   const { data: dbRecord } = useQuery({
     queryKey: ["communication-management", "record"],
     queryFn: () => getCommunicationManagementRecordFn({ data: {} }),
   });
 
   const [feedFilterTab, setFeedFilterTab] = useState<string>("all");
-  const [posts, setPosts] = useState<SocialFeedPost[]>(MOCK_SOCIAL_POSTS);
+  const [posts, setPosts] = usePersistentState<SocialFeedPost[]>("communication-management.internal-social-network", "Internal Social Network", "posts", []);
+  const profile = {
+    ...MOCK_SOCIAL_PROFILE,
+    name: myName,
+    role: viewer?.isAdmin ? "Administrator" : "Team member",
+    avatarText: myName ? initials(myName) : "",
+    postsCount: posts.filter((p) => p.author === myName).length,
+    followersCount: "0",
+  };
   const [postContent, setPostContent] = useState<string>("");
   const [audienceScope, setAudienceScope] = useState<string>("Everyone");
-  const [myCommunities, setMyCommunities] = useState<SocialCommunity[]>(MOCK_MY_COMMUNITIES);
+  const [myCommunities, setMyCommunities] = usePersistentState<SocialCommunity[]>("communication-management.internal-social-network", "Internal Social Network", "myCommunities", []);
   const [suggestedCommunities, setSuggestedCommunities] = useState<SocialCommunity[]>(MOCK_SUGGESTED_COMMUNITIES);
   const [peopleToFollow, setPeopleToFollow] = useState(MOCK_PEOPLE_TO_FOLLOW);
-  const [events, setEvents] = useState(MOCK_SOCIAL_EVENTS);
+  const [events, setEvents] = usePersistentState<typeof MOCK_SOCIAL_EVENTS>("communication-management.internal-social-network", "Internal Social Network", "events", []);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -88,9 +101,9 @@ function InternalSocialNetworkPage() {
     if (!postContent.trim()) return;
     const newPost: SocialFeedPost = {
       id: "post-" + Date.now(),
-      author: MOCK_SOCIAL_PROFILE.name,
-      authorRole: `${MOCK_SOCIAL_PROFILE.role} · ${MOCK_SOCIAL_PROFILE.department}`,
-      authorAvatar: MOCK_SOCIAL_PROFILE.avatarText,
+      author: profile.name,
+      authorRole: [profile.role, profile.department].filter(Boolean).join(" · "),
+      authorAvatar: profile.avatarText,
       timeAgo: "Just now",
       content: postContent.trim(),
       tags: ["#Update", "#Magnertia"],
@@ -216,28 +229,28 @@ function InternalSocialNetworkPage() {
                   {/* Avatar */}
                   <div className="relative -mt-10 mb-2 inline-block">
                     <div className="h-20 w-20 rounded-full border-4 border-white bg-slate-900 text-white text-xl font-bold flex items-center justify-center shadow-md mx-auto">
-                      {MOCK_SOCIAL_PROFILE.avatarText}
+                      {profile.avatarText}
                     </div>
                   </div>
 
-                  <h3 className="text-sm font-bold text-slate-900">{MOCK_SOCIAL_PROFILE.name}</h3>
-                  <p className="text-xs font-medium text-slate-500">{MOCK_SOCIAL_PROFILE.role}</p>
+                  <h3 className="text-sm font-bold text-slate-900">{profile.name}</h3>
+                  <p className="text-xs font-medium text-slate-500">{profile.role}</p>
                   <p className="text-[11px] text-slate-600 mt-2 leading-relaxed px-2">
-                    {MOCK_SOCIAL_PROFILE.bio}
+                    {profile.bio}
                   </p>
 
                   {/* Profile Stats */}
                   <div className="grid grid-cols-3 gap-2 py-3 my-3 border-y border-slate-100 text-center">
                     <div>
-                      <div className="font-bold text-slate-900 text-sm">{MOCK_SOCIAL_PROFILE.postsCount}</div>
+                      <div className="font-bold text-slate-900 text-sm">{profile.postsCount}</div>
                       <div className="text-[10px] text-slate-400">Posts</div>
                     </div>
                     <div>
-                      <div className="font-bold text-slate-900 text-sm">{MOCK_SOCIAL_PROFILE.followersCount}</div>
+                      <div className="font-bold text-slate-900 text-sm">{profile.followersCount}</div>
                       <div className="text-[10px] text-slate-400">Followers</div>
                     </div>
                     <div>
-                      <div className="font-bold text-slate-900 text-sm">{MOCK_SOCIAL_PROFILE.followingCount}</div>
+                      <div className="font-bold text-slate-900 text-sm">{profile.followingCount}</div>
                       <div className="text-[10px] text-slate-400">Following</div>
                     </div>
                   </div>
@@ -318,7 +331,7 @@ function InternalSocialNetworkPage() {
               <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                    {MOCK_SOCIAL_PROFILE.avatarText}
+                    {profile.avatarText}
                   </div>
                   <input
                     type="text"

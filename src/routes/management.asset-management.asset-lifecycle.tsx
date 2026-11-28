@@ -61,6 +61,7 @@ import { toast } from "sonner";
 import { exportRecords, recordToRows, exportPageReport } from "@/lib/recordExport";
 import { logPageAction, openPageViewer } from "@/lib/pageActions";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/asset-management/asset-lifecycle")({
   head: () => ({
     meta: [
@@ -109,42 +110,27 @@ const BASE_LIFECYCLE_TEMPLATES = [
   { name: "Overhead EOT Crane 10T", category: "Material Handling", stage: "Operational" as const, cost: 1250000, util: 74, health: 88, dept: "Logistics", loc: "Heavy Bay 02" },
 ];
 
-const INITIAL_ASSETS: AssetLifecycleItem[] = Array.from({ length: 428 }, (_, i) => {
-  const tpl = BASE_LIFECYCLE_TEMPLATES[i % BASE_LIFECYCLE_TEMPLATES.length];
-  const numStr = String(i + 1).padStart(5, "0");
-  const costScale = 1 + ((i * 13) % 35) / 100;
-  const cost = Math.round(tpl.cost * costScale);
-  const status: "Active" | "Under Maintenance" | "Transfer Pending" | "End of Life" =
-    tpl.stage === "End of Life" ? "End of Life" :
-    tpl.stage === "Maintenance" ? "Under Maintenance" :
-    tpl.stage === "Transfer" ? "Transfer Pending" : "Active";
-
-  return {
-    id: `FA-PLT-${numStr}`,
-    code: `FA-PLT-${numStr}`,
-    name: i < BASE_LIFECYCLE_TEMPLATES.length ? tpl.name : `${tpl.name} #${Math.floor(i / BASE_LIFECYCLE_TEMPLATES.length) + 1}`,
-    category: tpl.category,
-    stage: tpl.stage,
-    acquisitionDate: `${((i * 5) % 28) + 1}-Sep-2026`,
-    acquisitionCost: cost.toLocaleString(),
-    grossValue: cost.toLocaleString(),
-    nbv: cost.toLocaleString(),
-    nbvNum: cost,
-    currentNbv: cost.toLocaleString(),
-    utilization: `${tpl.util}%`,
-    health: `${tpl.health}%`,
-    status,
-    nextActivity: status === "End of Life" ? "Disposal Pending" : "PM Scheduled",
-    serialNumber: `SN-${tpl.dept.substring(0, 3).toUpperCase()}-2026-${numStr}`,
-    location: tpl.loc,
-    department: tpl.dept,
-    custodian: "Plant Manager",
-  };
-});
+// Blank record used as the starting point for new entries and when nothing is selected.
+const EMPTY_ASSET: AssetLifecycleItem = {
+  id: "",
+  name: "",
+  category: "",
+  stage: "Acquisition",
+  acquisitionDate: "",
+  nbv: "",
+  nbvNum: 0,
+  utilization: "",
+  health: "",
+  status: "Active",
+  nextActivity: "",
+  serialNumber: "",
+  location: "",
+  department: "",
+};
 
 function AssetLifecycleFormPage() {
-  const [assets, setAssets] = useState<AssetLifecycleItem[]>(INITIAL_ASSETS);
-  const [activeAsset, setActiveAsset] = useState<AssetLifecycleItem>(INITIAL_ASSETS[0]);
+  const [assets, setAssets] = usePersistentState<AssetLifecycleItem[]>("asset-management.asset-lifecycle", "Asset Lifecycle Form", "assets", []);
+  const [activeAsset, setActiveAsset] = useState<AssetLifecycleItem>(EMPTY_ASSET);
   const [selectedFilter, setSelectedFilter] = useState("All 428");
   const [searchQuery, setSearchQuery] = useState("");
   const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");

@@ -73,6 +73,7 @@ import { toast } from "sonner";
 import { openPageViewer, logPageAction, openPageFiles } from "@/lib/pageActions";
 import { downloadAttachment } from "@/lib/recordExport";
 
+import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/procurement-management/supplier-portal")({
   head: () => ({
     meta: [
@@ -109,35 +110,24 @@ interface SupplierPO {
 // --- INITIAL MASTER DATA ---
 
 const INITIAL_SUPPLIER = {
-  name: "ElectroMax Solutions Pvt. Ltd.",
-  badge: "Verified Supplier",
-  supplierId: "SUP-000184",
-  supplierCode: "EMS-184",
-  sinceDate: "15 Mar 2022",
-  overallScore: 88.5,
-  classification: "Preferred Supplier",
-  accountStatus: "Active",
-  lastLogin: "26 Aug 2026 09:15 AM",
-  // KPIs
-  openRfqs: 12,
-  quotations: 8,
-  activePos: 6,
-  pendingDeliveries: 4,
-  pendingInvoices: 5,
-  pendingPaymentValue: "₹ 12.4 L",
+  name: "",
+  badge: "",
+  supplierId: "",
+  supplierCode: "",
+  sinceDate: "",
+  overallScore: 0,
+  classification: "",
+  accountStatus: "",
+  lastLogin: "",
+  openRfqs: 0,
+  quotations: 0,
+  activePos: 0,
+  pendingDeliveries: 0,
+  pendingInvoices: 0,
+  pendingPaymentValue: "",
 };
 
-const INITIAL_DOCS: SupplierDoc[] = [
-  { id: 1, name: "ISO 9001:2015 Certificate", expiryDate: "15 Jun 2027", status: "Valid", action: "View" },
-  { id: 2, name: "MSME Certificate", expiryDate: "31 Mar 2027", status: "Expiring Soon", action: "Upload" },
-  { id: 3, name: "Insurance Certificate", expiryDate: "12 Sep 2026", status: "Expiring", action: "Upload" },
-  { id: 4, name: "Factory License", expiryDate: "10 Dec 2026", status: "Valid", action: "View" },
-];
 
-const INITIAL_POS: SupplierPO[] = [
-  { poNumber: "PO-2026-00421", poDate: "20 Aug 2026", buyer: "Magnertia Manufacturing Ltd.", totalValue: 2450000.0, deliverBy: "15 Sep 2026", orderStatus: "Partially Delivered" },
-  { poNumber: "PO-2026-00418", poDate: "18 Aug 2026", buyer: "Magnertia Manufacturing Ltd.", totalValue: 1180000.0, deliverBy: "05 Sep 2026", orderStatus: "Accepted" },
-];
 
 function SupplierPortalPage() {
   // Navigation & Active Sub-Menu
@@ -145,8 +135,8 @@ function SupplierPortalPage() {
 
   // State
   const [supplier, setSupplier] = useState(INITIAL_SUPPLIER);
-  const [docs, setDocs] = useState<SupplierDoc[]>(INITIAL_DOCS);
-  const [orders, setOrders] = useState<SupplierPO[]>(INITIAL_POS);
+  const [docs, setDocs] = usePersistentState<SupplierDoc[]>("procurement-management.supplier-portal", "Supplier Portal", "docs", []);
+  const [orders, setOrders] = usePersistentState<SupplierPO[]>("procurement-management.supplier-portal", "Supplier Portal", "orders", []);
 
   // Modals
   const [showRfqModal, setShowRfqModal] = useState<boolean>(false);

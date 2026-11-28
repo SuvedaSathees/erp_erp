@@ -73,45 +73,13 @@ export const Route = createFileRoute("/management/security-management/cybersecur
 });
 
 
-const SECURITY_TREND_DATA = [
-  { month: "Jan", assets: 1020, vulnerabilities: 32, incidents: 8, riskScore: 68 },
-  { month: "Feb", assets: 1060, vulnerabilities: 35, incidents: 7, riskScore: 66 },
-  { month: "Mar", assets: 1100, vulnerabilities: 30, incidents: 9, riskScore: 64 },
-  { month: "Apr", assets: 1140, vulnerabilities: 38, incidents: 6, riskScore: 62 },
-  { month: "May", assets: 1180, vulnerabilities: 42, incidents: 8, riskScore: 60 },
-  { month: "Jun", assets: 1205, vulnerabilities: 40, incidents: 5, riskScore: 58 },
-  { month: "Jul", assets: 1220, vulnerabilities: 44, incidents: 7, riskScore: 57 },
-  { month: "Aug", assets: 1250, vulnerabilities: 49, incidents: 8, riskScore: 56 },
-  { month: "Sep", assets: 1284, vulnerabilities: 47, incidents: 5, riskScore: 54 },
-];
+const SECURITY_TREND_DATA = [];
 
-const ASSETS_BY_TYPE = [
-  { name: "Servers", value: 18, color: "#3B82F6" },
-  { name: "Endpoints", value: 16, color: "#10B981" },
-  { name: "Network Devices", value: 12, color: "#6366F1" },
-  { name: "Applications", value: 14, color: "#8B5CF6" },
-  { name: "Cloud Services", value: 10, color: "#06B6D4" },
-  { name: "IoT / IIoT", value: 12, color: "#F59E0B" },
-  { name: "EV Charging Stations", value: 8, color: "#14B8A6" },
-  { name: "Databases", value: 6, color: "#EC4899" },
-  { name: "APIs", value: 4, color: "#F97316" },
-  { name: "Others", value: 10, color: "#94A3B8" },
-];
+const ASSETS_BY_TYPE = [];
 
-const VULN_SEVERITY = [
-  { name: "Critical", count: 5, pct: "11%", color: "#EF4444" },
-  { name: "High", count: 14, pct: "30%", color: "#F97316" },
-  { name: "Medium", count: 18, pct: "38%", color: "#FBBF24" },
-  { name: "Low", count: 10, pct: "21%", color: "#10B981" },
-];
+const VULN_SEVERITY = [];
 
-const INCIDENT_STATUS_DATA = [
-  { name: "Open", count: 4, color: "#3B82F6" },
-  { name: "Investigating", count: 3, color: "#F59E0B" },
-  { name: "Contained", count: 2, color: "#10B981" },
-  { name: "Resolved", count: 2, color: "#8B5CF6" },
-  { name: "Closed", count: 1, color: "#64748B" },
-];
+const INCIDENT_STATUS_DATA = [];
 
 const PAGE_DATASET = { SECURITY_TREND_DATA, ASSETS_BY_TYPE, VULN_SEVERITY, INCIDENT_STATUS_DATA };
 

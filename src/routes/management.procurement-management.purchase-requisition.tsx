@@ -201,7 +201,7 @@ const INITIAL_PR: PurchaseRequisitionMaster = {
   currency: "INR",
   estimatedTotalValue: 0,
   budgetAvailable: 0,
-  budgetStatus: "",
+  budgetStatus: "Not Available",
   justification: "",
   urgencyReason: "",
   contactPerson: "",
@@ -210,7 +210,7 @@ const INITIAL_PR: PurchaseRequisitionMaster = {
   purchaseType: "",
   procurementMethod: "",
   requirementSource: "",
-  prStatus: "",
+  prStatus: "Draft",
   createdBy: "",
   createdOn: "",
   lastUpdated: "",
@@ -250,7 +250,7 @@ function PurchaseRequisitionPage() {
     docType: "Technical Specification",
     fileName: "",
     version: "v1.0",
-    uploadedBy: "Rahul Sharma",
+    uploadedBy: "",
     notes: "",
   });
 
@@ -294,7 +294,7 @@ function PurchaseRequisitionPage() {
   // Procurement Review State
   const [procurementReview, setProcurementReview] = useState({
     reviewId: "REV-2026-0041",
-    officer: "Sneha Iyer",
+    officer: "",
     category: "Electrical Components",
     sourcingStrategy: "Competitive RFQ",
     existingContract: "No (Open Spot Requisition)",
@@ -409,7 +409,7 @@ function PurchaseRequisitionPage() {
       fileName: fileName,
       version: docUploadForm.version || "v1.0",
       size: `${(Math.random() * 2 + 0.5).toFixed(1)} MB`,
-      uploadedBy: docUploadForm.uploadedBy || "Rahul Sharma",
+      uploadedBy: docUploadForm.uploadedBy || "",
       uploadedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       status: "Verified",
     };
@@ -420,7 +420,7 @@ function PurchaseRequisitionPage() {
       docType: "Technical Specification",
       fileName: "",
       version: "v1.0",
-      uploadedBy: "Rahul Sharma",
+      uploadedBy: "",
       notes: "",
     });
     toast.success(`Document '${newDoc.fileName}' uploaded and verified successfully!`);

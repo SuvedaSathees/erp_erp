@@ -171,7 +171,7 @@ const INITIAL_MASTER: OnboardingMaster = {
   candidateName: "",
   candidateAvatar: "",
   position: "",
-  status: "",
+  status: "Pending",
   currentStage: "",
   joiningDate: "",
   department: "",

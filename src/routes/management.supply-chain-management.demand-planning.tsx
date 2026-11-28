@@ -401,63 +401,7 @@ const SCENARIO_PLANNING_DATA = [
   },
 ];
 
-const CONSENSUS_REVIEWS_DATA = [
-  {
-    id: "REV-2026-0041",
-    department: "Enterprise Sales",
-    reviewer: "Karan Singhal",
-    proposed: 124500,
-    recommended: 128000,
-    decision: "Recommended Increase",
-    comments: "Highway corridor fleet order of 3,500 units confirmed for Q3 delivery.",
-    date: "22 Sep 2026",
-    status: "Approved",
-  },
-  {
-    id: "REV-2026-0042",
-    department: "Marketing",
-    reviewer: "Rajesh Rao",
-    proposed: 124500,
-    recommended: 126000,
-    decision: "Supported",
-    comments: "Commercial fleet expo lead conversions tracking 15% above target.",
-    date: "22 Sep 2026",
-    status: "Approved",
-  },
-  {
-    id: "REV-2026-0043",
-    department: "Supply Chain & Procurement",
-    reviewer: "Anil Kulkarni",
-    proposed: 124500,
-    recommended: 127500,
-    decision: "Feasible with Lead Time",
-    comments: "Power electronics semiconductors secured with tier-1 supplier for 130K units max.",
-    date: "23 Sep 2026",
-    status: "Approved",
-  },
-  {
-    id: "REV-2026-0044",
-    department: "Production Planning",
-    reviewer: "Manoj Deshmukh",
-    proposed: 124500,
-    recommended: 128700,
-    decision: "Capacity Validated",
-    comments: "Assembly line #2 tooling ramp-up complete; throughput can sustain 11K units/mo.",
-    date: "23 Sep 2026",
-    status: "Approved",
-  },
-  {
-    id: "REV-2026-0045",
-    department: "Corporate Finance",
-    reviewer: "Sunita Verma",
-    proposed: 128700,
-    recommended: 128700,
-    decision: "Pending Final Review",
-    comments: "Working capital drawdown of ₹ 57.9 Cr within acceptable quarterly revolver ceiling.",
-    date: "24 Sep 2026",
-    status: "In Review",
-  },
-];
+const CONSENSUS_REVIEWS_DATA: { id: string; department: string; reviewer: string; proposed: number; recommended: number; decision: string; comments: string; date: string; status: string }[] = [];
 
 const APPROVAL_WORKFLOW_DATA = [
   {

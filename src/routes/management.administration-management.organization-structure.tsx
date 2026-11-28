@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/administration-management/organization-structure")({
   head: () => ({
     meta: [
@@ -85,7 +86,7 @@ function OrganizationStructurePage() {
     parentOrg: "Magnertia Group",
     orgType: "Corporate",
     orgLevel: "Level 1 - Corporate",
-    orgHead: "Rajeev Malhotra",
+    orgHead: "",
     operatingModel: "Functional",
     vision: "To be a global leader in technology-driven products and services that create sustainable value for customers, employees, and society.",
     mission: "We innovate, build and deliver technology solutions that empower businesses and improve lives.",
@@ -125,7 +126,7 @@ function OrganizationStructurePage() {
     name: "Product Business",
     code: "BU-PROD",
     type: "Business Unit",
-    head: "Amit Desai",
+    head: "",
     parentUnit: "Business Units",
     employees: "1,024",
     location: "Multiple Locations",
@@ -146,7 +147,7 @@ function OrganizationStructurePage() {
   const [newUnitForm, setNewUnitForm] = useState({
     code: "",
     name: "",
-    head: "Amit Desai",
+    head: "",
     loc: "Bengaluru HQ",
     count: "100",
     cc: "CC-NEW",
@@ -158,7 +159,7 @@ function OrganizationStructurePage() {
     code: "",
     name: "",
     fn: "Finance",
-    head: "Rohan Kapoor",
+    head: "",
     count: "25",
     cc: "CC-NEW-DEPT",
   });
@@ -180,7 +181,7 @@ function OrganizationStructurePage() {
     type: "Regional Office",
     count: "50",
     area: "15,000 sq ft",
-    head: "Rajeev Malhotra",
+    head: "",
   });
 
   // Hierarchy Tree structure matching screenshot
@@ -242,7 +243,7 @@ function OrganizationStructurePage() {
       name: name,
       code: name.substring(0, 3).toUpperCase() + "-" + (count || "001"),
       type: name.includes("Business") ? "Business Unit" : name.includes("Centre") || name.includes("Headquarters") ? "Location" : "Function",
-      head: name.includes("Product") ? "Amit Desai" : name.includes("Technology") || name.includes("R&D") ? "Vikram Singh" : name.includes("Finance") ? "Anita Verma" : "Rajeev Malhotra",
+      head: name.includes("Product") ? "" : name.includes("Technology") || name.includes("R&D") ? "" : name.includes("Finance") ? "" : "",
       parentUnit: name.includes("Business") ? "Business Units" : "Corporate",
       employees: count ? count.toLocaleString() : "150",
       location: "Multiple Locations",
@@ -472,12 +473,7 @@ function OrganizationStructurePage() {
                   onChange={(e) => setMasterForm({ ...masterForm, orgHead: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 >
-                  <option value="Rajeev Malhotra">Rajeev Malhotra (CEO)</option>
-                  <option value="Anita Verma">Anita Verma (CFO)</option>
-                  <option value="Vikram Singh">Vikram Singh (CTO)</option>
-                  <option value="Sandeep Iyer">Sandeep Iyer (COO)</option>
-                  <option value="Meera Nair">Meera Nair (CHRO)</option>
-                  <option value="Arjun Mehta">Arjun Mehta (CSO)</option>
+                  <TeamMemberOptions current={masterForm.orgHead} />
                 </select>
               </div>
 
@@ -941,11 +937,7 @@ function OrganizationStructurePage() {
                     onChange={(e) => setSelectedUnit({ ...selectedUnit, head: e.target.value })}
                     className="mt-1 w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground"
                   >
-                    <option value="Amit Desai">Amit Desai</option>
-                    <option value="Vikram Singh">Vikram Singh</option>
-                    <option value="Anita Verma">Anita Verma</option>
-                    <option value="Sandeep Iyer">Sandeep Iyer</option>
-                    <option value="Rajeev Malhotra">Rajeev Malhotra</option>
+                    <TeamMemberOptions current={selectedUnit.head} />
                   </select>
                 </div>
 
@@ -1497,11 +1489,7 @@ function OrganizationStructurePage() {
                     onChange={(e) => setNewUnitForm({ ...newUnitForm, head: e.target.value })}
                     className="mt-1 w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   >
-                    <option value="Amit Desai">Amit Desai</option>
-                    <option value="Vikram Singh">Vikram Singh</option>
-                    <option value="Sandeep Iyer">Sandeep Iyer</option>
-                    <option value="Arjun Mehta">Arjun Mehta</option>
-                    <option value="Anita Verma">Anita Verma</option>
+                    <TeamMemberOptions current={newUnitForm.head} />
                   </select>
                 </div>
 

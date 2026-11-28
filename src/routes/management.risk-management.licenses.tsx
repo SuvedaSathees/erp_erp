@@ -153,7 +153,7 @@ function LicensesManagementPage() {
 
   // New Action modal input state
   const [newActionTitle, setNewActionTitle] = useState("");
-  const [newActionOwner, setNewActionOwner] = useState("Ramesh S");
+  const [newActionOwner, setNewActionOwner] = useState("");
   const [newActionDate, setNewActionDate] = useState("15-Oct-2026");
 
   // Filtered reports

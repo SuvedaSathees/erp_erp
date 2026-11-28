@@ -690,7 +690,7 @@ export function AiModelDevelopmentNewPage({
           name: fname,
           size: uploadFileSize || "1.8 MB",
           type: fname.endsWith(".png") ? "Image" : "PDF",
-          uploadedBy: "Rahul Sharma",
+          uploadedBy: "",
           date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
           url: "#",
         };

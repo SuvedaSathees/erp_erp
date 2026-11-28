@@ -41,6 +41,7 @@ import {
   Users,
 } from "lucide-react";
 
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/administration-management/document-control-management")({
   head: () => ({
     meta: [
@@ -80,21 +81,9 @@ const DOCUMENT_TYPES = [
   "Financial Document",
 ];
 
-const REVIEW_APPROVAL_STEPS = [
-  { level: 1, type: "Engineering Author", person: "Devendra Rao", status: "Approved", date: "10 Apr 2024", comments: "CAD drawings and tolerances updated to ISO 2768-mK." },
-  { level: 2, type: "Quality Assurance", person: "Harini Krishnan", status: "Approved", date: "11 Apr 2024", comments: "FMEA risk assessment verified and closed." },
-  { level: 3, type: "Regulatory Affairs", person: "Siddharth Roy", status: "Approved", date: "12 Apr 2024", comments: "CE & ARAI homologation compliance verified." },
-  { level: 4, type: "VP Engineering Approval", person: "Vikram Singh", status: "Approved", date: "15 Apr 2024", comments: "Approved for production line deployment." },
-  { level: 5, type: "Document Controller", person: "Meenakshi Iyer", status: "Published", date: "15 Apr 2024", comments: "Released to shop floor document kiosks." },
-];
+const REVIEW_APPROVAL_STEPS = [{ level: 1, type: "Engineering Author", person: "", status: "Pending", date: "", comments: "" }, { level: 2, type: "Quality Assurance", person: "", status: "Pending", date: "", comments: "" }, { level: 3, type: "Regulatory Affairs", person: "", status: "Pending", date: "", comments: "" }, { level: 4, type: "VP Engineering Approval", person: "", status: "Pending", date: "", comments: "" }, { level: 5, type: "Document Controller", person: "", status: "Pending", date: "", comments: "" }];
 
-const RECENT_DOCUMENTS_DATA = [
-  { id: "DOC-001", name: "SOP: High-Voltage Inverter Assembly", version: "v2.4", status: "Published", updatedOn: "15 Apr 2024", updatedBy: "Devendra Rao", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "DOC-002", name: "WI: Robotic Stator Winding & Soldering", version: "v3.1", status: "Published", updatedOn: "12 Apr 2024", updatedBy: "Anil Kulkarni", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "DOC-003", name: "SPEC: ISO 9001:2015 Quality Manual", version: "v4.0", status: "Under Review", updatedOn: "10 Apr 2024", updatedBy: "Harini Krishnan", badge: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
-  { id: "DOC-004", name: "DWG: Motor Chassis Gen-3 Schematic", version: "v1.8", status: "Draft", updatedOn: "08 Apr 2024", updatedBy: "Priya Menon", badge: "bg-blue-500/10 text-blue-600 border-blue-500/20" },
-  { id: "DOC-005", name: "FORM: In-Line Thermal Stress Test Log", version: "v2.0", status: "Published", updatedOn: "05 Apr 2024", updatedBy: "Sunil Joshi", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-];
+const RECENT_DOCUMENTS_DATA: { id: string; name: string; version: string; status: string; updatedOn: string; updatedBy: string; badge: string }[] = [];
 
 function DocumentControlManagementPage() {
   const docsQuery = useQuery({
@@ -113,7 +102,7 @@ function DocumentControlManagementPage() {
     module: "Engineering",
     submodule: "Manufacturing Operations",
     process: "Inverter Line Production",
-    processOwner: "Devendra Rao",
+    processOwner: "",
     department: "Plant Production Line A/B",
     branch: "Pune Plant Complex",
     docStatus: "Published",
@@ -123,13 +112,7 @@ function DocumentControlManagementPage() {
     description: "Standard operating procedure detailing step-by-step robotic stator insertion, busbar torque parameters (12.5 Nm), dielectric testing, and potting compound curing guidelines.",
   });
 
-  const FALLBACK_DOCS = [
-    { id: "DOC-001", num: "SOP-ENG-001", name: "SOP: High-Voltage Inverter Assembly", type: "SOP", dept: "Plant Production", ver: "v2.4", status: "Published", date: "15 Apr 2024", owner: "Devendra Rao" },
-    { id: "DOC-002", num: "WI-MFG-004", name: "WI: Robotic Stator Winding & Soldering", type: "Work Instruction", dept: "Manufacturing", ver: "v3.1", status: "Published", date: "12 Apr 2024", owner: "Anil Kulkarni" },
-    { id: "DOC-003", num: "SPEC-ISO-9001", name: "SPEC: ISO 9001:2015 Quality Manual", type: "Specification", dept: "Quality Assurance", ver: "v4.0", status: "Under Review", date: "10 Apr 2024", owner: "Harini Krishnan" },
-    { id: "DOC-004", num: "DWG-CHG-180", name: "DWG: Motor Chassis Gen-3 Schematic", type: "Drawing", dept: "R&D Systems", ver: "v1.8", status: "Draft", date: "08 Apr 2024", owner: "Priya Menon" },
-    { id: "DOC-005", num: "FORM-QC-012", name: "FORM: In-Line Thermal Stress Test Log", type: "Form", dept: "Quality Control", ver: "v2.0", status: "Published", date: "05 Apr 2024", owner: "Sunil Joshi" },
-  ];
+  const FALLBACK_DOCS: { id: string; num: string; name: string; type: string; dept: string; ver: string; status: string; date: string; owner: string }[] = [];
   const dbDocs = (docsQuery.data ?? []).map((d: any) => ({
     id: d.id,
     num: d.documentNumber,
@@ -144,13 +127,7 @@ function DocumentControlManagementPage() {
   const [fallbackDocs, setFallbackDocs] = useState(FALLBACK_DOCS);
   const documentsList = dbDocs.length > 0 ? dbDocs : fallbackDocs;
 
-  const [reviewSteps, setReviewSteps] = useState([
-    { level: 1, type: "Engineering Author", person: "Devendra Rao", status: "Approved", date: "10 Apr 2024", comments: "CAD drawings and tolerances updated to ISO 2768-mK." },
-    { level: 2, type: "Quality Assurance", person: "Harini Krishnan", status: "Approved", date: "11 Apr 2024", comments: "FMEA risk assessment verified and closed." },
-    { level: 3, type: "Regulatory Affairs", person: "Siddharth Roy", status: "Approved", date: "12 Apr 2024", comments: "CE & ARAI homologation compliance verified." },
-    { level: 4, type: "VP Engineering Approval", person: "Vikram Singh", status: "Approved", date: "15 Apr 2024", comments: "Approved for production line deployment." },
-    { level: 5, type: "Document Controller", person: "Meenakshi Iyer", status: "Published", date: "15 Apr 2024", comments: "Released to shop floor document kiosks." },
-  ]);
+  const [reviewSteps, setReviewSteps] = useState([{ level: 1, type: "Engineering Author", person: "", status: "Pending", date: "", comments: "" }, { level: 2, type: "Quality Assurance", person: "", status: "Pending", date: "", comments: "" }, { level: 3, type: "Regulatory Affairs", person: "", status: "Pending", date: "", comments: "" }, { level: 4, type: "VP Engineering Approval", person: "", status: "Pending", date: "", comments: "" }, { level: 5, type: "Document Controller", person: "", status: "Pending", date: "", comments: "" }]);
 
   const [showUploadDocModal, setShowUploadDocModal] = useState(false);
   const [newDocForm, setNewDocForm] = useState({
@@ -159,7 +136,7 @@ function DocumentControlManagementPage() {
     type: "SOP",
     dept: "Plant Production",
     ver: "v1.0",
-    owner: "Devendra Rao",
+    owner: "",
   });
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -385,9 +362,7 @@ function DocumentControlManagementPage() {
                   onChange={(e) => setDocMaster({ ...docMaster, processOwner: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 >
-                  <option value="Devendra Rao">Devendra Rao</option>
-                  <option value="Anil Kulkarni">Anil Kulkarni</option>
-                  <option value="Harini Krishnan">Harini Krishnan</option>
+                  <TeamMemberOptions current={docMaster.processOwner} />
                 </select>
               </div>
 

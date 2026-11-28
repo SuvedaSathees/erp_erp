@@ -358,16 +358,16 @@ export const MODULE_REPORT_CONFIGS: Record<string, ModuleSummaryConfig> = {
       { name: "Completed", value: 8, color: "#8b5cf6" },
     ],
     submodules: [
-      { name: "Campaigns", path: "/management/marketing-management/campaigns", recordsCount: 12, completionRate: 94, status: "Completed", keyMetric: "12 Active Campaigns", owner: "Arun Kumar", lastUpdated: "Today" },
+      { name: "Campaigns", path: "/management/marketing-management/campaigns", recordsCount: 12, completionRate: 94, status: "Completed", keyMetric: "12 Active Campaigns", owner: "", lastUpdated: "Today" },
       { name: "Digital Marketing", path: "/management/marketing-management/digital-marketing", recordsCount: 24, completionRate: 92, status: "Completed", keyMetric: "4.8% Avg CTR", owner: "Digital Lead", lastUpdated: "Today" },
       { name: "Email Marketing", path: "/management/marketing-management/email-marketing", recordsCount: 38, completionRate: 91, status: "Completed", keyMetric: "48.2% Open Rate", owner: "Email Lead", lastUpdated: "Today" },
       { name: "Social Media", path: "/management/marketing-management/social-media", recordsCount: 45, completionRate: 90, status: "Completed", keyMetric: "12.4% Engagement", owner: "Social Desk", lastUpdated: "Today" },
       { name: "Events & Expos", path: "/management/marketing-management/events", recordsCount: 8, completionRate: 85, status: "On Track", keyMetric: "3 Upcoming Summits", owner: "Events Desk", lastUpdated: "3 days ago" },
-      { name: "Brand Management", path: "/management/marketing-management/brand-management", recordsCount: 18, completionRate: 92, status: "Completed", keyMetric: "92% Brand Compliance", owner: "Arun Kumar", lastUpdated: "Today" },
+      { name: "Brand Management", path: "/management/marketing-management/brand-management", recordsCount: 18, completionRate: 92, status: "Completed", keyMetric: "92% Brand Compliance", owner: "", lastUpdated: "Today" },
       { name: "Market Research", path: "/management/marketing-management/market-research", recordsCount: 14, completionRate: 86, status: "On Track", keyMetric: "EV Fleet TAM Study", owner: "Research Desk", lastUpdated: "4 days ago" },
       { name: "Lead Generation", path: "/management/marketing-management/leads-management", recordsCount: 1280, completionRate: 92, status: "On Track", keyMetric: "1,280 Leads", owner: "Inside Sales", lastUpdated: "Today" },
       { name: "Competitor Analysis", path: "/management/marketing-management/competitor-analysis", recordsCount: 12, completionRate: 92, status: "Completed", keyMetric: "12 Competitors Tracked", owner: "Strategy Desk", lastUpdated: "Today" },
-      { name: "Marketing Analytics", path: "/management/marketing-management/marketing-analytics", recordsCount: 28, completionRate: 95, status: "Completed", keyMetric: "₹4.8 Cr Attributed", owner: "Arun Kumar", lastUpdated: "Today" },
+      { name: "Marketing Analytics", path: "/management/marketing-management/marketing-analytics", recordsCount: 28, completionRate: 95, status: "Completed", keyMetric: "₹4.8 Cr Attributed", owner: "", lastUpdated: "Today" },
     ],
     actionItems: [
       { id: "ACT-MKT-01", title: "Scale Google Ads budget by 20% for Fleet Charging keywords", priority: "High", dueDate: "In 2 days", owner: "Digital Lead", status: "In Progress" },
@@ -984,11 +984,7 @@ export const MODULE_REPORT_CONFIGS: Record<string, ModuleSummaryConfig> = {
         lastUpdated: "Today",
       },
     ],
-    actionItems: [
-      { id: "ACT-RSK-01", title: "Qualify alternate semiconductor fab to mitigate single-source dependency", priority: "High", dueDate: "30-Sep-2026", owner: "Karthik R.", status: "In Progress" },
-      { id: "ACT-RSK-02", title: "Increase buffer stock on battery management microcontroller units", priority: "High", dueDate: "15-Oct-2026", owner: "Logistics Team", status: "Open" },
-      { id: "ACT-RSK-03", title: "Close telematics gateway API v1 deprecation to eliminate unauthorized endpoints", priority: "High", dueDate: "01-Nov-2026", owner: "Vikram Malhotra", status: "In Progress" },
-    ],
+    actionItems: [],
   },
   compliance: {
     id: "compliance",

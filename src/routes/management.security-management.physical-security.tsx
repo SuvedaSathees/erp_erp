@@ -75,13 +75,13 @@ export const Route = createFileRoute("/management/security-management/physical-s
   component: PhysicalSecurityPage,
 });
 
-const ACCESS_ACTIVITY_7DAYS = [];
+const ACCESS_ACTIVITY_7DAYS: { day: string; employee: number; visitor: number; contractor: number }[] = [];
 
-const INCIDENT_STATUS_DATA = [];
+const INCIDENT_STATUS_DATA: { name: string; count: number; color: string }[] = [];
 
-const CCTV_HEALTH_DATA = [];
+const CCTV_HEALTH_DATA: { name: string; count: number; pct: string; color: string }[] = [];
 
-const PATROL_COMPLIANCE_DATA = [];
+const PATROL_COMPLIANCE_DATA: { day: string; scheduled: number; completed: number; compliance: number }[] = [];
 
 const PAGE_DATASET = { ACCESS_ACTIVITY_7DAYS, INCIDENT_STATUS_DATA, CCTV_HEALTH_DATA, PATROL_COMPLIANCE_DATA };
 

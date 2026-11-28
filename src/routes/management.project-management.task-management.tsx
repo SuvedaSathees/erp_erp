@@ -71,6 +71,7 @@ import { downloadAttachment } from "@/lib/recordExport";
 import { openPageForm, emailPageReport, savePageState } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export interface ProjectTaskItem {
   id: string;
   code: string;
@@ -782,8 +783,7 @@ ${tasks
                 >
                   <option>All</option>
                   <option>ME-01</option>
-                  <option>Suresh Kumar</option>
-                  <option>Arun Kumar</option>
+                  <TeamMemberOptions noPlaceholder />
                   <option>EE-02</option>
                   <option>PE-01</option>
                 </select>
@@ -2211,8 +2211,7 @@ ${tasks
                   >
                     <option value="ME-01">ME-01 (Mechanical)</option>
                     <option value="EE-02">EE-02 (Electrical)</option>
-                    <option value="Suresh Kumar">Suresh Kumar</option>
-                    <option value="Arun Kumar">Arun Kumar</option>
+                    <TeamMemberOptions current={newTaskAssigned} />
                   </select>
                 </div>
               </div>
@@ -2303,9 +2302,8 @@ ${tasks
                   <option value="Keep Existing Assignee">Keep Existing Assignee</option>
                   <option value="ME-01">ME-01 (Mechanical)</option>
                   <option value="EE-02">EE-02 (Electrical)</option>
-                  <option value="Suresh Kumar">Suresh Kumar</option>
-                  <option value="Arun Kumar">Arun Kumar</option>
                   <option value="PE-01">PE-01 (Procurement)</option>
+                  <TeamMemberOptions noPlaceholder />
                 </select>
               </div>
             </div>

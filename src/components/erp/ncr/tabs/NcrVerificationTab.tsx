@@ -23,7 +23,7 @@ export function NcrVerificationTab({ record, onChange }: NcrVerificationTabProps
     verificationId: "VR-2026-0031",
     method: "Inspection",
     date: "08-Sep-2026",
-    verifiedBy: "Arun K",
+    verifiedBy: "",
     result: "Effective",
     residualRiskScore: 36,
     additionalAction: "Monitor next 3 consecutive shifts for any cosmetic defects on Line 1.",

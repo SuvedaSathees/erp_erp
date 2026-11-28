@@ -284,7 +284,7 @@ function PackagingPage() {
   const [businessUnit, setBusinessUnit] = useState("Magnertia Manufacturing");
   const [sourceWarehouse, setSourceWarehouse] = useState("Main Warehouse - Chennai");
   const [pkgLocation, setPkgLocation] = useState("Packaging Line - 2");
-  const [pkgSupervisor, setPkgSupervisor] = useState("Kavita Reddy");
+  const [pkgSupervisor, setPkgSupervisor] = useState("");
   const [status, setStatus] = useState("Packing In Progress");
 
   // Modal States

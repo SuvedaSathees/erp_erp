@@ -88,13 +88,13 @@ const LIFECYCLE_STAGES = [
   { id: 11, name: "Improve" },
 ];
 
-const COMPOSITION_DATA = [];
+const COMPOSITION_DATA: { name: string; value: number; color: string }[] = [];
 
-const CATEGORY_INVESTMENTS = [];
+const CATEGORY_INVESTMENTS: { category: string; amount: number; pct: number }[] = [];
 
-const BUDGET_VS_ACTUAL = [];
+const BUDGET_VS_ACTUAL: { name: string; planned: number; actual: number }[] = [];
 
-const PORTFOLIO_INVESTMENTS = [];
+const PORTFOLIO_INVESTMENTS: { id: number; name: string; type: string; amount: number; benefit: number; roi: number; status: string }[] = [];
 
 const PAGE_DATASET = { LIFECYCLE_STAGES, COMPOSITION_DATA, CATEGORY_INVESTMENTS, BUDGET_VS_ACTUAL, investments: PORTFOLIO_INVESTMENTS };
 
@@ -114,7 +114,7 @@ function PortfolioManagementPage() {
     units: ["EV Charging", "Manufacturing"],
     period: "01 Apr 2026 - 31 Mar 2029",
     horizon: "3 Years",
-    owner: "Arun Kumar",
+    owner: "",
     sponsor: "R. Meenakshi (Chairperson)",
     priority: "High",
     risk: "Medium",

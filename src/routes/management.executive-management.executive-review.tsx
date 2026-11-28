@@ -85,10 +85,10 @@ const REVIEW_PROCESS_STAGES = [
 ];
 
 // Financial Performance Quarterly Bar Chart Data
-const FINANCIAL_QUARTERLY_DATA = [];
+const FINANCIAL_QUARTERLY_DATA: { quarter: string; revenue: number; ebitda: number; netProfit: number }[] = [];
 
 // Revenue by Segment Donut
-const REVENUE_SEGMENT_DATA = [];
+const REVENUE_SEGMENT_DATA: { name: string; value: number; color: string }[] = [];
 
 // KPI Category Breakdown
 const KPI_CATEGORY_DATA = [

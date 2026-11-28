@@ -94,7 +94,7 @@ function ProjectAnalyticsFormPage() {
   // Filters
   const [filterProject, setFilterProject] = useState("Smart EV Charging Infrastructure");
   const [filterCustomer, setFilterCustomer] = useState("ABC Energy Solutions Pvt Ltd");
-  const [filterManager, setFilterManager] = useState("Arun Kumar");
+  const [filterManager, setFilterManager] = useState("");
   const [filterType, setFilterType] = useState("Comprehensive");
   const [filterBaseline, setFilterBaseline] = useState("BL-2026-001");
 

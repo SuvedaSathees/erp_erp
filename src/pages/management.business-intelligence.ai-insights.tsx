@@ -76,13 +76,13 @@ const AI_TABS = [
   "Configuration",
 ] as const;
 
-const trendData = [];
+const trendData: { month: string; generated: number; highImpact: number; critical: number }[] = [];
 
-const domainData = [];
+const domainData: { name: string; value: number; color: string }[] = [];
 
-const impactData = [];
+const impactData: { name: string; value: number; color: string }[] = [];
 
-const aiAccuracyTrend = [];
+const aiAccuracyTrend: { month: string; accuracy: number; resolved: number }[] = [];
 
 const PAGE_DATASET = { AI_INSIGHT_KPIS, AI_TOP_INSIGHTS, AI_ANOMALIES, AI_MODELS_MONITORING, AI_RECENT_REQUESTS, trendData, domainData, impactData, aiAccuracyTrend };
 

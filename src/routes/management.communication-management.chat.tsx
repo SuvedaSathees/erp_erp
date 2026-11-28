@@ -87,7 +87,7 @@ function ChatManagementPage() {
     if (!newMessage.trim()) return;
     const msg: ChatMessage = {
       id: "msg-" + Date.now(),
-      sender: "Arun Kumar",
+      sender: "",
       senderAvatar: "AK",
       time: "Just now",
       date: "Today",

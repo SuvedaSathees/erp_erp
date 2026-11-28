@@ -309,11 +309,7 @@ function MarketResearchManagementPage() {
                 </div>
 
                 <div className="mt-3 space-y-2.5 text-xs">
-                  {[
-                    { id: "INT-01", name: "R. Balachander", org: "Coimbatore Metro Transit", seg: "Bus Fleet", dur: "45 min", key: "Targeting 100 wireless inductive bus pads across 3 terminal depots." },
-                    { id: "INT-02", name: "Meera Krishnan", org: "Ascendas IT Park", seg: "Real Estate", dur: "60 min", key: "Requires subterranean flush coils without surface posts to keep fire lanes clear." },
-                    { id: "INT-03", name: "David Chen", org: "Global EV Powertrain Standards", seg: "OEM Expert", dur: "40 min", key: "SAE J2954 compatibility is mandatory for European vehicle exports." },
-                  ].map((item, idx) => (
+                  {([] as { id: string; name: string; org: string; seg: string; dur: string; key: string }[]).map((item, idx) => (
                     <div key={idx} className="p-3 rounded-lg border border-border/60 bg-muted/20 space-y-1">
                       <div className="flex justify-between items-start">
                         <span className="font-bold text-foreground">{item.name} · <span className="text-muted-foreground">{item.org}</span></span>

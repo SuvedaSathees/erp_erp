@@ -98,9 +98,9 @@ const perspectives = [
   },
 ];
 
-const trendData = [];
+const trendData: { period: string; score: number }[] = [];
 
-const SCORECARD_OBJECTIVES = [];
+const SCORECARD_OBJECTIVES: { id: number; name: string; p: string; prog: number; st: string }[] = [];
 
 const PAGE_DATASET = { perspectives, trendData, objectives: SCORECARD_OBJECTIVES };
 

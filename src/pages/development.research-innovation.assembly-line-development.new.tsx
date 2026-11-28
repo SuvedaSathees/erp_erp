@@ -158,7 +158,7 @@ Workflow Status: ${record.workflowStatus}
 Manufacturing Plant: ${record.manufacturingPlant}
 Product Family: ${record.productFamily}
 Line Type: ${record.assemblyLineType}
-Line Engineer: ${record.assemblyLineEngineer?.name || "Rahul Sharma"}
+Line Engineer: ${record.assemblyLineEngineer?.name || ""}
 Development Stage: ${record.developmentStage}
 Priority: ${record.priority}
 Next Review Date: ${record.nextReviewDate}

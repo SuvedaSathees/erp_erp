@@ -197,7 +197,7 @@ function InvoiceVerificationPage() {
     invoiceType: "Tax Invoice (Standard)",
     grossAmount: 558091.04,
     taxRate: 18,
-    owner: "Neha Gupta",
+    owner: "",
   });
 
   // Approval Form
@@ -213,7 +213,7 @@ function InvoiceVerificationPage() {
   const [docUploadForm, setDocUploadForm] = useState({
     name: "",
     type: "Vendor Tax Invoice",
-    user: "Neha Gupta",
+    user: "",
   });
 
   // Actions
@@ -271,7 +271,7 @@ function InvoiceVerificationPage() {
     };
     setDocuments([newDoc, ...documents]);
     setShowUploadDocModal(false);
-    setDocUploadForm({ name: "", type: "Vendor Tax Invoice", user: "Neha Gupta" });
+    setDocUploadForm({ name: "", type: "Vendor Tax Invoice", user: "" });
     toast.success(`Document '${fileName}' attached to Invoice Verification docket!`);
   };
 

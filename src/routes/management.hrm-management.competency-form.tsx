@@ -171,12 +171,7 @@ const DEVELOPMENT_PLANS = [
   { competency: "Innovation", plan: "Innovation Bootcamp", target: "31 Aug 2024", progress: 75, status: "In Progress" },
 ];
 
-const COMPETENCY_HISTORY = [
-  { date: "14 May 2024", type: "Annual Assessment", rating: "4.1 / 5", score: "82%", assessor: "Arun Kumar", comments: "Good improvement in technical skills and problem solving." },
-  { date: "20 Dec 2023", type: "Quarterly Assessment", rating: "3.9 / 5", score: "78%", assessor: "Arun Kumar", comments: "Steady performance, focus on leadership enhancement." },
-  { date: "15 Sep 2023", type: "Mid-Year Review", rating: "3.6 / 5", score: "72%", assessor: "Arun Kumar", comments: "Improvement needed in communication and leadership." },
-  { date: "15 Jun 2023", type: "Initial Assessment", rating: "3.2 / 5", score: "64%", assessor: "Arun Kumar", comments: "Solid technical knowledge, leadership development required." },
-];
+const COMPETENCY_HISTORY: { date: string; type: string; rating: string; score: string; assessor: string; comments: string }[] = [];
 
 function CompetencyFormPage() {
   const [activeTab, setActiveTab] = useState<string>("overview");
@@ -885,11 +880,7 @@ function CompetencyFormPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { title: "Gen-4 EV Charger CAD Enclosure Release", comp: "Technical Expertise", type: "CAD Assembly File", by: "Arun Kumar", date: "15 Apr 2024", status: "Verified" },
-                      { title: "Thermal Optimization FEA Report", comp: "Problem Solving", type: "Simulation Report", by: "Arun Kumar", date: "22 Apr 2024", status: "Verified" },
-                      { title: "Vendor Root Cause Analysis Presentation", comp: "Functional Knowledge", type: "Audit Document", by: "HR Auditor", date: "02 May 2024", status: "Verified" },
-                    ].map((e) => (
+                    {([] as { title: string; comp: string; type: string; by: string; date: string; status: string }[]).map((e) => (
                       <tr key={e.title} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-bold text-slate-900">{e.title}</td>
                         <td className="py-3 px-3 text-slate-700 font-medium">{e.comp}</td>
@@ -999,11 +990,7 @@ function CompetencyFormPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { goal: "Complete Advanced EV Powertrain Masterclass", type: "External Certification", mentor: "Dr. K. Raman", date: "30 Jun 2024", status: "In Progress" },
-                      { goal: "Lead Sprint Planning for Battery Enclosure Gen-5", type: "On-the-Job Project", mentor: "Arun Kumar", date: "15 Jul 2024", status: "Scheduled" },
-                      { goal: "Conduct Internal Workshop on ANSYS Thermal FEA", type: "Knowledge Transfer", mentor: "Priya Sundaram", date: "30 Aug 2024", status: "Planned" },
-                    ].map((d) => (
+                    {([] as { goal: string; type: string; mentor: string; date: string; status: string }[]).map((d) => (
                       <tr key={d.goal} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-bold text-slate-900">{d.goal}</td>
                         <td className="py-3 px-3 text-slate-600">{d.type}</td>

@@ -285,11 +285,7 @@ const REPLENISHMENT_DATA = [
   { item: "Heavy Duty Contactor Sub-Assembly", currentStock: 310, reorderLevel: 600, safetyStock: 250, maxStock: 1500, reorderQty: 500, leadTime: "15 Days", preferredSource: "Switchgear Plant", status: "Critical Shortage" },
 ];
 
-const PHYSICAL_COUNT_DATA = [
-  { id: "AUD-2026-018", date: "15 Sep 2026", warehouse: "Main Warehouse (Pune)", item: "EV Charging Station 60KW", systemQty: 1395, physicalQty: 1400, variance: 5, valueImpact: "+₹ 4,39,000", countedBy: "Hemant Joshi", verifiedBy: "Meera Nambiar", status: "Reconciled" },
-  { id: "AUD-2026-017", date: "10 Sep 2026", warehouse: "West Regional DC", item: "EV Charging Station 60KW", systemQty: 712, physicalQty: 710, variance: -2, valueImpact: "-₹ 1,75,600", countedBy: "Tanvi Hegde", verifiedBy: "Meera Nambiar", status: "Reconciled" },
-  { id: "AUD-2026-016", date: "01 Sep 2026", warehouse: "South Regional DC", item: "EV Charging Station 60KW", systemQty: 490, physicalQty: 490, variance: 0, valueImpact: "₹ 0", countedBy: "Anil Murthy", verifiedBy: "Meera Nambiar", status: "Matched" },
-];
+const PHYSICAL_COUNT_DATA: { id: string; date: string; warehouse: string; item: string; systemQty: number; physicalQty: number; variance: number; valueImpact: string; countedBy: string; verifiedBy: string; status: string }[] = [];
 
 /* ===========================================================================
    Component Definition: Inventory Form

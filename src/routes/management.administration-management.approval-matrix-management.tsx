@@ -88,13 +88,7 @@ const ESCALATION_RULES_DATA = [
   { id: "ESC-3", level: 3, trigger: "Amount Increase", time: "-", escalateTo: "BU Head" },
 ];
 
-const RECENT_APPROVAL_REQUESTS = [
-  { id: "APR-2024-01576", tx: "Capex Machinery Acquisition", amount: "75,00,000", initiator: "Dinesh Patil", level: "Level 4", approver: "CFO & Capex Board", status: "Pending", due: "15 May 2024 05:00 PM", age: "5h 20m", badge: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
-  { id: "APR-2024-01575", tx: "Vendor Service Agreement", amount: "18,50,000", initiator: "Tanvi Saxena", level: "Level 2", approver: "Legal & CFO", status: "Pending", due: "15 May 2024 02:00 PM", age: "2h 10m", badge: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
-  { id: "APR-2024-01574", tx: "Cloud Infrastructure Expansion", amount: "14,20,000", initiator: "Priya Menon", level: "Level 3", approver: "CTO (Vikram Singh)", status: "Approved", due: "14 May 2024 06:00 PM", age: "-", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "APR-2024-01573", tx: "Executive Talent Onboarding", amount: "3,40,000", initiator: "Karan Johar", level: "Level 1", approver: "VP - HR (Meera Nair)", status: "Approved", due: "14 May 2024 11:00 AM", age: "-", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "APR-2024-01572", tx: "International Freight Clearance", amount: "5,75,000", initiator: "Rajesh Pillai", level: "Level 2", approver: "Head - Supply Chain", status: "Rejected", due: "14 May 2024 01:00 PM", age: "-", badge: "bg-rose-500/10 text-rose-600 border-rose-500/20" },
-];
+const RECENT_APPROVAL_REQUESTS: { id: string; tx: string; amount: string; initiator: string; level: string; approver: string; status: string; due: string; age: string; badge: string }[] = [];
 
 function ApprovalMatrixManagementPage() {
   const matrixQuery = useQuery({
@@ -131,7 +125,7 @@ function ApprovalMatrixManagementPage() {
     effectiveFrom: "2024-04-01",
     effectiveTo: "2025-03-31",
     version: "1.0",
-    createdBy: "Rahul Sharma",
+    createdBy: "",
   });
 
   // Dynamic Approval Levels State

@@ -2065,63 +2065,7 @@ function DisasterRecoveryPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    {[
-                      {
-                        module: "Incident Management",
-                        icon: AlertOctagon,
-                        color: "text-red-600",
-                        id: "INC-2026-001",
-                        title: "HT Substation Line 3 Failure & Power Drop",
-                        relationship: "Disaster Trigger Event",
-                        status: "P1 Critical",
-                        statusBadge: "bg-red-500/10 text-red-600 border-red-200",
-                        owner: "Ramesh S",
-                      },
-                      {
-                        module: "Business Continuity",
-                        icon: Shield,
-                        color: "text-emerald-600",
-                        id: "BCP-2026-001",
-                        title: "EV Charging Infrastructure Continuity Plan",
-                        relationship: "Parent Continuity Strategy",
-                        status: "Active",
-                        statusBadge: "bg-emerald-500/10 text-emerald-600 border-emerald-300",
-                        owner: "Priya Kumar",
-                      },
-                      {
-                        module: "Enterprise Risk",
-                        icon: ShieldAlert,
-                        color: "text-amber-600",
-                        id: "ER-2026-002",
-                        title: "Primary Cloud Region Multi-AZ Outage",
-                        relationship: "Underlying Risk Vector",
-                        status: "Controlled (Score: 16)",
-                        statusBadge: "bg-amber-500/10 text-amber-600 border-amber-200",
-                        owner: "Enterprise Risk Team",
-                      },
-                      {
-                        module: "Vendor Management",
-                        icon: Globe,
-                        color: "text-blue-600",
-                        id: "VND-AWS-01",
-                        title: "AWS Enterprise Support & DirectConnect SLA",
-                        relationship: "Infrastructure Provider SLA",
-                        status: "15m SLA Active",
-                        statusBadge: "bg-blue-500/10 text-blue-600 border-blue-200",
-                        owner: "AWS Enterprise TAM",
-                      },
-                      {
-                        module: "Change Management",
-                        icon: RotateCcw,
-                        color: "text-teal-600",
-                        id: "CR-2026-088",
-                        title: "Failback Bidirectional Route53 DNS TTL Reduction",
-                        relationship: "Pre-Approved Change Request",
-                        status: "Approved",
-                        statusBadge: "bg-teal-500/10 text-teal-600 border-teal-200",
-                        owner: "Network Lead",
-                      },
-                    ].map((row) => {
+                    {([] as { module: string; icon: any; color: string; id: string; title: string; relationship: string; status: string; statusBadge: string; owner: string }[]).map((row) => {
                       const IconComp = row.icon;
                       return (
                         <tr key={row.id} className="hover:bg-muted/10">

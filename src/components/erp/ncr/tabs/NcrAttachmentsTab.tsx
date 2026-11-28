@@ -25,7 +25,7 @@ export function NcrAttachmentsTab({ record }: NcrAttachmentsTabProps) {
       type: "Quality Inspection Log",
       size: "820 KB",
       date: "06-Sep-2026 14:35",
-      user: "Rajesh K",
+      user: "",
     },
     {
       id: "doc-3",
@@ -33,7 +33,7 @@ export function NcrAttachmentsTab({ record }: NcrAttachmentsTabProps) {
       type: "Investigation 8D",
       size: "1.4 MB",
       date: "07-Sep-2026 09:15",
-      user: "Arun K",
+      user: "",
     },
     {
       id: "doc-4",
@@ -41,7 +41,7 @@ export function NcrAttachmentsTab({ record }: NcrAttachmentsTabProps) {
       type: "Metrology Report",
       size: "2.1 MB",
       date: "07-Sep-2026 14:00",
-      user: "Kavitha R",
+      user: "",
     },
   ];
 

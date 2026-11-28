@@ -139,13 +139,7 @@ const INITIAL_ACCOUNT: AccountRecord = {
   openTicketsCount: 0,
 };
 
-const RECENT_ACTIVITIES = [
-  { type: "Meeting", title: "QBR Review", date: "16 Apr 2024", by: "Rahul Sharma", icon: Users },
-  { type: "Email", title: "Proposal Shared", date: "15 Apr 2024", by: "Neha Kapoor", icon: Mail },
-  { type: "Support", title: "Support Ticket #TK-2024-0156", date: "14 Apr 2024", by: "Open", icon: HelpCircle },
-  { type: "Order", title: "Order #SO-2024-0178 Confirmed", date: "12 Apr 2024", by: "₹ 12,50,000", icon: ShoppingCart },
-  { type: "Contract", title: "Contract Renewal Upcoming", date: "10 Apr 2024", by: "AMC-2024-0003", icon: FileText },
-];
+const RECENT_ACTIVITIES: { type: string; title: string; date: string; by: string; icon: any }[] = [];
 
 const CONTRACTS_LIST = [
   { number: "CT-2024-0001", type: "AMC", start: "01 Jan 2024", end: "31 Dec 2024", value: "₹ 25,00,000", status: "Active" },
@@ -154,12 +148,7 @@ const CONTRACTS_LIST = [
   { number: "CT-2024-0004", type: "SLA", start: "01 Mar 2024", end: "28 Feb 2025", value: "₹ 9,00,000", status: "Active" },
 ];
 
-const KEY_CONTACTS = [
-  { name: "Amit Verma", title: "Director", dept: "Operations", mobile: "+91 98765 43210", email: "amit.verma@acme.com" },
-  { name: "Priya Nair", title: "Procurement Manager", dept: "Procurement", mobile: "+91 98111 22334", email: "priya.nair@acme.com" },
-  { name: "Rohit Mehta", title: "IT Head", dept: "IT", mobile: "+91 98222 33445", email: "rohit.mehta@acme.com" },
-  { name: "Sneha Kulkarni", title: "Finance Manager", dept: "Finance", mobile: "+91 98333 44556", email: "sneha.k@acme.com" },
-];
+const KEY_CONTACTS: { name: string; title: string; dept: string; mobile: string; email: string }[] = [];
 
 const FUNNEL_STAGES = [
   { stage: "Qualification (3)", val: "₹ 45,00,000", width: "w-full", bg: "bg-blue-600" },

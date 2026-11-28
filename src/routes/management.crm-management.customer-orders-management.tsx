@@ -159,7 +159,7 @@ const INITIAL_ORDER: CustomerOrderRecord = {
   id: "",
   orderNumber: "",
   orderType: "",
-  status: "",
+  status: "Draft",
   orderDate: "",
   poNumber: "",
   poDate: "",
@@ -185,7 +185,7 @@ const INITIAL_ORDER: CustomerOrderRecord = {
   pan: "",
   billingAddress: "",
   shippingAddress: "",
-  creditStatus: "",
+  creditStatus: "Pending",
   freightCharges: 0,
   installationCharges: 0,
   otherCharges: 0,
@@ -205,11 +205,7 @@ const INITIAL_ORDER: CustomerOrderRecord = {
   nextActionPriority: "",
 };
 
-const APPROVALS_DATA = [
-  { level: 1, approver: "Vikram Singh", role: "Sales Manager", status: "Approved", date: "16 Apr 2024 11:20 AM", remarks: "Price & terms approved" },
-  { level: 2, approver: "Neha Kapoor", role: "Business Head", status: "Approved", date: "16 Apr 2024 01:15 PM", remarks: "Margin verified" },
-  { level: 3, approver: "Amit Verma", role: "Finance Head", status: "Approved", date: "16 Apr 2024 02:10 PM", remarks: "Credit limit OK" },
-];
+const APPROVALS_DATA = [{ level: 1, approver: "", role: "Sales Manager", status: "Pending", date: "", remarks: "" }, { level: 2, approver: "", role: "Business Head", status: "Pending", date: "", remarks: "" }, { level: 3, approver: "", role: "Finance Head", status: "Pending", date: "", remarks: "" }];
 
 const LINKED_DOCUMENTS = [
   { name: "Customer PO", file: "PO/ACME/24-0456.pdf" },

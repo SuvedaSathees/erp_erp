@@ -163,7 +163,7 @@ Manufacturing Plant: ${record.manufacturingPlant}
 Production Line: ${record.productionLine}
 Workstation: ${record.workstation}
 Product Family: ${record.productFamily}
-Design Engineer: ${record.fixtureDesignEngineer?.name || "Rahul Sharma"}
+Design Engineer: ${record.fixtureDesignEngineer?.name || ""}
 Development Stage: ${record.developmentStage}
 Priority: ${record.priority}
 Next Review Date: ${record.nextReviewDate}

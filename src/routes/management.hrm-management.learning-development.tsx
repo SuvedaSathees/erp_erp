@@ -581,10 +581,7 @@ function LearningDevelopmentPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { session: "Session 1: Fundamentals & Parametric Modeling", date: "20 May 2024 (09:30 AM - 05:30 PM)", duration: "8 Hours", trainer: "Arun Kumar", lab: "Classroom Lab 3", topics: "3D Sketching, Feature Tree, Constraints", status: "Completed", statusColor: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-                      { session: "Session 2: Advanced Surface Design & FEA Simulation", date: "21 May 2024 (09:30 AM - 05:30 PM)", duration: "8 Hours", trainer: "Arun Kumar", lab: "Classroom Lab 3", topics: "NURBS Surfacing, Thermal Stress Simulation, Export", status: "In Progress", statusColor: "bg-blue-50 text-blue-700 border-blue-200" },
-                    ].map((s) => (
+                    {([] as { session: string; date: string; duration: string; trainer: string; lab: string; topics: string; status: string; statusColor: string }[]).map((s) => (
                       <tr key={s.session} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-bold text-slate-900">{s.session}</td>
                         <td className="py-3 px-3 font-mono text-slate-600 whitespace-nowrap">{s.date}</td>
@@ -639,13 +636,7 @@ function LearningDevelopmentPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { id: "EMP-000125", name: "Sankaranarayanan R", dept: "Mechanical Engineering", d1: "Present (8h)", d2: "Present (8h)", pct: 100, status: "Eligible for Exam", statusColor: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-                      { id: "EMP-000128", name: "Priya Nair", dept: "Software R&D", d1: "Present (8h)", d2: "Present (8h)", pct: 100, status: "Eligible for Exam", statusColor: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-                      { id: "EMP-000132", name: "Karthik Subramanian", dept: "Electrical Design", d1: "Present (8h)", d2: "Present (8h)", pct: 100, status: "Eligible for Exam", statusColor: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-                      { id: "EMP-000140", name: "Ananya Iyer", dept: "Quality Assurance", d1: "Present (8h)", d2: "Late (6h)", pct: 88, status: "Eligible for Exam", statusColor: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-                      { id: "EMP-000145", name: "Deepak Sharma", dept: "Manufacturing Operations", d1: "Absent", d2: "Present (8h)", pct: 50, status: "Attendance Shortage", statusColor: "bg-rose-50 text-rose-700 border-rose-200" },
-                    ].map((row) => (
+                    {([] as { id: string; name: string; dept: string; d1: string; d2: string; pct: number; status: string; statusColor: string }[]).map((row) => (
                       <tr key={row.id} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-mono font-semibold text-slate-700">{row.id}</td>
                         <td className="py-3 px-3 font-bold text-slate-900">{row.name}</td>
@@ -700,13 +691,7 @@ function LearningDevelopmentPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { name: "Sankaranarayanan R", pre: "60%", post: "92%", proj: "90%", net: "91%", imp: "+31%", result: "Passed (Distinction)", pass: true },
-                      { name: "Priya Nair", pre: "65%", post: "88%", proj: "85%", net: "87%", imp: "+22%", result: "Passed", pass: true },
-                      { name: "Karthik Subramanian", pre: "55%", post: "84%", proj: "80%", net: "82%", imp: "+27%", result: "Passed", pass: true },
-                      { name: "Ananya Iyer", pre: "50%", post: "76%", proj: "78%", net: "77%", imp: "+27%", result: "Passed", pass: true },
-                      { name: "Deepak Sharma", pre: "40%", post: "58%", proj: "60%", net: "59%", imp: "+19%", result: "Needs Re-Assessment", pass: false },
-                    ].map((row) => (
+                    {([] as { name: string; pre: string; post: string; proj: string; net: string; imp: string; result: string; pass: boolean }[]).map((row) => (
                       <tr key={row.name} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-bold text-slate-900">{row.name}</td>
                         <td className="py-3 px-3 text-center font-mono text-slate-500">{row.pre}</td>
@@ -851,12 +836,7 @@ function LearningDevelopmentPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {[
-                      { id: "CERT-CAD-001", name: "Sankaranarayanan R", title: "Advanced Parametric CAD & FEA Specialist", date: "21 May 2024", validity: "2 Years" },
-                      { id: "CERT-CAD-002", name: "Priya Nair", title: "Advanced Parametric CAD & FEA Specialist", date: "21 May 2024", validity: "2 Years" },
-                      { id: "CERT-CAD-003", name: "Karthik Subramanian", title: "Advanced Parametric CAD & FEA Specialist", date: "21 May 2024", validity: "2 Years" },
-                      { id: "CERT-CAD-004", name: "Ananya Iyer", title: "Advanced Parametric CAD & FEA Specialist", date: "21 May 2024", validity: "2 Years" },
-                    ].map((cert) => (
+                    {([] as { id: string; name: string; title: string; date: string; validity: string }[]).map((cert) => (
                       <tr key={cert.id} className="hover:bg-slate-50/60">
                         <td className="py-3 px-3 font-mono font-bold text-primary">{cert.id}</td>
                         <td className="py-3 px-3 font-bold text-slate-900">{cert.name}</td>
@@ -985,12 +965,7 @@ function LearningDevelopmentPage() {
               </div>
 
               <div className="space-y-1 max-h-48 overflow-y-auto">
-                {[
-                  { name: "Sankaranarayanan R", id: "EMP-000125", status: "Present" },
-                  { name: "Priya Nair", id: "EMP-000128", status: "Present" },
-                  { name: "Karthik S", id: "EMP-000130", status: "Present" },
-                  { name: "Vikram R", id: "EMP-000132", status: "Absent" },
-                ].map((emp) => (
+                {([] as { name: string; id: string; status: string }[]).map((emp) => (
                   <div key={emp.id} className="flex justify-between items-center p-2 rounded-lg border border-slate-100">
                     <div>
                       <div className="font-bold text-slate-900">{emp.name}</div>

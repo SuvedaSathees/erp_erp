@@ -233,7 +233,7 @@ const INITIAL_MASTER: RecruitmentMaster = {
   recruitmentId: "",
   recruitmentNumber: "",
   position: "",
-  recruitmentStatus: "",
+  recruitmentStatus: "Draft",
   targetJoiningDate: "",
   recruitmentType: "",
   jobRole: "",
@@ -259,48 +259,7 @@ const INITIAL_MASTER: RecruitmentMaster = {
 };
 
 
-const RECENT_ACTIVITIES: RecentActivityItem[] = [
-  {
-    id: "ACT-01",
-    date: "16 Apr 2024",
-    activity: "Interview Scheduled (Round 2)",
-    candidateDetails: "Raghav Verma",
-    by: "Neha Kapoor",
-    nextAction: "18 Apr 2024",
-  },
-  {
-    id: "ACT-02",
-    date: "16 Apr 2024",
-    activity: "Assessment Completed",
-    candidateDetails: "Sanjana Nair",
-    by: "System",
-    nextAction: "-",
-  },
-  {
-    id: "ACT-03",
-    date: "15 Apr 2024",
-    activity: "Application Shortlisted",
-    candidateDetails: "Karthik Subramanian",
-    by: "Neha Kapoor",
-    nextAction: "Interview",
-  },
-  {
-    id: "ACT-04",
-    date: "15 Apr 2024",
-    activity: "Offer Released",
-    candidateDetails: "Priyanka Sharma",
-    by: "Neha Kapoor",
-    nextAction: "Awaiting Response",
-  },
-  {
-    id: "ACT-05",
-    date: "14 Apr 2024",
-    activity: "New Application Received",
-    candidateDetails: "Abhishek Reddy",
-    by: "Career Portal",
-    nextAction: "Screening",
-  },
-];
+const RECENT_ACTIVITIES: RecentActivityItem[] = [];
 
 function RecruitmentManagementPage() {
   const [activeTab, setActiveTab] = useState<string>("requisition");
@@ -1113,11 +1072,7 @@ function RecruitmentManagementPage() {
             </div>
 
             <div className="space-y-2 text-xs">
-              {[
-                { name: "Approved_Manpower_Requisition.pdf", type: "PDF", size: "450 KB", date: "15 Apr 2024", uploader: "Arun Kumar" },
-                { name: "Senior_Firmware_Engineer_JD_v2.docx", type: "Word Document", size: "120 KB", date: "16 Apr 2024", uploader: "Neha Kapoor" },
-                { name: "Priyanka_Sharma_Offer_Letter_Signed.pdf", type: "PDF", size: "820 KB", date: "20 Apr 2024", uploader: "HR Operations" },
-              ].map((doc) => (
+              {([] as { name: string; type: string; size: string; date: string; uploader: string }[]).map((doc) => (
                 <div key={doc.name} className="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50/50">
                   <div className="flex items-center gap-3">
                     <Paperclip className="h-4 w-4 text-slate-400" />

@@ -217,21 +217,9 @@ const OBJECTIVES_DATA = [
   { obj: "Expand to 20 Locations", target: "20", progress: "12", status: "On Track", color: "bg-emerald-100 text-emerald-800" },
 ];
 
-const RECENT_ENGAGEMENTS = [
-  { date: "15 Apr 2024", type: "QBR Meeting", topic: "Quarterly Business Review", by: "Rahul Sharma", outcome: "Positive", next: "Share uptime report" },
-  { date: "05 Apr 2024", type: "On-site Review", topic: "Site visit - Mumbai & Pune", by: "Rahul Sharma", outcome: "Positive", next: "Implementation check" },
-  { date: "28 Mar 2024", type: "Training", topic: "Ops team advanced training", by: "Neha Kapoor", outcome: "Positive", next: "Schedule follow up" },
-  { date: "18 Mar 2024", type: "Support Call", topic: "Charging issue troubleshooting", by: "Vikram Singh", outcome: "Resolved", next: "Monitor for a week" },
-  { date: "05 Mar 2024", type: "Product Demo", topic: "New feature walkthrough", by: "Rahul Sharma", outcome: "Positive", next: "Share trial environment" },
-];
+const RECENT_ENGAGEMENTS: { date: string; type: string; topic: string; by: string; outcome: string; next: string }[] = [];
 
-const OPEN_SUCCESS_ACTIONS = [
-  { action: "Sharing detailed uptime analysis", owner: "Rahul Sharma", due: "20 Apr 2024", priority: "High", status: "In Progress", color: "bg-blue-100 text-blue-800" },
-  { action: "User training - Phase 2", owner: "Neha Kapoor", due: "25 Apr 2024", priority: "Medium", status: "In Progress", color: "bg-blue-100 text-blue-800" },
-  { action: "Review energy optimization report", owner: "Rahul Sharma", due: "30 Apr 2024", priority: "High", status: "Not Started", color: "bg-slate-100 text-slate-700" },
-  { action: "Collect feedback from site teams", owner: "Neha Kapoor", due: "05 May 2024", priority: "Medium", status: "Not Started", color: "bg-slate-100 text-slate-700" },
-  { action: "Prepare renewal proposal", owner: "Rahul Sharma", due: "15 May 2024", priority: "High", status: "Not Started", color: "bg-slate-100 text-slate-700" },
-];
+const OPEN_SUCCESS_ACTIONS: { action: string; owner: string; due: string; priority: string; status: string; color: string }[] = [];
 
 const RISKS_DATA = [
   { risk: "Low user adoption in new sites", impact: "High", prob: "Medium", score: 12, status: "Mitigation", color: "bg-amber-100 text-amber-800" },

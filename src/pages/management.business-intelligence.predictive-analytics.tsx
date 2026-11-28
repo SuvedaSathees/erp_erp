@@ -73,9 +73,9 @@ const PREDICTIVE_TABS = [
   "Reports",
 ] as const;
 
-const forecastData = [];
+const forecastData: { day: string; historical: number; predicted: null; lower: null; upper: null }[] = [];
 
-const comparisonData = [];
+const comparisonData: { day: string; actual: number; predicted: number; range: number[] }[] = [];
 
 const PAGE_DATASET = { PREDICTIVE_USE_CASES, PREDICTIVE_RECENT_PREDICTIONS, PREDICTIVE_ALERTS, PREDICTIVE_FEATURE_IMPORTANCE, forecastData, comparisonData };
 

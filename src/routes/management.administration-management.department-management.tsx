@@ -47,6 +47,7 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/administration-management/department-management")({
   head: () => ({
     meta: [
@@ -88,13 +89,7 @@ const TOP_KPIS_DATA = [
   { id: "KPI-006", name: "Audit Findings Closed", target: "100%", actual: "80%", achievement: "80%", status: "At Risk", statusColor: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
 ];
 
-const RECENT_ACTIVITIES = [
-  { id: "ACT-001", title: "Budget FY 2024-25 approved", by: "Anita Verma (CFO)", date: "14 May 2024", icon: DollarSign, color: "text-emerald-500" },
-  { id: "ACT-002", title: "New Position 'Financial Analyst' created", by: "Raghavan Sundaram", date: "13 May 2024", icon: UserCheck, color: "text-blue-500" },
-  { id: "ACT-003", title: "Monthly Financial Closing completed", by: "Priya Malhotra", date: "10 May 2024", icon: CheckCircle2, color: "text-emerald-500" },
-  { id: "ACT-004", title: "Internal Audit - Q4 completed", by: "Audit Team", date: "08 May 2024", icon: ShieldCheck, color: "text-amber-500" },
-  { id: "ACT-005", title: "Tax Compliance return filed", by: "Rohit Verma", date: "05 May 2024", icon: FileCheck, color: "text-blue-600" },
-];
+const RECENT_ACTIVITIES: { id: string; title: string; by: string; date: string; icon: any; color: string }[] = [];
 
 function DepartmentManagementPage() {
   const queryClient = useQueryClient();
@@ -118,7 +113,7 @@ function DepartmentManagementPage() {
     division: "Finance Operations",
     parentDept: "Corporate Services",
     deptType: "Functional Department",
-    deptHead: "Raghavan Sundaram",
+    deptHead: "",
     location: "Noida Head Office",
     costCentre: "CC-FIN-001",
     deptStatus: "Active",
@@ -150,7 +145,7 @@ function DepartmentManagementPage() {
     code: "",
     name: "",
     fn: "Finance",
-    head: "Raghavan Sundaram",
+    head: "",
     count: "25",
     cc: "CC-NEW",
   });
@@ -400,9 +395,7 @@ function DepartmentManagementPage() {
                   onChange={(e) => setDeptMaster({ ...deptMaster, deptHead: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 >
-                  <option value="Raghavan Sundaram">Raghavan Sundaram</option>
-                  <option value="Anita Verma">Anita Verma</option>
-                  <option value="Rajeev Malhotra">Rajeev Malhotra</option>
+                  <TeamMemberOptions current={deptMaster.deptHead} />
                 </select>
               </div>
 

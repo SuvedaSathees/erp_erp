@@ -183,7 +183,7 @@ function VendorComparisonPage() {
     requirementTitle: "Smart EV Charging Infrastructure Equipment",
     evaluationMethod: "Multi-Criteria Weighted Scoring (QCBS)",
     estimatedValue: 4850000,
-    evaluator: "Rahul Sharma",
+    evaluator: "",
   });
 
   // Recommend Award Form State
@@ -200,7 +200,7 @@ function VendorComparisonPage() {
   const [docUploadForm, setDocUploadForm] = useState({
     name: "",
     type: "Comparative Statement (CS)",
-    uploadedBy: "Rahul Sharma",
+    uploadedBy: "",
   });
 
   // Actions
@@ -251,12 +251,12 @@ function VendorComparisonPage() {
       name: fileName,
       type: docUploadForm.type,
       size: `${(Math.random() * 1.5 + 0.4).toFixed(1)} MB`,
-      uploadedBy: docUploadForm.uploadedBy || "Rahul Sharma",
+      uploadedBy: docUploadForm.uploadedBy || "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
     };
     setDocuments([newDoc, ...documents]);
     setShowUploadDocModal(false);
-    setDocUploadForm({ name: "", type: "Comparative Statement (CS)", uploadedBy: "Rahul Sharma" });
+    setDocUploadForm({ name: "", type: "Comparative Statement (CS)", uploadedBy: "" });
     toast.success(`Document '${fileName}' attached to comparison docket!`);
   };
 

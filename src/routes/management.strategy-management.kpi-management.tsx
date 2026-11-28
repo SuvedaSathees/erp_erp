@@ -59,11 +59,11 @@ export const Route = createFileRoute("/management/strategy-management/kpi-manage
   component: KpiManagementPage,
 });
 
-const performanceTrend = [];
+const performanceTrend: { month: string; actual: number; target: number; prevYear: number }[] = [];
 
-const kpiStatusData = [];
+const kpiStatusData: { name: string; value: number; percentage: number; color: string }[] = [];
 
-const trendBarData = [];
+const trendBarData: { month: string; actual: number; target: number; forecast: number }[] = [];
 
 const KPI_REGISTER = [
   {

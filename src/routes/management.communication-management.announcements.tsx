@@ -661,11 +661,7 @@ function AnnouncementsManagementPage() {
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  {[
-                    { name: "Quality_Inspection_Procedure_v2.0.pdf", type: "PDF", size: "2.4 MB", author: "Arun Kumar" },
-                    { name: "Inspection_Checklist.xlsx", type: "XLSX", size: "1.1 MB", author: "Priya Sharma" },
-                    { name: "Training_Schedule.pdf", type: "PDF", size: "320 KB", author: "Ramesh S" },
-                  ].map((f, idx) => (
+                  {([] as { name: string; type: string; size: string; author: string }[]).map((f, idx) => (
                     <div key={idx} className="flex items-center justify-between p-2 rounded-lg border border-slate-200 hover:bg-slate-50">
                       <div className="flex items-center gap-2">
                         <FileText className="h-4 w-4 text-blue-600" />

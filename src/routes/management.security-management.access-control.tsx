@@ -75,9 +75,9 @@ export const Route = createFileRoute("/management/security-management/access-con
 });
 
 
-const ACCESS_TREND_DATA = [];
+const ACCESS_TREND_DATA: { month: string; granted: number; modified: number; revoked: number; total: number }[] = [];
 
-const ROLES_PIE_DATA = [];
+const ROLES_PIE_DATA: { name: string; value: number; color: string }[] = [];
 
 const PAGE_DATASET = { ACCESS_TREND_DATA, ROLES_PIE_DATA };
 

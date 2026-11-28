@@ -308,16 +308,7 @@ export function LeadGenerationPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
-                    {[
-                      { id: "LD-2026-1082", name: "Ramesh Kumar", title: "VP Operations & Fleet", comp: "GreenFleet Logistics", loc: "Bangalore", source: "Google Ads", score: 85, scoreTier: "Hot", stage: "SQL", stageColor: "bg-purple-500/15 text-purple-600 border-purple-500/30", sdr: "Arun Kumar" },
-                      { id: "LD-2026-1083", name: "Priya Sundaram", title: "Head of Infrastructure", comp: "UrbanInfra Transit", loc: "Chennai", source: "Trade Expo", score: 72, scoreTier: "Warm", stage: "MQL", stageColor: "bg-blue-500/15 text-blue-600 border-blue-500/30", sdr: "Priya S" },
-                      { id: "LD-2026-1084", name: "Vikram Malhotra", title: "Fleet Depot Director", comp: "EV Transit Corp", loc: "Delhi NCR", source: "LinkedIn", score: 68, scoreTier: "Warm", stage: "MQL", stageColor: "bg-blue-500/15 text-blue-600 border-blue-500/30", sdr: "Vikram M" },
-                      { id: "LD-2026-1085", name: "Anita Rao", title: "Chief Engineering Officer", comp: "Coimbatore Depot", loc: "Coimbatore", source: "GeM Portal", score: 91, scoreTier: "Hot", stage: "SQL", stageColor: "bg-purple-500/15 text-purple-600 border-purple-500/30", sdr: "Arun Kumar" },
-                      { id: "LD-2026-1086", name: "Suresh Babu", title: "Procurement Lead", comp: "CleanRide Express", loc: "Mumbai", source: "Direct Inbound", score: 60, scoreTier: "Warm", stage: "Nurturing", stageColor: "bg-amber-500/15 text-amber-600 border-amber-500/30", sdr: "Divya R" },
-                      { id: "LD-2026-1087", name: "Deepak Chawla", title: "Managing Director", comp: "Highway Corridor Express", loc: "Hyderabad", source: "Google Ads", score: 94, scoreTier: "Hot", stage: "SQL", stageColor: "bg-purple-500/15 text-purple-600 border-purple-500/30", sdr: "Arun Kumar" },
-                      { id: "LD-2026-1088", name: "Meera Krishnan", title: "Asset Manager", comp: "Ascendas IT Park", loc: "Pune", source: "Website", score: 78, scoreTier: "Warm", stage: "MQL", stageColor: "bg-blue-500/15 text-blue-600 border-blue-500/30", sdr: "Vikram M" },
-                      { id: "LD-2026-1089", name: "Karthik Raja", title: "Operations Supervisor", comp: "Express Last-Mile", loc: "Kochi", source: "Referral", score: 45, scoreTier: "Cold", stage: "New", stageColor: "bg-slate-500/15 text-slate-600 border-slate-500/30", sdr: "Priya S" },
-                    ].map((row) => (
+                    {([] as { id: string; name: string; title: string; comp: string; loc: string; source: string; score: number; scoreTier: string; stage: string; stageColor: string; sdr: string }[]).map((row) => (
                       <tr key={row.id} className="hover:bg-muted/30 transition-colors">
                         <td className="py-3 font-mono font-bold text-primary">{row.id}</td>
                         <td className="py-3">

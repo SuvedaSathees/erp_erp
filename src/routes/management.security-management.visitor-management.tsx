@@ -61,6 +61,7 @@ import { useModuleDataset } from "@/services/moduleDatasetService";
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
 import { openPageViewer, logPageAction, openPageFiles } from "@/lib/pageActions";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute(
   "/management/security-management/visitor-management"
 )({
@@ -92,11 +93,11 @@ const PURPOSE_COLORS = [
 const STATUS_COLORS = ["#10b981", "#3b82f6", "#f59e0b", "#ef4444"];
 const BADGE_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#64748b"];
 
-const PURPOSE_DATA = [];
+const PURPOSE_DATA: { name: string; value: number }[] = [];
 
-const FACILITY_VISITOR_DATA = [];
+const FACILITY_VISITOR_DATA: { facility: string; count: number }[] = [];
 
-const VISITOR_TREND_DATA = [];
+const VISITOR_TREND_DATA: { day: string; expected: number; checkedIn: number; checkedOut: number }[] = [];
 
 const BADGE_DISTRIBUTION = [
   { name: "Employee", value: 342 },
@@ -120,10 +121,10 @@ function VisitorManagementPage() {
   // Walk-in Check-In Stepper State
   const [checkInStep, setCheckInStep] = useState<number>(1);
   const [selectedIdType, setSelectedIdType] = useState<string>("Aadhaar Card");
-  const [walkinName, setWalkinName] = useState("Rajesh Kumar");
+  const [walkinName, setWalkinName] = useState("");
   const [walkinOrg, setWalkinOrg] = useState("AlphaCorp Tech");
   const [walkinPurpose, setWalkinPurpose] = useState("Customer Visit");
-  const [walkinHost, setWalkinHost] = useState("Priya Sharma");
+  const [walkinHost, setWalkinHost] = useState("");
   const [walkinFacility, setWalkinFacility] = useState("Access Room - Factory Tour");
   const [escortRequired, setEscortRequired] = useState(true);
   const [isIdentityVerified, setIsIdentityVerified] = useState(true);
@@ -132,7 +133,7 @@ function VisitorManagementPage() {
   const [showNewRequestModal, setShowNewRequestModal] = useState(false);
   const [newVisitorName, setNewVisitorName] = useState("");
   const [newVisitorOrg, setNewVisitorOrg] = useState("");
-  const [newVisitorHost, setNewVisitorHost] = useState("Priya Sharma");
+  const [newVisitorHost, setNewVisitorHost] = useState("");
   const [newVisitorPurpose, setNewVisitorPurpose] = useState("Business Discussion");
 
 
@@ -746,10 +747,7 @@ function VisitorManagementPage() {
                     onChange={(e) => setWalkinHost(e.target.value)}
                     className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none"
                   >
-                    <option value="Priya Sharma">Priya Sharma (Security Manager)</option>
-                    <option value="Ramesh S">Ramesh S (Facility Lead)</option>
-                    <option value="Karthik P">Karthik P (Engineering Lead)</option>
-                    <option value="Divya R">Divya R (Operations)</option>
+                    <TeamMemberOptions current={walkinHost} />
                   </select>
                 </div>
 
@@ -887,10 +885,7 @@ function VisitorManagementPage() {
                       onChange={(e) => setNewVisitorHost(e.target.value)}
                       className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none"
                     >
-                      <option value="Priya Sharma">Priya Sharma</option>
-                      <option value="Ramesh S">Ramesh S</option>
-                      <option value="Karthik P">Karthik P</option>
-                      <option value="Divya R">Divya R</option>
+                      <TeamMemberOptions current={newVisitorHost} />
                     </select>
                   </div>
                 </div>

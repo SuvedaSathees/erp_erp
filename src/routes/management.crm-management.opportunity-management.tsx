@@ -294,40 +294,7 @@ const EMPTY_OPPORTUNITY: OpportunityRecord = {
   proposalDueDate: "",
 };
 
-const CONTACTS_MAPPED = [
-  {
-    name: "Ankit Verma",
-    role: "Plant Head",
-    decisionRole: "Decision Maker",
-    influence: 5,
-    primary: true,
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
-  },
-  {
-    name: "Neha Kapoor",
-    role: "Automation Manager",
-    decisionRole: "Technical Evaluator",
-    influence: 4,
-    primary: false,
-    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80",
-  },
-  {
-    name: "Vikram Singh",
-    role: "Purchase Manager",
-    decisionRole: "Buyer",
-    influence: 4,
-    primary: false,
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-  },
-  {
-    name: "Pooja Mehta",
-    role: "Finance Manager",
-    decisionRole: "Approver",
-    influence: 3,
-    primary: false,
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80",
-  },
-];
+const CONTACTS_MAPPED: { name: string; role: string; decisionRole: string; influence: number; primary: boolean; avatar: string }[] = [];
 
 const COMPETITORS_DATA = [
   { competitor: "ABC Automation", product: "PLC & SCADA", price: "₹ 51,00,000", strength: "Brand, Service", position: "Strong" },
@@ -335,56 +302,7 @@ const COMPETITORS_DATA = [
   { competitor: "Delta Systems", product: "SCADA", price: "₹ 46,00,000", strength: "Features", position: "Moderate" },
 ];
 
-const RECENT_ACTIVITIES = [
-  {
-    id: "ACT-201",
-    time: "18 May 2024 11:15 AM",
-    type: "Meeting",
-    subject: "Solution Demo with Technical Team",
-    outcome: "Positive",
-    outcomeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    nextAction: "Send Proposal",
-    nextActionDate: "22 May 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-  {
-    id: "ACT-202",
-    time: "15 May 2024 04:30 PM",
-    type: "Email",
-    subject: "Technical Specification Shared",
-    outcome: "Info Sent",
-    outcomeColor: "bg-blue-50 text-blue-700 border-blue-200",
-    nextAction: "Clarify Technical Queries",
-    nextActionDate: "20 May 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-  {
-    id: "ACT-203",
-    time: "12 May 2024 03:00 PM",
-    type: "Call",
-    subject: "Requirement Discussion",
-    outcome: "Interested",
-    outcomeColor: "bg-blue-50 text-primary border-blue-200",
-    nextAction: "Schedule Product Demo",
-    nextActionDate: "18 May 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-  {
-    id: "ACT-204",
-    time: "10 May 2024 10:00 AM",
-    type: "Note",
-    subject: "Initial Discovery Meeting",
-    outcome: "Req. Identified",
-    outcomeColor: "bg-amber-50 text-amber-700 border-amber-200",
-    nextAction: "Share Brochure",
-    nextActionDate: "13 May 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-];
+const RECENT_ACTIVITIES: { id: string; time: string; type: string; subject: string; outcome: string; outcomeColor: string; nextAction: string; nextActionDate: string; assignedTo: string; status: string }[] = [];
 
 function OpportunityManagementPage() {
   const oppsQuery = useQuery({

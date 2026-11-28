@@ -112,17 +112,17 @@ const WORKSPACE_TABS = [
   "History & Audit Trail",
 ] as const;
 
-const statusDistribution = [];
+const statusDistribution: { name: string; value: number; color: string }[] = [];
 
-const categoryData = [];
+const categoryData: { name: string; count: number; color: string }[] = [];
 
-const trendData = [];
+const trendData: { month: string; actual: number; target: number; forecast: number }[] = [];
 
-const topPerforming = [];
+const topPerforming: { id: number; name: string; category: string; actual: number; target: number; ach: string; trend: string }[] = [];
 
-const kpisAtRisk = [];
+const kpisAtRisk: { id: number; name: string; category: string; actual: number; target: number; status: string }[] = [];
 
-const recentAlerts = [];
+const recentAlerts: { time: string; kpi: string; msg: string; sev: string }[] = [];
 
 const PAGE_DATASET = { BI_KPI_MONITORING_RECORDS, statusDistribution, categoryData, trendData, topPerforming, kpisAtRisk, recentAlerts };
 

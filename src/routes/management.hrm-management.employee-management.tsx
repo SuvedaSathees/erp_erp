@@ -101,6 +101,7 @@ import {
 import { exportPageReport, exportRecords, recordToRows } from "@/lib/recordExport";
 import { openPageViewer, savePageState } from "@/lib/pageActions";
 
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/hrm-management/employee-management")({
   head: () => ({
     meta: [
@@ -286,7 +287,7 @@ function EmployeeManagementPage() {
     joiningDate: new Date().toISOString().slice(0, 10),
     annualCTC: "₹ 9,50,000",
     employmentType: "Full Time",
-    reportingManager: "Arun Kumar",
+    reportingManager: "",
     currentGrade: "G3",
     businessUnit: "Product Development",
   });
@@ -405,7 +406,7 @@ function EmployeeManagementPage() {
                     joiningDate: new Date().toISOString().slice(0, 10),
                     annualCTC: "₹ 9,50,000",
                     employmentType: "Full Time",
-                    reportingManager: "Arun Kumar",
+                    reportingManager: "",
                     currentGrade: "G3",
                     businessUnit: "Product Development",
                   });
@@ -1287,10 +1288,7 @@ function EmployeeManagementPage() {
                     onChange={(e) => setNewEmployeeForm({ ...newEmployeeForm, reportingManager: e.target.value })}
                     className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white cursor-pointer"
                   >
-                    <option>Arun Kumar</option>
-                    <option>Sneha Patel</option>
-                    <option>Vikramaditya Bose</option>
-                    <option>Pooja Hegde</option>
+                    <TeamMemberOptions current={newEmployeeForm.reportingManager} />
                   </select>
                 </div>
               </div>

@@ -233,7 +233,7 @@ export function ApiDevelopmentNewPage({
     onSuccess: (data) => {
       if (localRecord) {
         const updatedReviewers = localRecord.reviewers.map((r) =>
-          r.role === "CTO" || r.person === "Dr. Anil Patel"
+          r.role === "CTO" || r.person === ""
             ? { ...r, decision: reviewDecision, comments: reviewCommentInput, date: "Today" }
             : r
         );
@@ -241,7 +241,7 @@ export function ApiDevelopmentNewPage({
         const newAudit: ApiAuditLogEntry = {
           id: `aud-${Date.now()}`,
           timestamp: "Just now",
-          user: "Dr. Anil Patel",
+          user: "",
           action: `Decision: ${reviewDecision}`,
           details: reviewCommentInput,
           stage: newStatus,
@@ -1478,12 +1478,7 @@ paths:
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-2 text-xs max-h-96 overflow-y-auto">
-            {(current.auditTrail || [
-              { id: "aud1", timestamp: "20 Jun 2024 04:25 PM", user: "Rahul Sharma", action: "Submitted for Review", details: "Submitted EV Charging APIs v2.1.0 to architecture review board.", stage: "In Review" },
-              { id: "aud2", timestamp: "20 Jun 2024 02:10 PM", user: "Neha Verma", action: "Security Audit Completed", details: "Verified OAuth 2.0 RBAC policy and API Gateway rate limits.", stage: "In Review" },
-              { id: "aud3", timestamp: "19 Jun 2024 11:45 AM", user: "Rahul Sharma", action: "Uploaded OpenAPI Spec", details: "Uploaded ev-api-openapi.yaml and Postman Collection.", stage: "Draft" },
-              { id: "aud4", timestamp: "18 Jun 2024 10:15 AM", user: "Rahul Sharma", action: "Created Project", details: "Initialized API Development Record API-2024-0017.", stage: "Draft" },
-            ]).map((entry, idx) => (
+            {(current.auditTrail || ([] as { id: string; timestamp: string; user: string; action: string; details: string; stage: string }[])).map((entry, idx) => (
               <div key={entry.id || idx} className="p-3 rounded-lg border border-border bg-muted/30 space-y-1">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">

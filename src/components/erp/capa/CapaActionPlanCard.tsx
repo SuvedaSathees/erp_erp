@@ -47,7 +47,7 @@ export function CapaActionPlanCard({
   const [modalOpen, setModalOpen] = useState(false);
   const [actionType, setActionType] = useState<CapaActionItem["actionType"]>("Corrective Action");
   const [description, setDescription] = useState("");
-  const [assignedTo, setAssignedTo] = useState("Rajesh Kumar");
+  const [assignedTo, setAssignedTo] = useState("");
   const [department, setDepartment] = useState("Maintenance Engineering");
   const [dueDate, setDueDate] = useState("20-Sep-2026");
   const [evidenceNote, setEvidenceNote] = useState("");

@@ -93,6 +93,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/supply-chain-management/supply-planning")({
   head: () => ({
     meta: [
@@ -297,7 +298,7 @@ function SupplyPlanningPage() {
   const [demandPlanRef, setDemandPlanRef] = useState("DP-2026-000184");
   const [businessUnit, setBusinessUnit] = useState("Electro Mobility");
   const [version, setVersion] = useState("V2");
-  const [planner, setPlanner] = useState("Amitav Ghosh");
+  const [planner, setPlanner] = useState("");
   const [planStatus, setPlanStatus] = useState("Under Review");
 
   // Metrics State
@@ -608,9 +609,7 @@ function SupplyPlanningPage() {
                     onChange={(e) => setPlanner(e.target.value)}
                     className="mt-1 w-full rounded-md border border-input bg-background px-2 py-1.5 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                   >
-                    <option value="Amitav Ghosh">Amitav Ghosh (Lead S&OP Planner)</option>
-                    <option value="Kavita Sen">Kavita Sen (Plant SCM Manager)</option>
-                    <option value="Rajesh Rao">Rajesh Rao (Capacity Planner)</option>
+                    <TeamMemberOptions current={planner} />
                   </select>
                 </div>
               </div>

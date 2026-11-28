@@ -149,7 +149,7 @@ function CostCentersPage() {
     code: "",
     name: "",
     department: "Administration",
-    manager: "Amit Mehra",
+    manager: "",
     budget: 0,
     type: "Operational",
     parentId: "",
@@ -160,7 +160,7 @@ function CostCentersPage() {
     code: "",
     name: "",
     department: "Administration",
-    manager: "Amit Mehra",
+    manager: "",
     budget: 0,
   });
 
@@ -186,7 +186,7 @@ function CostCentersPage() {
         code: "",
         name: "",
         department: "Administration",
-        manager: "Amit Mehra",
+        manager: "",
         budget: 0,
         type: "Operational",
         parentId: "",
@@ -208,7 +208,7 @@ function CostCentersPage() {
         code: "",
         name: "",
         department: "Administration",
-        manager: "Amit Mehra",
+        manager: "",
         budget: 0,
       });
       queryClient.invalidateQueries({ queryKey: ["costCenters"] });
@@ -1181,7 +1181,7 @@ function CostCentersPage() {
                   <input
                     type="text"
                     required
-                    placeholder="Amit Mehra"
+                    placeholder="Manager's name"
                     value={newCcInput.manager}
                     onChange={(e) =>
                       setNewCcInput((prev) => ({ ...prev, manager: e.target.value }))
@@ -1336,7 +1336,7 @@ function CostCentersPage() {
                   <input
                     type="text"
                     required
-                    placeholder="Amit Mehra"
+                    placeholder="Manager's name"
                     value={newSubCcInput.manager}
                     onChange={(e) =>
                       setNewSubCcInput((prev) => ({ ...prev, manager: e.target.value }))

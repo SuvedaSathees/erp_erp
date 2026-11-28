@@ -335,12 +335,7 @@ interface PickListRecord {
   status: "Draft" | "Assigned" | "Picking" | "Picked" | "Packing" | "Dispatched";
 }
 
-const PICK_LIST_RECORDS: PickListRecord[] = [
-  { id: "PCK-2026-0081", orderRef: "SO-2026-0842", item: "EVCH-60KW Charger", pickLocation: "Z-FG-A01-R01-S01-B01", requiredQty: 25, pickedQty: 25, picker: "Rohan Deshmukh", strategy: "Wave Picking", status: "Picked" },
-  { id: "PCK-2026-0082", orderRef: "SO-2026-0841", item: "CBL-7M CCS Cable", pickLocation: "Z-FM-A01-R01-S01-B01", requiredQty: 50, pickedQty: 35, picker: "Ajay Kulkarni", strategy: "Zone Picking", status: "Picking" },
-  { id: "PCK-2026-0083", orderRef: "SO-2026-0840", item: "PM-60KW Power Module", pickLocation: "Z-RM-A04-R02-S03-B04", requiredQty: 15, pickedQty: 0, picker: "Prasad More", strategy: "FIFO", status: "Assigned" },
-  { id: "PCK-2026-0084", orderRef: "SO-2026-0839", item: "INV-30KW Inverter", pickLocation: "Z-RM-A02-R01-S02-B01", requiredQty: 10, pickedQty: 0, picker: "Unassigned", strategy: "Batch Picking", status: "Draft" },
-];
+const PICK_LIST_RECORDS: PickListRecord[] = [];
 
 interface DockRecord {
   id: string;
@@ -373,7 +368,7 @@ function WarehousePage() {
   const [warehouseName, setWarehouseName] = useState("Main Warehouse");
   const [warehouseType, setWarehouseType] = useState("Central Warehouse");
   const [businessUnit, setBusinessUnit] = useState("Electro Mobility");
-  const [manager, setManager] = useState("Rajesh Varma");
+  const [manager, setManager] = useState("");
   const [operationalStatus, setOperationalStatus] = useState("Operational");
   const [status, setStatus] = useState("Active");
   const [location, setLocation] = useState("Chennai, Tamil Nadu, India");
@@ -383,7 +378,7 @@ function WarehousePage() {
   const [createdDate] = useState("01 Apr 2026");
   const [createdBy] = useState("System");
   const [lastUpdated] = useState("24 May 2026 10:30 AM");
-  const [updatedBy] = useState("Rajesh Varma");
+  const [updatedBy] = useState("");
 
   // Capacity metrics
   const totalArea = 50000;
@@ -1363,7 +1358,7 @@ function WarehousePage() {
             </div>
             <div>
               <Label className="text-xs">Assign Picker</Label>
-              <Input defaultValue="Ajay Kulkarni" className="mt-1 text-xs" />
+              <Input defaultValue="" className="mt-1 text-xs" />
             </div>
           </div>
           <DialogFooter>

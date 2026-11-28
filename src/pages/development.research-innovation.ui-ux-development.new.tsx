@@ -863,7 +863,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
 
               <div className="text-xs">
                 <span className="text-muted-foreground text-[10px] uppercase font-semibold">LEAD DESIGNER: </span>
-                <span className="font-bold text-foreground font-sans">{record.designerName || "Rahul Sharma"}</span>
+                <span className="font-bold text-foreground font-sans">{record.designerName || ""}</span>
               </div>
             </div>
           </div>
@@ -907,7 +907,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                       <span className="text-muted-foreground block text-[11px] font-medium">Lead UX Designer</span>
                       <span className="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                         <User className="h-3.5 w-3.5 text-primary" />
-                        {record.designerName || (typeof record.leadDesigner === "object" ? record.leadDesigner?.name : record.leadDesigner) || "Rahul Sharma"}
+                        {record.designerName || (typeof record.leadDesigner === "object" ? record.leadDesigner?.name : record.leadDesigner) || ""}
                         <span className="text-[10px] text-muted-foreground font-normal">
                           ({record.createdOn || record.lastUpdated || "18 Jun 2024 10:15 AM"})
                         </span>

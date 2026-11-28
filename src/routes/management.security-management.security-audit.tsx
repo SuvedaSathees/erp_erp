@@ -67,6 +67,7 @@ import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/
 import { exportRecords, recordToRows } from "@/lib/recordExport";
 import { openQuickActions, openPageForm } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute(
   "/management/security-management/security-audit"
 )({
@@ -94,11 +95,11 @@ const AUDIT_TYPE_COLORS = [
   "#64748b",
 ];
 
-const AUDIT_STATUS_BY_TYPE = [];
+const AUDIT_STATUS_BY_TYPE: { name: string; count: number }[] = [];
 
-const FINDINGS_SEVERITY_DATA = [];
+const FINDINGS_SEVERITY_DATA: { severity: string; count: number; fill: string }[] = [];
 
-const COMPLIANCE_TREND_DATA = [];
+const COMPLIANCE_TREND_DATA: { month: string; completion: number; evidence: number }[] = [];
 
 const PAGE_DATASET = { AUDIT_STATUS_BY_TYPE, FINDINGS_SEVERITY_DATA, COMPLIANCE_TREND_DATA };
 
@@ -119,7 +120,7 @@ function SecurityAuditPage() {
   const [auditType, setAuditType] = usePersistentState("security-management.security-audit", "Security Audit", "auditType", "Internal Audit");
   const [auditArea, setAuditArea] = usePersistentState("security-management.security-audit", "Security Audit", "auditArea", "Information Security");
   const [facility, setFacility] = usePersistentState("security-management.security-audit", "Security Audit", "facility", "HQ - Namakkal");
-  const [leadAuditor, setLeadAuditor] = usePersistentState("security-management.security-audit", "Security Audit", "leadAuditor", "Ramesh S");
+  const [leadAuditor, setLeadAuditor] = usePersistentState("security-management.security-audit", "Security Audit", "leadAuditor", "");
   const [classification, setClassification] = usePersistentState("security-management.security-audit", "Security Audit", "classification", "Confidential");
   const [riskLevel, setRiskLevel] = usePersistentState("security-management.security-audit", "Security Audit", "riskLevel", "Medium");
   const [status, setStatus] = usePersistentState("security-management.security-audit", "Security Audit", "status", "In Progress");
@@ -724,10 +725,7 @@ function SecurityAuditPage() {
                       onChange={(e) => setLeadAuditor(e.target.value)}
                       className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white"
                     >
-                      <option value="Ramesh S">Ramesh S</option>
-                      <option value="Priya Sharma">Priya Sharma</option>
-                      <option value="Karthik P">Karthik P</option>
-                      <option value="Divya R">Divya R</option>
+                      <TeamMemberOptions current={leadAuditor} />
                     </select>
                   </div>
                 </div>
@@ -1007,9 +1005,7 @@ function SecurityAuditPage() {
                       Lead Auditor *
                     </label>
                     <select className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
-                      <option>Ramesh S (Lead Auditor)</option>
-                      <option>Priya Sharma (CISO)</option>
-                      <option>Arun Kumar (Security Lead)</option>
+                      <TeamMemberOptions />
                     </select>
                   </div>
                 </div>

@@ -153,7 +153,7 @@ function PerformanceManagementPage() {
     const newAct = {
       id: actions.length + 1,
       name: newActionName,
-      owner: "Ravi Kumar",
+      owner: "",
       dueDate: newActionDate,
       status: "On Track",
     };

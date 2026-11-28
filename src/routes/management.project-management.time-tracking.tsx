@@ -67,6 +67,8 @@ import { toast } from "sonner";
 import { emailPageReport, savePageState } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { useViewer } from "@/lib/viewer";
 export interface TimeEntryItem {
   id: string;
   date: string;
@@ -97,6 +99,7 @@ export const Route = createFileRoute("/management/project-management/time-tracki
 });
 
 function TimeTrackingFormPage() {
+  const viewer = useViewer();
   const queryClient = useQueryClient();
   const { data: _dbData, isLoading: _dbLoading } = useQuery({
     queryKey: [["projects", "timeEntries"]],
@@ -140,7 +143,7 @@ function TimeTrackingFormPage() {
   const [isAllTasksOpen, setIsAllTasksOpen] = useState(false);
 
   // New Log Time Form State
-  const [newResource, setNewResource] = useState("Arun Kumar");
+  const [newResource, setNewResource] = useState("");
   const [newDate, setNewDate] = useState("09-Sep-2026");
   const [newWbs, setNewWbs] = useState("2.2 Design");
   const [newActivity, setNewActivity] = useState("ACT-023 Drawing Preparation");
@@ -608,14 +611,7 @@ ${entries
                   className="h-8 w-full text-xs font-medium rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                 >
                   <option>All Resources</option>
-                  <option>Arun Kumar</option>
-                  <option>Suresh Kumar</option>
-                  <option>Meena Elango</option>
-                  <option>Praveen Raj</option>
-                  <option>Vikram Varma</option>
-                  <option>Elamathi E</option>
-                  <option>Karthik Vel</option>
-                  <option>Devendra Sahu</option>
+                  <TeamMemberOptions noPlaceholder />
                 </select>
               </div>
 
@@ -883,7 +879,7 @@ ${entries
                     type="button"
                     onClick={() => {
                       setActiveTab("my-timesheet");
-                      setFilterResource("Arun Kumar");
+                      setFilterResource(viewer?.name || viewer?.email || "All Resources");
                     }}
                     className={cn(
                       "pb-1 border-b-2 cursor-pointer transition-colors",
@@ -951,14 +947,7 @@ ${entries
                     <span>Billable %</span>
                     <span>Action</span>
                   </div>
-                  {[
-                    { name: "Arun Kumar", role: "Lead Engineer", total: "148.0 h", billable: "92.5%", status: "Approved" },
-                    { name: "Suresh Kumar", role: "Mechanical Engineer", total: "152.0 h", billable: "88.2%", status: "Approved" },
-                    { name: "Meena Elango", role: "Quality Engineer", total: "134.5 h", billable: "85.0%", status: "Approved" },
-                    { name: "Praveen Raj", role: "Procurement Lead", total: "142.0 h", billable: "78.4%", status: "Pending" },
-                    { name: "Vikram Varma", role: "Production Supervisor", total: "160.5 h", billable: "94.0%", status: "Approved" },
-                    { name: "Devendra Sahu", role: "Embedded Lead", total: "140.0 h", billable: "96.2%", status: "Pending" },
-                  ].map((member) => (
+                  {([] as { name: string; role: string; total: string; billable: string; status: string }[]).map((member) => (
                     <div key={member.name} className="flex items-center justify-between p-3 rounded-lg hover:bg-muted/30 text-xs border border-border/40">
                       <div>
                         <span className="font-bold text-slate-800 dark:text-slate-200 block text-sm">{member.name}</span>
@@ -1211,20 +1200,8 @@ ${entries
                   </thead>
                   <tbody className="divide-y divide-border/40">
                     {(weeklyMode === "this-week"
-                      ? [
-                          { name: "Arun Kumar", planned: 40.0, logged: 38.5, variance: "-1.5", util: "96.3%", isOver: false },
-                          { name: "Suresh Kumar", planned: 40.0, logged: 41.0, variance: "+1.0", util: "102.5%", isOver: true },
-                          { name: "Meena Elango", planned: 40.0, logged: 36.0, variance: "-4.0", util: "90.0%", isOver: false },
-                          { name: "Praveen Raj", planned: 40.0, logged: 42.5, variance: "+2.5", util: "106.3%", isOver: true },
-                          { name: "Vikram Varma", planned: 40.0, logged: 39.0, variance: "-1.0", util: "97.5%", isOver: false },
-                        ]
-                      : [
-                          { name: "Arun Kumar", planned: 40.0, logged: 40.0, variance: "0.0", util: "100.0%", isOver: false },
-                          { name: "Suresh Kumar", planned: 40.0, logged: 43.5, variance: "+3.5", util: "108.8%", isOver: true },
-                          { name: "Meena Elango", planned: 40.0, logged: 38.0, variance: "-2.0", util: "95.0%", isOver: false },
-                          { name: "Praveen Raj", planned: 40.0, logged: 41.0, variance: "+1.0", util: "102.5%", isOver: true },
-                          { name: "Vikram Varma", planned: 40.0, logged: 40.5, variance: "+0.5", util: "101.3%", isOver: true },
-                        ]
+                      ? ([] as { name: string; planned: number; logged: number; variance: string; util: string; isOver: boolean }[])
+                      : ([] as { name: string; planned: number; logged: number; variance: string; util: string; isOver: boolean }[])
                     ).map((row) => (
                       <tr
                         key={row.name}
@@ -1647,13 +1624,7 @@ ${entries
                     onChange={(e) => setNewResource(e.target.value)}
                     className="h-8 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2"
                   >
-                    <option value="Arun Kumar">Arun Kumar</option>
-                    <option value="Suresh Kumar">Suresh Kumar</option>
-                    <option value="Meena Elango">Meena Elango</option>
-                    <option value="Praveen Raj">Praveen Raj</option>
-                    <option value="Vikram Varma">Vikram Varma</option>
-                    <option value="Devendra Sahu">Devendra Sahu</option>
-                    <option value="Karthik Vel">Karthik Vel</option>
+                    <TeamMemberOptions current={newResource} />
                   </select>
                 </div>
                 <div>
@@ -2260,13 +2231,7 @@ ${entries
                 </div>
               </div>
               <div className="divide-y border rounded-lg p-2">
-                {[
-                  { name: "Suresh Kumar", dept: "Engineering", ot: "34.5 h", cost: "₹ 17,250" },
-                  { name: "Vikram Varma", dept: "Production", ot: "42.0 h", cost: "₹ 21,000" },
-                  { name: "Praveen Raj", dept: "Procurement", ot: "24.0 h", cost: "₹ 12,000" },
-                  { name: "Karthik Vel", dept: "Testing", ot: "18.0 h", cost: "₹ 9,000" },
-                  { name: "Devendra Sahu", dept: "Firmware", ot: "10.0 h", cost: "₹ 5,000" },
-                ].map((row) => (
+                {([] as { name: string; dept: string; ot: string; cost: string }[]).map((row) => (
                   <div key={row.name} className="py-2 flex items-center justify-between text-xs">
                     <div>
                       <span className="font-bold block">{row.name}</span>

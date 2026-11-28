@@ -80,9 +80,9 @@ export const Route = createFileRoute(
   component: SurveillanceManagementPage,
 });
 
-const EVENT_TREND_DATA = [];
+const EVENT_TREND_DATA: { day: string; motion: number; intrusion: number; tampering: number; vehicle: number; other: number }[] = [];
 
-const ZONE_STATUS_DATA = [];
+const ZONE_STATUS_DATA: { zone: string; online: number; offline: number; maintenance: number; total: number }[] = [];
 
 const STORAGE_DATA = [
   { name: "Used Storage", value: 4.3, color: "#f59e0b" },

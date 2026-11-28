@@ -42,7 +42,7 @@ export const IpqcAttachmentsTab: React.FC = () => {
       name: "First_Piece_Setup_Photo.jpg",
       type: "Image JPEG",
       size: "3.2 MB",
-      uploadedBy: "Priya S",
+      uploadedBy: "",
       date: "06-Sep-2026",
     },
   ]);

@@ -225,7 +225,7 @@ export default function AuditComplianceManagementPage() {
 
   // New CAPA form fields
   const [newCAPATitle, setNewCAPATitle] = useState("");
-  const [newCAPAOwner, setNewCAPAOwner] = useState("Ramesh S");
+  const [newCAPAOwner, setNewCAPAOwner] = useState("");
   const [newCAPADueDate, setNewCAPADueDate] = useState("15-Oct-2026");
 
   // New Document form fields

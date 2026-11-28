@@ -207,7 +207,7 @@ function VendorQuotationPage() {
   const [docUploadForm, setDocUploadForm] = useState({
     name: "",
     type: "Commercial Bid",
-    uploadedBy: "Vivek Patel",
+    uploadedBy: "",
   });
 
   const handleUploadDocument = (e: React.FormEvent) => {
@@ -219,12 +219,12 @@ function VendorQuotationPage() {
       type: docUploadForm.type,
       size: `${(Math.random() * 1.5 + 0.4).toFixed(1)} MB`,
       uploadedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-      uploadedBy: docUploadForm.uploadedBy || "Vivek Patel",
+      uploadedBy: docUploadForm.uploadedBy || "",
       status: "Verified",
     };
     setAttachments([newDoc, ...attachments]);
     setShowUploadDocModal(false);
-    setDocUploadForm({ name: "", type: "Commercial Bid", uploadedBy: "Vivek Patel" });
+    setDocUploadForm({ name: "", type: "Commercial Bid", uploadedBy: "" });
     toast.success(`Document '${fileName}' attached to vendor quotation dossier!`);
   };
 

@@ -73,9 +73,9 @@ export const Route = createFileRoute("/management/security-management/identity-m
 });
 
 
-const IDENTITY_TYPES_PIE = [];
+const IDENTITY_TYPES_PIE: { name: string; value: number; color: string }[] = [];
 
-const IDENTITY_STATUS_BARS = [];
+const IDENTITY_STATUS_BARS: { status: string; count: number; color: string }[] = [];
 
 const PAGE_DATASET = { IDENTITY_TYPES_PIE, IDENTITY_STATUS_BARS };
 

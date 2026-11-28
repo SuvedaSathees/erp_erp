@@ -73,11 +73,11 @@ const DW_TABS = [
   "Analytics",
 ] as const;
 
-const volumeData = [];
+const volumeData: { month: string; volume: number }[] = [];
 
-const pipelinePieData = [];
+const pipelinePieData: { name: string; value: number; percent: string; color: string }[] = [];
 
-const qualityMetrics = [];
+const qualityMetrics: { name: string; score: string }[] = [];
 
 const PAGE_DATASET = { DW_MILESTONES, DW_RECENT_PIPELINES, DW_TOP_SOURCES, volumeData, pipelinePieData, qualityMetrics };
 

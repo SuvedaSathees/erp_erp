@@ -87,9 +87,9 @@ const DECISION_TABS = [
   "Outcome",
 ] as const;
 
-const impactData = [];
+const impactData: { metric: string; current: number; optionA: number; optionB: number; optionC: number }[] = [];
 
-const forecastDemandData = [];
+const forecastDemandData: { month: string; historical: number; forecast: null; upper: null; lower: null }[] = [];
 
 const PAGE_DATASET = { DSS_KPIS, DSS_RECENT_DECISIONS, DSS_OPTIONS, DSS_RISKS, DSS_ACTIONS, impactData, forecastDemandData };
 

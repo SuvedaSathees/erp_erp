@@ -128,7 +128,7 @@ function BudgetControlFormPage() {
   const [filterFY, setFilterFY] = useState("2026-27");
   const [filterStatus, setFilterStatus] = useState("Approved");
   const [filterCurrency, setFilterCurrency] = useState("INR - ₹");
-  const [filterOwner, setFilterOwner] = useState("Arun Kumar");
+  const [filterOwner, setFilterOwner] = useState("");
   const [filterController, setFilterController] = useState("Ramesh Babu");
 
   // Modals

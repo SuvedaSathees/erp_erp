@@ -325,7 +325,7 @@ function RfqQuotationPage() {
   const [docUploadForm, setDocUploadForm] = useState({
     name: "",
     type: "RFQ Document",
-    user: "Rahul Sharma",
+    user: "",
   });
 
   const handleUploadDocument = (e: React.FormEvent) => {
@@ -336,12 +336,12 @@ function RfqQuotationPage() {
       name: fileName,
       type: docUploadForm.type,
       size: `${(Math.random() * 2 + 0.4).toFixed(1)} MB`,
-      user: docUploadForm.user || "Rahul Sharma",
+      user: docUploadForm.user || "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
     };
     setDocumentsList([newDoc, ...documentsList]);
     setShowUploadDocModal(false);
-    setDocUploadForm({ name: "", type: "RFQ Document", user: "Rahul Sharma" });
+    setDocUploadForm({ name: "", type: "RFQ Document", user: "" });
     toast.success(`Document '${fileName}' uploaded to RFQ docket successfully!`);
   };
 

@@ -170,7 +170,7 @@ function BudgetingPage() {
     totalBudget: 0,
     type: "Original",
     status: "Active",
-    createdBy: "Amit Mehra",
+    createdBy: "",
   });
 
   const [newVersionInput, setNewVersionInput] = useState<{
@@ -184,7 +184,7 @@ function BudgetingPage() {
     name: "",
     type: "Revision",
     totalBudget: 0,
-    createdBy: "Amit Mehra",
+    createdBy: "",
   });
 
   // Queries
@@ -230,7 +230,7 @@ function BudgetingPage() {
         totalBudget: 0,
         type: "Original",
         status: "Active",
-        createdBy: "Amit Mehra",
+        createdBy: "",
       });
       queryClient.invalidateQueries({ queryKey: ["budgeting"] });
     },
@@ -247,7 +247,7 @@ function BudgetingPage() {
         name: "",
         type: "Revision",
         totalBudget: 0,
-        createdBy: "Amit Mehra",
+        createdBy: "",
       });
       queryClient.invalidateQueries({ queryKey: ["budgeting"] });
     },

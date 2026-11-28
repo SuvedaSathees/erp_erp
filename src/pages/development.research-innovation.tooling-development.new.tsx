@@ -160,7 +160,7 @@ Workflow Status: ${record.workflowStatus}
 Manufacturing Plant: ${record.manufacturingPlant}
 Production Line: ${record.productionLine}
 Product Family: ${record.productFamily}
-Design Engineer: ${record.toolDesignEngineer?.name || record.designEngineer?.name || "Rahul Sharma"}
+Design Engineer: ${record.toolDesignEngineer?.name || record.designEngineer?.name || ""}
 Development Stage: ${record.developmentStage}
 Priority: ${record.priority}
 Next Review Date: ${record.nextReviewDate}
@@ -257,7 +257,7 @@ Commissioning Score: ${record.commissioningScore || record.readinessScore || 86}
                 </span>
                 <span className="whitespace-nowrap">Plant: <strong className="text-foreground">{record.manufacturingPlant}</strong></span>
                 <span className="text-muted-foreground/60">•</span>
-                <span className="whitespace-nowrap">Engineer: <strong className="text-foreground">{record.toolDesignEngineer?.name || record.designEngineer?.name || "Rahul Sharma"}</strong></span>
+                <span className="whitespace-nowrap">Engineer: <strong className="text-foreground">{record.toolDesignEngineer?.name || record.designEngineer?.name || ""}</strong></span>
                 <span className="text-muted-foreground/60">•</span>
                 <span className="whitespace-nowrap">Line: <strong className="text-foreground">{record.productionLine}</strong></span>
               </div>

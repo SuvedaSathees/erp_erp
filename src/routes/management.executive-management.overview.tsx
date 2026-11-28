@@ -55,9 +55,9 @@ export const Route = createFileRoute("/management/executive-management/overview"
   component: ExecutiveOverviewPage,
 });
 
-const QUARTERLY_TRENDS = [];
+const QUARTERLY_TRENDS: { quarter: string; revenue: number; ebitda: number; netProfit: number }[] = [];
 
-const REVENUE_BY_STREAM = [];
+const REVENUE_BY_STREAM: { name: string; value: number; color: string }[] = [];
 
 const PAGE_DATASET = { QUARTERLY_TRENDS, REVENUE_BY_STREAM };
 

@@ -70,6 +70,7 @@ import {
 } from "@/services/projectPlanningService";
 import { logPageAction, emailPageReport, savePageState } from "@/lib/pageActions";
 
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/project-management/project-planning")({
   head: () => ({
     meta: [
@@ -222,7 +223,7 @@ ${record.wbsList.map((w, idx) => `    <Task>
       version: "V1.0",
       status: "Planned",
       percent: 0,
-      owner: "Arun Kumar",
+      owner: "",
       department: "Project Management Office",
       businessUnit: "Renewable Energy Solutions",
       plannedStart: "01 Sep 2026",
@@ -492,9 +493,7 @@ ${record.wbsList.map((w) => `${w.code} ${w.name} (${w.weightage}% weightage) - $
                     onChange={(e) => setRecord({ ...record, projectManager: e.target.value })}
                     className="h-7 w-full text-xs font-medium rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2 mt-0.5"
                   >
-                    <option value="Arun Kumar">Arun Kumar</option>
-                    <option value="Vikram Malhotra">Vikram Malhotra</option>
-                    <option value="Devendra Sahu">Devendra Sahu</option>
+                    <TeamMemberOptions current={record.projectManager} />
                   </select>
                 </div>
 

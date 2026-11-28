@@ -50,8 +50,8 @@ export function CreateNcrModal({
   const [defectQty, setDefectQty] = useState(2);
   const [plant, setPlant] = useState("Chennai Plant");
   const [department, setDepartment] = useState("Production");
-  const [reportedBy, setReportedBy] = useState("Rajesh K");
-  const [responsibleOwner, setResponsibleOwner] = useState("Priya S");
+  const [reportedBy, setReportedBy] = useState("");
+  const [responsibleOwner, setResponsibleOwner] = useState("");
   const [dueDate, setDueDate] = useState("20-Sep-2026");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -78,7 +78,7 @@ export function CreateNcrModal({
       location: "Assembly Line 1",
       reportedBy,
       responsibleOwner,
-      qualityEngineer: "Arun K",
+      qualityEngineer: "",
       priority,
       severity,
       ncrStatus: "Open",

@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 
 export const IpqcNcrCapaTab: React.FC = () => {
   const approvalRoles = [
-    { role: "Production Operator", person: "Rajesh K", action: "Process execution and parameter setup", status: "Verified" },
-    { role: "Quality Inspector", person: "Priya S", action: "Dimensional & functional in-process check", status: "Signed Off" },
-    { role: "Quality Engineer", person: "Arun K", action: "Statistical capability & Cpk confirmation", status: "Approved" },
+    { role: "Production Operator", person: "", action: "Process execution and parameter setup", status: "Verified" },
+    { role: "Quality Inspector", person: "", action: "Dimensional & functional in-process check", status: "Signed Off" },
+    { role: "Quality Engineer", person: "", action: "Statistical capability & Cpk confirmation", status: "Approved" },
     { role: "Quality Manager", person: "K. Priya", action: "NCR disposition & deviation sign-off", status: "Pending Final Review" },
-    { role: "Production Manager", person: "Suresh N", action: "Process recovery & schedule alignment", status: "Notified" },
+    { role: "Production Manager", person: "", action: "Process recovery & schedule alignment", status: "Notified" },
   ];
 
   return (

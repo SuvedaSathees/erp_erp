@@ -57,15 +57,15 @@ export const Route = createFileRoute("/management/strategy-management/strategic-
   component: StrategicInitiativesPage,
 });
 
-const portfolioDonutData = [];
+const portfolioDonutData: { name: string; value: number; percentage: number; color: string }[] = [];
 
-const themeWiseData = [];
+const themeWiseData: { name: string; count: number }[] = [];
 
-const budgetVsActualData = [];
+const budgetVsActualData: { quarter: string; budget: number; actual: number }[] = [];
 
-const benefitsDonutData = [];
+const benefitsDonutData: { name: string; value: number; color: string }[] = [];
 
-const INITIATIVE_REGISTER = [];
+const INITIATIVE_REGISTER: { id: number; code: string; name: string; cat: string; obj: string; owner: string; start: string; end: string; prog: number; st: string }[] = [];
 
 const PAGE_DATASET = { portfolioDonutData, themeWiseData, budgetVsActualData, benefitsDonutData, initiatives: INITIATIVE_REGISTER };
 

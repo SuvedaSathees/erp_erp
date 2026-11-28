@@ -173,32 +173,7 @@ const CATEGORY_DISTRIBUTION = [
   { name: "Waste & Circular", value: 14, color: "#8B5CF6" },
 ];
 
-const RECENT_ACTIVITIES = [
-  {
-    user: "Dr. Vikram Patel",
-    action: "Generated & published SEBI BRSR Core Disclosures (.pdf)",
-    time: "14m ago",
-    avatar: "VP",
-  },
-  {
-    user: "Priya Sharma",
-    action: "Shared Corporate GHG Inventory with Deloitte Assurance Team",
-    time: "2h ago",
-    avatar: "PS",
-  },
-  {
-    user: "Automated Job",
-    action: "Compiled weekly ISO 50001 Energy Performance ledger",
-    time: "1d ago",
-    avatar: "AJ",
-  },
-  {
-    user: "Suresh Menon",
-    action: "Exported Hazardous Waste Manifest yellow forms (.xlsx)",
-    time: "2d ago",
-    avatar: "SM",
-  },
-];
+const RECENT_ACTIVITIES: { user: string; action: string; time: string; avatar: string }[] = [];
 
 const SCHEDULED_REPORTS_DATA = [
   {
@@ -233,44 +208,7 @@ const SCHEDULED_REPORTS_DATA = [
   },
 ];
 
-const RECENT_RUNS_DATA = [
-  {
-    runId: "RUN-2026-904",
-    name: "SEBI BRSR Core Comprehensive Disclosures",
-    format: "PDF",
-    date: "2026-09-26 14:32",
-    duration: "1.4s",
-    user: "Dr. Vikram Patel",
-    status: "Completed",
-  },
-  {
-    runId: "RUN-2026-903",
-    name: "Corporate GHG Inventory & Scopes 1, 2 & 3 Ledger",
-    format: "XLSX",
-    date: "2026-09-25 11:15",
-    duration: "2.1s",
-    user: "Priya Sharma",
-    status: "Completed",
-  },
-  {
-    runId: "RUN-2026-902",
-    name: "ISO 50001 Energy Performance & Specific Consumption",
-    format: "PDF",
-    date: "2026-09-24 16:48",
-    duration: "1.1s",
-    user: "Rajesh Kannan",
-    status: "Completed",
-  },
-  {
-    runId: "RUN-2026-901",
-    name: "Water Balance & Zero Liquid Discharge (ZLD) Audit",
-    format: "PDF",
-    date: "2026-09-23 09:20",
-    duration: "0.9s",
-    user: "Dr. Vikram Patel",
-    status: "Completed",
-  },
-];
+const RECENT_RUNS_DATA: { runId: string; name: string; format: string; date: string; duration: string; user: string; status: string }[] = [];
 
 const SHARED_LOGS_DATA = [
   {

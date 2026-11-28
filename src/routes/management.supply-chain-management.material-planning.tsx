@@ -276,7 +276,7 @@ function MaterialPlanningPage() {
   const [version, setVersion] = useState("1");
   const [businessUnit, setBusinessUnit] = useState("Electro Mobility");
   const [plant, setPlant] = useState("Main Manufacturing Plant");
-  const [planner, setPlanner] = useState("Priya Sharma");
+  const [planner, setPlanner] = useState("");
   const [planStatus, setPlanStatus] = useState("Under Review");
 
   // Search & Filter

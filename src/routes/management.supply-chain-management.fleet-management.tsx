@@ -139,6 +139,7 @@ import { exportPageReport } from "@/lib/recordExport";
 import { discardPageChanges, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
 
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/supply-chain-management/fleet-management")({
   head: () => ({
     meta: [
@@ -235,7 +236,7 @@ function FleetPage() {
   const [fleetCategory, setFleetCategory] = useState("Heavy Commercial Vehicle");
   const [ownershipType, setOwnershipType] = useState("Company Owned");
   const [businessUnit, setBusinessUnit] = useState("Magnertia Manufacturing");
-  const [fleetManager, setFleetManager] = useState("Gurpreet Singh");
+  const [fleetManager, setFleetManager] = useState("");
   const [vehicleStatus, setVehicleStatus] = useState("On Trip");
   const [gpsStatus] = useState("● Online");
   const [priority, setPriority] = useState("High");
@@ -1382,8 +1383,7 @@ function FleetPage() {
             <div>
               <Label className="text-xs">Select Certified Driver</Label>
               <select className="w-full h-8 px-2 rounded border text-xs bg-background">
-                <option>Manpreet Singh (DL-KA0120120012345 - Heavy Commerical)</option>
-                <option>Suresh Patel (DL-TN0920150045612 - Heavy)</option>
+                <TeamMemberOptions />
               </select>
             </div>
             <div>

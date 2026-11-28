@@ -472,11 +472,7 @@ function ComplaintManagementPage() {
                 Audit Trail & Activity Log
               </h4>
               <div className="space-y-2">
-                {[
-                  { date: "15 May 2024, 02:30 PM", user: "Rajesh Kulkarni", msg: "OTA Firmware v2.4 patch flashed successfully. Ambient temperature stable at 38°C." },
-                  { date: "13 May 2024, 11:00 AM", user: "Sandeep Iyer", msg: "5-Why RCA completed and reviewed with QA Lead." },
-                  { date: "12 May 2024, 09:15 AM", user: "Amit Verma (Tata Steel)", msg: "Complaint logged via customer portal." },
-                ].map((item, idx) => (
+                {([] as { date: string; user: string; msg: string }[]).map((item, idx) => (
                   <div key={idx} className="p-2.5 bg-muted/15 rounded-lg border border-border flex justify-between items-center text-[11px]">
                     <div className="space-y-0.5">
                       <span className="font-semibold text-foreground">{item.user}</span>

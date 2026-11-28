@@ -152,7 +152,7 @@ function TaxManagementPage() {
     taxType: "GST",
     period: "May 2025",
     returnAmount: 0,
-    filedBy: "Amit Mehra",
+    filedBy: "",
   });
 
   const [newPaymentInput, setNewPaymentInput] = useState({
@@ -209,7 +209,7 @@ function TaxManagementPage() {
         taxType: "GST",
         period: "May 2025",
         returnAmount: 0,
-        filedBy: "Amit Mehra",
+        filedBy: "",
       });
       queryClient.invalidateQueries({ queryKey: ["tax"] });
     },

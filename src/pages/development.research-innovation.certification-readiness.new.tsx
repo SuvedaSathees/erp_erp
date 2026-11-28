@@ -181,10 +181,10 @@ const DEFAULT_CERTIFICATION_RECORD: CertificationReadinessRecord = {
 
   linkedProductId: "Smart EV Charger AC 7kW",
   linkedTestingId: "TV-2024-0075",
-  complianceManagerName: "Rahul Sharma",
+  complianceManagerName: "",
   complianceManagerAvatar:
     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-  certificationCoordinatorName: "Ananya Iyer",
+  certificationCoordinatorName: "",
   certificationCoordinatorAvatar:
     "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
   targetMarkets: ["India", "EU", "USA"],
@@ -224,17 +224,7 @@ const DEFAULT_CERTIFICATION_RECORD: CertificationReadinessRecord = {
     },
   ],
 
-  documentsList: [
-    {
-      id: "doc1",
-      docName: "Technical File",
-      category: "Technical Documentation",
-      status: "Uploaded",
-      owner: "Rahul Sharma",
-      expiryDate: "31 Dec 2026",
-      fileName: "technical_file_v1.2.pdf",
-    },
-  ],
+  documentsList: [],
 
   labConfig: {
     id: "lab1",
@@ -275,97 +265,9 @@ const DEFAULT_CERTIFICATION_RECORD: CertificationReadinessRecord = {
     recommendation: "Ready for Certification Submission",
   },
 
-  attachments: [
-    {
-      id: "att1",
-      name: "technical_file_v1.2.pdf",
-      size: "15.5 MB",
-      type: "PDF Dossier",
-      uploadedBy: "Rahul Sharma",
-      date: "18 Jun 2024",
-      url: "#",
-    },
-    {
-      id: "att2",
-      name: "test_reports_package.zip",
-      size: "32.4 MB",
-      type: "ZIP Archive",
-      uploadedBy: "Nisha Verma",
-      date: "18 Jun 2024",
-      url: "#",
-    },
-    {
-      id: "att3",
-      name: "compliance_matrix.xlsx",
-      size: "1.2 MB",
-      type: "Spreadsheet",
-      uploadedBy: "Rahul Sharma",
-      date: "19 Jun 2024",
-      url: "#",
-    },
-    {
-      id: "att4",
-      name: "tuv_booking_confirmation.pdf",
-      size: "450 KB",
-      type: "PDF Receipt",
-      uploadedBy: "Ananya Iyer",
-      date: "20 Jun 2024",
-      url: "#",
-    },
-  ],
-  reviewers: [
-    {
-      role: "Compliance Manager",
-      person: "Rahul Sharma",
-      decision: "Approved",
-      date: "18 Jun 2024",
-      comments: "All statutory safety directives aligned.",
-    },
-    {
-      role: "Certification Coordinator",
-      person: "Ananya Iyer",
-      decision: "Approved",
-      date: "18 Jun 2024",
-      comments: "TÜV sample delivery package ready.",
-    },
-    {
-      role: "Quality Manager",
-      person: "Vikram Singh",
-      decision: "Approved with Conditions",
-      date: "19 Jun 2024",
-      comments: "Address CAPA-2024-004 thermal offset.",
-    },
-    {
-      role: "Technical Director / CTO",
-      person: "Dr. Anil Patel",
-      decision: "Pending",
-      date: "-",
-      comments: "Pending final review.",
-    },
-  ],
-  auditTrail: [
-    {
-      action: "Record Initialized",
-      details: "Initialized Certification Readiness Record CR-2024-0041.",
-      timestamp: "18 Jun 2024 10:15 AM",
-      user: "Rahul Sharma",
-      ip: "192.168.1.42",
-    },
-    {
-      action: "Standards Mapped",
-      details: "Associated IEC 61851-1, IEC 62196-2 & FCC Part 15B directives.",
-      timestamp: "18 Jun 2024 11:30 AM",
-      user: "Ananya Iyer",
-      ip: "192.168.1.55",
-    },
-    {
-      action: "Lab Schedule Updated",
-      details: "Booked 25 Jun 2024 testing slot with TÜV Rheinland.",
-      timestamp: "20 Jun 2024 02:45 PM",
-      user: "Ananya Iyer",
-      ip: "192.168.1.55",
-    },
-  ],
+  attachments: [],
+  reviewers: [{ role: "Compliance Manager", person: "", decision: "Pending", date: "", comments: "" }, { role: "Certification Coordinator", person: "", decision: "Pending", date: "", comments: "" }, { role: "Quality Manager", person: "", decision: "Pending", date: "", comments: "" }, { role: "Technical Director / CTO", person: "", decision: "Pending", date: "", comments: "" }],
+  auditTrail: [],
 };
 
 export function CertificationReadinessNewPage({
@@ -531,7 +433,7 @@ export function CertificationReadinessNewPage({
       name: uploadFileName.endsWith(".pdf") || uploadFileName.endsWith(".zip") || uploadFileName.endsWith(".xlsx") ? uploadFileName : `${uploadFileName}.pdf`,
       size: uploadFileSize,
       type: uploadFileType,
-      uploadedBy: "Rahul Sharma",
+      uploadedBy: "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       url: "#",
     };
@@ -1878,11 +1780,7 @@ export function CertificationReadinessNewPage({
                 {/* Audit trail entries */}
                 <div className="mt-4 pt-3 border-t border-border/60 space-y-2">
                   <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block">Recent Audit Logs:</span>
-                  {[
-                    { action: "Record Initialized", details: "Initialized Certification Readiness Record CR-2024-0041.", timestamp: "18 Jun 2024 10:15 AM", user: "Rahul Sharma", ip: "192.168.1.42" },
-                    { action: "Standards Mapped", details: "Associated IEC 61851-1, IEC 62196-2 & FCC Part 15B directives.", timestamp: "18 Jun 2024 11:30 AM", user: "Ananya Iyer", ip: "192.168.1.55" },
-                    { action: "Lab Schedule Updated", details: "Booked 25 Jun 2024 testing slot with TÜV Rheinland.", timestamp: "20 Jun 2024 02:45 PM", user: "Ananya Iyer", ip: "192.168.1.55" },
-                  ].map((aud) => (
+                  {([] as { action: string; details: string; timestamp: string; user: string; ip: string }[]).map((aud) => (
                     <div key={aud.action} className="rounded-lg border p-2 text-xs flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
                       <div>
                         <span className="font-bold text-slate-900 dark:text-white block text-[11px]">{aud.action}</span>

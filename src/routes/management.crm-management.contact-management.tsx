@@ -392,56 +392,7 @@ const EMPTY_CONTACT: ContactRecord = {
   lastContactedDate: "",
 };
 
-const RECENT_ACTIVITIES = [
-  {
-    id: "ACT-101",
-    time: "18 Apr 2024 02:30 PM",
-    type: "Meeting",
-    subject: "Product Demo - PLC Solutions",
-    outcome: "Positive",
-    outcomeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    nextAction: "Send Technical Proposal",
-    nextActionDate: "22 Apr 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-  {
-    id: "ACT-102",
-    time: "16 Apr 2024 11:15 AM",
-    type: "Email",
-    subject: "Product Brochure Shared",
-    outcome: "Information Sent",
-    outcomeColor: "bg-blue-50 text-blue-700 border-blue-200",
-    nextAction: "Follow-up Call",
-    nextActionDate: "20 Apr 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-  {
-    id: "ACT-103",
-    time: "15 Apr 2024 10:30 AM",
-    type: "Call",
-    subject: "Initial Discussion",
-    outcome: "Interested",
-    outcomeColor: "bg-blue-50 text-primary border-blue-200",
-    nextAction: "Schedule Demo",
-    nextActionDate: "18 Apr 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-  {
-    id: "ACT-104",
-    time: "10 Apr 2024 04:00 PM",
-    type: "Note",
-    subject: "Requirement Understanding",
-    outcome: "Requirement Captured",
-    outcomeColor: "bg-amber-50 text-amber-700 border-amber-200",
-    nextAction: "Prepare Solution",
-    nextActionDate: "15 Apr 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-];
+const RECENT_ACTIVITIES: { id: string; time: string; type: string; subject: string; outcome: string; outcomeColor: string; nextAction: string; nextActionDate: string; assignedTo: string; status: string }[] = [];
 
 function ContactManagementPage() {
   const contactsQuery = useQuery({

@@ -160,7 +160,7 @@ const INITIAL_TICKET: SupportTicketRecord = {
   id: "",
   ticketNumber: "",
   ticketType: "",
-  status: "",
+  status: "New",
   ticketSubject: "",
   priority: "Medium",
   customerName: "",
@@ -217,13 +217,7 @@ const INITIAL_TICKET: SupportTicketRecord = {
   feedbackQuote: "",
 };
 
-const RECENT_ACTIVITIES = [
-  { time: "16 Apr 2024 12:20 PM", type: "Phone Call", desc: "Initial issue logged by customer", by: "Ankit Verma", outcome: "Information Captured", next: "Ticket Created", status: "Completed" },
-  { time: "16 Apr 2024 12:45 PM", type: "Assigned", desc: "Ticket assigned to Level 2 Support", by: "System", outcome: "Assigned to Vikram Singh", next: "Acknowledge", status: "Completed" },
-  { time: "16 Apr 2024 01:10 PM", type: "Acknowledged", desc: "Ticket acknowledged to customer", by: "Vikram Singh", outcome: "Customer Notified", next: "Start Diagnosis", status: "Completed" },
-  { time: "16 Apr 2024 02:15 PM", type: "Diagnosis", desc: "Remote access and log analysis", by: "Vikram Singh", outcome: "Issue Identified", next: "Fix Power Module", status: "In Progress" },
-  { time: "16 Apr 2024 03:00 PM", type: "Note Added", desc: "Replacement part required", by: "Vikram Singh", outcome: "Part Identified", next: "Raise Part Request", status: "In Progress" },
-];
+const RECENT_ACTIVITIES: { time: string; type: string; desc: string; by: string; outcome: string; next: string; status: string }[] = [];
 
 const PARTS_SERVICE_DATA = [
   { part: "Power Supply Module", partNo: "PSM-60KW-01", reqQty: 1, issuedQty: 0, status: "Pending", color: "bg-amber-100 text-amber-800" },

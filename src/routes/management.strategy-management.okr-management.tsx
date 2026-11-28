@@ -59,11 +59,11 @@ export const Route = createFileRoute("/management/strategy-management/okr-manage
   component: OkrManagementPage,
 });
 
-const progressTrend = [];
+const progressTrend: { month: string; planned: number; actual: number; target: number }[] = [];
 
-const statusData = [];
+const statusData: { name: string; value: number; percentage: number; color: string }[] = [];
 
-const deptPerformanceData = [];
+const deptPerformanceData: { dept: string; onTrack: number; atRisk: number; offTrack: number; completed: number }[] = [];
 
 
 

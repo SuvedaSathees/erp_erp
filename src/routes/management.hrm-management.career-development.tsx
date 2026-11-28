@@ -168,11 +168,7 @@ const MILESTONES = [
   { title: "Promotion Gate Review for Lead Engineer Role", target: "30 Sep 2026", progress: 0, status: "Upcoming" },
 ];
 
-const CAREER_REVIEWS = [
-  { date: "15 Mar 2024", reviewer: "Arun Kumar", readiness: "70%", recommendation: "Continue development plan" },
-  { date: "15 Sep 2023", reviewer: "Arun Kumar", readiness: "60%", recommendation: "Focus on leadership skills" },
-  { date: "15 Mar 2023", reviewer: "Arun Kumar", readiness: "50%", recommendation: "Build technical depth" },
-];
+const CAREER_REVIEWS: { date: string; reviewer: string; readiness: string; recommendation: string }[] = [];
 
 function CareerDevelopmentPage() {
   const [activeTab, setActiveTab] = useState<string>("path");

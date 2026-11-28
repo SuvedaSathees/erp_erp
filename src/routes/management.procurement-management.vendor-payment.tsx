@@ -203,7 +203,7 @@ function VendorPaymentPage() {
   const [docUploadForm, setDocUploadForm] = useState({
     name: "",
     type: "Payment Voucher",
-    user: "Neha Gupta",
+    user: "",
   });
 
   // Actions
@@ -258,7 +258,7 @@ function VendorPaymentPage() {
     };
     setDocuments([newDoc, ...documents]);
     setShowUploadDocModal(false);
-    setDocUploadForm({ name: "", type: "Payment Voucher", user: "Neha Gupta" });
+    setDocUploadForm({ name: "", type: "Payment Voucher", user: "" });
     toast.success(`Document '${fileName}' attached to Vendor Payment docket!`);
   };
 

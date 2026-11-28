@@ -155,7 +155,7 @@ function ISOComplianceManagementPage() {
   const [newFindingSeverity, setNewFindingSeverity] = useState<ISOAuditFindingItem["severity"]>("Minor");
 
   const [newCAPATitle, setNewCAPATitle] = useState("");
-  const [newCAPAOwner, setNewCAPAOwner] = useState("Ramesh S");
+  const [newCAPAOwner, setNewCAPAOwner] = useState("");
   const [newCAPADueDate, setNewCAPADueDate] = useState("30-Oct-2026");
 
   const [newDocName, setNewDocName] = useState("");

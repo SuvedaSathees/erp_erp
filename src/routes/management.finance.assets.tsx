@@ -152,7 +152,7 @@ function FixedAssetsPage() {
     assetCode: "",
     transferDate: new Date().toISOString().substring(0, 10),
     destinationLocation: "Warehouse",
-    authorizedBy: "Amit Mehra",
+    authorizedBy: "",
   });
 
   const [disposeInput, setDisposeInput] = useState({
@@ -171,7 +171,7 @@ function FixedAssetsPage() {
 
   const [depInput, setDepInput] = useState({
     method: "Straight Line",
-    executedBy: "Amit Mehra",
+    executedBy: "",
   });
 
   // Queries
@@ -253,7 +253,7 @@ function FixedAssetsPage() {
         assetCode: "",
         transferDate: new Date().toISOString().substring(0, 10),
         destinationLocation: "Warehouse",
-        authorizedBy: "Amit Mehra",
+        authorizedBy: "",
       });
       queryClient.invalidateQueries({ queryKey: ["fixed-assets"] });
     },

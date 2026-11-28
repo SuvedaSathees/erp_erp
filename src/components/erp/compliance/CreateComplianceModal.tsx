@@ -38,7 +38,7 @@ export function CreateComplianceModal({
   const [category, setCategory] = useState<ComplianceCategory>("ISO Standard");
   const [complianceType, setComplianceType] = useState<ComplianceType>("Mandatory");
   const [riskLevel, setRiskLevel] = useState<RiskLevel>("High");
-  const [responsibleOwner, setResponsibleOwner] = useState("Dr. Anita Desai");
+  const [responsibleOwner, setResponsibleOwner] = useState("");
   const [department, setDepartment] = useState("Quality Assurance & Operations");
   const [scope, setScope] = useState("Applies to automotive electrical drives, firmware controllers, and assembly facilities.");
   const [isLoading, setIsLoading] = useState(false);

@@ -220,7 +220,7 @@ export function SimulationAnalysisNewPage({
   // Upload Form Inputs
   const [uploadName, setUploadName] = useState("");
   const [uploadCategory, setUploadCategory] = useState("Mesh Report");
-  const [uploadUploader, setUploadUploader] = useState("Rahul Sharma");
+  const [uploadUploader, setUploadUploader] = useState("");
 
   // Add Reviewer Form Inputs
   const [newReviewerRole, setNewReviewerRole] = useState("");
@@ -382,7 +382,7 @@ export function SimulationAnalysisNewPage({
       name: uploadName.includes(".") ? uploadName : `${uploadName}.pdf`,
       size: "3.4 MB",
       type: uploadName.endsWith(".step") || uploadName.endsWith(".zip") ? "CAD" : "PDF",
-      uploadedBy: uploadUploader || "Rahul Sharma",
+      uploadedBy: uploadUploader || "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       url: "#",
     };

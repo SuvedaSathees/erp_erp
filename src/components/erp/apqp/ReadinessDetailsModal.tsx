@@ -55,13 +55,7 @@ export const ReadinessDetailsModal: React.FC<ReadinessDetailsModalProps> = ({
           icon: FileCheck,
           color: "#10b981",
           description: "CAD geometry, 3D stack-up tolerances, BOM structure, and DFMEA critical characteristics.",
-          items: [
-            { name: "3D CAD Model Geometry Finalized", target: "100%", actual: "94%", status: "Pass", owner: "Neha Reddy" },
-            { name: "Engineering BOM Hierarchy Released", target: "Released", actual: "Released", status: "Pass", owner: "K. Raman" },
-            { name: "DFMEA High RPN Mitigation (RPN < 100)", target: "Max 100", actual: "Max 48", status: "Pass", owner: "Neha Reddy" },
-            { name: "Material & Resin Certification Verified", target: "100%", actual: "100%", status: "Pass", owner: "S. Swaminathan" },
-            { name: "Design Validation Plan & Report (DVP&R)", target: "Approved", actual: "In Progress (90%)", status: "In Progress", owner: "Rahul Sharma" },
-          ] as ChecklistItem[],
+          items: [] as ChecklistItem[],
         };
       case "validation":
         return {
@@ -71,13 +65,7 @@ export const ReadinessDetailsModal: React.FC<ReadinessDetailsModalProps> = ({
           icon: Factory,
           color: "#3b82f6",
           description: "Production trial runs, process capability study (Cpk), and PPAP Level 3 element readiness.",
-          items: [
-            { name: "PPAP Level 3 Submission Dossier", target: "Level 3", actual: "Level 3 (16/18 elements)", status: "In Progress", owner: "Arun Kumar" },
-            { name: "Pilot Trial Production Run (50 Units)", target: "Passed", actual: "Passed (Zero Critical Defect)", status: "Pass", owner: "Vikram Singh" },
-            { name: "Process Capability Index (Cpk)", target: "≥ 1.67", actual: "1.82", status: "Pass", owner: "Arun Kumar" },
-            { name: "Gage R&R Measurement Systems Analysis", target: "< 10%", actual: "8.4%", status: "Pass", owner: "Arun Kumar" },
-            { name: "IP67 Weatherproof Chamber Validation", target: "Certified", actual: "Certified (IEC 60529)", status: "Pass", owner: "External Lab" },
-          ] as ChecklistItem[],
+          items: [] as ChecklistItem[],
         };
       case "supplier":
         return {
@@ -87,13 +75,7 @@ export const ReadinessDetailsModal: React.FC<ReadinessDetailsModalProps> = ({
           icon: Users,
           color: "#f97316",
           description: "Vendor qualification audits, supplier PPAP approvals, component quality PPM, and delivery readiness.",
-          items: [
-            { name: "Tier-1 Critical Suppliers Audited", target: "12 / 12", actual: "12 / 12 Audited", status: "Pass", owner: "Priya Nair" },
-            { name: "Incoming Component Defect PPM", target: "< 50 PPM", actual: "< 25 PPM", status: "Pass", owner: "K. Priya" },
-            { name: "Supplier PPAP Level 3 Warrants", target: "100% Signed", actual: "11 / 12 Signed", status: "In Progress", owner: "Priya Nair" },
-            { name: "Critical Semiconductor Allocation Risk", target: "Secured", actual: "26 Weeks Buffer", status: "Pass", owner: "Procurement" },
-            { name: "Tooling Capacity Verification (Run-at-Rate)", target: "≥ 1500 pcs/mo", actual: "1800 pcs/mo", status: "Pass", owner: "Priya Nair" },
-          ] as ChecklistItem[],
+          items: [] as ChecklistItem[],
         };
       case "risk":
         return {
@@ -103,13 +85,7 @@ export const ReadinessDetailsModal: React.FC<ReadinessDetailsModalProps> = ({
           icon: ShieldAlert,
           color: "#ef4444",
           description: "PFMEA failure mode rankings, error-proofing (Poka-Yoke), control plan triggers, and safety characteristics.",
-          items: [
-            { name: "Maximum PFMEA Risk Priority Number (RPN)", target: "< 100", actual: "84 (Thermal Overload)", status: "Pass", owner: "Vikram Singh" },
-            { name: "Critical Safety Characteristics Identified", target: "0 Uncontrolled", actual: "0 Open Risks", status: "Pass", owner: "Vikram Singh" },
-            { name: "Poke-Yoke Sensor Gates on Station 2 & 4", target: "Active", actual: "Active & Interlocked", status: "Pass", owner: "Automation Team" },
-            { name: "Control Plan Linkage to Operator SOPs", target: "100%", actual: "100% Synced", status: "Pass", owner: "Quality Lead" },
-            { name: "Supply Chain Contingency & Alternate Tooling", target: "Documented", actual: "Review Pending", status: "In Progress", owner: "Rahul Sharma" },
-          ] as ChecklistItem[],
+          items: [] as ChecklistItem[],
         };
       case "cost":
         return {
@@ -119,13 +95,7 @@ export const ReadinessDetailsModal: React.FC<ReadinessDetailsModalProps> = ({
           icon: Calculator,
           color: "#14b8a6",
           description: "Unit manufacturing BOM cost, tooling capex budget variance, cycle times, and scrap rate projections.",
-          items: [
-            { name: "Target Unit Manufacturing Cost", target: "Within Target", actual: "-2.4% Favorable", status: "Pass", owner: "Finance & Costing" },
-            { name: "Tooling & Assembly Fixture Capex", target: "On Budget", actual: "On Budget ($145k / $150k)", status: "Pass", owner: "Vikram Singh" },
-            { name: "Production Cycle Time per Unit", target: "≤ 14.5 min", actual: "13.8 min", status: "Pass", owner: "Industrial Eng" },
-            { name: "First Pass Scrap Budget Allowance", target: "≤ 1.0%", actual: "0.8%", status: "Pass", owner: "Manufacturing QA" },
-            { name: "Packaging & Logistics Distribution Cost", target: "Approved", actual: "Optimized Flat-Pack", status: "Pass", owner: "Logistics Lead" },
-          ] as ChecklistItem[],
+          items: [] as ChecklistItem[],
         };
     }
   };

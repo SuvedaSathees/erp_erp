@@ -113,13 +113,7 @@ const procurementSubmodules = [
 ];
 
 /* Recent Requisitions Ledger Data */
-const recentRequisitions = [
-  { id: "PR-2026-000145", title: "Electrical Contactors & Relays for EV Chargers", requester: "Rahul Sharma", dept: "Engineering", priority: "Critical", estValue: "₹ 4,85,000", budgetCheck: "Approved", status: "Approved", date: "Today, 10:30 AM" },
-  { id: "PR-2026-000144", title: "Precision CNC Aluminum Enclosures (Batch 4)", requester: "Sneha Iyer", dept: "Manufacturing", priority: "High", estValue: "₹ 12,40,000", budgetCheck: "Approved", status: "In Approval", date: "Yesterday, 04:15 PM" },
-  { id: "PR-2026-000143", title: "Server Rack Battery Backup Units (10kVA)", requester: "Amit Patel", dept: "IT Infrastructure", priority: "Medium", estValue: "₹ 8,90,000", budgetCheck: "Warning (92%)", status: "Budget Check", date: "26 Apr 2026" },
-  { id: "PR-2026-000142", title: "Automated SMT Stencil Cleaning Solvent", requester: "Priya Nair", dept: "Quality Assurance", priority: "Low", estValue: "₹ 1,75,000", budgetCheck: "Approved", status: "Draft", date: "25 Apr 2026" },
-  { id: "PR-2026-000141", title: "Annual Factory HVAC Maintenance Contract", requester: "Vikas Reddy", dept: "Facilities", priority: "Medium", estValue: "₹ 6,50,000", budgetCheck: "Approved", status: "PO Created", date: "24 Apr 2026" },
-];
+const recentRequisitions: { id: string; title: string; requester: string; dept: string; priority: string; estValue: string; budgetCheck: string; status: string; date: string }[] = [];
 
 function ProcurementOverviewPage() {
   const kpiQuery = useQuery({
@@ -165,7 +159,7 @@ function ProcurementOverviewPage() {
 
   const [newPR, setNewPR] = useState({
     title: "",
-    requester: "Rahul Sharma",
+    requester: "",
     dept: "Engineering",
     priority: "High",
     estValue: "",
@@ -197,7 +191,7 @@ function ProcurementOverviewPage() {
     setShowNewPRModal(false);
     setNewPR({
       title: "",
-      requester: "Rahul Sharma",
+      requester: "",
       dept: "Engineering",
       priority: "High",
       estValue: "",

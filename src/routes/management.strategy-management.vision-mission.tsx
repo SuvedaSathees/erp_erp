@@ -67,11 +67,11 @@ export const Route = createFileRoute("/management/strategy-management/vision-mis
   component: VisionMissionPage,
 });
 
-const alignmentData = [];
+const alignmentData: { name: string; value: number; color: string }[] = [];
 
-const objectivesProgressData = [];
+const objectivesProgressData: { theme: string; target: number; actual: number }[] = [];
 
-const stakeholdersData = [];
+const stakeholdersData: { group: string; rate: number; color: string }[] = [];
 
 const VM_DETAILS = {
   formCode: "",
@@ -86,7 +86,7 @@ const VM_DETAILS = {
   mission: "",
 };
 
-const VM_VERSIONS = [];
+const VM_VERSIONS: { id: number; version: string; date: string; status: string; by: string }[] = [];
 
 const PAGE_DATASET = { alignmentData, objectivesProgressData, stakeholdersData, details: VM_DETAILS, versions: VM_VERSIONS };
 

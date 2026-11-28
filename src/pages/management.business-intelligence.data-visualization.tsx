@@ -97,11 +97,11 @@ const CHART_TYPES = [
   { name: "KPI Card", id: "kpi" },
 ];
 
-const trendData = [];
+const trendData: { month: string; ac: number; dcFast: number; wireless: number }[] = [];
 
-const revenueModelData = [];
+const revenueModelData: { name: string; value: number; color: string }[] = [];
 
-const dailyDistributionData = [];
+const dailyDistributionData: { day: string; ac: number; dcFast: number; wireless: number }[] = [];
 
 const PAGE_DATASET = { DV_KPIS, DV_CATALOG_ITEMS, CHART_TYPES, trendData, revenueModelData, dailyDistributionData };
 

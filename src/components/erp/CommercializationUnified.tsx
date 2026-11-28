@@ -196,7 +196,7 @@ export function CommercializationUnifiedPage({
   const [form, setForm] = useState<CommercializationFormInput>({
     commercializationProject: "Autonomous Docking System Commercial Rollout",
     businessUnit: "Automotive & Fleet Mobility",
-    commercializationManager: "Rahul Verma",
+    commercializationManager: "",
     launchTargetDate: "2024-11-15",
     linkedProductId: "PRD-2024-0012",
     linkedTechnologyId: "TECH-2024-0089",

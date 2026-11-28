@@ -143,7 +143,7 @@ const INITIAL_QUOTATION: QuotationRecord = {
   id: "",
   quotationNumber: "",
   quotationType: "",
-  status: "",
+  status: "Draft",
   quotationDate: "",
   validUntil: "",
   opportunityNumber: "",
@@ -179,19 +179,9 @@ const INITIAL_QUOTATION: QuotationRecord = {
   nextActionPriority: "",
 };
 
-const APPROVALS_DATA = [
-  { level: 1, approver: "Vikram Singh", role: "Sales Manager", status: "Approved", date: "15 Apr 2024 11:15 AM", remarks: "Reviewed & Approved" },
-  { level: 2, approver: "Neha Kapoor", role: "Business Head", status: "Approved", date: "15 Apr 2024 01:30 PM", remarks: "Approved with terms" },
-  { level: 3, approver: "Amit Verma", role: "Finance Head", status: "Approved", date: "15 Apr 2024 02:05 PM", remarks: "Margin Verified" },
-];
+const APPROVALS_DATA = [{ level: 1, approver: "", role: "Sales Manager", status: "Pending", date: "", remarks: "" }, { level: 2, approver: "", role: "Business Head", status: "Pending", date: "", remarks: "" }, { level: 3, approver: "", role: "Finance Head", status: "Pending", date: "", remarks: "" }];
 
-const RECENT_ACTIVITIES = [
-  { time: "16 Apr 2024 10:45 AM", type: "Viewed", subject: "Customer viewed the quotation", outcome: "Information", color: "bg-blue-100 text-blue-800", performedBy: "System" },
-  { time: "15 Apr 2024 03:25 PM", type: "Email", subject: "Quotation sent to customer", outcome: "Delivered", color: "bg-emerald-100 text-emerald-800", performedBy: "Rahul Sharma" },
-  { time: "15 Apr 2024 02:05 PM", type: "Approval", subject: "Finance approval completed", outcome: "Approved", color: "bg-emerald-100 text-emerald-800", performedBy: "Amit Verma" },
-  { time: "15 Apr 2024 01:30 PM", type: "Approval", subject: "Business head approval completed", outcome: "Approved", color: "bg-emerald-100 text-emerald-800", performedBy: "Neha Kapoor" },
-  { time: "15 Apr 2024 11:15 AM", type: "Approval", subject: "Sales manager approval completed", outcome: "Approved", color: "bg-emerald-100 text-emerald-800", performedBy: "Vikram Singh" },
-];
+const RECENT_ACTIVITIES: { time: string; type: string; subject: string; outcome: string; color: string; performedBy: string }[] = [];
 
 function QuotationsManagementPage() {
   const queryClient = useQueryClient();

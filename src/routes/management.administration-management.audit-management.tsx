@@ -40,13 +40,7 @@ const CHANGE_DETAILS_DATA = [
   { id: "CHG-2", field: "Data Access Scope", label: "Permission Boundary", type: "SecurityScope", prev: "Division Level (Engineering)", next: "Enterprise Scope (Global)", changeType: "Scope Elevation", by: "Rajeev Malhotra (CEO)", time: "15 Apr 2024 10:15:32 AM" },
 ];
 
-const AUDIT_TIMELINE_DATA = [
-  { id: "TL-1", time: "15 Apr 2024 08:30:12 AM", type: "Security", action: "MFA Verify", by: "Vikram Singh", module: "Administration", record: "USR-VIK-001", status: "Success", desc: "Hardware FIDO2 Token verified on corporate VPN", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "TL-2", time: "15 Apr 2024 09:15:20 AM", type: "Governance", action: "Entity Add", by: "Sanjay Mathur", module: "Administration", record: "ENT-USA-02", status: "Success", desc: "Corporate Legal Entity registered: Magnertia Americas Inc.", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "TL-3", time: "15 Apr 2024 09:42:15 AM", type: "Compliance", action: "Publish", by: "Meera Nair", module: "Administration", record: "FIN-POL-005", status: "Success", desc: "Travel & Expense Policy v1.2 published to staff portal", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "TL-4", time: "15 Apr 2024 10:15:32 AM", type: "Security", action: "Authorize", by: "Rajeev Malhotra", module: "Administration", record: "ROL-EXE-001", status: "Success", desc: "CTO Executive Role & global scopes granted to USR-VIK-001", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "TL-5", time: "15 Apr 2024 10:45:00 AM", type: "Document Control", action: "ECO Release", by: "Devendra Rao", module: "Administration", record: "SOP-ENG-001", status: "Success", desc: "Released SOP: High-Voltage Inverter Assembly v2.4 to manufacturing kiosks", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-];
+const AUDIT_TIMELINE_DATA: { id: string; time: string; type: string; action: string; by: string; module: string; record: string; status: string; desc: string; badge: string }[] = [];
 
 function AuditManagementPage() {
   const auditQuery = useQuery({

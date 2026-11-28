@@ -535,11 +535,7 @@ function NotificationsManagementPage() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  {(selectedNotification?.recipients || [
-                    { name: "Arun Kumar", role: "Manager", avatar: "AK" },
-                    { name: "Priya Sharma", role: "Lead", avatar: "PS" },
-                    { name: "Ramesh S", role: "Quality", avatar: "RS" },
-                  ]).map((r, idx) => (
+                  {(selectedNotification?.recipients || ([] as { name: string; role: string; avatar: string }[])).map((r, idx) => (
                     <div key={idx} className="flex flex-col items-center text-center">
                       <span className="h-7 w-7 rounded-full bg-slate-100 text-slate-700 font-bold text-[10px] flex items-center justify-center border border-slate-200">
                         {r.avatar}

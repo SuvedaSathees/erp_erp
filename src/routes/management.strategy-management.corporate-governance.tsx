@@ -50,11 +50,11 @@ export const Route = createFileRoute("/management/strategy-management/corporate-
   component: CorporateGovernancePage,
 });
 
-const BOARD_COMPOSITION = [];
+const BOARD_COMPOSITION: { name: string; value: number; percentage: number; color: string }[] = [];
 
-const SHAREHOLDING_DATA = [];
+const SHAREHOLDING_DATA: { name: string; value: number; color: string }[] = [];
 
-const GOVERNANCE_RESOLUTIONS = [];
+const GOVERNANCE_RESOLUTIONS: { id: string; subject: string; date: string; status: string }[] = [];
 
 const PAGE_DATASET = { BOARD_COMPOSITION, SHAREHOLDING_DATA, resolutions: GOVERNANCE_RESOLUTIONS };
 

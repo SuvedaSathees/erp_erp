@@ -96,7 +96,7 @@ function UserRoleManagementPage() {
     userId: "USR-2024-00456",
     userCode: "USR-VIK-001",
     username: "vikram.singh",
-    displayName: "Vikram Singh",
+    displayName: "",
     employee: "VIK001 - Vikram Singh",
     userType: "Employee",
     userCategory: "Internal",

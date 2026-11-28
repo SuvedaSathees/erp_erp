@@ -80,11 +80,11 @@ const PLANNING_STAGES = [
   { id: 8, name: "Closed", status: "pending" },
 ];
 
-const FORECAST_DATA = [];
+const FORECAST_DATA: { year: string; revenue: number; ebitda: number; netProfit: number }[] = [];
 
-const BUDGET_VS_ACTUAL_DATA = [];
+const BUDGET_VS_ACTUAL_DATA: { category: string; planned: number; actual: number }[] = [];
 
-const PLAN_OBJECTIVES = [];
+const PLAN_OBJECTIVES: { id: number; name: string; category: string; target: string; progress: number; status: string }[] = [];
 
 const PAGE_DATASET = { PLANNING_STAGES, FORECAST_DATA, BUDGET_VS_ACTUAL_DATA, objectives: PLAN_OBJECTIVES };
 
@@ -104,7 +104,7 @@ function BusinessPlanningPage() {
     unit: "EV Charging Infrastructure",
     period: "01 Apr 2026 - 31 Mar 2027",
     horizon: "1 Year",
-    owner: "Arun Kumar",
+    owner: "",
     sponsor: "R. Meenakshi (Chairperson)",
     priority: "High",
     version: "1.0",

@@ -72,7 +72,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
       inspectionLevel: "Level II",
       inspectionType: "Dimensional & Visual",
       inspectionPlan: "IQP-STTR-002",
-      inspector: "Arun K.",
+      inspector: "",
     });
     toast.success("Autofilled sample IQC receipt data");
   };

@@ -204,21 +204,9 @@ const TOP_OPPORTUNITIES = [
   { num: "OPP-2024-00019", name: "IoT Gateway Project", account: "Reliance Industries", stage: "Discovery", value: "₹ 7,50,000", prob: "30%", weighted: "₹ 2,28,000", stageColor: "bg-blue-100 text-blue-800" },
 ];
 
-const RECENT_ACTIVITIES = [
-  { time: "15 Apr 2024 11:30 AM", opp: "OPP-2024-00078", type: "Meeting", subject: "Proposal Discussion with Technical Team", outcome: "Positive", color: "bg-emerald-100 text-emerald-800", nextAction: "Send Revised Proposal", nextDate: "18 Apr 2024", owner: "Rahul Sharma" },
-  { time: "15 Apr 2024 10:15 AM", opp: "OPP-2024-00064", type: "Email", subject: "SCADA Demo Invitation", outcome: "Information Sent", color: "bg-blue-100 text-blue-800", nextAction: "Schedule Demo", nextDate: "20 Apr 2024", owner: "Vikram Singh" },
-  { time: "15 Apr 2024 09:45 AM", opp: "OPP-2024-00052", type: "Call", subject: "Commercial Discussion", outcome: "Follow-Up Required", color: "bg-amber-100 text-amber-800", nextAction: "Share Commercial Offer", nextDate: "19 Apr 2024", owner: "Neha Kapoor" },
-  { time: "15 Apr 2024 09:10 AM", opp: "OPP-2024-00031", type: "Meeting", subject: "Requirement Review Meeting", outcome: "Positive", color: "bg-emerald-100 text-emerald-800", nextAction: "Prepare Solution", nextDate: "17 Apr 2024", owner: "Ankit Verma" },
-  { time: "14 Apr 2024 05:00 PM", opp: "OPP-2024-00019", type: "Note", subject: "Initial Discussion", outcome: "In Progress", color: "bg-slate-100 text-slate-800", nextAction: "Send Presentation", nextDate: "16 Apr 2024", owner: "Pooja Mehta" },
-];
+const RECENT_ACTIVITIES: { time: string; opp: string; type: string; subject: string; outcome: string; color: string; nextAction: string; nextDate: string; owner: string }[] = [];
 
-const PIPELINE_BY_OWNER_DATA = [
-  { name: "Rahul Sharma", value: 7840000 },
-  { name: "Vikram Singh", value: 5520000 },
-  { name: "Neha Kapoor", value: 4280000 },
-  { name: "Ankit Verma", value: 3820000 },
-  { name: "Pooja Mehta", value: 3290000 },
-];
+const PIPELINE_BY_OWNER_DATA: { name: string; value: number }[] = [];
 
 function SalesPipelineManagementPage() {
   const [pipelines, setPipelines] = usePersistentState<PipelineRecord[]>("crm-management.sales-pipeline-management", "Sales Pipeline Management", "pipelines", []);

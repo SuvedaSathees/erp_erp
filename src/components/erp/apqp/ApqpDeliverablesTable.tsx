@@ -46,7 +46,7 @@ export const ApqpDeliverablesTable: React.FC<ApqpDeliverablesTableProps> = ({
     phaseNumber: 3,
     phaseName: "Phase 3: Process Design & Development",
     keyDeliverables: "",
-    owner: "Vikram Singh",
+    owner: "",
     targetDate: "30 Jun 2024",
     status: "In Progress",
     completionPercentage: 50,

@@ -2327,7 +2327,7 @@ export default function ComplianceReportingManagementPage() {
                   date: "20-Sep-2026",
                   title: "GST Return Filing - GSTR-3B (August 2026)",
                   authority: "CBIC / GST Portal",
-                  owner: "Ramesh S",
+                  owner: "",
                   daysLeft: "Due Tomorrow",
                   urgent: true,
                 },

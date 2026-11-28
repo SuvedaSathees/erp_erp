@@ -95,6 +95,7 @@ import { exportPageReport } from "@/lib/recordExport";
 import { openPageForm, openQuickActions, savePageForm } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/hrm-management/leave-management")({
   head: () => ({
     meta: [
@@ -575,7 +576,7 @@ function LeaveManagementPage() {
                         Reporting Manager <span className="text-rose-500">*</span>
                       </label>
                       <select className="w-full h-8 px-2.5 rounded-md border border-slate-200 text-xs font-semibold text-slate-900 focus:border-primary focus:outline-hidden bg-white">
-                        <option>Arun Kumar</option>
+                        <TeamMemberOptions />
                       </select>
                     </div>
                   </div>
@@ -952,7 +953,7 @@ function LeaveManagementPage() {
                 <div className="space-y-2">
                   {[
                     { employee: "Sankaranarayanan R", dates: "20 May – 24 May 2024", days: "5 Days", type: "Annual Leave" },
-                    { employee: "Karthik Subramanian", dates: "03 Jun – 04 Jun 2024", days: "2 Days", type: "Casual Leave" },
+                    { employee: "", dates: "03 Jun – 04 Jun 2024", days: "2 Days", type: "Casual Leave" },
                     { employee: "Divya Ramesh", dates: "18 Jun 2024", days: "1 Day", type: "Comp Off" },
                   ].map((tl) => (
                     <div key={tl.employee} className="flex items-center justify-between p-2.5 rounded-lg bg-white border border-slate-200">

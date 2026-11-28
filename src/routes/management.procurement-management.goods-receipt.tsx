@@ -199,7 +199,7 @@ function GoodsReceiptPage() {
   const [docUploadForm, setDocUploadForm] = useState({
     name: "",
     type: "Delivery Challan",
-    user: "Amit Verma",
+    user: "",
   });
 
   // Actions
@@ -237,7 +237,7 @@ function GoodsReceiptPage() {
     };
     setDocuments([newDoc, ...documents]);
     setShowUploadDocModal(false);
-    setDocUploadForm({ name: "", type: "Delivery Challan", user: "Amit Verma" });
+    setDocUploadForm({ name: "", type: "Delivery Challan", user: "" });
     toast.success(`Document '${fileName}' attached to Goods Receipt docket!`);
   };
 

@@ -889,11 +889,7 @@ function PayrollManagementPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {[
-                    { id: "EMP-000125", name: "Sankaranarayanan R", role: "Senior Mechanical Engineer", gross: "₹ 1,04,166", ded: "₹ 14,200", net: "₹ 89,966" },
-                    { id: "EMP-2024-0128", name: "Priya Nair", role: "Senior Software Engineer", gross: "₹ 1,87,500", ded: "₹ 26,400", net: "₹ 1,61,100" },
-                    { id: "EMP-2023-0094", name: "Arun Kumar", role: "Engineering Lead", gross: "₹ 2,25,000", ded: "₹ 34,500", net: "₹ 1,90,500" },
-                  ].map((emp) => (
+                  {([] as { id: string; name: string; role: string; gross: string; ded: string; net: string }[]).map((emp) => (
                     <tr key={emp.id} className="hover:bg-slate-50/60">
                       <td className="py-3 px-3 font-mono font-bold text-slate-900">{emp.id}</td>
                       <td className="py-3 px-3 font-bold text-slate-900">{emp.name}</td>

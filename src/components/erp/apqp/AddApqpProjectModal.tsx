@@ -37,7 +37,7 @@ export const AddApqpProjectModal: React.FC<AddApqpProjectModalProps> = ({
   const [product, setProduct] = useState("Smart EVSE Wallbox 11kW");
   const [productRevision, setProductRevision] = useState("REV-1.0");
   const [customer, setCustomer] = useState("ElectraFlow Networks Ltd.");
-  const [projectManager, setProjectManager] = useState("Arun Kumar");
+  const [projectManager, setProjectManager] = useState("");
   const [targetSopDate, setTargetSopDate] = useState("15 Nov 2026");
   const [projectScope, setProjectScope] = useState(
     "Design, validation, and full PPAP production handover of 11kW Three-Phase AC EV Charger with ISO 15118 Plug & Charge support."
@@ -49,7 +49,7 @@ export const AddApqpProjectModal: React.FC<AddApqpProjectModalProps> = ({
     setProduct("DCFC-120KW Fast Dispenser");
     setProductRevision("REV-2.0");
     setCustomer("National Grid Fleet Electrification");
-    setProjectManager("Neha Reddy");
+    setProjectManager("");
     setTargetSopDate("28 Feb 2027");
     setProjectScope(
       "Full turnkey APQP development of dual-gun 120kW CCS2 DC Fast Charger with liquid-cooled power module and ISO 9001:2015 traceability."

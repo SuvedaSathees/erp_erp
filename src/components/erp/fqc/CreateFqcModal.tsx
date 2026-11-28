@@ -49,8 +49,8 @@ export function CreateFqcModal({
     inspectionQuantity: 50,
     samplingPlan: "100% End-of-Line Inspection",
     inspectionStage: "Final Assembly & Enclosure",
-    inspector: "Rajesh K",
-    qualityEngineer: "Arun K",
+    inspector: "",
+    qualityEngineer: "",
     customerOrder: "SO-2026-0313",
     customer: "GreenMobility Pvt. Ltd.",
   });

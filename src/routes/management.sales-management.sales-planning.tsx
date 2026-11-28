@@ -429,7 +429,7 @@ function SalesPlanningPage() {
                   <label className="text-[11px] font-medium text-muted-foreground block mb-1">
                     Sales Manager <span className="text-rose-500">*</span> <span className="text-primary font-mono text-[10px]">[M]</span>
                   </label>
-                  <select defaultValue="Arun Kumar" className="w-full text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-800 focus:ring-1 focus:ring-primary focus:border-primary">
+                  <select defaultValue="" className="w-full text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-800 focus:ring-1 focus:ring-primary focus:border-primary">
                     <option>Arun Kumar</option>
                     <option>Ramesh Iyer</option>
                     <option>Kavita Shah</option>

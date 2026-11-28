@@ -153,7 +153,7 @@ function WbsFormPage() {
   const [createWbsCode, setCreateWbsCode] = useState("");
   const [createWbsName, setCreateWbsName] = useState("");
   const [createWbsType, setCreateWbsType] = useState<WbsElement["type"]>("Work Package");
-  const [createWbsOwner, setCreateWbsOwner] = useState("Suresh Kumar");
+  const [createWbsOwner, setCreateWbsOwner] = useState("");
   const [createWbsBudget, setCreateWbsBudget] = useState("₹ 3.50 L");
 
   const [isEditWbsOpen, setIsEditWbsOpen] = useState(false);

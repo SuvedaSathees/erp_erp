@@ -50,6 +50,7 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/administration-management/notifications-management")({
   head: () => ({
     meta: [
@@ -99,7 +100,7 @@ const CHANNEL_CONFIG_DATA = [
 ];
 
 const RECENT_NOTIFICATIONS_DATA = [
-  { id: "NTF-0003487", recipient: "Raghavan Sundaram", channel: "Email", status: "Delivered", sentAt: "15 Apr 2024 09:00 AM", ackAt: "15 Apr 2024 09:15 AM", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
+  { id: "NTF-0003487", recipient: "", channel: "Email", status: "Delivered", sentAt: "15 Apr 2024 09:00 AM", ackAt: "15 Apr 2024 09:15 AM", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
   { id: "NTF-0003488", recipient: "Anita Verma (CFO)", channel: "In-App", status: "Read", sentAt: "15 Apr 2024 09:01 AM", ackAt: "15 Apr 2024 09:20 AM", badge: "bg-blue-500/10 text-blue-600 border-blue-500/20" },
   { id: "NTF-0003489", recipient: "Sanjay Mathur (GM)", channel: "Email", status: "Delivered", sentAt: "15 Apr 2024 09:02 AM", ackAt: "-", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
   { id: "NTF-0003490", recipient: "Meera Nair (VP HR)", channel: "SMS", status: "Sent", sentAt: "15 Apr 2024 09:03 AM", ackAt: "-", badge: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
@@ -417,7 +418,7 @@ function NotificationsManagementPage() {
                   onChange={(e) => setNotifMaster({ ...notifMaster, owner: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 >
-                  <option value="Amit Verma">Amit Verma (Finance Manager)</option>
+                  <TeamMemberOptions current={notifMaster.owner} />
                 </select>
               </div>
 

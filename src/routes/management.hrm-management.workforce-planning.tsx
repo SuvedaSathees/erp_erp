@@ -314,7 +314,7 @@ const INITIAL_MASTER: MasterPlan = {
     email: "",
     role: "",
   },
-  status: "",
+  status: "Draft",
   createdDate: "",
   planObjective: "",
 };
@@ -411,56 +411,7 @@ const INITIAL_CAPACITY: WorkforceCapacityItem[] = [
 ];
 
 
-const INITIAL_SUCCESSION: SuccessionItem[] = [
-  {
-    id: "SUC-01",
-    criticalPosition: "Chief Technology Officer (CTO)",
-    currentEmployee: "Dr. Arvind Rao",
-    successor: "Aditya Verma",
-    readinessLevel: "Ready < 1 Year",
-    competencyGap: 2,
-    developmentPlan: "Executive Leadership Program & Board Mentorship",
-    expectedReadinessDate: "2025-01-15",
-    riskLevel: 2,
-    status: "Validated",
-  },
-  {
-    id: "SUC-02",
-    criticalPosition: "VP of Grid Operations",
-    currentEmployee: "Rajeshwar Iyer",
-    successor: "Kavita Menon",
-    readinessLevel: "Ready Now",
-    competencyGap: 1,
-    developmentPlan: "Strategic Cross-Functional Shadowing",
-    expectedReadinessDate: "2024-06-01",
-    riskLevel: 1,
-    status: "Validated",
-  },
-  {
-    id: "SUC-03",
-    criticalPosition: "Head of Power Electronics R&D",
-    currentEmployee: "Sneha Reddy",
-    successor: "Praveen Nair",
-    readinessLevel: "Ready 1–2 Years",
-    competencyGap: 3,
-    developmentPlan: "Advanced SiC Design Certification & Tech Lead Mentoring",
-    expectedReadinessDate: "2025-08-30",
-    riskLevel: 3,
-    status: "In Development",
-  },
-  {
-    id: "SUC-04",
-    criticalPosition: "Director of Supply Chain & Manufacturing",
-    currentEmployee: "Manoj Chawla",
-    successor: "TBD - External Search",
-    readinessLevel: "Not Ready",
-    competencyGap: 4,
-    developmentPlan: "Accelerated Talent Acquisition",
-    expectedReadinessDate: "2025-12-31",
-    riskLevel: 4,
-    status: "Nominated",
-  },
-];
+const INITIAL_SUCCESSION: SuccessionItem[] = [];
 
 const INITIAL_SCENARIOS: ScenarioItem[] = [
   {
@@ -510,158 +461,11 @@ const INITIAL_SCENARIOS: ScenarioItem[] = [
   },
 ];
 
-const INITIAL_ACTIONS: ActionPlanItem[] = [
-  {
-    id: "ACT-01",
-    actionType: "Hire",
-    actionDescription: "Execute fast-track recruitment for 4 Senior Embedded Engineers with AUTOSAR experience",
-    owner: "Neha Kapoor",
-    department: "R&D Engineering",
-    priority: "High",
-    startDate: "2024-04-15",
-    dueDate: "2024-05-31",
-    budget: 6800000,
-    expectedOutcome: "Zero firmware delivery bottlenecks for Gen-4 high-speed chargers",
-    status: "In Progress",
-  },
-  {
-    id: "ACT-02",
-    actionType: "Train",
-    actionDescription: "Enroll 14 Firmware and Hardware engineers into ISO 26262 Functional Safety Certification",
-    owner: "Dr. Arvind Rao",
-    department: "R&D Engineering",
-    priority: "High",
-    startDate: "2024-05-01",
-    dueDate: "2024-06-30",
-    budget: 1500000,
-    expectedOutcome: "100% compliance with automotive functional safety audits",
-    status: "In Progress",
-  },
-  {
-    id: "ACT-03",
-    actionType: "Redeploy",
-    actionDescription: "Transfer 3 senior technicians from Bengaluru to Chennai Greenfield Charging Depot",
-    owner: "Rajeshwar Iyer",
-    department: "Operations",
-    priority: "Medium",
-    startDate: "2024-05-15",
-    dueDate: "2024-06-15",
-    budget: 450000,
-    expectedOutcome: "Immediate on-site leadership for new station commissioning",
-    status: "In Progress",
-  },
-  {
-    id: "ACT-04",
-    actionType: "Automate",
-    actionDescription: "Deploy automated cloud telemetry diagnostics to reduce Tier-1 manual dispatch by 25%",
-    owner: "Sneha Reddy",
-    department: "Customer Support",
-    priority: "High",
-    startDate: "2024-04-20",
-    dueDate: "2024-07-15",
-    budget: 2200000,
-    expectedOutcome: "Support capacity optimization without increasing linear headcount",
-    status: "Pending",
-  },
-];
+const INITIAL_ACTIONS: ActionPlanItem[] = [];
 
-const INITIAL_APPROVALS: ApprovalLevelItem[] = [
-  {
-    id: "APV-01",
-    level: 1,
-    role: "HR Strategist & Lead",
-    approver: "Neha Kapoor",
-    approvalType: "Mandatory",
-    submittedDate: "2024-04-10 10:30 AM",
-    decisionDate: "2024-04-11 02:15 PM",
-    decision: "Approved",
-    comments: "Workforce demand consolidated across all business units with gap metrics.",
-  },
-  {
-    id: "APV-02",
-    level: 2,
-    role: "Department Heads (Engineering & Ops)",
-    approver: "Dr. Arvind Rao & Rajeshwar Iyer",
-    approvalType: "Mandatory",
-    submittedDate: "2024-04-11 03:00 PM",
-    decisionDate: "2024-04-12 11:45 AM",
-    decision: "Approved",
-    comments: "Critical talent requirements and lab test capacity fully aligned.",
-  },
-  {
-    id: "APV-03",
-    level: 3,
-    role: "Finance & Budget Controller",
-    approver: "Sunil Shenoy",
-    approvalType: "Mandatory",
-    submittedDate: "2024-04-12 01:30 PM",
-    decisionDate: "2024-04-13 04:00 PM",
-    decision: "Approved",
-    comments: "Budget within ₹20.00 Cr allocation with a safe reserve of ₹1.25 Cr.",
-  },
-  {
-    id: "APV-04",
-    level: 4,
-    role: "VP Operations & HR",
-    approver: "Vikram Singh",
-    approvalType: "Mandatory",
-    submittedDate: "2024-04-14 09:00 AM",
-    decisionDate: "2024-04-14 05:30 PM",
-    decision: "Approved",
-    comments: "Final approval granted for execution across all branches.",
-  },
-];
+const INITIAL_APPROVALS: ApprovalLevelItem[] = [{ id: "APV-01", level: 1, role: "HR Strategist & Lead", approver: "", approvalType: "", submittedDate: "", decisionDate: "", decision: "Pending", comments: "" }, { id: "APV-02", level: 2, role: "Department Heads (Engineering & Ops)", approver: "", approvalType: "", submittedDate: "", decisionDate: "", decision: "Pending", comments: "" }, { id: "APV-03", level: 3, role: "Finance & Budget Controller", approver: "", approvalType: "", submittedDate: "", decisionDate: "", decision: "Pending", comments: "" }, { id: "APV-04", level: 4, role: "VP Operations & HR", approver: "", approvalType: "", submittedDate: "", decisionDate: "", decision: "Pending", comments: "" }];
 
-const INITIAL_DOCS: DocumentItem[] = [
-  {
-    id: "DOC-01",
-    documentType: "Workforce Plan",
-    documentNumber: "WFP-DOC-2024-01",
-    fileName: "Annual_Workforce_Plan_2024_25_Executive.pdf",
-    fileSize: "4.8 MB",
-    version: "v2.1",
-    uploadedBy: "Neha Kapoor",
-    uploadDate: "2024-04-15",
-    confidential: true,
-    status: "Verified",
-  },
-  {
-    id: "DOC-02",
-    documentType: "Manpower Budget",
-    documentNumber: "WFP-DOC-2024-02",
-    fileName: "FY24_25_Workforce_Budget_Cost_Model.xlsx",
-    fileSize: "2.4 MB",
-    version: "v1.4",
-    uploadedBy: "Sunil Shenoy",
-    uploadDate: "2024-04-13",
-    confidential: true,
-    status: "Verified",
-  },
-  {
-    id: "DOC-03",
-    documentType: "Skill Matrix",
-    documentNumber: "WFP-DOC-2024-03",
-    fileName: "Engineering_Competency_Matrix_2024.pdf",
-    fileSize: "3.1 MB",
-    version: "v1.0",
-    uploadedBy: "Aditya Verma",
-    uploadDate: "2024-04-10",
-    confidential: false,
-    status: "Verified",
-  },
-  {
-    id: "DOC-04",
-    documentType: "Succession Plan",
-    documentNumber: "WFP-DOC-2024-04",
-    fileName: "Leadership_Succession_Risk_Assessment.pdf",
-    fileSize: "1.9 MB",
-    version: "v1.2",
-    uploadedBy: "Vikram Singh",
-    uploadDate: "2024-04-14",
-    confidential: true,
-    status: "Verified",
-  },
-];
+const INITIAL_DOCS: DocumentItem[] = [];
 
 // Main Component
 function WorkforcePlanningPage() {

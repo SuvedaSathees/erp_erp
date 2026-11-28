@@ -233,7 +233,7 @@ export function CybersecurityEngineeringNewPage({
   // Upload Form Inputs
   const [uploadName, setUploadName] = useState("");
   const [uploadCategory, setUploadCategory] = useState("Penetration Testing");
-  const [uploadUploader, setUploadUploader] = useState("Rahul Sharma");
+  const [uploadUploader, setUploadUploader] = useState("");
 
   // Add Reviewer Form Inputs
   const [newReviewerRole, setNewReviewerRole] = useState("");
@@ -400,7 +400,7 @@ export function CybersecurityEngineeringNewPage({
       name: uploadName.endsWith(".pdf") ? uploadName : `${uploadName}.pdf`,
       size: "2.8 MB",
       type: "PDF",
-      uploadedBy: uploadUploader || "Rahul Sharma",
+      uploadedBy: uploadUploader || "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       url: "#",
     };

@@ -223,9 +223,9 @@ function defaultNewJournal(): NewJournalInput {
       approvalRecord: { status: "Not Attached" },
     },
     metadataInfo: {
-      createdBy: "Priya Sharma",
+      createdBy: "",
       createdDate: todayIso(),
-      lastModifiedBy: "Priya Sharma",
+      lastModifiedBy: "",
       lastModifiedDate: todayIso(),
       journalVersion: 1,
       erpReferenceNumber: "",

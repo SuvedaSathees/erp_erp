@@ -49,7 +49,7 @@ export function CreateIpqcModal({
     workCenter: "WC-ASM-01",
     machineEquipment: "ASM-001",
     shift: "Shift B",
-    inspector: "Priya S",
+    inspector: "",
     jobCard: "JC-2026-00421",
     priority: "High" as const,
     inspectionQuantity: 5,

@@ -198,7 +198,7 @@ function PurchaseOrderPage() {
   const [docUploadForm, setDocUploadForm] = useState({
     name: "",
     type: "Signed PO Docket",
-    user: "Rahul Sharma",
+    user: "",
   });
 
   // Financials (Exact Match with Reference Mockup)
@@ -231,11 +231,11 @@ function PurchaseOrderPage() {
       type: docUploadForm.type,
       size: `${(Math.random() * 1.5 + 0.3).toFixed(1)} MB`,
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-      user: docUploadForm.user || "Rahul Sharma",
+      user: docUploadForm.user || "",
     };
     setDocuments([newDoc, ...documents]);
     setShowUploadDocModal(false);
-    setDocUploadForm({ name: "", type: "Signed PO Docket", user: "Rahul Sharma" });
+    setDocUploadForm({ name: "", type: "Signed PO Docket", user: "" });
     toast.success(`Document '${fileName}' attached to Purchase Order docket!`);
   };
 

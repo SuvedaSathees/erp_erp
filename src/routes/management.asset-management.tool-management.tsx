@@ -220,7 +220,7 @@ function ToolManagementFormPage() {
   const handleIssueSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setTools(
-      tools.map((t) => (t.id === activeTool.id ? { ...t, status: "Issued" as const, issuedTo: "Ramesh Kumar" } : t))
+      tools.map((t) => (t.id === activeTool.id ? { ...t, status: "Issued" as const, issuedTo: "" } : t))
     );
     setIsIssueOpen(false);
     toast.success(`Tool ${activeTool.name} issued to Ramesh Kumar successfully!`);
@@ -1111,14 +1111,7 @@ function ToolManagementFormPage() {
             </CardHeader>
             <CardContent className="p-3.5 flex-1 flex flex-col justify-between space-y-2">
               <div className="space-y-1.5 text-[10.5px]">
-                {[
-                  { name: "Ramesh Kumar", count: 84, max: 100, color: "bg-blue-600" },
-                  { name: "S. Mohan", count: 76, max: 100, color: "bg-teal-500" },
-                  { name: "Karthik Raj", count: 65, max: 100, color: "bg-primary" },
-                  { name: "Vijay Prakash", count: 54, max: 100, color: "bg-primary" },
-                  { name: "Anand Kumar", count: 42, max: 100, color: "bg-amber-500" },
-                  { name: "Others", count: 161, max: 200, color: "bg-slate-500" },
-                ].map((item) => (
+                {([] as { name: string; count: number; max: number; color: string }[]).map((item) => (
                   <div key={item.name} className="space-y-0.5">
                     <div className="flex justify-between items-center text-[10px]">
                       <span className="text-slate-700 dark:text-slate-300 truncate max-w-[120px]">{item.name}</span>
@@ -1406,7 +1399,7 @@ function ToolManagementFormPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label className="text-[11px]">Issued To (Employee) *</Label>
-                  <Input defaultValue="Ramesh Kumar" required className="h-8 text-xs" />
+                  <Input defaultValue="" required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
                   <Label className="text-[11px]">Employee ID</Label>

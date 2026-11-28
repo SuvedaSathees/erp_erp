@@ -182,7 +182,7 @@ export function TrlAssessmentUnifiedPage({
   const [form, setForm] = useState<TrlFormInput>({
     assessmentTitle: "Autonomous Docking System Readiness Assessment",
     businessUnit: "Automotive & Fleet Mobility",
-    leadAssessor: "Dr. Vikram Sharma",
+    leadAssessor: "",
     assessmentDate: "2024-05-20",
     currentTrlLevel: 5,
     targetTrlLevel: 7,

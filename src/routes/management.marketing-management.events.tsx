@@ -285,11 +285,7 @@ function EventsManagementPage() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-                {[
-                  { name: "Dr. R. Narayan", org: "National EV Council", role: "Keynote Speaker", topic: "Megawatt Inductive Charging", status: "Confirmed", deck: "Deck v2 Approved" },
-                  { name: "Vikram Menon", org: "EV Transit Corp", role: "Industry Speaker", topic: "Commercial Depot Automation", status: "Confirmed", deck: "Deck v1 Submitted" },
-                  { name: "Arun Kumar", org: "Magnertia Power", role: "Product Host", topic: "Autonomous W-EVSE Live Demo", status: "Ready", deck: "Deck Finalized" },
-                ].map((s, idx) => (
+                {([] as { name: string; org: string; role: string; topic: string; status: string; deck: string }[]).map((s, idx) => (
                   <div key={idx} className="rounded-xl border border-border/80 bg-card p-4 space-y-2 text-xs">
                     <div className="flex items-start justify-between">
                       <div>
@@ -507,11 +503,7 @@ function EventsManagementPage() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-                {[
-                  { name: "Rajesh Kumar", org: "GreenFleet Logistics", rating: "5.0 / 5.0", content: "Outstanding live hardware demonstration of the 150kW wireless pad. Solves our exact bus turnaround bottleneck.", follow: "Site Survey Required" },
-                  { name: "Vikram Menon", org: "EV Transit Corp", rating: "5.0 / 5.0", content: "Keynote presentation was insightful. Looking forward to integrating wireless pads in our next 40 municipal transit buses.", follow: "Commercial Proposal Requested" },
-                  { name: "Anitha R", org: "Coimbatore Municipal Corp", rating: "4.5 / 5.0", content: "Very well organized venue at Codissia. Requesting technical datasheet on GeM portal compliance for municipal tenders.", follow: "GeM Catalog Link Sent" },
-                ].map((fb, idx) => (
+                {([] as { name: string; org: string; rating: string; content: string; follow: string }[]).map((fb, idx) => (
                   <div key={idx} className="rounded-xl border border-border/80 bg-card p-4 space-y-2 text-xs">
                     <div className="flex items-start justify-between">
                       <div>

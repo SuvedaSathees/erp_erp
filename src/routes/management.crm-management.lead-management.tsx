@@ -396,44 +396,7 @@ const EMPTY_LEAD: LeadRecord = {
   nextActionAssignedTo: "",
 };
 
-const RECENT_ACTIVITIES = [
-  {
-    id: "ACT-001",
-    time: "16 Apr 2024 11:15 AM",
-    type: "Phone Call",
-    subject: "Initial Discussion with Ankit Verma",
-    outcome: "Positive",
-    outcomeColor: "bg-emerald-100 text-emerald-700 border-emerald-300",
-    nextAction: "Send Company Profile",
-    nextActionDate: "18 Apr 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-  {
-    id: "ACT-002",
-    time: "18 Apr 2024 02:30 PM",
-    type: "Email",
-    subject: "Company Profile Shared",
-    outcome: "Information Sent",
-    outcomeColor: "bg-blue-100 text-blue-700 border-blue-300",
-    nextAction: "Schedule Demo",
-    nextActionDate: "22 Apr 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-  {
-    id: "ACT-003",
-    time: "18 Apr 2024 04:30 PM",
-    type: "Note",
-    subject: "Discussed Requirement Details",
-    outcome: "Requirement Understood",
-    outcomeColor: "bg-blue-100 text-primary border-blue-300",
-    nextAction: "Prepare Demo Plan",
-    nextActionDate: "20 Apr 2024",
-    assignedTo: "Rahul Sharma",
-    status: "Completed",
-  },
-];
+const RECENT_ACTIVITIES: { id: string; time: string; type: string; subject: string; outcome: string; outcomeColor: string; nextAction: string; nextActionDate: string; assignedTo: string; status: string }[] = [];
 
 function LeadManagementPage() {
   const leadsQuery = useQuery({

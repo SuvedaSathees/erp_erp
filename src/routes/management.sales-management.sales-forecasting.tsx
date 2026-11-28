@@ -345,7 +345,7 @@ function SalesForecastingPage() {
                   </div>
                   <div>
                     <label className="text-[11px] text-muted-foreground block mb-1">Planner</label>
-                    <input type="text" defaultValue="Arun Kumar" className="w-full text-xs font-medium p-1.5 border rounded-lg" />
+                    <input type="text" defaultValue="" className="w-full text-xs font-medium p-1.5 border rounded-lg" />
                   </div>
                   <div>
                     <label className="text-[11px] text-muted-foreground block mb-1">Status</label>

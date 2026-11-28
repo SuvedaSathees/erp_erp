@@ -211,7 +211,7 @@ export function WorkInstructionAttachmentManager({
               <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800 flex items-center justify-between">
                 <div>
                   <span className="font-bold text-foreground block">Version {selectedVersionDoc?.version || "v2.0"} (Current Active)</span>
-                  <span className="text-[11px] text-muted-foreground">Uploaded by {selectedVersionDoc?.uploadedBy || "Rahul Sharma"} on {selectedVersionDoc?.uploadedDate || "18 Jun 2024"}</span>
+                  <span className="text-[11px] text-muted-foreground">Uploaded by {selectedVersionDoc?.uploadedBy || ""} on {selectedVersionDoc?.uploadedDate || "18 Jun 2024"}</span>
                 </div>
                 <Badge className="bg-emerald-600 text-white text-[10px]">Active</Badge>
               </div>

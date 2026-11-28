@@ -153,7 +153,7 @@ PRODUCTION ENGINEERING SPECIFICATION: ${record.projectName}
 Production Engineering ID: ${record.productionEngineeringId}
 Form Code: ${record.formCode}
 Product: ${record.productName}
-Production Engineer: ${record.productionEngineer?.name || "Rahul Sharma"}
+Production Engineer: ${record.productionEngineer?.name || ""}
 Manufacturing Plant: ${record.manufacturingPlant}
 Production Line: ${record.productionLine}
 Manufacturing Process: ${record.manufacturingProcess}

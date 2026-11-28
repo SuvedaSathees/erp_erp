@@ -63,7 +63,7 @@ export function JigDevelopmentHeader({
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span>Product: <strong className="text-foreground">{record.linkedProduct?.name || "EV Charger AC"}</strong></span>
             <span>•</span>
-            <span>Engineer: <strong className="text-foreground">{record.jigDesignEngineer?.name || "Rahul Sharma"}</strong></span>
+            <span>Engineer: <strong className="text-foreground">{record.jigDesignEngineer?.name || ""}</strong></span>
             <span>•</span>
             <span>Plant: <strong className="text-foreground">{record.manufacturingPlant}</strong></span>
           </div>

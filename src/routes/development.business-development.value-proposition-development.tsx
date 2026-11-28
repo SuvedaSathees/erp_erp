@@ -257,7 +257,7 @@ function ValuePropositionDevelopmentPageForm() {
 
   const handleAddAttachment = () => {
     if (!newFileName.trim()) return;
-    const newFile = { id: `file-${Date.now()}`, name: newFileName, size: "1.0 MB", date: "17 May 2024", uploader: "Rahul Sharma" };
+    const newFile = { id: `file-${Date.now()}`, name: newFileName, size: "1.0 MB", date: "17 May 2024", uploader: "" };
     setAttachments((prev) => [newFile, ...prev]);
     setNewFileName("");
     setIsUploadModalOpen(false);

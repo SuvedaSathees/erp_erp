@@ -203,7 +203,7 @@ export function TestingValidationNewPage({
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [uploadName, setUploadName] = useState("");
   const [uploadCategory, setUploadCategory] = useState("Test Plan");
-  const [uploadUploader, setUploadUploader] = useState("Rahul Sharma");
+  const [uploadUploader, setUploadUploader] = useState("");
   const [selectedAttachment, setSelectedAttachment] = useState<TestingAttachment | null>(null);
   const [isAddReviewerOpen, setIsAddReviewerOpen] = useState(false);
   const [newReviewerName, setNewReviewerName] = useState("");
@@ -316,7 +316,7 @@ export function TestingValidationNewPage({
       title: newDefectTitle,
       severity: newDefectSeverity as any,
       status: "Open",
-      reportedBy: "Rahul Sharma",
+      reportedBy: "",
       reportedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       assignedTo: "Hardware Engineering",
       component: newDefectComponent,
@@ -352,7 +352,7 @@ export function TestingValidationNewPage({
       name: uploadName.includes(".") ? uploadName : `${uploadName}.pdf`,
       size: "2.5 MB",
       type: uploadName.endsWith(".xlsx") ? "Excel" : "PDF",
-      uploadedBy: uploadUploader || "Rahul Sharma",
+      uploadedBy: uploadUploader || "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       url: "#",
     };
@@ -536,11 +536,11 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
     if (!record) return;
     const csvRows = [
       ["Run ID", "Test Case", "Standard", "Duration", "Status", "Engineer"],
-      ["TR-2024-001", "TC-FUNC-001 Power-On & Handshake Sequence", "IEC 61851-1", "4.2s", "Passed", "Rahul Sharma"],
-      ["TR-2024-002", "TC-THERM-008 Continuous 32A Thermal Saturation", "IEC 62196-2", "45.0m", "Passed", "Rahul Sharma"],
-      ["TR-2024-003", "TC-EMC-014 Radiated Emissions Spectrum Scan", "CISPR 25 / Class B", "12.5m", "Passed", "Ananya Iyer"],
-      ["TR-2024-004", "TC-SAFE-022 Ground Fault Circuit Interrupt (GFCI)", "UL 2231-1", "1.8s", "Passed", "Rahul Sharma"],
-      ["TR-2024-005", "TC-REL-031 Accelerated Mechanical Connector Cycles", "IEC 62196", "2.5h", "Passed", "Ananya Iyer"],
+      ["TR-2024-001", "TC-FUNC-001 Power-On & Handshake Sequence", "IEC 61851-1", "4.2s", "Passed", ""],
+      ["TR-2024-002", "TC-THERM-008 Continuous 32A Thermal Saturation", "IEC 62196-2", "45.0m", "Passed", ""],
+      ["TR-2024-003", "TC-EMC-014 Radiated Emissions Spectrum Scan", "CISPR 25 / Class B", "12.5m", "Passed", ""],
+      ["TR-2024-004", "TC-SAFE-022 Ground Fault Circuit Interrupt (GFCI)", "UL 2231-1", "1.8s", "Passed", ""],
+      ["TR-2024-005", "TC-REL-031 Accelerated Mechanical Connector Cycles", "IEC 62196", "2.5h", "Passed", ""],
     ];
     const csvContent = csvRows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
     triggerBrowserDownload(`${record.testingValidationId}_test_runs.csv`, csvContent, "text/csv;charset=utf-8");
@@ -1273,48 +1273,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                      {[
-                        {
-                          id: "TR-2024-001",
-                          name: "TC-FUNC-001 Power-On & Handshake Sequence",
-                          standard: "IEC 61851-1",
-                          duration: "4.2s",
-                          status: "Passed",
-                          engineer: "Rahul Sharma",
-                        },
-                        {
-                          id: "TR-2024-002",
-                          name: "TC-THERM-008 Continuous 32A Thermal Saturation",
-                          standard: "IEC 62196-2",
-                          duration: "45.0m",
-                          status: "Passed",
-                          engineer: "Rahul Sharma",
-                        },
-                        {
-                          id: "TR-2024-003",
-                          name: "TC-EMC-014 Radiated Emissions Spectrum Scan",
-                          standard: "CISPR 25 / Class B",
-                          duration: "12.5m",
-                          status: "Passed",
-                          engineer: "Ananya Iyer",
-                        },
-                        {
-                          id: "TR-2024-004",
-                          name: "TC-SAFE-022 Ground Fault Circuit Interrupt (GFCI)",
-                          standard: "UL 2231-1",
-                          duration: "1.8s",
-                          status: "Passed",
-                          engineer: "Rahul Sharma",
-                        },
-                        {
-                          id: "TR-2024-005",
-                          name: "TC-REL-031 Accelerated Mechanical Connector Cycles",
-                          standard: "IEC 62196",
-                          duration: "2.5h",
-                          status: "Passed",
-                          engineer: "Ananya Iyer",
-                        },
-                      ].map((run) => (
+                      {([] as { id: string; name: string; standard: string; duration: string; status: string; engineer: string }[]).map((run) => (
                         <tr key={run.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                           <td className="p-3 font-mono font-bold text-primary text-xs">{run.id}</td>
                           <td className="p-3">

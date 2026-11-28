@@ -73,13 +73,13 @@ export const Route = createFileRoute("/management/security-management/cybersecur
 });
 
 
-const SECURITY_TREND_DATA = [];
+const SECURITY_TREND_DATA: { month: string; assets: number; vulnerabilities: number; incidents: number; riskScore: number }[] = [];
 
-const ASSETS_BY_TYPE = [];
+const ASSETS_BY_TYPE: { name: string; value: number; color: string }[] = [];
 
-const VULN_SEVERITY = [];
+const VULN_SEVERITY: { name: string; count: number; pct: string; color: string }[] = [];
 
-const INCIDENT_STATUS_DATA = [];
+const INCIDENT_STATUS_DATA: { name: string; count: number; color: string }[] = [];
 
 const PAGE_DATASET = { SECURITY_TREND_DATA, ASSETS_BY_TYPE, VULN_SEVERITY, INCIDENT_STATUS_DATA };
 

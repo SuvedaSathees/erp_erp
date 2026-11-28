@@ -174,7 +174,7 @@ function LegalRegisterManagementPage() {
 
   // New CAPA Action form fields
   const [newActionTitle, setNewActionTitle] = useState("");
-  const [newActionOwner, setNewActionOwner] = useState("Ramesh S");
+  const [newActionOwner, setNewActionOwner] = useState("");
   const [newActionDueDate, setNewActionDueDate] = useState("15-May-2025");
   const [newActionRisk, setNewActionRisk] = useState("Medium");
 
@@ -1974,40 +1974,7 @@ function LegalRegisterManagementPage() {
             </div>
 
             <div className="space-y-3">
-              {[
-                {
-                  date: "15-Mar-2025",
-                  title: "Annual Safety Audit Inspection",
-                  type: "Inspection",
-                  owner: "EHS / Plant Head",
-                  daysLeft: "Due in 18 Days",
-                  urgent: true,
-                },
-                {
-                  date: "31-Mar-2025",
-                  title: "Factories Act Annual Statutory Return Submission",
-                  type: "Statutory Filing",
-                  owner: "Ramesh S",
-                  daysLeft: "Due in 34 Days",
-                  urgent: false,
-                },
-                {
-                  date: "30-Apr-2025",
-                  title: "Consent to Operate Air Quality Half-Yearly Manifest",
-                  type: "Environmental Return",
-                  owner: "Priya Sharma",
-                  daysLeft: "Due in 64 Days",
-                  urgent: false,
-                },
-                {
-                  date: "31-Dec-2025",
-                  title: "Factory Operating License Renewal Window Opens",
-                  type: "License Renewal",
-                  owner: "Legal Dept.",
-                  daysLeft: "Due in 309 Days",
-                  urgent: false,
-                },
-              ].map((ev, idx) => (
+              {([] as { date: string; title: string; type: string; owner: string; daysLeft: string; urgent: boolean }[]).map((ev, idx) => (
                 <div
                   key={idx}
                   className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col md:flex-row md:items-center justify-between gap-4"

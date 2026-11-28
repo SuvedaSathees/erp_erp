@@ -65,6 +65,7 @@ import { toast } from "sonner";
 import { logPageAction, emailPageReport, savePageState } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export interface ProjectMilestone {
   code: string;
   name: string;
@@ -142,7 +143,7 @@ function ProjectMilestonesFormPage() {
   const [newName, setNewName] = useState("");
   const [newWbs, setNewWbs] = useState("2.2");
   const [newType, setNewType] = useState("Deliverable");
-  const [newOwner, setNewOwner] = useState("Suresh Kumar");
+  const [newOwner, setNewOwner] = useState("");
   const [newPriority, setNewPriority] = useState<ProjectMilestone["priority"]>("High");
   const [newDate, setNewDate] = useState("26 Sep 2026");
   const [newCritical, setNewCritical] = useState(true);
@@ -537,15 +538,7 @@ ${milestones
                     }}
                     className="h-7 w-full text-xs font-semibold rounded-md border border-input bg-slate-50 dark:bg-slate-800 px-2"
                   >
-                    <option value="Suresh Kumar">Suresh Kumar</option>
-                    <option value="Arun Kumar">Arun Kumar</option>
-                    <option value="Ananya Sen">Ananya Sen</option>
-                    <option value="Vikram Malhotra">Vikram Malhotra</option>
-                    <option value="Ravi Teja">Ravi Teja</option>
-                    <option value="Devendra Sahu">Devendra Sahu</option>
-                    <option value="Sunil Verma">Sunil Verma</option>
-                    <option value="Karthik Subramanian">Karthik Subramanian</option>
-                    <option value="Rohan Patel">Rohan Patel</option>
+                    <TeamMemberOptions current={selectedMilestone.owner} />
                   </select>
                 </div>
               </div>

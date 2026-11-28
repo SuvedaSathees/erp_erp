@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/administration-management/branch-management")({
   head: () => ({
     meta: [
@@ -74,7 +75,7 @@ function BranchManagementPage() {
     parentBranch: "Select parent branch",
     branchType: "Corporate Branch",
     branchCategory: "Corporate",
-    branchHead: "Sanjay Mathur",
+    branchHead: "",
     branchStatus: "Active",
     effectiveFrom: "2024-04-01",
     effectiveTo: "",
@@ -91,7 +92,7 @@ function BranchManagementPage() {
     code: "",
     name: "",
     city: "Mumbai, MH",
-    head: "Sanjay Mathur",
+    head: "",
     count: "50",
     cc: "CC-NEW",
     pc: "PC-NEW",
@@ -276,10 +277,7 @@ function BranchManagementPage() {
                   onChange={(e) => setBranchMaster({ ...branchMaster, branchHead: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 >
-                  <option value="Sanjay Mathur">Sanjay Mathur</option>
-                  <option value="Karthik Nambiar">Karthik Nambiar</option>
-                  <option value="Sandeep Iyer">Sandeep Iyer</option>
-                  <option value="Ramesh Sharma">Ramesh Sharma</option>
+                  <TeamMemberOptions current={branchMaster.branchHead} />
                 </select>
               </div>
 

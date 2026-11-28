@@ -76,13 +76,13 @@ export const Route = createFileRoute("/management/security-management/informatio
 });
 
 
-const ASSETS_BY_TYPE_DATA = [];
+const ASSETS_BY_TYPE_DATA: { name: string; value: number; color: string }[] = [];
 
-const CLASSIFICATION_BARS = [];
+const CLASSIFICATION_BARS: { name: string; count: number; color: string }[] = [];
 
-const LIFECYCLE_PIE_DATA = [];
+const LIFECYCLE_PIE_DATA: { name: string; value: number; color: string }[] = [];
 
-const INCIDENT_TREND = [];
+const INCIDENT_TREND: { month: string; incidents: number; resolved: number }[] = [];
 
 const PAGE_DATASET = { ASSETS_BY_TYPE_DATA, CLASSIFICATION_BARS, LIFECYCLE_PIE_DATA, INCIDENT_TREND };
 

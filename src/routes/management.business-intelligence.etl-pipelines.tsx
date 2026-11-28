@@ -94,9 +94,9 @@ interface PipelineRecord {
 
 const INITIAL_PIPELINES: PipelineRecord[] = [];
 
-const HOURLY_THROUGHPUT_DATA = [];
+const HOURLY_THROUGHPUT_DATA: { time: string; ingestionRate: number; cdcLag: number }[] = [];
 
-const CONNECTORS_LIST = [];
+const CONNECTORS_LIST: { name: string; type: string; status: string; lag: string; nodes: number }[] = [];
 
 const PAGE_DATASET = { INITIAL_PIPELINES, HOURLY_THROUGHPUT_DATA, CONNECTORS_LIST };
 

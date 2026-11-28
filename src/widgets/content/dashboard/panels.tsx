@@ -1,5 +1,8 @@
 import { memo, type ComponentType } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { openQuickActions } from "@/lib/pageActions";
+import { useSelectedFiscalYear } from "@/hooks/useGlobalFilters";
 import {
   MoreVertical,
   TrendingUp,
@@ -23,7 +26,6 @@ import {
   Cell,
 } from "recharts";
 import { CardHeader } from "@/components/erp/CardHeader";
-import { FilterButton } from "@/components/erp/FilterButton";
 import { StatDeltaLine } from "@/components/erp/StatCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency, formatSignedCurrency } from "@/lib/format";
@@ -42,7 +44,17 @@ import { dashboardDataOptions } from "../../data/queries";
    =========================================================================== */
 
 function useDashboardData() {
+  useSelectedFiscalYear();
   return useQuery(dashboardDataOptions());
+}
+
+/** What period a card covers (a plain label, not a control). */
+function ScopeLabel({ text }: { text: string }) {
+  return (
+    <span className="rounded-md border border-border bg-muted/40 px-2.5 py-1 text-[12px] font-medium text-muted-foreground">
+      {text}
+    </span>
+  );
 }
 
 function LegendDot({ color, label }: { color: string; label: string }) {
@@ -66,8 +78,13 @@ export const RevenueTrendWidget = memo(function RevenueTrendWidget() {
         title="Revenue vs. Expenses Trend"
         right={
           <div className="flex items-center gap-1.5">
-            <FilterButton label="Monthly" />
-            <button className="rounded-md p-1 text-muted-foreground hover:bg-muted">
+            <ScopeLabel text="Monthly" />
+            <button
+              type="button"
+              onClick={(e) => openQuickActions(e)}
+              aria-label="More actions"
+              className="rounded-md p-1 text-muted-foreground hover:bg-muted cursor-pointer"
+            >
               <MoreVertical className="h-4 w-4" />
             </button>
           </div>
@@ -145,7 +162,7 @@ export const CashFlowWidget = memo(function CashFlowWidget() {
 
   return (
     <div className="card-soft p-5">
-      <CardHeader title="Cash Flow Summary" right={<FilterButton label="YTD" />} />
+      <CardHeader title="Cash Flow Summary" right={<ScopeLabel text="All postings" />} />
       <div className="divide-y divide-border">
         {summary.lines.map((row) => (
           <div key={row.label} className="flex items-center justify-between py-3 text-[13px]">
@@ -176,7 +193,7 @@ export const ExpenseDonutWidget = memo(function ExpenseDonutWidget() {
 
   return (
     <div className="card-soft p-5">
-      <CardHeader title="Expense Distribution" right={<FilterButton label="This Year" />} />
+      <CardHeader title="Expense Distribution" right={<ScopeLabel text="All postings" />} />
       <div className="flex flex-col items-center gap-4">
         <div className="relative h-[160px] w-[160px] shrink-0">
           <ResponsiveContainer>
@@ -229,7 +246,7 @@ export const ExpenseDonutWidget = memo(function ExpenseDonutWidget() {
 function AgingPanel({ title, data }: { title: string; data: AgingReport }) {
   return (
     <div className="card-soft p-5">
-      <CardHeader title={title} right={<FilterButton label="As of Today" />} />
+      <CardHeader title={title} right={<ScopeLabel text="As of today" />} />
       <div className="grid grid-cols-[140px_minmax(0,1fr)] items-center gap-4">
         <div className="relative h-[140px] w-[140px]">
           <ResponsiveContainer>
@@ -307,8 +324,15 @@ export const RecentTransactionsWidget = memo(function RecentTransactionsWidget()
         <h3 className="font-display text-[15px] font-semibold text-foreground">
           Recent Transactions
         </h3>
-        <button className="text-[12px] font-semibold text-primary hover:underline">View All</button>
+        <Link to="/transactions" className="text-[12px] font-semibold text-primary hover:underline">
+          View All
+        </Link>
       </div>
+      {transactions.length === 0 ? (
+        <p className="py-8 text-center text-[12.5px] text-muted-foreground">
+          No journals posted yet. They appear here as soon as one is saved.
+        </p>
+      ) : (
       <table className="w-full text-[12.5px]">
         <thead>
           <tr className="border-b border-border text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -322,12 +346,10 @@ export const RecentTransactionsWidget = memo(function RecentTransactionsWidget()
           {transactions.map((t) => (
             <tr key={t.ref}>
               <td className="py-2.5 text-muted-foreground">{t.date}</td>
-              <td className="py-2.5">
-                <button className="font-medium text-primary hover:underline">{t.ref}</button>
-              </td>
+              <td className="py-2.5 font-medium text-primary tabular">{t.ref}</td>
               <td className="py-2.5 text-foreground">{t.description}</td>
               <td
-                className={`py-2.5 text-right font-semibold tabular ${t.amount < 0 ? "text-[#EF4444]" : "text-[#22C55E]"}`}
+                className={`py-2.5 text-right font-semibold tabular ${t.amount < 0 ? "text-destructive" : "text-foreground"}`}
               >
                 {t.amount < 0
                   ? `(${formatCurrency(Math.abs(t.amount))})`
@@ -337,6 +359,7 @@ export const RecentTransactionsWidget = memo(function RecentTransactionsWidget()
           ))}
         </tbody>
       </table>
+      )}
     </div>
   );
 });
@@ -393,13 +416,15 @@ export const QuickInsightsWidget = memo(function QuickInsightsWidget() {
                 <div className="font-display text-[16px] font-bold text-foreground tabular">
                   {metric.value}
                 </div>
-                <StatDeltaLine
-                  delta={{
-                    label: metric.deltaLabel,
-                    direction: metric.direction,
-                    tone: metric.tone,
-                  }}
-                />
+                {metric.deltaLabel ? (
+                  <StatDeltaLine
+                    delta={{
+                      label: metric.deltaLabel,
+                      direction: metric.direction,
+                      tone: metric.tone,
+                    }}
+                  />
+                ) : null}
               </div>
             </div>
           );

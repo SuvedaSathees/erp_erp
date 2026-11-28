@@ -1,13 +1,5 @@
 import { apiRequest } from "./apiClient";
 
-const financialInsightsRaw = {
-  grossMargin: { value: 42.5, deltaPct: 3.8, direction: "up" as const, tone: "positive" as const },
-  operatingMargin: { value: 18.9, deltaPct: 2.1, direction: "up" as const, tone: "positive" as const },
-  expenseRatio: { value: 57.5, deltaPct: 1.7, direction: "down" as const, tone: "negative" as const },
-  dso: { value: 45, deltaDays: 3, direction: "down" as const, tone: "positive" as const },
-  dpo: { value: 32, deltaDays: 2, direction: "up" as const, tone: "positive" as const },
-  cashConversionCycle: { value: 58, deltaDays: 5, direction: "down" as const, tone: "positive" as const },
-};
 import type {
   AccountBalanceTrendPoint,
   AccountDistributionSlice,
@@ -20,6 +12,7 @@ import type {
   ExpenseSlice,
   FinancialInsights,
   InsightMetric,
+  PriorPeriodKpis,
   PaymentSummary,
   ReceivableTrendPoint,
   TopCustomer,
@@ -36,7 +29,7 @@ import type {
 export async function calculateCurrentRatio(query: DashboardQuery): Promise<CurrentRatio> {
   try {
     const { getDashboardKpisFn } = await import("@/lib/dashboardAnalyticsFns.server");
-    const res = await getDashboardKpisFn();
+    const res = await getDashboardKpisFn({ data: { fiscalYear: query.fiscalYear } });
     if (res.success && res.data) {
       return {
         currentRatio: res.data.currentRatio,
@@ -46,7 +39,22 @@ export async function calculateCurrentRatio(query: DashboardQuery): Promise<Curr
   } catch (err) {
     console.error("Failed to calculate current ratio from DB:", err);
   }
-  return { currentRatio: 0, currentRatioPY: 0 };
+  return { currentRatio: null, currentRatioPY: null };
+}
+
+/** Revenue, expenses and profit for the same stretch of the previous fiscal year; null when nothing was posted then. */
+export async function calculatePriorPeriodKpis(query: DashboardQuery): Promise<PriorPeriodKpis | null> {
+  try {
+    const { getDashboardKpisFn } = await import("@/lib/dashboardAnalyticsFns.server");
+    const res = await getDashboardKpisFn({ data: { fiscalYear: query.fiscalYear } });
+    if (res.success && res.data?.prior) {
+      const { totalRevenue, totalExpenses, netProfit } = res.data.prior;
+      return { totalRevenue, totalExpenses, netProfit };
+    }
+  } catch (err) {
+    console.error("Failed to load prior-year KPIs from DB:", err);
+  }
+  return null;
 }
 
 export async function generateRevenueExpenseTrend(query: DashboardQuery): Promise<TrendPoint[]> {
@@ -231,67 +239,95 @@ export async function generateCollectionSummary(query: DashboardQuery): Promise<
   };
 }
 
-function toPercentMetric(
+const NO_FIGURE = "—";
+
+function percentMetric(
   label: string,
-  raw: { value: number; deltaPct: number; direction: "up" | "down"; tone: "positive" | "negative" },
+  pct: number | null,
+  priorPct: number | null,
+  higherIsBetter: boolean,
 ): InsightMetric {
+  if (pct === null) return { label, value: NO_FIGURE, deltaLabel: "", direction: "up", tone: "positive" };
+  const change = priorPct === null ? null : pct - priorPct;
+  const up = (change ?? 0) >= 0;
   return {
     label,
-    value: `${raw.value.toFixed(1)}%`,
-    deltaLabel: `${raw.deltaPct.toFixed(1)}% vs. PY`,
-    direction: raw.direction,
-    tone: raw.tone,
+    value: `${pct.toFixed(1)}%`,
+    deltaLabel: change === null ? "" : `${Math.abs(change).toFixed(1)} pts vs. PY`,
+    direction: up ? "up" : "down",
+    tone: up === higherIsBetter ? "positive" : "negative",
   };
 }
 
-function toDaysMetric(
-  label: string,
-  raw: {
-    value: number;
-    deltaDays: number;
-    direction: "up" | "down";
-    tone: "positive" | "negative";
-  },
-): InsightMetric {
+function daysMetric(label: string, days: number | null): InsightMetric {
   return {
     label,
-    value: `${raw.value} Days`,
-    deltaLabel: `${raw.deltaDays} Day${raw.deltaDays === 1 ? "" : "s"} vs. PY`,
-    direction: raw.direction,
-    tone: raw.tone,
+    value: days === null ? NO_FIGURE : `${Math.round(days)} Days`,
+    deltaLabel: "",
+    direction: "up",
+    tone: "positive",
   };
 }
 
-export async function calculateFinancialInsights(query: DashboardQuery): Promise<FinancialInsights> {
+const pctOf = (part: number, whole: number) => (whole > 0 ? (part / whole) * 100 : null);
+
+export const EMPTY_FINANCIAL_INSIGHTS: FinancialInsights = {
+  grossMargin: percentMetric("Gross Margin", null, null, true),
+  operatingMargin: percentMetric("Operating Margin", null, null, true),
+  expenseRatio: percentMetric("Expense Ratio", null, null, false),
+  dso: daysMetric("DSO", null),
+  dpo: daysMetric("DPO", null),
+  cashConversionCycle: daysMetric("Cash Conversion Cycle", null),
+};
+
+/**
+ * Margins and working-capital days for the fiscal year so far, from posted journals.
+ * DSO and DPO use the open receivable and payable invoice totals. The cash conversion cycle
+ * is DSO minus DPO (inventory days are not tracked yet). Margins compare with the same
+ * stretch of last year only when last year has postings.
+ */
+export async function calculateFinancialInsights(
+  query: DashboardQuery,
+  outstanding: { receivables: number; payables: number } = { receivables: 0, payables: 0 },
+): Promise<FinancialInsights> {
   try {
     const { getDashboardKpisFn } = await import("@/lib/dashboardAnalyticsFns.server");
-    const res = await getDashboardKpisFn();
+    const res = await getDashboardKpisFn({ data: { fiscalYear: query.fiscalYear } });
     if (res.success && res.data) {
-      const { totalRevenue, totalExpenses } = res.data;
-      const grossMarginPct = totalRevenue > 0 ? ((totalRevenue - totalExpenses * 0.6) / totalRevenue) * 100 : 0;
-      const opMarginPct = totalRevenue > 0 ? ((totalRevenue - totalExpenses) / totalRevenue) * 100 : 0;
-      const expenseRatio = totalRevenue > 0 ? (totalExpenses / totalRevenue) * 100 : 0;
-
+      const { totalRevenue, totalExpenses, costOfGoods, financeAndTax, prior, periodDays } = res.data;
+      const gross = (r: number, c: number) => pctOf(r - c, r);
+      const operating = (r: number, e: number, f: number) => pctOf(r - (e - f), r);
+      const dso = totalRevenue > 0 && periodDays > 0 ? (outstanding.receivables / totalRevenue) * periodDays : null;
+      const purchases = costOfGoods > 0 ? costOfGoods : totalExpenses;
+      const dpo = purchases > 0 && periodDays > 0 ? (outstanding.payables / purchases) * periodDays : null;
       return {
-        grossMargin: toPercentMetric("Gross Margin", { value: Math.round(grossMarginPct * 10) / 10, deltaPct: 3.8, direction: "up", tone: "positive" }),
-        operatingMargin: toPercentMetric("Operating Margin", { value: Math.round(opMarginPct * 10) / 10, deltaPct: 2.1, direction: "up", tone: "positive" }),
-        expenseRatio: toPercentMetric("Expense Ratio", { value: Math.round(expenseRatio * 10) / 10, deltaPct: 1.7, direction: "down", tone: "negative" }),
-        dso: toDaysMetric("DSO", financialInsightsRaw.dso),
-        dpo: toDaysMetric("DPO", financialInsightsRaw.dpo),
-        cashConversionCycle: toDaysMetric("Cash Conversion Cycle", financialInsightsRaw.cashConversionCycle),
+        grossMargin: percentMetric(
+          "Gross Margin",
+          gross(totalRevenue, costOfGoods),
+          prior ? gross(prior.totalRevenue, prior.costOfGoods) : null,
+          true,
+        ),
+        operatingMargin: percentMetric(
+          "Operating Margin",
+          operating(totalRevenue, totalExpenses, financeAndTax),
+          prior ? operating(prior.totalRevenue, prior.totalExpenses, prior.financeAndTax) : null,
+          true,
+        ),
+        expenseRatio: percentMetric(
+          "Expense Ratio",
+          pctOf(totalExpenses, totalRevenue),
+          prior ? pctOf(prior.totalExpenses, prior.totalRevenue) : null,
+          false,
+        ),
+        dso: daysMetric("DSO", dso),
+        dpo: daysMetric("DPO", dpo),
+        cashConversionCycle: daysMetric("Cash Conversion Cycle", dso !== null && dpo !== null ? dso - dpo : null),
       };
     }
   } catch (err) {
     console.error("Failed to compute financial insights from DB:", err);
   }
-  return {
-    grossMargin: toPercentMetric("Gross Margin", financialInsightsRaw.grossMargin),
-    operatingMargin: toPercentMetric("Operating Margin", financialInsightsRaw.operatingMargin),
-    expenseRatio: toPercentMetric("Expense Ratio", financialInsightsRaw.expenseRatio),
-    dso: toDaysMetric("DSO", financialInsightsRaw.dso),
-    dpo: toDaysMetric("DPO", financialInsightsRaw.dpo),
-    cashConversionCycle: toDaysMetric("Cash Conversion Cycle", financialInsightsRaw.cashConversionCycle),
-  };
+  return EMPTY_FINANCIAL_INSIGHTS;
 }
 
 export async function generateAssetDistribution(query: DashboardQuery): Promise<AssetCategoryCount[]> {

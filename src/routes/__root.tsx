@@ -19,7 +19,7 @@ import { AssistantPanel } from "@/components/erp/AssistantPanel";
 import { WidgetManager } from "@/widgets/components/WidgetCustomizer";
 import { GlobalFiltersProvider } from "@/hooks/useGlobalFilters";
 import { FavoritesProvider } from "@/hooks/useFavorites";
-import { canOpenPath, ruleForPath, type Viewer } from "@/lib/modules";
+import { canOpenPath, homeFor, ruleForPath, type Viewer } from "@/lib/modules";
 import { viewerQuery } from "@/lib/viewer";
 
 function NotFoundComponent() {
@@ -95,6 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     const { viewer } = await context.queryClient.ensureQueryData(viewerQuery);
     if (!viewer) throw redirect({ href: `/login?next=${encodeURIComponent(location.href)}` });
     if (!canOpenPath(viewer, location.pathname)) {
+      if (location.pathname === "/") throw redirect({ href: homeFor(viewer) });
       throw redirect({ href: `/no-access?from=${encodeURIComponent(location.pathname)}` });
     }
     return { viewer: viewer as Viewer | null };

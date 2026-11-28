@@ -1,7 +1,7 @@
 import { createStart, createMiddleware, createCsrfMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { canOpenPath, ruleForPath } from "./lib/modules";
+import { canOpenPath, homeFor, ruleForPath } from "./lib/modules";
 import { SERVER_FN_ACCESS } from "./lib/serverFnAccess.gen";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
@@ -45,7 +45,11 @@ const pageAccessMiddleware = createMiddleware().server(async ({ next, request, p
   const viewer = await viewerFromHeaders(request.headers);
   const url = new URL(request.url);
   if (!viewer) return redirectTo(`/login?next=${encodeURIComponent(url.pathname + url.search)}`);
-  if (!canOpenPath(viewer, pathname)) return redirectTo(`/no-access?from=${encodeURIComponent(url.pathname)}`);
+  if (!canOpenPath(viewer, pathname)) {
+    // The site address itself opens the finance dashboard; people without finance go to their Home.
+    if (url.pathname === "/") return redirectTo(homeFor(viewer));
+    return redirectTo(`/no-access?from=${encodeURIComponent(url.pathname)}`);
+  }
   return next();
 });
 

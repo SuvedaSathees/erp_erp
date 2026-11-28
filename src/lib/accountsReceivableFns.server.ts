@@ -375,7 +375,7 @@ export const getReceivableAgingReportFn = createServerFn({ method: "POST" })
           bucket: "31 - 60 Days",
           amount: b31to60,
           pct: total > 0 ? Math.round((b31to60 / total) * 10000) / 100 : 0,
-          color: "#8B5CF6",
+          color: "#EAB308",
         },
         {
           bucket: "61 - 90 Days",

@@ -54,7 +54,7 @@ export const moduleLabel = (key: string) => MODULES.find((m) => m.key === key)?.
 /** Pages anyone can open without signing in. */
 const PUBLIC_PATHS = ["/login"];
 /** Pages every signed-in person can open, whatever their modules. */
-const SIGNED_IN_PATHS = ["/no-access", "/settings", "/development"];
+const SIGNED_IN_PATHS = ["/home", "/no-access", "/settings", "/development"];
 /** Pages only admins can open (people & access management). */
 const ADMIN_PATHS = ["/access", "/users", "/administration/home/users", "/administration/home/roles"];
 
@@ -106,16 +106,19 @@ export function canOpenPath(viewer: Viewer | null, path: string): boolean {
   return true;
 }
 
-/** Where to send someone after sign-in or when a page is off-limits: the first page they can open. */
+/** A module's landing page: most have an /overview, finance opens on its dashboard, government pages start elsewhere. */
+export function moduleHome(key: string): string {
+  if (key === "finance") return "/";
+  if (key === "central-government") return "/central/central-government/ministries";
+  if (key === "state-government") return "/state/state-government/secretariat";
+  if (key === "risk-compliance") return "/management/risk-management/overview";
+  if (key === "professional-firms") return "/professionals/professional-firms/overview";
+  const m = MODULES.find((x) => x.key === key);
+  return m ? `${m.prefixes[0]}/overview` : "/home";
+}
+
+/** Where to send someone after sign-in or when a page is off-limits: Home, or the waiting page if they have no modules yet. */
 export function homeFor(viewer: Viewer): string {
-  if (viewer.isAdmin || viewer.modules.includes("finance")) return "/";
-  const first = MODULES.find((m) => viewer.modules.includes(m.key));
-  if (!first) return "/no-access";
-  const p = first.prefixes[0];
-  // Module landing pages: most have an /overview, government pages start elsewhere.
-  if (first.key === "central-government") return "/central/central-government/ministries";
-  if (first.key === "state-government") return "/state/state-government/secretariat";
-  if (first.key === "risk-compliance") return "/management/risk-management/overview";
-  if (first.key === "professional-firms") return "/professionals/professional-firms/overview";
-  return `${p}/overview`;
+  if (!viewer.isAdmin && !MODULES.some((m) => viewer.modules.includes(m.key))) return "/no-access";
+  return "/home";
 }

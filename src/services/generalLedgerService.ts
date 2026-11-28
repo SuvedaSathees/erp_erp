@@ -29,13 +29,20 @@ export async function fetchLedgerDashboardData() {
 }
 
 export async function calculateNetProfit(query: DashboardQuery): Promise<number> {
-  const res = await getLedgerDashboardDataFn();
-  if (res && "success" in res && !res.success) throw new Error(res.error);
-  return res.data.kpis.netProfit;
+  const { getDashboardKpisFn } = await import("@/lib/dashboardAnalyticsFns.server");
+  const res = await getDashboardKpisFn({ data: { fiscalYear: query.fiscalYear } });
+  if (!res.success || !res.data) throw new Error(res.error);
+  return res.data.netProfit;
 }
 
+/** The five most recent journals, newest first. */
 export async function fetchLatestTransactions(query: DashboardQuery): Promise<Transaction[]> {
-  return []; // KPI row transaction list is not used on home dashboard
+  const { getRecentTransactionsFn } = await import("@/lib/transactionFns.server");
+  const res = await getRecentTransactionsFn();
+  if (!res.success || !res.data) return [];
+  return res.data
+    .slice(0, 5)
+    .map((t) => ({ date: t.date, ref: t.ref, description: t.description, amount: t.amount }));
 }
 
 // -- General Ledger dashboard KPIs --

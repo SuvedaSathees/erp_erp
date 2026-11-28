@@ -10,8 +10,17 @@ export type CashPosition = {
 };
 
 export type CurrentRatio = {
-  currentRatio: number;
-  currentRatioPY: number;
+  /** null when there are no current liabilities to divide by. */
+  currentRatio: number | null;
+  /** The ratio one year earlier; null when the ledger has nothing from then. */
+  currentRatioPY: number | null;
+};
+
+/** The same stretch of the previous fiscal year, for "vs. PY" comparisons. */
+export type PriorPeriodKpis = {
+  totalRevenue: number;
+  totalExpenses: number;
+  netProfit: number;
 };
 
 export type TrendPoint = {
@@ -74,11 +83,15 @@ export type FinancialInsights = {
 };
 
 export type DashboardData = {
+  /** The fiscal year these figures cover ("FY 2026-27"). */
+  fiscalYear: string;
   totalRevenue: number;
   totalExpenses: number;
   cashPosition: CashPosition;
   netProfit: number;
   currentRatio: CurrentRatio;
+  /** null when nothing was posted in the same stretch of last year. */
+  priorPeriod: PriorPeriodKpis | null;
   revenueExpenseTrend: TrendPoint[];
   cashFlowSummary: CashFlowSummary;
   expenseDistribution: ExpenseSlice[];

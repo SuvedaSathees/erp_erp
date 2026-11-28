@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { fiscalYearRange } from "./companyConfig";
 
 async function getPrisma() {
   const mod = await import("./prisma.server");
@@ -16,21 +17,32 @@ interface AccountBalance {
   credit: number;
 }
 
-async function getAccountBalances(): Promise<AccountBalance[]> {
+type LedgerAccount = { code: string; name: string; type: string; group: string };
+type LedgerJournal = {
+  postingDate: Date;
+  lines: { debit: unknown; credit: unknown; account: { code: string } | null }[];
+};
+
+async function loadLedger(): Promise<{ accounts: LedgerAccount[]; journals: LedgerJournal[] }> {
   const prisma = await getPrisma();
+  const [accounts, journals] = await Promise.all([
+    prisma.account.findMany({ where: { isActive: true }, orderBy: { code: "asc" } }),
+    prisma.journal.findMany({
+      where: { status: { in: ["Posted", "Approved"] } },
+      include: { lines: { include: { account: true } } },
+    }),
+  ]);
+  return { accounts, journals };
+}
 
-  const accounts = await prisma.account.findMany({
-    where: { isActive: true },
-    orderBy: { code: "asc" },
-  });
-
-  const postedJournals = await prisma.journal.findMany({
-    where: { status: { in: ["Posted", "Approved"] } },
-    include: { lines: { include: { account: true } } },
-  });
-
+/** Account balances from the posted journals that pass `keep` (all of them when no filter is given). */
+function balancesFrom(
+  { accounts, journals }: { accounts: LedgerAccount[]; journals: LedgerJournal[] },
+  keep: (postingDate: Date) => boolean = () => true,
+): AccountBalance[] {
   const balanceByCode = new Map<string, { debit: number; credit: number }>();
-  for (const journal of postedJournals) {
+  for (const journal of journals) {
+    if (!keep(journal.postingDate)) continue;
     for (const line of journal.lines || []) {
       const code = line.account?.code;
       if (!code) continue;
@@ -66,44 +78,92 @@ function netBalance(accounts: AccountBalance[], type: AccountType): number {
   return subset.reduce((sum, a) => sum + (a.debit - a.credit), 0);
 }
 
-export const getDashboardKpisFn = createServerFn({ method: "GET" }).handler(
-  async () => {
+const isCostOfGoods = (a: AccountBalance) => /cost of (goods|sales)|cogs|direct (cost|expense)/i.test(`${a.group} ${a.name}`);
+const isFinanceOrTax = (a: AccountBalance) => /interest|finance cost|income tax|tax expense/i.test(`${a.group} ${a.name}`);
+const sumDebit = (rows: AccountBalance[]) => rows.reduce((s, a) => s + (a.debit - a.credit), 0);
+
+/** Profit-and-loss figures for one stretch of time. */
+function incomeFigures(accounts: AccountBalance[]) {
+  const totalRevenue = netBalance(accounts, "Revenue");
+  const totalExpenses = netBalance(accounts, "Expense");
+  const expenses = byType(accounts, "Expense");
+  return {
+    totalRevenue,
+    totalExpenses,
+    netProfit: totalRevenue - totalExpenses,
+    costOfGoods: sumDebit(expenses.filter(isCostOfGoods)),
+    financeAndTax: sumDebit(expenses.filter(isFinanceOrTax)),
+  };
+}
+
+/** Current assets ÷ current liabilities from balances up to a date; null when there are no current liabilities. */
+function currentRatioOf(balances: AccountBalance[]): number | null {
+  const currentAssets = byType(balances, "Asset")
+    .filter((a) => a.group === "Current Assets")
+    .reduce((s, a) => s + (a.debit - a.credit), 0);
+  const currentLiabilities = byType(balances, "Liability")
+    .filter((a) => a.group === "Current Liabilities")
+    .reduce((s, a) => s + (a.credit - a.debit), 0);
+  return currentLiabilities > 0 ? Number((currentAssets / currentLiabilities).toFixed(2)) : null;
+}
+
+const DAY_MS = 86_400_000;
+const yearEarlier = (d: Date) => {
+  const x = new Date(d);
+  x.setUTCFullYear(x.getUTCFullYear() - 1);
+  return x;
+};
+
+/**
+ * Ledger KPIs. With a fiscal year ("FY 2026-27") the income figures cover that year up to today and
+ * `prior` holds the same stretch one year earlier (null when nothing was posted then). Without one,
+ * they cover every posted journal and there is no comparison.
+ */
+export const getDashboardKpisFn = createServerFn({ method: "GET" })
+  .validator((d: { fiscalYear?: string } | undefined) => d ?? {})
+  .handler(async ({ data }) => {
     try {
-      const accounts = await getAccountBalances();
+      const ledger = await loadLedger();
+      const range = data.fiscalYear ? fiscalYearRange(data.fiscalYear) : null;
+      const now = new Date();
+      const from = range?.start ?? null;
+      const to = range ? new Date(Math.min(range.end.getTime(), now.getTime())) : null;
+      const inPeriod = (d: Date) => (!from || d >= from) && (!to || d < to);
 
-      const totalRevenue = netBalance(accounts, "Revenue");
-      const totalExpenses = netBalance(accounts, "Expense");
-      const netProfit = totalRevenue - totalExpenses;
+      const all = balancesFrom(ledger);
+      const period = from || to ? balancesFrom(ledger, inPeriod) : all;
+      const income = incomeFigures(period);
+      const currentRatio = currentRatioOf(to ? balancesFrom(ledger, (d) => d < to) : all);
 
-      const currentAssets = byType(accounts, "Asset")
-        .filter((a) => a.group === "Current Assets")
-        .reduce((s, a) => s + (a.debit - a.credit), 0);
+      let prior: ReturnType<typeof incomeFigures> | null = null;
+      let currentRatioPY: number | null = null;
+      if (from && to) {
+        const pFrom = yearEarlier(from);
+        const pTo = yearEarlier(to);
+        const inPrior = (d: Date) => d >= pFrom && d < pTo;
+        if (ledger.journals.some((j) => inPrior(j.postingDate))) prior = incomeFigures(balancesFrom(ledger, inPrior));
+        if (ledger.journals.some((j) => j.postingDate < pTo)) currentRatioPY = currentRatioOf(balancesFrom(ledger, (d) => d < pTo));
+      }
 
-      const currentLiabilities = byType(accounts, "Liability")
-        .filter((a) => a.group === "Current Liabilities")
-        .reduce((s, a) => s + (a.credit - a.debit), 0);
-
-      const currentRatio =
-        currentLiabilities > 0
-          ? Number((currentAssets / currentLiabilities).toFixed(2))
-          : 0;
+      const firstPosting = ledger.journals.reduce<Date | null>(
+        (min, j) => (!min || j.postingDate < min ? j.postingDate : min),
+        null,
+      );
+      const periodStart = from ?? firstPosting;
+      const periodDays = periodStart ? Math.max(1, Math.ceil(((to ?? now).getTime() - periodStart.getTime()) / DAY_MS)) : 0;
 
       const accountDistribution = (
         ["Asset", "Liability", "Equity", "Revenue", "Expense"] as AccountType[]
-      ).map((type) => {
-        const subset = byType(accounts, type);
-        const balance = netBalance(accounts, type);
-        return { type, count: subset.length, balance };
-      });
+      ).map((type) => ({ type, count: byType(all, type).length, balance: netBalance(all, type) }));
 
       return {
         success: true,
         data: {
-          totalRevenue,
-          totalExpenses,
-          netProfit,
+          ...income,
           currentRatio,
-          currentRatioPY: Number((currentRatio * 0.92).toFixed(2)),
+          currentRatioPY,
+          prior,
+          periodDays,
           accountDistribution,
         },
       };
@@ -113,8 +173,7 @@ export const getDashboardKpisFn = createServerFn({ method: "GET" }).handler(
         error: (err as Error).message || "Failed to compute dashboard KPIs",
       };
     }
-  },
-);
+  });
 
 export const getAssetAnalyticsFn = createServerFn({ method: "GET" }).handler(
   async () => {

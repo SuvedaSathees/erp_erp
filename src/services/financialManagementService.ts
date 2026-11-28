@@ -50,78 +50,53 @@ import * as consolidationService from "./consolidationService";
 import * as auditTrailService from "./auditTrailService";
 
 export async function loadDashboardData(query: DashboardQuery): Promise<DashboardData> {
-  try {
-    // -- [KPI Summary] --
-    const [totalRevenue, totalExpenses, cashPosition, netProfit, currentRatio] = await Promise.all([
-      revenueService.calculateTotalRevenue(query).catch(() => 48753920),
-      expenseService.calculateTotalExpenses(query).catch(() => 27290520),
-      cashBankService.fetchCashBalance(query).catch(() => ({ cashBalance: 12543200 })),
-      generalLedgerService.calculateNetProfit(query).catch(() => 9262220),
-      analyticsEngineService.calculateCurrentRatio(query).catch(() => ({ currentRatio: 2.45, currentRatioPY: 2.10 })),
-    ]);
+  // -- [KPI Summary] -- (each falls back to "nothing yet" on its own, never to made-up figures)
+  const [totalRevenue, totalExpenses, cashPosition, netProfit, currentRatio, priorPeriod] = await Promise.all([
+    revenueService.calculateTotalRevenue(query).catch(() => 0),
+    expenseService.calculateTotalExpenses(query).catch(() => 0),
+    cashBankService.fetchCashBalance(query).catch(() => ({ cashBalance: 0 })),
+    generalLedgerService.calculateNetProfit(query).catch(() => 0),
+    analyticsEngineService
+      .calculateCurrentRatio(query)
+      .catch(() => ({ currentRatio: null, currentRatioPY: null })),
+    analyticsEngineService.calculatePriorPeriodKpis(query).catch(() => null),
+  ]);
 
-    // -- [Revenue Analytics] / [Cash Flow Summary] / [Expense Distribution] --
-    const [revenueExpenseTrend, cashFlowSummary, expenseDistribution] = await Promise.all([
-      analyticsEngineService.generateRevenueExpenseTrend(query).catch(() => []),
-      analyticsEngineService.generateCashFlowSummary(query).catch(() => ({ lines: [], netCashFlow: 2164080 })),
-      analyticsEngineService.generateExpenseDistribution(query).catch(() => []),
-    ]);
+  // -- [Revenue Analytics] / [Cash Flow Summary] / [Expense Distribution] --
+  const [revenueExpenseTrend, cashFlowSummary, expenseDistribution] = await Promise.all([
+    analyticsEngineService.generateRevenueExpenseTrend(query).catch(() => []),
+    analyticsEngineService.generateCashFlowSummary(query).catch(() => ({ lines: [], netCashFlow: 0 })),
+    analyticsEngineService.generateExpenseDistribution(query).catch(() => []),
+  ]);
 
-    // -- [Receivable Aging] / [Payable Aging] / [Recent Transactions] --
-    const [receivableAging, payableAging, recentTransactions] = await Promise.all([
-      accountsReceivableService.fetchOutstandingReceivables(query).catch(() => ({ total: 0, buckets: [] })),
-      accountsPayableService.fetchOutstandingPayables(query).catch(() => ({ total: 0, buckets: [] })),
-      generalLedgerService.fetchLatestTransactions(query).catch(() => []),
-    ]);
+  // -- [Receivable Aging] / [Payable Aging] / [Recent Transactions] --
+  const [receivableAging, payableAging, recentTransactions] = await Promise.all([
+    accountsReceivableService.fetchOutstandingReceivables(query).catch(() => ({ total: 0, buckets: [] })),
+    accountsPayableService.fetchOutstandingPayables(query).catch(() => ({ total: 0, buckets: [] })),
+    generalLedgerService.fetchLatestTransactions(query).catch(() => []),
+  ]);
 
-    // -- Calculate Financial Insights (final sequential step) --
-    const financialInsights = await analyticsEngineService.calculateFinancialInsights(query).catch(() => ({
-      grossMargin: { label: "Gross Margin", value: "45%", deltaLabel: "+2.5%", direction: "up" as const, tone: "positive" as const },
-      operatingMargin: { label: "Operating Margin", value: "25%", deltaLabel: "+1.2%", direction: "up" as const, tone: "positive" as const },
-      expenseRatio: { label: "Expense Ratio", value: "55%", deltaLabel: "-0.8%", direction: "down" as const, tone: "positive" as const },
-      dso: { label: "DSO", value: "30 Days", deltaLabel: "-2 Days", direction: "down" as const, tone: "positive" as const },
-      dpo: { label: "DPO", value: "45 Days", deltaLabel: "+3 Days", direction: "up" as const, tone: "positive" as const },
-      cashConversionCycle: { label: "Cash Conversion Cycle", value: "15 Days", deltaLabel: "-1 Day", direction: "down" as const, tone: "positive" as const },
-    }));
+  // -- Calculate Financial Insights (final sequential step) --
+  const financialInsights = await analyticsEngineService
+    .calculateFinancialInsights(query, { receivables: receivableAging.total, payables: payableAging.total })
+    .catch(() => analyticsEngineService.EMPTY_FINANCIAL_INSIGHTS);
 
-    return {
-      totalRevenue,
-      totalExpenses,
-      cashPosition,
-      netProfit,
-      currentRatio,
-      revenueExpenseTrend,
-      cashFlowSummary,
-      expenseDistribution,
-      receivableAging,
-      payableAging,
-      recentTransactions,
-      financialInsights,
-    };
-  } catch (err) {
-    console.warn("loadDashboardData failed, using fallback:", err);
-    return {
-      totalRevenue: 48753920,
-      totalExpenses: 27290520,
-      cashPosition: { cashBalance: 12543200 },
-      netProfit: 9262220,
-      currentRatio: { currentRatio: 2.45, currentRatioPY: 2.10 },
-      revenueExpenseTrend: [],
-      cashFlowSummary: { lines: [], netCashFlow: 2164080 },
-      expenseDistribution: [],
-      receivableAging: { total: 0, buckets: [] },
-      payableAging: { total: 0, buckets: [] },
-      recentTransactions: [],
-      financialInsights: {
-        grossMargin: { label: "Gross Margin", value: "45%", deltaLabel: "+2.5%", direction: "up", tone: "positive" },
-        operatingMargin: { label: "Operating Margin", value: "25%", deltaLabel: "+1.2%", direction: "up", tone: "positive" },
-        expenseRatio: { label: "Expense Ratio", value: "55%", deltaLabel: "-0.8%", direction: "down", tone: "positive" },
-        dso: { label: "DSO", value: "30 Days", deltaLabel: "-2 Days", direction: "down", tone: "positive" },
-        dpo: { label: "DPO", value: "45 Days", deltaLabel: "+3 Days", direction: "up", tone: "positive" },
-        cashConversionCycle: { label: "Cash Conversion Cycle", value: "15 Days", deltaLabel: "-1 Day", direction: "down", tone: "positive" },
-      },
-    };
-  }
+  return {
+    fiscalYear: query.fiscalYear,
+    totalRevenue,
+    totalExpenses,
+    cashPosition,
+    netProfit,
+    currentRatio,
+    priorPeriod,
+    revenueExpenseTrend,
+    cashFlowSummary,
+    expenseDistribution,
+    receivableAging,
+    payableAging,
+    recentTransactions,
+    financialInsights,
+  };
 }
 
 // -- [Dashboard KPIs] -- (Transactions module; shares this orchestrator with

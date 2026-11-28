@@ -3,7 +3,7 @@ import { Lock, LogOut } from "lucide-react";
 import { Logo } from "@/components/erp/Logo";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/authClient";
-import { MODULES, homeFor, ruleForPath, moduleLabel } from "@/lib/modules";
+import { MODULES, homeFor, moduleHome, ruleForPath, moduleLabel } from "@/lib/modules";
 import { useViewer } from "@/lib/viewer";
 
 export const Route = createFileRoute("/no-access")({
@@ -57,7 +57,7 @@ function NoAccessPage() {
               {mine.map((m) => (
                 <li key={m.key}>
                   <Link
-                    to={homeFor({ ...viewer!, isAdmin: false, modules: [m.key] })}
+                    to={moduleHome(m.key)}
                     className="inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-medium text-primary hover:bg-secondary/70"
                   >
                     {m.label}

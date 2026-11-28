@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, useEffect, useRef, useMemo, lazy, Suspense, memo, type ReactNode } from "react";
+import { useIsFetching } from "@tanstack/react-query";
 import {
   LayoutDashboard,
   Landmark,
@@ -17,7 +18,6 @@ import {
   ChevronsRight,
   Search,
   Calendar,
-  Grid3x3,
   Home,
   Star,
   Lightbulb,
@@ -177,7 +177,8 @@ function visibleChildren(
 }
 
 const TOP_ITEMS: (LeafItem | InertItem)[] = [
-  { kind: "leaf", to: "/", label: "Home", icon: Home },
+  // Home: everyone's start page. Dashboard: the finance overview (shown to people with Finance access).
+  { kind: "leaf", to: "/home", label: "Home", icon: Home },
   { kind: "leaf", to: "/", label: "Dashboard", icon: LayoutDashboard },
 ];
 
@@ -1926,6 +1927,27 @@ function SidebarFooter({ isCollapsed }: { isCollapsed: boolean }) {
   );
 }
 
+/** Pages whose figures follow the top-bar fiscal year (the finance dashboard and overview). */
+const FISCAL_YEAR_PAGES = new Set(["/", "/overview", "/management/finance/overview"]);
+
+/** When this page's data last finished loading (shown after the first load, in the viewer's time zone). */
+function LastUpdated() {
+  const fetching = useIsFetching();
+  const [at, setAt] = useState<Date | null>(null);
+  useEffect(() => {
+    if (fetching === 0) setAt(new Date());
+  }, [fetching]);
+  if (!at) return null;
+  return (
+    <div className="mt-2 hidden justify-end text-[11px] text-muted-foreground md:flex">
+      <span className="inline-flex items-center gap-1.5 tabular">
+        {fetching > 0 ? "Updating…" : `Last updated: ${at.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`}
+        <RefreshCw className={cn("h-3 w-3", fetching > 0 && "animate-spin")} />
+      </span>
+    </div>
+  );
+}
+
 function TopbarFilterDropdown({
   icon: Icon,
   label,
@@ -1986,7 +2008,7 @@ function Topbar({
   actions?: ReactNode;
   tabs?: ReactNode;
 }) {
-  const { fiscalYear, setFiscalYear, companyFilter, setCompanyFilter, fiscalYears, companies } = useGlobalFilters();
+  const { fiscalYear, setFiscalYear, fiscalYears } = useGlobalFilters();
   const { isFavorite, toggleFavorite } = useFavorites();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const starred = isFavorite(pathname);
@@ -2048,20 +2070,15 @@ function Topbar({
         </div>
 
         <div className="hidden shrink-0 items-center gap-2 md:flex">
-          <TopbarFilterDropdown
-            icon={Calendar}
-            label="Fiscal Year"
-            options={fiscalYears}
-            value={fiscalYear}
-            onChange={(v) => setFiscalYear(v as typeof fiscalYear)}
-          />
-          <TopbarFilterDropdown
-            icon={Grid3x3}
-            label="Company"
-            options={companies}
-            value={companyFilter}
-            onChange={(v) => setCompanyFilter(v as typeof companyFilter)}
-          />
+          {FISCAL_YEAR_PAGES.has(pathname) && (
+            <TopbarFilterDropdown
+              icon={Calendar}
+              label="Fiscal Year"
+              options={fiscalYears}
+              value={fiscalYear}
+              onChange={setFiscalYear}
+            />
+          )}
           {actions}
           <button
             type="button"
@@ -2097,12 +2114,7 @@ function Topbar({
 
       </div>
 
-      <div className="mt-2 hidden justify-end text-[11px] text-muted-foreground md:flex">
-        <span className="inline-flex items-center gap-1.5">
-          Last updated: Today, 10:30 AM
-          <RefreshCw className="h-3 w-3 animate-spin" style={{ animationDuration: "6s" }} />
-        </span>
-      </div>
+      <LastUpdated />
 
       {tabs && <div className="mt-4 -mb-5">{tabs}</div>}
     </header>
@@ -2371,15 +2383,10 @@ export function AppShell({
           )}
           <main className="flex-1 px-4 py-6 lg:px-8 lg:py-7 min-w-0 max-w-full overflow-x-hidden">
             {showScoreBanner && (
-              <div className="mb-6 w-full animate-in fade-in duration-300">
-                <Suspense
-                  fallback={
-                    <div className="h-24 w-full rounded-xl border border-border/50 bg-card/40 animate-pulse" />
-                  }
-                >
-                  <ProductScoreBanner submoduleKey={detectedSubmoduleKey} />
-                </Suspense>
-              </div>
+              // Form completion of this page; renders nothing on pages without a form.
+              <Suspense fallback={null}>
+                <ProductScoreBanner submoduleKey={detectedSubmoduleKey} className="mb-6" />
+              </Suspense>
             )}
             {children}
           </main>

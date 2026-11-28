@@ -32,6 +32,7 @@ import {
   ledgerDashboardOptions,
   unwrapLedger,
 } from "../../data/queries";
+import { useSelectedFiscalYear } from "@/hooks/useGlobalFilters";
 
 /* ===========================================================================
    Finance Overview panel widgets
@@ -83,6 +84,7 @@ export const PendingReceivablesWidget = memo(function PendingReceivablesWidget({
 
 /* ---------- Revenue, Expenses & Profitability Trend ---------- */
 export const TrendComposedWidget = memo(function TrendComposedWidget() {
+  useSelectedFiscalYear();
   const { data, isLoading } = useQuery(dashboardDataOptions());
   if (isLoading || !data) return <Skeleton className="h-[350px] rounded-xl" />;
 
@@ -149,6 +151,7 @@ export const TrendComposedWidget = memo(function TrendComposedWidget() {
 
 /* ---------- Cash Flow Summary (YTD) ---------- */
 export const CashFlowSummaryWidget = memo(function CashFlowSummaryWidget() {
+  useSelectedFiscalYear();
   const { data, isLoading } = useQuery(dashboardDataOptions());
   if (isLoading || !data) return <Skeleton className="h-[350px] rounded-xl" />;
 
@@ -234,6 +237,7 @@ export const BankBalancesWidget = memo(function BankBalancesWidget() {
 
 /* ---------- Monthly Net Income Progression ---------- */
 export const NetIncomeAreaWidget = memo(function NetIncomeAreaWidget() {
+  useSelectedFiscalYear();
   const { data, isLoading } = useQuery(dashboardDataOptions());
   if (isLoading || !data) return <Skeleton className="h-[250px] rounded-xl" />;
 

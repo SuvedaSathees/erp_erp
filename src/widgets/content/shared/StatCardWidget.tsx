@@ -3,6 +3,7 @@ import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import type { LucideIcon } from "lucide-react";
 import { StatCard } from "@/components/erp/StatCard";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useSelectedFiscalYear } from "@/hooks/useGlobalFilters";
 import type { WidgetCategory, WidgetContentProps, WidgetDefinition, WidgetRole } from "../../types";
 
 /* ===========================================================================
@@ -66,6 +67,7 @@ export function makeStatCardWidget<TData, TKey extends readonly unknown[]>({
   const Icon = icon;
 
   const Content = memo(function StatCardWidgetContent({ instance }: WidgetContentProps) {
+    useSelectedFiscalYear(); // re-render when the top-bar fiscal year changes, so factories pick it up
     const queryOpts = typeof options === "function" ? options() : options;
     const { data, isLoading, isError } = useQuery(queryOpts);
 

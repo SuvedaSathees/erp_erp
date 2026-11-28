@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { company } from "@/lib/companyConfig";
+import { getSelectedFiscalYear } from "@/hooks/useGlobalFilters";
 import {
   loadAccountsPayableDashboard,
   loadAccountsReceivableDashboard,
@@ -42,9 +43,11 @@ export const DEFAULT_QUERY: DashboardQuery = {
  * loader; its widgets now adopt this key so both pages share one fetch.
  */
 export function dashboardDataOptions() {
+  // The fiscal year picked in the top bar (callers re-render on change via useSelectedFiscalYear()).
+  const query: DashboardQuery = { fiscalYear: getSelectedFiscalYear(), companyId: "all" };
   return queryOptions({
-    queryKey: ["dashboard", "financial-management", DEFAULT_QUERY.fiscalYear, "all"] as const,
-    queryFn: () => loadDashboardData(DEFAULT_QUERY),
+    queryKey: ["dashboard", "financial-management", query.fiscalYear, "all"] as const,
+    queryFn: () => loadDashboardData(query),
   });
 }
 

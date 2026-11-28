@@ -11,9 +11,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
+import { company } from "@/lib/companyConfig";
 import type { WidgetDefinition } from "../../types";
 import { dashboardDataOptions } from "../../data/queries";
 import { makeStatCardWidget } from "../shared/StatCardWidget";
+import type { StatDelta } from "@/components/erp/StatCard";
 import {
   AgingPayableWidget,
   AgingReceivableWidget,
@@ -26,11 +28,25 @@ import {
 
 /* ===========================================================================
    Dashboard widget definitions
-   The five KPI entries reproduce the Dashboard's original StatCards exactly,
-   including the hardcoded vs.-prior-year delta strings that were literals in
-   the page (they are not data fields — preserved verbatim to avoid changing
-   what the page reports).
+   The five KPI entries match the Dashboard's StatCards;
+   "vs. PY" deltas come from the same stretch of last fiscal year and are left
+   out when last year has no postings.
    =========================================================================== */
+
+/** "x% vs. PY" from last year's same stretch; nothing when last year had no postings or a zero base. */
+function vsPriorYear(current: number, prior: number | undefined, higherIsBetter: boolean): StatDelta | undefined {
+  if (prior === undefined || prior === 0) return undefined;
+  const change = ((current - prior) / Math.abs(prior)) * 100;
+  const up = change >= 0;
+  return {
+    label: `${Math.abs(change).toFixed(1)}% vs. PY`,
+    direction: up ? "up" : "down",
+    tone: up === higherIsBetter ? "positive" : "negative",
+  };
+}
+
+/** "FY 2026-27 to date" for the running year, just the label for a finished one. */
+const periodText = (fy: string) => (fy === company.fiscalYear ? `${fy} to date` : fy);
 
 export const DASHBOARD_WIDGETS: WidgetDefinition[] = [
   makeStatCardWidget({
@@ -46,7 +62,8 @@ export const DASHBOARD_WIDGETS: WidgetDefinition[] = [
     options: dashboardDataOptions,
     map: (d) => ({
       value: formatCurrency(d.totalRevenue, true),
-      delta: { label: "12.6% vs. PY", direction: "up", tone: "positive" },
+      delta: vsPriorYear(d.totalRevenue, d.priorPeriod?.totalRevenue, true),
+      neutralText: d.priorPeriod?.totalRevenue ? undefined : periodText(d.fiscalYear),
     }),
   }),
   makeStatCardWidget({
@@ -62,7 +79,8 @@ export const DASHBOARD_WIDGETS: WidgetDefinition[] = [
     options: dashboardDataOptions,
     map: (d) => ({
       value: formatCurrency(d.netProfit, true),
-      delta: { label: "8.9% vs. PY", direction: "up", tone: "positive" },
+      delta: vsPriorYear(d.netProfit, d.priorPeriod?.netProfit, true),
+      neutralText: d.priorPeriod?.netProfit ? undefined : periodText(d.fiscalYear),
     }),
   }),
   makeStatCardWidget({
@@ -78,7 +96,8 @@ export const DASHBOARD_WIDGETS: WidgetDefinition[] = [
     options: dashboardDataOptions,
     map: (d) => ({
       value: formatCurrency(d.totalExpenses, true),
-      delta: { label: "9.3% vs. PY", direction: "up", tone: "positive" },
+      delta: vsPriorYear(d.totalExpenses, d.priorPeriod?.totalExpenses, false),
+      neutralText: d.priorPeriod?.totalExpenses ? undefined : periodText(d.fiscalYear),
     }),
   }),
   makeStatCardWidget({
@@ -95,7 +114,7 @@ export const DASHBOARD_WIDGETS: WidgetDefinition[] = [
     options: dashboardDataOptions,
     map: (d) => ({
       value: formatCurrency(d.cashPosition.cashBalance, true),
-      delta: { label: "15.2% vs. PY", direction: "up", tone: "positive" },
+      neutralText: "Current bank balances",
     }),
   }),
   makeStatCardWidget({
@@ -110,8 +129,13 @@ export const DASHBOARD_WIDGETS: WidgetDefinition[] = [
     iconColor: "text-primary",
     options: dashboardDataOptions,
     map: (d) => ({
-      value: d.currentRatio.currentRatio.toFixed(2),
-      neutralText: `vs. PY ${d.currentRatio.currentRatioPY.toFixed(2)}`,
+      value: d.currentRatio.currentRatio === null ? "—" : d.currentRatio.currentRatio.toFixed(2),
+      neutralText:
+        d.currentRatio.currentRatioPY !== null
+          ? `vs. PY ${d.currentRatio.currentRatioPY.toFixed(2)}`
+          : d.currentRatio.currentRatio === null
+            ? "No current liabilities posted"
+            : "No prior-year figure yet",
     }),
   }),
 

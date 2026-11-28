@@ -19,6 +19,7 @@ import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as NoAccessRouteImport } from './routes/no-access'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LedgerRouteImport } from './routes/ledger'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as DevelopmentRouteImport } from './routes/development'
 import { Route as AccessRouteImport } from './routes/access'
@@ -699,6 +700,11 @@ const LoginRoute = LoginRouteImport.update({
 const LedgerRoute = LedgerRouteImport.update({
   id: '/ledger',
   path: '/ledger',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpensesRoute = ExpensesRouteImport.update({
@@ -4518,6 +4524,7 @@ export interface FileRoutesByFullPath {
   '/access': typeof AccessRoute
   '/development': typeof DevelopmentRouteWithChildren
   '/expenses': typeof ExpensesRoute
+  '/home': typeof HomeRoute
   '/ledger': typeof LedgerRoute
   '/login': typeof LoginRoute
   '/no-access': typeof NoAccessRoute
@@ -5160,6 +5167,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/access': typeof AccessRoute
   '/expenses': typeof ExpensesRoute
+  '/home': typeof HomeRoute
   '/ledger': typeof LedgerRoute
   '/login': typeof LoginRoute
   '/no-access': typeof NoAccessRoute
@@ -5798,6 +5806,7 @@ export interface FileRoutesById {
   '/access': typeof AccessRoute
   '/development': typeof DevelopmentRouteWithChildren
   '/expenses': typeof ExpensesRoute
+  '/home': typeof HomeRoute
   '/ledger': typeof LedgerRoute
   '/login': typeof LoginRoute
   '/no-access': typeof NoAccessRoute
@@ -6443,6 +6452,7 @@ export interface FileRouteTypes {
     | '/access'
     | '/development'
     | '/expenses'
+    | '/home'
     | '/ledger'
     | '/login'
     | '/no-access'
@@ -7085,6 +7095,7 @@ export interface FileRouteTypes {
     | '/'
     | '/access'
     | '/expenses'
+    | '/home'
     | '/ledger'
     | '/login'
     | '/no-access'
@@ -7722,6 +7733,7 @@ export interface FileRouteTypes {
     | '/access'
     | '/development'
     | '/expenses'
+    | '/home'
     | '/ledger'
     | '/login'
     | '/no-access'
@@ -8366,6 +8378,7 @@ export interface RootRouteChildren {
   AccessRoute: typeof AccessRoute
   DevelopmentRoute: typeof DevelopmentRouteWithChildren
   ExpensesRoute: typeof ExpensesRoute
+  HomeRoute: typeof HomeRoute
   LedgerRoute: typeof LedgerRoute
   LoginRoute: typeof LoginRoute
   NoAccessRoute: typeof NoAccessRoute
@@ -8860,6 +8873,13 @@ declare module '@tanstack/react-router' {
       path: '/ledger'
       fullPath: '/ledger'
       preLoaderRoute: typeof LedgerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expenses': {
@@ -14037,6 +14057,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccessRoute: AccessRoute,
   DevelopmentRoute: DevelopmentRouteWithChildren,
   ExpensesRoute: ExpensesRoute,
+  HomeRoute: HomeRoute,
   LedgerRoute: LedgerRoute,
   LoginRoute: LoginRoute,
   NoAccessRoute: NoAccessRoute,

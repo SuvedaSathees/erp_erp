@@ -432,9 +432,11 @@ export const ComplianceFilingsPanel = memo(function ComplianceFilingsPanel() {
 export const ComplianceRemediationPanel = memo(function ComplianceRemediationPanel() {
   const { data, isLoading } = useQuery(complianceOverviewOptions);
   const [actions, setActions] = useState<ComplianceRemediationItem[]>([]);
+  const [syncedFrom, setSyncedFrom] = useState<typeof data>(undefined);
 
-  // Initialize or synchronize local state
-  if (data && actions.length === 0) {
+  // Take the list over once per load (checking length alone loops forever when the list is empty)
+  if (data && syncedFrom !== data) {
+    setSyncedFrom(data);
     setActions(data.remediationActions);
   }
 

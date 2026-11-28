@@ -382,19 +382,14 @@ Approval Comments: ${record.reviewComments || "N/A"}
                     <div className="space-y-3">
                       <div>
                         <span className="text-muted-foreground font-semibold block mb-1">Production Order</span>
-                        <a
-                          href={`/production-planning/production-order/${record.productionOrderRef}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded font-bold text-blue-700 dark:text-blue-300 hover:underline"
-                        >
-                          {record.productionOrderRef} <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded font-bold text-blue-700 dark:text-blue-300">
+                          {record.productionOrderRef || "—"}
+                        </span>
                       </div>
                       <div>
                         <span className="text-muted-foreground font-semibold block mb-1">BOM Reference</span>
                         <a
-                          href={`/manufacturing-development/bom-engineering/${record.bomReference}`}
+                          href="/development/manufacturing-development/bom-engineering"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 rounded font-bold text-indigo-700 dark:text-indigo-300 hover:underline"
@@ -405,10 +400,10 @@ Approval Comments: ${record.reviewComments || "N/A"}
                       <div>
                         <span className="text-muted-foreground font-semibold block mb-1">Routing Reference</span>
                         <a
-                          href={`/manufacturing-development/routing-development/${record.routingReference}`}
+                          href="/development/manufacturing-development/routing-development"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-800 rounded font-bold text-purple-700 dark:text-purple-300 hover:underline"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded font-bold text-blue-700 dark:text-blue-300 hover:underline"
                         >
                           {record.routingReference} <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -629,7 +624,7 @@ Approval Comments: ${record.reviewComments || "N/A"}
                       <div className="flex justify-between items-center py-1 border-b border-border/40">
                         <span className="text-muted-foreground">Control Plan Compliance</span>
                         <a
-                          href={`/manufacturing-development/control-plan-development/${record.controlPlanRef}`}
+                          href="/development/manufacturing-development/control-plan"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-emerald-600 font-bold hover:underline"

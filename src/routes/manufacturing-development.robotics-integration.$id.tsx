@@ -258,7 +258,7 @@ function RoboticsIntegrationDetailPage() {
         <span className="font-semibold text-muted-foreground">Robot Model</span>
         <div className="flex items-center gap-1.5">
           <a
-            href={`/masters/vendor-products/${chip.id || "demo"}`}
+            href="/vendors"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded font-extrabold text-blue-700 dark:text-blue-300 hover:underline"

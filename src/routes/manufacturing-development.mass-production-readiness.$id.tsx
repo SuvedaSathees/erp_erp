@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import {
   CheckCircle2,
   Clock,
-  ExternalLink,
   ShieldCheck,
   AlertTriangle,
   FileText,
@@ -343,14 +342,9 @@ Executive Comments: ${record.executiveComments || "N/A"}
                       </div>
                       <div>
                         <span className="text-muted-foreground font-semibold block mb-1">Production Program</span>
-                        <a
-                          href={`/production-planning/production-program/${record.productionProgramRef}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded font-bold text-blue-700 dark:text-blue-300 hover:underline"
-                        >
-                          {record.productionProgramRef} <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded font-bold text-blue-700 dark:text-blue-300">
+                          {record.productionProgramRef || "—"}
+                        </span>
                       </div>
                       <div>
                         <label className="text-muted-foreground font-semibold block mb-1">Manufacturing Strategy</label>

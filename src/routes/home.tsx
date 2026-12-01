@@ -12,7 +12,8 @@ export const Route = createFileRoute("/home")({
 const GROUP_ICON: Record<ModuleDef["group"], typeof Factory> = {
   Development: Factory,
   Management: Building2,
-  "Government & Firms": Landmark,
+  Professionals: Users,
+  "Government Affairs": Landmark,
 };
 
 // Everyone's start page: the modules this person can open. The finance overview is the separate Dashboard.
@@ -20,7 +21,7 @@ function HomePage() {
   const viewer = useViewer();
   const firstName = (viewer?.name || viewer?.email || "").split(/[\s@]/)[0];
   const mine = MODULES.filter((m) => viewer?.isAdmin || viewer?.modules.includes(m.key));
-  const groups = (["Development", "Management", "Government & Firms"] as const)
+  const groups = (["Development", "Management", "Professionals", "Government Affairs"] as const)
     .map((g) => ({ group: g, modules: mine.filter((m) => m.group === g) }))
     .filter((g) => g.modules.length > 0);
   const showDashboard = canOpenPath(viewer, "/");

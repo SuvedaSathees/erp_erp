@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Building, Receipt, DollarSign, Bell, Lock, ScrollText, Monitor } from "lucide-react";
 import { AppShell, PageHeader } from "@/components/erp/AppShell";
 import { ErpButton } from "@/components/erp/Button";
+import { AppearanceSettings } from "@/components/erp/AppearanceSettings";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({ meta: [{ title: "Settings · Magnertia ERP" }] }),
@@ -30,6 +31,8 @@ function SettingsPage() {
   return (
     <AppShell>
       <PageHeader title="Settings" description="Configure your Magnertia ERP workspace." />
+
+      <AppearanceSettings />
 
       <div className="card-soft mb-6 overflow-hidden">
         <div className="bg-gradient-to-br from-primary to-accent p-6 text-primary-foreground">

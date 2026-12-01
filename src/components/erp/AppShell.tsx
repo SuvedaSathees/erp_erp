@@ -84,6 +84,7 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { Logo } from "./Logo";
 import { STATE_GOVERNMENT_TABS } from "@/components/erp/StateGovernmentTabBar";
 import { CENTRAL_GOVERNMENT_TABS } from "@/components/erp/CentralGovernmentTabBar";
+import { phaseOf } from "@/components/erp/GovernmentTabBar";
 import { PROFESSIONAL_FIRMS_TABS } from "@/components/erp/ProfessionalFirmsTabBar";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { Separator } from "@/components/ui/separator";
@@ -731,18 +732,26 @@ const NAV_GROUPS: GroupItem[] = [
       },
       {
         kind: "group",
-        label: "Central",
-        icon: Globe,
+        label: "Professionals",
+        icon: Briefcase,
         children: [
           {
             kind: "leaf",
-            to: "/central/central-government/ministries",
-            matchPrefix: "/central",
-            label: "Central Government",
-            icon: Building2,
+            to: "/professionals/professional-firms/overview",
+            matchPrefix: "/professionals",
+            label: "Professional Firms",
+            icon: Users,
           },
         ],
       },
+    ],
+  },
+  {
+    // Government Affairs: State and Central. Each one's pages are split into Phase 1 / 2 / 3 on its tab bar.
+    kind: "group",
+    label: "Government Affairs",
+    icon: Landmark,
+    children: [
       {
         kind: "group",
         label: "State",
@@ -759,15 +768,15 @@ const NAV_GROUPS: GroupItem[] = [
       },
       {
         kind: "group",
-        label: "Professionals",
-        icon: Briefcase,
+        label: "Central",
+        icon: Globe,
         children: [
           {
             kind: "leaf",
-            to: "/professionals/professional-firms/overview",
-            matchPrefix: "/professionals",
-            label: "Professional Firms",
-            icon: Users,
+            to: "/central/central-government/ministries",
+            matchPrefix: "/central",
+            label: "Central Government",
+            icon: Building2,
           },
         ],
       },
@@ -1529,7 +1538,7 @@ function getSearchTargets(): SearchTarget[] {
     list.push({
       label: tab.label,
       to: tab.to,
-      breadcrumbs: ["Central", "Central Government"],
+      breadcrumbs: ["Government Affairs", "Central", `Phase ${phaseOf(CENTRAL_GOVERNMENT_TABS, tab.to)}`],
       icon: Building2,
     });
   });
@@ -1539,7 +1548,7 @@ function getSearchTargets(): SearchTarget[] {
     list.push({
       label: tab.label,
       to: tab.to,
-      breadcrumbs: ["State", "State Government"],
+      breadcrumbs: ["Government Affairs", "State", `Phase ${phaseOf(STATE_GOVERNMENT_TABS, tab.to)}`],
       icon: Landmark,
     });
   });

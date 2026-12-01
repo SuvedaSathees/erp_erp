@@ -4,7 +4,7 @@
 export type ModuleDef = {
   key: string;
   label: string;
-  group: "Development" | "Management" | "Government & Firms";
+  group: "Development" | "Management" | "Professionals" | "Government Affairs";
   /** Path prefixes that belong to this module (longest match wins). */
   prefixes: string[];
 };
@@ -43,9 +43,9 @@ export const MODULES: ModuleDef[] = [
     group: "Management",
     prefixes: ["/management/business-intelligence", "/development/digital-development"],
   },
-  { key: "central-government", label: "Central Government", group: "Government & Firms", prefixes: ["/central"] },
-  { key: "state-government", label: "State Government", group: "Government & Firms", prefixes: ["/state"] },
-  { key: "professional-firms", label: "Professional Firms", group: "Government & Firms", prefixes: ["/professionals"] },
+  { key: "state-government", label: "State Government", group: "Government Affairs", prefixes: ["/state"] },
+  { key: "central-government", label: "Central Government", group: "Government Affairs", prefixes: ["/central"] },
+  { key: "professional-firms", label: "Professional Firms", group: "Professionals", prefixes: ["/professionals"] },
 ];
 
 export const MODULE_KEYS = MODULES.map((m) => m.key);

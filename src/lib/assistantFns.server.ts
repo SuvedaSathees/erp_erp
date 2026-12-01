@@ -16,24 +16,24 @@ import { ERP_PAGES } from "./erpPageIndex";
  *   for the fields of the form on screen.
  */
 
-const MODEL = "claude-sonnet-5-5";
-const BETAS: Anthropic.Beta.AnthropicBeta[] = ["server-side-fallback-2026-07-01"];
+export const MODEL = "claude-sonnet-5-5";
+export const BETAS: Anthropic.Beta.AnthropicBeta[] = ["server-side-fallback-2026-07-01"];
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const MAX_TOOL_ROUNDS = 8;
 
 type Provider = "claude" | "gemini";
-function activeProvider(): Provider | null {
+export function activeProvider(): Provider | null {
   if (process.env.ANTHROPIC_API_KEY) return "claude";
   if (process.env.GEMINI_API_KEY) return "gemini";
   return null;
 }
 
 let client: Anthropic | null = null;
-function getClient() {
+export function getClient() {
   return (client ??= new Anthropic());
 }
 
-const NOT_CONFIGURED =
+export const NOT_CONFIGURED =
   "The AI assistant isn't connected yet. Add GEMINI_API_KEY (free, for testing) or ANTHROPIC_API_KEY to the server settings (.env locally, Railway variables in production).";
 
 const SYSTEM = `You are the Magnertia ERP assistant, built into the company's ERP. Magnertia makes EV chargers and EV products in India. You help the internal team in every module: finance, procurement, HR, sales, CRM, quality, manufacturing, R&D, strategy, security and more.
@@ -251,7 +251,7 @@ async function runTool(name: string, input: Record<string, unknown>, actions: As
 /* Gemini (REST generateContent)                                                               */
 /* ------------------------------------------------------------------------------------------ */
 
-type GeminiPart = {
+export type GeminiPart = {
   text?: string;
   thought?: boolean;
   thoughtSignature?: string;
@@ -266,7 +266,7 @@ type GeminiResponse = {
   usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
 };
 
-class GeminiError extends Error {
+export class GeminiError extends Error {
   constructor(
     readonly status: number,
     message: string,
@@ -275,7 +275,7 @@ class GeminiError extends Error {
   }
 }
 
-async function gemini(body: Record<string, unknown>): Promise<GeminiResponse> {
+export async function gemini(body: Record<string, unknown>): Promise<GeminiResponse> {
   let res: Response;
   try {
     res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
@@ -294,7 +294,7 @@ async function gemini(body: Record<string, unknown>): Promise<GeminiResponse> {
   return (await res.json()) as GeminiResponse;
 }
 
-function geminiErrorMessage(e: GeminiError) {
+export function geminiErrorMessage(e: GeminiError) {
   console.error(`[assistant] Gemini error ${e.status}: ${e.message}`);
   if (e.status === 429) return "The free AI limit is used up for now. Please try again in a minute (or tomorrow if today's limit is reached).";
   if (e.status === 401 || e.status === 403 || /api key/i.test(e.message)) return "The AI API key isn't valid. Please check GEMINI_API_KEY.";
@@ -302,7 +302,7 @@ function geminiErrorMessage(e: GeminiError) {
   return `AI request failed (${e.status}). Please try again.`;
 }
 
-const geminiText = (parts: GeminiPart[]) =>
+export const geminiText = (parts: GeminiPart[]) =>
   parts
     .filter((p) => p.text && !p.thought)
     .map((p) => p.text)

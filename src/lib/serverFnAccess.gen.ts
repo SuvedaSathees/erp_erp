@@ -3,6 +3,7 @@
 // Files not listed are open to every signed-in, approved person.
 export const SERVER_FN_ACCESS: Record<string, string> = {
   "accessFns.server.ts": "admin",
+  "appearanceFns.server.ts": "public",
   "auditFns.server.ts": "quality",
   "authFns.server.ts": "public",
   "automationDevelopmentFns.server.ts": "manufacturing-development",

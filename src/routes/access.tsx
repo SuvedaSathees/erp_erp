@@ -38,7 +38,7 @@ export const Route = createFileRoute("/access")({
   component: AccessPage,
 });
 
-const GROUPS = ["Development", "Management", "Government & Firms"] as const;
+const GROUPS = ["Development", "Management", "Professionals", "Government Affairs"] as const;
 const accessKey = ["access", "list"] as const;
 
 type Draft = { email: string; name: string; isAdmin: boolean; modules: string[]; active: boolean; isNew: boolean };

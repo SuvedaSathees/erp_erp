@@ -16,11 +16,14 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { PageActionsHost } from "@/components/erp/PageActionsHost";
 import { AssistantPanel } from "@/components/erp/AssistantPanel";
+import { AgentPanel } from "@/components/erp/AgentPanel";
 import { WidgetManager } from "@/widgets/components/WidgetCustomizer";
 import { GlobalFiltersProvider } from "@/hooks/useGlobalFilters";
 import { FavoritesProvider } from "@/hooks/useFavorites";
 import { canOpenPath, homeFor, ruleForPath, type Viewer } from "@/lib/modules";
 import { viewerQuery } from "@/lib/viewer";
+import { DEFAULT_APPEARANCE, appearanceCss, appearanceFontHref, type Appearance } from "@/lib/appearance";
+import { appearanceQuery } from "@/lib/appearanceQuery";
 
 function NotFoundComponent() {
   return (
@@ -91,14 +94,15 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // Sign-in and department access for in-app navigation (the server checks direct visits and data requests).
   beforeLoad: async ({ context, location }) => {
-    if (ruleForPath(location.pathname).kind === "public") return { viewer: null as Viewer | null };
+    const appearance = await context.queryClient.fetchQuery(appearanceQuery).catch(() => DEFAULT_APPEARANCE);
+    if (ruleForPath(location.pathname).kind === "public") return { viewer: null as Viewer | null, appearance };
     const { viewer } = await context.queryClient.ensureQueryData(viewerQuery);
     if (!viewer) throw redirect({ href: `/login?next=${encodeURIComponent(location.href)}` });
     if (!canOpenPath(viewer, location.pathname)) {
       if (location.pathname === "/") throw redirect({ href: homeFor(viewer) });
       throw redirect({ href: `/no-access?from=${encodeURIComponent(location.pathname)}` });
     }
-    return { viewer: viewer as Viewer | null };
+    return { viewer: viewer as Viewer | null, appearance };
   },
   head: () => ({
     meta: [
@@ -130,8 +134,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "icon",
         type: "image/svg+xml",
-        href: "data:image/svg+xml,%3Csvg viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg transform='translate(2.4, -7.2)'%3E%3Cpath d='M 46 38 C 41 33, 36 38, 36 45 C 36 58, 48 76, 42 85 C 39 89, 36 86, 38 78 C 42 62, 53 45, 59 34 C 61 29, 66 29, 65 36 C 64 50, 52 70, 52 82 C 52 89, 55 93, 61 95' stroke='%230B4075' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='70' cy='98' r='4.5' fill='%23082F57'/%3E%3Ccircle cx='79' cy='100' r='4.5' fill='%23082F57'/%3E%3C/g%3E%3C/svg%3E",
+        href: "/favicon.svg",
       },
+      { rel: "apple-touch-icon", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -148,10 +153,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // The admin's company-wide look (Settings → Appearance), in the server-rendered head so it never flashes.
+  const appearance = useRouterState({
+    select: (s) => (s.matches[0]?.context as { appearance?: Appearance } | undefined)?.appearance ?? DEFAULT_APPEARANCE,
+  });
+  const css = appearanceCss(appearance);
+  const fontHref = appearanceFontHref(appearance);
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        {fontHref && <link rel="stylesheet" href={fontHref} />}
+        {css && <style id="erp-appearance" dangerouslySetInnerHTML={{ __html: css }} />}
       </head>
       <body>
         {children}
@@ -182,6 +195,7 @@ function RootComponent() {
             <Toaster />
             <PageActionsHost />
             <AssistantPanel />
+            <AgentPanel />
           </WidgetManager>
         </FavoritesProvider>
       </GlobalFiltersProvider>

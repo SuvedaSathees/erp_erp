@@ -14,6 +14,8 @@ const OUT = path.join(SRC, "lib", "serverFnAccess.gen.ts");
 const SPECIAL: Record<string, string> = {
   "authFns.server.ts": "public",
   "accessFns.server.ts": "admin",
+  // Everyone reads the company look (the sign-in page too); saving checks for an admin itself.
+  "appearanceFns.server.ts": "public",
 };
 
 function walk(dir: string, out: string[] = []) {

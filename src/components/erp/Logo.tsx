@@ -1,79 +1,44 @@
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-export function Logo({
-  className,
-  showShadow = true,
-}: {
-  className?: string;
-  showShadow?: boolean;
-}) {
+/** The Magnertia mark: one cursive stroke with two trailing dots, in brand navy. */
+export const LOGO_VIEWBOX = "452 230 370 370";
+export const LOGO_PATH =
+  "M 526 358 C 514 322 542 284 570 285 C 600 287 604 330 598 372 C 591 420 576 478 560 506 C 544 534 508 520 518 482 C 530 440 600 380 640 318 C 662 282 680 252 694 260 C 710 272 692 312 668 344 C 642 380 634 428 644 470 C 652 506 672 528 690 535";
+export const LOGO_DOTS = [
+  { cx: 719, cy: 553 },
+  { cx: 754, cy: 571 },
+] as const;
+
+export function Logo({ className, showShadow = true }: { className?: string; showShadow?: boolean }) {
+  const id = useId().replace(/:/g, "");
   return (
     <svg
-      viewBox="0 0 120 120"
+      viewBox={LOGO_VIEWBOX}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("h-10 w-10 shrink-0 select-none", className)}
+      role="img"
+      aria-label="Magnertia"
     >
       <defs>
-        {/* Soft 3D-like linear gradient of shades of blue matching the logo */}
-        <linearGradient
-          id="logo-blue-gradient"
-          x1="20"
-          y1="20"
-          x2="100"
-          y2="100"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#0B4075" />
-          <stop offset="50%" stopColor="#082F57" />
-          <stop offset="100%" stopColor="#051C36" />
+        {/* Light from the top left, like the rounded tube in the brand artwork. */}
+        <linearGradient id={`${id}-g`} x1="500" y1="250" x2="760" y2="590" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1B5596" />
+          <stop offset="45%" stopColor="#0A3C75" />
+          <stop offset="100%" stopColor="#06284F" />
         </linearGradient>
-
-        {/* Shadow for modern premium look */}
         {showShadow && (
-          <filter
-            id="logo-shadow-filter"
-            x="-20%"
-            y="-20%"
-            width="140%"
-            height="140%"
-            filterUnits="userSpaceOnUse"
-          >
-            <feDropShadow
-              dx="1"
-              dy="3"
-              stdDeviation="2.5"
-              floodColor="#051C36"
-              floodOpacity="0.25"
-            />
+          <filter id={`${id}-s`} x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="3" dy="6" stdDeviation="6" floodColor="#06284F" floodOpacity="0.28" />
           </filter>
         )}
       </defs>
-
-      {/* Group translated to center the cursive icon and prevent clipping */}
-      <g
-        transform="translate(2.4, -7.2)"
-        filter={showShadow ? "url(#logo-shadow-filter)" : undefined}
-      >
-        {/* Continuous cursive logo mark */}
-        <path
-          d="M 46 38 
-             C 41 33, 36 38, 36 45 
-             C 36 58, 48 76, 42 85 
-             C 39 89, 36 86, 38 78 
-             C 42 62, 53 45, 59 34 
-             C 61 29, 66 29, 65 36 
-             C 64 50, 52 70, 52 82 
-             C 52 89, 55 93, 61 95"
-          stroke="url(#logo-blue-gradient)"
-          strokeWidth="8.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {/* Cursive dots */}
-        <circle cx="70" cy="98" r="4.5" fill="#082F57" />
-        <circle cx="79" cy="100" r="4.5" fill="#082F57" />
+      <g filter={showShadow ? `url(#${id}-s)` : undefined}>
+        <path d={LOGO_PATH} stroke={`url(#${id}-g)`} strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
+        {LOGO_DOTS.map((d) => (
+          <circle key={d.cx} cx={d.cx} cy={d.cy} r="13" fill={`url(#${id}-g)`} />
+        ))}
       </g>
     </svg>
   );

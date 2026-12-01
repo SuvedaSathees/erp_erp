@@ -1,0 +1,234 @@
+<title>Bill Agent AI Costs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column; a live calculator bar feeds a single comparison table, then the recommendation and the assumptions. */
+:root {
+  --bg: #FAF9F5; --surface: #FFFFFF; --muted: #F3EFE7; --line: #E4DED2;
+  --fg: #14202E; --fg-soft: #5A6573; --navy: #0A3C75; --navy-soft: #E2EDF7;
+  --good: #15803D; --good-soft: #DCFCE7; --warn: #B45309; --warn-soft: #FEF3C7; --bad: #B91C1C; --bad-soft: #FEE2E2;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B1420; --surface: #111D2C; --muted: #16243A; --line: #24354C;
+  --fg: #E7EDF5; --fg-soft: #9AA9BB; --navy: #7DB3F0; --navy-soft: #15304F;
+  --good: #4ADE80; --good-soft: #12321F; --warn: #FBBF24; --warn-soft: #3A2C0B; --bad: #F87171; --bad-soft: #3B1515;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0B1420; --surface: #111D2C; --muted: #16243A; --line: #24354C;
+  --fg: #E7EDF5; --fg-soft: #9AA9BB; --navy: #7DB3F0; --navy-soft: #15304F;
+  --good: #4ADE80; --good-soft: #12321F; --warn: #FBBF24; --warn-soft: #3A2C0B; --bad: #F87171; --bad-soft: #3B1515;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2 { font-family: var(--font-head); letter-spacing: -0.015em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 34px); color: var(--navy); }
+h2 { font-size: 20px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); }
+.lede { color: var(--fg-soft); }
+header { display: flex; flex-direction: column; gap: 10px; }
+.tabular, td.num, .num { font-variant-numeric: tabular-nums; }
+
+.calc { background: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 150px; flex: 1 1 150px; }
+.field label { font-size: 12px; font-weight: 600; color: var(--fg-soft); }
+.field input { font: inherit; font-variant-numeric: tabular-nums; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); width: 100%; box-sizing: border-box; }
+.field input:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+.field small { color: var(--fg-soft); font-size: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 8px 12px; border: 0; background: transparent; color: var(--fg-soft); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: var(--bg); }
+.seg button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+
+.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--navy-soft); font-size: 12px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.group td { background: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-soft); padding-block: 6px; }
+tr.pick td { background: color-mix(in srgb, var(--good-soft) 55%, var(--surface)); }
+.model { font-weight: 600; }
+.sub { display: block; font-size: 12px; color: var(--fg-soft); font-weight: 400; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.p-good { background: var(--good-soft); color: var(--good); }
+.p-warn { background: var(--warn-soft); color: var(--warn); }
+.p-bad { background: var(--bad-soft); color: var(--bad); }
+.p-info { background: var(--navy-soft); color: var(--navy); }
+.month { font-weight: 600; }
+
+.rec { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card.main { border-color: var(--good); }
+.card h3 { margin: 0; font-family: var(--font-head); font-size: 16px; }
+.card .big { font-family: var(--font-head); font-size: 22px; font-weight: 600; color: var(--navy); }
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+section { display: flex; flex-direction: column; gap: 12px; }
+.note { font-size: 13px; color: var(--fg-soft); }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Magnertia ERP · Bill agent · prices checked 1 Dec 2026</span>
+    <h1>Which AI should read our bills?</h1>
+    <p class="lede">The ERP bill agent reads each attached bill or order (PDF or photo), works out what it is, and fills the finance entry for one-click confirmation. Every bill is one AI request. This table compares what that request costs on each model and how well each is expected to read. Change the volume below and the costs update.</p>
+  </header>
+
+  <div class="calc" role="group" aria-label="Cost inputs">
+    <div class="field">
+      <label for="bills">Bills per month</label>
+      <input id="bills" type="number" min="1" step="50" value="500">
+    </div>
+    <div class="field">
+      <label for="pages">Pages per bill (average)</label>
+      <input id="pages" type="number" min="1" max="50" step="1" value="1">
+    </div>
+    <div class="field">
+      <label for="fx">₹ per US$</label>
+      <input id="fx" type="number" min="1" step="0.5" value="88">
+      <small>Set to today's rate</small>
+    </div>
+    <div class="field" style="flex:0 1 auto">
+      <label id="curlbl">Show costs in</label>
+      <div class="seg" role="group" aria-labelledby="curlbl">
+        <button type="button" id="cur-inr" aria-pressed="true">₹ INR</button>
+        <button type="button" id="cur-usd" aria-pressed="false">$ USD</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th class="num">Price per 1M tokens<br>in / out (US$)</th>
+          <th class="num">Per bill</th>
+          <th class="num">Per 1,000 bills</th>
+          <th class="num">Per month</th>
+          <th>Reading quality</th>
+          <th>Speed</th>
+          <th>Your data</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="note">Prices are the providers' published pay-as-you-go rates. "Reading quality" and "Speed" are expected levels from each model's class, not measured on Magnertia bills; see the test step below before committing.</p>
+
+  <section>
+    <span class="eyebrow">Recommendation</span>
+    <div class="rec">
+      <div class="card main">
+        <h3>Use Claude Sonnet 5.5</h3>
+        <div class="big tabular" id="rec-month">—</div>
+        <p>Reads printed and scanned GST invoices, line items and tax splits reliably, handles multi-page bills, and costs about half of Opus. The ERP's Ask AI already runs on it, so it is one key and one bill from one provider.</p>
+      </div>
+      <div class="card">
+        <h3>Cheapest that should still work: Claude Haiku 5.5</h3>
+        <div class="big tabular" id="cheap-month">—</div>
+        <p>Very low cost. Good on clean, printed PDFs; more likely to miss fields on phone photos, handwriting and faint scans. Worth testing; if it reads our bills correctly, switch to it.</p>
+      </div>
+      <div class="card">
+        <h3>Avoid the Gemini free tier</h3>
+        <div class="big">₹0, but not private</div>
+        <p>Google uses free-tier inputs to improve its products. Vendor bills carry GSTINs, bank details and prices, so only a paid key is acceptable. Gemini 3.8 Flash also doubles in price on 1 Jan 2027.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Before we decide: a one-day test</h2>
+    <ul>
+      <li>Take 20 real bills from the last quarter: printed PDFs, phone photos, and at least two multi-page ones.</li>
+      <li>Run them through Sonnet 5.5 and Haiku 5.5 in the agent and count fields that needed correcting on the Confirm screen (vendor, GSTIN, invoice number, date, line items, tax, total).</li>
+      <li>Pick the cheaper model if its correction count is close to Sonnet's. The test costs well under ₹100.</li>
+      <li>Nothing is saved without a person pressing Confirm, so a misread shows up on screen before it reaches the books, whichever model we choose.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How the costs are worked out</h2>
+    <ul>
+      <li>Each bill is one request: about 1,500 tokens of instructions plus about 2,000 tokens for each page (the text and the page image), so a one-page bill is about 3,500 input tokens.</li>
+      <li>The answer (the filled entry as data) is about 1,000 output tokens. Opus 5.5 always thinks before answering, so it is counted at 2,000.</li>
+      <li>Gemini counts PDF pages with fewer tokens, so its real cost may be lower than shown; the ranking does not change.</li>
+      <li>Batch discounts (50% off) are left out: they return results after minutes to hours, and the agent answers while you wait.</li>
+      <li>Gemini 4 Carbon's new price ($4 / $20, from 1 Dec 2026) and Gemini 3.8 Flash's current price are used; the Flash rise to $1.50 / $7.50 on 1 Jan 2027 is shown as its own row.</li>
+      <li>Neither provider trains on data sent through a paid API key.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const MODELS = [
+  { group: "Claude (Anthropic)" },
+  { name: "Claude Fable 5.2", sub: "Most capable, slowest", inp: 8, out: 40, outTok: 1000,
+    q: ["Highest", "p-good"], s: ["Slow", "p-warn"], d: ["Not used for training", "p-good"] },
+  { name: "Claude Opus 5.5", sub: "Best for hard scans", inp: 4, out: 20, outTok: 2000,
+    q: ["Highest", "p-good"], s: ["Moderate", "p-info"], d: ["Not used for training", "p-good"] },
+  { name: "Claude Sonnet 5.5", sub: "Recommended", inp: 2, out: 10, outTok: 1000, pick: true,
+    q: ["Very high", "p-good"], s: ["Fast", "p-good"], d: ["Not used for training", "p-good"] },
+  { name: "Claude Haiku 5.5", sub: "Lowest cost Claude", inp: 0.10, out: 0.50, outTok: 1000,
+    q: ["Good on clean PDFs", "p-info"], s: ["Fastest", "p-good"], d: ["Not used for training", "p-good"] },
+  { group: "Gemini (Google), paid key" },
+  { name: "Gemini 4 Carbon", sub: "Price from 1 Dec 2026", inp: 4, out: 20, outTok: 1000,
+    q: ["Highest", "p-good"], s: ["Moderate", "p-info"], d: ["Paid tier: not used", "p-good"] },
+  { name: "Gemini 4 Hydrogen", sub: "", inp: 1.5, out: 7.5, outTok: 1000,
+    q: ["Very high", "p-good"], s: ["Fast", "p-good"], d: ["Paid tier: not used", "p-good"] },
+  { name: "Gemini 3.8 Flash", sub: "Until 31 Dec 2026", inp: 0.75, out: 3.75, outTok: 1000,
+    q: ["High", "p-info"], s: ["Fastest", "p-good"], d: ["Paid tier: not used", "p-good"] },
+  { name: "Gemini 3.8 Flash", sub: "From 1 Jan 2027", inp: 1.5, out: 7.5, outTok: 1000,
+    q: ["High", "p-info"], s: ["Fastest", "p-good"], d: ["Paid tier: not used", "p-good"] },
+  { name: "Gemini 3.5 Flash-Lite", sub: "", inp: 0.30, out: 2.50, outTok: 1000,
+    q: ["Fair; misses on photos", "p-warn"], s: ["Fastest", "p-good"], d: ["Paid tier: not used", "p-good"] },
+  { name: "Gemini 3.8 Flash, free tier", sub: "No charge, rate-limited", inp: 0, out: 0, outTok: 1000,
+    q: ["High", "p-info"], s: ["Rate-limited", "p-warn"], d: ["Used by Google", "p-bad"] },
+];
+const $ = (id) => document.getElementById(id);
+let cur = "INR";
+function perBill(m, pages) {
+  const inTok = 1500 + 2000 * pages;
+  return (inTok * m.inp + m.outTok * m.out) / 1e6;
+}
+function money(usd, small) {
+  const fx = Math.max(1, Number($("fx").value) || 88);
+  const v = cur === "INR" ? usd * fx : usd;
+  const sym = cur === "INR" ? "₹" : "$";
+  if (v === 0) return sym + "0";
+  const digits = small ? (v < 0.1 ? 4 : v < 10 ? 2 : 0) : (v < 10 ? 2 : 0);
+  return sym + v.toLocaleString(cur === "INR" ? "en-IN" : "en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+function render() {
+  const bills = Math.max(0, Number($("bills").value) || 0);
+  const pages = Math.max(1, Number($("pages").value) || 1);
+  const rows = MODELS.map((m) => {
+    if (m.group) return `<tr class="group"><td colspan="8">${m.group}</td></tr>`;
+    const b = perBill(m, pages);
+    return `<tr${m.pick ? ' class="pick"' : ""}>
+      <td><span class="model">${m.name}</span>${m.sub ? `<span class="sub">${m.sub}</span>` : ""}</td>
+      <td class="num">$${m.inp.toFixed(2)} / $${m.out.toFixed(2)}</td>
+      <td class="num">${money(b, true)}</td>
+      <td class="num">${money(b * 1000)}</td>
+      <td class="num month">${money(b * bills)}</td>
+      <td><span class="pill ${m.q[1]}">${m.q[0]}</span></td>
+      <td><span class="pill ${m.s[1]}">${m.s[0]}</span></td>
+      <td><span class="pill ${m.d[1]}">${m.d[0]}</span></td>
+    </tr>`;
+  }).join("");
+  $("rows").innerHTML = rows;
+  const sonnet = MODELS.find((m) => m.pick), haiku = MODELS.find((m) => m.name === "Claude Haiku 5.5");
+  $("rec-month").textContent = money(perBill(sonnet, pages) * bills) + " a month";
+  $("cheap-month").textContent = money(perBill(haiku, pages) * bills) + " a month";
+}
+["bills", "pages", "fx"].forEach((id) => $(id).addEventListener("input", render));
+function setCur(c) { cur = c; $("cur-inr").setAttribute("aria-pressed", c === "INR"); $("cur-usd").setAttribute("aria-pressed", c === "USD"); render(); }
+$("cur-inr").addEventListener("click", () => setCur("INR"));
+$("cur-usd").addEventListener("click", () => setCur("USD"));
+render();
+</script>

@@ -28,7 +28,7 @@ import {
   FileSpreadsheet,
   Share2,
   FileText,
-  DollarSign,
+  IndianRupee,
   Edit2,
   Eye,
   MoreVertical,
@@ -1945,7 +1945,7 @@ ${issues
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle className="text-sm font-bold flex items-center gap-2 text-blue-600">
-                <DollarSign className="h-4 w-4" />
+                <IndianRupee className="h-4 w-4" />
                 Project Issues Cost Impact Register
               </DialogTitle>
               <DialogDescription className="text-xs">

@@ -36,7 +36,7 @@ import {
   RefreshCw,
   ExternalLink,
   Compass,
-  DollarSign,
+  IndianRupee,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -1170,7 +1170,7 @@ function SalesPlanningPage() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2 text-slate-900 font-bold">
-                    <DollarSign className="h-4 w-4 text-[#0A3C75]" />
+                    <IndianRupee className="h-4 w-4 text-[#0A3C75]" />
                     <span>Pricing & Margins</span>
                   </div>
                   <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#0A3C75] transition-colors" />

@@ -56,7 +56,7 @@ import {
   Compass,
   FileSearch,
   CheckSquare,
-  DollarSign,
+  IndianRupee,
   Building2,
 } from "lucide-react";
 import {

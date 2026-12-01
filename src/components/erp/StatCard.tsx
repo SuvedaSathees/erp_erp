@@ -45,7 +45,7 @@ export function StatCard({
     <KPIWidgetCard label={label} value={value} className="card-soft p-5" actionsPosition="left">
       <div className="flex items-center gap-4">
         <div
-          className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${iconBg} ${iconColor} group-hover:opacity-0 group-hover:scale-75 transition-all duration-200`}
+          className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${iconBg} ${iconColor} group-hover/kpiact:opacity-0 group-hover/kpiact:scale-75 transition-all duration-200`}
         >
           {icon}
         </div>

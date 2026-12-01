@@ -21,7 +21,7 @@ import {
   TrendingUp,
   Search,
   Sparkles,
-  DollarSign,
+  IndianRupee,
   FileText,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -227,7 +227,7 @@ export function StartupEcosystemPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>Seed & Grant Capital</span>
-              <DollarSign className="h-4 w-4 text-emerald-600" />
+              <IndianRupee className="h-4 w-4 text-emerald-600" />
             </div>
             <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">Sanctioned across SISFS & MeitY</div>

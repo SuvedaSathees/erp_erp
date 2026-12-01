@@ -1,5 +1,5 @@
 import React from "react";
-import { Calculator, DollarSign, TrendingDown, ArrowDownRight, CheckCircle2 } from "lucide-react";
+import { Calculator, IndianRupee, TrendingDown, ArrowDownRight, CheckCircle2 } from "lucide-react";
 import type { BomEngineeringRecord } from "@/services/types";
 
 interface CostEngineeringTabProps {

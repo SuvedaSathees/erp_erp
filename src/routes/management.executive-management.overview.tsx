@@ -5,7 +5,7 @@ import { ExecutiveManagementTabBar } from "@/components/erp/ExecutiveManagementT
 import {
   Activity,
   TrendingUp,
-  DollarSign,
+  IndianRupee,
   Award,
   Target,
   Layers,
@@ -126,7 +126,7 @@ function ExecutiveOverviewPage() {
           <div className="bg-card border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Q3 Revenue</span>
-              <DollarSign className="h-4 w-4 text-emerald-600" />
+              <IndianRupee className="h-4 w-4 text-emerald-600" />
             </div>
             <div className="text-xl font-bold text-foreground mt-1">—</div>
             <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-0.5 mt-0.5">

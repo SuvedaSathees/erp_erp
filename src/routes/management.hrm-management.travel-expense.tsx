@@ -9,7 +9,7 @@ import {
   Building2,
   Calendar,
   Clock,
-  DollarSign,
+  IndianRupee,
   Plus,
   Save,
   Send,
@@ -317,7 +317,7 @@ function TravelManagementPage() {
             {[
               { id: "itinerary", label: "Itinerary & Travel Plan", icon: Navigation },
               { id: "bookings", label: "Flight & Hotel Bookings", icon: Hotel },
-              { id: "advance", label: "Travel Advance & Settlement", icon: DollarSign },
+              { id: "advance", label: "Travel Advance & Settlement", icon: IndianRupee },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -794,7 +794,7 @@ function TravelManagementPage() {
                     onClick={() => setIsAdvanceModalOpen(true)}
                     className="flex items-center gap-1.5 p-1.5 rounded-lg border border-slate-100 hover:border-emerald-600 hover:bg-emerald-50/40 text-slate-700 font-semibold transition cursor-pointer text-[10px]"
                   >
-                    <DollarSign className="h-3 w-3 text-emerald-600" />
+                    <IndianRupee className="h-3 w-3 text-emerald-600" />
                     Advance
                   </button>
 
@@ -1255,7 +1255,7 @@ function TravelManagementPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <DollarSign className="h-4 w-4 text-emerald-600" />
+                <IndianRupee className="h-4 w-4 text-emerald-600" />
                 Request Travel Advance
               </h3>
               <button

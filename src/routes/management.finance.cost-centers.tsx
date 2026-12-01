@@ -16,7 +16,7 @@ import {
   Layers,
   FileText,
   User,
-  DollarSign,
+  IndianRupee,
   ChevronRight,
   Sparkles,
 } from "lucide-react";
@@ -362,7 +362,7 @@ function CostCentersPage() {
               label="Total Budget (FY)"
               value={formatCurrency(data.kpis.totalBudget)}
               neutralText="This Fiscal Year"
-              icon={<DollarSign className="h-5 w-5" />}
+              icon={<IndianRupee className="h-5 w-5" />}
               iconBg="bg-blue-500/10"
               iconColor="text-blue-500"
             />

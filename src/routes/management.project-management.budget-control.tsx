@@ -23,7 +23,7 @@ import {
   SlidersHorizontal,
   Wallet,
   FileText,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   AlertCircle,
   ShieldCheck,
@@ -796,7 +796,7 @@ ${wbsBudgets
                 </span>
               </div>
               <div className="h-10 w-10 rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 flex items-center justify-center shrink-0">
-                <DollarSign className="h-5 w-5" />
+                <IndianRupee className="h-5 w-5" />
               </div>
             </div>
 

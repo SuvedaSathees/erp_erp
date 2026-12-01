@@ -21,7 +21,7 @@ import {
   TrendingUp,
   Search,
   FileText,
-  DollarSign,
+  IndianRupee,
   AlertOctagon,
   UserCheck,
 } from "lucide-react";
@@ -237,7 +237,7 @@ export function LitigationTrackingPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>Total Financial Exposure</span>
-              <DollarSign className="h-4 w-4 text-emerald-600" />
+              <IndianRupee className="h-4 w-4 text-emerald-600" />
             </div>
             <div className="mt-2 text-2xl font-bold text-foreground">Zero Net Risk</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Interim Stay Safeguarding Cash Flow</div>

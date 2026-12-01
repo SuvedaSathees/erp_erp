@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
   FileText,
-  DollarSign,
+  IndianRupee,
   CalendarDays,
   CalendarRange,
   Clock,
@@ -185,7 +185,7 @@ function TransactionsPage() {
           neutralText="This Year"
           iconBg="bg-[#22C55E]/10"
           iconColor="text-[#22C55E]"
-          icon={<DollarSign className="h-5 w-5" />}
+          icon={<IndianRupee className="h-5 w-5" />}
         />
         <StatCard
           label="Transactions Today"

@@ -19,7 +19,7 @@ import {
   ArrowUpRight,
   Zap,
   Repeat,
-  DollarSign,
+  IndianRupee,
   Briefcase,
   FileBadge,
   Plus,

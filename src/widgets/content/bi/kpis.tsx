@@ -1,7 +1,7 @@
 // KPI Widgets for Business Intelligence Management Overview & Reports
 import { memo } from "react";
 import {
-  DollarSign,
+  IndianRupee,
   Wallet,
   TrendingUp,
   Percent,
@@ -35,7 +35,7 @@ export const TotalRevenueWidget = memo(function TotalRevenueWidget(_props: Widge
       value={data.totalRevenue.value}
       neutralText={data.totalRevenue.delta}
       captionTone="positive"
-      icon={<DollarSign className="h-5 w-5" />}
+      icon={<IndianRupee className="h-5 w-5" />}
       iconBg="bg-blue-50 dark:bg-blue-950/40"
       iconColor="text-blue-600 dark:text-blue-400"
     />
@@ -318,7 +318,7 @@ export const BI_KPI_WIDGETS: WidgetDefinition[] = [
     title: "Total Revenue",
     description: "Enterprise consolidated revenue with quarterly growth.",
     category: "bi",
-    icon: DollarSign,
+    icon: IndianRupee,
     keywords: ["revenue", "turnover", "finance"],
     roles: "all",
     defaultSize: "sm",

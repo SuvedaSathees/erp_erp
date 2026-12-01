@@ -29,7 +29,7 @@ import {
   Zap,
   BarChart3,
   Calendar,
-  DollarSign,
+  IndianRupee,
   Plus,
   Trash2,
   Share2,
@@ -1466,7 +1466,7 @@ function FundraisingDevelopmentPageForm() {
             <div className="space-y-4 text-xs">
               <div className="rounded-xl border border-border p-4 space-y-2">
                 <h4 className="font-bold text-foreground flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-emerald-600" /> Valuation Sizing & Benchmark
+                  <IndianRupee className="h-4 w-4 text-emerald-600" /> Valuation Sizing & Benchmark
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
                   The ₹450 Cr pre-money valuation is solidly anchored in the 75th percentile of comparable CleanTech / EV mobility rounds in South Asia.

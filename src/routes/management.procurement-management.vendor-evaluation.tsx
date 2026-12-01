@@ -17,7 +17,7 @@ import {
   Printer,
   MoreHorizontal,
   ChevronRight,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Building2,
   Calendar,
@@ -515,7 +515,7 @@ function VendorEvaluationPage() {
             <div className="grid gap-6 lg:grid-cols-2">
               <div className="rounded-xl border border-border/80 bg-card p-5 shadow-xs space-y-4 text-xs">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2 border-b border-border pb-2">
-                  <DollarSign className="h-4 w-4 text-primary" />
+                  <IndianRupee className="h-4 w-4 text-primary" />
                   Price Competitiveness & Benchmark Index
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-3">

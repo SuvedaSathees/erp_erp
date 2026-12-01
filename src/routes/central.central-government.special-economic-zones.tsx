@@ -21,7 +21,7 @@ import {
   TrendingUp,
   Search,
   FileText,
-  DollarSign,
+  IndianRupee,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
@@ -253,7 +253,7 @@ export function SpecialEconomicZonesPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>Fiscal Benefit Forecast</span>
-              <DollarSign className="h-4 w-4 text-emerald-600" />
+              <IndianRupee className="h-4 w-4 text-emerald-600" />
             </div>
             <div className="mt-2 text-2xl font-bold text-foreground">100% Tax Relief</div>
             <div className="mt-1 text-xs text-muted-foreground">Customs Duty & IGST Exemption</div>

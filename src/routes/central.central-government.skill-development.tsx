@@ -21,7 +21,7 @@ import {
   TrendingUp,
   Search,
   BookOpen,
-  DollarSign,
+  IndianRupee,
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -262,7 +262,7 @@ export function SkillDevelopmentPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>Govt Subsidy Reimbursement</span>
-              <DollarSign className="h-4 w-4 text-amber-600" />
+              <IndianRupee className="h-4 w-4 text-amber-600" />
             </div>
             <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">MSDE / NSDC Claims Received</div>

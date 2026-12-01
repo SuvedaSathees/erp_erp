@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
-  DollarSign,
+  IndianRupee,
   ExternalLink,
   GraduationCap,
   HeartHandshake,

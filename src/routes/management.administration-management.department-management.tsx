@@ -25,7 +25,7 @@ import {
   Save,
   Send,
   ShieldCheck,
-  DollarSign,
+  IndianRupee,
   Building,
   Landmark,
   Star,

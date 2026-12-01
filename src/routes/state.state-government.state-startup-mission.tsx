@@ -22,7 +22,7 @@ import {
   AlertCircle,
   FileCheck2,
   Tag,
-  DollarSign,
+  IndianRupee,
   UserCheck,
   Rocket,
   Lightbulb,
@@ -898,7 +898,7 @@ function StateStartupMissionPage() {
                     Funding Requested (₹)
                   </label>
                   <div className="relative mt-1">
-                    <DollarSign className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                    <IndianRupee className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                     <input
                       type="text"
                       placeholder="e.g. 50,00,000"
@@ -914,7 +914,7 @@ function StateStartupMissionPage() {
                     Promoter / Matching Contribution (₹)
                   </label>
                   <div className="relative mt-1">
-                    <DollarSign className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                    <IndianRupee className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                     <input
                       type="text"
                       placeholder="e.g. 20,00,000"

@@ -22,7 +22,7 @@ import {
   AlertCircle,
   FileCheck2,
   Tag,
-  DollarSign,
+  IndianRupee,
   UserCheck,
   Compass,
   CheckSquare,
@@ -668,7 +668,7 @@ function LandAllotmentPage() {
                     Proposed Investment (₹)
                   </label>
                   <div className="relative mt-1">
-                    <DollarSign className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                    <IndianRupee className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                     <input
                       type="text"
                       placeholder="e.g. 25,00,00,000"

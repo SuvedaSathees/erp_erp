@@ -104,7 +104,7 @@ function SixSigmaProjectsPage({
       lead: newLead,
       cpk: "1.30",
       dpmo: "50.0",
-      savings: newSavings.startsWith("$") ? newSavings : `$${newSavings}`,
+      savings: newSavings.startsWith("₹") ? newSavings : `₹${newSavings}`,
       status: "Active",
       plant: newPlant,
       process: newProcess || "Assembly Operations",

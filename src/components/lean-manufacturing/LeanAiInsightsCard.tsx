@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles, ShieldCheck, AlertTriangle, TrendingUp, DollarSign, Lightbulb } from "lucide-react";
+import { Sparkles, ShieldCheck, AlertTriangle, TrendingUp, IndianRupee, Lightbulb } from "lucide-react";
 
 interface LeanAiInsightsCardProps {
   onJumpToAiSection?: () => void;
@@ -48,7 +48,7 @@ export const LeanAiInsightsCard: React.FC<LeanAiInsightsCardProps> = ({
         </div>
 
         <div className="flex items-start gap-2.5">
-          <DollarSign className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+          <IndianRupee className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
           <div>
             <span className="font-bold text-foreground block">Cost Saving Opportunity</span>
             <p className="text-[11px] text-muted-foreground">₹12.45 Lakhs annual saving potential.</p>

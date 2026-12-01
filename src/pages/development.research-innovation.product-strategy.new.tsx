@@ -44,7 +44,7 @@ import {
   BarChart2,
   Compass,
   Box,
-  DollarSign,
+  IndianRupee,
   ShieldCheck,
   Printer,
   Share2,
@@ -951,7 +951,7 @@ export function ProductStrategyFormPage({
                   <CardHeader className="pb-3 border-b border-border/50 bg-slate-50/50 dark:bg-slate-900/50">
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-500/20 shadow-2xs">
-                        <DollarSign className="h-4 w-4" />
+                        <IndianRupee className="h-4 w-4" />
                       </div>
                       <div>
                         <CardTitle className="text-sm font-bold text-foreground">Multi-Year Financial Strategy & ROI Horizon</CardTitle>

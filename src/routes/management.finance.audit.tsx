@@ -17,7 +17,7 @@ import {
   Layers,
   FileText,
   User,
-  DollarSign,
+  IndianRupee,
   ChevronRight,
   Sparkles,
   Percent,

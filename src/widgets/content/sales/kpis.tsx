@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   ShoppingCart,
   Percent,
@@ -56,7 +56,7 @@ export const SALES_KPI_WIDGETS: WidgetDefinition[] = [
       id: "kpi.sales.total-revenue",
       title: "Total Revenue",
       description: "YTD closed billed sales revenue against target quota.",
-      icon: DollarSign,
+      icon: IndianRupee,
       iconBg: "bg-blue-500/10",
       iconColor: "text-[#0A3C75]",
       sourceRoute: "/management/sales-management/sales-analytics",

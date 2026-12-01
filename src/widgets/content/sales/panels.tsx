@@ -23,7 +23,7 @@ import {
   Sparkles,
   ChevronRight,
   ShoppingCart,
-  DollarSign,
+  IndianRupee,
   Award,
   ArrowUpRight,
   ShieldCheck,

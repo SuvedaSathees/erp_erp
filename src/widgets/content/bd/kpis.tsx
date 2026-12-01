@@ -2,7 +2,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Briefcase,
-  DollarSign,
+  IndianRupee,
   Globe,
   Handshake,
   Layers,
@@ -57,7 +57,7 @@ export const BD_KPI_WIDGETS: WidgetDefinition[] = [
       id: "kpi.bd.pipeline-value",
       title: "Pipeline Value",
       description: "Total estimated value across all active business development opportunities and proposals.",
-      icon: DollarSign,
+      icon: IndianRupee,
       iconBg: "bg-primary/10",
       iconColor: "text-primary",
       sourceRoute: "/development/business-development/overview",

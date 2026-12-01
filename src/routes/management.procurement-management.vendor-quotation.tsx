@@ -15,7 +15,7 @@ import {
   Printer,
   MoreHorizontal,
   ChevronRight,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Building2,
   Calendar,
@@ -417,7 +417,7 @@ function VendorQuotationPage() {
         <div className="flex items-center gap-1.5 border-b border-border/80 overflow-x-auto no-scrollbar pb-px">
           {[
             { id: "lineItems", label: "Line Items", icon: ShoppingCart },
-            { id: "commercial", label: "Commercial Summary", icon: DollarSign },
+            { id: "commercial", label: "Commercial Summary", icon: IndianRupee },
             { id: "technical", label: "Technical Offer", icon: ShieldCheck },
             { id: "documents", label: "Documents", icon: Paperclip },
           ].map((tab) => {
@@ -515,7 +515,7 @@ function VendorQuotationPage() {
             <div className="rounded-xl border border-border/80 bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-emerald-500" />
+                  <IndianRupee className="h-4 w-4 text-emerald-500" />
                   Commercial Terms & Grand Total Computation
                 </h3>
               </div>

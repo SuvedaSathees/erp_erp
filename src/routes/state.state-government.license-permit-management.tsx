@@ -14,7 +14,7 @@ import {
   ArrowRight,
   FileCheck2,
   Tag,
-  DollarSign,
+  IndianRupee,
   UserCheck,
   AlertCircle,
   Award,

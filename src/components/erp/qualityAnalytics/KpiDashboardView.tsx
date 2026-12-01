@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DollarSign, Activity, Percent, ArrowUpRight, ShieldCheck, Zap } from "lucide-react";
+import { IndianRupee, Activity, Percent, ArrowUpRight, ShieldCheck, Zap } from "lucide-react";
 import { CopqComponentItem } from "@/services/qualityAnalyticsTypes";
 
 interface KpiDashboardViewProps {
@@ -62,7 +62,7 @@ export function KpiDashboardView({ copq }: KpiDashboardViewProps) {
               </span>
             </div>
             <div className="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-950/50 flex items-center justify-center text-rose-600 shrink-0">
-              <DollarSign className="w-4 h-4" />
+              <IndianRupee className="w-4 h-4" />
             </div>
           </CardContent>
         </Card>
@@ -91,7 +91,7 @@ export function KpiDashboardView({ copq }: KpiDashboardViewProps) {
       <Card className="shadow-xs border-border/80 overflow-hidden min-w-0">
         <CardHeader className="py-3 px-4 border-b border-border/60 flex flex-row items-center justify-between flex-wrap gap-2">
           <CardTitle className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-2">
-            <DollarSign className="h-4 w-4 text-rose-600" />
+            <IndianRupee className="h-4 w-4 text-rose-600" />
             <span>Cost of Poor Quality (COPQ) Breakdown</span>
           </CardTitle>
           <div className="text-xs font-mono font-bold text-rose-600 dark:text-rose-400">

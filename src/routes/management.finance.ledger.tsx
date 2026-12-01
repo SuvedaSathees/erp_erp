@@ -18,7 +18,7 @@ import {
   X as XIcon,
   ShieldCheck,
   FileText,
-  DollarSign,
+  IndianRupee,
   Percent,
   BrainCircuit,
   Settings,

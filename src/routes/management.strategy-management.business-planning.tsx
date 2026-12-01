@@ -11,7 +11,7 @@ import {
   Send,
   Sparkles,
   TrendingUp,
-  DollarSign,
+  IndianRupee,
   Target,
   Layers,
   ShieldAlert,
@@ -470,7 +470,7 @@ function BusinessPlanningPage() {
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-medium text-muted-foreground">Revenue Target</span>
                       <div className="h-7 w-7 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
-                        <DollarSign className="h-4 w-4" />
+                        <IndianRupee className="h-4 w-4" />
                       </div>
                     </div>
                     <div className="text-xl font-bold text-foreground mt-1">—</div>

@@ -33,7 +33,7 @@ import {
   Check,
   X,
   FileText,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   CheckSquare,
   Square,

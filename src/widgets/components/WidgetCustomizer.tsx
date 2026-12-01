@@ -252,7 +252,7 @@ type ToolbarButtonProps = {
   tooltipText: string;
   icon: React.ComponentType<{ className?: string; fill?: string }>;
   success: boolean;
-  position?: "left" | "right";
+  position?: "left" | "right" | "top-right";
   size: "small" | "normal";
 };
 
@@ -269,10 +269,13 @@ function ToolbarButton({
   const iconSizeClass = size === "small" ? "h-[12px] w-[12px]" : "h-[14px] w-[14px]";
 
   return (
-    <Tooltip>
+    <Tooltip disableHoverableContent>
       <TooltipTrigger asChild>
         <button
+          type="button"
           onClick={onClick}
+          aria-pressed={active}
+          aria-label={tooltipText}
           className={cn(
             "rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary/40",
             btnSizeClass,
@@ -296,7 +299,7 @@ function ToolbarButton({
         </button>
       </TooltipTrigger>
       <TooltipContent
-        side="right"
+        side={position === "right" ? "right" : position === "top-right" ? "bottom" : "left"}
         className="bg-slate-900 text-white text-[10px] px-2 py-1 rounded shadow-md z-[70] font-sans font-medium"
       >
         {tooltipText}
@@ -320,6 +323,8 @@ type WidgetActionsProps = {
   onTogglePin: () => void;
   position?: "left" | "right" | "top-right";
   size?: "small" | "normal";
+  /** Tooltip for the pin button (pages without their own widget layout pin to the Dashboard). */
+  pinLabel?: string;
 };
 
 export function WidgetActions({
@@ -334,6 +339,7 @@ export function WidgetActions({
   onTogglePin,
   position = "left",
   size = "normal",
+  pinLabel = "Pin Widget",
 }: WidgetActionsProps) {
   const [successType, setSuccessType] = useState<"dashboard" | "overview" | "pin" | null>(null);
 
@@ -411,7 +417,7 @@ export function WidgetActions({
           e.stopPropagation();
           handleAction("pin", onTogglePin);
         }}
-        tooltipText="Pin Widget"
+        tooltipText={pinLabel}
         icon={Pin}
         success={successType === "pin"}
         position={position}
@@ -507,10 +513,12 @@ export function KPIWidgetCard({
   }, [label, pathname]);
 
   const pageId = useMemo(() => getPageIdFromPathname(pathname), [pathname]);
+  // Only ids with a widget definition can be shown on a dashboard or overview.
+  const known = !!widgetId && !!getWidgetDef(widgetId);
 
   // Long press handler for mobile iOS bottom sheet
   const longPressProps = useLongPress(() => {
-    if (widgetId) {
+    if (widgetId && known) {
       setLongPressActive(true);
     }
   });
@@ -545,10 +553,14 @@ export function KPIWidgetCard({
     return WidgetPreferenceService.isAdded(prefs, targetOverviewPageId, widgetId);
   }, [prefs, targetOverviewPageId, widgetId]);
 
+  // Pages with their own widget layout pin the card there; other pages pin it to the top of the Dashboard.
+  const pinPageId: WidgetPageId = pageId ?? "dashboard";
+  const pinsToDashboard = !pageId;
+
   const isPinned = useMemo(() => {
-    if (!widgetId || !pageId) return false;
-    return WidgetPreferenceService.isPinned(prefs, pageId, widgetId);
-  }, [prefs, pageId, widgetId]);
+    if (!widgetId) return false;
+    return WidgetPreferenceService.isPinned(prefs, pinPageId, widgetId);
+  }, [prefs, pinPageId, widgetId]);
 
   const showBlurToast = (message: string) => {
     toast.success(message, {
@@ -579,9 +591,13 @@ export function KPIWidgetCard({
   };
 
   const handleTogglePin = () => {
-    if (!widgetId || !pageId) return;
-    const pinVal = WidgetPreferenceService.togglePin(prefs, pageId, widgetId, update);
-    showBlurToast(pinVal ? "✓ Widget Pinned" : "✓ Widget Unpinned");
+    if (!widgetId) return;
+    const pinVal = WidgetPreferenceService.togglePin(prefs, pinPageId, widgetId, update);
+    showBlurToast(
+      pinsToDashboard
+        ? pinVal ? "✓ Pinned to the top of the Dashboard" : "✓ Unpinned from the Dashboard"
+        : pinVal ? "✓ Widget Pinned" : "✓ Widget Unpinned",
+    );
   };
 
   const handleMobileOption = (action: "dashboard" | "overview" | "pin") => {
@@ -606,8 +622,11 @@ export function KPIWidgetCard({
   }
 
   // Border coloring when hovered
+  // Cards whose widget id has no widget behind it can't be placed on a dashboard,
+  // so they get no action bar (the buttons would claim a change nobody sees).
+  const showActions = known;
   const borderHoverClass =
-    hovered && widgetId
+    hovered && showActions
       ? "border-[#0A3C75] shadow-md -translate-y-0.5 scale-[1.005]"
       : "border-transparent";
 
@@ -623,13 +642,16 @@ export function KPIWidgetCard({
         onTouchEnd={longPressProps.onTouchEnd}
         onMouseDown={longPressProps.onMouseDown}
         onMouseUp={longPressProps.onMouseUp}
+        data-kpi-widget={widgetId ?? undefined}
+        data-kpi-known={known ? "1" : "0"}
         className={cn(
-          "relative border transition-all duration-150 ease-in-out cursor-pointer group",
+          "relative border transition-all duration-150 ease-in-out group",
+          showActions && "cursor-pointer group/kpiact",
           borderHoverClass,
           className,
         )}
       >
-        {hovered && widgetId && (
+        {hovered && showActions && widgetId && (
           <WidgetActions
             widgetId={widgetId}
             widgetTitle={label}
@@ -641,13 +663,14 @@ export function KPIWidgetCard({
             onTogglePin={handleTogglePin}
             position={actionsPosition}
             size="small"
+            pinLabel={pinsToDashboard ? "Pin to top of Dashboard" : "Pin Widget"}
           />
         )}
         {children}
       </div>
 
       {/* iOS style bottom sheet for mobile long press */}
-      {widgetId && (
+      {showActions && widgetId && (
         <Drawer open={longPressActive} onOpenChange={setLongPressActive}>
           <DrawerContent className="bg-[#FAF9F5] border-t border-gray-200 px-4 pb-6 font-sans">
             <DrawerHeader className="text-center pb-4">
@@ -691,14 +714,14 @@ export function KPIWidgetCard({
               </button>
 
               {/* Pin Option */}
-              {pageId && (
+              {widgetId && (
                 <button
                   onClick={() => handleMobileOption("pin")}
                   className="w-full bg-white hover:bg-gray-50 text-gray-800 text-[14px] font-semibold py-3 px-4 rounded-xl flex items-center justify-between shadow-sm border border-gray-100 cursor-pointer"
                 >
                   <span className="flex items-center gap-3">
                     <Pin className="h-4 w-4 text-[#0A3C75]" />
-                    {isPinned ? "Unpin Widget" : "Pin Widget"}
+                    {pinsToDashboard ? (isPinned ? "Unpin from Dashboard" : "Pin to top of Dashboard") : isPinned ? "Unpin Widget" : "Pin Widget"}
                   </span>
                   {isPinned ? (
                     <Check className="h-4 w-4 text-emerald-500" />

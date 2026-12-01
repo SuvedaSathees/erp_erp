@@ -17,7 +17,7 @@ import {
   Layers,
   FileText,
   User,
-  DollarSign,
+  IndianRupee,
   ChevronRight,
   Sparkles,
   Percent,
@@ -257,7 +257,7 @@ function ProfitabilityAnalysisPage() {
               label="Total Revenue (YTD)"
               value={formatCurrency(data.kpis.revenueYTD)}
               neutralText={`${data.kpis.revenueYTDDelta}% vs PYTD`}
-              icon={<DollarSign className="h-5 w-5" />}
+              icon={<IndianRupee className="h-5 w-5" />}
               iconBg="bg-primary/10"
               iconColor="text-primary"
             />

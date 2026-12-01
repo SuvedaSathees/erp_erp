@@ -22,7 +22,7 @@ import {
   Search,
   Key,
   FileCheck,
-  DollarSign,
+  IndianRupee,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";

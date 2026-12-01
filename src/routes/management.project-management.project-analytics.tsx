@@ -27,7 +27,7 @@ import {
   FileSpreadsheet,
   Share2,
   FileText,
-  DollarSign,
+  IndianRupee,
   Edit2,
   Eye,
   MoreVertical,
@@ -370,7 +370,7 @@ function ProjectAnalyticsFormPage() {
               <div className="flex items-center justify-between">
                 <span className="text-[11px] text-muted-foreground font-medium">Cost Variance</span>
                 <div className="h-7 w-7 rounded-md bg-amber-500/10 text-amber-600 flex items-center justify-center">
-                  <DollarSign className="h-4 w-4" />
+                  <IndianRupee className="h-4 w-4" />
                 </div>
               </div>
               <div className="mt-1">

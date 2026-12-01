@@ -15,7 +15,7 @@ import {
   ChevronRight,
   TrendingUp,
   Percent,
-  DollarSign,
+  IndianRupee,
   PieChart as PieIcon,
   ShieldAlert,
   ArrowRight,

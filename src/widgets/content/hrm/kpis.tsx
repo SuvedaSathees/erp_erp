@@ -8,7 +8,7 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
-  DollarSign,
+  IndianRupee,
   FileCheck,
   GraduationCap,
   HeartHandshake,

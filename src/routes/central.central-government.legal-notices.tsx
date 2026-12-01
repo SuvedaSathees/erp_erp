@@ -21,7 +21,7 @@ import {
   TrendingUp,
   Search,
   FileText,
-  DollarSign,
+  IndianRupee,
   UserCheck,
   Send,
 } from "lucide-react";
@@ -239,7 +239,7 @@ export function LegalNoticesPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>Commercial Dispute Claims</span>
-              <DollarSign className="h-4 w-4 text-blue-600" />
+              <IndianRupee className="h-4 w-4 text-blue-600" />
             </div>
             <div className="mt-2 text-2xl font-bold text-foreground">—</div>
             <div className="mt-1 text-xs text-muted-foreground">GeM Receivable Recovery Notices</div>

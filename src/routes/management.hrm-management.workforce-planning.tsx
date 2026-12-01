@@ -9,7 +9,7 @@ import {
   Building2,
   Calendar,
   Clock,
-  DollarSign,
+  IndianRupee,
   Plus,
   Save,
   Send,
@@ -932,7 +932,7 @@ function WorkforcePlanningPage() {
 
               <div className="flex items-center justify-between pt-1.5">
                 <span className="text-slate-600 flex items-center gap-1.5">
-                  <DollarSign className="h-3.5 w-3.5 text-slate-400" />
+                  <IndianRupee className="h-3.5 w-3.5 text-slate-400" />
                   Total Workforce Cost
                 </span>
                 <span className="font-bold text-slate-900 font-mono">—</span>
@@ -993,7 +993,7 @@ function WorkforcePlanningPage() {
               { id: "gap", label: "Gap Analysis", icon: Scale },
               { id: "hiring", label: "Hiring Plan", icon: UserPlus },
               { id: "skills", label: "Skills & Development", icon: GraduationCap },
-              { id: "budget", label: "Cost & Budget", icon: DollarSign },
+              { id: "budget", label: "Cost & Budget", icon: IndianRupee },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -1392,7 +1392,7 @@ function WorkforcePlanningPage() {
           <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-5 space-y-4">
             <div className="border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <DollarSign className="h-4 w-4 text-emerald-600" />
+                <IndianRupee className="h-4 w-4 text-emerald-600" />
                 Workforce Cost & Budget Breakdown
               </h3>
               <p className="text-xs text-muted-foreground mt-0.5">

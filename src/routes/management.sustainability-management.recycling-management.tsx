@@ -15,7 +15,7 @@ import {
   RefreshCw,
   Download,
   Filter,
-  DollarSign,
+  IndianRupee,
   Layers,
   ArrowRight,
   ShieldCheck,
@@ -219,7 +219,7 @@ function RecyclingManagementPage() {
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Recovered Value</span>
               <div className="h-8 w-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-                <DollarSign className="h-4 w-4" />
+                <IndianRupee className="h-4 w-4" />
               </div>
             </div>
             <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>

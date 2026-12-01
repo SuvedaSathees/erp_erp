@@ -36,7 +36,7 @@ import {
   X,
   ExternalLink,
   ShieldCheck,
-  DollarSign,
+  IndianRupee,
   Users,
   Coins,
   Percent,
@@ -263,7 +263,7 @@ function ProcurementOverviewPage() {
             
             iconBg="bg-primary/10"
             iconColor="text-primary"
-            icon={<DollarSign className="h-5 w-5" />}
+            icon={<IndianRupee className="h-5 w-5" />}
           />
 
           <StatCard
@@ -386,7 +386,7 @@ function ProcurementOverviewPage() {
               <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
-                    <DollarSign className="h-3.5 w-3.5 text-amber-600" /> IT Budget Cap Warning (92%)
+                    <IndianRupee className="h-3.5 w-3.5 text-amber-600" /> IT Budget Cap Warning (92%)
                   </span>
                   <span className="text-[10px] font-bold text-amber-600">Near Limit</span>
                 </div>

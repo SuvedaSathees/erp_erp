@@ -15,7 +15,7 @@ import {
   Printer,
   MoreHorizontal,
   ChevronRight,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Building2,
   Calendar,
@@ -574,7 +574,7 @@ function PurchaseRequisitionPage() {
           {[
             { id: "lineItems", label: "Line Items", icon: ShoppingCart },
             { id: "specifications", label: "Specifications", icon: FileCode },
-            { id: "budget", label: "Budget Check", icon: DollarSign },
+            { id: "budget", label: "Budget Check", icon: IndianRupee },
             { id: "approvals", label: "Approvals", icon: ShieldCheck },
             { id: "rfqPoTracking", label: "RFQ & PO Tracking", icon: FileCheck },
             { id: "documents", label: "Documents", icon: Paperclip },
@@ -822,7 +822,7 @@ function PurchaseRequisitionPage() {
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <div>
                     <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                      <DollarSign className="h-4 w-4 text-emerald-500" />
+                      <IndianRupee className="h-4 w-4 text-emerald-500" />
                       Cost Center Budget Validation Ledger
                     </h3>
                     <p className="text-xs text-muted-foreground">Real-time funds allocation and availability audit</p>
@@ -927,7 +927,7 @@ function PurchaseRequisitionPage() {
                     onClick={() => setShowBudgetReallocateModal(true)}
                     className="w-full rounded-lg border border-border bg-card py-2 text-xs font-semibold text-foreground hover:bg-muted transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
                   >
-                    <DollarSign className="h-3.5 w-3.5 text-primary" /> Request Budget Reallocation
+                    <IndianRupee className="h-3.5 w-3.5 text-primary" /> Request Budget Reallocation
                   </button>
                 </div>
               </div>
@@ -1949,7 +1949,7 @@ function PurchaseRequisitionPage() {
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2.5">
                   <div className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600">
-                    <DollarSign className="h-4 w-4" />
+                    <IndianRupee className="h-4 w-4" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-foreground">Request Budget Reallocation</h3>

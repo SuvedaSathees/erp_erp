@@ -29,7 +29,7 @@ import {
   Zap,
   BarChart3,
   Calendar,
-  DollarSign,
+  IndianRupee,
   Plus,
   Trash2,
   Share2,
@@ -904,7 +904,7 @@ function SalesChannelDevelopmentPageForm() {
             <div id="sec-commercial-planning" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-emerald-600" /> Commercial Planning & Margins
+                  <IndianRupee className="h-4 w-4 text-emerald-600" /> Commercial Planning & Margins
                 </h3>
                 <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                   Commercial Score: <strong>{formData.commercialScore}/100</strong> <MAICWBadge type="C" />

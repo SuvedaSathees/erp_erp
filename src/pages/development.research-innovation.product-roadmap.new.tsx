@@ -44,7 +44,7 @@ import {
   BarChart2,
   Compass,
   Box,
-  DollarSign,
+  IndianRupee,
   ShieldCheck,
   Printer,
   Share2,

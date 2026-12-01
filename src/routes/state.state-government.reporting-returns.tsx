@@ -21,7 +21,7 @@ import {
   Search,
   Filter,
   Layers,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
 } from "lucide-react";
 import { toast } from "sonner";

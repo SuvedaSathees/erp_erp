@@ -21,7 +21,7 @@ import {
   AlertCircle,
   FileCheck2,
   Tag,
-  DollarSign,
+  IndianRupee,
   UserCheck,
   Award,
   Layers,

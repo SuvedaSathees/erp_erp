@@ -11,7 +11,7 @@ import {
   Building2,
   Calendar,
   Clock,
-  DollarSign,
+  IndianRupee,
   Plus,
   Save,
   Send,
@@ -358,7 +358,7 @@ function LeaveManagementPage() {
               { id: "balance", label: "Leave Balance", icon: FolderOpen },
               { id: "calendar", label: "Leave Calendar", icon: CalendarDays },
               { id: "history", label: "Leave History & Approvals", icon: Clock },
-              { id: "encashment", label: "Comp Off & Encashment", icon: DollarSign },
+              { id: "encashment", label: "Comp Off & Encashment", icon: IndianRupee },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -840,7 +840,7 @@ function LeaveManagementPage() {
                     onClick={() => setActiveTab("encashment")}
                     className="w-full flex items-center gap-2 p-2 rounded-lg border border-slate-100 hover:border-amber-600 hover:bg-amber-50/40 text-slate-700 transition cursor-pointer text-[11px]"
                   >
-                    <div className="p-1 rounded-md bg-amber-50 text-amber-600"><DollarSign className="h-3.5 w-3.5" /></div>
+                    <div className="p-1 rounded-md bg-amber-50 text-amber-600"><IndianRupee className="h-3.5 w-3.5" /></div>
                     <div className="text-left">
                       <div className="font-bold text-slate-900">Encashment</div>
                       <div className="text-[9px] text-muted-foreground">Apply for Encashment</div>
@@ -1029,7 +1029,7 @@ function LeaveManagementPage() {
             <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-emerald-600" />
+                  <IndianRupee className="h-4 w-4 text-emerald-600" />
                   Compensatory Off Credit & Leave Encashment
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5">

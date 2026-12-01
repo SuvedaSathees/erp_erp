@@ -1,5 +1,5 @@
 import {
-  DollarSign,
+  IndianRupee,
   Briefcase,
   PieChart as PieChartIcon,
   Banknote,
@@ -55,7 +55,7 @@ export const DASHBOARD_WIDGETS: WidgetDefinition[] = [
     description: "Year-to-date revenue across all stations and channels.",
     category: "kpi",
     tags: ["finance", "analytics"],
-    icon: DollarSign,
+    icon: IndianRupee,
     keywords: ["revenue", "sales", "income", "turnover"],
     iconBg: "bg-primary/10",
     iconColor: "text-primary",

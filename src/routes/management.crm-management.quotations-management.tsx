@@ -17,7 +17,7 @@ import {
   CheckCircle2,
   Clock,
   Calendar,
-  DollarSign,
+  IndianRupee,
   Layers,
   ShieldCheck,
   Paperclip,

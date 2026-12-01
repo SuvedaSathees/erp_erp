@@ -21,7 +21,7 @@ import {
   ArrowUpDown,
   SlidersHorizontal,
   FileText,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   AlertCircle,
   Clock,

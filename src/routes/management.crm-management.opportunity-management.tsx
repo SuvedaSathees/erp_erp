@@ -14,7 +14,7 @@ import {
   Mail,
   Calendar,
   Clock,
-  DollarSign,
+  IndianRupee,
   Plus,
   Printer,
   Save,

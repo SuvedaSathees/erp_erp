@@ -29,7 +29,7 @@ import {
   Zap,
   BarChart3,
   Calendar,
-  DollarSign,
+  IndianRupee,
   Plus,
   Trash2,
   Share2,
@@ -935,7 +935,7 @@ function CompetitiveAnalysisPageForm() {
           <div id="sec-commercial" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-emerald-600" /> Commercial Comparison
+                  <IndianRupee className="h-4 w-4 text-emerald-600" /> Commercial Comparison
                 </h3>
                 <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                   Commercial Competitiveness: <strong>{formData.commercialCompetitivenessScore}/100</strong> <MAICWBadge type="C" />
@@ -1171,7 +1171,7 @@ function CompetitiveAnalysisPageForm() {
 
               <div className="rounded-lg border border-border bg-card p-3.5 space-y-1">
                 <span className="font-bold text-foreground flex items-center gap-1.5">
-                  <DollarSign className="h-3.5 w-3.5 text-blue-600" /> AI Pricing Intelligence
+                  <IndianRupee className="h-3.5 w-3.5 text-blue-600" /> AI Pricing Intelligence
                 </span>
                 <p className="text-muted-foreground leading-relaxed">
                   Pricing premium ~15% above market average in North America.

@@ -29,7 +29,7 @@ import {
   Zap,
   BarChart3,
   Calendar,
-  DollarSign,
+  IndianRupee,
   Plus,
   Trash2,
   Share2,
@@ -1054,7 +1054,7 @@ function InvestorRelationsDevelopmentPageForm() {
             <div id="sec-negotiation" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-emerald-600" /> Term Sheet & Valuation Negotiation
+                  <IndianRupee className="h-4 w-4 text-emerald-600" /> Term Sheet & Valuation Negotiation
                 </h3>
                 <span className="text-xs font-semibold text-amber-500 flex items-center gap-1">
                   Negotiation Score: <strong>{formData.negotiationScore}/100</strong> <MAICWBadge type="C" />
@@ -1490,7 +1490,7 @@ function InvestorRelationsDevelopmentPageForm() {
             <div className="space-y-4 text-xs">
               <div className="rounded-xl border border-border p-4 space-y-2">
                 <h4 className="font-bold text-foreground flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-emerald-600" /> Valuation Multiple & Comp Analysis
+                  <IndianRupee className="h-4 w-4 text-emerald-600" /> Valuation Multiple & Comp Analysis
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
                   Comparable Series B rounds in electric mobility hardware average 6.2x forward ARR, supporting your ₹650 Cr post-money valuation ask.

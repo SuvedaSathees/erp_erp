@@ -24,7 +24,7 @@ import {
   Filter,
   Eye,
   Sliders,
-  DollarSign,
+  IndianRupee,
   TrendingDown,
   Building,
   UserCheck,

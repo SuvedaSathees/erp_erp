@@ -30,7 +30,7 @@ import {
   Check,
   Calendar,
   Search,
-  DollarSign,
+  IndianRupee,
   Compass,
   FileSearch,
   Upload,
@@ -668,7 +668,7 @@ function CustomerDiscoveryPageForm() {
           <div id="sec-buying-behaviour" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                <DollarSign className="h-4 w-4 text-emerald-600" /> Buying Behaviour Analysis
+                <IndianRupee className="h-4 w-4 text-emerald-600" /> Buying Behaviour Analysis
               </h3>
               <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                 Buying Score: <strong>{formData.buyingBehaviourScore}/100</strong> <MAICWBadge type="C" />

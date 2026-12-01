@@ -17,7 +17,7 @@ import {
   Printer,
   MoreHorizontal,
   ChevronRight,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Calendar,
   User,

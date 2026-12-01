@@ -9,7 +9,7 @@ import {
   Building2,
   Calendar,
   Clock,
-  DollarSign,
+  IndianRupee,
   Plus,
   Save,
   Send,

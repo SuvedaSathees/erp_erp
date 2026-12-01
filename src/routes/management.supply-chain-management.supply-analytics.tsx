@@ -47,7 +47,7 @@ import {
   Package,
   ShieldAlert,
   Sliders,
-  DollarSign,
+  IndianRupee,
   AlertCircle,
   HelpCircle,
   Tag,
@@ -1093,7 +1093,7 @@ function SupplyAnalyticsPage() {
                         onClick={() => openPageViewer("Supply Cost Analysis")}
                         className="p-1.5 rounded-lg border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                       >
-                        <DollarSign className="h-4 w-4 text-cyan-600" />
+                        <IndianRupee className="h-4 w-4 text-cyan-600" />
                         <span className="text-[9px] leading-tight text-foreground font-medium">Cost Analysis</span>
                       </button>
 

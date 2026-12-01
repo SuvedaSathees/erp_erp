@@ -9,7 +9,7 @@ import { getSustainabilityManagementRecordFn } from "@/lib/sustainabilityManagem
 import {
   Zap,
   Leaf,
-  DollarSign,
+  IndianRupee,
   Activity,
   Gauge,
   Cloud,
@@ -135,7 +135,7 @@ function EnergyMonitoringPage() {
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Energy Cost</span>
               <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                <DollarSign className="h-4 w-4" />
+                <IndianRupee className="h-4 w-4" />
               </div>
             </div>
             <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">— <span className="text-xs font-normal text-slate-500">L</span></div>

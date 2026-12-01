@@ -192,8 +192,8 @@ export const WidgetShell = memo(function WidgetShell({
           onToggleDashboard={handleToggleDashboard}
           onToggleOverview={handleToggleOverview}
           onTogglePin={handleTogglePin}
-          position={instance.size === "sm" ? "left" : "top-right"}
-          size={instance.size === "sm" ? "small" : "normal"}
+          position={instance.size === "sm" || def.category === "kpi" ? "left" : "top-right"}
+          size={instance.size === "sm" || def.category === "kpi" ? "small" : "normal"}
         />
       )}
 

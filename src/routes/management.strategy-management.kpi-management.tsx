@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   Search,
   Sliders,
-  DollarSign,
+  IndianRupee,
   Percent,
   Cpu,
   Clock,

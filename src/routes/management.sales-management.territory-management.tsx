@@ -16,7 +16,7 @@ import {
   Users,
   Target,
   FileText,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Award,
   Globe,

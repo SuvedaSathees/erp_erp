@@ -6,7 +6,7 @@ import {
   CheckCircle2,
   TrendingUp,
   ArrowRight,
-  DollarSign,
+  IndianRupee,
   Plus,
   Save,
   Send,
@@ -542,7 +542,7 @@ Review Notes: ${form.reviewComments || "Executive committee launch review."}
                 label="Avg Launch Readiness"
                 value={`${kpis.avgReadiness}/100`}
                 neutralText="Composite Readiness Index"
-                icon={<DollarSign className="h-5 w-5" />}
+                icon={<IndianRupee className="h-5 w-5" />}
                 iconBg="bg-blue-500/10"
                 iconColor="text-blue-600 dark:text-blue-400"
               />
@@ -727,7 +727,7 @@ Review Notes: ${form.reviewComments || "Executive committee launch review."}
 
                 <div className="flex flex-col gap-0.5 sm:px-2 pt-2 sm:pt-0">
                   <span className="text-[11px] text-muted-foreground font-medium flex items-center gap-1">
-                    <DollarSign className="h-3 w-3 text-emerald-500" /> 5Y Revenue Forecast
+                    <IndianRupee className="h-3 w-3 text-emerald-500" /> 5Y Revenue Forecast
                   </span>
                   <span className="font-bold text-emerald-600 truncate">{formatCurrency(form.financialPlanning.revenueProjection5Yr)}</span>
                 </div>
@@ -837,7 +837,7 @@ Review Notes: ${form.reviewComments || "Executive committee launch review."}
                 <div className="card-soft p-5 bg-card border border-border/80 rounded-xl space-y-4 shadow-sm">
                   <div className="flex items-center justify-between border-b border-border/50 pb-3">
                     <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-                      <DollarSign className="h-4 w-4 text-emerald-600" />
+                      <IndianRupee className="h-4 w-4 text-emerald-600" />
                       3. Financial Model & Pricing
                     </h3>
                   </div>

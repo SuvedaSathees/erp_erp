@@ -14,7 +14,7 @@ import {
   ArrowRight,
   FileCheck2,
   Tag,
-  DollarSign,
+  IndianRupee,
   UserCheck,
   ShoppingBag,
   FileSpreadsheet,
@@ -282,7 +282,7 @@ export function StateProcurementPage() {
 
             <div className="p-3.5 rounded-xl border bg-card shadow-sm space-y-1">
               <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <DollarSign className="h-3.5 w-3.5 text-blue-500" />
+                <IndianRupee className="h-3.5 w-3.5 text-blue-500" />
                 <span>Estimated tender value</span>
               </div>
               <div className="text-sm font-semibold text-foreground">
@@ -588,7 +588,7 @@ export function StateProcurementPage() {
               {/* Section 3: Tender Financials & Bid Security */}
               <div className="p-5 rounded-xl border bg-card shadow-sm space-y-4">
                 <h2 className="text-base font-semibold text-foreground flex items-center gap-2 border-b pb-2">
-                  <DollarSign className="h-4 w-4 text-primary" />
+                  <IndianRupee className="h-4 w-4 text-primary" />
                   3. Tender Financials & Bid Security
                 </h2>
 

@@ -28,34 +28,45 @@ export const FALLBACK_PREFS: WidgetPreferencesDoc = {
   updatedAt: new Date().toISOString(),
 };
 
-/** Synchronously retrieve cached preferences from memory or localStorage. */
+const isBrowser = typeof window !== "undefined";
+
+/**
+ * Saves sent to the server that have not answered yet. While any are in
+ * flight, a background read can return the layout from before the change, so
+ * it must not overwrite the newer local copy.
+ */
+let pendingSaves = 0;
+
+/**
+ * Synchronously retrieve cached preferences from memory or localStorage.
+ * Browser only: on the server this module is shared by every request, so a
+ * cached copy there would hand one person's layout to the next.
+ */
 export function getCachedPreferencesSync(): WidgetPreferencesDoc {
+  if (!isBrowser) return FALLBACK_PREFS;
   if (inMemoryPrefs) return inMemoryPrefs;
-  if (typeof window !== "undefined") {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === "object") {
-          inMemoryPrefs = parsed;
-          return parsed;
-        }
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === "object") {
+        inMemoryPrefs = parsed;
+        return parsed;
       }
-    } catch {
-      // ignore JSON errors
     }
+  } catch {
+    // ignore JSON errors
   }
   return FALLBACK_PREFS;
 }
 
 function persistLocalPrefs(doc: WidgetPreferencesDoc) {
+  if (!isBrowser) return;
   inMemoryPrefs = doc;
-  if (typeof window !== "undefined") {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(doc));
-    } catch {
-      // ignore localStorage quota errors
-    }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(doc));
+  } catch {
+    // ignore localStorage quota errors
   }
 }
 
@@ -68,13 +79,15 @@ export async function fetchPreferences(): Promise<WidgetPreferencesDoc> {
       const res = await getWidgetPreferencesFn();
       if (res && typeof res === "object" && "success" in res && res.success && "data" in res && res.data) {
         const doc = res.data as WidgetPreferencesDoc;
+        // A save still on its way would make this copy out of date.
+        if (pendingSaves > 0) return getCachedPreferencesSync();
         persistLocalPrefs(doc);
         return doc;
       }
     } catch (err) {
       console.warn("fetchPreferences network sync notice:", err);
     }
-    return cached;
+    return getCachedPreferencesSync();
   })();
 
   if (hasLocal) {
@@ -91,6 +104,11 @@ export async function fetchPreferences(): Promise<WidgetPreferencesDoc> {
   return await Promise.race([fetchPromise, timeoutPromise]);
 }
 
+/**
+ * Save a change. The local copy updates at once (the screen already shows the
+ * change); the server save is awaited so the reload that follows a save reads
+ * the new layout, not the one before it.
+ */
 export async function savePreferences(
   patch: WidgetPreferencesPatch,
 ): Promise<WidgetPreferencesDoc> {
@@ -102,10 +120,17 @@ export async function savePreferences(
   };
   persistLocalPrefs(next);
 
-  // Background persist to server function without stalling client response
-  updateWidgetPreferencesFn({ data: patch }).catch((err) => {
+  pendingSaves++;
+  try {
+    const res = await updateWidgetPreferencesFn({ data: patch });
+    if (!res || typeof res !== "object" || !("success" in res) || !res.success) {
+      console.warn("updateWidgetPreferencesFn notice:", res && "error" in res ? res.error : res);
+    }
+  } catch (err) {
     console.warn("Background updateWidgetPreferencesFn notice:", err);
-  });
+  } finally {
+    pendingSaves--;
+  }
 
-  return next;
+  return getCachedPreferencesSync();
 }

@@ -29,7 +29,7 @@ import {
   Send,
   Printer,
   ChevronRight,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   ShieldCheck,
   Check,

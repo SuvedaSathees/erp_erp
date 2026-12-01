@@ -19,7 +19,7 @@ import {
   Shield,
   Search,
   Filter,
-  DollarSign,
+  IndianRupee,
   History,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -462,7 +462,7 @@ export function RenewalManagementPage() {
               {/* Section 3: Ownership, Cost & Evidence */}
               <div className="bg-card border border-border/70 rounded-lg p-5 shadow-sm space-y-4">
                 <div className="flex items-center gap-2 pb-2 border-b border-border/60">
-                  <DollarSign className="h-4 w-4 text-primary" />
+                  <IndianRupee className="h-4 w-4 text-primary" />
                   <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                     3. Ownership, Cost & Evidence
                   </h2>

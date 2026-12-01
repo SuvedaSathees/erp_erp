@@ -403,7 +403,7 @@ function ReportsPage() {
               label="Net Income (YTD)"
               value={formatCurrency(data.kpis.netIncome)}
               neutralText={`${data.kpis.netIncomeDelta}% vs PYTD`}
-              icon={<DollarSignIcon className="h-5 w-5" />}
+              icon={<RupeeIcon className="h-5 w-5" />}
               iconBg="bg-[#22C55E]/10"
               iconColor="text-[#22C55E]"
             />
@@ -2108,8 +2108,8 @@ function ReportsPage() {
   );
 }
 
-// Simple Dollar Icon component to avoid lucide imports collision
-function DollarSignIcon(props: React.SVGProps<SVGSVGElement>) {
+// Simple rupee icon (same shape as lucide IndianRupee) to avoid lucide import collisions
+function RupeeIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -2123,8 +2123,11 @@ function DollarSignIcon(props: React.SVGProps<SVGSVGElement>) {
       strokeLinejoin="round"
       {...props}
     >
-      <line x1="12" x2="12" y1="2" y2="22" />
-      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+      <path d="M6 3h12" />
+      <path d="M6 8h12" />
+      <path d="m6 13 8.5 8" />
+      <path d="M6 13h3" />
+      <path d="M9 13c6.667 0 6.667-10 0-10" />
     </svg>
   );
 }

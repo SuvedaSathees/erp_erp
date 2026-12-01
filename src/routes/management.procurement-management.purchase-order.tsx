@@ -18,7 +18,7 @@ import {
   Printer,
   MoreHorizontal,
   ChevronRight,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Building2,
   Calendar,
@@ -382,7 +382,7 @@ function PurchaseOrderPage() {
           {[
             { id: "lineItems", label: "Line Items", icon: ShoppingCart },
             { id: "deliveryPayment", label: "Delivery & Payment Terms", icon: Truck },
-            { id: "taxes", label: "Taxes & Commercials", icon: DollarSign },
+            { id: "taxes", label: "Taxes & Commercials", icon: IndianRupee },
             { id: "grnMatch", label: "GRN & 3-Way Match", icon: Receipt },
             { id: "documents", label: "Documents", icon: Paperclip },
           ].map((tab) => {
@@ -514,7 +514,7 @@ function PurchaseOrderPage() {
               {/* Payment Milestones */}
               <div className="rounded-xl border border-border/80 bg-card p-5 shadow-xs space-y-4">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
-                  <DollarSign className="h-4 w-4 text-emerald-500" /> Payment Milestone Tranches
+                  <IndianRupee className="h-4 w-4 text-emerald-500" /> Payment Milestone Tranches
                 </h3>
                 <div className="space-y-3 text-xs">
                   {paymentSchedule.map((p) => (

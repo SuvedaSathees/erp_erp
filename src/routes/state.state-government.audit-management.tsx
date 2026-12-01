@@ -14,7 +14,7 @@ import {
   ArrowRight,
   FileCheck2,
   Tag,
-  DollarSign,
+  IndianRupee,
   UserCheck,
   AlertCircle,
   FileSpreadsheet,
@@ -291,7 +291,7 @@ export function AuditManagementPage() {
 
             <div className="p-3.5 rounded-xl border bg-card shadow-sm space-y-1">
               <div className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <DollarSign className="h-3.5 w-3.5 text-rose-500" />
+                <IndianRupee className="h-3.5 w-3.5 text-rose-500" />
                 <span>Potential financial impact</span>
               </div>
               <div className="text-sm font-semibold text-foreground">

@@ -15,7 +15,7 @@ import {
   MoreHorizontal,
   Clock,
   Calendar,
-  DollarSign,
+  IndianRupee,
   Layers,
   Paperclip,
   Activity,
@@ -963,7 +963,7 @@ function AccountManagementPage() {
                           <div className="text-[10px] text-emerald-700 font-semibold">Total Revenue (FY 23-24)</div>
                           <div className="text-base font-extrabold text-emerald-900">—</div>
                         </div>
-                        <DollarSign className="h-5 w-5 text-emerald-600" />
+                        <IndianRupee className="h-5 w-5 text-emerald-600" />
                       </div>
 
                       <div className="p-2.5 bg-rose-50/60 rounded-lg border border-rose-200 flex justify-between items-center">

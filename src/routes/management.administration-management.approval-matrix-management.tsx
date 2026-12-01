@@ -25,7 +25,7 @@ import {
   Check,
   ChevronRight,
   Building,
-  DollarSign,
+  IndianRupee,
   Briefcase,
   Maximize2,
   Lock,

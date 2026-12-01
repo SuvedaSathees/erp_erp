@@ -10,7 +10,7 @@ import {
   ChevronDown,
   Search,
   CheckCircle,
-  DollarSign,
+  IndianRupee,
   AlertTriangle,
   ArrowRight,
   GitCompare,
@@ -320,7 +320,7 @@ function BudgetingPage() {
               label="Total Actual"
               value={formatCurrency(data.kpis.totalActual)}
               neutralText="This Fiscal Year"
-              icon={<DollarSign className="h-5 w-5" />}
+              icon={<IndianRupee className="h-5 w-5" />}
               iconBg="bg-[#3B82F6]/10"
               iconColor="text-[#3B82F6]"
             />

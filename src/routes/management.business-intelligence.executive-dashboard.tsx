@@ -5,7 +5,7 @@
 import React, { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  DollarSign,
+  IndianRupee,
   Wallet,
   TrendingUp,
   Percent,
@@ -195,7 +195,7 @@ function ExecutiveDashboardPage() {
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Total Revenue</span>
               <div className="rounded-md bg-blue-50 p-1.5 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
-                <DollarSign className="h-4 w-4" />
+                <IndianRupee className="h-4 w-4" />
               </div>
             </div>
             <div className="mt-2 text-xl font-bold text-foreground">{kpis.totalRevenue.value}</div>

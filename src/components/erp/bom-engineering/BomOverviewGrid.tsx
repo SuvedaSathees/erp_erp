@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {
   PieChart,
-  DollarSign,
+  IndianRupee,
   ShieldCheck,
   Activity,
   CheckCircle2,
@@ -87,7 +87,7 @@ export const BomOverviewGrid: React.FC<BomOverviewGridProps> = ({
       <div className="bg-card border border-border rounded-xl shadow-xs p-4 flex flex-col justify-between hover:border-border/80 transition-all">
         <div>
           <div className="flex items-center gap-2 pb-2.5 border-b border-border mb-3">
-            <DollarSign className="w-4 h-4 text-emerald-500" />
+            <IndianRupee className="w-4 h-4 text-emerald-500" />
             <h3 className="text-xs font-bold text-foreground">Top Cost Drivers</h3>
           </div>
 
@@ -191,7 +191,7 @@ export const BomOverviewGrid: React.FC<BomOverviewGridProps> = ({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base font-bold">
               {activeModal === "material" && <PieChart className="h-5 w-5 text-blue-600" />}
-              {activeModal === "cost" && <DollarSign className="h-5 w-5 text-emerald-600" />}
+              {activeModal === "cost" && <IndianRupee className="h-5 w-5 text-emerald-600" />}
               {activeModal === "quality" && <ShieldCheck className="h-5 w-5 text-emerald-600" />}
               {activeModal === "manufacturing" && <Activity className="h-5 w-5 text-primary" />}
               {activeModal === "material" && "Material & Component Distribution"}

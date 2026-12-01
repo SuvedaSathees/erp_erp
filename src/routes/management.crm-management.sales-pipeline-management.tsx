@@ -7,7 +7,7 @@ import {
   TrendingUp,
   Layers,
   Target,
-  DollarSign,
+  IndianRupee,
   Activity,
   FileText,
   ShieldCheck,

@@ -34,7 +34,7 @@ import {
   Trash2,
   Printer,
   FileText,
-  DollarSign,
+  IndianRupee,
   ChevronLeft,
   Check,
   Send,
@@ -1414,7 +1414,7 @@ ${allocations
             <Card className="border-border/80 shadow-2xs bg-white dark:bg-slate-900 flex flex-col">
               <CardHeader className="p-3 pb-1 border-b border-border/40 flex flex-row items-center justify-between">
                 <CardTitle className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                  <DollarSign className="h-3.5 w-3.5 text-primary" />
+                  <IndianRupee className="h-3.5 w-3.5 text-primary" />
                   Resource Rate & Budget Matrix
                 </CardTitle>
                 <Badge variant="outline" className="text-[9px] bg-slate-50 text-slate-700 border-slate-200 font-mono">

@@ -24,7 +24,7 @@ import {
   Filter,
   Eye,
   Sliders,
-  DollarSign,
+  IndianRupee,
   TrendingDown,
   Building,
   UserCheck,
@@ -655,7 +655,7 @@ function ProjectRiskPage() {
                     {/* Cost Impact */}
                     <div className="p-2.5 rounded-lg border border-amber-200 bg-amber-500/5 flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-md bg-amber-500 text-white flex items-center justify-center shrink-0">
-                        <DollarSign className="h-4 w-4" />
+                        <IndianRupee className="h-4 w-4" />
                       </div>
                       <div>
                         <div className="text-[10px] text-muted-foreground font-semibold">Cost</div>

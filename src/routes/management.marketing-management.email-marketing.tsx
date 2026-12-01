@@ -32,7 +32,6 @@ import {
   Zap,
   Tag,
   Building2,
-  DollarSign,
   Download,
   Search,
 } from "lucide-react";

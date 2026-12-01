@@ -14,7 +14,7 @@ import {
   Building2,
   Calendar,
   Award,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   MapPin,
   FileText,
@@ -571,7 +571,7 @@ function ChannelPartnersComponent() {
                   className="w-full flex items-center justify-between p-2.5 rounded-lg border border-slate-200 hover:border-emerald-600 hover:bg-slate-50 transition text-xs font-semibold text-slate-800 cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+                    <IndianRupee className="w-3.5 h-3.5 text-emerald-600" />
                     Issue Incentive Payout Statement
                   </span>
                   <ChevronRight className="w-4 h-4 text-slate-400" />

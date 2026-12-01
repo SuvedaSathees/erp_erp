@@ -11,7 +11,7 @@ import {
   Send,
   Sparkles,
   TrendingUp,
-  DollarSign,
+  IndianRupee,
   Target,
   Layers,
   ShieldAlert,

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Building, Receipt, DollarSign, Bell, Lock, ScrollText, Monitor } from "lucide-react";
+import { Building, Receipt, IndianRupee, Bell, Lock, ScrollText, Monitor } from "lucide-react";
 import { AppShell, PageHeader } from "@/components/erp/AppShell";
 import { ErpButton } from "@/components/erp/Button";
 import { AppearanceSettings } from "@/components/erp/AppearanceSettings";
@@ -17,7 +17,7 @@ const SECTIONS = [
   },
   { icon: Receipt, title: "Tax Settings", desc: "GST, TDS, HSN/SAC codes and tax rules." },
   {
-    icon: DollarSign,
+    icon: IndianRupee,
     title: "Currency Settings",
     desc: "Base currency, exchange rates and rounding.",
   },

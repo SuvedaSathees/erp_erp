@@ -16,7 +16,7 @@ import {
   Target,
   Users,
   Award,
-  DollarSign,
+  IndianRupee,
   Briefcase,
   AlertTriangle,
   CheckCircle2,
@@ -370,7 +370,7 @@ function SalesAnalyticsComponent() {
           <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-[#0A3C75]/40 transition">
             <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
               <span>Total Revenue</span>
-              <DollarSign className="w-4 h-4 text-[#0A3C75]" />
+              <IndianRupee className="w-4 h-4 text-[#0A3C75]" />
             </div>
             <div className="text-xl font-bold text-slate-900 tabular-nums">{periodData.revenue}</div>
             <div className="text-[11px] text-slate-400 mt-1 flex items-center justify-between">

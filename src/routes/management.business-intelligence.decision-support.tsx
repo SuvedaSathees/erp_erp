@@ -24,7 +24,7 @@ import {
   Bot,
   Send,
   Sliders,
-  DollarSign,
+  IndianRupee,
   Activity,
   ArrowRight,
   ShieldCheck,

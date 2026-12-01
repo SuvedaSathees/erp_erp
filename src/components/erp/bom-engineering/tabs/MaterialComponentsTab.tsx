@@ -1,5 +1,5 @@
 import React from "react";
-import { Boxes, ShieldCheck, CheckCircle2, Factory, Clock, DollarSign } from "lucide-react";
+import { Boxes, ShieldCheck, CheckCircle2, Factory, Clock, IndianRupee } from "lucide-react";
 import type { BomEngineeringRecord } from "@/services/types";
 
 interface MaterialComponentsTabProps {

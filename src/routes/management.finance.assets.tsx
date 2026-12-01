@@ -15,7 +15,7 @@ import {
   ArrowLeftRight,
   ShieldAlert,
   CheckCircle,
-  DollarSign,
+  IndianRupee,
 } from "lucide-react";
 import {
   PieChart,
@@ -425,7 +425,7 @@ function FixedAssetsPage() {
               label="Gross Book Value"
               value={formatCurrency(data.kpis.grossBookValue)}
               neutralText="All Assets"
-              icon={<DollarSign className="h-5 w-5" />}
+              icon={<IndianRupee className="h-5 w-5" />}
               iconBg="bg-[#3B82F6]/10"
               iconColor="text-[#3B82F6]"
             />

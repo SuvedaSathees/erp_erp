@@ -17,7 +17,7 @@ import {
   Layers,
   FileText,
   User,
-  DollarSign,
+  IndianRupee,
   ChevronRight,
   Sparkles,
   Percent,
@@ -292,7 +292,7 @@ function ConsolidationPage() {
               label="Consolidated Revenue (YTD)"
               value={formatCurrency(data.kpis.consolidatedRevenueYTD)}
               neutralText={`▲ ${data.kpis.consolidatedRevenueYTDDelta}% vs PYTD`}
-              icon={<DollarSign className="h-5 w-5" />}
+              icon={<IndianRupee className="h-5 w-5" />}
               iconBg="bg-blue-500/10"
               iconColor="text-blue-500"
             />

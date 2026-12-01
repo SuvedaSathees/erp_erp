@@ -25,7 +25,7 @@ import {
   Filter,
   Eye,
   Sliders,
-  DollarSign,
+  IndianRupee,
   TrendingDown,
   Building,
   UserCheck,
@@ -725,7 +725,7 @@ function FinancialRiskPage() {
                     {/* Impact 3: Cash Flow Impact */}
                     <div className="p-2.5 rounded-lg border border-emerald-200 bg-emerald-500/5 flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                        <DollarSign className="h-4 w-4" />
+                        <IndianRupee className="h-4 w-4" />
                       </div>
                       <div>
                         <div className="text-[10px] text-muted-foreground font-semibold">
@@ -1271,7 +1271,7 @@ function FinancialRiskPage() {
                     className="h-7 text-[10px] px-1 flex flex-col items-center justify-center gap-0.5 leading-none"
                     onClick={() => setActiveTab("exposure")}
                   >
-                    <DollarSign className="h-3 w-3 text-primary" />
+                    <IndianRupee className="h-3 w-3 text-primary" />
                     <span>Cash Flow</span>
                   </Button>
                   <Button

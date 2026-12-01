@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Compass,
-  DollarSign,
+  IndianRupee,
   ExternalLink,
   Flame,
   Globe,

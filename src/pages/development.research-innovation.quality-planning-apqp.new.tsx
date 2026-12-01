@@ -20,7 +20,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, CheckCircle2, Award, Truck, AlertTriangle, DollarSign } from "lucide-react";
+import { ShieldCheck, CheckCircle2, Award, Truck, AlertTriangle, IndianRupee } from "lucide-react";
 
 import {
   fetchApqpRecord,
@@ -253,7 +253,7 @@ ${record.reviewers.map((r) => `${r.role}: ${r.person} - ${r.status} (${r.date ||
                 {activeDetailsModal === "validation" && <CheckCircle2 className="h-5 w-5 text-emerald-600" />}
                 {activeDetailsModal === "supplier" && <Truck className="h-5 w-5 text-sky-600" />}
                 {activeDetailsModal === "risk" && <AlertTriangle className="h-5 w-5 text-amber-600" />}
-                {activeDetailsModal === "cost" && <DollarSign className="h-5 w-5 text-teal-600" />}
+                {activeDetailsModal === "cost" && <IndianRupee className="h-5 w-5 text-teal-600" />}
                 {activeDetailsModal === "design" && "Design Readiness Details (85/100)"}
                 {activeDetailsModal === "validation" && "Validation Readiness Details (82/100)"}
                 {activeDetailsModal === "supplier" && "Supplier Quality Details (80/100)"}

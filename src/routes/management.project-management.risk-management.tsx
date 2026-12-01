@@ -34,7 +34,7 @@ import {
   FileSpreadsheet,
   Share2,
   FileText,
-  DollarSign,
+  IndianRupee,
   Briefcase,
   Check,
   ArrowRight,
@@ -1854,7 +1854,7 @@ ${risks
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle className="text-sm font-bold flex items-center gap-2 text-amber-600">
-                <DollarSign className="h-4 w-4" />
+                <IndianRupee className="h-4 w-4" />
                 Expected Monetary Value (EMV) Exposure
               </DialogTitle>
               <DialogDescription className="text-xs">

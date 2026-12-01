@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { TrendingUp, CircleDollarSign, Users, Briefcase, Download, Plus } from "lucide-react";
+import { TrendingUp, IndianRupee, Users, Briefcase, Download, Plus } from "lucide-react";
 import {
   LineChart,
   Line,
@@ -59,7 +59,7 @@ function RevenuePage() {
           label="Top Revenue Stream"
           value={formatCurrency(revenueSources[0]?.value ?? 0, true)}
           
-          icon={CircleDollarSign}
+          icon={IndianRupee}
           hint={revenueSources[0]?.name ?? "—"}
         />
         <KpiCard

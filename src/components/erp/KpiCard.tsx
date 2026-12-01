@@ -28,8 +28,8 @@ export function KpiCard({
   }[tone];
 
   return (
-    <KPIWidgetCard label={label} value={value} className="card-soft p-5" actionsPosition="right">
-      <div className="flex items-start justify-between gap-3">
+    <KPIWidgetCard label={label} value={value} className="card-soft p-5" actionsPosition="left">
+      <div className="flex items-start justify-between gap-3 transition-[padding] duration-200 group-hover/kpiact:pl-7">
         <div className="min-w-0">
           <div
             className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground"
@@ -51,7 +51,7 @@ export function KpiCard({
         </div>
         <div
           className={cn(
-            "grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-200 group-hover:opacity-0 group-hover:scale-75",
+            "grid h-10 w-10 shrink-0 place-items-center rounded-xl",
             toneRing,
           )}
         >

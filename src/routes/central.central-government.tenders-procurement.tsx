@@ -20,7 +20,7 @@ import {
   ShoppingCart,
   TrendingUp,
   Search,
-  DollarSign,
+  IndianRupee,
   FileText,
   Truck,
   CheckSquare,
@@ -253,7 +253,7 @@ export function TendersProcurementPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
               <span>EMD Exemption Realized</span>
-              <DollarSign className="h-4 w-4 text-emerald-600" />
+              <IndianRupee className="h-4 w-4 text-emerald-600" />
             </div>
             <div className="mt-2 text-2xl font-bold text-foreground">100% Zero EMD</div>
             <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">DPIIT Startup & MSME Rule 170(i)</div>

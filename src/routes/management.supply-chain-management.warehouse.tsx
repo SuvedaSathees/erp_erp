@@ -47,7 +47,7 @@ import {
   Package,
   ShieldAlert,
   Sliders,
-  DollarSign,
+  IndianRupee,
   AlertCircle,
   HelpCircle,
   Tag,

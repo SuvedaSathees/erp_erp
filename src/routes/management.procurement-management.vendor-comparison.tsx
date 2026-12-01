@@ -16,7 +16,7 @@ import {
   Printer,
   MoreHorizontal,
   ChevronRight,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Building2,
   Calendar,
@@ -391,7 +391,7 @@ function VendorComparisonPage() {
         <div className="flex items-center gap-1.5 border-b border-border/80 overflow-x-auto no-scrollbar pb-px">
           {[
             { id: "itemComparison", label: "Item Comparison", icon: ShoppingCart },
-            { id: "commercial", label: "Commercial & Landed Cost", icon: DollarSign },
+            { id: "commercial", label: "Commercial & Landed Cost", icon: IndianRupee },
             { id: "technical", label: "Technical & Quality Scorecard", icon: ShieldCheck },
             { id: "recommendation", label: "Recommendation & Award", icon: Award },
             { id: "documents", label: "Documents & CS Dossiers", icon: Paperclip },

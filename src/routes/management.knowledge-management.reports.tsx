@@ -175,7 +175,6 @@ function KnowledgeReportsPage() {
         <KnowledgeSubmoduleHeader
           icon={FileSpreadsheet}
           title="Knowledge Reports"
-          code="REP-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Audit Analytics. Document Freshness. Conformance Ledgers."
@@ -219,12 +218,12 @@ function KnowledgeReportsPage() {
           <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Monitored Records</span>
-              <span className="p-1.5 rounded-lg bg-purple-50 text-purple-600 border border-purple-100">
+              <span className="p-1.5 rounded-lg bg-sky-50 text-sky-600 border border-sky-100">
                 <Layers className="h-4 w-4" />
               </span>
             </div>
             <div className="text-2xl font-bold text-slate-900 mt-2">—</div>
-            <div className="text-[11px] text-purple-600 font-semibold mt-1">100% Traced & Governed</div>
+            <div className="text-[11px] text-sky-600 font-semibold mt-1">100% Traced & Governed</div>
           </div>
 
           <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
@@ -458,7 +457,7 @@ function KnowledgeReportsPage() {
                 <div className="grid grid-cols-2 gap-3 pt-2 text-[11px] text-slate-600 border-t border-slate-200">
                   <div>
                     <span className="font-semibold">Prepared By:</span>
-                    <div>Arun Kumar (Knowledge Manager)</div>
+                    <div>Knowledge Manager</div>
                   </div>
                   <div>
                     <span className="font-semibold">Validated By:</span>

@@ -49,6 +49,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { savePageForm, savePageState } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/administration-management/master-data-management")({
   head: () => ({
     meta: [
@@ -208,7 +209,7 @@ function MasterDataManagementPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => showNotification("Duplicate detection scan complete: No matching records found.")}
+              onClick={() => savePageForm("Duplicate Check")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Copy className="h-3.5 w-3.5 text-primary" />
@@ -216,7 +217,7 @@ function MasterDataManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Data Quality audit complete: 95% Completeness & Consistency score.")}
+              onClick={() => savePageForm("Data Quality")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-blue-500" />
@@ -224,7 +225,7 @@ function MasterDataManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Master Data record saved successfully.")}
+              onClick={() => void savePageState("Master Data record saved")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -232,7 +233,7 @@ function MasterDataManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Submitted for Data Steward Review & Business Owner Approval.")}
+              onClick={() => void savePageState("Submit for Approval")}
               className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white shadow-xs hover:bg-emerald-700 transition-colors cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
@@ -532,7 +533,7 @@ function MasterDataManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Created By</span>
-                  <span className="font-semibold text-foreground">Amit Verma</span>
+                  <span className="font-semibold text-foreground">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Last Updated</span>
@@ -540,7 +541,7 @@ function MasterDataManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Updated By</span>
-                  <span className="font-semibold text-foreground">Neha Kapoor</span>
+                  <span className="font-semibold text-foreground">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Approval Status</span>
@@ -945,7 +946,7 @@ function MasterDataManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Neha Kapoor</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

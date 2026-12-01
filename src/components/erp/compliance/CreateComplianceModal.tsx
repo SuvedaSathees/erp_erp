@@ -40,7 +40,7 @@ export function CreateComplianceModal({
   const [riskLevel, setRiskLevel] = useState<RiskLevel>("High");
   const [responsibleOwner, setResponsibleOwner] = useState("");
   const [department, setDepartment] = useState("");
-  const [scope, setScope] = useState("Applies to automotive electrical drives, firmware controllers, and assembly facilities.");
+  const [scope, setScope] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -51,7 +51,7 @@ export function CreateComplianceModal({
       setIsLoading(false);
       onOpenChange(false);
 
-      const newId = `CMP-2026-00${Math.floor(20 + Math.random() * 30)}`;
+      const newId = `CMP-${new Date().getFullYear()}-${Date.now().toString().slice(-5)}`;
       onRecordCreated?.({
         complianceNumber: newId,
         title,
@@ -63,7 +63,7 @@ export function CreateComplianceModal({
         responsibleOwner,
         department,
         applicabilityNote: scope,
-        complianceStatus: "Compliant",
+        complianceStatus: "Under Review",
         workflowStatus: "Draft",
       });
 

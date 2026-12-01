@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { NcrActivityLog } from "@/services/ncrTypes";
 import { toast } from "sonner";
 
+import { openPageViewer } from "@/lib/pageActions";
 interface NcrRecentActivitiesCardProps {
   activities: NcrActivityLog[];
 }
@@ -16,9 +17,7 @@ export function NcrRecentActivitiesCard({ activities }: NcrRecentActivitiesCardP
         <button
           type="button"
           onClick={() =>
-            toast.info("Audit Trail Activity Log", {
-              description: "Full timestamped record of user edits, approvals, and workflow transitions.",
-            })
+            openPageViewer("Audit Trail Activity Log")
           }
           className="text-xs text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1 cursor-pointer transition-colors"
         >

@@ -104,7 +104,6 @@ function InformationSecurityPage() {
         <SecuritySubmoduleHeader
           icon={FileText}
           title="Information Security"
-          code="ISM-2026-001"
           badge="Active"
           subtitle="Confidentiality, integrity, and availability governance, data protection impact assessments, cryptographic controls, and secure data retention."
           bannerQuote="Secure Information. Enable Trust. Drive Innovation."
@@ -163,7 +162,7 @@ function InformationSecurityPage() {
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Open Incidents</span>
-              <div className="h-7 w-7 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+              <div className="h-7 w-7 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                 <AlertTriangle className="h-4 w-4" />
               </div>
             </div>

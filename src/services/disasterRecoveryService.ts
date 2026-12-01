@@ -380,7 +380,7 @@ export const DR_MAICW_FIELDS = [
   { field: "IT Service", type: "Lookup", maicw: "M", description: "Critical IT service covered (Magnertia ERP)" },
   { field: "Application", type: "Lookup", maicw: "M", description: "Application covered (Magnertia ERP)" },
   { field: "System Owner", type: "Lookup", maicw: "M", description: "Accountable system owner (Ramesh S)" },
-  { field: "DR Owner", type: "Lookup", maicw: "M", description: "Accountable recovery owner (Priya Kumar)" },
+  { field: "DR Owner", type: "Lookup", maicw: "M", description: "Accountable recovery owner" },
   { field: "Recovery Coordinator", type: "Lookup", maicw: "M", description: "DR coordinator (Vikram K)" },
   { field: "Primary Site", type: "Lookup", maicw: "M", description: "Primary infrastructure site (Chennai Data Center)" },
   { field: "DR Site", type: "Lookup", maicw: "M", description: "Disaster recovery failover site (Bangalore Cloud Region)" },

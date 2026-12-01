@@ -2,7 +2,7 @@ import React from "react";
 import { QualityModuleHeaderCard } from "@/components/erp/QualityModuleHeaderCard";
 import { CapaRecord } from "@/services/capaTypes";
 import { toast } from "sonner";
-import { refreshPageData } from "@/lib/pageActions";
+import { refreshPageData, savePageForm } from "@/lib/pageActions";
 
 interface CapaHeaderProps {
   record: CapaRecord;
@@ -237,7 +237,7 @@ export function CapaHeader({
           label: "Sign Off Effectiveness",
           onClick: () => {
             if (onVerifyEffectiveness) onVerifyEffectiveness();
-            else toast.success("Effectiveness validated and signed off");
+            else savePageForm("Effectiveness check sign-off");
           },
         },
         {

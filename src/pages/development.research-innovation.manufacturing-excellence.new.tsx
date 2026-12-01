@@ -456,7 +456,7 @@ Recommendation: ${safeRecord.recommendation}
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">Carbon Intensity Reduction</span>
-                <div className="mt-1 text-[11px] font-black text-purple-600">0.68 tCO2e/Unit</div>
+                <div className="mt-1 text-[11px] font-black text-sky-600">0.68 tCO2e/Unit</div>
                 <span className="text-[10px] text-muted-foreground">-14.2% ESG impact</span>
               </div>
             </div>

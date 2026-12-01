@@ -955,13 +955,13 @@ function RecruitmentManagementPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="font-bold text-slate-900">Raghav Verma</div>
+                  <div className="font-bold text-slate-900">—</div>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
                     Round 2: Technical Deep Dive
                   </span>
                 </div>
                 <div className="text-xs text-slate-600 space-y-1">
-                  <div>Interviewer: <strong>Arun Kumar (Engineering Lead)</strong></div>
+                  <div>Interviewer: <strong>Engineering Lead</strong></div>
                   <div>Scheduled: <strong>18 Apr 2024, 03:00 PM - 04:00 PM</strong></div>
                   <div>Mode: <strong>Google Meet Video</strong></div>
                 </div>
@@ -977,13 +977,13 @@ function RecruitmentManagementPage() {
 
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="font-bold text-slate-900">Sanjana Nair</div>
+                  <div className="font-bold text-slate-900">—</div>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-primary border border-blue-200">
                     Round 1: System Design & Architecture
                   </span>
                 </div>
                 <div className="text-xs text-slate-600 space-y-1">
-                  <div>Interviewer: <strong>Dr. Arvind Rao (CTO)</strong></div>
+                  <div>Interviewer: <strong>CTO</strong></div>
                   <div>Scheduled: <strong>19 Apr 2024, 11:30 AM - 12:30 PM</strong></div>
                   <div>Mode: <strong>Google Meet Video</strong></div>
                 </div>
@@ -1013,7 +1013,7 @@ function RecruitmentManagementPage() {
             <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 space-y-3 text-xs">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-slate-900 text-sm">Priyanka Sharma</span>
+                  <span className="font-bold text-slate-900 text-sm">—</span>
                   <div className="text-slate-500">Offer ID: OFR-2024-0012 • Senior Software Engineer</div>
                 </div>
                 <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">

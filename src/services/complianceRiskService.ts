@@ -424,7 +424,7 @@ export const COMPLIANCE_DOMAIN_DISTRIBUTION = [
   { name: "Product Compliance", percentage: 17, count: 6, color: "#10b981" },
   { name: "Financial Compliance", percentage: 14, count: 5, color: "#f59e0b" },
   { name: "Cybersecurity & Privacy", percentage: 11, count: 4, color: "#ef4444" },
-  { name: "Quality Compliance", percentage: 11, count: 4, color: "#8b5cf6" },
+  { name: "Quality Compliance", percentage: 11, count: 4, color: "#0ea5e9" },
   { name: "Employment & HR", percentage: 8, count: 3, color: "#06b6d4" },
   { name: "ESG Compliance", percentage: 8, count: 3, color: "#14b8a6" },
   { name: "Commercial", percentage: 6, count: 2, color: "#6366f1" },
@@ -449,7 +449,7 @@ export const COMPLIANCE_AI_INSIGHTS = [
   },
   {
     num: 4,
-    color: "bg-purple-600 text-white",
+    color: "bg-sky-600 text-white",
     text: "Training completion rate is below target (88%).",
   },
   {
@@ -1145,7 +1145,7 @@ export const COMPLIANCE_MAICW_FIELDS = [
   { field: "Product / Service", type: "Lookup", maicw: "I", description: "Related product/service (W-EVSE)" },
   { field: "Project", type: "Lookup", maicw: "I", description: "Related project code" },
   { field: "Compliance Owner", type: "Lookup", maicw: "M", description: "Accountable compliance owner (Ramesh S)" },
-  { field: "Risk Owner", type: "Lookup", maicw: "M", description: "Assigned risk owner (Priya Sharma)" },
+  { field: "Risk Owner", type: "Lookup", maicw: "M", description: "Assigned risk owner" },
   { field: "Identification Date", type: "Date", maicw: "M", description: "Date initially identified" },
   { field: "Review Date", type: "Date", maicw: "M", description: "Next scheduled review date" },
   { field: "Effective Date", type: "Date", maicw: "M", description: "Requirement statutory effective date" },

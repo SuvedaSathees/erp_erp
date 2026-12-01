@@ -25,6 +25,7 @@ import {
 } from "@/services/routingDevelopmentService";
 import type { RoutingAttachment, RoutingRecord } from "@/services/types";
 
+import { openPageViewer } from "@/lib/pageActions";
 export function RoutingDevelopmentPage({
   breadcrumb,
   tabs,
@@ -200,7 +201,7 @@ Cycle Time Optimization: ${record.aiAssessment.cycleTimeOptimization}
           onAddOperation={() => setIsAddModalOpen(true)}
           onNavigateTab={(tab) => {
             if (tab === "ai") setIsAiModalOpen(true);
-            else toast.info(`Viewing ${tab} section`);
+            else openPageViewer(`${tab} section`);
           }}
           onUpdateOperations={(ops) => saveDraftMutation.mutate({ operations: ops })}
           onReviewDecision={(decision, comments) => {
@@ -224,7 +225,7 @@ Cycle Time Optimization: ${record.aiAssessment.cycleTimeOptimization}
           <DialogContent className="max-w-xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2 text-base font-bold">
-                <Sparkles className="h-5 w-5 text-purple-600" />
+                <Sparkles className="h-5 w-5 text-sky-600" />
                 AI Manufacturing Routing Optimization
               </DialogTitle>
             </DialogHeader>

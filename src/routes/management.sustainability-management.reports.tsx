@@ -68,7 +68,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { exportPageReport, exportRecords, recordToRows, formatFrom } from "@/lib/recordExport";
-import { refreshPageData, logPageAction } from "@/lib/pageActions";
+import { refreshPageData, logPageAction, savePageForm, emailPageReport } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute(
@@ -347,7 +347,7 @@ function SustainabilityReportsPage() {
       return;
     }
     setShareOpen(false);
-    toast.success(`Report dossier shared with ${newShareInput.sharedWith}.`);
+    void emailPageReport("Page Report");
   };
 
   // Ad-hoc generation
@@ -355,9 +355,7 @@ function SustainabilityReportsPage() {
     setIsGenerating(true);
     setTimeout(() => {
       setIsGenerating(false);
-      toast.success(
-        `Generated ${builderScope} report for ${builderPeriod} as ${builderFormat}. Download ready.`
-      );
+      void exportPageReport(undefined, "pdf", "page");
     }, 600);
   };
 
@@ -521,8 +519,8 @@ function SustainabilityReportsPage() {
             value="—"
             neutralText="↑ 24% vs Last Quarter"
             icon={<FileSpreadsheet className="h-5 w-5" />}
-            iconBg="bg-purple-500/10"
-            iconColor="text-purple-500"
+            iconBg="bg-sky-500/10"
+            iconColor="text-sky-500"
           />
         </div>
 
@@ -796,7 +794,7 @@ function SustainabilityReportsPage() {
                                   </DropdownMenuItem>
                                   <DropdownMenuItem
                                     onClick={() =>
-                                      toast.success(`Generated run for ${report.name} (${report.code}).`)
+                                      savePageForm("Run / Generate Now")
                                     }
                                   >
                                     <Sparkles className="mr-2 h-3.5 w-3.5 text-emerald-600" /> Run / Generate Now

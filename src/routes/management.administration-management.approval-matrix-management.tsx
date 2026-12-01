@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/administration-management/approval-matrix-management")({
   head: () => ({
     meta: [
@@ -202,7 +203,7 @@ function ApprovalMatrixManagementPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => showNotification("Approval Matrix preview generated.")}
+              onClick={() => openPageViewer("Preview Matrix")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5 text-primary" />
@@ -210,7 +211,7 @@ function ApprovalMatrixManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Matrix validation complete: 0 routing circularity or SoD conflicts detected.")}
+              onClick={() => savePageForm("Validate Matrix")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-blue-500" />
@@ -218,7 +219,7 @@ function ApprovalMatrixManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Approval Matrix record saved successfully.")}
+              onClick={() => void savePageState("Approval Matrix record saved")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -226,7 +227,7 @@ function ApprovalMatrixManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Submitted for Management Review & Executive Activation.")}
+              onClick={() => void savePageState("Submit for Approval")}
               className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white shadow-xs hover:bg-emerald-700 transition-colors cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
@@ -897,7 +898,7 @@ function ApprovalMatrixManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

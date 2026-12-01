@@ -672,7 +672,7 @@ function DiscountsComponent() {
 
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs space-y-1">
                   <div className="text-slate-400 text-[10px] uppercase">Assigned Approver</div>
-                  <div className="font-bold text-slate-900">Gaurav Nair</div>
+                  <div className="font-bold text-slate-900">—</div>
                   <div className="text-slate-500 text-[11px]">Commercial Finance Controller</div>
                 </div>
 
@@ -846,7 +846,7 @@ function DiscountsComponent() {
                   </div>
                   <div className="flex justify-between text-slate-700">
                     <span>Discount Governance Sign-off:</span>
-                    <span className="font-semibold text-slate-900 text-right">Sanjay Hegde (VP Channels) &amp; Gaurav Nair (Finance Controller)</span>
+                    <span className="font-semibold text-slate-900 text-right">VP Channels &amp; Finance Controller</span>
                   </div>
                 </div>
 

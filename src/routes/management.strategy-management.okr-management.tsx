@@ -483,7 +483,7 @@ function OkrManagementPage() {
                 { level: "Strategic Themes", text: "Growth, Innovation, Customer, Operations, Sustainability", color: "bg-emerald-600 text-white" },
                 { level: "OKRs", text: "32 OKRs aligned across business units", color: "bg-amber-600 text-white" },
                 { level: "Key Results", text: "86 Key Results tracked weekly", color: "bg-rose-600 text-white" },
-                { level: "Initiatives", text: "42 active projects and initiatives", color: "bg-purple-600 text-white" },
+                { level: "Initiatives", text: "42 active projects and initiatives", color: "bg-sky-600 text-white" },
               ].map((layer, idx) => (
                 <div
                   key={idx}

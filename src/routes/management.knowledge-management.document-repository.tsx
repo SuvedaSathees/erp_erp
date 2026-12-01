@@ -169,7 +169,6 @@ function DocumentRepositoryPage() {
         <KnowledgeSubmoduleHeader
           icon={FolderTree}
           title="Document Repository"
-          code="DOC-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Enterprise Controlled Documents. Access Control. Version Integrity."
@@ -491,7 +490,7 @@ function DocumentRepositoryPage() {
                         RS
                       </span>
                       <span className="text-[11px] font-semibold text-foreground">Ramesh S</span>
-                      <span className="w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center ml-1">
+                      <span className="w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center ml-1">
                         PS
                       </span>
                       <span className="text-[11px] font-semibold text-foreground">Priya</span>
@@ -598,7 +597,7 @@ function DocumentRepositoryPage() {
                     </div>
                     <div className="flex justify-between">
                       <span>Uploaded By</span>
-                      <span className="font-semibold text-foreground">Priya Sharma</span>
+                      <span className="font-semibold text-foreground">—</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Upload Date</span>

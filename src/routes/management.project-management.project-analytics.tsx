@@ -71,7 +71,8 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import { openPageViewer, emailPageReport, savePageState } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
+import { openPageViewer, emailPageReport, savePageState, savePageForm, refreshPageData } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/management/project-management/project-analytics")({
   head: () => ({
@@ -115,89 +116,13 @@ function ProjectAnalyticsFormPage() {
     setTimeout(() => {
       setIsRefreshing(false);
       setActiveKpi(null);
-      toast.success("Analytical metrics, earned value models, and KPI trends refreshed.");
+      void refreshPageData();
     }, 450);
   };
 
-  const handleExportCsv = () => {
-    const csvContent = `KPI,Planned,Actual,Variance,Unit,Status
-Schedule Performance (SPI),1.00,0.94,-0.06,Index,Behind Schedule
-Cost Performance (CPI),1.00,0.91,-0.09,Index,Over Budget
-Overall Progress,68%,65%,-3%,Percentage,Attention
-Quality Performance,95%,96%,+1%,Percentage,On Track
-Resource Utilization,85%,87%,+2%,Percentage,Optimized
-Risk Health,85%,78%,-7%,Percentage,Monitor
-Issue Health,90%,74%,-16%,Percentage,Critical
-Billing Collection,90%,83%,-7%,Percentage,Pending Follow-up
+  const handleExportCsv = () => void exportPageReport("Project Analytics", "csv", "page");
 
-EVM METRICS:
-BAC (Budget at Completion),₹ 174.40 Lakhs
-PV (Planned Value),₹ 118.00 Lakhs
-EV (Earned Value),₹ 113.00 Lakhs
-AC (Actual Cost),₹ 82.40 Lakhs
-EAC (Estimate at Completion),₹ 181.20 Lakhs
-ETC (Estimate to Complete),₹ 98.80 Lakhs`;
-
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "PRJ-2026-0195_Project_Analytics.csv";
-    link.click();
-    URL.revokeObjectURL(url);
-    toast.success("Project Analytics (.CSV) exported.");
-  };
-
-  const handleExportDossier = () => {
-    const text = `=====================================================
-EXECUTIVE PROJECT PERFORMANCE & ANALYTICS DOSSIER
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
-Customer: ABC Energy Solutions Pvt Ltd
-Project Manager: Arun Kumar
-Baseline: BL-2026-001 | Analysis Type: Comprehensive
-Generated: ${new Date().toLocaleString()}
-=====================================================
-
-1. EXECUTIVE HEALTH SCORECARD:
-• Overall Health Score: 82 / 100 (HEALTHY)
-• Physical Progress:    65% (Planned: 68%, Delta: -3%)
-• Schedule Variance:    +5 Days (Forecast: 05-Dec-2026)
-• Cost Variance:        +₹ 6.80 Lakhs (Budget: ₹ 174.40 L)
-• Gross Margin:         27.5% (Planned: 30.2%)
-• Revenue (Billed):     ₹ 142.50 Lakhs (57.0% of Contract)
-
-2. EARNED VALUE MANAGEMENT (EVM):
-• Budget at Completion (BAC): ₹ 174.40 Lakhs
-• Planned Value (PV):         ₹ 118.00 Lakhs
-• Earned Value (EV):          ₹ 113.00 Lakhs
-• Actual Cost (AC):           ₹ 82.40 Lakhs
-• Schedule Performance (SPI): 0.94 (Behind)
-• Cost Performance (CPI):     0.91 (Over Budget)
-• Estimate at Completion:     ₹ 181.20 Lakhs
-• Estimate to Complete:       ₹ 98.80 Lakhs
-
-3. RISK & ISSUE EXPOSURE:
-• Total Expected Risk EMV:    ₹ 8.60 Lakhs
-  - Critical Risks (5):       ₹ 3.20 Lakhs
-  - High Risks (14):          ₹ 3.40 Lakhs
-  - Medium Risks (24):        ₹ 1.60 Lakhs
-  - Low Risks (21):           ₹ 0.40 Lakhs
-• Total Active Issues:        47 (Open: 23, Investigating: 11, Action: 8, Resolved: 5)
-
-4. AI EXECUTIVE RECOMMENDATIONS:
-• Adding 2 field installation teams will recover 8 days of schedule delay by Nov 27.
-• ₹ 23.50 Lakhs of certified completed work is ready for immediate invoicing.
-=====================================================`;
-
-    const blob = new Blob([text], { type: "text/plain;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "PRJ-2026-0195_Executive_Analytics_Dossier.txt";
-    link.click();
-    URL.revokeObjectURL(url);
-    toast.success("Executive Analytics Dossier (.TXT) downloaded.");
-  };
+  const handleExportDossier = () => void exportPageReport("Project Performance Dossier", "pdf", "page");
 
   return (
     <AppShell
@@ -553,7 +478,7 @@ Generated: ${new Date().toLocaleString()}
                 <CardTitle className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                   Performance Overview
                   <button
-                    onClick={() => toast.info("Performance scores computed based on PMI Earned Value standards.")}
+                    onClick={() => openPageViewer("Performance scores computed based on PMI Earned Value standards")}
                     className="p-0.5 hover:text-primary cursor-pointer"
                   >
                     <Info className="h-3.5 w-3.5 text-muted-foreground" />
@@ -575,7 +500,7 @@ Generated: ${new Date().toLocaleString()}
                     {([] as Array<{ kpi: string; plan: string; act: string; v: string; isNeg: boolean }>).map((row) => (
                       <tr
                         key={row.kpi}
-                        onClick={() => toast.info(`${row.kpi}: Planned ${row.plan}, Actual ${row.act} (Variance ${row.v})`)}
+                        onClick={() => openPageViewer(`${row.kpi}`)}
                         className="hover:bg-muted/20 cursor-pointer transition-colors"
                         title="Click to view KPI details"
                       >
@@ -722,7 +647,7 @@ Generated: ${new Date().toLocaleString()}
                   {([] as Array<{ label: string; pct: string; amt: string; color: string }>).map((row) => (
                     <div
                       key={row.label}
-                      onClick={() => toast.info(`${row.label} cost: ${row.amt} (${row.pct} of budget)`)}
+                      onClick={() => openPageViewer(`${row.label} cost`)}
                       className="flex justify-between items-center p-0.5 rounded hover:bg-muted/40 cursor-pointer transition-colors"
                       title="Inspect cost category"
                     >
@@ -908,7 +833,7 @@ Generated: ${new Date().toLocaleString()}
                     {([] as Array<{ no: string; due: string; amt: string; days: string; isOverdue: boolean }>).map((row) => (
                       <tr
                         key={row.no}
-                        onClick={() => toast.info(`Invoice ${row.no}: ₹ ${row.amt} due ${row.due}`)}
+                        onClick={() => openPageViewer(`Invoice ${row.no}`)}
                         className="hover:bg-muted/20 cursor-pointer transition-colors"
                       >
                         <td className="p-1.5 pl-3 font-mono font-medium text-slate-900 dark:text-white">{row.no}</td>
@@ -948,14 +873,14 @@ Generated: ${new Date().toLocaleString()}
                 <div className="space-y-3">
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-xs">
                   <div
-                    onClick={() => toast.info("Total Contract Value: ₹ 250.0 Lakhs")}
+                    onClick={() => openPageViewer("Total Contract Value")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Contract Value</span>
                     <span className="text-base font-bold font-mono text-slate-900 dark:text-white">—</span>
                   </div>
                   <div
-                    onClick={() => toast.info("Billed Revenue to Date: ₹ 142.5 Lakhs (57% of contract)")}
+                    onClick={() => openPageViewer("Billed Revenue to Date")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Billed Value</span>
@@ -963,7 +888,7 @@ Generated: ${new Date().toLocaleString()}
                     <span className="text-[9px] text-muted-foreground block">—</span>
                   </div>
                   <div
-                    onClick={() => toast.info("Unbilled Completed Work: ₹ 23.5 Lakhs")}
+                    onClick={() => openPageViewer("Unbilled Completed Work")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Unbilled Work</span>
@@ -971,7 +896,7 @@ Generated: ${new Date().toLocaleString()}
                     <span className="text-[9px] text-muted-foreground block">—</span>
                   </div>
                   <div
-                    onClick={() => toast.info("Cash Received: ₹ 118.0 Lakhs (83% of billed)")}
+                    onClick={() => openPageViewer("Cash Received")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Received</span>
@@ -979,7 +904,7 @@ Generated: ${new Date().toLocaleString()}
                     <span className="text-[9px] text-muted-foreground block">83% of Billed</span>
                   </div>
                   <div
-                    onClick={() => toast.info("Outstanding Receivables: ₹ 24.5 Lakhs")}
+                    onClick={() => openPageViewer("Outstanding Receivables")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Outstanding</span>
@@ -987,7 +912,7 @@ Generated: ${new Date().toLocaleString()}
                     <span className="text-[9px] text-muted-foreground block">17% of Billed</span>
                   </div>
                   <div
-                    onClick={() => toast.info("Contract Retention Held: ₹ 7.1 Lakhs (2.84% of contract)")}
+                    onClick={() => openPageViewer("Contract Retention Held")}
                     className="p-1 rounded hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <span className="text-[10px] text-muted-foreground block">Retention</span>
@@ -1062,7 +987,7 @@ Generated: ${new Date().toLocaleString()}
                   </p>
                 </div>
                 <div
-                  onClick={() => toast.info("Quality health is 96% with zero active non-conformances")}
+                  onClick={() => openPageViewer("Details")}
                   className="flex items-start gap-1.5 p-1 rounded hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 cursor-pointer transition-colors"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -1238,7 +1163,7 @@ Generated: ${new Date().toLocaleString()}
                 size="sm"
                 onClick={() => {
                   setIsWhatIfOpen(false);
-                  toast.success("Simulation parameters applied to active forecast model.");
+                  savePageForm("Apply Scenario");
                 }}
                 className="bg-primary text-white font-semibold"
               >
@@ -1300,7 +1225,7 @@ Generated: ${new Date().toLocaleString()}
             </DialogHeader>
             <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border text-xs space-y-2 font-mono">
               <div className="flex justify-between border-b pb-1 font-sans font-bold">
-                <span>Smart EV Charging Infrastructure</span>
+                <span>—</span>
                 <span className="text-emerald-600">82 / 100 HEALTHY</span>
               </div>
               <div className="flex justify-between">
@@ -1368,7 +1293,7 @@ Generated: ${new Date().toLocaleString()}
                 size="sm"
                 onClick={() => {
                   setIsOverdueModalOpen(false);
-                  toast.success("Dunning notice sent to customer accounts payable.");
+                  void emailPageReport("Send Reminder");
                 }}
                 className="bg-rose-600 text-white font-semibold"
               >

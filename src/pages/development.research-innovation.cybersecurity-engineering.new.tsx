@@ -107,7 +107,7 @@ import { Progress } from "@/components/ui/progress";
 import { AppShell } from "@/components/erp/AppShell";
 import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, savePageForm } from "@/lib/pageActions";
 
 /* ===========================================================================
    Helper: Browser File Download Generator
@@ -481,6 +481,7 @@ export function CybersecurityEngineeringNewPage({
   // Action: Export Full Dossier (.TXT)
   const handleExportDossier = () => {
     if (!record) return;
+
     const content = `====================================================================
 CYBERSECURITY ENGINEERING SPECIFICATION & COMPLIANCE DOSSIER
 ====================================================================
@@ -734,7 +735,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                     View Sentinel SIEM Console
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setIsKeyManagementOpen(true)} className="cursor-pointer">
-                    <Key className="h-4 w-4 mr-2 text-purple-500" />
+                    <Key className="h-4 w-4 mr-2 text-sky-500" />
                     HSM Cryptographic Key Vault
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
@@ -1173,7 +1174,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                     <CardTitle className="text-sm font-bold">Secure Development & SAST/SCA Scanning</CardTitle>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge className="bg-purple-600 text-white font-mono text-xs font-semibold">
+                    <Badge className="bg-sky-600 text-white font-mono text-xs font-semibold">
                       Dev Score: {record.secureDevConfig.secureDevelopmentScore}/100
                     </Badge>
                     <Button size="sm" variant="outline" onClick={() => setIsVulnerabilityScanOpen(true)} className="gap-1 text-xs h-7 cursor-pointer">
@@ -1298,14 +1299,14 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
               <Card id="section-compliance" className="border-border bg-white dark:bg-slate-900 shadow-2xs flex flex-col scroll-mt-24">
                 <CardHeader className="pb-3 border-b border-border/60 flex flex-row items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-purple-600" />
+                    <Sparkles className="h-5 w-5 text-sky-600" />
                     <CardTitle className="text-sm font-bold">Compliance Governance & AI Copilot</CardTitle>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Badge className="bg-emerald-600 text-white font-mono text-xs font-semibold">
                       Compliance: {record.complianceConfig.governanceScore}/100
                     </Badge>
-                    <Badge className="bg-purple-600 text-white font-mono text-xs font-semibold">
+                    <Badge className="bg-sky-600 text-white font-mono text-xs font-semibold">
                       AI: {record.aiAssessment.aiOverallSecurityScore}/100
                     </Badge>
                   </div>
@@ -1327,12 +1328,12 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-lg border border-purple-200/70 dark:border-purple-900/60 bg-purple-50/40 dark:bg-purple-950/20 space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-purple-900 dark:text-purple-200 text-xs">
-                      <Sparkles className="h-4 w-4 text-purple-600" />
+                  <div className="p-3 rounded-lg border border-sky-200/70 dark:border-sky-900/60 bg-sky-50/40 dark:bg-sky-950/20 space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold text-sky-900 dark:text-sky-200 text-xs">
+                      <Sparkles className="h-4 w-4 text-sky-600" />
                       <span>Security Copilot Threat Prediction</span>
                     </div>
-                    <p className="text-purple-800 dark:text-purple-300 text-[11px] leading-relaxed">
+                    <p className="text-sky-800 dark:text-sky-300 text-[11px] leading-relaxed">
                       {record.aiAssessment.aiRiskPrediction}. 12 security recommendations applied to pipeline.
                     </p>
                   </div>
@@ -1388,10 +1389,6 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                           size="icon"
                           className="h-7 w-7 cursor-pointer hover:text-emerald-600"
                           onClick={() => {
-                            triggerBrowserDownload(
-                              att.name,
-                              `=======================================================\nDOCUMENT: ${att.name}\nCATEGORY: Security Audit / Penetration Baseline\nUPLOADED BY: ${att.uploadedBy}\nINTEGRITY SHA-256: 8f4a18e26bc8f15d9a2468ac73ef0b2210\nSTATUS: Cryptographically Verified & Approved\nPROJECT: ${record.securityProjectName}\n=======================================================`
-                            );
                             void downloadAttachment(att);
                           }}
                           title="Download File"
@@ -1571,7 +1568,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                       <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                       <span className="font-semibold text-foreground">Zero Trust Architectural Gateway Verified</span>
                     </div>
-                    <span className="text-[11px] text-muted-foreground font-mono">20 Jun 2024, 04:25 PM • Rahul Sharma</span>
+                    <span className="text-[11px] text-muted-foreground font-mono">20 Jun 2024, 04:25 PM</span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30">
                     <div className="flex items-center gap-2">
@@ -1582,10 +1579,10 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30">
                     <div className="flex items-center gap-2">
-                      <Key className="h-4 w-4 text-purple-500" />
+                      <Key className="h-4 w-4 text-sky-500" />
                       <span className="font-semibold text-foreground">AWS KMS Root-of-Trust Hardware Master Key Rotation Completed</span>
                     </div>
-                    <span className="text-[11px] text-muted-foreground font-mono">18 Jun 2024, 10:15 AM • Vikram Singh</span>
+                    <span className="text-[11px] text-muted-foreground font-mono">18 Jun 2024, 10:15 AM</span>
                   </div>
                 </div>
               </CardContent>
@@ -1686,7 +1683,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 variant="outline"
                 onClick={() => {
                   triggerBrowserDownload("stride_risk_matrix.json", JSON.stringify(record.threatModelConfig, null, 2), "application/json");
-                  void exportPageReport("STRIDE Risk Matrix", "json");
+    void exportPageReport("STRIDE Risk Matrix", "json");
                 }}
                 className="gap-1.5 text-xs cursor-pointer"
               >
@@ -1802,9 +1799,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 size="sm"
                 onClick={() => {
                   setIsKeyManagementOpen(false);
-                  toast.success("Cryptographic keys rotated successfully in AWS KMS / HSM!", {
-                    description: "Ephemeral tokens re-minted for all microservices.",
-                  });
+                  savePageForm("Rotate Keys Now");
                 }}
                 className="bg-blue-600 hover:bg-blue-700 text-white cursor-pointer"
               >
@@ -1846,10 +1841,6 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 variant="outline"
                 onClick={() => {
                   if (selectedAttachment) {
-                    triggerBrowserDownload(
-                      selectedAttachment.name,
-                      `=======================================================\nDOCUMENT: ${selectedAttachment.name}\nINTEGRITY SHA-256: 9b2d8f76a14e4b52c03d7e8293f18b45c71a34d6e9021873fb2a8c14e9512f47\nCLASSIFICATION: Restricted Engineering Confidential\nPROJECT: ${record.securityProjectName}\n=======================================================`
-                    );
                     void downloadAttachment(selectedAttachment);
                   }
                 }}

@@ -416,15 +416,15 @@ function OperationalRiskPage() {
               {/* Card 6: Open Actions */}
               <Card className="p-3 border-border/80 shadow-2xs bg-card flex flex-col justify-between">
                 <div className="flex items-center justify-between">
-                  <div className="h-8 w-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                     <Layers className="h-4 w-4" />
                   </div>
                   <div className="text-right">
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
-                      <span className="w-1 bg-purple-400 rounded-t h-1" />
-                      <span className="w-1 bg-purple-400 rounded-t h-2" />
-                      <span className="w-1 bg-purple-500 rounded-t h-2.5" />
-                      <span className="w-1 bg-purple-600 rounded-t h-3" />
+                      <span className="w-1 bg-sky-400 rounded-t h-1" />
+                      <span className="w-1 bg-sky-400 rounded-t h-2" />
+                      <span className="w-1 bg-sky-500 rounded-t h-2.5" />
+                      <span className="w-1 bg-sky-600 rounded-t h-3" />
                     </div>
                   </div>
                 </div>
@@ -583,7 +583,7 @@ function OperationalRiskPage() {
                     <div>
                       <label className="text-[10px] font-semibold text-muted-foreground">Risk Coordinator</label>
                       <div className="flex items-center gap-1 mt-0.5">
-                        <div className="h-5 w-5 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center text-[9px]">
+                        <div className="h-5 w-5 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center text-[9px]">
                           PS
                         </div>
                         <span className="font-medium text-foreground text-[11px]">{activeRisk.coordinator}</span>
@@ -1112,7 +1112,7 @@ function OperationalRiskPage() {
               <Card className="lg:col-span-8 p-4 border-border/80 shadow-2xs bg-card flex flex-col justify-between">
                 <div className="pb-2 border-b border-border/40 flex items-center justify-between">
                   <h3 className="text-sm font-bold text-foreground">AI Risk Insights</h3>
-                  <Badge className="bg-purple-600 text-white text-[9px] gap-1 px-1.5 py-0.2">
+                  <Badge className="bg-sky-600 text-white text-[9px] gap-1 px-1.5 py-0.2">
                     <Sparkles className="h-2.5 w-2.5" />
                     AI Powered
                   </Badge>
@@ -1184,7 +1184,7 @@ function OperationalRiskPage() {
                     onClick={() => setActiveTab("reports")}
                     className="p-2 rounded border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                   >
-                    <FileText className="h-4 w-4 text-purple-500" />
+                    <FileText className="h-4 w-4 text-sky-500" />
                     <span className="text-[10px] font-semibold">View Reports</span>
                   </button>
 
@@ -1975,7 +1975,7 @@ function OperationalRiskPage() {
                               f.maicw === "M"
                                 ? "bg-blue-500/10 text-blue-600 border border-blue-200"
                                 : f.maicw === "A"
-                                  ? "bg-purple-500/10 text-purple-600 border border-purple-200"
+                                  ? "bg-sky-500/10 text-sky-600 border border-sky-200"
                                   : f.maicw === "W"
                                     ? "bg-emerald-500/10 text-emerald-600 border border-emerald-200"
                                     : "bg-amber-500/10 text-amber-600 border border-amber-200",
@@ -2003,7 +2003,7 @@ function OperationalRiskPage() {
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="p-2 rounded bg-amber-500/10 text-amber-700">Operations Head</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
-                <span className="p-2 rounded bg-purple-500/10 text-purple-700">Risk Management</span>
+                <span className="p-2 rounded bg-sky-500/10 text-sky-700">Risk Management</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="p-2 rounded bg-rose-500/10 text-rose-700">COO / CXO</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />

@@ -39,6 +39,7 @@ import { CommunicationTabBar } from "@/components/erp/CommunicationManagementTab
 import { CommunicationSubmoduleHeader } from "@/components/erp/CommunicationSubmoduleHeader";
 import { INITIAL_EMAIL_RECORD } from "@/services/communicationManagementService";
 
+import { emailPageReport, savePageForm, openPageFiles } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/communication-management/email")({
   head: () => ({
     meta: [
@@ -118,11 +119,10 @@ function EmailManagementPage() {
         <CommunicationSubmoduleHeader
           icon={Mail}
           title="Enterprise Email"
-          code="EML-2026-001"
           version="v1.0"
           status="Active"
           onSave={() => showNotification("Draft saved to Communication Vault")}
-          onSubmit={() => showNotification("Email dispatched to mail queue")}
+          onSubmit={() => void emailPageReport("Page Report")}
           onGenerateReport={() => showNotification("Exporting email communication audit")}
           moreActions={[
             {
@@ -186,7 +186,7 @@ function EmailManagementPage() {
 
             {/* 5. Open Threads */}
             <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
                 <Users className="h-5 w-5" />
               </div>
               <div>
@@ -448,7 +448,7 @@ function EmailManagementPage() {
                       <span className="h-5 w-5 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
                         AK
                       </span>
-                      <span className="font-medium text-slate-800 text-xs truncate">Arun Kumar</span>
+                      <span className="font-medium text-slate-800 text-xs truncate">—</span>
                     </div>
                   </div>
                   <div>
@@ -469,7 +469,7 @@ function EmailManagementPage() {
                   <h3 className="text-sm font-bold text-slate-900">2. Email Content</h3>
                   <button
                     type="button"
-                    onClick={() => showNotification("Applied Sales Quotation Template")}
+                    onClick={() => savePageForm("Use Template")}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-2.5 py-1 rounded-md"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
@@ -520,7 +520,7 @@ function EmailManagementPage() {
                   </p>
                   <div className="pt-2 text-slate-600 border-t border-slate-100">
                     <div>Best regards,</div>
-                    <div className="font-bold text-slate-900">Arun Kumar</div>
+                    <div className="font-bold text-slate-900">—</div>
                     <div>General Manager - Business Development</div>
                     <div className="font-semibold text-blue-700">Magnertia Private Limited</div>
                   </div>
@@ -538,7 +538,7 @@ function EmailManagementPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => showNotification("File upload dialog opened")}
+                    onClick={() => openPageFiles("Add Files")}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add Files
@@ -716,7 +716,7 @@ function EmailManagementPage() {
                   <h3 className="text-sm font-bold text-slate-900">7. Follow-up Action</h3>
                   <button
                     type="button"
-                    onClick={() => showNotification("Task created in Project module")}
+                    onClick={() => savePageForm("Create Task")}
                     className="text-xs font-semibold text-blue-600 hover:underline"
                   >
                     + Create Task
@@ -767,7 +767,7 @@ function EmailManagementPage() {
                 <h3 className="text-sm font-bold text-slate-900">8. Review & Approval</h3>
                 <button
                   type="button"
-                  onClick={() => showNotification("Approval requested")}
+                  onClick={() => savePageForm("Request Approval")}
                   className="text-xs font-semibold text-blue-600 hover:underline"
                 >
                   Request Approval

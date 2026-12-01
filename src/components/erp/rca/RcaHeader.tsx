@@ -2,7 +2,7 @@ import React from "react";
 import { QualityModuleHeaderCard } from "@/components/erp/QualityModuleHeaderCard";
 import { RcaRecord } from "@/services/rcaTypes";
 import { toast } from "sonner";
-import { refreshPageData } from "@/lib/pageActions";
+import { refreshPageData, goToPage } from "@/lib/pageActions";
 
 interface RcaHeaderProps {
   record: RcaRecord;
@@ -211,7 +211,7 @@ export function RcaHeader({
           label: "Transfer Root Cause to CAPA",
           onClick: () => {
             if (onCreateCapa) onCreateCapa();
-            else toast.info("Transferring RCA findings into new CAPA workflow...");
+            else goToPage("/management/quality-management/capa");
           },
         },
         {

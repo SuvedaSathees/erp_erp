@@ -81,8 +81,8 @@ export const SalesPipelineWidget = memo(function SalesPipelineWidget(_props: Wid
       neutralText={data.salesPipeline.delta}
       captionTone="positive"
       icon={<TrendingUp className="h-5 w-5" />}
-      iconBg="bg-purple-50 dark:bg-purple-950/40"
-      iconColor="text-purple-600 dark:text-purple-400"
+      iconBg="bg-sky-50 dark:bg-sky-950/40"
+      iconColor="text-sky-600 dark:text-sky-400"
     />
   );
 });
@@ -216,8 +216,8 @@ export const ScheduledReportsWidget = memo(function ScheduledReportsWidget(_prop
       neutralText={data.scheduledReports.delta}
       captionTone="positive"
       icon={<Calendar className="h-5 w-5" />}
-      iconBg="bg-purple-50 dark:bg-purple-950/40"
-      iconColor="text-purple-600 dark:text-purple-400"
+      iconBg="bg-sky-50 dark:bg-sky-950/40"
+      iconColor="text-sky-600 dark:text-sky-400"
     />
   );
 });

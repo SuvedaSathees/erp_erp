@@ -23,6 +23,7 @@ import { SupplierPerformanceModal } from "@/components/erp/qualityAnalytics/Supp
 import { INITIAL_ANALYTICS_DATASET } from "@/services/qualityAnalyticsService";
 import { QualityAnalyticsDataset, QualityAnalyticsFilters } from "@/services/qualityAnalyticsTypes";
 import { toast } from "sonner";
+import { dateRangeOptions } from "@/lib/dateRanges";
 
 export const Route = createFileRoute(
   "/management/quality-management/quality-analytics",
@@ -41,7 +42,7 @@ export const Route = createFileRoute(
 });
 
 function QualityAnalyticsPage() {
-  const { data: dbRecord } = useQuery({
+  const { data: dbRecord, refetch } = useQuery({
     queryKey: ["quality-analytics", "record"],
     queryFn: () => getQualityAnalyticsRecordFn({ data: {} }),
   });
@@ -83,47 +84,17 @@ function QualityAnalyticsPage() {
 
   const handleRefresh = () => {
     setIsRefreshing(true);
-    toast.info("Connecting to MES stations & ingesting live telemetry...");
-    setTimeout(() => {
-      setIsRefreshing(false);
-      // Simulate live jitter
-      setDataset((prev) => ({
-        ...prev,
-        executiveKpis: prev.executiveKpis.map((kpi) => {
-          if (kpi.id === "kpi-overall") {
-            return { ...kpi, value: `${(94.2 + (Math.random() * 0.4 - 0.2)).toFixed(1)}%` };
-          }
-          if (kpi.id === "kpi-fpy") {
-            return { ...kpi, value: `${(92.3 + (Math.random() * 0.4 - 0.2)).toFixed(1)}%` };
-          }
-          return kpi;
-        }),
-      }));
-      toast.success("Quality telemetry synchronized with plant floor (Shift A)");
-    }, 850);
+    void refetch()
+      .then(() => toast.success("Quality analytics refreshed."))
+      .finally(() => setIsRefreshing(false));
   };
 
-  const handleAnalysisCreated = (analysis: {
-    title: string;
-    process: string;
-    plant: string;
-    sampleSize: number;
-    defectRate: number;
-    fpy: number;
-  }) => {
-    setDataset((prev) => ({
-      ...prev,
-      executiveKpis: prev.executiveKpis.map((kpi) => {
-        if (kpi.id === "kpi-fpy") {
-          return { ...kpi, value: `${analysis.fpy}%` };
-        }
-        if (kpi.id === "kpi-defect-rate") {
-          return { ...kpi, value: `${analysis.defectRate}%` };
-        }
-        return kpi;
-      }),
-    }));
-  };
+  // The request is logged by the modal; figures only change when inspection data is recorded.
+  const handleAnalysisCreated = () => {};
+
+  const fallbackRange = dateRangeOptions()[0].range;
+  const { dateFrom, dateTo } = dataset.filters;
+  const dateRange = dateFrom && dateTo ? `${dateFrom}  –  ${dateTo}` : fallbackRange;
 
   return (
     <AppShell
@@ -135,7 +106,7 @@ function QualityAnalyticsPage() {
       <div className="p-4 sm:p-6 space-y-4 max-w-full overflow-x-hidden min-w-0 pb-16">
         {/* Standardized Quality Action Header Card */}
         <QualityAnalyticsHeader
-          dateRange={`${dataset.filters.dateFrom}  –  ${dataset.filters.dateTo}`}
+          dateRange={dateRange}
           selectedPlant={selectedPlant}
           onPlantChange={(p) => {
             setSelectedPlant(p);

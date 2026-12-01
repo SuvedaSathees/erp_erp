@@ -45,6 +45,7 @@ import {
 } from "lucide-react";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/administration-management/policy-management")({
   head: () => ({
     meta: [
@@ -189,7 +190,7 @@ function PolicyManagementPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => showNotification("Policy document preview viewer opened.")}
+              onClick={() => openPageViewer("Preview Policy")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5 text-primary" />
@@ -197,7 +198,7 @@ function PolicyManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("New policy version v1.3 draft initiated.")}
+              onClick={() => savePageForm("Create Version")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5 text-emerald-600" />
@@ -205,7 +206,7 @@ function PolicyManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Policy Master record saved successfully.")}
+              onClick={() => void savePageState("Policy Master record saved")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -213,7 +214,7 @@ function PolicyManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Submitted for Compliance & Executive Board Approval.")}
+              onClick={() => void savePageState("Submit for Approval")}
               className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white shadow-xs hover:bg-emerald-700 transition-colors cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
@@ -787,10 +788,10 @@ function PolicyManagementPage() {
                   </thead>
                   <tbody className="divide-y divide-border/50 text-[11px]">
                     {[
-                      { time: "15 Apr 2024, 10:30 AM", user: "Amit Verma (Policy Admin)", act: "Published revised version v1.2 enterprise-wide", ver: "v1.2", status: "100% Compliant" },
-                      { time: "12 Apr 2024, 04:00 PM", user: "Sanjay Gupta (Director)", act: "Approved executive review and sign-off", ver: "v1.2", status: "100% Compliant" },
+                      { time: "15 Apr 2024, 10:30 AM", user: "Policy Admin", act: "Published revised version v1.2 enterprise-wide", ver: "v1.2", status: "100% Compliant" },
+                      { time: "12 Apr 2024, 04:00 PM", user: "Director", act: "Approved executive review and sign-off", ver: "v1.2", status: "100% Compliant" },
                       { time: "10 Apr 2024, 02:00 PM", user: "Anita Deshmukh (Risk Lead)", act: "Conducted enterprise risk evaluation", ver: "v1.2", status: "100% Compliant" },
-                      { time: "01 Apr 2023, 09:00 AM", user: "Amit Verma (Admin)", act: "Baseline version v1.0 promulgated", ver: "v1.0", status: "100% Compliant" },
+                      { time: "01 Apr 2023, 09:00 AM", user: "Admin", act: "Baseline version v1.0 promulgated", ver: "v1.0", status: "100% Compliant" },
                     ].map((log, idx) => (
                       <tr key={idx} className="hover:bg-muted/30 transition-colors">
                         <td className="py-2 px-2 font-mono text-muted-foreground">{log.time}</td>
@@ -926,7 +927,7 @@ function PolicyManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

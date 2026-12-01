@@ -51,6 +51,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { emailPageReport, savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/administration-management/notifications-management")({
   head: () => ({
     meta: [
@@ -95,10 +96,10 @@ const CHANNEL_CONFIG_DATA = [
 
 const RECENT_NOTIFICATIONS_DATA = [
   { id: "NTF-0003487", recipient: "", channel: "Email", status: "Delivered", sentAt: "15 Apr 2024 09:00 AM", ackAt: "15 Apr 2024 09:15 AM", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "NTF-0003488", recipient: "Anita Verma (CFO)", channel: "In-App", status: "Read", sentAt: "15 Apr 2024 09:01 AM", ackAt: "15 Apr 2024 09:20 AM", badge: "bg-blue-500/10 text-blue-600 border-blue-500/20" },
+  { id: "NTF-0003488", recipient: "CFO", channel: "In-App", status: "Read", sentAt: "15 Apr 2024 09:01 AM", ackAt: "15 Apr 2024 09:20 AM", badge: "bg-blue-500/10 text-blue-600 border-blue-500/20" },
   { id: "NTF-0003489", recipient: "Sanjay Mathur (GM)", channel: "Email", status: "Delivered", sentAt: "15 Apr 2024 09:02 AM", ackAt: "-", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  { id: "NTF-0003490", recipient: "Meera Nair (VP HR)", channel: "SMS", status: "Sent", sentAt: "15 Apr 2024 09:03 AM", ackAt: "-", badge: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
-  { id: "NTF-0003491", recipient: "Vikram Singh (CTO)", channel: "Email", status: "Delivered", sentAt: "15 Apr 2024 09:03 AM", ackAt: "15 Apr 2024 09:05 AM", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
+  { id: "NTF-0003490", recipient: "VP HR", channel: "SMS", status: "Sent", sentAt: "15 Apr 2024 09:03 AM", ackAt: "-", badge: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
+  { id: "NTF-0003491", recipient: "CTO", channel: "Email", status: "Delivered", sentAt: "15 Apr 2024 09:03 AM", ackAt: "15 Apr 2024 09:05 AM", badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
 ];
 
 function NotificationsManagementPage() {
@@ -182,7 +183,7 @@ function NotificationsManagementPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => showNotification("Test notification dispatched to your email & in-app inbox.")}
+              onClick={() => void emailPageReport("Test Notification")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Zap className="h-3.5 w-3.5 text-amber-500" />
@@ -190,7 +191,7 @@ function NotificationsManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Notification preview modal opened.")}
+              onClick={() => openPageViewer("Preview")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5 text-primary" />
@@ -198,7 +199,7 @@ function NotificationsManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Notification Master record saved successfully.")}
+              onClick={() => void savePageState("Notification Master record saved")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -206,7 +207,7 @@ function NotificationsManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Submitted for Communication & Systems Administrator Approval.")}
+              onClick={() => void savePageState("Submit for Approval")}
               className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white shadow-xs hover:bg-emerald-700 transition-colors cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
@@ -486,7 +487,7 @@ function NotificationsManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Created By</span>
-                  <span className="font-semibold text-foreground">Amit Verma</span>
+                  <span className="font-semibold text-foreground">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Last Updated</span>
@@ -494,7 +495,7 @@ function NotificationsManagementPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Updated By</span>
-                  <span className="font-semibold text-foreground">Neha Kapoor</span>
+                  <span className="font-semibold text-foreground">—</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted-foreground">Approval Status</span>
@@ -949,7 +950,7 @@ function NotificationsManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Neha Kapoor</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

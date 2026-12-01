@@ -219,11 +219,11 @@ export const MdToolingDistributionWidget = memo(function MdToolingDistributionWi
         <div className="flex items-center justify-between pb-3 border-b border-border">
           <div>
             <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-              <Wrench className="h-4 w-4 text-purple-500" /> Tooling & Robotics Status
+              <Wrench className="h-4 w-4 text-sky-500" /> Tooling & Robotics Status
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">Asset health & maintenance cycles across factory lines.</p>
           </div>
-          <span className="rounded-md bg-purple-500/10 px-2 py-0.5 text-[11px] font-bold text-purple-600 dark:text-purple-400">
+          <span className="rounded-md bg-sky-500/10 px-2 py-0.5 text-[11px] font-bold text-sky-600 dark:text-sky-400">
             124 Assets
           </span>
         </div>
@@ -814,8 +814,8 @@ const MD_SUBMODULES: MdSubmoduleItem[] = [
     desc: "Production Part Approval Process Level 1-5 warrants",
     path: "/development/manufacturing-development/process-validation",
     icon: ShieldCheck,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "PPAP",
     category: "quality-apqp",
     score: 98,
@@ -872,8 +872,8 @@ const MD_SUBMODULES: MdSubmoduleItem[] = [
     desc: "Molds, dies, cutting tools & shot life tracking",
     path: "/development/manufacturing-development/tooling-development",
     icon: Wrench,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Dies/Molds",
     category: "tooling-line",
     score: 97,
@@ -944,8 +944,8 @@ const MD_SUBMODULES: MdSubmoduleItem[] = [
     desc: "Machine utilization, shift patterns & bottleneck modeling",
     path: "/development/manufacturing-development/capacity-planning",
     icon: BarChart3,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Throughput",
     category: "smart-excellence",
     score: 91,

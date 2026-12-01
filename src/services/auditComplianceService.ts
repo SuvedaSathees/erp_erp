@@ -343,7 +343,7 @@ export const COMPLIANCE_BY_SOURCE_DATA = [
   { name: "Legal Requirements", count: 8, percentage: "18%", color: "#0d9488" },
   { name: "Customer Requirements", count: 6, percentage: "14%", color: "#f59e0b" },
   { name: "Internal Policies", count: 4, percentage: "9%", color: "#ef4444" },
-  { name: "Regulatory Requirements", count: 2, percentage: "4%", color: "#8b5cf6" },
+  { name: "Regulatory Requirements", count: 2, percentage: "4%", color: "#0ea5e9" },
 ];
 
 // Open Corrective Actions CAPA (Section 9)

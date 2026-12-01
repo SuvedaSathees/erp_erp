@@ -189,7 +189,7 @@ function LeaveManagementPage() {
 
   const handleSubmitLeave = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Leave request submitted successfully to Arun Kumar for approval", {
+    toast.success("Leave request submitted successfully for approval", {
       description: "Balance validation passed. Attendance and calendar updated.",
     });
     leaveQuery.refetch();
@@ -301,7 +301,7 @@ function LeaveManagementPage() {
                   <User className="h-3 w-3" /> Reporting Manager
                 </span>
                 <div className="font-semibold text-slate-900 mt-0.5 flex items-center gap-1.5">
-                  <span>Arun Kumar</span>
+                  <span>—</span>
                 </div>
               </div>
 
@@ -1002,7 +1002,7 @@ function LeaveManagementPage() {
                       <td className="py-3 px-3 text-slate-600">{r.fromDate}</td>
                       <td className="py-3 px-3 text-slate-600">{r.toDate}</td>
                       <td className="py-3 px-3 text-center font-mono font-bold">{r.days.toFixed(1)}</td>
-                      <td className="py-3 px-3 text-slate-600">Arun Kumar (Engineering Manager)</td>
+                      <td className="py-3 px-3 text-slate-600">Engineering Manager</td>
                       <td className="py-3 px-3 text-right">
                         <span
                           className={cn(

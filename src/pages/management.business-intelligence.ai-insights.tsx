@@ -62,6 +62,8 @@ import { cn } from "@/lib/utils";
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
 import { askInline } from "@/lib/assistant";
+import { dateRangeOptions } from "@/lib/dateRanges";
+import { refreshPageData, savePageForm, openPageViewer } from "@/lib/pageActions";
 const AI_TABS = [
   "Dashboard",
   "Use Cases",
@@ -96,7 +98,7 @@ export function AiInsightsPage({
   const { AI_INSIGHT_KPIS, AI_TOP_INSIGHTS, AI_ANOMALIES, AI_MODELS_MONITORING, AI_RECENT_REQUESTS, trendData, domainData, impactData, aiAccuracyTrend } = useModuleDataset("digital-development.ai-insights", "AI Insights", PAGE_DATASET);
   const [activeTab, setActiveTab] = useState<string>("Dashboard");
   const [selectedBu, setSelectedBu] = useState("All Business Units");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [searchQuery, setSearchQuery] = useState("");
   const [nlQuery, setNlQuery] = useState("");
   const [activeAnswer, setActiveAnswer] = useState<string | null>(null);
@@ -179,7 +181,6 @@ export function AiInsightsPage({
         <BiSubmoduleHeader
           icon={Sparkles}
           title="AI Insights"
-          code="AI-INS-2026-001"
           badge="Autonomous AI"
           subtitle="Enterprise cognitive intelligence engine, explainable root-cause discovery, automated anomaly detection, and prescriptive decisions."
           primaryActionLabel="+ New AI Insight"
@@ -198,7 +199,7 @@ export function AiInsightsPage({
             <div key={kpi.id} className="rounded-xl border border-border bg-card p-4 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-medium text-muted-foreground truncate">{kpi.label}</span>
-                <div className="rounded-md bg-purple-50 p-1.5 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
+                <div className="rounded-md bg-sky-50 p-1.5 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400">
                   <Sparkles className="h-3.5 w-3.5" />
                 </div>
               </div>
@@ -329,7 +330,7 @@ export function AiInsightsPage({
                   className="rounded border border-border bg-background px-2 py-0.5 text-xs focus:outline-hidden"
                 />
                 <button
-                  onClick={() => showToast("Insights refreshed from data warehouse stream.")}
+                  onClick={() => void refreshPageData(undefined)}
                   className="rounded p-1 text-muted-foreground hover:bg-muted cursor-pointer"
                 >
                   <RotateCw className="h-3.5 w-3.5" />
@@ -366,7 +367,7 @@ export function AiInsightsPage({
                     <td className="py-2 text-[10px] font-bold text-foreground">{item.confidence}%</td>
                     <td className="py-2">
                       <button
-                        onClick={() => showToast(`Action initiated for "${item.title}".`)}
+                        onClick={() => savePageForm(`Action initiated for "${item.title}"`)}
                         className={cn(
                           "rounded-full px-2 py-0.5 text-[9px] font-semibold cursor-pointer",
                           item.status === "New" && "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400",
@@ -421,7 +422,7 @@ export function AiInsightsPage({
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Anomaly Detection</h3>
               <button
-                onClick={() => showToast("Showing all 14 detected system anomalies.")}
+                onClick={() => openPageViewer("Details")}
                 className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -467,7 +468,7 @@ export function AiInsightsPage({
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Model Performance Monitoring</h3>
               <button
-                onClick={() => showToast("Displaying all 8 machine learning models.")}
+                onClick={() => openPageViewer("Details")}
                 className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -511,7 +512,7 @@ export function AiInsightsPage({
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Recent Insight Requests</h3>
               <button
-                onClick={() => showToast("Request queue updated.")}
+                onClick={() => savePageForm("View All")}
                 className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -582,15 +583,15 @@ export function AiInsightsPage({
           </div>
 
           {/* AI Assistant (Natural Language Analytics) (6 cols) */}
-          <div className="rounded-xl border border-border bg-gradient-to-br from-card to-purple-50/20 p-5 shadow-xs dark:to-purple-950/20 lg:col-span-6 space-y-3">
+          <div className="rounded-xl border border-border bg-gradient-to-br from-card to-sky-50/20 p-5 shadow-xs dark:to-sky-950/20 lg:col-span-6 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Bot className="h-4 w-4 text-purple-600" />
+                <Bot className="h-4 w-4 text-sky-600" />
                 <h3 className="text-sm font-bold text-foreground">AI Assistant (Natural Language Analytics)</h3>
               </div>
               <button
                 onClick={() => setNlQuery("Why did revenue decline this month?")}
-                className="text-[10px] font-semibold text-purple-600 hover:underline dark:text-purple-400 cursor-pointer"
+                className="text-[10px] font-semibold text-sky-600 hover:underline dark:text-sky-400 cursor-pointer"
               >
                 View Examples
               </button>
@@ -640,8 +641,8 @@ export function AiInsightsPage({
 
             {/* Dynamic AI Answer card */}
             {activeAnswer && (
-              <div className="rounded-lg border border-purple-500/30 bg-purple-50/30 p-3 text-xs leading-relaxed text-foreground dark:bg-purple-950/30">
-                <div className="flex items-center justify-between pb-1 font-semibold text-purple-700 dark:text-purple-300">
+              <div className="rounded-lg border border-sky-500/30 bg-sky-50/30 p-3 text-xs leading-relaxed text-foreground dark:bg-sky-950/30">
+                <div className="flex items-center justify-between pb-1 font-semibold text-sky-700 dark:text-sky-300">
                   <span>AI Insight Generated (Explainable)</span>
                   <span className="text-[10px]">Confidence: —</span>
                 </div>

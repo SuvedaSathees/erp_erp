@@ -53,7 +53,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { SalesManagementTabBar } from "@/components/erp/SalesManagementTabBar";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, refreshPageData } from "@/lib/pageActions";
 
 export const Route = createFileRoute(
   "/management/sales-management/sales-analytics"
@@ -219,7 +219,7 @@ function SalesAnalyticsComponent() {
     setIsRefreshing(true);
     setTimeout(() => {
       setIsRefreshing(false);
-      toast.success("Synchronized live telemetry from billing, pipeline stages, and distributor invoices.");
+      void refreshPageData(undefined);
     }, 700);
   };
 
@@ -234,7 +234,7 @@ function SalesAnalyticsComponent() {
       prev.map((s) => ({ ...s, status: "completed" as const }))
     );
     setAnalyticsStatus("Report Published (Executive Ready)");
-    toast.success(`Generated "${reportConfig.title}" in ${reportConfig.format}! Insights published & download ready.`);
+    void exportPageReport(undefined, "pdf", "page");
   };
 
   const handlePublishInsights = () => {

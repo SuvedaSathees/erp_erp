@@ -60,6 +60,7 @@ import { usePersistentState } from "@/services/moduleDatasetService";
 import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/erp/SubmissionsPanel";
 import { readFieldsNear } from "@/lib/formCapture";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
+import { savePageForm } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/security-management/access-control")({
   head: () => ({
     meta: [
@@ -100,7 +101,6 @@ function AccessControlPage() {
         <SecuritySubmoduleHeader
           icon={ShieldCheck}
           title="Access Control"
-          code="AC-2026-001"
           badge="Active"
           subtitle="Granular access governance, multi-factor authorization, role entitlement lifecycles, and automated segregation-of-duties conflict prevention."
           bannerQuote="Secure Access. Stronger Governance. A Safer Tomorrow."
@@ -139,7 +139,7 @@ function AccessControlPage() {
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Permissions</span>
-              <div className="h-7 w-7 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+              <div className="h-7 w-7 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                 <Key className="h-4 w-4" />
               </div>
             </div>
@@ -391,11 +391,11 @@ function AccessControlPage() {
                 <div className="text-[11px] text-blue-600 font-bold">9 In Review</div>
               </div>
               <div className="rounded-xl border border-border/80 bg-muted/20 p-2.5 space-y-1">
-                <div className="h-8 w-8 mx-auto rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                <div className="h-8 w-8 mx-auto rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                   <Key className="h-4 w-4" />
                 </div>
                 <div className="font-semibold text-xs text-foreground">Provisioning</div>
-                <div className="text-[11px] text-purple-600 font-bold">18 This Month</div>
+                <div className="text-[11px] text-sky-600 font-bold">18 This Month</div>
               </div>
               <div className="rounded-xl border border-border/80 bg-muted/20 p-2.5 space-y-1">
                 <div className="h-8 w-8 mx-auto rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
@@ -470,7 +470,7 @@ function AccessControlPage() {
                   <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-purple-500 rounded-full" style={{ width: "0%" }} />
+                  <div className="h-full bg-sky-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
             </div>
@@ -512,7 +512,7 @@ function AccessControlPage() {
                             req.status === "Approved" && "bg-emerald-500/10 text-emerald-600",
                             req.status === "In Approval" && "bg-amber-500/10 text-amber-600",
                             req.status === "Risk Review" && "bg-sky-500/10 text-sky-600",
-                            req.status === "Provisioned" && "bg-purple-500/10 text-purple-600",
+                            req.status === "Provisioned" && "bg-sky-500/10 text-sky-600",
                             req.status === "Rejected" && "bg-rose-500/10 text-rose-600"
                           )}
                         >
@@ -851,7 +851,7 @@ function AccessControlPage() {
                 <button
                   onClick={() => {
                     setShowEditMasterModal(false);
-                    toast.success("Access Control Record updated successfully");
+                    savePageForm("Save Changes");
                   }}
                   className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
                 >

@@ -60,7 +60,7 @@ export const PipelineFunnelWidget = memo(function PipelineFunnelWidget() {
   if (isLoading || !data) return <Skeleton className="h-[340px] rounded-xl" />;
 
   const maxVal = Math.max(...data.funnel.map((f) => f.count), 1);
-  const colors = ["#3B82F6", "#6366F1", "#8B5CF6", "#EC4899", "#F59E0B", "#10B981"];
+  const colors = ["#3B82F6", "#6366F1", "#0EA5E9", "#EC4899", "#F59E0B", "#10B981"];
 
   return (
     <div className="card-soft flex h-full flex-col p-5">
@@ -182,7 +182,7 @@ export const LeadSourceWidget = memo(function LeadSourceWidget() {
     <div className="card-soft flex h-full flex-col p-5">
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="grid h-8 w-8 place-items-center rounded-lg bg-purple-500/10 text-purple-500">
+          <div className="grid h-8 w-8 place-items-center rounded-lg bg-sky-500/10 text-sky-500">
             <PieIcon className="h-4 w-4" />
           </div>
           <div>

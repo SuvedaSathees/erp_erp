@@ -41,7 +41,7 @@ import { MarketingManagementTabBar } from "@/components/erp/MarketingManagementT
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { logPageAction, openPageForm, savePageState, emailPageReport } from "@/lib/pageActions";
+import { logPageAction, openPageForm, savePageState, emailPageReport, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute(
   "/management/marketing-management/email-marketing"
@@ -66,7 +66,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for governance & launch", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
     A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
     I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600 dark:text-purple-400" },
+    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
   };
 
@@ -375,7 +375,7 @@ function EmailMarketingManagementPage() {
 
                   <div className={cn("mt-3 mx-auto rounded-xl border border-border/80 bg-background p-4 text-xs shadow-inner space-y-3 transition-all", previewDevice === "mobile" ? "max-w-xs" : "w-full")}>
                     <div className="border-b border-border/60 pb-2 text-[11px] text-muted-foreground">
-                      <div><strong>From:</strong> Arun Kumar &lt;arun.kumar@magnertia.com&gt;</div>
+                      <div><strong>From:</strong> —</div>
                       <div><strong>To:</strong> {"{{prospect_first_name}}"} &lt;{"{{prospect_email}}"}&gt;</div>
                       <div><strong>Subject:</strong> {subjectLine}</div>
                     </div>
@@ -546,7 +546,7 @@ function EmailMarketingManagementPage() {
                 </div>
 
                 <div className="p-3 rounded-lg border border-border/80 bg-background/50 space-y-1">
-                  <div className="font-bold text-purple-600 flex items-center gap-1.5">
+                  <div className="font-bold text-sky-600 flex items-center gap-1.5">
                     <Clock className="h-4 w-4" /> Sender Score
                   </div>
                   <div className="text-muted-foreground">Global IP reputation rating monitored daily via Return Path and Google Postmaster Tools.</div>
@@ -667,7 +667,7 @@ function EmailMarketingManagementPage() {
                   size="sm"
                   onClick={() => {
                     setShowComposerModal(false);
-                    toast.success("Broadcast draft created successfully!");
+                    savePageForm("Create Broadcast");
                   }}
                 >
                   Create Broadcast

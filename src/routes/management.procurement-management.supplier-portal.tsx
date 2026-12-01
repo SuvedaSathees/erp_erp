@@ -70,7 +70,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { openPageViewer, logPageAction, openPageFiles } from "@/lib/pageActions";
+import { openPageViewer, logPageAction, openPageFiles, savePageForm } from "@/lib/pageActions";
 import { downloadAttachment } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
@@ -1095,7 +1095,7 @@ function SupplierPortalPage() {
               <button
                 type="button"
                 onClick={() => {
-                  toast.success("Quotation submitted successfully to Buyer!");
+                  savePageForm("Submit Quotation");
                   setShowRfqModal(false);
                 }}
                 className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -1156,7 +1156,7 @@ function SupplierPortalPage() {
               <button
                 type="button"
                 onClick={() => {
-                  toast.success("Dispatch update logged! Inward alert sent to warehouse.");
+                  savePageForm("Confirm Dispatch");
                   setShowDispatchModal(false);
                 }}
                 className="rounded-lg bg-amber-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-amber-700 cursor-pointer"
@@ -1217,7 +1217,7 @@ function SupplierPortalPage() {
               <button
                 type="button"
                 onClick={() => {
-                  toast.success("Invoice uploaded and linked to 3-way match!");
+                  openPageFiles("Submit for Verification");
                   setShowInvoiceModal(false);
                 }}
                 className="rounded-lg bg-teal-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-teal-700 cursor-pointer"
@@ -1279,7 +1279,7 @@ function SupplierPortalPage() {
               <button
                 type="button"
                 onClick={() => {
-                  toast.success("Support Ticket TCK-2026-0042 created!");
+                  savePageForm("Submit Ticket");
                   setShowTicketModal(false);
                 }}
                 className="rounded-lg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"

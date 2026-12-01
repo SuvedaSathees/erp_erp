@@ -313,10 +313,10 @@ ${projects
           <div className="rounded-xl border border-border/80 bg-card p-4 shadow-sm">
             <div className="flex items-center justify-between text-xs text-muted-foreground font-medium">
               <span>Overall Defect Rate (DPMO)</span>
-              <CheckSquare className="h-4 w-4 text-purple-600" />
+              <CheckSquare className="h-4 w-4 text-sky-600" />
             </div>
             <div className="mt-2 text-2xl font-bold text-foreground">14.2 DPMO</div>
-            <p className="mt-1 text-[11px] text-purple-600 font-medium">↓ 42% reduction YTD</p>
+            <p className="mt-1 text-[11px] text-sky-600 font-medium">↓ 42% reduction YTD</p>
           </div>
 
           <div className="rounded-xl border border-border/80 bg-card p-4 shadow-sm">
@@ -423,7 +423,7 @@ ${projects
                               : p.phase === "Improve"
                               ? "bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-300"
                               : p.phase === "Analyze"
-                              ? "bg-purple-100 text-purple-800 dark:bg-purple-950/70 dark:text-purple-300 border border-purple-300"
+                              ? "bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-300"
                               : "bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-300"
                           }`}
                         >
@@ -553,7 +553,7 @@ ${projects
                 </div>
                 <div>
                   <span className="text-muted-foreground block text-[10px]">DPMO</span>
-                  <span className="font-bold font-mono text-purple-600">
+                  <span className="font-bold font-mono text-sky-600">
                     {selectedProject.dpmo} (Target: {selectedProject.targetDpmo})
                   </span>
                 </div>

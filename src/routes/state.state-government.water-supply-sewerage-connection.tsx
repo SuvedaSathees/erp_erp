@@ -23,6 +23,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/water-supply-sewerage-connection")({
   head: () => ({
     meta: [
@@ -200,9 +201,7 @@ function WaterSupplyConnectionPage() {
   };
 
   const handlePreview = () => {
-    toast.info("Water Connection Preview", {
-      description: `Applicant: ${applicant} | Daily Demand: ${dailyDemand || "—"} KLD | Status: ${applicationStatus}`,
-    });
+    openPageViewer("Preview Record");
   };
 
   const handleReset = () => {

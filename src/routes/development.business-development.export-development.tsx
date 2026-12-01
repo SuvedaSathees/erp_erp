@@ -73,7 +73,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for submission", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Logged", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup Selector", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -833,9 +833,9 @@ function ExportDevelopmentPageForm() {
             <div id="sec-customer-channel" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Users className="h-4 w-4 text-purple-600" /> Customer & Overseas Channel Development
+                  <Users className="h-4 w-4 text-sky-600" /> Customer & Overseas Channel Development
                 </h3>
-                <span className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-sky-600 flex items-center gap-1">
                   Customer Score: <strong>{formData.customerScore}/100</strong> <MAICWBadge type="C" />
                 </span>
               </div>
@@ -1635,7 +1635,7 @@ function ExportDevelopmentPageForm() {
 
               <div className="rounded-xl border border-border bg-card p-4 space-y-2">
                 <h4 className="font-bold text-foreground flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-purple-600" /> FX Risk & Payment Assurance
+                  <ShieldCheck className="h-4 w-4 text-sky-600" /> FX Risk & Payment Assurance
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
                   Utilize an irrevocable confirmed LC paired with ECGC comprehensive risk policy to eliminate payment default exposures.

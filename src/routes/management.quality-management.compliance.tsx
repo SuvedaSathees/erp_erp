@@ -120,9 +120,12 @@ function CompliancePage() {
   const handleSave = () => { void savePageState(`Compliance record ${record.complianceNumber} draft saved`, { message: `Compliance record ${record.complianceNumber} draft saved.` }); };
 
   const handleSubmitAssessment = () => {
-    setRecord((prev) => ({ ...prev, workflowStatus: "Approved", complianceStatus: "Compliant" }));
-    setActiveStep(6);
-    toast.success(`Compliance assessment for ${record.complianceNumber} certified and approved!`);
+    // Submitting sends the assessment for review; approval is a reviewer's decision.
+    setRecord((prev) => ({ ...prev, workflowStatus: "Pending Review", complianceStatus: "Under Review" }));
+    void savePageState(`Submit compliance assessment ${record.complianceNumber}`, {
+      kind: "request",
+      message: `Compliance assessment ${record.complianceNumber} submitted for review.`,
+    });
   };
 
   const handlePrint = () => {

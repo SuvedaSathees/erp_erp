@@ -466,7 +466,7 @@ export default function AuditComplianceManagementPage() {
           {/* Card 5: Open Findings */}
           <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs hover:shadow-xs transition-shadow">
             <div className="flex items-start justify-between">
-              <div className="p-2.5 rounded-lg bg-purple-600 text-white shadow-xs">
+              <div className="p-2.5 rounded-lg bg-sky-600 text-white shadow-xs">
                 <FileSpreadsheet className="h-5 w-5" />
               </div>
             </div>
@@ -954,9 +954,9 @@ export default function AuditComplianceManagementPage() {
                   </button>
                   <button
                     onClick={() => setShowUploadDocModal(true)}
-                    className="p-2.5 rounded-lg border border-slate-200 hover:border-purple-400 hover:bg-purple-50/50 flex items-center gap-2 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                    className="p-2.5 rounded-lg border border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 flex items-center gap-2 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
                   >
-                    <Upload className="h-4 w-4 text-purple-600" />
+                    <Upload className="h-4 w-4 text-sky-600" />
                     <span>Upload Evidence</span>
                   </button>
                   <button
@@ -1685,7 +1685,7 @@ export default function AuditComplianceManagementPage() {
 
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5">
                 <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <Scale className="h-4 w-4 text-purple-600" />
+                  <Scale className="h-4 w-4 text-sky-600" />
                   <span>Statutory, Policy & Customer Criteria</span>
                 </div>
                 <div>
@@ -2203,7 +2203,7 @@ export default function AuditComplianceManagementPage() {
                   <div className="font-bold text-slate-900">ISO 9001:2015 Annual Surveillance Audit Link</div>
                   <div className="text-slate-500">Linked to certification body audit scheduled November 2026</div>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800">
                   External Standard
                 </span>
               </div>

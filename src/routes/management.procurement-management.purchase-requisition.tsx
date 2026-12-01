@@ -55,9 +55,10 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { openPageForm, logPageAction, savePageState } from "@/lib/pageActions";
+import { openPageForm, logPageAction, savePageState, savePageForm, readFileForRecord } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { downloadAttachment } from "@/lib/recordExport";
 // Purchase Requisition Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/purchase-requisition")({
   head: () => ({
@@ -399,19 +400,23 @@ function PurchaseRequisitionPage() {
   };
 
   // Document Upload, Download & Delete Handlers
-  const handleUploadDocument = (e: React.FormEvent) => {
+  const handleUploadDocument = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fileName = docUploadForm.fileName.trim() || `PR_Doc_${Date.now()}.pdf`;
+    const picked = e.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    const stored = picked ? await readFileForRecord(picked) : null;
+    if (picked && !stored) return;
+    const fileName = picked?.name || docUploadForm.fileName.trim() || `PR_Doc_${Date.now()}.pdf`;
     const newDoc: AttachmentItem = {
       id: attachments.length + 1,
       docType: docUploadForm.docType,
       docName: fileName,
       fileName: fileName,
+      ...(stored ? { dataUrl: stored.dataUrl } : {}),
       version: docUploadForm.version || "v1.0",
-      size: `${(Math.random() * 2 + 0.5).toFixed(1)} MB`,
+      size: stored?.size ?? "",
       uploadedBy: docUploadForm.uploadedBy || "",
       uploadedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-      status: "Verified",
+      status: "Pending Review",
     };
 
     setAttachments([newDoc, ...attachments]);
@@ -423,7 +428,7 @@ function PurchaseRequisitionPage() {
       uploadedBy: "",
       notes: "",
     });
-    toast.success(`Document '${newDoc.fileName}' uploaded and verified successfully!`);
+    toast.success(`Document '${newDoc.fileName}' uploaded.`);
   };
 
   const handleDeleteAttachment = (id: number, name: string) => {
@@ -432,21 +437,7 @@ function PurchaseRequisitionPage() {
   };
 
   const handleDownloadAttachment = (fileName: string) => {
-    try {
-      const dummyContent = `MAGNERTIA ERP - PROCUREMENT ATTACHMENT DOCKET\nRequisition Ref: PR-2026-000145\nFile Name: ${fileName}\nGenerated: ${new Date().toISOString()}\nStatus: Verified Document\n\n[Content authenticated via Magnertia ECM Gateway]`;
-      const blob = new Blob([dummyContent], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName.endsWith(".pdf") || fileName.endsWith(".xlsx") ? fileName : `${fileName}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success(`Downloaded '${fileName}'`);
-    } catch {
-      toast.info(`Downloading '${fileName}'...`);
-    }
+    void downloadAttachment(attachments.find((d) => d.fileName === fileName) ?? fileName, "Purchase Requisition");
   };
 
   const handleReallocateBudget = (e: React.FormEvent) => {
@@ -890,7 +881,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div className="pt-3 border-t border-border text-xs text-muted-foreground flex items-center justify-between">
-                  <span>Checked By: <strong>Vikas Jain (Financial Controller)</strong></span>
+                  <span>Checked By: <strong>Financial Controller</strong></span>
                   <span>Validated: <strong>—</strong></span>
                 </div>
               </div>
@@ -1051,7 +1042,7 @@ function PurchaseRequisitionPage() {
                 </div>
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                   <span className="text-muted-foreground text-[11px]">Procurement Owner</span>
-                  <div className="font-bold text-foreground mt-0.5">Sneha Iyer</div>
+                  <div className="font-bold text-foreground mt-0.5">—</div>
                   <div className="text-[10px] text-muted-foreground">Sourcing Lead</div>
                 </div>
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
@@ -1301,7 +1292,7 @@ function PurchaseRequisitionPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("New PR created and opened.");
+                    savePageForm("Create PR & Add Items");
                     setShowNewPrModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -1651,7 +1642,7 @@ function PurchaseRequisitionPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("RFQ created successfully! Redirecting to Sourcing Hub...");
+                    savePageForm("Dispatch RFQ to Vendors");
                     setShowRfqModal(false);
                     setActiveTab("rfqPoTracking");
                   }}

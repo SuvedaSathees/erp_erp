@@ -179,7 +179,7 @@ export function AdvisorsFirmsPage() {
             <div className="bg-card border border-border/80 rounded-xl p-6 shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-border/60">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-purple-500/10 text-purple-600">
+                  <div className="p-2 rounded-lg bg-sky-500/10 text-sky-600">
                     <Award className="h-5 w-5" />
                   </div>
                   <div>
@@ -187,14 +187,14 @@ export function AdvisorsFirmsPage() {
                     <p className="text-xs text-muted-foreground">Create a master record for external advisor firms and advisory organisations.</p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+                <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
                   ERP Form
                 </span>
               </div>
 
               {/* 1. Firm Identity */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold text-purple-600 uppercase tracking-wider">1. Advisor Identity</h4>
+                <h4 className="text-xs font-bold text-sky-600 uppercase tracking-wider">1. Advisor Identity</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="md:col-span-2">
                     <label className="text-xs font-medium text-muted-foreground">Advisor Firm / Organisation Name *</label>
@@ -245,7 +245,7 @@ export function AdvisorsFirmsPage() {
 
               {/* 2. Address & Contact */}
               <div className="space-y-3 pt-4 border-t border-border/60">
-                <h4 className="text-xs font-bold text-purple-600 uppercase tracking-wider">2. Address & Contact Details</h4>
+                <h4 className="text-xs font-bold text-sky-600 uppercase tracking-wider">2. Address & Contact Details</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
                     <label className="text-xs font-medium text-muted-foreground">Country</label>
@@ -316,7 +316,7 @@ export function AdvisorsFirmsPage() {
 
               {/* 3. Credentials & Services */}
               <div className="space-y-3 pt-4 border-t border-border/60">
-                <h4 className="text-xs font-bold text-purple-600 uppercase tracking-wider">3. Advisory Services & Team Expertise</h4>
+                <h4 className="text-xs font-bold text-sky-600 uppercase tracking-wider">3. Advisory Services & Team Expertise</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="md:col-span-2">
                     <label className="text-xs font-medium text-muted-foreground">Advisory Services Offered</label>
@@ -350,7 +350,7 @@ export function AdvisorsFirmsPage() {
 
               {/* 4. Commercial & Governance */}
               <div className="space-y-3 pt-4 border-t border-border/60">
-                <h4 className="text-xs font-bold text-purple-600 uppercase tracking-wider">4. Commercial & Conflict of Interest</h4>
+                <h4 className="text-xs font-bold text-sky-600 uppercase tracking-wider">4. Commercial & Conflict of Interest</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
                     <label className="text-xs font-medium text-muted-foreground">Engagement Type</label>
@@ -392,12 +392,12 @@ export function AdvisorsFirmsPage() {
               {/* 5. Verification Checklist */}
               <div className="space-y-3 pt-4 border-t border-border/60">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-purple-600 uppercase tracking-wider">5. Due Diligence Checklist</h4>
+                  <h4 className="text-xs font-bold text-sky-600 uppercase tracking-wider">5. Due Diligence Checklist</h4>
                   <span className="text-xs font-bold text-foreground">{verifiedCount} / {CHECKLIST_ITEMS.length} Verified</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-purple-600 h-full transition-all duration-300"
+                    className="bg-sky-600 h-full transition-all duration-300"
                     style={{ width: `${(verifiedCount / CHECKLIST_ITEMS.length) * 100}%` }}
                   />
                 </div>
@@ -411,7 +411,7 @@ export function AdvisorsFirmsPage() {
                         type="checkbox"
                         checked={!!checkedItems[idx]}
                         onChange={() => toggleChecklist(idx)}
-                        className="rounded text-purple-600 focus:ring-purple-600 h-3.5 w-3.5"
+                        className="rounded text-sky-600 focus:ring-sky-600 h-3.5 w-3.5"
                       />
                       <span className={cn(checkedItems[idx] && "font-semibold text-foreground")}>{item}</span>
                     </label>
@@ -424,7 +424,7 @@ export function AdvisorsFirmsPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleAddToRegister}
-                    className="px-4 py-2 text-xs font-semibold bg-purple-600 text-white rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold bg-sky-600 text-white rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add to Register
                   </button>
@@ -473,9 +473,9 @@ export function AdvisorsFirmsPage() {
                           <td className="py-2 px-3 font-semibold text-foreground">{r.firmName}</td>
                           <td className="py-2 px-3 text-muted-foreground">{r.category}</td>
                           <td className="py-2 px-3 text-muted-foreground">{r.conflictReview}</td>
-                          <td className="py-2 px-3 font-semibold text-purple-600">{r.verifiedCount}/9</td>
+                          <td className="py-2 px-3 font-semibold text-sky-600">{r.verifiedCount}/9</td>
                           <td className="py-2 px-3">
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">
                               {r.status}
                             </span>
                           </td>
@@ -492,7 +492,7 @@ export function AdvisorsFirmsPage() {
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-card border border-border/80 rounded-xl p-5 shadow-sm space-y-3">
               <h4 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-purple-600" /> Suggested ERP Submodules
+                <Building2 className="h-4 w-4 text-sky-600" /> Suggested ERP Submodules
               </h4>
               <div className="overflow-hidden border border-border/60 rounded-lg text-xs">
                 <table className="w-full text-left">
@@ -516,7 +516,7 @@ export function AdvisorsFirmsPage() {
 
             <div className="bg-card border border-border/80 rounded-xl p-5 shadow-sm space-y-3">
               <h4 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
-                <Tag className="h-4 w-4 text-purple-600" /> Magnertia Advisory Areas
+                <Tag className="h-4 w-4 text-sky-600" /> Magnertia Advisory Areas
               </h4>
               <ul className="text-xs space-y-2 text-muted-foreground">
                 <li><strong className="text-foreground">EV Technology:</strong> Wireless power transfer, power electronics, charging standards.</li>

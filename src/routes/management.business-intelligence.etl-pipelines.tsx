@@ -59,6 +59,8 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
+import { dateRangeOptions } from "@/lib/dateRanges";
+import { savePageForm, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute(
   "/management/business-intelligence/etl-pipelines"
 )({
@@ -106,7 +108,7 @@ function EtlPipelinesPage() {
   const [pipelines, setPipelines] = usePersistentState<PipelineRecord[]>("business-intelligence.etl-pipelines", "ETL & Data Pipelines", "INITIAL_PIPELINES", INITIAL_PIPELINES);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<string>("All Statuses");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Modals
@@ -205,7 +207,6 @@ function EtlPipelinesPage() {
         <BiSubmoduleHeader
           icon={Workflow}
           title="ETL & Data Pipelines"
-          code="BI-ETL-2026-001"
           badge="Continuous Streaming"
           badgeVariant="success"
           subtitle="Enterprise-grade extract, transform, and load engine orchestrating multi-source ingestion, real-time CDC, automated dbt transformations, and schema lineage across all ERP nodes."
@@ -257,7 +258,7 @@ function EtlPipelinesPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">CDC Sync Latency</span>
-              <div className="rounded-md bg-purple-50 p-1.5 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
+              <div className="rounded-md bg-sky-50 p-1.5 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400">
                 <Clock className="h-4 w-4" />
               </div>
             </div>
@@ -463,7 +464,7 @@ function EtlPipelinesPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => showToast("Triggering full cluster diagnostics check...")}
+                  onClick={() => savePageForm("Run Diagnostics & Health Check")}
                   className="w-full mt-4 text-xs font-semibold"
                 >
                   <RotateCw className="h-3.5 w-3.5 mr-1.5" />
@@ -744,14 +745,14 @@ function EtlPipelinesPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => showToast(`Connection tested successfully for ${conn.name}. Latency: 12ms.`)}
+                      onClick={() => savePageForm("Test Link")}
                       className="text-xs"
                     >
                       <RotateCw className="h-3 w-3 mr-1" />
                       Test Link
                     </Button>
                     <button
-                      onClick={() => showToast(`Opening connection manager for ${conn.name}...`)}
+                      onClick={() => openPageViewer("Configure")}
                       className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
                     >
                       Configure →
@@ -774,7 +775,7 @@ function EtlPipelinesPage() {
                 </div>
                 <Button
                   size="sm"
-                  onClick={() => showToast("Triggered dbt run --select tag:daily_marts. 385 models compiling...")}
+                  onClick={() => savePageForm("Execute dbt Build")}
                   className="text-xs font-semibold bg-primary text-primary-foreground"
                 >
                   <Play className="h-3.5 w-3.5 mr-1" />
@@ -823,7 +824,7 @@ function EtlPipelinesPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => showToast("Validated DLQ topic emptiness across all 32 partitions.")}
+              onClick={() => savePageForm("Verify DLQ Partition Empty State")}
               className="text-xs font-semibold"
             >
               Verify DLQ Partition Empty State

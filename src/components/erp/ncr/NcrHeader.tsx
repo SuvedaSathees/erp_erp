@@ -2,7 +2,7 @@ import React from "react";
 import { QualityModuleHeaderCard } from "@/components/erp/QualityModuleHeaderCard";
 import { NcrRecord } from "@/services/ncrTypes";
 import { toast } from "sonner";
-import { refreshPageData } from "@/lib/pageActions";
+import { refreshPageData, goToPage } from "@/lib/pageActions";
 
 interface NcrHeaderProps {
   record: NcrRecord;
@@ -254,7 +254,7 @@ export function NcrHeader({
           label: "Initiate Linked CAPA",
           onClick: () => {
             if (onCreateCapa) onCreateCapa();
-            else toast.info("Navigating to CAPA module with NCR context...");
+            else goToPage("/management/quality-management/capa");
           },
         },
         {

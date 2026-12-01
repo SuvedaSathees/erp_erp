@@ -591,7 +591,7 @@ Executive Comments: ${record.executiveComments || "N/A"}
                   </div>
 
                   <div className="pt-2 border-t border-border flex justify-end">
-                    <span className="text-xs font-extrabold text-purple-600 bg-purple-50 dark:bg-purple-950 px-3 py-1 rounded border border-purple-200">
+                    <span className="text-xs font-extrabold text-sky-600 bg-sky-50 dark:bg-sky-950 px-3 py-1 rounded border border-sky-200">
                       Supply Chain Score: {scScore}/100
                     </span>
                   </div>
@@ -625,7 +625,7 @@ Executive Comments: ${record.executiveComments || "N/A"}
                             <p>Carried from Pilot Production</p>
                           </TooltipContent>
                         </Tooltip>
-                        <span className="font-bold text-purple-600">{record.oee}%</span>
+                        <span className="font-bold text-sky-600">{record.oee}%</span>
                       </div>
                     </div>
 
@@ -714,7 +714,7 @@ Executive Comments: ${record.executiveComments || "N/A"}
                 <div ref={sec7Ref} className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-4">
                   <div className="flex items-center justify-between border-b border-border pb-2">
                     <h2 className="text-sm font-bold text-foreground">AI Production Readiness Assessment</h2>
-                    <span className="px-2.5 py-1 bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-extrabold text-xs rounded">
+                    <span className="px-2.5 py-1 bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-extrabold text-xs rounded">
                       AI Readiness Score: {record.aiProductionReadinessScore}/100
                     </span>
                   </div>

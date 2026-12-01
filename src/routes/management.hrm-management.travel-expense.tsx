@@ -110,7 +110,7 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageFiles, openQuickActions, openPageViewer, openPageHistory, openPageForm, savePageState } from "@/lib/pageActions";
+import { openPageFiles, openQuickActions, openPageViewer, openPageHistory, openPageForm, savePageState, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/management/hrm-management/travel-expense")({
   head: () => ({
@@ -1117,7 +1117,7 @@ function TravelManagementPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsRequestModalOpen(false);
-                toast.success("Travel request submitted successfully.");
+                savePageForm("Travel request submitted");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1204,7 +1204,7 @@ function TravelManagementPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsExpenseModalOpen(false);
-                toast.success("Expense item logged successfully.");
+                savePageForm("Expense item logged");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1271,7 +1271,7 @@ function TravelManagementPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsAdvanceModalOpen(false);
-                toast.success("Travel advance request submitted to Finance.");
+                savePageForm("Travel advance request submitted to Finance");
               }}
               className="space-y-3.5 text-xs"
             >

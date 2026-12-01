@@ -371,7 +371,7 @@ export const AdminAiIntelligenceWidget = memo(function AdminAiIntelligenceWidget
         </div>
 
         <div className="rounded-lg border border-border/60 bg-card p-3 shadow-2xs">
-          <div className="flex items-center gap-1.5 text-purple-600 dark:text-purple-400 font-bold mb-1">
+          <div className="flex items-center gap-1.5 text-sky-600 dark:text-sky-400 font-bold mb-1">
             <Scale className="h-3.5 w-3.5" />
             <span>Statutory & Policy Sign-off</span>
           </div>

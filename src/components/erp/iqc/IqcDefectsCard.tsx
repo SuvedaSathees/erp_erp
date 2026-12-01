@@ -23,6 +23,7 @@ import {
 import type { IqcRecord } from "@/services/iqcTypes";
 import { toast } from "sonner";
 
+import { emailPageReport } from "@/lib/pageActions";
 interface IqcDefectsCardProps {
   record: IqcRecord;
   onChange: (updated: Partial<IqcRecord>) => void;
@@ -228,7 +229,7 @@ export const IqcDefectsCard: React.FC<IqcDefectsCardProps> = ({
               variant="outline"
               size="sm"
               onClick={() => {
-                toast.success("Vendor 8D notification email sent");
+                void emailPageReport("Notify Vendor (8D Request)");
                 setNcrModalOpen(false);
               }}
               className="h-8 text-xs text-blue-600"

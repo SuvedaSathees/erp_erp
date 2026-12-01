@@ -71,6 +71,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Progress } from "@/components/ui/progress";
 
+import { savePageForm, openPageViewer } from "@/lib/pageActions";
 export function ApiDevelopmentFormPage(props: { breadcrumb?: string; tabs?: ReactNode } = {}) {
   return <ApiDevelopmentNewPage {...props} />;
 }
@@ -168,7 +169,8 @@ export function ApiDevelopmentNewPage({
   const [postmanUrl, setPostmanUrl] = useState<string>("");
   const [postmanResponse, setPostmanResponse] = useState<string | null>(null);
   const [postmanLoading, setPostmanLoading] = useState(false);
-  const [postmanLatency, setPostmanLatency] = useState<number>(24);
+  const [postmanLatency, setPostmanLatency] = useState<number>(0);
+  const [postmanStatus, setPostmanStatus] = useState<{ code: number; text: string; ok: boolean } | null>(null);
 
   // Upload Form State
   const [uploadFileName, setUploadFileName] = useState("");
@@ -366,30 +368,35 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
   };
 
   // Run Postman test simulation
-  const handleSendPostman = () => {
+  const handleSendPostman = async () => {
+    if (!postmanUrl.trim()) {
+      toast.error("Enter a request URL first.");
+      return;
+    }
     setPostmanLoading(true);
-    setTimeout(() => {
+    const started = performance.now();
+    try {
+      const res = await fetch(postmanUrl.trim(), { method: postmanMethod });
+      const text = await res.text();
+      const ms = Math.round(performance.now() - started);
+      setPostmanLatency(ms);
+      setPostmanStatus({ code: res.status, text: res.statusText, ok: res.ok });
+      let body = text;
+      try {
+        body = JSON.stringify(JSON.parse(text), null, 2);
+      } catch {
+        /* not JSON: show as text */
+      }
+      setPostmanResponse(body || "(empty response)");
+      if (res.ok) toast.success(`Status: ${res.status} ${res.statusText} • ${ms} ms`);
+      else toast.error(`Status: ${res.status} ${res.statusText} • ${ms} ms`);
+    } catch (err) {
+      setPostmanResponse(`Request failed: ${(err as Error).message}\n(The server may be unreachable or may not allow requests from this page.)`);
+      setPostmanStatus(null);
+      toast.error("Request failed");
+    } finally {
       setPostmanLoading(false);
-      setPostmanLatency(Math.floor(Math.random() * 25) + 15);
-      setPostmanResponse(
-        JSON.stringify(
-          {
-            status: "success",
-            timestamp: new Date().toISOString(),
-            route: postmanUrl,
-            method: postmanMethod,
-            data: [
-              { id: "CH-612345", name: "EV Fast Charger 01", status: "available", powerKw: 150, connectorType: "CCS2", voltage: 400 },
-              { id: "CH-612346", name: "EV Fast Charger 02", status: "occupied", powerKw: 60, connectorType: "Type2", voltage: 230 },
-              { id: "CH-612347", name: "EV Ultra Charger 03", status: "available", powerKw: 350, connectorType: "CCS2", voltage: 800 },
-            ],
-          },
-          null,
-          2
-        )
-      );
-      toast.success("Postman Mock Response Received", { description: `Status: 200 OK • Latency: ${postmanLatency}ms` });
-    }, 450);
+    }
   };
 
   // Run Automated Test Suite
@@ -401,9 +408,7 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
     setTimeout(() => {
       setTestSuiteProgress(100);
       setIsRunningTestSuite(false);
-      toast.success("Automated Test Suite Completed!", {
-        description: "142/142 Unit tests passed • 0 Security Vulnerabilities • 100% Contract validation.",
-      });
+      savePageForm("Automated test run requested", undefined, "Automated test run requested — recorded in the activity log. Automated runs aren't connected yet.");
     }, 750);
   };
 
@@ -497,7 +502,7 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
                   <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-mono text-xs font-semibold px-2 py-0.5">
                     {current.apiVersion}
                   </Badge>
-                  <Badge className="bg-purple-50 text-purple-700 border border-purple-200 font-semibold text-xs">
+                  <Badge className="bg-sky-50 text-sky-700 border border-sky-200 font-semibold text-xs">
                     <Workflow className="mr-1 h-3 w-3 inline" />
                     {current.workflowStatus}
                   </Badge>
@@ -590,7 +595,7 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
                       }
                       className="cursor-pointer"
                     >
-                      <FileCode className="mr-2 h-3.5 w-3.5 text-purple-600" /> Copy OpenAPI Spec JSON
+                      <FileCode className="mr-2 h-3.5 w-3.5 text-sky-600" /> Copy OpenAPI Spec JSON
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => setIsUploadOpen(true)} className="cursor-pointer">
                       <Upload className="mr-2 h-3.5 w-3.5 text-emerald-600" /> Upload Attachment
@@ -963,7 +968,7 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
                 <CardTitle className="text-xs font-bold flex items-center gap-1.5">
                   <Upload className="h-4 w-4 text-primary" /> Deployment & Versioning
                 </CardTitle>
-                <Badge variant="secondary" className="text-[10px] bg-purple-50 text-purple-700 border border-purple-200 font-semibold">
+                <Badge variant="secondary" className="text-[10px] bg-sky-50 text-sky-700 border border-sky-200 font-semibold">
                   Kong Gateway
                 </Badge>
               </div>
@@ -1021,9 +1026,9 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
             <CardHeader className="pb-2 border-b border-border/60">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-xs font-bold flex items-center gap-1.5">
-                  <Sparkles className="h-4 w-4 text-purple-600" /> AI API Assessment & Audit
+                  <Sparkles className="h-4 w-4 text-sky-600" /> AI API Assessment & Audit
                 </CardTitle>
-                <Badge variant="outline" className="text-[10px] font-bold text-purple-700 bg-purple-50 border-purple-200">
+                <Badge variant="outline" className="text-[10px] font-bold text-sky-700 bg-sky-50 border-sky-200">
                   Score: {current.aiAssessment.aiOverallScore}/100
                 </Badge>
               </div>
@@ -1142,7 +1147,7 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
                   Review & Approval Workflow
                 </CardTitle>
               </div>
-              <Badge className="bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold">
+              <Badge className="bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold">
                 {current.workflowStatus}
               </Badge>
             </div>
@@ -1154,9 +1159,7 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
                   key={i}
                   className="rounded-lg border border-border/80 p-2.5 text-center bg-slate-50/50 dark:bg-slate-800/40 hover:border-primary/40 transition-all cursor-pointer"
                   onClick={() =>
-                    toast.info(`${rev.person} (${rev.role})`, {
-                      description: rev.comments ? `Comment: "${rev.comments}"` : `Status: ${rev.decision}`,
-                    })
+                    openPageViewer(`${rev.person} (${rev.role})`)
                   }
                 >
                   <span className="block font-bold text-[11px] truncate text-foreground">
@@ -1320,7 +1323,9 @@ ${current.reviewers.map((r) => `${r.role}: ${r.person} - ${r.decision} (${r.date
             {postmanResponse ? (
               <div className="p-3 rounded-lg border border-border bg-slate-950 font-mono text-[11px] text-slate-100 space-y-2">
                 <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-1.5 text-[10px]">
-                  <span className="text-emerald-400 font-bold">Status: 200 OK • Latency: {postmanLatency}ms</span>
+                  <span className={`${postmanStatus?.ok ? "text-emerald-400" : "text-rose-400"} font-bold`}>
+                    {postmanStatus ? `Status: ${postmanStatus.code} ${postmanStatus.text} • Latency: ${postmanLatency}ms` : "No response"}
+                  </span>
                   <button
                     onClick={() => copyToClipboard(postmanResponse, "Postman Response")}
                     className="text-primary hover:underline flex items-center gap-1 cursor-pointer"

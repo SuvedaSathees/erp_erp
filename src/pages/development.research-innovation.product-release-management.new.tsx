@@ -85,7 +85,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, savePageForm } from "@/lib/pageActions";
 
 /* ===========================================================================
    Browser File Download Helper
@@ -478,6 +478,7 @@ export function ProductReleasePage({
   // Action: Export Full Dossier (.TXT)
   const handleExportDossier = () => {
     if (!rec) return;
+
     const content = `====================================================================
 PRODUCT RELEASE MANAGEMENT DOSSIER
 ====================================================================
@@ -533,6 +534,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
       ...rec.releaseTimeline.map((m) => [m.id, m.title, m.date, m.completed ? "Completed" : "Pending"]),
     ];
     const csvContent = csvRows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
+
     triggerBrowserDownload(`${rec.releaseId}_milestone_timeline.csv`, csvContent, "text/csv;charset=utf-8");
     void exportPageReport("Release Timeline", "csv");
   };
@@ -1655,10 +1657,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
                         <button
                           type="button"
                           onClick={() => {
-                            triggerBrowserDownload(
-                              att.name,
-                              `=======================================================\nDOCUMENT: ${att.name}\nTYPE: ${att.type}\nSIZE: ${att.size}\nSECURITY HASH SHA-256: 7e2f1c8b3d9a4e5f6a7b8c9d0e1f2a3b\nRELEASE PLAN: ${rec.releaseId} • ${rec.releaseName}\n=======================================================`
-                            );
                             void downloadAttachment(att);
                           }}
                           className="p-1 text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"
@@ -2007,10 +2005,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               variant="outline"
               onClick={() => {
                 if (selectedAttachment) {
-                  triggerBrowserDownload(
-                    selectedAttachment.name,
-                    `=======================================================\nDOCUMENT: ${selectedAttachment.name}\nINTEGRITY SHA-256: 7e2f1c8b3d9a4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f\nRELEASE: ${rec.releaseId} (${rec.releaseVersion})\n=======================================================`
-                  );
                   void downloadAttachment(selectedAttachment);
                 }
               }}
@@ -2049,10 +2043,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               size="sm"
               variant="outline"
               onClick={() => {
-                triggerBrowserDownload(
-                  `${rec.releaseId}_release_notes.txt`,
-                  `# Release Notes - ${rec.productName} ${rec.releaseVersion}\n- Full support for OCPP 2.0.1 protocol\n- Upgraded thermal management & IP65 enclosure protection\n- Enhanced mobile app remote scheduling & 4G smart metering`
-                );
                 void exportPageReport("Release Notes", "txt");
               }}
               className="gap-1 cursor-pointer"
@@ -2063,7 +2053,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               size="sm"
               className="bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
               onClick={() => {
-                toast.success("Release notes published successfully!");
+                savePageForm("Publish Notes");
                 setShowReleaseNotesDialog(false);
               }}
             >
@@ -2181,11 +2171,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               size="sm"
               className="bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
               onClick={() => {
-                triggerBrowserDownload(
-                  `${rec.releaseId}_v1.2.0_package.zip`,
-                  `=======================================================\nRELEASE PACKAGE ARCHIVE\nRELEASE: ${rec.releaseId} (${rec.releaseName})\nVERSION: ${rec.releaseVersion}\nCONTENTS: Engineering, Manufacturing, Commercial & Risk Artifacts\nINTEGRITY SHA-256: 7e2f1c8b3d9a4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f\n=======================================================`,
-                  "application/zip"
-                );
                 void exportPageReport("Release Package Manifest", "pdf");
                 setShowReleasePackageModal(false);
               }}
@@ -2219,10 +2204,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               size="sm"
               variant="outline"
               onClick={() => {
-                triggerBrowserDownload(
-                  `${rec.releaseId}_ai_analysis_report.txt`,
-                  `=======================================================\nAI RELEASE INTELLIGENCE REPORT: ${rec.productName}\nSCORE: ${rec.aiReleaseScore}/100\nREADINESS: ${rec.aiReleaseReadinessReview}\nRECOMMENDATION: ${rec.aiLaunchRecommendation}\nIMPROVEMENTS: ${rec.aiImprovementSuggestions}\n=======================================================`
-                );
                 void exportPageReport("AI Analysis Report", "pdf");
               }}
               className="gap-1 cursor-pointer"
@@ -2265,10 +2246,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               size="sm"
               variant="outline"
               onClick={() => {
-                triggerBrowserDownload(
-                  `${rec.releaseId}_risk_report.txt`,
-                  `=======================================================\nRISK & COMPLIANCE REPORT: ${rec.productName}\nRISK READINESS SCORE: ${rec.riskScore}/100\nOPEN RISKS: ${rec.openRisksCount}\nCRITICAL RISKS: ${rec.criticalRisksCount}\nCAPA CLOSED: YES\nREGULATORY APPROVAL: YES\nWARRANTY: YES\n=======================================================`
-                );
                 void exportPageReport("Risk Report", "pdf");
               }}
               className="gap-1 cursor-pointer"

@@ -43,6 +43,7 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/administration-management/user-role-management")({
   head: () => ({
     meta: [
@@ -97,7 +98,7 @@ function UserRoleManagementPage() {
     userCode: "",
     username: "",
     displayName: "",
-    employee: "VIK001 - Vikram Singh",
+    employee: "—",
     userType: "Employee",
     userCategory: "Internal",
     email: "",
@@ -185,7 +186,7 @@ function UserRoleManagementPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => showNotification("User access summary preview generated.")}
+              onClick={() => openPageViewer("Preview User")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5 text-primary" />
@@ -193,7 +194,7 @@ function UserRoleManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Access validation complete: 0 Segregation of Duties (SoD) conflicts found.")}
+              onClick={() => savePageForm("Validate Access")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-blue-500" />
@@ -201,7 +202,7 @@ function UserRoleManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("User & Role Master record saved successfully.")}
+              onClick={() => void savePageState("User & Role Master record saved")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -209,7 +210,7 @@ function UserRoleManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Access request submitted for Information Security & System Admin Approval.")}
+              onClick={() => void savePageState("Submit for Approval")}
               className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white shadow-xs hover:bg-emerald-700 transition-colors cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
@@ -292,9 +293,9 @@ function UserRoleManagementPage() {
                   onChange={(e) => setUserMaster({ ...userMaster, employee: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 >
-                  <option value="VIK001 - Vikram Singh">VIK001 - Vikram Singh</option>
-                  <option value="RAJ001 - Rajeev Malhotra">RAJ001 - Rajeev Malhotra</option>
-                  <option value="ANI001 - Anita Verma">ANI001 - Anita Verma</option>
+                  <option value="—">—</option>
+                  <option value="—">—</option>
+                  <option value="—">—</option>
                 </select>
               </div>
 
@@ -583,7 +584,7 @@ function UserRoleManagementPage() {
                       </div>
                       <div className="rounded-lg border border-border bg-muted/15 p-2 space-y-0.5">
                         <span className="text-[10px] text-muted-foreground block">Reporting Manager</span>
-                        <span className="font-semibold text-foreground truncate block">Rajeev Malhotra (CEO)</span>
+                        <span className="font-semibold text-foreground truncate block">CEO</span>
                       </div>
                     </div>
 
@@ -1117,7 +1118,7 @@ function UserRoleManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

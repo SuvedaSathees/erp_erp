@@ -251,7 +251,7 @@ ${record.reviewers.map((r) => `${r.role}: ${r.person} - ${r.status} (${r.date ||
               <DialogTitle className="flex items-center gap-2 text-base font-bold">
                 {activeDetailsModal === "design" && <Award className="h-5 w-5 text-blue-600" />}
                 {activeDetailsModal === "validation" && <CheckCircle2 className="h-5 w-5 text-emerald-600" />}
-                {activeDetailsModal === "supplier" && <Truck className="h-5 w-5 text-purple-600" />}
+                {activeDetailsModal === "supplier" && <Truck className="h-5 w-5 text-sky-600" />}
                 {activeDetailsModal === "risk" && <AlertTriangle className="h-5 w-5 text-amber-600" />}
                 {activeDetailsModal === "cost" && <DollarSign className="h-5 w-5 text-teal-600" />}
                 {activeDetailsModal === "design" && "Design Readiness Details (85/100)"}

@@ -289,7 +289,7 @@ function ExitManagementPage() {
 
             <div>
               <div className="text-[10px] text-muted-foreground">Reporting Manager</div>
-              <div className="font-bold text-slate-900">Arun Kumar</div>
+              <div className="font-bold text-slate-900">—</div>
             </div>
 
             <div>
@@ -653,7 +653,7 @@ function ExitManagementPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Interviewer</span>
-                  <span className="font-bold text-slate-900">Priya Nair (HR Manager)</span>
+                  <span className="font-bold text-slate-900">HR Manager</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400">Overall Experience</span>
@@ -780,8 +780,8 @@ function ExitManagementPage() {
         <div className="flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 pt-3 border-t border-slate-200">
           <div>Created by Sankaranarayanan R on 01 Jun 2024 10:15 AM</div>
           <div className="flex items-center gap-1">
-            Last Updated by Priya Nair on 27 Jun 2024 04:30 PM
-            <RefreshCw className="h-3 w-3 text-slate-400" />
+ Last Updated on 27 Jun 2024 04:30 PM
+ <RefreshCw className="h-3 w-3 text-slate-400" />
           </div>
         </div>
       </div>
@@ -808,7 +808,7 @@ function ExitManagementPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsNewExitModalOpen(false);
-                toast.success("Exit initiation request submitted to HR & Manager.");
+                savePageForm("Exit initiation request submitted to HR & Manager");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -896,7 +896,7 @@ function ExitManagementPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsClearanceModalOpen(false);
-                toast.success("Department clearance sign-off recorded.");
+                savePageForm("Department clearance sign-off recorded");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -970,7 +970,7 @@ function ExitManagementPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsInterviewModalOpen(false);
-                toast.success("Exit interview responses saved.");
+                savePageForm("Exit interview responses saved");
               }}
               className="space-y-3.5 text-xs"
             >

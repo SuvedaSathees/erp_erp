@@ -110,7 +110,7 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import { exportPageReport } from "@/lib/recordExport";
-import { openPageFiles, openQuickActions, openPageHistory, openPageViewer, logPageAction, savePageState } from "@/lib/pageActions";
+import { openPageFiles, openQuickActions, openPageHistory, openPageViewer, logPageAction, savePageState, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/management/hrm-management/career-development")({
   head: () => ({
@@ -246,7 +246,7 @@ function CareerDevelopmentPage() {
 
             <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-0.5">
               <span className="text-[10px] text-emerald-800 font-semibold uppercase tracking-wider">Plan Mentor</span>
-              <div className="font-semibold text-emerald-800 text-sm truncate">Arun Kumar (Manager)</div>
+              <div className="font-semibold text-emerald-800 text-sm truncate">Manager</div>
             </div>
           </div>
 
@@ -976,7 +976,7 @@ function CareerDevelopmentPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsPlanModalOpen(false);
-                toast.success("Career Development Plan created successfully.");
+                savePageForm("Career Development Plan created");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1050,7 +1050,7 @@ function CareerDevelopmentPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsMilestoneModalOpen(false);
-                toast.success("Career milestone added.");
+                savePageForm("Career milestone added");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1116,7 +1116,7 @@ function CareerDevelopmentPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsAspirationModalOpen(false);
-                toast.success("Career aspirations updated.");
+                savePageForm("Career aspirations updated");
               }}
               className="space-y-3.5 text-xs"
             >

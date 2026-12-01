@@ -109,7 +109,7 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import { exportPageReport, exportRecords, recordToRows } from "@/lib/recordExport";
-import { openPageFiles, openQuickActions, refreshPageData, logPageAction, savePageState } from "@/lib/pageActions";
+import { openPageFiles, openQuickActions, refreshPageData, logPageAction, savePageState, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/management/hrm-management/payroll-management")({
   head: () => ({
@@ -332,7 +332,7 @@ function PayrollManagementPage() {
               <User className="h-3.5 w-3.5 text-primary" />
               <div>
                 <div className="text-[10px] text-muted-foreground">Prepared By</div>
-                <div className="font-semibold text-slate-900">Priya Nair</div>
+                <div className="font-semibold text-slate-900">—</div>
               </div>
             </div>
 
@@ -962,7 +962,7 @@ function PayrollManagementPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsProcessModalOpen(false);
-                toast.success("May 2024 Payroll initialized with 125 employees.");
+                savePageForm("Request");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1024,7 +1024,7 @@ function PayrollManagementPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsAdvanceModalOpen(false);
-                toast.success("Salary advance request submitted to HR & Finance for approval.");
+                savePageForm("Salary advance request submitted to HR & Finance for approval");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1032,7 +1032,7 @@ function PayrollManagementPage() {
                 <label className="block font-semibold text-slate-700 mb-1">Employee *</label>
                 <select className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>EMP-000125 - Sankaranarayanan R</option>
-                  <option>EMP-2024-0128 - Priya Nair</option>
+                  <option>—</option>
                 </select>
               </div>
 

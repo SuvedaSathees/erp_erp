@@ -116,6 +116,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
 import { savePageForm, refreshPageData, openQuickActions, openPageViewer } from "@/lib/pageActions";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 
 export const Route = createFileRoute("/management/supply-chain-management/material-planning")({
   head: () => ({
@@ -281,7 +282,7 @@ function MaterialPlanningPage() {
                   <ShoppingCart className="h-3.5 w-3.5 text-emerald-600" /> Generate Purchase Requisitions
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowScenarioModal(true)} className="gap-2 text-xs cursor-pointer">
-                  <Split className="h-3.5 w-3.5 text-purple-600" /> What-If Scenario Analysis
+                  <Split className="h-3.5 w-3.5 text-sky-600" /> What-If Scenario Analysis
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowSubstitutionModal(true)} className="gap-2 text-xs cursor-pointer">
                   <Repeat className="h-3.5 w-3.5 text-amber-600" /> Material Substitution
@@ -442,9 +443,7 @@ function MaterialPlanningPage() {
                     onChange={(e) => setPlanner(e.target.value)}
                     className="mt-1 w-full rounded-md border border-input bg-background px-2 py-1 text-xs font-medium text-foreground h-7"
                   >
-                    <option>Priya Sharma</option>
-                    <option>Vikram Malhotra</option>
-                    <option>Anil Kapoor</option>
+                    <TeamMemberOptions current={planner} />
                   </select>
                 </div>
 
@@ -513,8 +512,8 @@ function MaterialPlanningPage() {
                 </div>
 
                 {/* 4. Materials */}
-                <div className="p-3 rounded-lg border bg-purple-50/40 dark:bg-purple-950/20 border-purple-100 flex items-start gap-2.5">
-                  <div className="p-2 rounded-md bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300">
+                <div className="p-3 rounded-lg border bg-sky-50/40 dark:bg-sky-950/20 border-sky-100 flex items-start gap-2.5">
+                  <div className="p-2 rounded-md bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300">
                     <Layers className="h-4 w-4" />
                   </div>
                   <div>
@@ -769,7 +768,7 @@ function MaterialPlanningPage() {
                 <div className="pt-3 border-t flex justify-end">
                   <button
                     type="button"
-                    onClick={() => toast.info("Inventory readiness: 68% fully covered on-hand, 20% in transit, 12% deficit.")}
+                    onClick={() => openPageViewer("View Readiness Details")}
                     className="text-xs text-primary font-semibold hover:underline inline-flex items-center gap-1"
                   >
                     View Readiness Details <ArrowRight className="h-3 w-3" />
@@ -809,7 +808,7 @@ function MaterialPlanningPage() {
                 <div className="pt-3 border-t flex justify-end">
                   <button
                     type="button"
-                    onClick={() => toast.info("Procurement plan: 68,000 units PO, 32,500 units Subcontract, 18,200 units Inter-plant.")}
+                    onClick={() => openPageViewer("View Procurement Plan")}
                     className="text-xs text-primary font-semibold hover:underline inline-flex items-center gap-1"
                   >
                     View Procurement Plan <ArrowRight className="h-3 w-3" />
@@ -900,7 +899,7 @@ function MaterialPlanningPage() {
                               "text-[10px] font-semibold",
                               row.suggestedSource === "Purchase" && "bg-blue-50 text-blue-700 border-blue-200",
                               row.suggestedSource === "Inventory" && "bg-emerald-50 text-emerald-700 border-emerald-200",
-                              row.suggestedSource === "Transfer" && "bg-purple-50 text-purple-700 border-purple-200",
+                              row.suggestedSource === "Transfer" && "bg-sky-50 text-sky-700 border-sky-200",
                               row.suggestedSource === "Production" && "bg-indigo-50 text-indigo-700 border-indigo-200"
                             )}
                           >
@@ -1012,7 +1011,7 @@ function MaterialPlanningPage() {
               size="sm"
               onClick={() => {
                 setShowRunMrpModal(false);
-                toast.success("MRP calculation executed. 238 materials netted successfully.");
+                savePageForm("Start MRP Run");
               }}
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
@@ -1076,7 +1075,7 @@ function MaterialPlanningPage() {
               size="sm"
               onClick={() => {
                 setShowGeneratePrModal(false);
-                toast.success("Purchase Requisitions PR-2026-0310 through 0316 created.");
+                savePageForm("Generate PRs");
               }}
               className="bg-emerald-600 hover:bg-emerald-700 text-white"
             >
@@ -1118,7 +1117,7 @@ function MaterialPlanningPage() {
               size="sm"
               onClick={() => {
                 setShowScenarioModal(false);
-                toast.success("Scenario simulation complete. Mitigation actions generated.");
+                savePageForm("Apply Simulation");
               }}
             >
               Apply Simulation
@@ -1165,7 +1164,7 @@ function MaterialPlanningPage() {
               size="sm"
               onClick={() => {
                 setShowSubstitutionModal(false);
-                toast.success("Material substitution approved. BOM allocation updated.");
+                savePageForm("Approve Substitute");
               }}
             >
               Approve Substitute

@@ -122,7 +122,7 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageFiles, openQuickActions, openPageForm, savePageState } from "@/lib/pageActions";
+import { openPageFiles, openQuickActions, openPageForm, savePageState, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/management/hrm-management/employee-welfare")({
   head: () => ({
@@ -566,7 +566,7 @@ function EmployeeWelfarePage() {
                       <span className="text-[10px] font-semibold uppercase text-slate-500">Lead Assessor</span>
                       <span className="font-mono text-[10px] text-slate-400">—</span>
                     </div>
-                    <div className="font-bold text-slate-900 text-sm">Deepa Nair • Welfare Officer</div>
+                    <div className="font-bold text-slate-900 text-sm">Welfare Officer</div>
                     <p className="text-[11px] text-slate-600 leading-relaxed">
                       "Medical documents verified with KMCH Hospital administration. Given employee's exemplary tenure and genuine medical emergency, financial grant of ₹ 40,000 is strongly recommended for direct disbursal."
                     </p>
@@ -586,7 +586,7 @@ function EmployeeWelfarePage() {
                   <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50 flex items-center justify-between">
                     <div>
                       <div className="font-bold text-emerald-950">Final Committee Decision</div>
-                      <div className="text-[11px] text-emerald-800">Approved by HR Director (Arun Kumar) on 22 May 2024</div>
+                      <div className="text-[11px] text-emerald-800">Approved by HR Director on 22 May 2024</div>
                     </div>
                     <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-xs">
                       Approved
@@ -629,7 +629,7 @@ function EmployeeWelfarePage() {
                   {[
                     { step: "1", title: "Submitted", date: "20 May 2024", by: "by Employee", done: true },
                     { step: "2", title: "Eligibility Check", date: "20 May 2024", by: "by System", done: true },
-                    { step: "3", title: "Assessment", date: "21 May 2024", by: "by Deepa Nair", done: true },
+                    { step: "3", title: "Assessment", date: "21 May 2024", by: "", done: true },
                     { step: "4", title: "Approved", date: "22 May 2024", by: "by HR Director", done: true },
                     { step: "5", title: "Support Delivered", date: "24 May 2024", by: "by Finance", active: true },
                     { step: "6", title: "Impact Review", date: "21 Jun 2024", by: "Pending", future: true },
@@ -858,7 +858,7 @@ function EmployeeWelfarePage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsNewRequestModalOpen(false);
-                toast.success("Welfare request submitted for eligibility check.");
+                savePageForm("Welfare request submitted for eligibility check");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -945,7 +945,7 @@ function EmployeeWelfarePage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsFollowUpModalOpen(false);
-                toast.success("Follow-up session scheduled.");
+                savePageForm("Follow-up session scheduled");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1010,7 +1010,7 @@ function EmployeeWelfarePage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsNoteModalOpen(false);
-                toast.success("Confidential welfare note saved.");
+                savePageForm("Confidential welfare note saved");
               }}
               className="space-y-3.5 text-xs"
             >

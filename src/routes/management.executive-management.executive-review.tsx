@@ -59,6 +59,7 @@ import { cn } from "@/lib/utils";
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { EXEC_ACTIONS, EXEC_DECISIONS } from "@/services/executiveManagementService";
 import { askInline } from "@/lib/assistant";
+import { savePageState } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/executive-management/executive-review")({
   head: () => ({
     meta: [
@@ -131,9 +132,7 @@ function ExecutiveReviewPage() {
   const [aiQuery, setAiQuery] = useState("");
 
   const handleSaveDraft = () => {
-    toast.success("Executive Review Draft Saved", {
-      description: `Review ${reviewData.reviewNumber} state recorded.`,
-    });
+    void savePageState("Executive Review Draft Saved");
   };
 
   const handleCompleteReview = () => {

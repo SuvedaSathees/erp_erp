@@ -68,7 +68,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for submission", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Logged", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup Selector", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -835,7 +835,7 @@ function VendorEcosystemDevelopmentPageForm() {
                   </label>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {formData.certifications.map((cert) => (
-                      <span key={cert} className="rounded-md bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 text-[11px] font-bold text-purple-600">
+                      <span key={cert} className="rounded-md bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 text-[11px] font-bold text-sky-600">
                         {cert}
                       </span>
                     ))}
@@ -848,9 +848,9 @@ function VendorEcosystemDevelopmentPageForm() {
             <div id="sec-vendor-qualification" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-purple-600" /> Qualification & Capability Assessment
+                  <ShieldCheck className="h-4 w-4 text-sky-600" /> Qualification & Capability Assessment
                 </h3>
-                <span className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-sky-600 flex items-center gap-1">
                   Qualification Score: <strong>{formData.qualificationScore}/100</strong> <MAICWBadge type="C" />
                 </span>
               </div>
@@ -1046,9 +1046,9 @@ function VendorEcosystemDevelopmentPageForm() {
             <div id="sec-quality-compliance" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <CheckSquare className="h-4 w-4 text-purple-600" /> Quality & Compliance Standards
+                  <CheckSquare className="h-4 w-4 text-sky-600" /> Quality & Compliance Standards
                 </h3>
-                <span className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-sky-600 flex items-center gap-1">
                   Supplier Quality Score: <strong>{formData.supplierQualityScore}/100</strong> <MAICWBadge type="C" />
                 </span>
               </div>

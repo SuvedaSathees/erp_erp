@@ -34,6 +34,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { openPageViewer, savePageState } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/administration-management/branch-management")({
   head: () => ({
     meta: [
@@ -131,7 +132,7 @@ function BranchManagementPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => showNotification("Branch preview generated.")}
+              onClick={() => openPageViewer("Preview Branch")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5 text-primary" />
@@ -139,7 +140,7 @@ function BranchManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Branch compliance audit passed with 0 findings.")}
+              onClick={() => openPageViewer("Validate Branch")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-blue-500" />
@@ -147,7 +148,7 @@ function BranchManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Branch Master record saved successfully.")}
+              onClick={() => void savePageState("Branch Master record saved")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -155,7 +156,7 @@ function BranchManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Branch authorization submitted for executive sign-off.")}
+              onClick={() => void savePageState("Submit for Approval")}
               className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white shadow-xs hover:bg-emerald-700 transition-colors cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
@@ -756,7 +757,7 @@ function BranchManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

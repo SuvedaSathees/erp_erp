@@ -62,7 +62,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import { logPageAction, emailPageReport, savePageState } from "@/lib/pageActions";
+import { logPageAction, emailPageReport, savePageState, refreshPageData } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
@@ -191,7 +191,7 @@ function ProjectMilestonesFormPage() {
       setSelectedMilestoneCode("M-003");
       setStatusFilter("All");
       setSearchQuery("");
-      toast.success("Schedule engine re-synchronized: 24 contractual milestones up to date.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -239,7 +239,7 @@ function ProjectMilestonesFormPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "PRJ-2026-0195_Milestones_Register.csv");
+    link.setAttribute("download", "Project_Milestones_Register.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -249,7 +249,6 @@ function ProjectMilestonesFormPage() {
   const handleExportDossier = () => {
     const dossier = `=====================================================
 PROJECT MILESTONE CONTROL DOSSIER
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
 Generated: ${new Date().toLocaleString()}
 Active Milestone Count: ${milestones.length}
 =====================================================
@@ -273,14 +272,14 @@ ${milestones
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "PRJ-2026-0195_Milestone_Dossier.txt";
+    a.download = "Project_Milestone_Dossier.txt";
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Milestone Dossier (.TXT) downloaded.");
   };
 
   const handleMarkCompleted = (code: string) => {
-    const today = "12 Sep 2026";
+    const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
     setMilestones((prev) =>
       prev.map((m) =>
         m.code === code
@@ -1314,7 +1313,7 @@ ${milestones
               <div className="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg border">
                 <div>
                   <span className="text-muted-foreground block text-[10px] uppercase">Project</span>
-                  <span className="font-semibold">PRJ-2026-0195 (Smart EV Charging)</span>
+                  <span className="font-semibold">—</span>
                 </div>
                 <div>
                   <span className="text-muted-foreground block text-[10px] uppercase">WBS Branch</span>
@@ -1505,15 +1504,8 @@ ${milestones
               <Button
                 size="sm"
                 onClick={() => {
-                  setMilestones((prev) =>
-                    prev.map((m) =>
-                      m.code === "M-004"
-                        ? { ...m, status: "In Progress", variance: "0 days", forecastDate: "25 Sep 2026" }
-                        : m,
-                    ),
-                  );
                   setIsRecommendOpen(false);
-                  toast.success("Option A applied: Expedited Air Freight booked, M-004 restored to schedule.");
+                  void logPageAction("Schedule recovery requested (Option A: expedite)", { kind: "request" });
                 }}
                 className="bg-primary text-white"
               >

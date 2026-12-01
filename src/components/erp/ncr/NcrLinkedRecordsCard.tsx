@@ -38,7 +38,7 @@ export function NcrLinkedRecordsCard({
           <button
             type="button"
             onClick={() =>
-              toast.info(`Opening Production Order ${record.productionOrder}`)
+              openPageViewer(`Opening Production Order ${record.productionOrder}`)
             }
             className="font-mono font-semibold text-foreground hover:text-blue-600 transition-colors"
           >
@@ -74,7 +74,7 @@ export function NcrLinkedRecordsCard({
           <button
             type="button"
             onClick={() =>
-              toast.info(`Navigating to Inspection ${record.sourceReference}`)
+              openPageViewer(`Navigating to Inspection ${record.sourceReference}`)
             }
             className="font-mono font-semibold text-foreground hover:text-cyan-600 transition-colors"
           >
@@ -93,7 +93,7 @@ export function NcrLinkedRecordsCard({
           <button
             type="button"
             onClick={() =>
-              toast.info("Viewing CAD Drawing DRW-EVSE-003 rev 2.1 (Housing Shell)")
+              openPageViewer("DRW-EVSE-003")
             }
             className="font-mono font-semibold text-foreground hover:text-orange-600 transition-colors"
           >

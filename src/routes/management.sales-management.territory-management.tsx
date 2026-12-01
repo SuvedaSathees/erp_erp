@@ -115,7 +115,7 @@ const initialTerritoriesData: Record<string, {
   KA: {
     name: "Karnataka State",
     code: "TERR-2026-002",
-    head: "Rajesh Hegde",
+    head: "—",
     area: "1,91,791 Sq. Km",
     quota: "₹5.20 Cr",
     quotaVal: 5.2,

@@ -219,8 +219,8 @@ export function LitigationTrackingPage() {
         </div>
 
         {/* Legal Privileged Banner */}
-        <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 p-4 text-xs text-purple-900 dark:text-purple-200 flex items-start gap-3">
-          <Scale className="h-4 w-4 shrink-0 text-purple-600 dark:text-purple-400 mt-0.5" />
+        <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 text-xs text-sky-900 dark:text-sky-200 flex items-start gap-3">
+          <Scale className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400 mt-0.5" />
           <div>
             <span className="font-semibold">Advocate-Client Privileged Work-Product:</span> This case tracking record maintains confidential litigation summaries, defense strategies, exposure estimates and hearing notes. Entries do not replace formal court e-filings or certified judicial orders.
           </div>

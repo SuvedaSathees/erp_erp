@@ -317,7 +317,7 @@ export const BCP_TEST_HISTORY: BCPTestRecord[] = [
 
 // EMERGENCY CONTACT REGISTER
 export const BCP_EMERGENCY_CONTACTS: BCPContactItem[] = [
-  { role: "Crisis Leader", primaryContact: "Arun Kumar (GM)", backupContact: "Ramesh S (Ops Head)", contactMethod: "Satellite Phone / Mobile 24x7", availability: "24x7 Continuous" },
+  { role: "Crisis Leader", primaryContact: "GM", backupContact: "Ramesh S (Ops Head)", contactMethod: "Satellite Phone / Mobile 24x7", availability: "24x7 Continuous" },
   { role: "Operations Lead", primaryContact: "", backupContact: "", contactMethod: "Emergency Radio / WhatsApp Crisis Cell", availability: "24x7 Continuous" },
   { role: "IT & DR Coordinator", primaryContact: "Vikram K (IT Head)", backupContact: "Lead DevOps Engineer", contactMethod: "PagerDuty / Direct Hotline", availability: "24x7 Continuous" },
   { role: "Cybersecurity Incident Lead", primaryContact: "Security Operations Center", backupContact: "CISO", contactMethod: "SOC Hotline / Signal Encrypted Call", availability: "24x7 Continuous" },
@@ -421,7 +421,7 @@ export const BCP_MAICW_FIELDS = [
   { field: "Business Unit", type: "Lookup", maicw: "M", description: "Affected business unit (EV Business)" },
   { field: "Location", type: "Lookup", maicw: "M", description: "Site / facility address (Chennai Plant)" },
   { field: "Plan Owner", type: "Lookup", maicw: "M", description: "Accountable plan owner (Ramesh S)" },
-  { field: "BCP Coordinator", type: "Lookup", maicw: "M", description: "Operational coordinator (Priya Sharma)" },
+  { field: "BCP Coordinator", type: "Lookup", maicw: "M", description: "Operational coordinator" },
   { field: "Risk Owner", type: "Lookup", maicw: "I", description: "Assigned risk owner (Vikram K)" },
   { field: "Effective Date", type: "Date", maicw: "M", description: "Plan effective date" },
   { field: "Review Date", type: "Date", maicw: "M", description: "Scheduled annual review date" },

@@ -24,6 +24,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/fire-noc")({
   head: () => ({
     meta: [
@@ -250,9 +251,7 @@ function FireNOCPage() {
   };
 
   const handlePreview = () => {
-    toast.info("Fire NOC Record Preview", {
-      description: `Applicant: ${applicant} | NOC: ${nocNumber || "Not issued"} | Status: ${applicationStatus}`,
-    });
+    openPageViewer("Preview Record");
   };
 
   const handleReset = () => {

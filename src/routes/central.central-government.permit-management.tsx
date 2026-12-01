@@ -129,7 +129,7 @@ export function PermitManagementPage() {
     approvedScope: "",
     inspectionFindings: "",
     // Section 4
-    permitOwner: "Suresh Kumar (Site Operations Lead)",
+    permitOwner: "Site Operations Lead",
     nextAction: "Submit formal application via central single window portal",
     internalNotes: "Reviewing CEA wireless high-power inductive coupling safety regulations.",
   };

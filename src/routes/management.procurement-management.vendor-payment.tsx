@@ -70,9 +70,10 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { savePageState } from "@/lib/pageActions";
+import { savePageState, savePageForm, readFileForRecord } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { downloadAttachment } from "@/lib/recordExport";
 // Vendor Payment & Disbursement Governance Module · Magnertia ERP
 export const Route = createFileRoute("/management/procurement-management/vendor-payment")({
   head: () => ({
@@ -247,13 +248,17 @@ function VendorPaymentPage() {
     toast.info("Invoice allocation removed.");
   };
 
-  const handleUploadDocument = (e: React.FormEvent) => {
+  const handleUploadDocument = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fileName = docUploadForm.name.trim() || `Payment_Doc_${Date.now()}.pdf`;
+    const picked = e.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    const stored = picked ? await readFileForRecord(picked) : null;
+    if (picked && !stored) return;
+    const fileName = picked?.name || docUploadForm.name.trim() || `Payment_Doc_${Date.now()}.pdf`;
     const newDoc = {
       id: documents.length + 1,
       name: fileName,
-      size: `${(Math.random() * 1.1 + 0.2).toFixed(1)} MB`,
+      ...(stored ? { dataUrl: stored.dataUrl } : {}),
+      size: stored?.size ?? "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
     };
     setDocuments([newDoc, ...documents]);
@@ -263,21 +268,7 @@ function VendorPaymentPage() {
   };
 
   const handleDownloadDocument = (fileName: string) => {
-    try {
-      const dummyContent = `MAGNERTIA ERP - VENDOR PAYMENT ATTACHMENT\nPayment Ref: VP-2026-000184\nVendor: ElectroMax Solutions Pvt. Ltd.\nFile: ${fileName}\nGenerated: ${new Date().toISOString()}\nStatus: Verified Bank / Tax Document\n\n[Authenticated via Magnertia Banking Gateway]`;
-      const blob = new Blob([dummyContent], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName.endsWith(".pdf") || fileName.endsWith(".xlsx") ? fileName : `${fileName}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success(`Downloaded '${fileName}'`);
-    } catch {
-      toast.info(`Downloading '${fileName}'...`);
-    }
+    void downloadAttachment(documents.find((d) => d.name === fileName) ?? fileName, "Vendor Payment");
   };
 
   const handleDeleteDocument = (id: number, name: string) => {
@@ -747,7 +738,7 @@ function VendorPaymentPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Vendor payment proposal generated!");
+                    savePageForm("Save & Queue for Approval");
                     setShowNewModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -781,7 +772,7 @@ function VendorPaymentPage() {
                 <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 space-y-1">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Beneficiary:</span>
-                    <strong className="text-foreground font-bold">ElectroMax Solutions Pvt. Ltd.</strong>
+                    <strong className="text-foreground font-bold">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Account / IFSC:</span>
@@ -809,7 +800,7 @@ function VendorPaymentPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Disbursement confirmed! UTR: HDFC20260614088921 generated.");
+                    savePageForm("Confirm Payout & Send UTR");
                     setShowProcessModal(false);
                   }}
                   className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"

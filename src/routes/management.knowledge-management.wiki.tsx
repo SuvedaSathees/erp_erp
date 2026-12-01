@@ -252,7 +252,7 @@ function WikiManagementPage() {
           <div className="bg-emerald-600 text-white px-6 py-2.5 flex items-center justify-between shadow-md rounded-md animate-fade-in text-sm font-medium">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-200" />
-              <span>Article submitted for SME Review (Priya Sharma). Notifications dispatched.</span>
+              <span>Article submitted for SME Review. Notifications dispatched.</span>
             </div>
             <button onClick={() => setSubmitSuccess(false)} className="text-emerald-200 hover:text-white cursor-pointer">
               <X className="h-4 w-4" />
@@ -264,7 +264,6 @@ function WikiManagementPage() {
         <KnowledgeSubmoduleHeader
           icon={BookOpen}
           title="Wiki Knowledge Base"
-          code="WIKI-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Collaborative Knowledge. Engineering Manuals. System Troubleshooting."
@@ -368,7 +367,7 @@ function WikiManagementPage() {
           {/* 6. User Satisfaction */}
           <div className="bg-card border border-border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
-              <div className="p-2 rounded-lg bg-purple-600 text-white">
+              <div className="p-2 rounded-lg bg-sky-600 text-white">
                 <Award className="h-4 w-4" />
               </div>
               <div className="text-right">
@@ -503,7 +502,7 @@ function WikiManagementPage() {
                   <div>
                     <label className="text-[10px] font-semibold text-slate-600">SME</label>
                     <div className="mt-0.5 flex items-center gap-1 bg-slate-50 border border-slate-200 rounded px-1.5 py-1 text-[11px]">
-                      <span className="h-4 w-4 rounded-full bg-purple-600 text-white text-[9px] font-bold flex items-center justify-center">
+                      <span className="h-4 w-4 rounded-full bg-sky-600 text-white text-[9px] font-bold flex items-center justify-center">
                         PS
                       </span>
                       <span className="truncate">{formData.subjectMatterExpert}</span>
@@ -594,7 +593,7 @@ function WikiManagementPage() {
                   </button>
                   <button
                     onClick={() => alert("AI Assistant analyzing article readability & technical completeness...")}
-                    className="px-2 py-0.5 rounded font-medium text-purple-700 hover:bg-purple-100 flex items-center gap-0.5"
+                    className="px-2 py-0.5 rounded font-medium text-sky-700 hover:bg-sky-100 flex items-center gap-0.5"
                   >
                     <Sparkles className="h-3 w-3" />
                     <span>AI Assist</span>
@@ -1045,27 +1044,27 @@ function WikiManagementPage() {
             </div>
 
             {/* SECTION 11: AI Insights (Col span 4) */}
-            <div className="lg:col-span-4 bg-white rounded-xl border border-purple-200 shadow-sm p-4 space-y-2 bg-gradient-to-br from-white to-purple-50/20">
-              <div className="flex items-center justify-between border-b border-purple-100 pb-1.5">
+            <div className="lg:col-span-4 bg-white rounded-xl border border-sky-200 shadow-sm p-4 space-y-2 bg-gradient-to-br from-white to-sky-50/20">
+              <div className="flex items-center justify-between border-b border-sky-100 pb-1.5">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-bold text-slate-900">11. AI Insights</span>
-                  <span className="px-1.5 py-0.2 bg-purple-100 text-purple-700 text-[9px] font-bold rounded">Beta</span>
+                  <span className="px-1.5 py-0.2 bg-sky-100 text-sky-700 text-[9px] font-bold rounded">Beta</span>
                 </div>
                 <button
                   onClick={() => alert("Viewing AI article recommendations...")}
-                  className="text-xs text-purple-600 hover:text-purple-700 font-medium"
+                  className="text-xs text-sky-600 hover:text-sky-700 font-medium"
                 >
                   View Insights
                 </button>
               </div>
               <div className="flex items-start gap-2 pt-0.5">
-                <div className="h-7 w-7 rounded-lg bg-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
+                <div className="h-7 w-7 rounded-lg bg-sky-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
                   <Sparkles className="h-3.5 w-3.5" />
                 </div>
                 <ul className="space-y-1 text-[11px] text-slate-700">
                   {WIKI_AI_INSIGHTS.map((insight, idx) => (
                     <li key={idx} className="flex items-start gap-1 leading-snug">
-                      <span className="text-purple-600 font-bold">•</span>
+                      <span className="text-sky-600 font-bold">•</span>
                       <span>{insight}</span>
                     </li>
                   ))}

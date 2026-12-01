@@ -128,7 +128,7 @@ function CircularScoreGauge({
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (score / 100) * circumference;
 
-  let scoreColor = "text-purple-600 stroke-purple-600 dark:text-purple-400 dark:stroke-purple-400";
+  let scoreColor = "text-sky-600 stroke-sky-600 dark:text-sky-400 dark:stroke-sky-400";
   if (score < 60) scoreColor = "text-amber-500 stroke-amber-500";
   if (score < 40) scoreColor = "text-rose-500 stroke-rose-500";
 
@@ -287,7 +287,7 @@ export function IndustrialDesignNewPage({
           {/* Row 1: Primary Title, Version, Status & Actions */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400 flex items-center justify-center font-bold shrink-0 border border-purple-200/50 dark:border-purple-800/50">
+              <div className="h-10 w-10 rounded-lg bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400 flex items-center justify-center font-bold shrink-0 border border-sky-200/50 dark:border-sky-800/50">
                 <Palette className="h-5 w-5" />
               </div>
               <div className="flex items-center gap-2.5 flex-wrap">
@@ -345,7 +345,7 @@ export function IndustrialDesignNewPage({
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
                   <DropdownMenuItem onClick={() => setCadRenderModalOpen(true)}>
-                    <Eye className="h-4 w-4 mr-2 text-purple-500" />
+                    <Eye className="h-4 w-4 mr-2 text-sky-500" />
                     Inspect Technical Spec
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setReportModalOpen(true)}>
@@ -500,7 +500,7 @@ export function IndustrialDesignNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Palette className="h-4 w-4 text-purple-600" />
+                    <Palette className="h-4 w-4 text-sky-600" />
                     Design Overview
                   </CardTitle>
                   <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-semibold">
@@ -572,7 +572,7 @@ export function IndustrialDesignNewPage({
                     </label>
                     <div className="flex flex-wrap gap-1.5 p-1.5 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-border min-h-[36px] items-center">
                       {formInput.targetUsers.map((user, i) => (
-                        <span key={i} className="bg-purple-50 text-purple-800 border border-purple-200 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-800 px-2.5 py-0.5 rounded text-xs font-bold shadow-2xs">
+                        <span key={i} className="bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-800 px-2.5 py-0.5 rounded text-xs font-bold shadow-2xs">
                           {user}
                         </span>
                       ))}
@@ -653,10 +653,10 @@ export function IndustrialDesignNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Palette className="h-4 w-4 text-purple-600" />
+                    <Palette className="h-4 w-4 text-sky-600" />
                     Aesthetics, Branding &amp; Visual Identity
                   </CardTitle>
-                  <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200 text-xs font-semibold">
+                  <Badge variant="outline" className="bg-sky-50 text-sky-700 border-sky-200 text-xs font-semibold">
                     Visual Score: {formInput.visualAppealScore}/100
                   </Badge>
                 </CardHeader>
@@ -1265,12 +1265,12 @@ export function IndustrialDesignNewPage({
           <DialogContent className="max-w-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Eye className="h-5 w-5 text-purple-600" />
+                <Eye className="h-5 w-5 text-sky-600" />
                 Parametric 3D CAD Render Package Spec
               </DialogTitle>
             </DialogHeader>
             <div className="h-64 bg-slate-950 rounded-xl p-6 flex flex-col items-center justify-center text-white gap-3 border border-slate-800">
-              <div className="h-16 w-16 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center border border-purple-500/30">
+              <div className="h-16 w-16 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center border border-sky-500/30">
                 <Palette className="h-8 w-8" />
               </div>
               <h3 className="text-base font-bold text-slate-100">Floor-Standing 1600mm Enclosure</h3>

@@ -23,6 +23,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/subsidy-management")({
   head: () => ({
     meta: [
@@ -201,9 +202,7 @@ function SubsidyManagementPage() {
   };
 
   const handlePreview = () => {
-    toast.info("Subsidy Record Preview", {
-      description: `Scheme: ${schemeName || "Not entered"} | Requested: ₹ ${requestedSubsidy || "—"} | Status: ${lifecycleStatus}`,
-    });
+    openPageViewer("Preview Record");
   };
 
   const handleReset = () => {

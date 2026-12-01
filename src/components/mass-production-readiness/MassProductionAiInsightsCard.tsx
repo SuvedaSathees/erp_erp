@@ -9,15 +9,15 @@ export const MassProductionAiInsightsCard: React.FC<MassProductionAiInsightsCard
   onJumpToAiSection,
 }) => {
   return (
-    <div className="bg-card text-card-foreground border border-purple-500/30 rounded-lg p-4 shadow-sm space-y-3 bg-gradient-to-br from-purple-500/5 via-card to-card">
+    <div className="bg-card text-card-foreground border border-sky-500/30 rounded-lg p-4 shadow-sm space-y-3 bg-gradient-to-br from-sky-500/5 via-card to-card">
       <div className="flex items-center justify-between border-b border-border/60 pb-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+          <Sparkles className="w-4 h-4 text-sky-600 dark:text-sky-400" />
           <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
             AI Readiness Insights
           </h3>
         </div>
-        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
+        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">
           Live
         </span>
       </div>
@@ -58,7 +58,7 @@ export const MassProductionAiInsightsCard: React.FC<MassProductionAiInsightsCard
         </div>
 
         <div className="flex items-start gap-2.5">
-          <TrendingUp className="w-4 h-4 text-purple-500 flex-shrink-0 mt-0.5" />
+          <TrendingUp className="w-4 h-4 text-sky-500 flex-shrink-0 mt-0.5" />
           <div>
             <span className="font-bold text-foreground block">AI Demand Forecast</span>
             <p className="text-[11px] text-muted-foreground">High demand expected in Q3-2024 (Increase 18%).</p>
@@ -69,7 +69,7 @@ export const MassProductionAiInsightsCard: React.FC<MassProductionAiInsightsCard
       <div className="border-t border-border/60 pt-2 text-right">
         <button
           onClick={onJumpToAiSection}
-          className="text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline inline-flex items-center gap-1"
+          className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1"
         >
           View Full AI Analysis →
         </button>

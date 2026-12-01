@@ -42,6 +42,7 @@ import {
 } from "@/services/communicationManagementService";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { savePageState, openPageViewer, savePageForm } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/communication-management/video-meetings")({
   head: () => ({
     meta: [
@@ -87,7 +88,7 @@ function VideoMeetingsPage() {
     setMeetingChat([
       ...meetingChat,
       {
-        sender: "Arun Kumar (You)",
+        sender: "You",
         time: "10:25 AM",
         text: chatInput.trim(),
       },
@@ -117,11 +118,10 @@ function VideoMeetingsPage() {
         <CommunicationSubmoduleHeader
           icon={Video}
           title="Video Meetings"
-          code="MTG-2026-001"
           version="v1.0"
           status="Active"
           onSave={() => showToast("Meeting record saved to vault")}
-          onSubmit={() => showToast("Meeting minutes and action items submitted")}
+          onSubmit={() => void savePageState("Meeting minutes and action items submitted")}
           onGenerateReport={() => showToast("Exporting Meeting Minutes (MoM)")}
           moreActions={[
             {
@@ -152,7 +152,7 @@ function VideoMeetingsPage() {
 
             {/* 2. This Month */}
             <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
                 <Users className="h-5 w-5" />
               </div>
               <div>
@@ -281,7 +281,7 @@ function VideoMeetingsPage() {
                   <div>
                     <span className="text-[11px] text-slate-400 block">Host</span>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="h-5 w-5 rounded-full bg-purple-600 text-white text-[9px] font-bold flex items-center justify-center">PS</span>
+                      <span className="h-5 w-5 rounded-full bg-sky-600 text-white text-[9px] font-bold flex items-center justify-center">PS</span>
                       <span className="font-medium text-slate-800">{MOCK_ACTIVE_MEETING.host}</span>
                     </div>
                   </div>
@@ -356,18 +356,18 @@ function VideoMeetingsPage() {
                     </div>
                     <div className="absolute bottom-2 left-2 flex items-center gap-1.5 bg-black/60 px-2 py-0.5 rounded text-[10px] text-white">
                       <Mic className="h-3 w-3 text-emerald-400" />
-                      <span>Arun Kumar (You)</span>
+                      <span>You</span>
                     </div>
                   </div>
 
                   {/* Tile 2: Priya Sharma (Host) */}
                   <div className="relative rounded-lg overflow-hidden bg-slate-800 border border-slate-700 flex items-center justify-center">
-                    <div className="h-16 w-16 rounded-full bg-linear-to-br from-purple-600 to-pink-700 text-white font-bold text-lg flex items-center justify-center shadow-lg">
+                    <div className="h-16 w-16 rounded-full bg-linear-to-br from-sky-600 to-pink-700 text-white font-bold text-lg flex items-center justify-center shadow-lg">
                       PS
                     </div>
                     <div className="absolute bottom-2 left-2 flex items-center gap-1.5 bg-black/60 px-2 py-0.5 rounded text-[10px] text-white">
                       <Mic className="h-3 w-3 text-emerald-400" />
-                      <span>Priya Sharma</span>
+                      <span>—</span>
                     </div>
                   </div>
 
@@ -479,21 +479,21 @@ function VideoMeetingsPage() {
                     <Circle className={`h-4 w-4 ${isRecording ? "fill-red-500 animate-pulse" : ""}`} />
                   </button>
                   <button
-                    onClick={() => showToast("Opening Participant List")}
+                    onClick={() => openPageViewer("Opening Participant List")}
                     className="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white"
                     title="Participants"
                   >
                     <Users className="h-4 w-4" />
                   </button>
                   <button
-                    onClick={() => showToast("Opening Chat Panel")}
+                    onClick={() => openPageViewer("Opening Chat Panel")}
                     className="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white"
                     title="Chat"
                   >
                     <MessageSquare className="h-4 w-4" />
                   </button>
                   <button
-                    onClick={() => showToast("Leaving Meeting Session")}
+                    onClick={() => openPageViewer("Leave")}
                     className="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md cursor-pointer"
                   >
                     Leave
@@ -675,15 +675,15 @@ function VideoMeetingsPage() {
             </div>
 
             {/* AI Meeting Assistant (Beta) */}
-            <div className="bg-linear-to-r from-purple-900 via-indigo-950 to-slate-950 text-white p-5 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-linear-to-r from-sky-900 via-indigo-950 to-slate-950 text-white p-5 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-400/30 flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center shrink-0">
                   <Sparkles className="h-5 w-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-bold text-sm">AI Meeting Assistant</h4>
-                    <span className="bg-purple-500/30 text-purple-200 text-[10px] font-bold px-2 py-0.2 rounded-full border border-purple-400/30">
+                    <span className="bg-sky-500/30 text-sky-200 text-[10px] font-bold px-2 py-0.2 rounded-full border border-sky-400/30">
                       Beta
                     </span>
                   </div>
@@ -695,7 +695,7 @@ function VideoMeetingsPage() {
 
               <button
                 type="button"
-                onClick={() => showToast("AI Meeting Summary Generated with 4 Action Items")}
+                onClick={() => savePageForm("Summarize Meeting")}
                 className="bg-white text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-lg text-xs font-bold transition shadow-xs cursor-pointer"
               >
                 Summarize Meeting

@@ -69,9 +69,10 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { openPageForm, savePageState } from "@/lib/pageActions";
+import { openPageForm, savePageState, savePageForm, readFileForRecord } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { downloadAttachment } from "@/lib/recordExport";
 // Contract Management Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/contract-management")({
   head: () => ({
@@ -208,12 +209,16 @@ function ContractManagementPage() {
     setShowApproveModal(true);
   };
 
-  const handleUploadDocument = (e: React.FormEvent) => {
+  const handleUploadDocument = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fileName = docUploadForm.name.trim() || `Contract_Doc_${Date.now()}.pdf`;
+    const picked = e.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    const stored = picked ? await readFileForRecord(picked) : null;
+    if (picked && !stored) return;
+    const fileName = picked?.name || docUploadForm.name.trim() || `Contract_Doc_${Date.now()}.pdf`;
     const newDoc: ContractDoc = {
       id: documents.length + 1,
       name: fileName,
+      ...(stored ? { dataUrl: stored.dataUrl } : {}),
       version: docUploadForm.version || "1.0",
       uploadedOn: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       status: docUploadForm.status,
@@ -225,21 +230,7 @@ function ContractManagementPage() {
   };
 
   const handleDownloadDocument = (fileName: string) => {
-    try {
-      const dummyContent = `MAGNERTIA ERP - CONTRACT DOCUMENT ATTACHMENT\nContract Ref: CNT-2026-000084\nTitle: Smart EV Charging Infrastructure Supply Agreement\nVendor: ElectroMax Solutions Pvt. Ltd.\nFile: ${fileName}\nGenerated: ${new Date().toISOString()}\nStatus: Verified Legal Contract\n\n[Authenticated via Magnertia Legal Gateway]`;
-      const blob = new Blob([dummyContent], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName.endsWith(".pdf") || fileName.endsWith(".docx") ? fileName : `${fileName}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success(`Downloaded '${fileName}'`);
-    } catch {
-      toast.info(`Downloading '${fileName}'...`);
-    }
+    void downloadAttachment(documents.find((d) => d.name === fileName) ?? fileName, "Contract Management");
   };
 
   const handleDeleteDocument = (id: number, name: string) => {
@@ -747,7 +738,7 @@ function ContractManagementPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Contract draft initialized!");
+                    savePageForm("Create & Initiate Review");
                     setShowNewModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -796,7 +787,7 @@ function ContractManagementPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Legal review requested.");
+                    savePageForm("Send to Legal");
                     setShowReviewModal(false);
                   }}
                   className="rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-700 cursor-pointer"
@@ -829,7 +820,7 @@ function ContractManagementPage() {
               <div className="space-y-2 text-xs">
                 <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 space-y-1">
                   <div>Contract Value: <strong className="text-emerald-700 dark:text-emerald-300 font-bold">—</strong></div>
-                  <div>Approver: <strong>Rahul Sharma (Procurement Head)</strong></div>
+                  <div>Approver: <strong>Procurement Head</strong></div>
                   <div>Digital Signatures: <strong>Both Parties Verified</strong></div>
                 </div>
               </div>
@@ -845,7 +836,7 @@ function ContractManagementPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Contract CNT-2026-000084 activated!");
+                    savePageForm("Approve & Activate");
                     setShowApproveModal(false);
                   }}
                   className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"

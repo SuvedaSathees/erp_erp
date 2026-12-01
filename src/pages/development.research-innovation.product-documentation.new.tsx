@@ -87,7 +87,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Progress } from "@/components/ui/progress";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageViewer, logPageAction } from "@/lib/pageActions";
+import { openPageViewer, logPageAction, savePageForm } from "@/lib/pageActions";
 
 export function ProductDocumentationFormPage(props: { breadcrumb?: string; tabs?: ReactNode } = {}) {
   return <ProductDocumentationPage {...props} />;
@@ -174,7 +174,7 @@ function getFileIcon(type?: string, name?: string) {
     return <FileText className="h-4 w-4 text-blue-500 shrink-0" />;
   }
   if (n.endsWith(".js") || n.endsWith(".ts") || n.endsWith(".py") || n.endsWith(".cpp")) {
-    return <FileCode className="h-4 w-4 text-purple-500 shrink-0" />;
+    return <FileCode className="h-4 w-4 text-sky-500 shrink-0" />;
   }
   return <FileText className="h-4 w-4 text-blue-500 shrink-0" />;
 }
@@ -598,7 +598,7 @@ export function ProductDocumentationPage({
                     Download Release Package (.ZIP)
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setShowAiAnalyzerModal(true)} className="gap-2 cursor-pointer">
-                    <Sparkles className="h-4 w-4 text-purple-600" />
+                    <Sparkles className="h-4 w-4 text-sky-600" />
                     Run AI Document Analysis
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setShowHistoryDrawer(true)} className="gap-2 cursor-pointer">
@@ -960,10 +960,6 @@ export function ProductDocumentationPage({
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    triggerBrowserDownload(
-                                      doc.name,
-                                      `=======================================================\nDOCUMENT: ${doc.name}\nVERSION: ${doc.version}\nSTREAM: Engineering Documentation\nPRODUCT: ${rec.productName}\nINTEGRITY SHA-256: 7a9e102f89b456da87ec1209fb342e67a41289de6b2019f8564\nSTATUS: Active & Verified\n=======================================================`
-                                    );
                                     void downloadAttachment(doc);
                                   }}
                                   className="text-slate-500 hover:text-blue-600 transition-colors p-1 cursor-pointer"
@@ -1035,10 +1031,6 @@ export function ProductDocumentationPage({
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    triggerBrowserDownload(
-                                      doc.name,
-                                      `=======================================================\nDOCUMENT: ${doc.name}\nVERSION: ${doc.version}\nSTREAM: Manufacturing Documentation\nPRODUCT: ${rec.productName}\nINTEGRITY SHA-256: 7a9e102f89b456da87ec1209fb342e67a41289de6b2019f8564\nSTATUS: Active & Verified\n=======================================================`
-                                    );
                                     void downloadAttachment(doc);
                                   }}
                                   className="text-slate-500 hover:text-blue-600 transition-colors p-1 cursor-pointer"
@@ -1110,10 +1102,6 @@ export function ProductDocumentationPage({
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    triggerBrowserDownload(
-                                      doc.name,
-                                      `=======================================================\nDOCUMENT: ${doc.name}\nVERSION: ${doc.version}\nSTREAM: Quality & Compliance Documentation\nPRODUCT: ${rec.productName}\nINTEGRITY SHA-256: 7a9e102f89b456da87ec1209fb342e67a41289de6b2019f8564\nSTATUS: Active & Verified\n=======================================================`
-                                    );
                                     void downloadAttachment(doc);
                                   }}
                                   className="text-slate-500 hover:text-blue-600 transition-colors p-1 cursor-pointer"
@@ -1185,10 +1173,6 @@ export function ProductDocumentationPage({
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    triggerBrowserDownload(
-                                      doc.name,
-                                      `=======================================================\nDOCUMENT: ${doc.name}\nVERSION: ${doc.version}\nSTREAM: Customer Documentation\nPRODUCT: ${rec.productName}\nINTEGRITY SHA-256: 7a9e102f89b456da87ec1209fb342e67a41289de6b2019f8564\nSTATUS: Active & Verified\n=======================================================`
-                                    );
                                     void downloadAttachment(doc);
                                   }}
                                   className="text-slate-500 hover:text-blue-600 transition-colors p-1 cursor-pointer"
@@ -1354,8 +1338,8 @@ export function ProductDocumentationPage({
                         </div>
                         <CardTitle className="text-base font-bold">AI Documentation Assessment</CardTitle>
                       </div>
-                      <Badge className="bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 gap-1 border-purple-200">
-                        <Sparkles className="h-3 w-3 text-purple-600" />
+                      <Badge className="bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 gap-1 border-sky-200">
+                        <Sparkles className="h-3 w-3 text-sky-600" />
                         AI Agent Generated
                       </Badge>
                     </div>
@@ -1415,7 +1399,7 @@ export function ProductDocumentationPage({
                       </div>
 
                       {/* AI Graphic Icon Card */}
-                      <div className="md:col-span-3 flex flex-col items-center justify-center rounded-xl bg-gradient-to-b from-purple-50 to-blue-50 dark:from-slate-800 dark:to-slate-900 border border-purple-200/60 dark:border-slate-700 p-4 text-center">
+                      <div className="md:col-span-3 flex flex-col items-center justify-center rounded-xl bg-gradient-to-b from-sky-50 to-blue-50 dark:from-slate-800 dark:to-slate-900 border border-sky-200/60 dark:border-slate-700 p-4 text-center">
                         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white font-bold shadow-sm mb-2">
                           AI
                         </div>
@@ -1543,10 +1527,6 @@ export function ProductDocumentationPage({
                             <button
                               type="button"
                               onClick={() => {
-                                triggerBrowserDownload(
-                                  att.name,
-                                  `=======================================================\nATTACHMENT: ${att.name}\nTYPE: ${att.type}\nSIZE: ${att.size}\nDOCUMENT RECORD: ${rec.documentationId}\nPRODUCT: ${rec.productName}\nINTEGRITY SHA-256: 4f8b92c10a8d76ef32a19e830c239d48291a0c847d9b23e4\nSTATUS: Attached to Master Dossier\n=======================================================`
-                                );
                                 void downloadAttachment(att);
                               }}
                               className="p-1 text-slate-500 hover:text-blue-600 transition-colors cursor-pointer"
@@ -1897,7 +1877,7 @@ export function ProductDocumentationPage({
               size="sm"
               className="bg-blue-600 text-white"
               onClick={() => {
-                toast.success("Document created and opened in authoring editor!");
+                savePageForm("Create Document");
                 setShowCreateDocDialog(false);
               }}
             >
@@ -1925,7 +1905,7 @@ export function ProductDocumentationPage({
                 <p className="font-bold text-slate-800 dark:text-slate-200">ISO 9001 Technical Construction Dossier</p>
                 <p className="text-[11px] text-muted-foreground">Standard template for certification readiness.</p>
               </div>
-              <Button size="sm" variant="outline" onClick={() => { toast.success("Template applied!"); setShowTemplatesDialog(false); }}>
+              <Button size="sm" variant="outline" onClick={() => { savePageForm("Use Template"); setShowTemplatesDialog(false); }}>
                 Use Template
               </Button>
             </div>
@@ -1934,7 +1914,7 @@ export function ProductDocumentationPage({
                 <p className="font-bold text-slate-800 dark:text-slate-200">IEC 61851 Customer User Manual</p>
                 <p className="text-[11px] text-muted-foreground">Pre-formatted user guide template with safety callouts.</p>
               </div>
-              <Button size="sm" variant="outline" onClick={() => { toast.success("Template applied!"); setShowTemplatesDialog(false); }}>
+              <Button size="sm" variant="outline" onClick={() => { savePageForm("Use Template"); setShowTemplatesDialog(false); }}>
                 Use Template
               </Button>
             </div>
@@ -1947,7 +1927,7 @@ export function ProductDocumentationPage({
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-purple-600" />
+              <Sparkles className="h-5 w-5 text-sky-600" />
               AI Documentation Intelligence Agent
             </DialogTitle>
             <DialogDescription>
@@ -1955,9 +1935,9 @@ export function ProductDocumentationPage({
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-3 text-xs">
-            <div className="p-3 bg-purple-50 dark:bg-purple-950/40 rounded-lg border border-purple-200">
-              <p className="font-bold text-purple-900 dark:text-purple-300">Analysis Summary</p>
-              <p className="text-purple-800 dark:text-purple-200 mt-1">
+            <div className="p-3 bg-sky-50 dark:bg-sky-950/40 rounded-lg border border-sky-200">
+              <p className="font-bold text-sky-900 dark:text-sky-300">Analysis Summary</p>
+              <p className="text-sky-800 dark:text-sky-200 mt-1">
                 AI verified 25 uploaded files. All cross-references between PRD and Schematics match perfectly. Score: <strong>—</strong>.
               </p>
             </div>
@@ -1967,7 +1947,7 @@ export function ProductDocumentationPage({
             </div>
           </div>
           <DialogFooter>
-            <Button size="sm" className="bg-purple-600 text-white" onClick={() => setShowAiAnalyzerModal(false)}>
+            <Button size="sm" className="bg-sky-600 text-white" onClick={() => setShowAiAnalyzerModal(false)}>
               Close Analysis
             </Button>
           </DialogFooter>
@@ -2196,10 +2176,6 @@ export function ProductDocumentationPage({
                 size="sm"
                 className="bg-blue-600 hover:bg-blue-700 text-white gap-1.5"
                 onClick={() => {
-                  triggerBrowserDownload(
-                    selectedDocument.name,
-                    `DOCUMENT: ${selectedDocument.name}\nTYPE: ${selectedDocument.type}\nPRODUCT: ${rec.productName}\nSTATUS: Verified Master Dossier\n=======================================================`
-                  );
                   void downloadAttachment(selectedDocument);
                 }}
               >
@@ -2281,7 +2257,7 @@ export function ProductDocumentationPage({
 
             <div className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-border space-y-1">
               <div className="flex justify-between items-center font-bold">
-                <span className="text-purple-600 font-mono">{rec.eco}</span>
+                <span className="text-sky-600 font-mono">{rec.eco}</span>
                 <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-950/60 text-[10px]">Released</Badge>
               </div>
               <p className="font-semibold text-foreground">ECO Order Release & Service Manual Alignment</p>

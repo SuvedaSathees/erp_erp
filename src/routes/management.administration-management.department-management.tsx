@@ -48,6 +48,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/administration-management/department-management")({
   head: () => ({
     meta: [
@@ -193,7 +194,7 @@ function DepartmentManagementPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => showNotification("Department configuration preview generated.")}
+              onClick={() => openPageViewer("Preview Department")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5 text-primary" />
@@ -201,7 +202,7 @@ function DepartmentManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Department validation complete: 0 process or budget gaps detected.")}
+              onClick={() => savePageForm("Validate Department")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-blue-500" />
@@ -209,7 +210,7 @@ function DepartmentManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Department Master record saved successfully.")}
+              onClick={() => void savePageState("Department Master record saved")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -217,7 +218,7 @@ function DepartmentManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Submitted for Function Head & Executive Review.")}
+              onClick={() => void savePageState("Submit for Approval")}
               className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white shadow-xs hover:bg-emerald-700 transition-colors cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
@@ -670,7 +671,7 @@ function DepartmentManagementPage() {
               <div className="flex items-center justify-between border-b border-border/60 pb-2">
                 <h4 className="text-xs font-bold text-foreground">Department Personnel Directory ({peopleRoster.length} Members)</h4>
                 <button
-                  onClick={() => showNotification("Add staff requisition opened.")}
+                  onClick={() => savePageForm("Add Member")}
                   className="px-2.5 py-1 text-xs font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 cursor-pointer shadow-xs"
                 >
                   + Add Member
@@ -1128,7 +1129,7 @@ function DepartmentManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Rahul Sharma</span> | Created By: <span className="font-sans font-semibold text-foreground">Rahul Sharma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

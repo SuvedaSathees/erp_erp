@@ -62,7 +62,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for submission", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Logged", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup Selector", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -908,9 +908,9 @@ function MarketResearchPageForm() {
             <div id="sec-industry-tech" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-border">
                   <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                    <Cpu className="h-4 w-4 text-purple-600" /> Industry & Technology Trends
+                    <Cpu className="h-4 w-4 text-sky-600" /> Industry & Technology Trends
                   </h3>
-                  <span className="text-xs font-semibold text-purple-600">Trends Score: {formData.trendsScore}/100</span>
+                  <span className="text-xs font-semibold text-sky-600">Trends Score: {formData.trendsScore}/100</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1029,7 +1029,7 @@ function MarketResearchPageForm() {
 
                 <div className="rounded-lg border border-border bg-card p-3.5 space-y-1">
                   <span className="font-bold text-foreground flex items-center gap-1.5">
-                    <PieChart className="h-3.5 w-3.5 text-purple-600" /> AI Opportunity Mapping
+                    <PieChart className="h-3.5 w-3.5 text-sky-600" /> AI Opportunity Mapping
                   </span>
                   <p className="text-muted-foreground leading-relaxed">
                     High opportunity in commercial fleets and urban areas.

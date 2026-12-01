@@ -19,7 +19,7 @@ export const MassProductionHorizontalBarChart: React.FC<MassProductionHorizontal
   const data = [
     { name: "Manufacturing", score: manufacturingScore, color: "#10b981" },
     { name: "Quality", score: qualityScore, color: "#2563eb" },
-    { name: "Supply Chain", score: supplyChainScore, color: "#9333ea" },
+    { name: "Supply Chain", score: supplyChainScore, color: "#0284c7" },
     { name: "Operations", score: operationsScore, color: "#f97316" },
     { name: "AI Readiness", score: aiReadinessScore, color: "#14b8a6" },
   ];

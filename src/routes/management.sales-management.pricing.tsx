@@ -34,6 +34,7 @@ import { SalesManagementTabBar } from "@/components/erp/SalesManagementTabBar";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
 
+import { savePageForm } from "@/lib/pageActions";
 export const Route = createFileRoute(
   "/management/sales-management/pricing"
 )({
@@ -120,7 +121,7 @@ function PricingComponent() {
       )
     );
     setIsApprovalOpen(false);
-    toast.success("Price List approved by Commercial Board! Ready for publication.");
+    savePageForm("Approve & Sign Off");
   };
 
   const handleAddSku = (e: React.FormEvent) => {
@@ -826,7 +827,7 @@ function PricingComponent() {
                   </div>
                   <div className="flex justify-between text-slate-700">
                     <span>Pricing Committee Reviewers:</span>
-                    <span className="font-semibold text-slate-900 text-right">Ananya Roy (CMO) &amp; Kavita Krishnan (VP Pricing)</span>
+                    <span className="font-semibold text-slate-900 text-right">CMO &amp; VP Pricing</span>
                   </div>
                 </div>
 

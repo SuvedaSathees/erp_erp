@@ -64,9 +64,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { savePageState } from "@/lib/pageActions";
+import { savePageState, savePageForm, readFileForRecord } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { VendorOptions } from "@/components/erp/VendorOptions";
+import { downloadAttachment } from "@/lib/recordExport";
 // Vendor Quotation Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/vendor-quotation")({
   head: () => ({
@@ -183,7 +185,7 @@ function VendorQuotationPage() {
 
   // New Quotation Form State
   const [newQuoteForm, setNewQuoteForm] = useState({
-    vendor: "ElectroMax Solutions Pvt. Ltd.",
+    vendor: "",
     vendorCode: "",
     rfqNumber: "",
     quotationNumber: "",
@@ -210,17 +212,21 @@ function VendorQuotationPage() {
     uploadedBy: "",
   });
 
-  const handleUploadDocument = (e: React.FormEvent) => {
+  const handleUploadDocument = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fileName = docUploadForm.name.trim() || `VQ_Doc_${Date.now()}.pdf`;
+    const picked = e.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    const stored = picked ? await readFileForRecord(picked) : null;
+    if (picked && !stored) return;
+    const fileName = picked?.name || docUploadForm.name.trim() || `VQ_Doc_${Date.now()}.pdf`;
     const newDoc: VendorAttachment = {
       id: attachments.length + 1,
       name: fileName,
+      ...(stored ? { dataUrl: stored.dataUrl } : {}),
       type: docUploadForm.type,
-      size: `${(Math.random() * 1.5 + 0.4).toFixed(1)} MB`,
+      size: stored?.size ?? "",
       uploadedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       uploadedBy: docUploadForm.uploadedBy || "",
-      status: "Verified",
+      status: "Under Review",
     };
     setAttachments([newDoc, ...attachments]);
     setShowUploadDocModal(false);
@@ -229,21 +235,7 @@ function VendorQuotationPage() {
   };
 
   const handleDownloadDocument = (fileName: string) => {
-    try {
-      const dummyContent = `MAGNERTIA ERP - VENDOR QUOTATION ATTACHMENT\nQuote Ref: EM-Q-2026-126\nFile Name: ${fileName}\nVendor: ElectroMax Solutions Pvt. Ltd.\nGenerated: ${new Date().toISOString()}\nStatus: Verified Document\n\n[Content authenticated via Magnertia ECM Gateway]`;
-      const blob = new Blob([dummyContent], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName.endsWith(".pdf") || fileName.endsWith(".xlsx") ? fileName : `${fileName}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success(`Downloaded '${fileName}'`);
-    } catch {
-      toast.info(`Downloading '${fileName}'...`);
-    }
+    void downloadAttachment(attachments.find((d) => d.name === fileName) ?? fileName, "Vendor Quotation");
   };
 
   const handleDeleteDocument = (id: number, name: string) => {
@@ -694,7 +686,7 @@ function VendorQuotationPage() {
                   <label className="text-muted-foreground font-medium block mb-1">Vendor *</label>
                   <input
                     type="text"
-                    defaultValue="ElectroMax Solutions Pvt. Ltd."
+                    defaultValue=""
                     className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold"
                   />
                 </div>
@@ -738,7 +730,7 @@ function VendorQuotationPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("New vendor quotation recorded successfully!");
+                    savePageForm("Save & Add Line Items");
                     setShowNewQuoteModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -795,7 +787,7 @@ function VendorQuotationPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Quotation validation audit logged.");
+                    savePageForm("Confirm Validation");
                     setShowValidationModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -1149,25 +1141,10 @@ function VendorQuotationPage() {
                     <label className="text-muted-foreground font-medium block mb-1">Vendor Name *</label>
                     <select
                       value={newQuoteForm.vendor}
-                      onChange={(e) => {
-                        const vendorMap: Record<string, string> = {
-                          "ElectroMax Solutions Pvt. Ltd.": "VEN-EMS-001",
-                          "PowerGrid Components Ltd.": "VEN-PGC-002",
-                          "VoltTech Engineers LLP": "VEN-VTE-003",
-                          "Techno Electric Solutions": "VEN-TES-004",
-                        };
-                        setNewQuoteForm({
-                          ...newQuoteForm,
-                          vendor: e.target.value,
-                          vendorCode: vendorMap[e.target.value] || "VEN-GEN-001",
-                        });
-                      }}
+                      onChange={(e) => setNewQuoteForm({ ...newQuoteForm, vendor: e.target.value })}
                       className="w-full rounded-lg border border-border bg-background p-2.5 text-foreground font-semibold cursor-pointer"
                     >
-                      <option>ElectroMax Solutions Pvt. Ltd.</option>
-                      <option>PowerGrid Components Ltd.</option>
-                      <option>VoltTech Engineers LLP</option>
-                      <option>Techno Electric Solutions</option>
+                      <VendorOptions current={newQuoteForm.vendor} />
                     </select>
                   </div>
 

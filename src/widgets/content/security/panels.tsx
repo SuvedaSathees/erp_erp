@@ -326,7 +326,7 @@ export const SecurityAiIntelligenceWidget = memo(function SecurityAiIntelligence
     <div className="flex h-full flex-col justify-between p-5 bg-card rounded-2xl border border-border">
       <div className="flex items-center justify-between pb-3 border-b border-border">
         <div className="flex items-center gap-2">
-          <div className="h-7 w-7 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+          <div className="h-7 w-7 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
             <Sparkles className="h-4 w-4" />
           </div>
           <div>
@@ -338,7 +338,7 @@ export const SecurityAiIntelligenceWidget = memo(function SecurityAiIntelligence
             </p>
           </div>
         </div>
-        <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/10 text-purple-600 border border-purple-500/20">
+        <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/10 text-sky-600 border border-sky-500/20">
           Live Model Active
         </span>
       </div>
@@ -376,7 +376,7 @@ export const SecurityAiIntelligenceWidget = memo(function SecurityAiIntelligence
 
       <div className="pt-2 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
         <span>Zero hallucinations: All recommendations link to audit trail evidence</span>
-        <span className="text-purple-600 font-semibold cursor-pointer">Configure AI Guardrails →</span>
+        <span className="text-sky-600 font-semibold cursor-pointer">Configure AI Guardrails →</span>
       </div>
     </div>
   );

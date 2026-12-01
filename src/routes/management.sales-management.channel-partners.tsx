@@ -44,7 +44,7 @@ import {
 import { AppShell } from "@/components/erp/AppShell";
 import { SalesManagementTabBar } from "@/components/erp/SalesManagementTabBar";
 import { cn } from "@/lib/utils";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute(
   "/management/sales-management/channel-partners"
@@ -134,7 +134,7 @@ function ChannelPartnersComponent() {
   const handleAllocateStock = (e: React.FormEvent) => {
     e.preventDefault();
     setIsStockModalOpen(false);
-    toast.success("Buffer stock allocation request sent to Bangalore Central Warehouse!");
+    savePageForm("Buffer stock allocation request sent to Bangalore Central Warehouse");
   };
 
   const filteredProducts = products.filter(

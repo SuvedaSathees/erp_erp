@@ -109,7 +109,7 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageFiles, openQuickActions, openPageViewer, logPageAction, savePageState } from "@/lib/pageActions";
+import { openPageFiles, openQuickActions, openPageViewer, logPageAction, savePageState, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/management/hrm-management/competency-form")({
   head: () => ({
@@ -268,7 +268,7 @@ function CompetencyFormPage() {
               <div className="px-2.5 whitespace-nowrap">
                 <span className="text-[10px] text-muted-foreground">Assessed By</span>
                 <div className="font-bold text-slate-900 mt-0.5">
-                  <div>Arun Kumar</div>
+                  <div>—</div>
                   <div className="text-[9px] text-muted-foreground font-normal">Engineering Manager</div>
                 </div>
               </div>
@@ -620,7 +620,7 @@ function CompetencyFormPage() {
                   <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-100">
                     <div>
                       <div className="font-bold text-slate-900">Manager Evaluation</div>
-                      <div className="text-[8px] text-muted-foreground">Arun Kumar (Engineering Manager)</div>
+                      <div className="text-[8px] text-muted-foreground">Engineering Manager</div>
                     </div>
                     <span className="font-mono font-extrabold text-sm text-slate-900">—</span>
                   </div>
@@ -694,7 +694,7 @@ function CompetencyFormPage() {
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="font-bold text-slate-900">FY 2023-24 Annual Assessment (4.1 / 5)</div>
-                      <div className="text-[8px] text-slate-400 font-mono">14 May 2024 • Assessed by Arun Kumar</div>
+                      <div className="text-[8px] text-slate-400 font-mono">14 May 2024 • Assessed</div>
                     </div>
                   </div>
 
@@ -702,7 +702,7 @@ function CompetencyFormPage() {
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="font-bold text-slate-900">Mid-Year Review FY24 (3.9 / 5)</div>
-                      <div className="text-[8px] text-slate-400 font-mono">15 Nov 2023 • Assessed by Arun Kumar</div>
+                      <div className="text-[8px] text-slate-400 font-mono">15 Nov 2023 • Assessed</div>
                     </div>
                   </div>
 
@@ -710,7 +710,7 @@ function CompetencyFormPage() {
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
                       <div className="font-bold text-slate-900">FY 2022-23 Annual Assessment (3.7 / 5)</div>
-                      <div className="text-[8px] text-slate-400 font-mono">10 May 2023 • Assessed by Arun Kumar</div>
+                      <div className="text-[8px] text-slate-400 font-mono">10 May 2023 • Assessed</div>
                     </div>
                   </div>
                 </div>
@@ -1005,7 +1005,7 @@ function CompetencyFormPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsNewAssessmentModalOpen(false);
-                toast.success("Competency assessment saved successfully.");
+                savePageForm("Competency assessment saved");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1082,7 +1082,7 @@ function CompetencyFormPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsEvidenceModalOpen(false);
-                toast.success("Competency evidence uploaded and tagged.");
+                openPageFiles("Competency evidence uploaded and tagged");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -1147,7 +1147,7 @@ function CompetencyFormPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsDevPlanModalOpen(false);
-                toast.success("Development action plan created and assigned.");
+                savePageForm("Development action plan created and assigned");
               }}
               className="space-y-3.5 text-xs"
             >

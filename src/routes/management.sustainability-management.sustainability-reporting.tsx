@@ -50,6 +50,8 @@ import { SustainabilitySubmoduleHeader } from "@/components/erp/SustainabilitySu
 import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 
+import { savePageForm } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 interface MaterialTopic {
   id: string;
   topic: string;
@@ -97,7 +99,7 @@ function SustainabilityReportingPage() {
     }
 
     setShowAddModal(false);
-    showToast(`Draft report '${newReport.title}' initialized in 7-Step Workflow.`);
+    savePageForm("Request");
   };
 
   return (
@@ -203,12 +205,12 @@ function SustainabilityReportingPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Active Initiatives</span>
-              <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                 <Sparkles className="h-4 w-4" />
               </div>
             </div>
             <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">—</div>
-            <div className="text-[11px] font-semibold text-purple-600 mt-1">Across E, S & G</div>
+            <div className="text-[11px] font-semibold text-sky-600 mt-1">Across E, S & G</div>
           </div>
 
           {/* Card 6: Third-Party Assurance Coverage */}
@@ -261,7 +263,7 @@ function SustainabilityReportingPage() {
 
               <div>
                 <span className="text-slate-400 block text-[11px]">Lead Author / CSO</span>
-                <span className="font-semibold text-slate-800">Dr. Vikram Patel (Chief Sustainability Officer)</span>
+                <span className="font-semibold text-slate-800">Chief Sustainability Officer</span>
               </div>
 
               <div>
@@ -308,8 +310,8 @@ function SustainabilityReportingPage() {
                   <span className="flex items-center gap-1 text-blue-600">
                     <span className="h-2 w-2 rounded-full bg-blue-600" /> Soc (94%)
                   </span>
-                  <span className="flex items-center gap-1 text-purple-600">
-                    <span className="h-2 w-2 rounded-full bg-purple-600" /> Gov (98%)
+                  <span className="flex items-center gap-1 text-sky-600">
+                    <span className="h-2 w-2 rounded-full bg-sky-600" /> Gov (98%)
                   </span>
                 </div>
               </div>
@@ -323,7 +325,7 @@ function SustainabilityReportingPage() {
                     <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderRadius: "8px", border: "1px solid #e2e8f0", fontSize: "12px" }} />
                     <Line type="monotone" dataKey="environmental" name="Environmental" stroke="#10b981" strokeWidth={2.5} dot={{ r: 3 }} />
                     <Line type="monotone" dataKey="social" name="Social" stroke="#2563eb" strokeWidth={2.5} dot={{ r: 3 }} />
-                    <Line type="monotone" dataKey="governance" name="Governance" stroke="#8b5cf6" strokeWidth={2.5} dot={{ r: 3 }} />
+                    <Line type="monotone" dataKey="governance" name="Governance" stroke="#0ea5e9" strokeWidth={2.5} dot={{ r: 3 }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -429,7 +431,7 @@ function SustainabilityReportingPage() {
               </p>
             </div>
             <button
-              onClick={() => showToast("Exporting BRSR disclosure matrix...")}
+              onClick={() => void exportPageReport("Export BRSR Matrix", "pdf", "page")}
               className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs"
             >
               <Download className="h-3.5 w-3.5" /> Export BRSR Matrix
@@ -462,7 +464,7 @@ function SustainabilityReportingPage() {
                             ? "bg-emerald-100 text-emerald-800"
                             : t.category === "Social"
                             ? "bg-blue-100 text-blue-800"
-                            : "bg-purple-100 text-purple-800"
+                            : "bg-sky-100 text-sky-800"
                         )}
                       >
                         {t.category}

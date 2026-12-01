@@ -68,10 +68,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { downloadAttachment } from "@/lib/recordExport";
-import { openPageForm, emailPageReport, savePageState } from "@/lib/pageActions";
+import { openPageForm, emailPageReport, savePageState, refreshPageData } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { dateRangeOptions } from "@/lib/dateRanges";
 export interface ProjectTaskItem {
   id: string;
   code: string;
@@ -289,7 +290,7 @@ function TaskManagementFormPage() {
       setIsRefreshing(false);
       setSelectedTask(EMPTY_TASK);
       setSelectedTaskIds(new Set());
-      toast.success("Task list and dependencies reloaded from project server.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -428,7 +429,7 @@ function TaskManagementFormPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `PRJ-2026-0195_Task_Register.csv`;
+    a.download = `Project_Task_Register.csv`;
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Task register (.CSV) downloaded successfully!");
@@ -437,7 +438,6 @@ function TaskManagementFormPage() {
   const handleExportDossier = () => {
     const text = `=====================================================
 TASK MANAGEMENT EXECUTION DOSSIER & WORK PACKAGE REGISTER
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
 Generated: ${new Date().toLocaleString()}
 Total Tasks: ${tasks.length}
 =====================================================
@@ -461,7 +461,7 @@ ${tasks
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `PRJ-2026-0195_Task_Dossier.txt`;
+    link.download = `Project_Task_Dossier.txt`;
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Task Dossier (.TXT) downloaded successfully!");
@@ -823,7 +823,7 @@ ${tasks
                   Date Range
                 </span>
                 <div className="h-8 px-2 flex items-center justify-between font-medium text-xs bg-slate-50 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  <span className="truncate">01 Sep 2026 - 30 Nov 2026</span>
+                  <span className="truncate">{dateRangeOptions()[2].range}</span>
                   <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0 ml-1" />
                 </div>
               </div>
@@ -1817,7 +1817,7 @@ ${tasks
                 {activeDetailTab === "history" && (
                   <div className="space-y-2 text-[11px]">
                     {[
-                      { action: "Task created by Arun Kumar", time: "01 Sep 2026 10:24 AM" },
+                      { action: "Task created", time: "01 Sep 2026 10:24 AM" },
                       { action: `Assigned to ${selectedTask.assignedTo}`, time: "01 Sep 2026 10:30 AM" },
                       { action: `Progress updated to ${selectedTask.progressPct}%`, time: "Today, 09:30 AM" },
                       { action: `Status set to ${selectedTask.status}`, time: "Today, 11:20 AM" },
@@ -2115,7 +2115,7 @@ ${tasks
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">Project:</label>
-                  <Input value="PRJ-2026-0195" readOnly className="h-8 text-xs font-mono bg-muted" />
+                  <Input value="—" readOnly className="h-8 text-xs font-mono bg-muted" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">WBS Element:</label>
@@ -2310,7 +2310,7 @@ ${tasks
             <DialogHeader>
               <DialogTitle className="text-sm font-bold flex items-center gap-2">
                 <Layers className="h-4 w-4 text-primary" />
-                Kanban Task Board — PRJ-2026-0195
+                Kanban Task Board
               </DialogTitle>
               <DialogDescription className="text-xs">
                 Visual workflow columns for rapid task status transitions. Click any card to view details.

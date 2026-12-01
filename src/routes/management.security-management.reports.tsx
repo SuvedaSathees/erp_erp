@@ -118,7 +118,7 @@ function SecurityReportsPage() {
       purpose: newPurpose || "Custom executive security audit and governance disclosure report.",
       frequency: newFrequency,
       lastGenerated: new Date().toISOString().split("T")[0],
-      generatedBy: "Arun Kumar (Security Lead)",
+      generatedBy: "Security Lead",
       format: newFormat,
       recordCount: 24,
       confidentiality: newConfidentiality,
@@ -175,7 +175,6 @@ function SecurityReportsPage() {
         <SecuritySubmoduleHeader
           icon={FileText}
           title="Security Reports & Audits"
-          code="REP-SEC-2026"
           status="Active"
           slogan="Auditable Evidence. Compliant Controls. Continuous Verification."
           bannerQuote="Every access, identity, threat and physical event is continuously verified, recorded, and certified across the Magnertia ecosystem."
@@ -223,13 +222,13 @@ function SecurityReportsPage() {
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+            <div className="h-11 w-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
               <div className="text-xs text-slate-500 font-medium">AI Intelligence Audits</div>
               <div className="text-xl font-bold text-slate-900 mt-0.5">Automated Feeds</div>
-              <div className="text-[11px] text-purple-600 font-semibold">Anomalies & JML Triggers</div>
+              <div className="text-[11px] text-sky-600 font-semibold">Anomalies & JML Triggers</div>
             </div>
           </div>
         </div>

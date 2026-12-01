@@ -65,7 +65,7 @@ import { useModuleDataset } from "@/services/moduleDatasetService";
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/erp/SubmissionsPanel";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
-import { openQuickActions, openPageForm } from "@/lib/pageActions";
+import { openQuickActions, openPageForm, openPageViewer, savePageState } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute(
@@ -89,7 +89,7 @@ const AUDIT_TYPE_COLORS = [
   "#06b6d4",
   "#ef4444",
   "#f59e0b",
-  "#8b5cf6",
+  "#0ea5e9",
   "#10b981",
   "#ec4899",
   "#64748b",
@@ -136,7 +136,7 @@ function SecurityAuditPage() {
 
 
   const handleSaveDraft = () => {
-    toast.success(`Audit workspace ${auditRef} saved.`);
+    void savePageState("Save Draft");
   };
 
   const handleSubmitForReview = () => {
@@ -178,7 +178,6 @@ function SecurityAuditPage() {
         <SecuritySubmoduleHeader
           icon={ShieldCheck}
           title="Security Audit"
-          code="AUD-2026-021"
           status="In Progress"
           subtitle="Evidence-backed compliance audits, vulnerability validation, CISO sign-off workflows, and closed-loop corrective action implementation."
           slogan="Plan. Assess. Verify. Improve Security."
@@ -236,7 +235,7 @@ function SecurityAuditPage() {
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[10px] font-medium text-slate-500">Open CAPA</span>
-            <div className="text-xl font-bold text-purple-600 mt-1">—</div>
+            <div className="text-xl font-bold text-sky-600 mt-1">—</div>
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
@@ -423,7 +422,7 @@ function SecurityAuditPage() {
                     <span
                       className={cn(
                         "text-[10px] font-bold px-1.5 py-0.5 rounded",
-                        fnd.status === "Open" ? "bg-rose-100 text-rose-800" : "bg-purple-100 text-purple-800"
+                        fnd.status === "Open" ? "bg-rose-100 text-rose-800" : "bg-sky-100 text-sky-800"
                       )}
                     >
                       {fnd.status}
@@ -455,7 +454,7 @@ function SecurityAuditPage() {
                 return (
                   <div
                     key={day}
-                    onClick={() => toast.info(`Calendar day ${day} Sep: 2 scheduled audit milestones.`)}
+                    onClick={() => openPageViewer(`Calendar day ${day} Sep`)}
                     className={cn(
                       "py-1.5 rounded cursor-pointer transition-colors relative",
                       isCurrent
@@ -822,7 +821,7 @@ function SecurityAuditPage() {
                     <div className="text-[10px] text-slate-400 mt-0.5">Security • Active</div>
                   </div>
                   <div className="p-2.5 rounded-lg bg-white border border-slate-200 text-xs">
-                    <div className="font-bold text-slate-900">Priya Sharma</div>
+                    <div className="font-bold text-slate-900">—</div>
                     <div className="text-[11px] text-blue-700 font-medium">Auditor</div>
                     <div className="text-[10px] text-slate-400 mt-0.5">Compliance • Active</div>
                   </div>
@@ -836,18 +835,18 @@ function SecurityAuditPage() {
             </div>
 
             {/* Right Area: AI Audit Assistant (Col 3) */}
-            <div className="lg:col-span-3 p-5 bg-gradient-to-b from-purple-50/40 via-white to-slate-50/60 flex flex-col justify-between space-y-4">
+            <div className="lg:col-span-3 p-5 bg-gradient-to-b from-sky-50/40 via-white to-slate-50/60 flex flex-col justify-between space-y-4">
               <div>
-                <div className="flex items-center gap-2 pb-3 border-b border-purple-100">
-                  <Sparkles className="h-5 w-5 text-purple-600" />
+                <div className="flex items-center gap-2 pb-3 border-b border-sky-100">
+                  <Sparkles className="h-5 w-5 text-sky-600" />
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">AI Audit Assistant</h3>
-                    <p className="text-[10px] text-purple-700">Predictive Gap & Evidence Analytics</p>
+                    <p className="text-[10px] text-sky-700">Predictive Gap & Evidence Analytics</p>
                   </div>
                 </div>
 
                 {/* Sub-tabs */}
-                <div className="flex items-center gap-1 my-3 bg-purple-100/50 p-1 rounded-lg text-xs">
+                <div className="flex items-center gap-1 my-3 bg-sky-100/50 p-1 rounded-lg text-xs">
                   {(["Insights", "Recommendations"] as const).map((t) => (
                     <button
                       key={t}
@@ -855,8 +854,8 @@ function SecurityAuditPage() {
                       className={cn(
                         "flex-1 py-1 rounded font-bold text-[10px] transition-colors",
                         aiTab === t
-                          ? "bg-purple-600 text-white shadow-xs"
-                          : "text-purple-900 hover:bg-purple-100"
+                          ? "bg-sky-600 text-white shadow-xs"
+                          : "text-sky-900 hover:bg-sky-100"
                       )}
                     >
                       {t}
@@ -896,12 +895,12 @@ function SecurityAuditPage() {
                     </p>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-purple-50 border border-purple-200">
-                    <div className="flex items-center gap-1.5 font-bold text-purple-900 text-[11px]">
-                      <ShieldCheck className="h-3.5 w-3.5 text-purple-600" />
+                  <div className="p-2.5 rounded-lg bg-sky-50 border border-sky-200">
+                    <div className="flex items-center gap-1.5 font-bold text-sky-900 text-[11px]">
+                      <ShieldCheck className="h-3.5 w-3.5 text-sky-600" />
                       Compliance suggestion
                     </div>
-                    <p className="text-[10px] text-purple-700 mt-1 leading-relaxed">
+                    <p className="text-[10px] text-sky-700 mt-1 leading-relaxed">
                       Review ISO 27001 A.9.1 access control policy formulation.
                     </p>
                   </div>
@@ -910,7 +909,7 @@ function SecurityAuditPage() {
                 <div className="mt-4">
                   <button
                     onClick={handleGenerateFinding}
-                    className="w-full py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors shadow-xs flex items-center justify-center gap-1.5"
+                    className="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors shadow-xs flex items-center justify-center gap-1.5"
                   >
                     <Sparkles className="h-3.5 w-3.5" /> Generate Draft Finding
                   </button>
@@ -918,17 +917,17 @@ function SecurityAuditPage() {
               </div>
 
               {/* Chat Input */}
-              <form onSubmit={handleAskAI} className="pt-3 border-t border-purple-100 flex items-center gap-1.5">
+              <form onSubmit={handleAskAI} className="pt-3 border-t border-sky-100 flex items-center gap-1.5">
                 <input
                   type="text"
                   placeholder="Ask AI about this audit..."
                   value={aiQuestion}
                   onChange={(e) => setAiQuestion(e.target.value)}
-                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-purple-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-purple-500"
+                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-sky-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-sky-500"
                 />
                 <button
                   type="submit"
-                  className="h-8 w-8 rounded-lg bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center shrink-0 shadow-xs"
+                  className="h-8 w-8 rounded-lg bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center shrink-0 shadow-xs"
                 >
                   <Send className="h-3.5 w-3.5" />
                 </button>

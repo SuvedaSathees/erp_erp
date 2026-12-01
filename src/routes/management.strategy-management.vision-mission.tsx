@@ -53,6 +53,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { QuickCreateDialog } from "@/components/erp/QuickCreateDialog";
+import { dateRangeOptions } from "@/lib/dateRanges";
 export const Route = createFileRoute("/management/strategy-management/vision-mission")({
   head: () => ({
     meta: [
@@ -98,7 +99,7 @@ function VisionMissionPage() {
   const [newVersionOpen, setNewVersionOpen] = useState(false);
   const [showAllVersions, setShowAllVersions] = useState(false);
   const [selectedBu, setSelectedBu] = useState("All Business Units");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
 
   // Alignment Donut Data
 
@@ -578,7 +579,7 @@ function VisionMissionPage() {
                   </p>
                 </div>
                 <div className="flex items-start gap-2.5 p-2 rounded bg-card/80 border">
-                  <span className="h-2 w-2 rounded-full bg-purple-500 mt-1.5 shrink-0" />
+                  <span className="h-2 w-2 rounded-full bg-sky-500 mt-1.5 shrink-0" />
                   <p className="text-foreground/90">
                     Strategic partnership with OEMs can accelerate market entry by <strong>18 months</strong>.
                   </p>
@@ -608,7 +609,7 @@ function VisionMissionPage() {
                 { id: 4, name: "Operational Excellence", color: "bg-teal-500 text-white" },
                 { id: 5, name: "Sustainability & Impact", color: "bg-cyan-500 text-white" },
                 { id: 6, name: "Strategic Partnerships", color: "bg-rose-600 text-white" },
-                { id: 7, name: "Digital Transformation", color: "bg-purple-500 text-white" },
+                { id: 7, name: "Digital Transformation", color: "bg-sky-500 text-white" },
                 { id: 8, name: "People & Capability", color: "bg-indigo-500 text-white" },
               ].map((theme) => (
                 <div

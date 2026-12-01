@@ -54,6 +54,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { askInline } from "@/lib/assistant";
+import { savePageState } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/strategy-management/business-planning")({
   head: () => ({
     meta: [
@@ -137,9 +138,7 @@ function BusinessPlanningPage() {
   const [aiQuery, setAiQuery] = useState("");
 
   const handleSaveDraft = () => {
-    toast.success("Business Plan Draft Saved", {
-      description: `Plan ${formData.code} version ${formData.version} saved successfully.`,
-    });
+    void savePageState("Business Plan Draft Saved");
   };
 
   const handleApprovePlan = () => {
@@ -490,7 +489,7 @@ function BusinessPlanningPage() {
                   <div className="bg-card border rounded-xl p-3 shadow-2xs">
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-medium text-muted-foreground">Investment (CAPEX)</span>
-                      <div className="h-7 w-7 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                      <div className="h-7 w-7 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                         <Layers className="h-4 w-4" />
                       </div>
                     </div>
@@ -653,7 +652,7 @@ function BusinessPlanningPage() {
               <div className="lg:col-span-4 bg-card border rounded-xl p-4 shadow-2xs">
                 <div className="flex items-center justify-between border-b pb-2 mb-3">
                   <h4 className="font-bold text-sm text-foreground flex items-center gap-1.5">
-                    <Zap className="h-4 w-4 text-purple-600" />
+                    <Zap className="h-4 w-4 text-sky-600" />
                     <span>Initiatives ({initiatives.length})</span>
                   </h4>
                   <Link

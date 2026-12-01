@@ -62,7 +62,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { exportPageReport } from "@/lib/recordExport";
-import { openPageForm, logPageAction, emailPageReport, savePageState, openPageFiles, openPageViewer } from "@/lib/pageActions";
+import { openPageForm, logPageAction, emailPageReport, savePageState, openPageFiles, openPageViewer, savePageForm, refreshPageData } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 export interface ResourceAllocationItem {
@@ -161,7 +161,7 @@ function ResourceAllocationFormPage() {
     setTimeout(() => {
       setIsRefreshing(false);
       handleClearFilters();
-      toast.success("Resource capacity, conflict checks, and allocations refreshed from ERP core.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -170,7 +170,7 @@ function ResourceAllocationFormPage() {
     const newRecord: ResourceAllocationItem = {
       id: `alloc-${Date.now()}`,
       code: `AL-2026-02${Math.floor(35 + Math.random() * 65)}`,
-      project: "PRJ-2026-0195",
+      project: "",
       wbs: "2.2",
       activity: newActivity,
       resource: newResource,
@@ -240,7 +240,7 @@ function ResourceAllocationFormPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "PRJ-2026-0195_Resource_Allocations.csv");
+    link.setAttribute("download", "Project_Resource_Allocations.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -250,7 +250,6 @@ function ResourceAllocationFormPage() {
   const handleExportDossier = () => {
     const dossier = `=====================================================
 RESOURCE ALLOCATION & CAPACITY DOSSIER
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
 Generated: ${new Date().toLocaleString()}
 Active Allocations: ${allocations.length} | Avg Utilization: 78.6%
 =====================================================
@@ -273,7 +272,7 @@ ${allocations
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "PRJ-2026-0195_Resource_Dossier.txt";
+    a.download = "Project_Resource_Dossier.txt";
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Resource Allocation Dossier (.TXT) downloaded.");
@@ -770,7 +769,7 @@ ${allocations
 
             {/* 5. Avg Utilization */}
             <div
-              onClick={() => toast.info("Resource pool utilization: 78.6% (Target: 85%). Health: In Normal Buffer.")}
+              onClick={() => openPageViewer("Resource pool utilization")}
               className="bg-white dark:bg-slate-900 border border-border/80 rounded-xl p-3.5 shadow-2xs flex items-center justify-between cursor-pointer transition-all hover:border-primary/60 hover:shadow-xs"
             >
               <div>
@@ -879,7 +878,7 @@ ${allocations
                       <span className="font-semibold text-slate-900 dark:text-white block leading-tight truncate">
                         Electrical Engineer (EE-02) is overallocated at 125%
                       </span>
-                      <span className="text-[10px] text-muted-foreground">Period: 10 Sep 2026 - 18 Sep 2026</span>
+                      <span className="text-[10px] text-muted-foreground">Period: —</span>
                     </div>
                   </div>
                   <Badge variant="outline" className="text-[9px] bg-rose-100 text-rose-700 border-rose-300 shrink-0">
@@ -942,7 +941,7 @@ ${allocations
                       <span className="font-semibold text-slate-900 dark:text-white block leading-snug">
                         QA Engineer (QA-01) allocation is 105%
                       </span>
-                      <span className="text-[10px] text-muted-foreground">Period: 12 Sep 2026 - 20 Sep 2026</span>
+                      <span className="text-[10px] text-muted-foreground">Period: —</span>
                     </div>
                   </div>
                   <Badge variant="outline" className="text-[9px] bg-yellow-100 text-yellow-800 border-yellow-300 shrink-0">
@@ -1547,7 +1546,7 @@ ${allocations
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">Project:</label>
-                  <Input value="PRJ-2026-0195" readOnly className="h-8 text-xs font-mono bg-muted" />
+                  <Input value="—" readOnly className="h-8 text-xs font-mono bg-muted" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">WBS Element:</label>
@@ -1895,7 +1894,7 @@ ${allocations
                 size="sm"
                 onClick={() => {
                   setIsCapacityOpen(false);
-                  toast.success("Rebalance recommendations generated and queued for review.");
+                  savePageForm("Auto-Rebalance Demand");
                 }}
                 className="bg-primary text-white font-semibold"
               >

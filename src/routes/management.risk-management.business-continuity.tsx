@@ -95,6 +95,8 @@ import {
   BCPContactItem,
 } from "@/services/businessContinuityService";
 
+import { savePageState, openPageViewer, openPageFiles, savePageForm } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute(
   "/management/risk-management/business-continuity",
 )({
@@ -313,10 +315,7 @@ function BusinessContinuityPage() {
               size="sm"
               className="h-8 gap-1.5 text-xs font-medium shrink-0"
               onClick={() => {
-                toast({
-                  title: "Plan Submitted",
-                  description: "Continuity plan sent for BCM Board executive approval.",
-                });
+                void savePageState("Plan Submitted");
               }}
             >
               <Send className="h-3.5 w-3.5" />
@@ -452,7 +451,7 @@ function BusinessContinuityPage() {
 
               {/* Card 5: 5 Open Actions */}
               <Card className="p-3 border-border/80 shadow-2xs bg-card flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
                   <Wrench className="h-5 w-5" />
                 </div>
                 <div>
@@ -634,7 +633,7 @@ function BusinessContinuityPage() {
                     <div>
                       <span className="text-muted-foreground block text-[11px]">BCP Coordinator *</span>
                       <div className="flex items-center gap-1.5 mt-0.5 border border-border/60 rounded px-2 py-1 bg-muted/20">
-                        <span className="h-4 w-4 rounded-full bg-purple-600 text-white font-bold text-[9px] flex items-center justify-center shrink-0">
+                        <span className="h-4 w-4 rounded-full bg-sky-600 text-white font-bold text-[9px] flex items-center justify-center shrink-0">
                           {activePlan.bcpCoordinatorAvatar || "PS"}
                         </span>
                         <span className="font-semibold text-foreground truncate text-[11px]">
@@ -956,10 +955,7 @@ function BusinessContinuityPage() {
                                 size="sm"
                                 className="h-6 w-6 p-0"
                                 onClick={() => {
-                                  toast({
-                                    title: "Edit Resource",
-                                    description: `Editing ${res.resource}...`,
-                                  });
+                                  openPageViewer("Edit Resource");
                                 }}
                               >
                                 <Pencil className="h-3 w-3 text-muted-foreground" />
@@ -1247,7 +1243,7 @@ function BusinessContinuityPage() {
                     onClick={() => setActiveTab("actions")}
                   >
                     <div className="flex items-center gap-2">
-                      <FileCheck className="h-3.5 w-3.5 text-purple-500" />
+                      <FileCheck className="h-3.5 w-3.5 text-sky-500" />
                       <span className="font-medium text-foreground">Action Items</span>
                     </div>
                     <span className="font-bold text-muted-foreground text-[11px]">
@@ -1580,7 +1576,7 @@ function BusinessContinuityPage() {
                     severity: "High",
                     status: "Compliant",
                     icon: Truck,
-                    color: "text-purple-500",
+                    color: "text-sky-500",
                   },
                 ].map((item) => (
                   <div
@@ -1625,10 +1621,7 @@ function BusinessContinuityPage() {
                           size="sm"
                           className="h-6 text-[11px] text-blue-600 hover:text-blue-700 px-2"
                           onClick={() => {
-                            toast({
-                              title: `Inspecting ${item.recordId}`,
-                              description: `Navigating to ${item.module} record dossier...`,
-                            });
+                            openPageViewer(`Inspecting ${item.recordId}`);
                           }}
                         >
                           View Details
@@ -1638,10 +1631,7 @@ function BusinessContinuityPage() {
                           size="sm"
                           className="h-6 text-[11px] text-muted-foreground hover:text-red-600 px-1.5"
                           onClick={() => {
-                            toast({
-                              title: "Record Unlinked",
-                              description: `Disconnected ${item.recordId} from BCP plan.`,
-                            });
+                            openPageViewer("Unlink");
                           }}
                         >
                           Unlink
@@ -1675,10 +1665,7 @@ function BusinessContinuityPage() {
                   variant="outline"
                   className="h-8 gap-1.5 text-xs font-semibold"
                   onClick={() => {
-                    toast({
-                      title: "Upload Document",
-                      description: "Document file selector initialized for controlled BCP repository.",
-                    });
+                    openPageFiles("Upload Artifact");
                   }}
                 >
                   <Upload className="h-3 w-3" />
@@ -1715,10 +1702,7 @@ function BusinessContinuityPage() {
                       size="sm"
                       className="h-8 text-xs text-blue-600 hover:text-blue-700"
                       onClick={() => {
-                        toast({
-                          title: "Downloading File",
-                          description: `Downloading ${att.name}`,
-                        });
+                        void exportPageReport(undefined, "pdf", "page");
                       }}
                     >
                       <Download className="h-3.5 w-3.5 mr-1" />
@@ -1751,8 +1735,8 @@ function BusinessContinuityPage() {
               <div className="space-y-3 text-xs">
                 {[
                   { date: "15-Mar-2025 16:00", user: "Ramesh S (Operations Head)", act: "Annual DR & Cloud Simulation Drill passed successfully against 4-hour RTO", ver: "v1.0" },
-                  { date: "10-Jan-2026 10:30", user: "Priya Sharma (BCP Coordinator)", act: "Annual BCP Review completed; updated contractor mobilization SLA to 2 hours", ver: "v1.0" },
-                  { date: "01-Jan-2026 09:00", user: "Arun Kumar (BCM Manager)", act: "Plan activated for 2026 operational year with board sign-off", ver: "v1.0" },
+                  { date: "10-Jan-2026 10:30", user: "BCP Coordinator", act: "Annual BCP Review completed; updated contractor mobilization SLA to 2 hours", ver: "v1.0" },
+                  { date: "01-Jan-2026 09:00", user: "BCM Manager", act: "Plan activated for 2026 operational year with board sign-off", ver: "v1.0" },
                 ].map((item, idx) => (
                   <div
                     key={idx}
@@ -2035,10 +2019,7 @@ function BusinessContinuityPage() {
               className="bg-blue-600 hover:bg-blue-700 text-white font-semibold"
               onClick={() => {
                 setIsStartTestModalOpen(false);
-                toast({
-                  title: "Simulation Started",
-                  description: "BCP Drill initiated. Timer started against 4-hour RTO objective.",
-                });
+                savePageForm("Initiate Drill");
               }}
             >
               Initiate Drill
@@ -2107,10 +2088,7 @@ function BusinessContinuityPage() {
                   ...activePlan,
                   linkedIncidentsCount: activePlan.linkedIncidentsCount + 1,
                 });
-                toast({
-                  title: "Incident Linked Successfully",
-                  description: `Connected ${selectedIncidentToLink} to ${activePlan.bcpCode}.`,
-                });
+                openPageFiles("Attach Incident");
               }}
             >
               Attach Incident
@@ -2193,10 +2171,7 @@ function BusinessContinuityPage() {
               className="bg-amber-600 hover:bg-amber-700 text-white font-semibold"
               onClick={() => {
                 setIsAssessRiskModalOpen(false);
-                toast({
-                  title: "Assessment Saved",
-                  description: "Updated BCP Continuity Risk Rating to Level 16 (High).",
-                });
+                savePageForm("Record Assessment");
               }}
             >
               Record Assessment

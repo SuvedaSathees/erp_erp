@@ -3,6 +3,7 @@ import { FqcRecord } from "@/services/fqcTypes";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 interface FqcInspectionSummaryCardProps {
   record: FqcRecord;
 }
@@ -26,9 +27,7 @@ export function FqcInspectionSummaryCard({ record }: FqcInspectionSummaryCardPro
         <button
           type="button"
           onClick={() =>
-            toast.info("Final Inspection 30-Day Yield Trend", {
-              description: "Average First Pass Yield: 94.2% across 1,840 inspected lots.",
-            })
+            openPageViewer("Details")
           }
           className="text-xs text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1 cursor-pointer transition-colors"
         >

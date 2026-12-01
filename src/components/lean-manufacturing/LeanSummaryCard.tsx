@@ -46,7 +46,7 @@ export const LeanSummaryCard: React.FC<LeanSummaryCardProps> = ({
     { label: "Waste Reduction Score", score: wasteSeverityScore, color: "bg-rose-500", inverted: true },
     { label: "Process Efficiency Score", score: processEfficiencyScore, color: "bg-emerald-500" },
     { label: "Operational Score", score: operationalScore, color: "bg-blue-500" },
-    { label: "Continuous Impr. Score", score: continuousImprovementScore, color: "bg-purple-500" },
+    { label: "Continuous Impr. Score", score: continuousImprovementScore, color: "bg-sky-500" },
     { label: "AI Lean Score", score: aiLeanHealthScore, color: "bg-indigo-500" },
   ];
 

@@ -363,7 +363,7 @@ export function SoftwareDevelopmentNewPage({
                     View Architecture Topology
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setReportModalOpen(true)}>
-                    <FileText className="h-4 w-4 mr-2 text-purple-500" />
+                    <FileText className="h-4 w-4 mr-2 text-sky-500" />
                     Download Executive Report
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setSystemLogModalOpen(true)}>
@@ -495,9 +495,7 @@ export function SoftwareDevelopmentNewPage({
             <Button
               size="sm"
               onClick={() =>
-                toast.info(
-                  `Navigating to System Integration (${record.linkedSystemIntegrationId})...`
-                )
+                openPageViewer("Proceed to System Integration")
               }
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
             >

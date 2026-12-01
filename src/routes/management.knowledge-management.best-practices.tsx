@@ -269,7 +269,6 @@ function BestPracticesManagementPage() {
         <KnowledgeSubmoduleHeader
           icon={Award}
           title="Best Practices"
-          code="BP-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Validated Standards. Lean & Kaizen Excellence. High-Yield Benchmarks."
@@ -373,7 +372,7 @@ function BestPracticesManagementPage() {
           {/* 6. Implementation Rate */}
           <div className="bg-card border border-border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
-              <div className="p-2 rounded-lg bg-purple-600 text-white">
+              <div className="p-2 rounded-lg bg-sky-600 text-white">
                 <BarChart3 className="h-4 w-4" />
               </div>
               <div className="text-right">
@@ -557,7 +556,7 @@ function BestPracticesManagementPage() {
                       Practice Owner <span className="text-rose-500">*</span>
                     </label>
                     <div className="mt-1 flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-md px-2 py-1">
-                      <div className="h-5 w-5 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center">
+                      <div className="h-5 w-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center">
                         PS
                       </div>
                       <span className="text-xs text-slate-800">{formData.practiceOwner}</span>
@@ -1094,8 +1093,8 @@ function BestPracticesManagementPage() {
                     <div className="text-xs font-bold text-slate-900 mt-1">—</div>
                     <div className="text-[10px] text-slate-500">Projects Implemented</div>
                   </div>
-                  <div className="bg-purple-50 border border-purple-100 rounded-lg p-2 text-center">
-                    <Users className="h-4 w-4 text-purple-600 mx-auto" />
+                  <div className="bg-sky-50 border border-sky-100 rounded-lg p-2 text-center">
+                    <Users className="h-4 w-4 text-sky-600 mx-auto" />
                     <div className="text-xs font-bold text-slate-900 mt-1">—</div>
                     <div className="text-[10px] text-slate-500">Total Reuse Count</div>
                   </div>
@@ -1206,30 +1205,30 @@ function BestPracticesManagementPage() {
                 </div>
 
                 {/* SECTION 11: AI Insights [Beta] */}
-                <div className="bg-white rounded-xl border border-purple-200 shadow-sm p-4 space-y-2.5 bg-gradient-to-br from-white to-purple-50/20">
-                  <div className="flex items-center justify-between border-b border-purple-100 pb-2">
+                <div className="bg-white rounded-xl border border-sky-200 shadow-sm p-4 space-y-2.5 bg-gradient-to-br from-white to-sky-50/20">
+                  <div className="flex items-center justify-between border-b border-sky-100 pb-2">
                     <div className="flex items-center gap-1.5">
                       <span className="text-sm font-bold text-slate-900">11. AI Insights</span>
-                      <span className="px-1.5 py-0.5 bg-purple-100 text-purple-700 text-[10px] font-bold rounded">
+                      <span className="px-1.5 py-0.5 bg-sky-100 text-sky-700 text-[10px] font-bold rounded">
                         Beta
                       </span>
                     </div>
                     <button
                       onClick={() => alert("Loading advanced AI analysis...")}
-                      className="text-xs text-purple-600 hover:text-purple-700 font-medium"
+                      className="text-xs text-sky-600 hover:text-sky-700 font-medium"
                     >
                       View Insights ▾
                     </button>
                   </div>
 
                   <div className="flex items-start gap-2.5">
-                    <div className="h-8 w-8 rounded-lg bg-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
+                    <div className="h-8 w-8 rounded-lg bg-sky-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
                       <Sparkles className="h-4 w-4" />
                     </div>
                     <ul className="space-y-1.5 text-xs text-slate-700">
                       {BEST_PRACTICE_AI_INSIGHTS.map((insight, idx) => (
                         <li key={idx} className="flex items-start gap-1.5 leading-snug">
-                          <span className="text-purple-600 font-bold">•</span>
+                          <span className="text-sky-600 font-bold">•</span>
                           <span>{insight}</span>
                         </li>
                       ))}

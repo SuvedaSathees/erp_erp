@@ -22,6 +22,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/taluk-offices")({
   head: () => ({
     meta: [
@@ -840,7 +841,7 @@ function TalukOfficesPage() {
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => toast.success("Preview loaded in modal register view")}
+                    onClick={() => openPageViewer("Preview Record")}
                     className="flex-1 rounded-lg border border-input bg-background py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     Preview Record

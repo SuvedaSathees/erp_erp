@@ -217,7 +217,7 @@ const BI_PRODUCT_MIX_DATA = [
     name: "DC Fast Chargers",
     share: 22,
     amount: "₹2.82 Cr",
-    color: "#7C3AED",
+    color: "#0284C7",
     category: "Fleet Infrastructure",
     yoy: "+19.1%",
     margin: "31.5%",
@@ -1276,7 +1276,7 @@ export const BiUpcomingMeetingsWidget = memo(function BiUpcomingMeetingsWidget(_
                 m.type === "Executive" && "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
                 m.type === "Project" && "bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300",
                 m.type === "Security" && "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
-                m.type === "Management" && "bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300"
+                m.type === "Management" && "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300"
               )}
             >
               {m.type}

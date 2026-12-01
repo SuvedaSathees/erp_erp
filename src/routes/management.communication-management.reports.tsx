@@ -39,6 +39,8 @@ import {
   CommunicationReportDef,
 } from "@/services/communicationManagementService";
 
+import { savePageForm } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute("/management/communication-management/reports")({
   head: () => ({
     meta: [
@@ -105,11 +107,10 @@ function CommunicationReportsPage() {
         <CommunicationSubmoduleHeader
           icon={FileSpreadsheet}
           title="Communication Reports"
-          code="REP-2026-001"
           version="v1.0"
           status="Active"
           onSave={() => showToast("Communication Reports configuration saved")}
-          onSubmit={() => showToast("Report run scheduled and queued")}
+          onSubmit={() => savePageForm("Report run scheduled and queued")}
           onGenerateReport={() => showToast("Master Communication Ledger exported")}
         />
 
@@ -181,13 +182,13 @@ function CommunicationReportsPage() {
             <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-500">Action Closure Rate</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
                   <FileCheck className="h-4 w-4" />
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
                 <span className="text-2xl font-bold tracking-tight text-slate-900">—</span>
-                <span className="text-xs font-semibold text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded">
+                <span className="text-xs font-semibold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded">
                   38 Open
                 </span>
               </div>
@@ -242,7 +243,7 @@ function CommunicationReportsPage() {
 
               <button
                 type="button"
-                onClick={() => showToast("Exporting Master Communication Ledger to Excel")}
+                onClick={() => void exportPageReport("Excel", "xlsx", "page")}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 transition cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5 text-slate-500" />
@@ -250,7 +251,7 @@ function CommunicationReportsPage() {
               </button>
               <button
                 type="button"
-                onClick={() => showToast("Exporting Communication Audit Report (PDF)")}
+                onClick={() => void exportPageReport("PDF", "pdf", "page")}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50 transition cursor-pointer"
               >
                 <FileText className="h-3.5 w-3.5 text-slate-500" />
@@ -258,7 +259,7 @@ function CommunicationReportsPage() {
               </button>
               <button
                 type="button"
-                onClick={() => showToast("Running All Scheduled Communication Reports...")}
+                onClick={() => savePageForm("Run All")}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-blue-700 transition cursor-pointer"
               >
                 <Play className="h-3.5 w-3.5" />
@@ -329,7 +330,7 @@ function CommunicationReportsPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => showToast(`Exporting ${report.name}`)}
+                            onClick={() => void exportPageReport(undefined, "pdf", "page")}
                             title="Download Export"
                             className="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-slate-100 cursor-pointer"
                           >
@@ -419,7 +420,7 @@ function CommunicationReportsPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    showToast(`Exported ${previewReport.name} to CSV`);
+                    void exportPageReport("Download Export", "csv", "page");
                     setPreviewReport(null);
                   }}
                   className="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 flex items-center gap-1.5"

@@ -41,7 +41,7 @@ export function NcrHistoryTab({ record, onChange }: NcrHistoryTabProps) {
     onChange({
       ncrStatus: "Closed",
       ncrClosureStatus: "Closed",
-      qualityManagerApproval: "Approved - Arun Kumar (QM)",
+      qualityManagerApproval: "Approved - QM",
     });
     toast.success("NCR Form Officially Closed", {
       description: "Non-conformance closed and archived into Quality Intelligence Engine.",

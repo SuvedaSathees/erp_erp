@@ -940,7 +940,7 @@ function EnterpriseRiskPage() {
               <Card className="lg:col-span-3 p-4 border-border/80 shadow-2xs bg-card flex flex-col justify-between">
                 <div className="pb-2 border-b border-border/40 flex items-center justify-between">
                   <h3 className="text-sm font-bold text-foreground">Quick Insights</h3>
-                  <Badge className="bg-purple-600 text-white text-[9px] gap-1 px-1.5 py-0.2">
+                  <Badge className="bg-sky-600 text-white text-[9px] gap-1 px-1.5 py-0.2">
                     <Sparkles className="h-2.5 w-2.5" />
                     AI Powered
                   </Badge>
@@ -952,7 +952,7 @@ function EnterpriseRiskPage() {
                       "bg-teal-500 text-white",
                       "bg-amber-500 text-white",
                       "bg-red-500 text-white",
-                      "bg-purple-500 text-white",
+                      "bg-sky-500 text-white",
                       "bg-rose-500 text-white",
                       "bg-emerald-500 text-white",
                     ];
@@ -1559,7 +1559,7 @@ function EnterpriseRiskPage() {
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="p-2 rounded bg-primary/10 text-primary">4. Risk Review</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
-                <span className="p-2 rounded bg-purple-500/10 text-purple-700">5. CXO Escalation</span>
+                <span className="p-2 rounded bg-sky-500/10 text-sky-700">5. CXO Escalation</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="p-2 rounded bg-emerald-500/10 text-emerald-700">6. Treatment Action</span>
               </div>
@@ -1601,8 +1601,8 @@ function EnterpriseRiskPage() {
                   <div className="font-bold text-blue-600">Customer Delivery Lag</div>
                   <div className="text-[10px] text-muted-foreground mt-0.5">SLA Penalty Trigger</div>
                 </div>
-                <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-200">
-                  <div className="font-bold text-purple-600">Revenue Deferral</div>
+                <div className="p-2.5 rounded-lg bg-sky-500/10 border border-sky-200">
+                  <div className="font-bold text-sky-600">Revenue Deferral</div>
                   <div className="text-[10px] text-muted-foreground mt-0.5">Q4 Cash Flow Stress</div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-200">
@@ -1864,7 +1864,7 @@ function EnterpriseRiskPage() {
                               f.maicw === "M"
                                 ? "bg-blue-500/10 text-blue-600 border border-blue-200"
                                 : f.maicw === "A"
-                                  ? "bg-purple-500/10 text-purple-600 border border-purple-200"
+                                  ? "bg-sky-500/10 text-sky-600 border border-sky-200"
                                   : f.maicw === "W"
                                     ? "bg-emerald-500/10 text-emerald-600 border border-emerald-200"
                                     : "bg-amber-500/10 text-amber-600 border border-amber-200",
@@ -1893,7 +1893,7 @@ function EnterpriseRiskPage() {
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="p-2 rounded bg-amber-500/10 text-amber-700">Risk Committee</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
-                <span className="p-2 rounded bg-purple-500/10 text-purple-700">CXO (COO / CFO)</span>
+                <span className="p-2 rounded bg-sky-500/10 text-sky-700">CXO (COO / CFO)</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="p-2 rounded bg-rose-500/10 text-rose-700">CEO / Board of Directors</span>
               </div>

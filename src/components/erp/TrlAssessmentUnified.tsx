@@ -72,6 +72,7 @@ import type {
   TrlStatus,
 } from "@/services/types";
 
+import { savePageForm } from "@/lib/pageActions";
 function fmtDate(iso: string) {
   if (!iso) return "-";
   return new Date(iso).toLocaleDateString("en-IN", {
@@ -974,7 +975,7 @@ Review Notes: ${form.reviewComments || "Executive committee TRL gate sign-off."}
               size="sm"
               onClick={() => {
                 setShowScheduleModal(false);
-                toast.success("TRL Gate review meeting scheduled!");
+                savePageForm("Confirm Schedule");
               }}
               className="bg-primary text-white"
             >

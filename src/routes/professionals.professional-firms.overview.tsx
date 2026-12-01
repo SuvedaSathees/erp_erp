@@ -66,7 +66,7 @@ const SUBMODULES = [
     category: "Startup, Technical, Financial, Legal, Scientific, Innovation & Board Advisors",
     count: 12,
     status: "Strategic Advisory",
-    color: "text-purple-600 bg-purple-50 dark:bg-purple-950/50 border-purple-200 dark:border-purple-800",
+    color: "text-sky-600 bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800",
   },
   {
     title: "Agencies",
@@ -156,7 +156,7 @@ const SUBMODULES = [
     category: "Consumer Research, EV & Automotive Intelligence, Sizing & Analytics",
     count: 7,
     status: "Market Intelligence",
-    color: "text-violet-600 bg-violet-50 dark:bg-violet-950/50 border-violet-200 dark:border-violet-800",
+    color: "text-sky-600 bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800",
   },
 ];
 

@@ -175,7 +175,7 @@ const LOOKUPS: TechScoutingLookups = {
   ],
   contactPersons: [
     "Dr. Emily Carter",
-    "Prof. Rajesh Iyer",
+    "—",
     "Dr. Hans Weber",
     "Dr. Yuki Tanaka",
     "Sarah Mitchell",

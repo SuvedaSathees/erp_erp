@@ -41,7 +41,7 @@ function getStatusBadge(status: PilotWorkflowStatus) {
     case "In Progress":
       return "bg-blue-500/10 text-blue-600 border-blue-500/20 dark:bg-blue-950/40 dark:text-blue-400";
     case "Under Review":
-      return "bg-purple-500/10 text-purple-600 border-purple-500/20 dark:bg-purple-950/40 dark:text-purple-400";
+      return "bg-sky-500/10 text-sky-600 border-sky-500/20 dark:bg-sky-950/40 dark:text-sky-400";
     case "Minor Improvements Required":
       return "bg-amber-500/10 text-amber-600 border-amber-500/20 dark:bg-amber-950/40 dark:text-amber-400";
     case "Superseded — Repeat Scheduled":
@@ -137,16 +137,16 @@ export function PilotProductionListPage({
             <div className="space-y-1">
               <span className="text-xs font-semibold text-muted-foreground">Average OEE</span>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-black text-purple-600 dark:text-purple-400 font-mono">
+                <span className="text-2xl font-black text-sky-600 dark:text-sky-400 font-mono">
                   {kpis.avgOee}%
                 </span>
                 <span className="text-xs text-muted-foreground font-medium">Target: —</span>
               </div>
-              <span className="text-[11px] text-purple-600 dark:text-purple-400 font-semibold block">
+              <span className="text-[11px] text-sky-600 dark:text-sky-400 font-semibold block">
                 Line Utilization & Speed
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
+            <div className="p-3 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
               <Gauge className="w-5 h-5" />
             </div>
           </div>
@@ -342,7 +342,7 @@ export function PilotProductionListPage({
                       <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider block">
                         OEE
                       </span>
-                      <span className="font-extrabold text-purple-600 dark:text-purple-400 text-sm">
+                      <span className="font-extrabold text-sky-600 dark:text-sky-400 text-sm">
                         {record.oee}%
                       </span>
                     </div>

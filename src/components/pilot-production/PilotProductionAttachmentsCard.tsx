@@ -5,6 +5,7 @@ import type { AttachmentItem } from "@/lib/pilot-production/types";
 import { toast } from "sonner";
 import { showPageFiles } from "@/lib/pageActions";
 
+import { uploadPageFiles } from "@/lib/pageActions";
 interface PilotProductionAttachmentsCardProps {
   attachments: AttachmentItem[];
   onUploadAttachment?: (file: File) => void;
@@ -22,7 +23,7 @@ export const PilotProductionAttachmentsCard: React.FC<PilotProductionAttachments
       if (onUploadAttachment) {
         onUploadAttachment(file);
       } else {
-        toast.success(`Uploaded ${file.name}`);
+        void uploadPageFiles([file], "Attachment");
       }
     }
   };

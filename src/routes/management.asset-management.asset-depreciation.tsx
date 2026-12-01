@@ -59,10 +59,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { logPageAction, openPageViewer } from "@/lib/pageActions";
+import { logPageAction, openPageViewer, refreshPageData, savePageForm } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { dateRangeOptions } from "@/lib/dateRanges";
 export const Route = createFileRoute("/management/asset-management/asset-depreciation")({
   head: () => ({
     meta: [
@@ -130,7 +131,7 @@ function AssetDepreciationFormPage() {
   const [activeItem, setActiveItem] = useState<DepreciationItem>(EMPTY_DEPRECIATION_ITEM);
   const [selectedFilter, setSelectedFilter] = useState("All 428");
   const [searchQuery, setSearchQuery] = useState("");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const handleExportCsv = () => {
@@ -162,7 +163,7 @@ function AssetDepreciationFormPage() {
     setIsRefreshing(true);
     setTimeout(() => {
       setIsRefreshing(false);
-      toast.success("Net Book Values and depreciation schedules synchronized!");
+      void refreshPageData(undefined);
     }, 600);
   };
 
@@ -243,18 +244,11 @@ function AssetDepreciationFormPage() {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56 text-xs">
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Sep 2026 - 30 Sep 2026"); toast.success("Selected Current Month: Sep 2026"); }}>
-                    September 2026 (Current Month)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Aug 2026 - 31 Aug 2026"); toast.success("Selected Previous Month: Aug 2026"); }}>
-                    August 2026 (Previous Month)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Jul 2026 - 30 Sep 2026"); toast.success("Selected Q3 2026"); }}>
-                    Q3 2026 (Quarter-to-Date)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Apr 2026 - 31 Mar 2027"); toast.success("Selected Fiscal Year 2026-27"); }}>
-                    FY 2026-27 (Full Fiscal Year)
-                  </DropdownMenuItem>
+                  {dateRangeOptions().map((o) => (
+                    <DropdownMenuItem key={o.range} onClick={() => setDateRange(o.range)}>
+                      {o.label}
+                    </DropdownMenuItem>
+                  ))}
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -1224,7 +1218,7 @@ function AssetDepreciationFormPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsSetupOpen(false);
-                toast.success("Depreciation setup activated for asset!");
+                savePageForm("Depreciation setup activated for asset");
               }}
               className="space-y-3 text-xs pt-1"
             >
@@ -1341,7 +1335,7 @@ function AssetDepreciationFormPage() {
                   size="sm"
                   onClick={() => {
                     setIsRunDepOpen(false);
-                    toast.success("Depreciation run completed! Journal JV-DEP-2026-09-001 posted.");
+                    savePageForm("Post Depreciation Journal");
                   }}
                   className="bg-[#0B3B7B] text-white"
                 >

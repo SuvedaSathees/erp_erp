@@ -69,7 +69,7 @@ import {
   type WbsActivity,
   type WbsDeliverable,
 } from "@/services/projectPlanningService";
-import { savePageState, emailPageReport } from "@/lib/pageActions";
+import { savePageState, emailPageReport, refreshPageData } from "@/lib/pageActions";
 
 // Shown when nothing has been entered yet.
 const EMPTY_WBS_ELEMENT: WbsElement = {
@@ -197,7 +197,7 @@ function WbsFormPage() {
       setFilterType("All");
       setFilterStatus("All");
       setSearchQuery("");
-      toast.success("WBS hierarchy and financial roll-up re-synchronized from baseline.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -1718,7 +1718,7 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                 Freeze WBS Baseline
               </DialogTitle>
               <DialogDescription className="text-xs">
-                Lock hierarchical work decomposition baseline for PRJ-2026-0195.
+                Lock hierarchical work decomposition baseline for this project.
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreateBaseline} className="space-y-3 text-xs">
@@ -1756,7 +1756,7 @@ Deliverables: ${selectedWbs.deliverables.map((d) => d.name).join(", ")}`;
                 WBS Tree Hierarchy Validation
               </DialogTitle>
               <DialogDescription className="text-xs">
-                Algorithmic parent-child decomposition audit for PRJ-2026-0195.
+                Algorithmic parent-child decomposition audit for this project.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-2.5 text-xs">

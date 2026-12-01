@@ -25,6 +25,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/agencies")({
   head: () => ({
     meta: [
@@ -233,9 +234,7 @@ function AgenciesPage() {
   };
 
   const handlePreview = () => {
-    toast.info("Agency Record Preview", {
-      description: `Agency: ${agencyName || "Not entered"} | Type: ${agencyType} | Status: ${workflowStatus}`,
-    });
+    openPageViewer("Preview Record");
   };
 
   const handleReset = () => {

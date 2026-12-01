@@ -23,8 +23,9 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { exportVisibleTables } from "@/lib/recordExport";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, openPageForm } from "@/lib/pageActions";
 
+import { dateRangeOptions } from "@/lib/dateRanges";
 export interface SustainabilityReportItem {
   label: string;
   onClick: () => void;
@@ -39,7 +40,7 @@ export interface SustainabilityActionItem {
 export interface SustainabilitySubmoduleHeaderProps {
   icon?: LucideIcon;
   title: string;
-  code: string;
+  code?: string;
   programName?: string;
   version?: string;
   status?: string;
@@ -81,7 +82,7 @@ export function SustainabilitySubmoduleHeader({
   onExportPdf,
   reports = [],
 }: SustainabilitySubmoduleHeaderProps) {
-  const [internalDateRange, setInternalDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [internalDateRange, setInternalDateRange] = useState(() => dateRangeOptions()[0].range);
   const dateRange = controlledDateRange || internalDateRange;
 
   const displayBadge = badge || status || "Active";
@@ -136,7 +137,7 @@ export function SustainabilitySubmoduleHeader({
     if (onPrimaryAction) {
       onPrimaryAction();
     } else {
-      toast.success(`Initiated: ${cleanPrimaryLabel}`);
+      openPageForm(cleanPrimaryLabel);
     }
   };
 
@@ -276,38 +277,11 @@ export function SustainabilitySubmoduleHeader({
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 text-xs">
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Sep 2026 - 30 Sep 2026", "September 2026")
-                }
-                className="cursor-pointer"
-              >
-                September 2026 (Current Month)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Aug 2026 - 31 Aug 2026", "August 2026")
-                }
-                className="cursor-pointer"
-              >
-                August 2026 (Previous Month)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Jul 2026 - 30 Sep 2026", "Q3 2026")
-                }
-                className="cursor-pointer"
-              >
-                Q3 2026 (Quarter-to-Date)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Apr 2026 - 31 Mar 2027", "FY 2026-27")
-                }
-                className="cursor-pointer"
-              >
-                FY 2026-27 (Full Fiscal Year)
-              </DropdownMenuItem>
+              {dateRangeOptions().map((o) => (
+                <DropdownMenuItem key={o.range} onClick={() => handleDateSelect(o.range, o.name)} className="cursor-pointer">
+                  {o.label}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 

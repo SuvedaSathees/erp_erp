@@ -545,7 +545,7 @@ export default function ComplianceReportingManagementPage() {
           {/* Card 5: Submission Compliance */}
           <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs hover:shadow-xs transition-shadow">
             <div className="flex items-start justify-between">
-              <div className="p-2.5 rounded-lg bg-purple-600 text-white shadow-xs">
+              <div className="p-2.5 rounded-lg bg-sky-600 text-white shadow-xs">
                 <FileCheck className="h-5 w-5" />
               </div>
             </div>
@@ -747,7 +747,7 @@ export default function ComplianceReportingManagementPage() {
                         Compliance Coordinator / Reviewer * <span className="text-red-500 font-bold ml-0.5">(M)</span>
                       </label>
                       <div className="relative">
-                        <span className="absolute left-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
+                        <span className="absolute left-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
                           {formData.reviewer.initials || "PS"}
                         </span>
                         <input
@@ -1130,9 +1130,9 @@ export default function ComplianceReportingManagementPage() {
                   </button>
                   <button
                     onClick={() => setShowValidateDataModal(true)}
-                    className="p-2 rounded-lg border border-slate-200 hover:border-purple-400 hover:bg-purple-50/50 flex items-center gap-2 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                    className="p-2 rounded-lg border border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 flex items-center gap-2 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
                   >
-                    <ShieldCheck className="h-3.5 w-3.5 text-purple-600 shrink-0" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-sky-600 shrink-0" />
                     <span className="truncate">Validate Data</span>
                   </button>
                   <button
@@ -1313,7 +1313,7 @@ export default function ComplianceReportingManagementPage() {
                       </div>
                       <div>
                         <div className="font-bold text-slate-900">Reviewed by</div>
-                        <div className="text-[11px] text-slate-500">Priya Sharma</div>
+                        <div className="text-[11px] text-slate-500">—</div>
                       </div>
                     </div>
                     {approvalStep2 === "Approved" ? (
@@ -1559,9 +1559,9 @@ export default function ComplianceReportingManagementPage() {
                     <div className="text-[10px] text-slate-500 font-medium truncate">Legal</div>
                     <div className="text-xs font-bold text-teal-700 dark:text-teal-300">—</div>
                   </div>
-                  <div className="p-1.5 rounded-lg bg-purple-50/70 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/40 text-center">
+                  <div className="p-1.5 rounded-lg bg-sky-50/70 dark:bg-sky-950/30 border border-sky-100 dark:border-sky-900/40 text-center">
                     <div className="text-[10px] text-slate-500 font-medium truncate">Internal</div>
-                    <div className="text-xs font-bold text-purple-700 dark:text-purple-300">—</div>
+                    <div className="text-xs font-bold text-sky-700 dark:text-sky-300">—</div>
                   </div>
                 </div>
               </div>
@@ -1576,7 +1576,7 @@ export default function ComplianceReportingManagementPage() {
                         AI
                       </span>
                     </h2>
-                    <Sparkles className="h-4 w-4 text-purple-500" />
+                    <Sparkles className="h-4 w-4 text-sky-500" />
                   </div>
 
                   <div className="space-y-2.5 pt-2 text-xs">
@@ -1592,7 +1592,7 @@ export default function ComplianceReportingManagementPage() {
                                   ? "bg-emerald-500"
                                   : item.color === "blue"
                                     ? "bg-blue-500"
-                                    : "bg-purple-500"
+                                    : "bg-sky-500"
                           }`}
                         />
                         <span>{item.text}</span>
@@ -2201,7 +2201,7 @@ export default function ComplianceReportingManagementPage() {
                     {approvalStep2 === "Approved" ? "Signed Off" : "Action Required"}
                   </span>
                 </div>
-                <div className="text-xs text-slate-700">Reviewer: Priya Sharma (Compliance)</div>
+                <div className="text-xs text-slate-700">Reviewer: Compliance</div>
                 <div className="text-[11px] text-slate-500">Due: 18-Sep-2026</div>
                 <div className="pt-2 flex items-center gap-2">
                   <button
@@ -2424,12 +2424,12 @@ export default function ComplianceReportingManagementPage() {
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
                 <div className="text-xs font-bold text-slate-800">On-Time Submission Rate (90.5%)</div>
                 <div className="h-48 flex flex-col justify-center items-center space-y-3">
-                  <div className="text-4xl font-extrabold text-purple-600">—</div>
+                  <div className="text-4xl font-extrabold text-sky-600">—</div>
                   <div className="text-xs text-slate-500 text-center max-w-xs">
                     Target: ≥ 95% on-time execution. Current variance: -4.5% due to 1 delayed customer compliance filing.
                   </div>
                   <div className="w-48 h-2 rounded-full bg-slate-200 overflow-hidden">
-                    <div className="h-full bg-purple-600 rounded-full" style={{ width: "0%" }} />
+                    <div className="h-full bg-sky-600 rounded-full" style={{ width: "0%" }} />
                   </div>
                 </div>
               </div>

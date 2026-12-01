@@ -286,7 +286,6 @@ function TrainingMaterialsManagementPage() {
         <KnowledgeSubmoduleHeader
           icon={GraduationCap}
           title="Training Materials"
-          code="TRN-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Workforce Qualification. Curriculums & Tests. Knowledge Assessment."
@@ -390,7 +389,7 @@ function TrainingMaterialsManagementPage() {
           {/* 6. Completion Rate */}
           <div className="bg-card border border-border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
-              <div className="p-2 rounded-lg bg-purple-600 text-white">
+              <div className="p-2 rounded-lg bg-sky-600 text-white">
                 <Award className="h-4 w-4" />
               </div>
               <div className="text-right">
@@ -526,7 +525,7 @@ function TrainingMaterialsManagementPage() {
                   <div>
                     <label className="text-[10px] font-semibold text-slate-600">Subject Matter Expert</label>
                     <div className="mt-0.5 flex items-center gap-1 bg-slate-50 border border-slate-200 rounded px-1.5 py-1 text-[11px]">
-                      <span className="h-4 w-4 rounded-full bg-purple-600 text-white text-[9px] font-bold flex items-center justify-center">
+                      <span className="h-4 w-4 rounded-full bg-sky-600 text-white text-[9px] font-bold flex items-center justify-center">
                         PS
                       </span>
                       <span>{formData.subjectMatterExpert}</span>
@@ -1065,8 +1064,8 @@ function TrainingMaterialsManagementPage() {
                   <div className="text-[10px] text-slate-600">Completions</div>
                   <div className="text-[9px] text-emerald-600 font-semibold">↑{TRAINING_ANALYTICS_METRICS.completionsChange}%</div>
                 </div>
-                <div className="p-2 bg-purple-50/70 border border-purple-100 rounded-lg">
-                  <div className="text-sm font-bold text-purple-900">{TRAINING_ANALYTICS_METRICS.passRate}%</div>
+                <div className="p-2 bg-sky-50/70 border border-sky-100 rounded-lg">
+                  <div className="text-sm font-bold text-sky-900">{TRAINING_ANALYTICS_METRICS.passRate}%</div>
                   <div className="text-[10px] text-slate-600">Pass Rate</div>
                   <div className="text-[9px] text-emerald-600 font-semibold">↑{TRAINING_ANALYTICS_METRICS.passRateChange}%</div>
                 </div>

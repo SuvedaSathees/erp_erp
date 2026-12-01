@@ -46,6 +46,8 @@ import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { openPageViewer } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 interface MonitoringResult {
   id: string;
   parameter: string;
@@ -146,7 +148,6 @@ function EnvironmentalCompliancePage() {
         <SustainabilitySubmoduleHeader
           icon={ShieldCheck}
           title="Environmental Compliance"
-          code="ENV-2026-001"
           programName="Statutory Consents & Emissions Register"
           version="v1.0"
           status="Active"
@@ -282,7 +283,7 @@ function EnvironmentalCompliancePage() {
 
               <div>
                 <span className="text-slate-400 block text-[11px]">Chief Compliance Officer</span>
-                <span className="font-semibold text-slate-800">Dr. Vikram Patel (EHS Head)</span>
+                <span className="font-semibold text-slate-800">EHS Head</span>
               </div>
 
               <div>
@@ -304,7 +305,7 @@ function EnvironmentalCompliancePage() {
             </div>
 
             <button
-              onClick={() => showToast("Statutory register details opened.")}
+              onClick={() => openPageViewer("View Legal Register")}
               className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors mt-2"
             >
               View Legal Register
@@ -465,7 +466,7 @@ function EnvironmentalCompliancePage() {
               </p>
             </div>
             <button
-              onClick={() => showToast("Exporting environmental compliance audit dossier...")}
+              onClick={() => void exportPageReport("Export Monitoring Dossier", "pdf", "page")}
               className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs"
             >
               <Download className="h-3.5 w-3.5" /> Export Monitoring Dossier

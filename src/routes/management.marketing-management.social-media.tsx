@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { openPageForm } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
 
+import { dateRangeOptions } from "@/lib/dateRanges";
 export const Route = createFileRoute(
   "/management/marketing-management/social-media"
 )({
@@ -46,7 +47,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for governance & launch", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
     A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
     I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600 dark:text-purple-400" },
+    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
     W: { label: "W", desc: "Workflow State / Human Action Trigger", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
   };
 
@@ -76,7 +77,7 @@ function SocialMediaManagementPage() {
   const [activeTab, setActiveTab] = useState("calendar");
   const [showMaicwLegend, setShowMaicwLegend] = useState(false);
   const [fiscalYear, setFiscalYear] = useState("FY 2026-27");
-  const [dateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange] = useState(() => dateRangeOptions()[0].range);
 
   const handleNewPost = () => { openPageForm("New Social Post", "post", "Save Post"); };
 
@@ -238,7 +239,7 @@ function SocialMediaManagementPage() {
                 </div>
               </div>
               <div className="card-soft p-3.5 flex items-center gap-3">
-                <div className="h-9 w-9 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <div>
@@ -271,7 +272,7 @@ function SocialMediaManagementPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Button size="sm" variant="outline" onClick={handleGenerateAI} className="h-8 gap-1.5 text-xs">
-                    <Sparkles className="h-3.5 w-3.5 text-purple-600" /> Auto-Fill Schedule
+                    <Sparkles className="h-3.5 w-3.5 text-sky-600" /> Auto-Fill Schedule
                   </Button>
                   <Button size="sm" onClick={handleSchedulePost} className="h-8 gap-1.5 text-xs">
                     <Plus className="h-3.5 w-3.5" /> Schedule New Broadcast
@@ -302,7 +303,7 @@ function SocialMediaManagementPage() {
                       <td className="py-3 font-semibold text-foreground">EV Charging Future: Hands-free Power</td>
                       <td className="py-3 font-mono text-[11px] text-muted-foreground">SMC-01 (Carousel)</td>
                       <td className="py-3 text-muted-foreground">Fleet Operators & CPO</td>
-                      <td className="py-3">Arun Kumar</td>
+                      <td className="py-3">—</td>
                       <td className="py-3 text-center">
                         <span className="rounded-full bg-emerald-500/15 text-emerald-600 px-2 py-0.5 text-[10px] font-semibold border border-emerald-500/30">
                           Published
@@ -356,7 +357,7 @@ function SocialMediaManagementPage() {
                       <td className="py-3 font-semibold text-foreground">Wireless Fast-Charging Standard Announcement</td>
                       <td className="py-3 font-mono text-[11px] text-muted-foreground">SMC-04 (Infographic)</td>
                       <td className="py-3 text-muted-foreground">Energy Analysts & Press</td>
-                      <td className="py-3">Arun Kumar</td>
+                      <td className="py-3">—</td>
                       <td className="py-3 text-center">
                         <span className="rounded-full bg-blue-500/15 text-blue-600 px-2 py-0.5 text-[10px] font-semibold border border-blue-500/30">
                           Scheduled
@@ -477,7 +478,7 @@ function SocialMediaManagementPage() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/70">
                 <div>
                   <h2 className="font-display text-base font-bold text-foreground flex items-center gap-2">
-                    <Headphones className="h-5 w-5 text-purple-600" />
+                    <Headphones className="h-5 w-5 text-sky-600" />
                     Social Listening Monitor & AI Sentiment Analytics
                   </h2>
                   <p className="text-xs text-muted-foreground">

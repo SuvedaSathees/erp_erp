@@ -97,7 +97,7 @@ import { Progress } from "@/components/ui/progress";
 import { AppShell } from "@/components/erp/AppShell";
 import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, savePageForm, refreshPageData } from "@/lib/pageActions";
 
 /* ===========================================================================
    Helper: Browser File Download Generator
@@ -468,6 +468,7 @@ export function SimulationAnalysisNewPage({
   // Action: Export Full Dossier (.TXT)
   const handleExportDossier = () => {
     if (!record) return;
+
     const content = `====================================================================
 CAE MULTI-PHYSICS SIMULATION & ANALYSIS SPECIFICATION DOSSIER
 ====================================================================
@@ -714,7 +715,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                     View FEA Stress Plot
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setIsCompareScenariosOpen(true)} className="cursor-pointer">
-                    <SlidersHorizontal className="h-4 w-4 mr-2 text-purple-600" />
+                    <SlidersHorizontal className="h-4 w-4 mr-2 text-sky-600" />
                     Compare Scenarios
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setIsDigitalTwinSyncOpen(true)} className="cursor-pointer">
@@ -1163,9 +1164,9 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                         +{record.optimizationConfig.performanceImprovementPct}%
                       </span>
                     </div>
-                    <div className="p-2.5 rounded-lg border border-purple-200/70 dark:border-purple-900/60 bg-purple-50/40 dark:bg-purple-950/20 text-center">
+                    <div className="p-2.5 rounded-lg border border-sky-200/70 dark:border-sky-900/60 bg-sky-50/40 dark:bg-sky-950/20 text-center">
                       <span className="text-muted-foreground block text-[10px]">Cost Optimization</span>
-                      <span className="font-bold text-purple-600 dark:text-purple-400 text-sm font-mono">
+                      <span className="font-bold text-sky-600 dark:text-sky-400 text-sm font-mono">
                         -{record.optimizationConfig.costOptimizationPct}%
                       </span>
                     </div>
@@ -1192,20 +1193,20 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
             <Card id="section-ai-assessment" className="border-border bg-white dark:bg-slate-900 shadow-2xs flex flex-col scroll-mt-24">
                 <CardHeader className="pb-3 border-b border-border/60 flex flex-row items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-purple-600" />
+                    <Sparkles className="h-5 w-5 text-sky-600" />
                     <CardTitle className="text-sm font-bold">AI Engineering Assessment & Advisory</CardTitle>
                   </div>
-                  <Badge className="bg-purple-600 text-white font-mono text-xs font-semibold">
+                  <Badge className="bg-sky-600 text-white font-mono text-xs font-semibold">
                     AI Score: {record.aiEngineeringScore}/100
                   </Badge>
                 </CardHeader>
                 <CardContent className="pt-4 space-y-3.5 text-xs flex-1">
-                  <div className="p-3 rounded-lg border border-purple-200/70 dark:border-purple-900/60 bg-purple-50/40 dark:bg-purple-950/20 space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-bold text-purple-900 dark:text-purple-200 text-xs">
-                      <Sparkles className="h-4 w-4 text-purple-600" />
+                  <div className="p-3 rounded-lg border border-sky-200/70 dark:border-sky-900/60 bg-sky-50/40 dark:bg-sky-950/20 space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-bold text-sky-900 dark:text-sky-200 text-xs">
+                      <Sparkles className="h-4 w-4 text-sky-600" />
                       <span>AI Simulation Copilot Insight</span>
                     </div>
-                    <p className="text-purple-800 dark:text-purple-300 text-[11px] leading-relaxed">
+                    <p className="text-sky-800 dark:text-sky-300 text-[11px] leading-relaxed">
                       {record.aiAssessment.aiSimulationReview} {record.aiAssessment.aiThermalInsights || "Thermal margin is sufficient (18.6 °C)."}
                     </p>
                   </div>
@@ -1266,10 +1267,6 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                           size="icon"
                           className="h-7 w-7 cursor-pointer hover:text-emerald-600"
                           onClick={() => {
-                            triggerBrowserDownload(
-                              att.name,
-                              `=======================================================\nDOCUMENT: ${att.name}\nCATEGORY: CAE Simulation & FEA Structural Output\nUPLOADED BY: ${att.uploadedBy}\nINTEGRITY SHA-256: 7d14ac28b94f509e25ca671c890aef43\nSTATUS: Validated & Verified\nPROJECT: ${record.simulationProjectName}\n=======================================================`
-                            );
                             void downloadAttachment(att);
                           }}
                           title="Download File"
@@ -1445,21 +1442,21 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                       <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                       <span className="font-semibold text-foreground">ANSYS Transient Thermal-Structural FEA Solver Solved</span>
                     </div>
-                    <span className="text-[11px] text-muted-foreground font-mono">20 Jun 2024, 03:45 PM • Rahul Sharma</span>
+                    <span className="text-[11px] text-muted-foreground font-mono">20 Jun 2024, 03:45 PM</span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30">
                     <div className="flex items-center gap-2">
                       <Box className="h-4 w-4 text-blue-500" />
                       <span className="font-semibold text-foreground">CAD STEP Enclosure Mesh Generated (1.24M Tetrahedral Elements)</span>
                     </div>
-                    <span className="text-[11px] text-muted-foreground font-mono">19 Jun 2024, 11:20 AM • Vikram Singh</span>
+                    <span className="text-[11px] text-muted-foreground font-mono">19 Jun 2024, 11:20 AM</span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30">
                     <div className="flex items-center gap-2">
-                      <TrendingUp className="h-4 w-4 text-purple-500" />
+                      <TrendingUp className="h-4 w-4 text-sky-500" />
                       <span className="font-semibold text-foreground">Topology Optimization Iteration 5 Completed (-8.7% Housing Mass)</span>
                     </div>
-                    <span className="text-[11px] text-muted-foreground font-mono">18 Jun 2024, 05:10 PM • Rohit Nair</span>
+                    <span className="text-[11px] text-muted-foreground font-mono">18 Jun 2024, 05:10 PM</span>
                   </div>
                 </div>
               </CardContent>
@@ -1570,7 +1567,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 variant="outline"
                 onClick={() => {
                   triggerBrowserDownload("mesh_diagnostics_report.json", JSON.stringify(record.modelPrepConfig, null, 2), "application/json");
-                  void exportPageReport("Mesh Diagnostics Report", "json");
+    void exportPageReport("Mesh Diagnostics Report", "json");
                 }}
                 className="gap-1 text-xs cursor-pointer"
               >
@@ -1635,7 +1632,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 variant="outline"
                 onClick={() => {
                   triggerBrowserDownload("fea_stress_summary.json", JSON.stringify(record.resultsConfig, null, 2), "application/json");
-                  void exportPageReport("FEA Stress Summary", "json");
+    void exportPageReport("FEA Stress Summary", "json");
                 }}
                 className="gap-1 text-xs cursor-pointer"
               >
@@ -1653,7 +1650,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <SlidersHorizontal className="h-5 w-5 text-purple-600" />
+                <SlidersHorizontal className="h-5 w-5 text-sky-600" />
                 Compare FEA Design Scenarios
               </DialogTitle>
               <DialogDescription>
@@ -1686,7 +1683,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 size="sm"
                 variant="outline"
                 onClick={() => {
-                  toast.success("Applied Optimized Scenario parameters to active design!");
+                  savePageForm("Apply Optimized Design");
                   setIsCompareScenariosOpen(false);
                 }}
                 className="gap-1 text-xs cursor-pointer bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border-emerald-200"
@@ -1726,9 +1723,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 size="sm"
                 onClick={() => {
                   setIsDigitalTwinSyncOpen(false);
-                  toast.success("Digital Twin synced with physical prototype telemetry!", {
-                    description: "Updated telemetry logs and correlation coefficients.",
-                  });
+                  void refreshPageData("Sync Now");
                 }}
                 className="bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
               >
@@ -1770,10 +1765,6 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 variant="outline"
                 onClick={() => {
                   if (selectedAttachment) {
-                    triggerBrowserDownload(
-                      selectedAttachment.name,
-                      `=======================================================\nDOCUMENT: ${selectedAttachment.name}\nINTEGRITY SHA-256: 7d14ac28b94f509e25ca671c890aef43b12389e1a87b5c3290b\nCLASSIFICATION: Confidential Automotive Engineering Data\nPROJECT: ${record.simulationProjectName}\n=======================================================`
-                    );
                     void downloadAttachment(selectedAttachment);
                   }
                 }}

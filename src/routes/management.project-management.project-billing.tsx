@@ -68,9 +68,10 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import { emailPageReport, savePageState } from "@/lib/pageActions";
+import { emailPageReport, savePageState, savePageForm, refreshPageData } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { dateRangeOptions } from "@/lib/dateRanges";
 export interface BillingItem {
   id: string;
   code: string;
@@ -190,7 +191,7 @@ function ProjectBillingFormPage() {
       setIsRefreshing(false);
       setSelectedBilling(EMPTY_BILLING);
       handleClearFilters();
-      toast.success("Billing register and accounts receivable synchronized from ERP.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -251,7 +252,7 @@ function ProjectBillingFormPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "PRJ-2026-0195_Billing_Register.csv";
+    link.download = "Project_Billing_Register.csv";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Billing register exported to CSV.");
@@ -260,7 +261,6 @@ function ProjectBillingFormPage() {
   const handleExportDossier = () => {
     const text = `=====================================================
 PROJECT BILLING & REVENUE SCHEDULE
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
 Customer: ABC Energy Solutions Pvt Ltd
 Contract: CTR-2026-041 (Value: ₹ 250.00 Lakhs)
 Generated: ${new Date().toLocaleString()}
@@ -292,7 +292,7 @@ ${billings
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "PRJ-2026-0195_Billing_Dossier.txt";
+    link.download = "Project_Billing_Dossier.txt";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Billing Dossier (.TXT) downloaded.");
@@ -476,7 +476,7 @@ ${billings
                   Billing Period
                 </span>
                 <div className="h-8 px-2 flex items-center justify-between font-medium text-xs bg-slate-50 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  <span className="truncate">01 Sep 2026 - 30 Sep 2026</span>
+                  <span className="truncate">{dateRangeOptions()[0].range}</span>
                   <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0 ml-1" />
                 </div>
               </div>
@@ -1567,7 +1567,7 @@ ${billings
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">Project:</label>
-                  <Input value="PRJ-2026-0195" readOnly className="h-8 text-xs font-mono bg-muted" />
+                  <Input value="—" readOnly className="h-8 text-xs font-mono bg-muted" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">Contract:</label>
@@ -1998,7 +1998,7 @@ ${billings
                 size="sm"
                 onClick={() => {
                   setIsRetentionModalOpen(false);
-                  toast.success("Retention release certificate generated for PMO signoff.");
+                  savePageForm("Request Release");
                 }}
                 className="bg-amber-600 text-white font-semibold"
               >
@@ -2040,7 +2040,7 @@ ${billings
                 size="sm"
                 onClick={() => {
                   setIsOverdueModalOpen(false);
-                  toast.success("Automated payment reminder dunning notice sent to customer.");
+                  void emailPageReport("Send Dunning Reminder");
                 }}
                 className="bg-rose-600 text-white font-semibold"
               >

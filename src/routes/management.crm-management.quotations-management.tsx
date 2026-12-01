@@ -39,6 +39,8 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { savePageState, openPageViewer, savePageForm, emailPageReport } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute("/management/crm-management/quotations-management")({
   head: () => ({
     meta: [
@@ -251,7 +253,7 @@ function QuotationsManagementPage() {
   };
 
   const handleSaveQuotation = () => {
-    showNotification(`Quotation ${quotation.quotationNumber} saved successfully!`);
+    void savePageState(`Quotation ${quotation.quotationNumber} saved`);
   };
 
   return (
@@ -286,7 +288,7 @@ function QuotationsManagementPage() {
             {/* Header Toolbar Buttons */}
             <div className="flex items-center gap-2.5 shrink-0 flex-nowrap">
               <button
-                onClick={() => showNotification("Generating PDF for " + quotation.quotationNumber + "...")}
+                onClick={() => void exportPageReport(undefined, "pdf", "page")}
                 className="h-8 px-3 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 rounded-md border border-slate-300 shadow-2xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <FileText className="h-3.5 w-3.5 text-red-600" />
@@ -306,7 +308,7 @@ function QuotationsManagementPage() {
                   RS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Rahul Sharma</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">Sales Manager</div>
                 </div>
               </div>
@@ -702,7 +704,7 @@ function QuotationsManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           Commercial Terms & Conditions
                         </h3>
-                        <button onClick={() => showNotification("Viewing All Terms...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("Edit Terms")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           Edit Terms
                         </button>
                       </div>
@@ -771,7 +773,7 @@ function QuotationsManagementPage() {
                           <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                             Customer Submission Log
                           </h3>
-                          <button onClick={() => showNotification("Viewing Communication Log...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("View Log")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                             View Log
                           </button>
                         </div>
@@ -812,7 +814,7 @@ function QuotationsManagementPage() {
                           <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                             Next Follow-up & Milestone
                           </h3>
-                          <button onClick={() => showNotification("Scheduling Follow-up...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => savePageForm("Schedule")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                             Schedule
                           </button>
                         </div>
@@ -980,7 +982,7 @@ function QuotationsManagementPage() {
 
                     <div className="grid grid-cols-3 gap-2">
                       <button
-                        onClick={() => showNotification("Quotation emailed to " + quotation.contactPerson)}
+                        onClick={() => void emailPageReport("Page Report")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Mail className="h-4 w-4 text-blue-600" />
@@ -994,7 +996,7 @@ function QuotationsManagementPage() {
                         <span>Print</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Downloading PDF for " + quotation.quotationNumber + "...")}
+                        onClick={() => void exportPageReport(undefined, "pdf", "page")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Download className="h-4 w-4 text-red-600" />
@@ -1011,7 +1013,7 @@ function QuotationsManagementPage() {
                         <span>Create Revision</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Quotation duplicated as draft copy.")}
+                        onClick={() => savePageForm("Quotation duplicated as draft copy")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Copy className="h-4 w-4 text-emerald-600" />
@@ -1143,7 +1145,7 @@ function QuotationsManagementPage() {
                 <button
                   onClick={() => {
                     setIsRevisionOpen(false);
-                    showNotification("Quotation Revision V2 created!");
+                    savePageForm("Create Revision V2");
                   }}
                   className="px-4 py-1.5 text-xs bg-primary text-white font-bold rounded shadow-xs"
                 >

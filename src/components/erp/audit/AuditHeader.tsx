@@ -2,7 +2,7 @@ import React from "react";
 import { QualityModuleHeaderCard } from "@/components/erp/QualityModuleHeaderCard";
 import { AuditRecord } from "@/services/auditTypes";
 import { toast } from "sonner";
-import { refreshPageData } from "@/lib/pageActions";
+import { refreshPageData, savePageForm } from "@/lib/pageActions";
 
 interface AuditHeaderProps {
   record: AuditRecord;
@@ -133,7 +133,7 @@ export function AuditHeader({
       "Audit No,Title,Type,Category,Lead Auditor,Location,Start Date,End Date,Status",
       `${record.auditNumber},"${record.auditTitle}",${record.auditType},"${record.auditCategory}","${record.leadAuditor}","${record.auditLocation}",${record.auditDate},${record.scheduledEndDate},${record.auditStatus}`,
       "AUD-2026-0019,\"IATF 16949 Automotive Line 2 Re-certification\",Internal,IATF 16949 Automotive,\"Marcus Chen\",\"Plant 1 SMT\",15-Oct-2026,17-Oct-2026,Scheduled",
-      "AUD-2026-0020,\"Key Tier-1 Copper Supplier Onsite Audit\",Supplier,Supplier Quality,\"Dr. Anita Desai\",\"Hindalco Metrology\",04-Nov-2026,05-Nov-2026,Scheduled",
+      "AUD-2026-0020,\"Key Tier-1 Copper Supplier Onsite Audit\",Supplier,Supplier Quality,\"—\",\"Hindalco Metrology\",04-Nov-2026,05-Nov-2026,Scheduled",
     ];
     const csvContent = "data:text/csv;charset=utf-8," + encodeURIComponent(lines.join("\n"));
     const link = document.createElement("a");
@@ -202,7 +202,7 @@ export function AuditHeader({
           label: "Auto-Generate NCRs from Major NCs",
           onClick: () => {
             if (onGenerateNcrs) onGenerateNcrs();
-            else toast.success("Auto-generated NCR records from major audit findings");
+            else savePageForm("Raise NCRs from major audit findings");
           },
         },
         {

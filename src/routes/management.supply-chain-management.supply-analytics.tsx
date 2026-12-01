@@ -153,7 +153,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
-import { openPageViewer } from "@/lib/pageActions";
+import { openPageViewer, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/management/supply-chain-management/supply-analytics")({
   head: () => ({
@@ -509,7 +509,7 @@ function SupplyAnalyticsPage() {
 
             {/* KPI 3 */}
             <div className="p-3.5 rounded-xl border border-border/80 bg-card shadow-xs flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
                 <Clock className="h-5 w-5" />
               </div>
               <div>
@@ -1058,7 +1058,7 @@ function SupplyAnalyticsPage() {
                       </button>
 
                       <button
-                        onClick={() => toast.info("Demand vs Supply trend: 94.2% fulfillment rate")}
+                        onClick={() => openPageViewer("Demand vs Supply trend")}
                         className="p-1.5 rounded-lg border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                       >
                         <Repeat className="h-4 w-4 text-emerald-600" />
@@ -1066,15 +1066,15 @@ function SupplyAnalyticsPage() {
                       </button>
 
                       <button
-                        onClick={() => toast.info("Supplier Scorecard: 48 active qualified vendors")}
+                        onClick={() => openPageViewer("Supplier Scorecard")}
                         className="p-1.5 rounded-lg border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                       >
-                        <Users className="h-4 w-4 text-purple-600" />
+                        <Users className="h-4 w-4 text-sky-600" />
                         <span className="text-[9px] leading-tight text-foreground font-medium">Supplier Perf</span>
                       </button>
 
                       <button
-                        onClick={() => toast.info("Inventory turnover ratio: 4.8x with ₹18.4 Cr holding")}
+                        onClick={() => openPageViewer("Inventory turnover ratio")}
                         className="p-1.5 rounded-lg border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                       >
                         <Boxes className="h-4 w-4 text-amber-600" />
@@ -1082,7 +1082,7 @@ function SupplyAnalyticsPage() {
                       </button>
 
                       <button
-                        onClick={() => toast.info("Active supply risks: 3 critical items monitored")}
+                        onClick={() => openPageViewer("Active supply risks")}
                         className="p-1.5 rounded-lg border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                       >
                         <ShieldAlert className="h-4 w-4 text-rose-600" />
@@ -1090,7 +1090,7 @@ function SupplyAnalyticsPage() {
                       </button>
 
                       <button
-                        onClick={() => toast.info("Supply Cost Analysis: ₹42.8 Cr total monthly procurement")}
+                        onClick={() => openPageViewer("Supply Cost Analysis")}
                         className="p-1.5 rounded-lg border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                       >
                         <DollarSign className="h-4 w-4 text-cyan-600" />
@@ -1098,7 +1098,7 @@ function SupplyAnalyticsPage() {
                       </button>
 
                       <button
-                        onClick={() => toast.info("Lead Time Variance: Average 14.2 days vs 12.0 target")}
+                        onClick={() => openPageViewer("Lead Time Variance")}
                         className="p-1.5 rounded-lg border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                       >
                         <Clock className="h-4 w-4 text-indigo-600" />
@@ -1106,7 +1106,7 @@ function SupplyAnalyticsPage() {
                       </button>
 
                       <button
-                        onClick={() => toast.info("Sustainability metrics: 82% green packaging compliance")}
+                        onClick={() => openPageViewer("Sustainability metrics")}
                         className="p-1.5 rounded-lg border border-border/60 hover:bg-muted/40 transition-colors flex flex-col items-center justify-center text-center gap-1"
                       >
                         <Leaf className="h-4 w-4 text-emerald-600" />
@@ -1154,7 +1154,7 @@ function SupplyAnalyticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowAnalysisModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("New Supply Analysis pipeline compiled!"); setShowAnalysisModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Generate Analysis"); setShowAnalysisModal(false); }}>
               Generate Analysis
             </Button>
           </DialogFooter>
@@ -1184,7 +1184,7 @@ function SupplyAnalyticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowForecastModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("AI Forecast simulated successfully! Results updated in dashboard."); setShowForecastModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Execute Forecast"); setShowForecastModal(false); }}>
               Execute Forecast
             </Button>
           </DialogFooter>
@@ -1214,7 +1214,7 @@ function SupplyAnalyticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowRiskModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("Risk mitigation order dispatched to procurement team!"); setShowRiskModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Confirm Safeguard"); setShowRiskModal(false); }}>
               Confirm Safeguard
             </Button>
           </DialogFooter>
@@ -1248,7 +1248,7 @@ function SupplyAnalyticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowAiModal(false)}>Close</Button>
-            <Button size="sm" onClick={() => { toast.success("Automated procurement requisition created from AI insight!"); setShowAiModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Apply Recommendation"); setShowAiModal(false); }}>
               Apply Recommendation
             </Button>
           </DialogFooter>

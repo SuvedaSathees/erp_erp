@@ -164,7 +164,7 @@ export function ProcessFlowViewer() {
                 document.body.removeChild(downloadLink);
                 toast.success("Process Flowchart Diagram downloaded as SVG");
               } else {
-                toast.success("Process Flowchart Diagram downloaded as SVG/PNG");
+                toast.info("There is no process flow diagram on screen to download yet.");
               }
             }}
           >

@@ -151,7 +151,7 @@ function PerformanceManagementPage() {
     setNewActionName("");
     setIsActionModalOpen(false);
     toast.success("Action Item Added", {
-      description: `"${newAct.name}" assigned to Ravi Kumar.`,
+      description: `"${newAct.name}" assigned.`,
     });
   };
 
@@ -281,7 +281,7 @@ function PerformanceManagementPage() {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono text-muted-foreground font-semibold">—</span>
-                  <h2 className="text-base font-bold text-foreground">Ravi Kumar S</h2>
+                  <h2 className="text-base font-bold text-foreground">—</h2>
                   <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                     High Performer
                   </span>

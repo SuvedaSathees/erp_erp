@@ -188,7 +188,7 @@ const LOOKUPS: FeasibilityLookups = {
   projectManagers: [],
   teamMembers: [],
   internalExperts: [],
-  externalExperts: ["Prof. Rajesh Iyer", "Dr. Hans Weber", "Dr. Emily Carter", "Sarah Mitchell"],
+  externalExperts: ["—", "Dr. Hans Weber", "Dr. Emily Carter", "Sarah Mitchell"],
   laboratories: [
     "Magnertia R&D Lab",
     "Power Electronics Lab",

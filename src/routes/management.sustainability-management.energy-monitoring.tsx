@@ -34,6 +34,7 @@ import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 import { mockEnergyMonitoring } from "@/services/sustainabilityManagementService";
 
+import { savePageForm, openPageViewer } from "@/lib/pageActions";
 function EnergyMonitoringPage() {
   const { data: dbRecord } = useQuery({
     queryKey: ["sustainability-management", "record"],
@@ -78,7 +79,6 @@ function EnergyMonitoringPage() {
         <SustainabilitySubmoduleHeader
           icon={Zap}
           title="Energy Monitoring"
-          code="EM-2026-001"
           programName="Smart Grid & Renewable Integration"
           version="v1.0"
           status="Active"
@@ -148,7 +148,7 @@ function EnergyMonitoringPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Energy Intensity</span>
-              <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                 <Activity className="h-4 w-4" />
               </div>
             </div>
@@ -222,7 +222,7 @@ function EnergyMonitoringPage() {
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
                 <span className="text-slate-500">Energy Owner:</span>
-                <span className="text-slate-900 font-semibold">Arun Kumar</span>
+                <span className="text-slate-900 font-semibold">—</span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
                 <span className="text-slate-500">Coordinator:</span>
@@ -328,7 +328,7 @@ function EnergyMonitoringPage() {
                   <Radio className="h-3 w-3 text-emerald-600 animate-pulse" /> Live
                 </span>
               </div>
-              <button onClick={() => showToast("Opened detailed SCADA telemetry.")} className="text-xs text-emerald-600 font-semibold hover:underline">
+              <button onClick={() => openPageViewer("View Dashboard")} className="text-xs text-emerald-600 font-semibold hover:underline">
                 View Dashboard
               </button>
             </div>
@@ -344,7 +344,7 @@ function EnergyMonitoringPage() {
                 <div className="text-[10px] text-slate-500">Power Factor</div>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-lg font-bold text-purple-700">— <span className="text-[10px]">V</span></div>
+                <div className="text-lg font-bold text-sky-700">— <span className="text-[10px]">V</span></div>
                 <div className="text-[10px] text-slate-500">Voltage</div>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
@@ -440,7 +440,7 @@ function EnergyMonitoringPage() {
               <button
                 onClick={() => {
                   setShowAddRecordModal(false);
-                  showToast("Energy meter reading recorded into database.");
+                  savePageForm("Save Reading");
                 }}
                 className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold"
               >

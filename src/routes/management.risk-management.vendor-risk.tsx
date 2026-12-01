@@ -465,15 +465,15 @@ function VendorRiskPage() {
               {/* Card 6: Single Source */}
               <Card className="p-3 border-border/80 shadow-2xs bg-card flex flex-col justify-between">
                 <div className="flex items-center justify-between">
-                  <div className="h-8 w-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                     <Truck className="h-4 w-4" />
                   </div>
                   <div className="text-right">
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
-                      <span className="w-1 bg-purple-300 rounded-t h-1.5" />
-                      <span className="w-1 bg-purple-400 rounded-t h-2" />
-                      <span className="w-1 bg-purple-500 rounded-t h-2.5" />
-                      <span className="w-1 bg-purple-600 rounded-t h-3" />
+                      <span className="w-1 bg-sky-300 rounded-t h-1.5" />
+                      <span className="w-1 bg-sky-400 rounded-t h-2" />
+                      <span className="w-1 bg-sky-500 rounded-t h-2.5" />
+                      <span className="w-1 bg-sky-600 rounded-t h-3" />
                     </div>
                   </div>
                 </div>
@@ -635,7 +635,7 @@ function VendorRiskPage() {
                         Risk Owner
                       </label>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="h-5 w-5 rounded-full bg-purple-600 text-white text-[9px] font-bold flex items-center justify-center">
+                        <span className="h-5 w-5 rounded-full bg-sky-600 text-white text-[9px] font-bold flex items-center justify-center">
                           {activeRisk.riskOwnerAvatar ?? "PS"}
                         </span>
                         <span className="font-semibold text-foreground truncate">
@@ -1255,12 +1255,12 @@ function VendorRiskPage() {
               <Card className="lg:col-span-4 p-3.5 border-border/80 shadow-2xs bg-card flex flex-col justify-between">
                 <div className="flex items-center justify-between pb-2 border-b border-border/40">
                   <div className="flex items-center gap-1.5">
-                    <Sparkles className="h-4 w-4 text-purple-600" />
+                    <Sparkles className="h-4 w-4 text-sky-600" />
                     <h3 className="text-sm font-bold text-foreground">
                       AI Vendor Risk Insights
                     </h3>
                   </div>
-                  <Badge className="bg-purple-600 text-white text-[9px] font-bold px-1.5 py-0.5">
+                  <Badge className="bg-sky-600 text-white text-[9px] font-bold px-1.5 py-0.5">
                     AI Powered
                   </Badge>
                 </div>
@@ -1898,7 +1898,7 @@ function VendorRiskPage() {
                               f.maicw === "M"
                                 ? "bg-blue-500/10 text-blue-600 border border-blue-200"
                                 : f.maicw === "A"
-                                  ? "bg-purple-500/10 text-purple-600 border border-purple-200"
+                                  ? "bg-sky-500/10 text-sky-600 border border-sky-200"
                                   : f.maicw === "W"
                                     ? "bg-emerald-500/10 text-emerald-600 border border-emerald-200"
                                     : "bg-amber-500/10 text-amber-600 border border-amber-200",
@@ -1920,13 +1920,13 @@ function VendorRiskPage() {
                 Vendor Risk Escalation Chain (Section 33):
               </h4>
               <div className="flex items-center justify-between text-xs font-semibold gap-2 overflow-x-auto py-2">
-                <span className="p-2 rounded bg-muted">Vendor Manager (Rajesh Kumar)</span>
+                <span className="p-2 rounded bg-muted">Vendor Manager</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
-                <span className="p-2 rounded bg-muted">Procurement Head (Arun Kumar)</span>
+                <span className="p-2 rounded bg-muted">Procurement Head</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="p-2 rounded bg-amber-500/10 text-amber-700">Supply Chain / Risk Management</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
-                <span className="p-2 rounded bg-purple-500/10 text-purple-700">COO / CXO</span>
+                <span className="p-2 rounded bg-sky-500/10 text-sky-700">COO / CXO</span>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 <span className="p-2 rounded bg-rose-500/10 text-rose-700">CEO / Board</span>
               </div>

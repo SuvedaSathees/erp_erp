@@ -66,7 +66,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for submission", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Logged", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup Selector", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -838,9 +838,9 @@ function CompetitiveAnalysisPageForm() {
           <div id="sec-technology" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Cpu className="h-4 w-4 text-purple-600" /> Product & Technology Comparison
+                  <Cpu className="h-4 w-4 text-sky-600" /> Product & Technology Comparison
                 </h3>
-                <span className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-sky-600 flex items-center gap-1">
                   Technology Leadership Score: <strong>{formData.technologyLeadershipScore}/100</strong> <MAICWBadge type="C" />
                 </span>
               </div>
@@ -868,7 +868,7 @@ function CompetitiveAnalysisPageForm() {
                   <select
                     value={formData.innovationLevel}
                     onChange={(e) => updateField("innovationLevel", e.target.value)}
-                    className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs font-bold text-purple-600 focus:border-primary focus:outline-none"
+                    className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs font-bold text-sky-600 focus:border-primary focus:outline-none"
                   >
                     {["Basic", "Intermediate", "Advanced", "Industry Leading", "Disruptive"].map((inv) => (
                       <option key={inv} value={inv}>{inv}</option>
@@ -882,7 +882,7 @@ function CompetitiveAnalysisPageForm() {
                   </label>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {formData.certifications.map((cert) => (
-                      <span key={cert} className="rounded-md bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 text-[11px] font-bold text-purple-600">
+                      <span key={cert} className="rounded-md bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 text-[11px] font-bold text-sky-600">
                         {cert}
                       </span>
                     ))}
@@ -1189,7 +1189,7 @@ function CompetitiveAnalysisPageForm() {
 
               <div className="rounded-lg border border-border bg-card p-3.5 space-y-1">
                 <span className="font-bold text-foreground flex items-center gap-1.5">
-                  <Target className="h-3.5 w-3.5 text-purple-600" /> AI Opportunity Mapping
+                  <Target className="h-3.5 w-3.5 text-sky-600" /> AI Opportunity Mapping
                 </span>
                 <p className="text-muted-foreground leading-relaxed">
                   High opportunity in emerging markets and fleet solutions.

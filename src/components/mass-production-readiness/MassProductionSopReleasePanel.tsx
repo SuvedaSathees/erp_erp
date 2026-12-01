@@ -77,7 +77,7 @@ export const MassProductionSopReleasePanel: React.FC<MassProductionSopReleasePan
           {/* Action 2: Authorize Supplier Deliveries */}
           <div className="p-3 bg-background border border-border rounded-lg space-y-2 flex flex-col justify-between">
             <div className="flex items-center gap-2">
-              <Truck className="w-4 h-4 text-purple-500" />
+              <Truck className="w-4 h-4 text-sky-500" />
               <span className="font-bold text-foreground">Authorize Supplier Deliveries</span>
             </div>
             <p className="text-[11px] text-muted-foreground">Send delivery release signal to Supply Chain Management.</p>
@@ -89,7 +89,7 @@ export const MassProductionSopReleasePanel: React.FC<MassProductionSopReleasePan
               <button
                 disabled={!isAuthorized}
                 onClick={() => onFireAction("authorizeSupplierDeliveries")}
-                className="w-full py-1.5 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white font-semibold rounded text-xs transition-colors cursor-pointer"
+                className="w-full py-1.5 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-semibold rounded text-xs transition-colors cursor-pointer"
               >
                 Authorize Deliveries
               </button>

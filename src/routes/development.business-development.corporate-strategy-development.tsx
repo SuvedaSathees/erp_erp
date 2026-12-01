@@ -73,7 +73,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for submission", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Logged", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup Selector", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -717,7 +717,7 @@ function CorporateStrategyDevelopmentPageForm() {
             <div id="sec-strategic-assessment" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Crosshair className="h-4 w-4 text-purple-600" /> Strategic Assessment (SWOT / PESTLE / Porter's)
+                  <Crosshair className="h-4 w-4 text-sky-600" /> Strategic Assessment (SWOT / PESTLE / Porter's)
                 </h3>
                 <span className="text-xs font-semibold text-amber-600 flex items-center gap-1">
                   Assessment Score: <strong>{formData.strategicAssessmentScore}/100</strong> <MAICWBadge type="C" />
@@ -980,7 +980,7 @@ function CorporateStrategyDevelopmentPageForm() {
                   </label>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {formData.businessUnits.map((bu) => (
-                      <span key={bu} className="rounded-md bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 text-[11px] font-bold text-purple-600">
+                      <span key={bu} className="rounded-md bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 text-[11px] font-bold text-sky-600">
                         {bu}
                       </span>
                     ))}
@@ -1513,7 +1513,7 @@ function CorporateStrategyDevelopmentPageForm() {
 
               <div className="rounded-xl border border-border bg-card p-4 space-y-2">
                 <h4 className="font-bold text-foreground flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-purple-600" /> Capital Optimization
+                  <ShieldCheck className="h-4 w-4 text-sky-600" /> Capital Optimization
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
                   Reallocating 12% of non-core operational budgets into high-impact digital initiatives improves overall portfolio ROI by 16%.

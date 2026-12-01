@@ -74,7 +74,7 @@ export const LeanStandardWorkReleasePanel: React.FC<LeanStandardWorkReleasePanel
         {/* Action 2: Deploy New Manufacturing Standards */}
         <div className="p-3 bg-background border border-border rounded-lg space-y-2 flex flex-col justify-between">
           <div className="flex items-center gap-2">
-            <FileCheck className="w-4 h-4 text-purple-500" />
+            <FileCheck className="w-4 h-4 text-sky-500" />
             <span className="font-bold text-foreground">Deploy New Standards</span>
           </div>
           <p className="text-[11px] text-muted-foreground">Update Process Engineering, Routing, and Work Instructions.</p>
@@ -86,7 +86,7 @@ export const LeanStandardWorkReleasePanel: React.FC<LeanStandardWorkReleasePanel
             <button
               disabled={!isAuthorized}
               onClick={() => onFireAction("deployNewStandards")}
-              className="w-full py-1.5 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white font-semibold rounded text-xs transition-colors cursor-pointer"
+              className="w-full py-1.5 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-semibold rounded text-xs transition-colors cursor-pointer"
             >
               Deploy Standards
             </button>

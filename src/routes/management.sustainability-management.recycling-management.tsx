@@ -48,6 +48,8 @@ import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { openPageViewer } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 interface RecyclingBatch {
   id: string;
   batchNo: string;
@@ -147,7 +149,6 @@ function RecyclingManagementPage() {
         <SustainabilitySubmoduleHeader
           icon={Recycle}
           title="Recycling Management"
-          code="REC-2026-001"
           programName="Circular Materials & Recovery Loop"
           version="v1.0"
           status="Active"
@@ -231,7 +232,7 @@ function RecyclingManagementPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Recycled Output</span>
-              <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                 <Scale className="h-4 w-4" />
               </div>
             </div>
@@ -293,12 +294,12 @@ function RecyclingManagementPage() {
 
               <div>
                 <span className="text-slate-400 block text-[11px]">Program Owner</span>
-                <span className="font-semibold text-slate-800">Dr. Vikram Patel (EHS Head)</span>
+                <span className="font-semibold text-slate-800">EHS Head</span>
               </div>
 
               <div>
                 <span className="text-slate-400 block text-[11px]">Coordinator</span>
-                <span className="font-semibold text-slate-800">Priya Sharma (Circular Economy Lead)</span>
+                <span className="font-semibold text-slate-800">Circular Economy Lead</span>
               </div>
 
               <div>
@@ -315,7 +316,7 @@ function RecyclingManagementPage() {
             </div>
 
             <button
-              onClick={() => showToast("Recycling Master parameters opened.")}
+              onClick={() => openPageViewer("Configure Master Rules")}
               className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors mt-2"
             >
               Configure Master Rules
@@ -343,8 +344,8 @@ function RecyclingManagementPage() {
                   <span className="flex items-center gap-1 text-amber-600">
                     <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Paper
                   </span>
-                  <span className="flex items-center gap-1 text-purple-600">
-                    <span className="h-2.5 w-2.5 rounded-full bg-purple-500" /> E-Waste
+                  <span className="flex items-center gap-1 text-sky-600">
+                    <span className="h-2.5 w-2.5 rounded-full bg-sky-500" /> E-Waste
                   </span>
                 </div>
               </div>
@@ -359,7 +360,7 @@ function RecyclingManagementPage() {
                     <Bar dataKey="metal" name="Metal" stackId="a" fill="#2563eb" />
                     <Bar dataKey="plastic" name="Plastic" stackId="a" fill="#10b981" />
                     <Bar dataKey="paper" name="Paper" stackId="a" fill="#f59e0b" />
-                    <Bar dataKey="ewaste" name="E-Waste" stackId="a" fill="#8b5cf6" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="ewaste" name="E-Waste" stackId="a" fill="#0ea5e9" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -478,7 +479,7 @@ function RecyclingManagementPage() {
 
                 <div className="flex justify-between items-center p-2 rounded-lg bg-slate-50 border border-slate-100">
                   <span className="text-slate-700 font-medium">Refined Copper Wire</span>
-                  <span className="font-bold text-purple-600">—</span>
+                  <span className="font-bold text-sky-600">—</span>
                 </div>
               </div>
             </div>
@@ -495,7 +496,7 @@ function RecyclingManagementPage() {
                 <span className="text-xs text-slate-400">Controlled recovery lots and yield accounting</span>
               </div>
               <button
-                onClick={() => showToast("Exporting recycling batch manifests...")}
+                onClick={() => void exportPageReport("Export Batches", "pdf", "page")}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs"
               >
                 <Download className="h-3.5 w-3.5" /> Export Batches
@@ -590,9 +591,9 @@ function RecyclingManagementPage() {
                   <div className="text-base font-bold text-amber-900 mt-0.5">—</div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-purple-50/60 border border-purple-100 text-center">
-                  <div className="text-[10px] text-purple-800 font-semibold">Virgin Ore Saved</div>
-                  <div className="text-base font-bold text-purple-900 mt-0.5">—</div>
+                <div className="p-2.5 rounded-xl bg-sky-50/60 border border-sky-100 text-center">
+                  <div className="text-[10px] text-sky-800 font-semibold">Virgin Ore Saved</div>
+                  <div className="text-base font-bold text-sky-900 mt-0.5">—</div>
                 </div>
               </div>
             </div>

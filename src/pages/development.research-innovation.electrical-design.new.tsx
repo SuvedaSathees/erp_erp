@@ -351,7 +351,7 @@ export function ElectricalDesignNewPage({
                     View Single-Line Diagram
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setReportModalOpen(true)}>
-                    <FileText className="h-4 w-4 mr-2 text-purple-500" />
+                    <FileText className="h-4 w-4 mr-2 text-sky-500" />
                     Download Executive Report
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setSystemLogModalOpen(true)}>
@@ -823,7 +823,7 @@ export function ElectricalDesignNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Cable className="h-4 w-4 text-purple-600" />
+                    <Cable className="h-4 w-4 text-sky-600" />
                     Wiring Harness &amp; Cable Assembly
                   </CardTitle>
                   <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-bold">
@@ -1011,7 +1011,7 @@ export function ElectricalDesignNewPage({
                     <span className="text-muted-foreground block font-semibold mb-1">EMC Standards</span>
                     <div className="flex flex-wrap gap-1.5 p-1 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-border min-h-[36px] items-center">
                       {formInput.emcStandard.map((std, i) => (
-                        <span key={i} className="bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded text-[11px] font-bold">
+                        <span key={i} className="bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded text-[11px] font-bold">
                           {std}
                         </span>
                       ))}

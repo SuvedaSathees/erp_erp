@@ -3,7 +3,7 @@ import { QualityModuleHeaderCard } from "@/components/erp/QualityModuleHeaderCar
 import { ComplianceRecord } from "@/services/complianceTypes";
 import { toast } from "sonner";
 import { exportPageReport } from "@/lib/recordExport";
-import { refreshPageData } from "@/lib/pageActions";
+import { refreshPageData, openPageForm } from "@/lib/pageActions";
 
 interface ComplianceHeaderProps {
   record: ComplianceRecord;
@@ -123,7 +123,7 @@ export function ComplianceHeader({
           label: "Schedule Internal Audit",
           onClick: () => {
             if (onInitiateAudit) onInitiateAudit();
-            else toast.info("Scheduling internal audit for this compliance standard...");
+            else openPageForm("Schedule Internal Audit", "schedule");
           },
         },
         {

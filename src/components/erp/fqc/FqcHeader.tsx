@@ -2,7 +2,7 @@ import React from "react";
 import { QualityModuleHeaderCard } from "@/components/erp/QualityModuleHeaderCard";
 import { FqcRecord } from "@/services/fqcTypes";
 import { toast } from "sonner";
-import { refreshPageData } from "@/lib/pageActions";
+import { refreshPageData, openPageViewer, savePageForm } from "@/lib/pageActions";
 
 interface FqcHeaderProps {
   record: FqcRecord;
@@ -227,7 +227,7 @@ export function FqcHeader({
           label: "Certificate of Conformance (COC) Dossier",
           onClick: () => {
             if (onIssueCertificate) onIssueCertificate();
-            else toast.info("Viewing Certificate of Conformance Dossier");
+            else openPageViewer("Certificate of Conformance");
           },
         },
         {
@@ -248,7 +248,7 @@ export function FqcHeader({
           label: "Issue Certificate of Conformance (COC)",
           onClick: () => {
             if (onIssueCertificate) onIssueCertificate();
-            else toast.success("Certificate of Conformance issued");
+            else savePageForm("Issue Certificate of Conformance");
           },
         },
         {
@@ -259,7 +259,7 @@ export function FqcHeader({
           label: "Release to Finished Goods Warehouse",
           onClick: () => {
             if (onReleaseWarehouse) onReleaseWarehouse();
-            else toast.success("Batch released to Finished Goods Warehouse");
+            else savePageForm("Release batch to Finished Goods");
           },
         },
         {

@@ -24,6 +24,8 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { exportVisibleTables } from "@/lib/recordExport";
 
+import { dateRangeOptions } from "@/lib/dateRanges";
+import { savePageForm, openPageForm } from "@/lib/pageActions";
 export interface SecurityReportItem {
   label: string;
   onClick: () => void;
@@ -82,7 +84,7 @@ export function SecuritySubmoduleHeader({
   onExportPdf,
   reports = [],
 }: SecuritySubmoduleHeaderProps) {
-  const [internalDateRange, setInternalDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [internalDateRange, setInternalDateRange] = useState(() => dateRangeOptions()[0].range);
   const dateRange = controlledDateRange || internalDateRange;
 
   const displayBadge = badge || status || "Active";
@@ -138,7 +140,7 @@ export function SecuritySubmoduleHeader({
     if (onPrimaryAction) {
       onPrimaryAction();
     } else {
-      toast.info(`Initiating action: ${cleanPrimaryLabel}`);
+      openPageForm(cleanPrimaryLabel);
     }
   };
 
@@ -194,14 +196,14 @@ export function SecuritySubmoduleHeader({
             label: "Security Policy Sign-Off",
             onClick: () => {
               if (onMoreActions) onMoreActions("Security Policy Sign-Off");
-              else toast.success("Security Policy sign-off verified.");
+              else savePageForm("Security Policy Sign-Off");
             },
           },
           {
             label: "Trigger SOC Alert Review",
             onClick: () => {
               if (onMoreActions) onMoreActions("Trigger SOC Alert Review");
-              else toast.info("SOC Review requested.");
+              else savePageForm("SOC alert review request");
             },
           },
         ];
@@ -287,38 +289,11 @@ export function SecuritySubmoduleHeader({
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 text-xs">
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Sep 2026 - 30 Sep 2026", "September 2026")
-                }
-                className="cursor-pointer"
-              >
-                September 2026 (Current Month)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Aug 2026 - 31 Aug 2026", "August 2026")
-                }
-                className="cursor-pointer"
-              >
-                August 2026 (Previous Month)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Jul 2026 - 30 Sep 2026", "Q3 2026")
-                }
-                className="cursor-pointer"
-              >
-                Q3 2026 (Quarter-to-Date)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Apr 2026 - 31 Mar 2027", "FY 2026-27")
-                }
-                className="cursor-pointer"
-              >
-                FY 2026-27 (Full Fiscal Year)
-              </DropdownMenuItem>
+              {dateRangeOptions().map((o) => (
+                <DropdownMenuItem key={o.range} onClick={() => handleDateSelect(o.range, o.name)} className="cursor-pointer">
+                  {o.label}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 

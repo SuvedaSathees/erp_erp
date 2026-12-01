@@ -477,6 +477,7 @@ export function IotPage({
   // Action: Export Full Dossier (.TXT)
   const handleExportDossier = () => {
     if (!rec) return;
+
     const content = `====================================================================
 IOT CONNECTED-DEVICE SPECIFICATION & FLEET DOSSIER
 ====================================================================
@@ -540,6 +541,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
       ["DEV-MTR-001", "Digital Modbus Energy Meter", "1.0.4", "Online", "10.0.4.88", "1s ago"],
     ];
     const csvContent = csvRows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
+
     triggerBrowserDownload(`${rec.iotDevelopmentId}_fleet_devices.csv`, csvContent, "text/csv;charset=utf-8");
     void exportPageReport("Device Fleet Data", "csv");
   };
@@ -599,7 +601,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                               : rec.workflowStatus === "Approved with Conditions"
                               ? "bg-amber-500 text-white hover:bg-amber-600"
                               : rec.workflowStatus === "In Review"
-                              ? "bg-purple-600 text-white hover:bg-purple-700"
+                              ? "bg-sky-600 text-white hover:bg-sky-700"
                               : "bg-blue-600 text-white hover:bg-blue-700"
                           )}
                         >
@@ -612,7 +614,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                           <Clock className="mr-2 h-3.5 w-3.5 text-blue-500" /> In Progress
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => handleStatusChange("In Review")} className="cursor-pointer">
-                          <Eye className="mr-2 h-3.5 w-3.5 text-purple-500" /> In Review
+                          <Eye className="mr-2 h-3.5 w-3.5 text-sky-500" /> In Review
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => handleStatusChange("Approved with Conditions")} className="cursor-pointer">
                           <AlertTriangle className="mr-2 h-3.5 w-3.5 text-amber-500" /> Approved with Conditions
@@ -736,7 +738,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                       View Network Topology
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => setShowDigitalTwinModal(true)} className="gap-2 cursor-pointer">
-                      <Zap className="h-4 w-4 text-purple-600" />
+                      <Zap className="h-4 w-4 text-sky-600" />
                       View Digital Twin
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => setShowSecurityScanModal(true)} className="gap-2 cursor-pointer">
@@ -828,7 +830,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
               {/* Cloud Dev */}
               <div className="flex flex-col gap-0.5 sm:px-2 pt-2 sm:pt-0">
                 <span className="text-[11px] text-muted-foreground font-medium flex items-center gap-1">
-                  <Server className="h-3 w-3 text-purple-500" /> Cloud Dev
+                  <Server className="h-3 w-3 text-sky-500" /> Cloud Dev
                 </span>
                 <button
                   type="button"
@@ -840,7 +842,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                       route: "/development/research-innovation/cloud-platform-development/new",
                     })
                   }
-                  className="font-semibold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1 text-left truncate cursor-pointer font-mono"
+                  className="font-semibold text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 text-left truncate cursor-pointer font-mono"
                 >
                   <span className="truncate">{rec.linkedCloudDev.code}</span>
                   <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
@@ -1439,12 +1441,12 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
               <CardHeader className="pb-3 border-b border-border/60">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-purple-600" />
+                    <Sparkles className="h-5 w-5 text-sky-600" />
                     <CardTitle className="text-sm font-bold">AI IoT Assessment</CardTitle>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge className="bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 gap-1 border-purple-200 font-semibold text-xs">
-                      <Sparkles className="h-3 w-3 text-purple-600" />
+                    <Badge className="bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 gap-1 border-sky-200 font-semibold text-xs">
+                      <Sparkles className="h-3 w-3 text-sky-600" />
                       AI Agent Generated
                     </Badge>
                     <Badge className="bg-emerald-600 text-white font-mono text-xs font-semibold">
@@ -1480,9 +1482,9 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                     <span className="text-sm font-bold text-emerald-600 font-mono">{rec.aiDeviceHealthReview}/100</span>
                   </div>
 
-                  <div className="p-3 rounded-lg border border-purple-200 dark:border-purple-900/60 bg-purple-50/40 dark:bg-purple-950/20 text-center space-y-1">
-                    <span className="text-purple-900 dark:text-purple-300 block text-[10px]">AI Optimization Suggestions</span>
-                    <span className="text-sm font-bold text-purple-700 dark:text-purple-300">{rec.aiOptimizationSuggestions}</span>
+                  <div className="p-3 rounded-lg border border-sky-200 dark:border-sky-900/60 bg-sky-50/40 dark:bg-sky-950/20 text-center space-y-1">
+                    <span className="text-sky-900 dark:text-sky-300 block text-[10px]">AI Optimization Suggestions</span>
+                    <span className="text-sm font-bold text-sky-700 dark:text-sky-300">{rec.aiOptimizationSuggestions}</span>
                   </div>
                 </div>
               </CardContent>
@@ -1540,10 +1542,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                         <button
                           type="button"
                           onClick={() => {
-                            triggerBrowserDownload(
-                              att.name,
-                              `=======================================================\nATTACHMENT: ${att.name}\nTYPE: ${att.type}\nSIZE: ${att.size}\nSECURITY HASH SHA-256: 7f8a9b1c2d3e4f5a6b7c8d9e0f1a2b3c\nPROJECT: ${rec.iotProjectName} (${rec.iotDevelopmentId})\n=======================================================`
-                            );
                             void downloadAttachment(att);
                           }}
                           className="p-1 text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"
@@ -1908,10 +1906,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
               variant="outline"
               onClick={() => {
                 if (selectedAttachment) {
-                  triggerBrowserDownload(
-                    selectedAttachment.name,
-                    `=======================================================\nDOCUMENT: ${selectedAttachment.name}\nINTEGRITY SHA-256: 7f8a9b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a\nSOURCE: Magnertia EV Edge Gateway CA\nPROJECT: ${rec.iotProjectName}\n=======================================================`
-                  );
                   void downloadAttachment(selectedAttachment);
                 }
               }}
@@ -1946,8 +1940,8 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
                 <span className="text-blue-700 dark:text-blue-300 font-bold text-lg block font-mono">—</span>
                 <span className="text-[11px] text-muted-foreground">Uptime</span>
               </div>
-              <div className="p-3 bg-purple-50 dark:bg-purple-950/40 rounded-lg border border-purple-200 dark:border-purple-800">
-                <span className="text-purple-700 dark:text-purple-300 font-bold text-lg block font-mono">v1.3.5</span>
+              <div className="p-3 bg-sky-50 dark:bg-sky-950/40 rounded-lg border border-sky-200 dark:border-sky-800">
+                <span className="text-sky-700 dark:text-sky-300 font-bold text-lg block font-mono">v1.3.5</span>
                 <span className="text-[11px] text-muted-foreground">Firmware</span>
               </div>
             </div>
@@ -2056,13 +2050,13 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.name}: 
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Zap className="h-5 w-5 text-purple-600" />
+              <Zap className="h-5 w-5 text-sky-600" />
               Digital Twin Telemetry Model
             </DialogTitle>
             <DialogDescription>Real-time virtual representation synchronized via Azure Digital Twin</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-2 text-xs">
-            <div className="p-3 rounded-lg border bg-purple-50/50 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800 space-y-2">
+            <div className="p-3 rounded-lg border bg-sky-50/50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800 space-y-2">
               <div className="font-bold text-foreground">Twin ID: DT-EVSE-7KW-009</div>
               <div className="grid grid-cols-2 gap-2 text-[11px]">
                 <div>Voltage: <span className="font-mono font-bold text-blue-600">230.4 V</span></div>

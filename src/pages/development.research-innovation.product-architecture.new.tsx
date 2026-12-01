@@ -658,7 +658,7 @@ export function ProductArchitectureNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Cpu className="h-4 w-4 text-purple-600" />
+                    <Cpu className="h-4 w-4 text-sky-600" />
                     Hardware Platform &amp; Processing Unit
                   </CardTitle>
                   <span className="text-xs font-semibold text-muted-foreground">
@@ -709,7 +709,7 @@ export function ProductArchitectureNewPage({
                     <span className="text-muted-foreground block font-semibold mb-1">Actuators</span>
                     <div className="flex flex-wrap gap-1.5 p-1 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-border min-h-[36px] items-center">
                       {formInput.actuators.map((actuator, i) => (
-                        <span key={i} className="bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded text-[11px] font-bold">
+                        <span key={i} className="bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded text-[11px] font-bold">
                           {actuator}
                         </span>
                       ))}
@@ -925,7 +925,7 @@ export function ProductArchitectureNewPage({
                     <span className="text-muted-foreground block font-semibold mb-1">Standards Compliance</span>
                     <div className="flex flex-wrap gap-1.5 p-1 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-border min-h-[36px] items-center">
                       {formInput.standardsCompliance.map((std, i) => (
-                        <span key={i} className="bg-purple-50 text-purple-700 border border-purple-200 px-2.5 py-0.5 rounded text-[11px] font-bold">
+                        <span key={i} className="bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-0.5 rounded text-[11px] font-bold">
                           {std}
                         </span>
                       ))}

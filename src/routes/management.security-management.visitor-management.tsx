@@ -84,14 +84,14 @@ const PURPOSE_COLORS = [
   "#06b6d4",
   "#f59e0b",
   "#ef4444",
-  "#8b5cf6",
+  "#0ea5e9",
   "#10b981",
   "#ec4899",
   "#64748b",
 ];
 
 const STATUS_COLORS = ["#10b981", "#3b82f6", "#f59e0b", "#ef4444"];
-const BADGE_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#64748b"];
+const BADGE_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#0ea5e9", "#ec4899", "#64748b"];
 
 const PURPOSE_DATA: { name: string; value: number }[] = [];
 
@@ -228,7 +228,6 @@ function VisitorManagementPage() {
         <SecuritySubmoduleHeader
           icon={Users}
           title="Visitor Management"
-          code="VIS-2026-001"
           status="Active"
           subtitle="Streamlined front-desk check-in, Aadhaar/ID verification, automated NDA signing, visitor zone restrictions, and real-time on-site logging."
           slogan="Secure Visitors. Safe Facilities. A Safer Tomorrow."
@@ -282,7 +281,7 @@ function VisitorManagementPage() {
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Contractors On-Site</span>
-            <div className="text-xl font-bold text-purple-600 mt-1">—</div>
+            <div className="text-xl font-bold text-sky-600 mt-1">—</div>
           </div>
         </div>
 

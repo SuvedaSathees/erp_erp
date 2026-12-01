@@ -41,7 +41,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { SalesManagementTabBar } from "@/components/erp/SalesManagementTabBar";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
-import { openPageForm } from "@/lib/pageActions";
+import { openPageForm, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute(
   "/management/sales-management/contracts"
@@ -149,7 +149,7 @@ function ContractsComponent() {
   const handleSaveAddendum = (e: React.FormEvent) => {
     e.preventDefault();
     setIsAddendumOpen(false);
-    toast.success(`Contract Addendum "${addendumNote.title}" registered! Sent to Legal for sign-off.`);
+    savePageForm(`Contract Addendum "${addendumNote.title}" registered! Sent to Legal for sign-off`);
   };
 
   const filteredLines = lines.filter(
@@ -333,7 +333,7 @@ function ContractsComponent() {
                     <div className="font-bold text-slate-900 text-sm">National Highway EV Infrastructure Corp (NHEIC)</div>
                     <div className="text-slate-600">Tower B, Core 4, SCOPE Complex, Lodhi Road, New Delhi - 110003</div>
                     <div className="text-slate-500 text-[11px] pt-1">
-                      Authorized Signatory: <strong>Dr. Rajeshwar Rao (Chief Infrastructure Officer)</strong>
+                      Authorized Signatory: <strong>Chief Infrastructure Officer</strong>
                     </div>
                   </div>
                 </div>

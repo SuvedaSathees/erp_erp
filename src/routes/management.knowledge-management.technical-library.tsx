@@ -264,7 +264,6 @@ function TechnicalLibraryPage() {
         <KnowledgeSubmoduleHeader
           icon={Cpu}
           title="Technical Library"
-          code="TECH-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Engineering Specifications. CAD & Schematics. Product Vault."
@@ -368,7 +367,7 @@ function TechnicalLibraryPage() {
           {/* 6. Component Datasheets */}
           <div className="bg-card border border-border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
-              <div className="p-2 rounded-lg bg-purple-600 text-white">
+              <div className="p-2 rounded-lg bg-sky-600 text-white">
                 <Cpu className="h-4 w-4" />
               </div>
               <div className="text-right">
@@ -539,7 +538,7 @@ function TechnicalLibraryPage() {
                   <div>
                     <label className="text-[11px] font-semibold text-slate-600">Subject Matter Expert</label>
                     <div className="mt-1 flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-md px-2 py-1">
-                      <div className="h-5 w-5 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center">
+                      <div className="h-5 w-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center">
                         PS
                       </div>
                       <span className="text-xs text-slate-800">{formData.subjectMatterExpert}</span>
@@ -931,7 +930,7 @@ function TechnicalLibraryPage() {
                                 file.type === "PDF"
                                   ? "bg-rose-50 text-rose-700"
                                   : file.type === "STEP"
-                                  ? "bg-purple-50 text-purple-700"
+                                  ? "bg-sky-50 text-sky-700"
                                   : "bg-emerald-50 text-emerald-700"
                               }`}
                             >
@@ -1022,7 +1021,7 @@ function TechnicalLibraryPage() {
                     <div className="text-[9px] text-emerald-600 font-semibold">↑{TECHNICAL_USAGE_METRICS.downloadsChange}%</div>
                   </div>
                   <div className="bg-slate-50 border border-slate-100 rounded-lg p-2">
-                    <Users className="h-4 w-4 text-purple-600 mx-auto" />
+                    <Users className="h-4 w-4 text-sky-600 mx-auto" />
                     <div className="text-xs font-bold text-slate-900 mt-1">{TECHNICAL_USAGE_METRICS.timesReused}</div>
                     <div className="text-[10px] text-slate-500">Times Reused</div>
                     <div className="text-[9px] text-emerald-600 font-semibold">↑{TECHNICAL_USAGE_METRICS.timesReusedChange}%</div>
@@ -1075,27 +1074,27 @@ function TechnicalLibraryPage() {
               </div>
 
               {/* SECTION 10: AI Insights (Col span 4) */}
-              <div className="lg:col-span-4 bg-white rounded-xl border border-purple-200 shadow-sm p-4 space-y-2.5 bg-gradient-to-br from-white to-purple-50/20">
-                <div className="flex items-center justify-between border-b border-purple-100 pb-2">
+              <div className="lg:col-span-4 bg-white rounded-xl border border-sky-200 shadow-sm p-4 space-y-2.5 bg-gradient-to-br from-white to-sky-50/20">
+                <div className="flex items-center justify-between border-b border-sky-100 pb-2">
                   <div className="flex items-center gap-1.5">
                     <span className="text-sm font-bold text-slate-900">10. AI Insights</span>
-                    <span className="px-1.5 py-0.5 bg-purple-100 text-purple-700 text-[10px] font-bold rounded">Beta</span>
+                    <span className="px-1.5 py-0.5 bg-sky-100 text-sky-700 text-[10px] font-bold rounded">Beta</span>
                   </div>
                   <button
                     onClick={() => alert("Running deep semantic scan for technical citations...")}
-                    className="text-xs text-purple-600 hover:text-purple-700 font-medium"
+                    className="text-xs text-sky-600 hover:text-sky-700 font-medium"
                   >
                     View Insights
                   </button>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
+                  <div className="h-8 w-8 rounded-lg bg-sky-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
                     <Sparkles className="h-4 w-4" />
                   </div>
                   <ul className="space-y-1 text-xs text-slate-700">
                     {TECHNICAL_LIBRARY_AI_INSIGHTS.map((insight, idx) => (
                       <li key={idx} className="flex items-start gap-1 leading-snug">
-                        <span className="text-purple-600 font-bold">•</span>
+                        <span className="text-sky-600 font-bold">•</span>
                         <span>{insight}</span>
                       </li>
                     ))}

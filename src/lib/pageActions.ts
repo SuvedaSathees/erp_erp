@@ -54,6 +54,24 @@ export function registerPageQueryClient(qc: QueryClient) {
 }
 const emit = (e: PageActionEvent) => listeners.forEach((l) => l(e));
 
+/*
+ * The control the person last clicked. A capture listener on the document runs before React's own
+ * handlers, so actions called without an element (savePageForm("…"), openPageViewer("…")) still
+ * know which section or form the click came from.
+ */
+let lastClicked: HTMLElement | null = null;
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "click",
+    (e) => {
+      const t = e.target instanceof Element ? e.target : null;
+      lastClicked = (t?.closest("button, a, [role=button], [role=menuitem], [role=option]") as HTMLElement | null) ?? (t as HTMLElement | null);
+    },
+    true,
+  );
+}
+export const clickedElement = () => (lastClicked?.isConnected ? lastClicked : null);
+
 /** Dataset key for the current page's activity log and files. */
 export function pageKey() {
   const path = typeof window === "undefined" ? "/" : window.location.pathname.replace(/\/+$/, "") || "/";
@@ -117,7 +135,8 @@ function snapshot(section: HTMLElement) {
 
 /** Open a full-size, printable view of the section that contains the clicked control. */
 export function openPageViewer(label: string, from?: EventTarget | null) {
-  const section = sectionOf(from instanceof Element ? from : null);
+  const el = from instanceof Element ? from : clickedElement();
+  const section = sectionOf(el);
   emit({ kind: "viewer", title: labelToTitle(label), html: section ? snapshot(section) : "" });
 }
 
@@ -176,6 +195,24 @@ const readAsDataUrl = (file: File) =>
     r.onerror = () => reject(r.error);
     r.readAsDataURL(file);
   });
+
+/**
+ * Read a file the person picked so it can be kept on a record (documents tab, attachments list).
+ * Returns the file as a data URL plus a readable size, or null (with a message) when it's over 2 MB.
+ */
+export async function readFileForRecord(file: File): Promise<{ dataUrl: string; size: string } | null> {
+  if (file.size > MAX_FILE) {
+    toast.error(`${file.name} is larger than 2 MB, so it wasn't uploaded.`);
+    return null;
+  }
+  try {
+    const size = file.size >= 1024 * 1024 ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+    return { dataUrl: await readAsDataUrl(file), size };
+  } catch {
+    toast.error(`Couldn't read ${file.name}. Please try again.`);
+    return null;
+  }
+}
 
 async function countRows(file: File): Promise<number | undefined> {
   if (/\.csv$/i.test(file.name)) return Math.max(0, (await file.text()).split(/\r?\n/).filter((l) => l.trim()).length - 1);
@@ -264,7 +301,7 @@ export function goToPage(to: string) {
 
 /** Save what's typed in the form around the clicked button to the page's activity log. */
 export function savePageForm(action: string, from?: EventTarget | null, message?: string) {
-  const details = readFieldsNear(from ?? null);
+  const details = readFieldsNear(from ?? clickedElement());
   const filled = Object.fromEntries(Object.entries(details).filter(([, v]) => v));
   void logPageAction(action, { kind: "request", details: filled, message });
 }

@@ -48,7 +48,7 @@ function MAICWBadge({ code }: { code: "M" | "A" | "I" | "C" | "W" }) {
   const configs = {
     M: { label: "M", bg: "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-900", title: "Mandatory" },
     A: { label: "A", bg: "bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-900", title: "Auto" },
-    I: { label: "I", bg: "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border-purple-200 dark:border-purple-900", title: "Input" },
+    I: { label: "I", bg: "bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border-sky-200 dark:border-sky-900", title: "Input" },
     C: { label: "C", bg: "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-900", title: "Calculated" },
     W: { label: "W", bg: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900", title: "Workflow" },
   };
@@ -183,7 +183,7 @@ export function PolicyMonitoringPage() {
               <span className="rounded-md bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                 Policy Monitoring
               </span>
-              <span className="rounded-md bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+              <span className="rounded-md bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                 MAICW Standard
               </span>
               <span className="rounded-md bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-950 dark:text-amber-300">
@@ -576,7 +576,7 @@ export function PolicyMonitoringPage() {
                     </td>
                     <td className="py-2.5 px-3 text-muted-foreground">{item.ministry}</td>
                     <td className="py-2.5 px-3 font-mono text-emerald-600 font-bold">{item.effectiveDate}</td>
-                    <td className="py-2.5 px-3 font-medium text-purple-600">{item.impact}</td>
+                    <td className="py-2.5 px-3 font-medium text-sky-600">{item.impact}</td>
                     <td className="py-2.5 px-3">
                       <span className="inline-flex items-center rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                         {item.status}

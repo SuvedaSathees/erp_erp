@@ -315,7 +315,7 @@ function CustomerOrdersManagementPage() {
                   RS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Rahul Sharma</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">Sales Manager</div>
                 </div>
               </div>

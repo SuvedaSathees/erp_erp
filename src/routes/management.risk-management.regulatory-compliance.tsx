@@ -112,6 +112,8 @@ import {
 } from "@/services/regulatoryComplianceService";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { savePageState, refreshPageData, savePageForm, openPageViewer } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute(
   "/management/risk-management/regulatory-compliance"
 )({
@@ -349,10 +351,7 @@ function RegulatoryCompliancePage() {
 
   // Submit workflow handler
   const handleSubmit = () => {
-    toast({
-      title: "Compliance Submission Dispatched",
-      description: `Dispatched ${activeRecord.id} to Regulatory Review Board & Compliance Officer.`,
-    });
+    void savePageState("Compliance Submission Dispatched");
   };
 
   // Add Control Handler
@@ -452,7 +451,7 @@ function RegulatoryCompliancePage() {
     { name: "Labour", count: 6, fill: "#336B9F" },
     { name: "Product Safety", count: 7, fill: "#729FC9" },
     { name: "Environment", count: 5, fill: "#10B981" },
-    { name: "Data Privacy", count: 4, fill: "#8B5CF6" },
+    { name: "Data Privacy", count: 4, fill: "#0EA5E9" },
     { name: "Cybersecurity", count: 3, fill: "#F59E0B" },
   ];
 
@@ -570,10 +569,7 @@ function RegulatoryCompliancePage() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={() => {
-                    toast({
-                      title: "CBIC / MCA Statutory Sync",
-                      description: "Real-time sync completed. No new statutory notices found.",
-                    });
+                    void refreshPageData("Sync Statutory Portals");
                   }}
                 >
                   <RefreshCw className="h-3.5 w-3.5 mr-2 text-blue-600" /> Sync Statutory Portals
@@ -586,10 +582,7 @@ function RegulatoryCompliancePage() {
                       status: "Under Review",
                     };
                     setActiveRecord(escalated);
-                    toast({
-                      title: "Compliance Escalated",
-                      description: `Record ${escalated.id} flagged for Board Compliance Committee attention.`,
-                    });
+                    savePageForm("Escalate to Risk Committee");
                   }}
                 >
                   <AlertTriangle className="h-3.5 w-3.5 mr-2 text-red-600" /> Escalate to Risk Committee
@@ -676,9 +669,9 @@ function RegulatoryCompliancePage() {
           </Card>
 
           {/* Widget 5: Open Actions */}
-          <Card className="p-3.5 border-border/80 shadow-2xs bg-card flex flex-col justify-between hover:border-purple-300 transition-colors">
+          <Card className="p-3.5 border-border/80 shadow-2xs bg-card flex flex-col justify-between hover:border-sky-300 transition-colors">
             <div className="flex items-center justify-between">
-              <div className="h-8 w-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                 <FileCheck className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
@@ -904,7 +897,7 @@ function RegulatoryCompliancePage() {
                         <Upload className="h-3 w-3 text-emerald-600" /> Upload Evidence
                       </Button>
                       <Button variant="ghost" size="sm" className="h-6.5 justify-start text-[11px] font-medium px-1.5 hover:bg-primary/10 gap-1.5" onClick={() => setIsCreateActionOpen(true)}>
-                        <Plus className="h-3 w-3 text-purple-600" /> Create CAPA
+                        <Plus className="h-3 w-3 text-sky-600" /> Create CAPA
                       </Button>
                     </div>
                   </Card>
@@ -926,7 +919,7 @@ function RegulatoryCompliancePage() {
                   { id: "regulatory-details", title: "Regulatory Details", count: "19 Fields", icon: FileText, color: "text-blue-600 bg-blue-500/10", desc: "MAICW classified legal attributes" },
                   { id: "obligations", title: "Obligations", count: "Monthly Due", icon: Clock, color: "text-amber-600 bg-amber-500/10", desc: "Statutory deadlines & frequencies" },
                   { id: "controls-evidence", title: "Controls & Evidence", count: `${activeRecord.controls.length} Ctl / ${activeRecord.evidence.length} Evd`, icon: ShieldCheck, color: "text-emerald-600 bg-emerald-500/10", desc: "Internal controls & hashed proofs" },
-                  { id: "filings", title: "Filings & Submissions", count: `${filingsList.length} Filings`, icon: Send, color: "text-purple-600 bg-purple-500/10", desc: "Statutory returns & ARN tracker" },
+                  { id: "filings", title: "Filings & Submissions", count: `${filingsList.length} Filings`, icon: Send, color: "text-sky-600 bg-sky-500/10", desc: "Statutory returns & ARN tracker" },
                   { id: "inspections-audits", title: "Inspections & Audits", count: `${inspectionsList.length} Visits`, icon: Shield, color: "text-teal-600 bg-teal-500/10", desc: "Agency audits & findings log" },
                   { id: "risk-gaps", title: "Risk & Gaps", count: `Score: ${activeRecord.riskScore}/25`, icon: AlertTriangle, color: "text-red-600 bg-red-500/10", desc: "Likelihood x Impact assessment" },
                   { id: "actions", title: "Corrective Actions", count: `${actionsList.length} CAPAs`, icon: FileCheck, color: "text-indigo-600 bg-indigo-500/10", desc: "Remediation & verification tasks" },
@@ -1339,7 +1332,7 @@ function RegulatoryCompliancePage() {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Send className="h-4 w-4 text-purple-600" />
+                  <Send className="h-4 w-4 text-sky-600" />
                   Statutory Filings & Authority Submissions
                 </h3>
                 <p className="text-xs text-muted-foreground">Historical and upcoming filing returns with government acknowledgment numbers (ARN).</p>
@@ -1348,7 +1341,7 @@ function RegulatoryCompliancePage() {
                 <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => setActiveSubmodule("overview")}>
                   ← Back to Overview
                 </Button>
-                <Button size="sm" className="h-8 text-xs bg-purple-600 hover:bg-purple-700 text-white font-bold gap-1" onClick={() => setIsRecordFilingOpen(true)}>
+                <Button size="sm" className="h-8 text-xs bg-sky-600 hover:bg-sky-700 text-white font-bold gap-1" onClick={() => setIsRecordFilingOpen(true)}>
                   <Plus className="h-3.5 w-3.5" /> Record New Filing
                 </Button>
               </div>
@@ -1582,7 +1575,7 @@ function RegulatoryCompliancePage() {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <FileCheck className="h-4 w-4 text-purple-600" />
+                  <FileCheck className="h-4 w-4 text-sky-600" />
                   Corrective & Preventive Actions (CAPA) Register
                 </h3>
                 <p className="text-xs text-muted-foreground">Tracking statutory action items, remediation plans, and closure sign-offs.</p>
@@ -1591,7 +1584,7 @@ function RegulatoryCompliancePage() {
                 <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => setActiveSubmodule("overview")}>
                   ← Back to Overview
                 </Button>
-                <Button size="sm" className="h-8 text-xs bg-purple-600 hover:bg-purple-700 text-white font-bold gap-1" onClick={() => setIsCreateActionOpen(true)}>
+                <Button size="sm" className="h-8 text-xs bg-sky-600 hover:bg-sky-700 text-white font-bold gap-1" onClick={() => setIsCreateActionOpen(true)}>
                   <Plus className="h-3.5 w-3.5" /> Create Action Item
                 </Button>
               </div>
@@ -1695,10 +1688,7 @@ function RegulatoryCompliancePage() {
                     variant="outline"
                     className="w-full h-7 text-[11px] font-semibold mt-2"
                     onClick={() => {
-                      toast({
-                        title: `Opening: ${rec.title}`,
-                        description: `Cross-linking to record ${rec.code}.`,
-                      });
+                      openPageViewer("View Linked Master");
                     }}
                   >
                     View Linked Master →
@@ -1764,10 +1754,7 @@ function RegulatoryCompliancePage() {
                             variant="ghost"
                             className="h-6 text-[10px] text-primary hover:bg-primary/10 gap-1"
                             onClick={() => {
-                              toast({
-                                title: "Document Downloaded",
-                                description: `Downloaded ${att.name} from ERP Secure Vault.`,
-                              });
+                              void exportPageReport(undefined, "pdf", "page");
                             }}
                           >
                             <Download className="h-3 w-3" /> Download
@@ -2214,10 +2201,7 @@ function RegulatoryCompliancePage() {
                       variant="outline"
                       className="h-7 text-xs font-semibold"
                       onClick={() => {
-                        toast({
-                          title: "Management Review Dossier",
-                          description: "Board review package packaged with 14 verified agenda sign-offs.",
-                        });
+                        void exportPageReport("Export Board Deck", "pdf", "page");
                       }}
                     >
                       Export Board Deck
@@ -2533,7 +2517,7 @@ function RegulatoryCompliancePage() {
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="text-sm font-bold flex items-center gap-2">
-                <Plus className="h-4 w-4 text-purple-600" />
+                <Plus className="h-4 w-4 text-sky-600" />
                 Create Corrective Action (CAPA)
               </DialogTitle>
               <DialogDescription className="text-xs">
@@ -2592,7 +2576,7 @@ function RegulatoryCompliancePage() {
                 <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => setIsCreateActionOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" size="sm" className="h-8 text-xs bg-purple-600 hover:bg-purple-700 text-white font-bold">
+                <Button type="submit" size="sm" className="h-8 text-xs bg-sky-600 hover:bg-sky-700 text-white font-bold">
                   Save Action
                 </Button>
               </DialogFooter>
@@ -2808,10 +2792,7 @@ function RegulatoryCompliancePage() {
                   className="h-8 text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold"
                   onClick={() => {
                     setIsGenerateReportModalOpen(false);
-                    toast({
-                      title: "Compliance Dossier Generated",
-                      description: `Package Magnertia_Regulatory_Dossier_${reportDateRange.replace(/\s+/g, "_")}.pdf ready for download.`,
-                    });
+                    void exportPageReport("Generate & Download Package", "pdf", "page");
                   }}
                 >
                   Generate & Download Package

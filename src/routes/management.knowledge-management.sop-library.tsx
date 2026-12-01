@@ -193,7 +193,6 @@ function SOPLibraryPage() {
         <KnowledgeSubmoduleHeader
           icon={FileCheck}
           title="SOP Library"
-          code="SOP-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Manage Standard Operating Procedures. Ensure Compliance. Drive Operational Excellence."
@@ -293,7 +292,7 @@ function SOPLibraryPage() {
           {/* 6. Acknowledgement Rate */}
           <div className="bg-card border border-border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
-              <div className="p-2 rounded-lg bg-purple-600 text-white">
+              <div className="p-2 rounded-lg bg-sky-600 text-white">
                 <Users className="h-4 w-4" />
               </div>
               <div className="text-right">
@@ -551,7 +550,7 @@ function SOPLibraryPage() {
                   <div>
                     <label className="text-[10px] font-semibold text-muted-foreground">SOP Owner *</label>
                     <div className="flex items-center gap-2 mt-1 px-2.5 py-1.5 rounded-lg border border-border bg-muted/20">
-                      <span className="w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center">
+                      <span className="w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center">
                         PS
                       </span>
                       <span className="font-semibold text-foreground">{formData.sopOwner}</span>
@@ -623,7 +622,7 @@ function SOPLibraryPage() {
                     </div>
                     <div className="flex justify-between">
                       <span>Uploaded By</span>
-                      <span className="font-semibold text-foreground">Priya Sharma</span>
+                      <span className="font-semibold text-foreground">—</span>
                     </div>
                   </div>
                 </div>
@@ -730,7 +729,7 @@ function SOPLibraryPage() {
                         </span>
                         <span className="text-muted-foreground">Prepared by</span>
                       </div>
-                      <span className="font-semibold text-foreground text-[11px]">Priya Sharma (25-Aug)</span>
+                      <span className="font-semibold text-foreground text-[11px]">— (25-Aug)</span>
                     </div>
 
                     <div className="flex items-center justify-between">
@@ -976,10 +975,10 @@ function SOPLibraryPage() {
               </div>
 
               {/* Section 10: AI SOP Insights (Col span 3) */}
-              <div className="lg:col-span-3 bg-linear-to-br from-purple-500/5 to-transparent rounded-xl border border-purple-500/20 p-4 shadow-2xs space-y-3 flex flex-col justify-between">
+              <div className="lg:col-span-3 bg-linear-to-br from-sky-500/5 to-transparent rounded-xl border border-sky-500/20 p-4 shadow-2xs space-y-3 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 pb-2 border-b border-border">
-                    <div className="p-1 rounded bg-purple-600 text-white">
+                    <div className="p-1 rounded bg-sky-600 text-white">
                       <Sparkles className="h-3.5 w-3.5" />
                     </div>
                     <h2 className="text-sm font-bold text-foreground">10. AI SOP Insights</h2>
@@ -988,7 +987,7 @@ function SOPLibraryPage() {
                   <div className="space-y-2 mt-2 text-xs">
                     {SOP_AI_INSIGHTS.map((insight, idx) => (
                       <div key={idx} className="flex items-start gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-purple-600 mt-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-sky-600 mt-1.5 shrink-0" />
                         <span className="text-muted-foreground text-[11px] leading-tight">{insight}</span>
                       </div>
                     ))}

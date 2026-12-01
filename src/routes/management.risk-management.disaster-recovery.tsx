@@ -92,6 +92,8 @@ import {
   DREmergencyContact,
 } from "@/services/disasterRecoveryService";
 
+import { savePageState, openPageViewer, refreshPageData, savePageForm, openPageFiles } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute(
   "/management/risk-management/disaster-recovery",
 )({
@@ -300,10 +302,7 @@ function DisasterRecoveryPage() {
               size="sm"
               className="h-8 gap-1.5 text-xs font-medium shrink-0"
               onClick={() => {
-                toast({
-                  title: "Plan Submitted",
-                  description: "DR Plan submitted to DR Review Board for executive sign-off.",
-                });
+                void savePageState("Plan Submitted");
               }}
             >
               <Send className="h-3.5 w-3.5" />
@@ -439,7 +438,7 @@ function DisasterRecoveryPage() {
 
               {/* Card 5: 5 Open Actions */}
               <Card className="p-3 border-border/80 shadow-2xs bg-card flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
                   <ListTodo className="h-5 w-5" />
                 </div>
                 <div>
@@ -587,7 +586,7 @@ function DisasterRecoveryPage() {
                         DR Owner *
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center gap-1.5 bg-muted/20 text-foreground font-medium text-xs">
-                        <span className="h-4 w-4 rounded-full bg-purple-600 text-white text-[9px] flex items-center justify-center font-bold">
+                        <span className="h-4 w-4 rounded-full bg-sky-600 text-white text-[9px] flex items-center justify-center font-bold">
                           {activePlan.drOwnerAvatar || "PK"}
                         </span>
                         <span className="truncate">{activePlan.drOwner}</span>
@@ -892,7 +891,7 @@ function DisasterRecoveryPage() {
                         className="w-full h-6 text-[10px] justify-start gap-1 px-1.5"
                         onClick={() => setIsLinkIncidentModalOpen(true)}
                       >
-                        <Link2 className="h-2.5 w-2.5 text-purple-600" />
+                        <Link2 className="h-2.5 w-2.5 text-sky-600" />
                         Link to Incident
                       </Button>
                       <Button
@@ -1202,10 +1201,7 @@ function DisasterRecoveryPage() {
                 <div className="space-y-2 text-xs">
                   <div
                     onClick={() => {
-                      toast({
-                        title: "Cross-Module Drilldown",
-                        description: "Viewing 2 linked technical incidents.",
-                      });
+                      openPageViewer("Cross-Module Drilldown");
                     }}
                     className="p-2 rounded bg-muted/20 hover:bg-muted/40 cursor-pointer flex items-center justify-between border border-border/40 transition-colors"
                   >
@@ -1223,10 +1219,7 @@ function DisasterRecoveryPage() {
 
                   <div
                     onClick={() => {
-                      toast({
-                        title: "Cross-Module Drilldown",
-                        description: "Viewing 1 linked Business Continuity Plan.",
-                      });
+                      openPageViewer("Cross-Module Drilldown");
                     }}
                     className="p-2 rounded bg-muted/20 hover:bg-muted/40 cursor-pointer flex items-center justify-between border border-border/40 transition-colors"
                   >
@@ -1244,10 +1237,7 @@ function DisasterRecoveryPage() {
 
                   <div
                     onClick={() => {
-                      toast({
-                        title: "Cross-Module Drilldown",
-                        description: "Viewing 4 enterprise technology risk records.",
-                      });
+                      openPageViewer("Cross-Module Drilldown");
                     }}
                     className="p-2 rounded bg-muted/20 hover:bg-muted/40 cursor-pointer flex items-center justify-between border border-border/40 transition-colors"
                   >
@@ -1265,10 +1255,7 @@ function DisasterRecoveryPage() {
 
                   <div
                     onClick={() => {
-                      toast({
-                        title: "Cross-Module Drilldown",
-                        description: "Viewing 2 critical technology vendor records.",
-                      });
+                      openPageViewer("Cross-Module Drilldown");
                     }}
                     className="p-2 rounded bg-muted/20 hover:bg-muted/40 cursor-pointer flex items-center justify-between border border-border/40 transition-colors"
                   >
@@ -1286,10 +1273,7 @@ function DisasterRecoveryPage() {
 
                   <div
                     onClick={() => {
-                      toast({
-                        title: "Cross-Module Drilldown",
-                        description: "Viewing 3 linked change management requests.",
-                      });
+                      openPageViewer("Cross-Module Drilldown");
                     }}
                     className="p-2 rounded bg-muted/20 hover:bg-muted/40 cursor-pointer flex items-center justify-between border border-border/40 transition-colors"
                   >
@@ -1310,7 +1294,7 @@ function DisasterRecoveryPage() {
                     className="p-2 rounded bg-muted/20 hover:bg-muted/40 cursor-pointer flex items-center justify-between border border-border/40 transition-colors"
                   >
                     <div className="flex items-center gap-2 text-muted-foreground">
-                      <ListTodo className="h-4 w-4 text-purple-500" />
+                      <ListTodo className="h-4 w-4 text-sky-500" />
                       <span className="font-medium text-foreground">
                         Action Items
                       </span>
@@ -1391,7 +1375,7 @@ function DisasterRecoveryPage() {
 
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                   <div className="flex items-center gap-2 text-xs font-bold text-foreground mb-2">
-                    <Shield className="h-4 w-4 text-purple-600" />
+                    <Shield className="h-4 w-4 text-sky-600" />
                     Identity & Security
                   </div>
                   <ul className="text-xs space-y-1 text-muted-foreground">
@@ -1460,13 +1444,7 @@ function DisasterRecoveryPage() {
                                 isSelected && "ring-2 ring-blue-600 scale-95 shadow-xs font-black",
                               )}
                               onClick={() => {
-                                toast({
-                                  title: `Risk Cell: L${l} × I${i} = ${score}`,
-                                  description:
-                                    score >= 15
-                                      ? "Critical DR Risk: Immediate automated failover architecture required."
-                                      : "Controlled Risk: Standard replication and RTO monitoring adequate.",
-                                });
+                                openPageViewer(`Risk Cell`);
                               }}
                             >
                               {score}
@@ -1676,10 +1654,7 @@ function DisasterRecoveryPage() {
                     variant="outline"
                     className="h-7 text-xs font-semibold"
                     onClick={() => {
-                      toast({
-                        title: "Replication Synchronized",
-                        description: "Manual trigger completed. Replication lag confirmed under 2 minutes.",
-                      });
+                      void refreshPageData("Verify Sync");
                     }}
                   >
                     <RotateCcw className="h-3 w-3 mr-1" />
@@ -1715,7 +1690,7 @@ function DisasterRecoveryPage() {
                   <span className="text-[10px] text-muted-foreground block font-bold uppercase">
                     Encryption Standard
                   </span>
-                  <div className="text-lg font-black text-purple-600 mt-0.5">AES-256 (KMS)</div>
+                  <div className="text-lg font-black text-sky-600 mt-0.5">AES-256 (KMS)</div>
                   <span className="text-[10px] text-muted-foreground">FIPS 140-3 Compliant</span>
                 </div>
               </div>
@@ -1761,10 +1736,7 @@ function DisasterRecoveryPage() {
                             size="sm"
                             className="h-6 text-[11px] text-blue-600 hover:text-blue-700 px-2"
                             onClick={() => {
-                              toast({
-                                title: "Integrity Verified",
-                                description: `Validated snapshot checksum for ${row.tier}.`,
-                              });
+                              savePageForm("Verify Hash");
                             }}
                           >
                             Verify Hash
@@ -1800,10 +1772,7 @@ function DisasterRecoveryPage() {
                     variant="outline"
                     className="h-8 gap-1.5 text-xs font-semibold"
                     onClick={() => {
-                      toast({
-                        title: "Dossier Exported",
-                        description: "Annual DR Simulation Audit Dossier downloaded (PDF).",
-                      });
+                      void exportPageReport("Export Test Dossier", "pdf", "page");
                     }}
                   >
                     <Download className="h-3.5 w-3.5" />
@@ -1890,7 +1859,7 @@ function DisasterRecoveryPage() {
                     Open engineering actions from DR tests, risk audits, and architecture reviews.
                   </p>
                 </div>
-                <Badge className="bg-purple-500/10 text-purple-600 font-bold text-xs">
+                <Badge className="bg-sky-500/10 text-sky-600 font-bold text-xs">
                   5 Open Actions
                 </Badge>
               </div>
@@ -1974,17 +1943,14 @@ function DisasterRecoveryPage() {
                     className="h-8 gap-1.5 text-xs font-semibold"
                     onClick={() => setIsLinkIncidentModalOpen(true)}
                   >
-                    <Link2 className="h-3.5 w-3.5 text-purple-600" />
+                    <Link2 className="h-3.5 w-3.5 text-sky-600" />
                     Link Incident
                   </Button>
                   <Button
                     size="sm"
                     className="h-8 gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs"
                     onClick={() => {
-                      toast({
-                        title: "Link BCP Record",
-                        description: "Linked active plan to BCP-2026-001 (EV Charging Continuity).",
-                      });
+                      openPageViewer("Link BCP Plan");
                     }}
                   >
                     <Plus className="h-3 w-3" />
@@ -2042,10 +2008,7 @@ function DisasterRecoveryPage() {
                                 size="sm"
                                 className="h-6 text-[11px] text-blue-600 hover:text-blue-700 px-2"
                                 onClick={() => {
-                                  toast({
-                                    title: "Record Drilldown",
-                                    description: `Opening record ${row.id} from ${row.module}.`,
-                                  });
+                                  openPageViewer("Record Drilldown");
                                 }}
                               >
                                 View
@@ -2055,10 +2018,7 @@ function DisasterRecoveryPage() {
                                 size="sm"
                                 className="h-6 text-[11px] text-red-500 hover:text-red-700 px-1"
                                 onClick={() => {
-                                  toast({
-                                    title: "Link Removed",
-                                    description: `Unlinked ${row.id} from this DR plan.`,
-                                  });
+                                  openPageViewer("Link Removed");
                                 }}
                               >
                                 <Trash2 className="h-3 w-3" />
@@ -2095,10 +2055,7 @@ function DisasterRecoveryPage() {
                   variant="outline"
                   className="h-8 gap-1.5 text-xs font-semibold"
                   onClick={() => {
-                    toast({
-                      title: "Upload Artifact",
-                      description: "File upload dialog opened for controlled DR repository.",
-                    });
+                    openPageFiles("Upload Artifact");
                   }}
                 >
                   <Upload className="h-3 w-3" />
@@ -2133,10 +2090,7 @@ function DisasterRecoveryPage() {
                       size="sm"
                       className="h-7 text-xs text-blue-600 hover:text-blue-700"
                       onClick={() => {
-                        toast({
-                          title: "Downloading File",
-                          description: `Downloading ${att.name}`,
-                        });
+                        void exportPageReport(undefined, "pdf", "page");
                       }}
                     >
                       <Download className="h-3.5 w-3.5" />
@@ -2168,7 +2122,7 @@ function DisasterRecoveryPage() {
               <div className="space-y-3 text-xs">
                 {[
                   { date: "15-Mar-2025 14:30", user: "Ramesh S (Enterprise Ops)", act: "Full DR Simulation Drill Completed (3h 45m achieved)", ver: "v1.0" },
-                  { date: "10-Jan-2026 11:00", user: "Priya Kumar (DR Owner)", act: "Annual Review completed; secondary region bandwidth upgraded", ver: "v1.0" },
+                  { date: "10-Jan-2026 11:00", user: "DR Owner", act: "Annual Review completed; secondary region bandwidth upgraded", ver: "v1.0" },
                   { date: "01-Jan-2026 09:00", user: "Vikram K (Recovery Coord)", act: "Plan activated for 2026 operational year under policy DR-POL-01", ver: "v1.0" },
                 ].map((item, idx) => (
                   <div
@@ -2463,10 +2417,7 @@ function DisasterRecoveryPage() {
               className="bg-blue-600 hover:bg-blue-700 text-white font-semibold"
               onClick={() => {
                 setIsRunTestModalOpen(false);
-                toast({
-                  title: "DR Simulation Started",
-                  description: "Automated drill runner dispatched. Tracking 4-hour RTO metric.",
-                });
+                savePageForm("Initiate Drill");
               }}
             >
               Initiate Drill
@@ -2539,10 +2490,7 @@ function DisasterRecoveryPage() {
               className="bg-blue-600 hover:bg-blue-700 text-white font-semibold"
               onClick={() => {
                 setIsRunbookModalOpen(false);
-                toast({
-                  title: "Runbook Exported",
-                  description: "Downloaded PDF copy of the 18-Step DR Runbook.",
-                });
+                void exportPageReport("Export Runbook PDF", "pdf", "page");
               }}
             >
               Export Runbook PDF
@@ -2561,7 +2509,7 @@ function DisasterRecoveryPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="text-sm font-bold flex items-center gap-2">
-              <Link2 className="h-4 w-4 text-purple-600" />
+              <Link2 className="h-4 w-4 text-sky-600" />
               Link Technical Incident to Disaster Recovery Plan
             </DialogTitle>
           </DialogHeader>
@@ -2642,17 +2590,14 @@ function DisasterRecoveryPage() {
             </Button>
             <Button
               size="sm"
-              className="bg-purple-600 hover:bg-purple-700 text-white font-semibold"
+              className="bg-sky-600 hover:bg-sky-700 text-white font-semibold"
               onClick={() => {
                 setActivePlan((prev) => ({
                   ...prev,
                   linkedIncidentsCount: prev.linkedIncidentsCount + 1,
                 }));
                 setIsLinkIncidentModalOpen(false);
-                toast({
-                  title: "Incident Linked Successfully",
-                  description: `Linked ${selectedIncidentToLink} to ${activePlan.drCode}. Bidirectional audit trace established.`,
-                });
+                savePageForm("Establish Linkage");
               }}
             >
               <Link2 className="h-3.5 w-3.5 mr-1" />

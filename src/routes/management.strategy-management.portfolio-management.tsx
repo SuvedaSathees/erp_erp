@@ -57,7 +57,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
-import { openPageViewer } from "@/lib/pageActions";
+import { openPageViewer, savePageState } from "@/lib/pageActions";
 import { askInline } from "@/lib/assistant";
 export const Route = createFileRoute("/management/strategy-management/portfolio-management")({
   head: () => ({
@@ -147,9 +147,7 @@ function PortfolioManagementPage() {
   const [aiQuery, setAiQuery] = useState("");
 
   const handleSaveDraft = () => {
-    toast.success("Portfolio Draft Saved", {
-      description: `Portfolio ${formData.code} saved successfully.`,
-    });
+    void savePageState("Portfolio Draft Saved");
   };
 
   const handleApprovePortfolio = () => {

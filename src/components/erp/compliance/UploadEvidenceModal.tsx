@@ -51,7 +51,7 @@ export function UploadEvidenceModal({
         documentTitle,
         documentRef,
         category,
-        uploadDate: "08-Sep-2026",
+        uploadDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).replace(/ /g, "-"),
         verifiedBy,
         fileSize,
       };

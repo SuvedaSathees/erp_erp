@@ -258,7 +258,7 @@ export const BdRevenueCurveWidget = memo(function BdRevenueCurveWidget() {
                 <span className="h-2.5 w-2.5 rounded-xs bg-blue-500" /> Channel Sales
               </span>
               <span className="flex items-center gap-1.5 text-muted-foreground">
-                <span className="h-2.5 w-2.5 rounded-xs bg-purple-500" /> Licensing
+                <span className="h-2.5 w-2.5 rounded-xs bg-sky-500" /> Licensing
               </span>
             </div>
           }
@@ -295,7 +295,7 @@ export const BdRevenueCurveWidget = memo(function BdRevenueCurveWidget() {
             />
             <Area type="monotone" dataKey="enterprise" stroke="#10B981" fill="url(#entGrad)" strokeWidth={2} name="Enterprise" />
             <Area type="monotone" dataKey="channelSales" stroke="#3B82F6" fill="url(#chnGrad)" strokeWidth={2} name="Channel Sales" />
-            <Line type="monotone" dataKey="licensing" stroke="#A855F7" strokeWidth={2} dot={{ r: 3 }} name="Licensing" />
+            <Line type="monotone" dataKey="licensing" stroke="#0EA5E9" strokeWidth={2} dot={{ r: 3 }} name="Licensing" />
           </AreaChart>
         </ResponsiveContainer>
       </div>
@@ -746,8 +746,8 @@ const BD_SUBMODULES: BDSubmoduleItem[] = [
     desc: "Persona hypotheses & user problem discovery interviews",
     path: "/development/business-development/customer-discovery",
     icon: Users,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Interviews",
     category: "strategy-validation",
     score: 86,
@@ -876,8 +876,8 @@ const BD_SUBMODULES: BDSubmoduleItem[] = [
     desc: "Strategic alliances, tech co-development & joint ventures",
     path: "/development/business-development/partnership-development",
     icon: Handshake,
-    color: "text-violet-600 dark:text-violet-400",
-    bg: "bg-violet-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Alliances",
     category: "distribution-partners",
     score: 86,
@@ -990,8 +990,8 @@ const BD_SUBMODULES: BDSubmoduleItem[] = [
     desc: "Unit economics, capacity multiplication & flywheel",
     path: "/development/business-development/business-scaling-development",
     icon: TrendingUp,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Flywheel",
     category: "expansion-scaling",
     score: 87,

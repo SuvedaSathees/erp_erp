@@ -30,6 +30,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/state-psus")({
   head: () => ({
     meta: [
@@ -292,7 +293,7 @@ function StatePsusPage() {
   };
 
   const handlePreview = () => {
-    toast.info(`Previewing State PSU: ${officialPsuName || "Untitled PSU"} (${workflowStatus})`);
+    openPageViewer("Preview Record");
   };
 
   return (

@@ -782,7 +782,7 @@ export function QuickInsightsPanel() {
       case 2:
         return <Clock className="h-3.5 w-3.5 text-amber-500" />;
       case 3:
-        return <ShieldAlert className="h-3.5 w-3.5 text-purple-500" />;
+        return <ShieldAlert className="h-3.5 w-3.5 text-sky-500" />;
       default:
         return <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />;
     }
@@ -802,13 +802,13 @@ export function QuickInsightsPanel() {
   };
 
   return (
-    <Card className="h-full border-border/80 shadow-2xs flex flex-col justify-between bg-gradient-to-b from-purple-500/[0.03] to-card border-purple-500/20">
+    <Card className="h-full border-border/80 shadow-2xs flex flex-col justify-between bg-gradient-to-b from-sky-500/[0.03] to-card border-sky-500/20">
       <CardHeader className="p-4 pb-2.5 pr-24 border-b border-border/40">
         <div>
           <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-purple-600" />
+            <Sparkles className="h-4 w-4 text-sky-600" />
             <span>AI Risk Intelligence & Insights</span>
-            <Badge className="bg-purple-600/15 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-800 text-[10px] gap-1 px-2 py-0 h-4 font-medium shadow-2xs">
+            <Badge className="bg-sky-600/15 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-800 text-[10px] gap-1 px-2 py-0 h-4 font-medium shadow-2xs">
               <Sparkles className="h-2.5 w-2.5" />
               Autonomous AI
             </Badge>
@@ -823,7 +823,7 @@ export function QuickInsightsPanel() {
           {insights.map((ins, i) => (
             <div
               key={ins.id}
-              className="flex items-start gap-2.5 p-2.5 rounded-lg border border-border/40 bg-card hover:border-purple-300 dark:hover:border-purple-800 transition-all shadow-2xs"
+              className="flex items-start gap-2.5 p-2.5 rounded-lg border border-border/40 bg-card hover:border-sky-300 dark:hover:border-sky-800 transition-all shadow-2xs"
             >
               <div className="h-6 w-6 rounded-md bg-muted/60 flex items-center justify-center shrink-0 mt-0.5">
                 {getInsightIcon(i)}
@@ -840,9 +840,9 @@ export function QuickInsightsPanel() {
           ))}
         </div>
       </CardContent>
-      <CardFooter className="px-4 py-2 border-t border-border/40 bg-purple-500/[0.02] flex items-center justify-between text-xs">
+      <CardFooter className="px-4 py-2 border-t border-border/40 bg-sky-500/[0.02] flex items-center justify-between text-xs">
         <span className="text-[11px] text-muted-foreground">Scanned across all enterprise telemetry registers</span>
-        <span className="text-[11px] font-semibold text-purple-600 flex items-center gap-1">
+        <span className="text-[11px] font-semibold text-sky-600 flex items-center gap-1">
           Confidence: 96.8%
         </span>
       </CardFooter>

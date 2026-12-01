@@ -95,6 +95,8 @@ import {
   IncidentStatus,
 } from "@/services/incidentManagementService";
 
+import { savePageForm, openPageViewer, openPageFiles } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute(
   "/management/risk-management/incident-management",
 )({
@@ -375,10 +377,7 @@ function IncidentManagementPage() {
                 <DropdownMenuItem
                   onClick={() => {
                     setActiveTab("related");
-                    toast({
-                      title: "BCP Linkage",
-                      description: `Cross-referenced ${activeIncident.incidentNumber} with Business Continuity & DR plans.`,
-                    });
+                    savePageForm("Link to BCP / DR Plan");
                   }}
                 >
                   <Shield className="h-3.5 w-3.5 mr-2 text-blue-600" /> Link to BCP / DR Plan
@@ -487,7 +486,7 @@ function IncidentManagementPage() {
 
               {/* Card 5: Overdue Actions */}
               <Card className="p-3 border-border/80 shadow-2xs bg-card flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
                   <TrendingUp className="h-5 w-5" />
                 </div>
                 <div>
@@ -773,7 +772,7 @@ function IncidentManagementPage() {
                         <Bar dataKey="quality" stackId="a" fill="#10b981" />
                         <Bar dataKey="safety" stackId="a" fill="#f59e0b" />
                         <Bar dataKey="cyber" stackId="a" fill="#ef4444" />
-                        <Bar dataKey="compliance" stackId="a" fill="#8b5cf6" />
+                        <Bar dataKey="compliance" stackId="a" fill="#0ea5e9" />
                         <Bar dataKey="others" stackId="a" fill="#64748b" />
                       </BarChart>
                     </ResponsiveContainer>
@@ -793,7 +792,7 @@ function IncidentManagementPage() {
                       <span className="h-2 w-2 rounded-xs bg-[#ef4444]" /> Cyber
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-xs bg-[#8b5cf6]" /> Compliance
+                      <span className="h-2 w-2 rounded-xs bg-[#0ea5e9]" /> Compliance
                     </span>
                     <span className="flex items-center gap-1">
                       <span className="h-2 w-2 rounded-xs bg-[#64748b]" /> Others
@@ -840,7 +839,7 @@ function IncidentManagementPage() {
 
                     <div className="flex flex-col items-center relative">
                       <ArrowRight className="absolute -left-2 top-3 h-3 w-3 text-muted-foreground/60 hidden sm:block" />
-                      <div className="h-8 w-8 rounded-full bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-full bg-sky-500/10 text-sky-600 flex items-center justify-center">
                         <Wrench className="h-4 w-4" />
                       </div>
                       <span className="text-[10px] font-bold text-foreground mt-1">Corrective Action</span>
@@ -1140,7 +1139,7 @@ function IncidentManagementPage() {
                   </div>
 
                   <div className="p-2 rounded-lg bg-muted/20 border border-border/60">
-                    <Users className="h-4 w-4 mx-auto text-purple-600 mb-1" />
+                    <Users className="h-4 w-4 mx-auto text-sky-600 mb-1" />
                     <div className="text-base font-black text-foreground">
                       {activeIncident.impactMetrics.injuriesCount}
                     </div>
@@ -1558,10 +1557,7 @@ function IncidentManagementPage() {
                   size="sm"
                   className="h-8 gap-1.5 text-xs font-semibold"
                   onClick={() => {
-                    toast({
-                      title: "Add Action Item",
-                      description: "Opening CAPA registration dialog...",
-                    });
+                    openPageViewer("Link New Action");
                   }}
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -1656,12 +1652,12 @@ function IncidentManagementPage() {
                 </Card>
 
                 <Card className="p-3.5 border-border/60 bg-muted/10">
-                  <span className="font-bold text-xs text-purple-600 uppercase">NCR Record Link</span>
+                  <span className="font-bold text-xs text-sky-600 uppercase">NCR Record Link</span>
                   <h3 className="font-bold text-sm text-foreground mt-1">—</h3>
                   <p className="text-xs text-muted-foreground mt-1">
                     Defective high-temperature grease batch supplier non-conformance.
                   </p>
-                  <span className="text-[10px] text-purple-600 font-bold block mt-2">
+                  <span className="text-[10px] text-sky-600 font-bold block mt-2">
                     Supplier: Klüber Lubrication
                   </span>
                 </Card>
@@ -1753,10 +1749,7 @@ function IncidentManagementPage() {
                   size="sm"
                   className="h-8 gap-1.5 text-xs font-semibold"
                   onClick={() => {
-                    toast({
-                      title: "Upload Evidence",
-                      description: "Opening secure cryptographic evidence vault...",
-                    });
+                    openPageFiles("Upload Artifact");
                   }}
                 >
                   <Upload className="h-3.5 w-3.5" />
@@ -1921,10 +1914,7 @@ function IncidentManagementPage() {
                         size="sm"
                         className="h-7 text-xs"
                         onClick={() => {
-                          toast({
-                            title: `Generating ${rep.name}`,
-                            description: "Compiling executive incident dossier...",
-                          });
+                          savePageForm("Preview");
                         }}
                       >
                         Preview
@@ -1933,10 +1923,7 @@ function IncidentManagementPage() {
                         size="sm"
                         className="h-7 text-xs bg-blue-600 text-white hover:bg-blue-700"
                         onClick={() => {
-                          toast({
-                            title: "Report Exported",
-                            description: `Saved ${rep.name}.pdf to downloads.`,
-                          });
+                          void exportPageReport(undefined, "pdf", "page");
                         }}
                       >
                         Export PDF

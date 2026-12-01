@@ -15,17 +15,17 @@
 // never competes with the brand's navy primary. Warm + violet + green tones only.
 export const CHART_COLORS = [
   "#22C55E", // green-500
-  "#8B5CF6", // violet-500
+  "#0EA5E9", // sky-500
   "#F59E0B", // amber-500
   "#EF4444", // red-500
   "#EC4899", // pink-500
   "#F97316", // orange-500
   "#14B8A6", // teal-500 (leans green)
-  "#A855F7", // purple-500
+  "#0EA5E9", // sky-500
   "#84CC16", // lime-500
   "#EAB308", // yellow-500
   "#F43F5E", // rose-500
-  "#D946EF", // fuchsia-500
+  "#F43F5E", // rose-500
 ] as const;
 
 /** Wrap-around lookup so any index (even > palette length) returns a valid color. */

@@ -89,7 +89,7 @@ import { Progress } from "@/components/ui/progress";
 import { AppShell } from "@/components/erp/AppShell";
 import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, openPageViewer, savePageForm } from "@/lib/pageActions";
 
 export function AiModelFormPage(props: { breadcrumb?: string; tabs?: ReactNode } = {}) {
   return <AiModelDevelopmentNewPage {...props} />;
@@ -479,9 +479,7 @@ export function AiModelDevelopmentNewPage({
         latency_ms: active.lat,
         shap_top_feature: active.topFeat,
       });
-      toast.success("Inference response received!", {
-        description: `Predicted: ${active.pred} kWh | Latency: ${active.lat}ms`,
-      });
+      savePageForm("Test inference requested", undefined, "Test inference requested — recorded in the activity log. Automated runs aren't connected yet.");
     }, 450);
   };
 
@@ -492,93 +490,24 @@ export function AiModelDevelopmentNewPage({
       setIsPinging(false);
       const lat = parseFloat((10 + Math.random() * 6).toFixed(1));
       setPingLatency(lat);
-      toast.success("Production endpoint is healthy & responding!", {
-        description: `Status: 200 OK | Cluster Latency: ${lat}ms`,
-      });
+      savePageForm("Endpoint health check requested", undefined, "Endpoint health check requested — recorded in the activity log. Automated runs aren't connected yet.");
     }, 500);
   };
 
   // Drift scan simulation
-  const handleRunDriftScan = () => {
-    setIsDriftScanning(true);
-    setTimeout(() => {
-      setIsDriftScanning(false);
-      setDriftStatusText("Drift check passed: KS-Test p-value 0.46 (>0.05). Stable distributions.");
-      toast.success("Drift diagnostic scan completed!", {
-        description: "No data or concept drift detected in active inference stream.",
-      });
-    }, 600);
-  };
+  const handleRunDriftScan = () => savePageForm("Drift diagnostic scan requested", undefined, "Drift diagnostic scan requested — recorded in the activity log. Automated scans aren't connected yet.");
 
   // Download Sample Dataset Partition
-  const handleDownloadPartition = (filename: string) => {
-    const csvSample = `timestamp,station_id,hour_of_day,temperature_celsius,is_holiday,historical_kwh,predicted_demand_kwh
-2024-06-20 08:00:00,EV-STATION-402,8,24.5,0,88.4,94.2
-2024-06-20 09:00:00,EV-STATION-402,9,26.1,0,112.0,118.6
-2024-06-20 10:00:00,EV-STATION-402,10,27.8,0,135.2,141.0
-2024-06-20 11:00:00,EV-STATION-402,11,29.0,0,150.1,154.8
-2024-06-20 12:00:00,EV-STATION-402,12,30.2,0,162.4,166.1
-2024-06-20 13:00:00,EV-STATION-402,13,31.0,0,148.9,152.3
-2024-06-20 14:00:00,EV-STATION-402,14,30.5,0,139.7,143.5`;
-    triggerBrowserDownload(filename.replace(".parquet", ".csv"), csvSample, "text/csv");
-    toast.success(`Downloaded sample data for ${filename}`);
-  };
+  const handleDownloadPartition = (filename: string) => void downloadAttachment(partitions.find((p) => p.file === filename) ?? filename, "AI Model Development");
 
   // Inspect Dataset rows
-  const handleInspectDataset = (filename: string) => {
-    setInspectDataset({
-      name: filename,
-      rows: [
-        { id: "REC-1001", time: "2024-06-20 08:00", station: "EV-402", kwh: 94.2, temp: "24.5°C", holiday: "No" },
-        { id: "REC-1002", time: "2024-06-20 09:00", station: "EV-402", kwh: 118.6, temp: "26.1°C", holiday: "No" },
-        { id: "REC-1003", time: "2024-06-20 10:00", station: "EV-402", kwh: 141.0, temp: "27.8°C", holiday: "No" },
-        { id: "REC-1004", time: "2024-06-20 11:00", station: "EV-402", kwh: 154.8, temp: "29.0°C", holiday: "No" },
-        { id: "REC-1005", time: "2024-06-20 12:00", station: "EV-402", kwh: 166.1, temp: "30.2°C", holiday: "No" },
-      ],
-    });
-  };
+  const handleInspectDataset = (filename: string) => setInspectDataset({ name: filename, rows: [] });
 
   // Export Confusion Matrix to CSV
-  const handleExportConfusionMatrix = () => {
-    const csv = `Actual \\ Predicted,Low Demand,Med Demand,High Demand\nLow Demand,812,32,6\nMed Demand,41,489,28\nHigh Demand,7,25,525\n`;
-    triggerBrowserDownload("confusion_matrix_ev_demand.csv", csv, "text/csv");
-    void exportPageReport("Confusion Matrix", "csv");
-  };
+  const handleExportConfusionMatrix = () => void exportPageReport("Confusion Matrix", "csv", "page");
 
   // Export Model Card JSON
-  const handleExportModelCard = () => {
-    const modelCardData = {
-      model_id: record?.aiModelDevelopmentId || "AIMD-2024-0018",
-      model_name: formData.aiProjectName || "EV Demand Forecasting Model",
-      version: formData.modelVersion || "v1.2.0",
-      type: "XGBoost Supervised Regressor",
-      framework: "Scikit-learn 1.4 / Python 3.11",
-      objective: formData.businessObjective,
-      evaluation_metrics: {
-        accuracy: "92.4%",
-        precision: "91.7%",
-        recall: "90.8%",
-        f1_score: "91.2%",
-        roc_auc: 0.94,
-      },
-      governance: {
-        fairness: "Demographic parity satisfied (0.982)",
-        data_anonymization: "PII scrubbed",
-        gdpr_compliant: true,
-      },
-      deployment: {
-        platform: "Kubernetes (EKS)",
-        endpoint: "https://api.magnertia.com/v1/ev-demand/v1/predict",
-      },
-      exported_at: new Date().toISOString(),
-    };
-    triggerBrowserDownload(
-      `${record?.aiModelDevelopmentId || "AIMD"}_model_card.json`,
-      JSON.stringify(modelCardData, null, 2),
-      "application/json",
-    );
-    void exportPageReport("Model Card", "pdf");
-  };
+  const handleExportModelCard = () => void exportPageReport("Model Card", "pdf", "page");
 
   // Add Feature
   const handleAddFeature = () => {
@@ -724,7 +653,7 @@ export function AiModelDevelopmentNewPage({
         hour: "2-digit",
         minute: "2-digit",
       }),
-      user: "Rahul Sharma (AI Lead)",
+      user: "AI Lead",
       action: newAuditAction.trim(),
       details: newAuditDetails.trim(),
     };
@@ -931,7 +860,7 @@ export function AiModelDevelopmentNewPage({
                       Trigger Model Retraining
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => setIsInferenceModalOpen(true)}>
-                      <Terminal className="h-3.5 w-3.5 mr-2 text-purple-500" />
+                      <Terminal className="h-3.5 w-3.5 mr-2 text-sky-500" />
                       Test Inference Endpoint
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => setIsBiasModalOpen(true)}>
@@ -1457,7 +1386,7 @@ export function AiModelDevelopmentNewPage({
                     </div>
                     <div className="p-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-0.5">
                       <span className="text-muted-foreground block text-[10px]">F1 Score</span>
-                      <span className="text-sm font-extrabold text-purple-600 dark:text-purple-400 font-mono">{record.evaluationMetrics.f1Score}%</span>
+                      <span className="text-sm font-extrabold text-sky-600 dark:text-sky-400 font-mono">{record.evaluationMetrics.f1Score}%</span>
                     </div>
                     <div className="p-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-0.5">
                       <span className="text-muted-foreground block text-[10px]">ROC AUC</span>
@@ -1535,7 +1464,7 @@ export function AiModelDevelopmentNewPage({
                       <CardTitle className="text-sm font-bold">AI Governance, Responsible AI & Drift</CardTitle>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge className="bg-purple-600 text-white font-mono text-xs font-semibold">
+                      <Badge className="bg-sky-600 text-white font-mono text-xs font-semibold">
                         Score: {record.governancePolicy.governanceScore}/100
                       </Badge>
                       <Button
@@ -1580,7 +1509,7 @@ export function AiModelDevelopmentNewPage({
                         </div>
                         <Badge
                           variant="outline"
-                          onClick={() => toast.info(`${item.title}: Audit certified and compliant.`)}
+                          onClick={() => openPageViewer(`${item.title}`)}
                           className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold text-[9px] cursor-pointer hover:bg-emerald-100"
                         >
                           {item.status}
@@ -1763,8 +1692,6 @@ export function AiModelDevelopmentNewPage({
                           className="h-7 w-7 cursor-pointer"
                           title="Download"
                           onClick={() => {
-                            const sampleContent = `# ${att.name}\n\nDocument Type: ${att.type}\nAuthor: ${att.uploadedBy}\nDate: ${att.date}\n\nThis is the authentic document export for ${att.name} under AI Model Development AIMD-2024-0018.`;
-                            triggerBrowserDownload(att.name.replace(".pdf", ".txt"), sampleContent);
                             void downloadAttachment(att);
                           }}
                         >
@@ -2031,7 +1958,7 @@ export function AiModelDevelopmentNewPage({
           <DialogContent className="max-w-xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2 text-base font-bold">
-                <Terminal className="h-5 w-5 text-purple-600" />
+                <Terminal className="h-5 w-5 text-sky-600" />
                 Inference REST API Simulator
               </DialogTitle>
               <DialogDescription className="text-xs">
@@ -2052,7 +1979,7 @@ export function AiModelDevelopmentNewPage({
                           setInferencePayload(JSON.stringify(preset.payload, null, 2));
                         }}
                         className={`px-2 py-0.5 rounded text-[10px] font-semibold cursor-pointer ${
-                          selectedPresetIndex === idx ? "bg-purple-600 text-white" : "bg-muted text-muted-foreground"
+                          selectedPresetIndex === idx ? "bg-sky-600 text-white" : "bg-muted text-muted-foreground"
                         }`}
                       >
                         {preset.label}
@@ -2086,7 +2013,7 @@ export function AiModelDevelopmentNewPage({
                 size="sm"
                 onClick={handleExecuteInference}
                 disabled={isInferring}
-                className="bg-purple-600 hover:bg-purple-700 text-white gap-1.5 h-8 font-bold text-xs cursor-pointer"
+                className="bg-sky-600 hover:bg-sky-700 text-white gap-1.5 h-8 font-bold text-xs cursor-pointer"
               >
                 <Send className="h-3.5 w-3.5" />
                 {isInferring ? "Sending..." : "Execute Inference Request"}
@@ -2140,11 +2067,6 @@ export function AiModelDevelopmentNewPage({
                 size="sm"
                 variant="outline"
                 onClick={() => {
-                  triggerBrowserDownload(
-                    "responsible_ai_certificate.json",
-                    JSON.stringify({ model: "AIMD-2024-0018", status: "Certified", date: new Date().toISOString() }, null, 2),
-                    "application/json",
-                  );
                   void exportPageReport("Governance Certificate", "pdf");
                 }}
                 className="h-8 text-xs font-semibold gap-1"
@@ -2195,8 +2117,6 @@ export function AiModelDevelopmentNewPage({
                 variant="outline"
                 onClick={() => {
                   if (selectedAttachment) {
-                    const sampleContent = `# ${selectedAttachment.name}\n\nDocument Type: ${selectedAttachment.type}\nAuthor: ${selectedAttachment.uploadedBy}\nDate: ${selectedAttachment.date}\n\nThis is the authentic document export for ${selectedAttachment.name} under AI Model Development AIMD-2024-0018.`;
-                    triggerBrowserDownload(selectedAttachment.name.replace(".pdf", ".txt"), sampleContent);
                     void downloadAttachment(selectedAttachment);
                   }
                 }}
@@ -2529,7 +2449,7 @@ export function AiModelDevelopmentNewPage({
                 <div className="space-y-3">
                   <div className="p-2.5 rounded bg-muted">
                     <span className="text-muted-foreground block text-[11px]">Lead AI Engineer</span>
-                    <span className="font-bold text-foreground text-sm">Rahul Sharma (rahul.sharma@magnertia.com)</span>
+                    <span className="font-bold text-foreground text-sm">—</span>
                   </div>
                   <p className="text-muted-foreground">
                     Staff Machine Learning Engineer, EV Mobility Division. Specializes in spatio-temporal time-series forecasting.

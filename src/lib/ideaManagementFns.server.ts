@@ -764,7 +764,7 @@ export const reviewIdeaFn = createServerFn({ method: "POST" })
 const CHART_COLORS = [
   "#F97316", // orange
   "#22C55E", // green
-  "#8B5CF6", // violet
+  "#0EA5E9", // violet
   "#F59E0B", // amber
   "#EF4444", // red
   "#14B8A6", // teal

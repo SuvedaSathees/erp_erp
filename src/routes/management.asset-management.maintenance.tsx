@@ -56,10 +56,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { logPageAction, openPageForm, openPageViewer } from "@/lib/pageActions";
+import { logPageAction, openPageForm, openPageViewer, refreshPageData, savePageForm } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { dateRangeOptions } from "@/lib/dateRanges";
 export const Route = createFileRoute("/management/asset-management/maintenance")({
   head: () => ({
     meta: [
@@ -95,14 +96,14 @@ interface WorkOrderItem {
 }
 
 const BASE_WO_TEMPLATES = [
-  { asset: "CNC VMC-850", type: "Corrective" as const, prio: "High" as const, eng: "Eng. Arun Verma", cost: 18100, dt: "4.5 h" },
+  { asset: "CNC VMC-850", type: "Corrective" as const, prio: "High" as const, eng: "—", cost: 18100, dt: "4.5 h" },
   { asset: "Air Compressor 75kW", type: "Preventive" as const, prio: "Medium" as const, eng: "Eng. S. Mohan", cost: 3600, dt: "2.0 h" },
   { asset: "Forklift 3 Ton", type: "Preventive" as const, prio: "High" as const, eng: "Eng. K. Ramesh", cost: 2850, dt: "1.5 h" },
   { asset: "Diesel Generator 125kVA", type: "Breakdown" as const, prio: "Critical" as const, eng: "Eng. N. Prakash", cost: 21400, dt: "6.0 h" },
   { asset: "Chiller Unit 50TR", type: "Preventive" as const, prio: "Medium" as const, eng: "Eng. R. Kumar", cost: 4200, dt: "3.0 h" },
   { asset: "Hydraulic Press 200T", type: "Corrective" as const, prio: "High" as const, eng: "Eng. P. Nithin", cost: 14500, dt: "5.0 h" },
   { asset: "Robotic Welding Machine", type: "Corrective" as const, prio: "Medium" as const, eng: "Eng. S. Mohan", cost: 6800, dt: "2.5 h" },
-  { asset: "Assembly Conveyor Line", type: "Preventive" as const, prio: "Low" as const, eng: "Eng. Arun Verma", cost: 2200, dt: "2.0 h" },
+  { asset: "Assembly Conveyor Line", type: "Preventive" as const, prio: "Low" as const, eng: "—", cost: 2200, dt: "2.0 h" },
   { asset: "Laser Cutting Machine 6kW", type: "Breakdown" as const, prio: "Critical" as const, eng: "Eng. K. Suresh", cost: 28900, dt: "8.0 h" },
   { asset: "Substation Transformer 11kV", type: "Preventive" as const, prio: "High" as const, eng: "Eng. M. David", cost: 8400, dt: "4.0 h" },
 ];
@@ -143,7 +144,7 @@ function MaintenanceFormPage() {
   const [activeWO, setActiveWO] = useState<WorkOrderItem>(EMPTY_WORK_ORDER);
   const [selectedFilter, setSelectedFilter] = useState("All 42");
   const [searchQuery, setSearchQuery] = useState("");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const handleExportCsv = () => {
@@ -175,7 +176,7 @@ function MaintenanceFormPage() {
     setIsRefreshing(true);
     setTimeout(() => {
       setIsRefreshing(false);
-      toast.success("Maintenance telemetry and active work order queue synchronized!");
+      void refreshPageData(undefined);
     }, 600);
   };
 
@@ -257,18 +258,11 @@ function MaintenanceFormPage() {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56 text-xs">
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Sep 2026 - 30 Sep 2026"); toast.success("Selected Current Month: Sep 2026"); }}>
-                    September 2026 (Current Month)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Aug 2026 - 31 Aug 2026"); toast.success("Selected Previous Month: Aug 2026"); }}>
-                    August 2026 (Previous Month)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Jul 2026 - 30 Sep 2026"); toast.success("Selected Q3 2026"); }}>
-                    Q3 2026 (Quarter-to-Date)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Apr 2026 - 31 Mar 2027"); toast.success("Selected Fiscal Year 2026-27"); }}>
-                    FY 2026-27 (Full Fiscal Year)
-                  </DropdownMenuItem>
+                  {dateRangeOptions().map((o) => (
+                    <DropdownMenuItem key={o.range} onClick={() => setDateRange(o.range)}>
+                      {o.label}
+                    </DropdownMenuItem>
+                  ))}
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -1191,7 +1185,7 @@ function MaintenanceFormPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsNewReqOpen(false);
-                toast.success("Maintenance request submitted successfully and routed to Chief Engineer!");
+                savePageForm("Maintenance request submitted and routed to Chief Engineer");
               }}
               className="space-y-3 text-xs pt-1"
             >
@@ -1346,7 +1340,7 @@ function MaintenanceFormPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsCompleteOpen(false);
-                toast.success(`Work Order ${activeWO.id} completed and signed off!`);
+                savePageForm(`Work Order ${activeWO.id} completed and signed off`);
               }}
               className="space-y-3 text-xs pt-1"
             >

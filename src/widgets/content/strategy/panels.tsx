@@ -78,7 +78,7 @@ export const StrategyAlignmentFlowWidget = memo(function StrategyAlignmentFlowWi
       step: "06",
       title: "Enterprise Outcomes",
       subtitle: "₹72.3 Cr Benefits Realization",
-      color: "from-purple-500/10 to-purple-500/5 border-purple-500/30 text-purple-600 dark:text-purple-400",
+      color: "from-sky-500/10 to-sky-500/5 border-sky-500/30 text-sky-600 dark:text-sky-400",
       icon: Award,
       route: "/management/strategy-management/reports",
     },
@@ -154,8 +154,8 @@ export const OKRProgressTrajectoryWidget = memo(function OKRProgressTrajectoryWi
             <span className="inline-flex items-center gap-1.5 font-medium text-blue-600 dark:text-blue-400">
               <span className="h-2 w-2 rounded-full bg-blue-500" /> Planned (100%)
             </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-purple-600 dark:text-purple-400">
-              <span className="h-2 w-2 rounded-full bg-purple-500" /> Target
+            <span className="inline-flex items-center gap-1.5 font-medium text-sky-600 dark:text-sky-400">
+              <span className="h-2 w-2 rounded-full bg-sky-500" /> Target
             </span>
           </div>
         }
@@ -199,7 +199,7 @@ export const PerspectivesPerformanceWidget = memo(function PerspectivesPerforman
     { name: "Financial", score: 82, weight: 25, color: "bg-emerald-500" },
     { name: "Customer", score: 76, weight: 20, color: "bg-blue-500" },
     { name: "Internal Process", score: 68, weight: 20, color: "bg-amber-500" },
-    { name: "Learning & Growth", score: 62, weight: 15, color: "bg-purple-500" },
+    { name: "Learning & Growth", score: 62, weight: 15, color: "bg-sky-500" },
     { name: "Innovation & Tech", score: 58, weight: 10, color: "bg-rose-500" },
     { name: "Risk & Governance", score: 72, weight: 5, color: "bg-cyan-500" },
     { name: "Sustainability & ESG", score: 65, weight: 5, color: "bg-teal-500" },
@@ -660,7 +660,7 @@ export const AIStrategyAssistantWidget = memo(function AIStrategyAssistantWidget
 export const StrategicThemesProgressWidget = memo(function StrategicThemesProgressWidget(_props: WidgetContentProps) {
   const themes = [
     { name: "Growth & Market Expansion", count: 7, progress: 82, color: "#3b82f6" },
-    { name: "Innovation & Technology Leadership", count: 5, progress: 76, color: "#8b5cf6" },
+    { name: "Innovation & Technology Leadership", count: 5, progress: 76, color: "#0ea5e9" },
     { name: "Operational Excellence", count: 4, progress: 62, color: "#10b981" },
     { name: "Customer Excellence", count: 3, progress: 68, color: "#06b6d4" },
     { name: "Sustainability & ESG Impact", count: 3, progress: 58, color: "#14b8a6" },

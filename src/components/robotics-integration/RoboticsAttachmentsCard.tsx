@@ -4,6 +4,7 @@ import type { AttachmentItem } from "@/lib/robotics-integration/types";
 import { toast } from "sonner";
 import { downloadAttachment } from "@/lib/recordExport";
 
+import { uploadPageFiles } from "@/lib/pageActions";
 interface RoboticsAttachmentsCardProps {
   attachments: AttachmentItem[];
   onUploadAttachment?: (file: File) => void;
@@ -22,7 +23,7 @@ export const RoboticsAttachmentsCard: React.FC<RoboticsAttachmentsCardProps> = (
       if (onUploadAttachment) {
         onUploadAttachment(file);
       } else {
-        toast.success(`Uploaded ${file.name}`);
+        void uploadPageFiles([file], "Attachment");
       }
     }
   };

@@ -52,6 +52,7 @@ import {
   SocialCommunity,
 } from "@/services/communicationManagementService";
 
+import { savePageForm, openPageViewer, openPageFiles } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/communication-management/internal-social-network")({
   head: () => ({
     meta: [
@@ -183,11 +184,10 @@ function InternalSocialNetworkPage() {
         <CommunicationSubmoduleHeader
           icon={Globe}
           title="Internal Social Network"
-          code="SOC-2026-001"
           version="v1.0"
           status="Active"
           onSave={() => showToast("Social preferences saved")}
-          onSubmit={() => showToast("Feed settings updated")}
+          onSubmit={() => savePageForm("Feed settings updated")}
           onGenerateReport={() => showToast("Engagement analytics report generated")}
         />
 
@@ -217,7 +217,7 @@ function InternalSocialNetworkPage() {
                     Clean Energy<br />Brighter Tomorrow
                   </div>
                   <button
-                    onClick={() => showToast("Change banner photo")}
+                    onClick={() => openPageViewer("Change banner photo")}
                     className="absolute top-2 right-2 p-1.5 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-xs"
                     title="Update Cover Photo"
                   >
@@ -257,7 +257,7 @@ function InternalSocialNetworkPage() {
 
                   <button
                     type="button"
-                    onClick={() => showToast("Opening Full Employee Social Profile")}
+                    onClick={() => openPageViewer("View Profile")}
                     className="w-full py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
                   >
                     View Profile
@@ -270,7 +270,7 @@ function InternalSocialNetworkPage() {
                 <div className="flex items-center justify-between pb-1 border-b">
                   <h4 className="font-bold text-slate-900 text-xs">My Communities</h4>
                   <button
-                    onClick={() => showToast("Viewing All Subscribed Communities")}
+                    onClick={() => openPageViewer("Viewing All Subscribed Communities")}
                     className="text-blue-600 font-semibold text-[11px] hover:underline"
                   >
                     View All
@@ -357,35 +357,35 @@ function InternalSocialNetworkPage() {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => showToast("Attaching Photo or Video")}
+                      onClick={() => openPageFiles("Photo/Video")}
                       className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-emerald-600 hover:bg-emerald-50 font-medium"
                     >
                       <Image className="h-4 w-4" /> Photo/Video
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("Attaching Document from Repository")}
+                      onClick={() => openPageFiles("Document")}
                       className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-blue-600 hover:bg-blue-50 font-medium"
                     >
                       <FileText className="h-4 w-4" /> Document
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("Creating Social Poll")}
+                      onClick={() => savePageForm("Poll")}
                       className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-amber-600 hover:bg-amber-50 font-medium"
                     >
                       <BarChart2 className="h-4 w-4" /> Poll
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("Scheduling Community Event")}
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-purple-600 hover:bg-purple-50 font-medium"
+                      onClick={() => savePageForm("Event")}
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-sky-600 hover:bg-sky-50 font-medium"
                     >
                       <Calendar className="h-4 w-4" /> Event
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("Linking Live ERP Business Record")}
+                      onClick={() => openPageViewer("Share Record")}
                       className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-slate-600 hover:bg-slate-100 font-medium"
                     >
                       <Share2 className="h-4 w-4" /> Share Record
@@ -432,7 +432,7 @@ function InternalSocialNetworkPage() {
                     {/* Post Header */}
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-full bg-linear-to-br from-purple-600 to-indigo-700 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                        <div className="h-10 w-10 rounded-full bg-linear-to-br from-sky-600 to-indigo-700 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
                           {post.authorAvatar}
                         </div>
                         <div>
@@ -551,7 +551,7 @@ function InternalSocialNetworkPage() {
                         <span>Like</span>
                       </button>
                       <button
-                        onClick={() => showToast("Opening discussion thread")}
+                        onClick={() => openPageViewer("Opening discussion thread")}
                         className="p-2 rounded-lg hover:bg-slate-50 flex items-center justify-center gap-1.5"
                       >
                         <MessageSquare className="h-4 w-4" />
@@ -586,7 +586,7 @@ function InternalSocialNetworkPage() {
                 <div className="flex items-center justify-between pb-1 border-b">
                   <h4 className="font-bold text-slate-900 text-xs">Announcements</h4>
                   <button
-                    onClick={() => showToast("Navigating to Announcements Register")}
+                    onClick={() => openPageViewer("Navigating to Announcements Register")}
                     className="text-blue-600 font-semibold text-[11px] hover:underline"
                   >
                     View All

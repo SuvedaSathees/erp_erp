@@ -517,7 +517,7 @@ Approval Comments: ${record.reviewComments || "N/A"}
                             <p>Availability x Performance x Quality</p>
                           </TooltipContent>
                         </Tooltip>
-                        <span className="font-extrabold text-purple-600 dark:text-purple-400">{record.oee}%</span>
+                        <span className="font-extrabold text-sky-600 dark:text-sky-400">{record.oee}%</span>
                       </div>
                     </div>
                   </div>
@@ -710,7 +710,7 @@ Approval Comments: ${record.reviewComments || "N/A"}
                 <div ref={sec7Ref} className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-4">
                   <div className="flex items-center justify-between border-b border-border pb-2">
                     <h2 className="text-sm font-bold text-foreground">AI Production Assessment</h2>
-                    <span className="px-2.5 py-1 bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-extrabold text-xs rounded">
+                    <span className="px-2.5 py-1 bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-extrabold text-xs rounded">
                       AI Health Score: {record.aiProductionHealthScore}/100
                     </span>
                   </div>

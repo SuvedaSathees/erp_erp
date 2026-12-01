@@ -70,9 +70,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { savePageState } from "@/lib/pageActions";
+import { savePageState, savePageForm, readFileForRecord } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { VendorOptions } from "@/components/erp/VendorOptions";
+import { downloadAttachment } from "@/lib/recordExport";
 // Invoice Verification & 3-Way Match Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/invoice-verification")({
   head: () => ({
@@ -189,7 +191,7 @@ function InvoiceVerificationPage() {
 
   // New Verification Form
   const [newVerificationForm, setNewVerificationForm] = useState({
-    vendor: "ElectroMax Solutions Pvt. Ltd.",
+    vendor: "",
     invoiceNumber: "",
     invoiceDate: "",
     purchaseOrder: "",
@@ -260,13 +262,17 @@ function InvoiceVerificationPage() {
     toast.success("Exception cleared! Debit note adjusted against supplier ledger.");
   };
 
-  const handleUploadDocument = (e: React.FormEvent) => {
+  const handleUploadDocument = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fileName = docUploadForm.name.trim() || `Invoice_Doc_${Date.now()}.pdf`;
+    const picked = e.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    const stored = picked ? await readFileForRecord(picked) : null;
+    if (picked && !stored) return;
+    const fileName = picked?.name || docUploadForm.name.trim() || `Invoice_Doc_${Date.now()}.pdf`;
     const newDoc = {
       id: documents.length + 1,
       name: fileName,
-      size: `${(Math.random() * 1.1 + 0.2).toFixed(1)} MB`,
+      ...(stored ? { dataUrl: stored.dataUrl } : {}),
+      size: stored?.size ?? "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
     };
     setDocuments([newDoc, ...documents]);
@@ -276,21 +282,7 @@ function InvoiceVerificationPage() {
   };
 
   const handleDownloadDocument = (fileName: string) => {
-    try {
-      const dummyContent = `MAGNERTIA ERP - INVOICE VERIFICATION ATTACHMENT\nIV Reference: IV-2026-000218\nInvoice Number: INV-EM-2026-0842\nVendor: ElectroMax Solutions Pvt. Ltd.\nFile: ${fileName}\nGenerated: ${new Date().toISOString()}\nStatus: Verified Tax Document\n\n[Authenticated via Magnertia ECM Gateway]`;
-      const blob = new Blob([dummyContent], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName.endsWith(".pdf") || fileName.endsWith(".xlsx") ? fileName : `${fileName}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success(`Downloaded '${fileName}'`);
-    } catch {
-      toast.info(`Downloading '${fileName}'...`);
-    }
+    void downloadAttachment(documents.find((d) => d.name === fileName) ?? fileName, "Invoice Verification");
   };
 
   const handleDeleteDocument = (id: number, name: string) => {
@@ -734,7 +726,7 @@ function InvoiceVerificationPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("3-Way matching completed.");
+                    savePageForm("Confirm Match Result");
                     setShowMatchModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -796,7 +788,7 @@ function InvoiceVerificationPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Accounts Payable Voucher released! Invoice approved.");
+                    savePageForm("Release AP Voucher");
                     setShowApproveModal(false);
                   }}
                   className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"
@@ -1018,11 +1010,7 @@ function InvoiceVerificationPage() {
                       onChange={(e) => setNewVerificationForm({ ...newVerificationForm, vendor: e.target.value })}
                       className="w-full rounded-lg border border-border bg-background p-2.5 text-foreground font-semibold cursor-pointer"
                     >
-                      <option>ElectroMax Solutions Pvt. Ltd.</option>
-                      <option>PowerGrid Components Pvt. Ltd.</option>
-                      <option>VoltTech Engineers</option>
-                      <option>Techno Electric Pvt. Ltd.</option>
-                      <option>Energo Systems India</option>
+                      <VendorOptions current={newVerificationForm.vendor} />
                     </select>
                   </div>
 

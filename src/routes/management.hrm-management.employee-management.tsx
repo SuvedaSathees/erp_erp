@@ -99,7 +99,7 @@ import {
   Tooltip as RechartsTooltip,
 } from "recharts";
 import { exportPageReport, exportRecords, recordToRows } from "@/lib/recordExport";
-import { openPageViewer, savePageState } from "@/lib/pageActions";
+import { openPageViewer, savePageState, emailPageReport } from "@/lib/pageActions";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/hrm-management/employee-management")({
@@ -346,9 +346,7 @@ function EmployeeManagementPage() {
       return;
     }
     setIsEmailModalOpen(false);
-    toast.success(`Employee Dossier dispatched to ${emailForm.recipient}!`, {
-      description: `Encrypted PDF with checksum verification sent.`,
-    });
+    void emailPageReport("Page Report");
   };
 
   const handleSaveEditProfile = (e: React.FormEvent) => {

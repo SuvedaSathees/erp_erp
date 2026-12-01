@@ -75,6 +75,7 @@ import type {
 } from "@/services/types";
 import { exportPageReport } from "@/lib/recordExport";
 import { openPageViewer } from "@/lib/pageActions";
+import { listBankAccountNamesFn } from "@/lib/cashBankFns.server";
 
 export const Route = createFileRoute("/management/finance/tax")({
   head: () => ({
@@ -150,15 +151,22 @@ function TaxManagementPage() {
   // Form Inputs
   const [newFilingInput, setNewFilingInput] = useState({
     taxType: "GST",
-    period: "May 2025",
+    period: "",
     returnAmount: 0,
     filedBy: "",
   });
 
+  const { data: bankAccountsRes } = useQuery({
+    queryKey: ["bank-account-names"],
+    queryFn: () => listBankAccountNamesFn(),
+    staleTime: 5 * 60_000,
+  });
+  const bankAccountNames = bankAccountsRes && bankAccountsRes.success ? bankAccountsRes.data : [];
+
   const [newPaymentInput, setNewPaymentInput] = useState({
     taxType: "GST",
-    period: "May 2025",
-    bankAccount: "HDFC Operating A/c",
+    period: "",
+    bankAccount: "",
     amount: 0,
     transactionRef: "",
   });
@@ -207,7 +215,7 @@ function TaxManagementPage() {
       setFilingOpen(false);
       setNewFilingInput({
         taxType: "GST",
-        period: "May 2025",
+        period: "",
         returnAmount: 0,
         filedBy: "",
       });
@@ -223,8 +231,8 @@ function TaxManagementPage() {
       setPaymentOpen(false);
       setNewPaymentInput({
         taxType: "GST",
-        period: "May 2025",
-        bankAccount: "HDFC Operating A/c",
+        period: "",
+        bankAccount: "",
         amount: 0,
         transactionRef: "",
       });
@@ -888,8 +896,8 @@ function TaxManagementPage() {
                             GST_GSTR3B_Apr2025.xml
                           </span>
                           <span className="text-muted-foreground text-[10px] block">
-                            Uploaded May 18, 2025 by Amit Mehra
-                          </span>
+ Uploaded May 18, 2025
+ </span>
                         </div>
                         <button className="text-xs font-semibold text-primary hover:underline">
                           Download
@@ -905,8 +913,8 @@ function TaxManagementPage() {
                             TDS_24Q_Q4_Receipt.pdf
                           </span>
                           <span className="text-muted-foreground text-[10px] block">
-                            Uploaded May 10, 2025 by Neha Sharma
-                          </span>
+ Uploaded May 10, 2025
+ </span>
                         </div>
                         <button className="text-xs font-semibold text-primary hover:underline">
                           Download
@@ -1397,8 +1405,12 @@ function TaxManagementPage() {
                     }
                     className="w-full rounded-lg border border-border bg-background px-3 py-2 text-[13px] text-foreground focus:outline-none"
                   >
-                    <option value="HDFC Operating A/c">HDFC Operating A/c</option>
-                    <option value="SBI Treasury A/c">SBI Treasury A/c</option>
+                    <option value="">{bankAccountNames.length ? "Select a bank account" : "No bank accounts yet (add them in Cash & Bank)"}</option>
+                    {bankAccountNames.map((name) => (
+                      <option key={name} value={name}>
+                        {name}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div>

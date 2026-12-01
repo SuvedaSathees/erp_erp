@@ -65,7 +65,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import { emailPageReport, savePageState } from "@/lib/pageActions";
+import { emailPageReport, savePageState, savePageForm, refreshPageData } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 export interface RiskItem {
@@ -209,7 +209,7 @@ function RiskManagementFormPage() {
       setIsRefreshing(false);
       setSelectedRisk(EMPTY_RISK);
       handleClearFilters();
-      toast.success("Risk register, probabilities, and impact scores refreshed from ERP.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -281,7 +281,7 @@ function RiskManagementFormPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "PRJ-2026-0195_Risk_Register.csv";
+    link.download = "Project_Risk_Register.csv";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Risk register exported to CSV.");
@@ -290,7 +290,6 @@ function RiskManagementFormPage() {
   const handleExportDossier = () => {
     const text = `=====================================================
 PROJECT RISK MANAGEMENT DOSSIER
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
 Generated: ${new Date().toLocaleString()}
 =====================================================
 
@@ -322,7 +321,7 @@ ${risks
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "PRJ-2026-0195_Risk_Dossier.txt";
+    link.download = "Project_Risk_Dossier.txt";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Risk dossier (.TXT) downloaded.");
@@ -1448,7 +1447,7 @@ ${risks
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">Project:</label>
-                  <Input value="PRJ-2026-0195" readOnly className="h-8 text-xs font-mono bg-muted" />
+                  <Input value="—" readOnly className="h-8 text-xs font-mono bg-muted" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">Risk Category:</label>
@@ -1704,7 +1703,7 @@ ${risks
                 size="sm"
                 onClick={() => {
                   setIsMitigationOpen(false);
-                  toast.success(`Mitigation action recorded for ${selectedRisk.id}`);
+                  savePageForm("Save Action");
                 }}
                 className="bg-primary text-white font-semibold"
               >

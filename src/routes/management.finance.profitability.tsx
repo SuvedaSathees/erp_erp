@@ -1050,9 +1050,7 @@ function ProfitabilityAnalysisPage() {
             </ErpButton>
             <ErpButton
               onClick={() => {
-                toast.success(
-                  "Profitability PDF report successfully compiled and sent to downloads.",
-                );
+                void exportPageReport(undefined, "pdf", "page");
                 setReportOpen(false);
               }}
             >

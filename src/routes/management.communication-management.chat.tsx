@@ -47,6 +47,8 @@ import {
   ChatMessage,
 } from "@/services/communicationManagementService";
 
+import { savePageState, openPageViewer, savePageForm } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute("/management/communication-management/chat")({
   head: () => ({
     meta: [
@@ -131,11 +133,10 @@ function ChatManagementPage() {
         <CommunicationSubmoduleHeader
           icon={MessageSquare}
           title="Enterprise Real-Time Chat"
-          code="CHT-2026-001"
           version="v1.0"
           status="Active"
           onSave={() => showToast("Chat session state saved")}
-          onSubmit={() => showToast("Chat transcript submitted for compliance archiving")}
+          onSubmit={() => void savePageState("Chat transcript submitted for compliance archiving")}
           onGenerateReport={() => showToast("Exporting conversation transcript")}
           moreActions={[
             {
@@ -175,7 +176,7 @@ function ChatManagementPage() {
                     ))}
                   </div>
                   <button
-                    onClick={() => showToast("Create new room dialog")}
+                    onClick={() => openPageViewer("Create new room dialog")}
                     className="p-1.5 rounded-md hover:bg-slate-200 text-slate-600"
                     title="Compose new conversation"
                   >
@@ -259,19 +260,19 @@ function ChatManagementPage() {
 
                 <div className="flex items-center gap-2 text-slate-500">
                   <button
-                    onClick={() => showToast("Initiating voice call")}
+                    onClick={() => savePageForm("Initiating voice call")}
                     className="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-800"
                   >
                     <Phone className="h-4 w-4" />
                   </button>
                   <button
-                    onClick={() => showToast("Initiating video meeting")}
+                    onClick={() => savePageForm("Initiating video meeting")}
                     className="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-800"
                   >
                     <Video className="h-4 w-4" />
                   </button>
                   <button
-                    onClick={() => showToast("Add participant")}
+                    onClick={() => openPageViewer("Add participant")}
                     className="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-800"
                   >
                     <UserPlus className="h-4 w-4" />
@@ -323,7 +324,7 @@ function ChatManagementPage() {
                         msg.senderAvatar === "AK"
                           ? "bg-blue-600 text-white"
                           : msg.senderAvatar === "PS"
-                          ? "bg-purple-600 text-white"
+                          ? "bg-sky-600 text-white"
                           : msg.senderAvatar === "RS"
                           ? "bg-emerald-600 text-white"
                           : "bg-amber-600 text-white"
@@ -352,7 +353,7 @@ function ChatManagementPage() {
                               </div>
                             </div>
                             <button
-                              onClick={() => showToast(`Downloading ${msg.file?.name}`)}
+                              onClick={() => void exportPageReport(undefined, "pdf", "page")}
                               className="p-1 text-slate-400 hover:text-blue-600"
                             >
                               <Download className="h-3.5 w-3.5" />
@@ -411,15 +412,15 @@ function ChatManagementPage() {
                   />
                   <button
                     type="button"
-                    onClick={() => showToast("AI Draft Assistant ready")}
-                    className="p-2 rounded-lg border border-purple-200 text-purple-600 hover:bg-purple-50"
+                    onClick={() => openPageViewer("AI Draft Assistant ready")}
+                    className="p-2 rounded-lg border border-sky-200 text-sky-600 hover:bg-sky-50"
                     title="AI Smart Compose"
                   >
                     <Sparkles className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
-                    onClick={() => showToast("Voice recording started")}
+                    onClick={() => savePageForm("Voice recording started")}
                     className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
                   >
                     <Mic className="h-4 w-4" />
@@ -548,25 +549,25 @@ function ChatManagementPage() {
                 <h4 className="font-bold text-slate-900">Quick Actions</h4>
                 <div className="grid grid-cols-2 gap-2">
                   <button
-                    onClick={() => showToast("Task created from chat")}
+                    onClick={() => savePageForm("Create Task")}
                     className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
                     <CheckSquare className="h-3.5 w-3.5 text-blue-600" /> Create Task
                   </button>
                   <button
-                    onClick={() => showToast("Meeting scheduled")}
+                    onClick={() => savePageForm("Schedule Meet")}
                     className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
                     <Calendar className="h-3.5 w-3.5 text-emerald-600" /> Schedule Meet
                   </button>
                   <button
-                    onClick={() => showToast("ERP Record selector opened")}
+                    onClick={() => openPageViewer("Share Record")}
                     className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
-                    <Share2 className="h-3.5 w-3.5 text-purple-600" /> Share Record
+                    <Share2 className="h-3.5 w-3.5 text-sky-600" /> Share Record
                   </button>
                   <button
-                    onClick={() => showToast("Added to Knowledge Base")}
+                    onClick={() => savePageForm("Add to KB")}
                     className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
                     <BookOpen className="h-3.5 w-3.5 text-amber-600" /> Add to KB

@@ -74,9 +74,10 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { savePageState } from "@/lib/pageActions";
+import { savePageState, savePageForm, readFileForRecord } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { downloadAttachment } from "@/lib/recordExport";
 // Goods Receipt (GRN) Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/goods-receipt")({
   head: () => ({
@@ -226,13 +227,17 @@ function GoodsReceiptPage() {
     toast.success("Quality inspection approved for all pending items!");
   };
 
-  const handleUploadDocument = (e: React.FormEvent) => {
+  const handleUploadDocument = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fileName = docUploadForm.name.trim() || `GR_Doc_${Date.now()}.pdf`;
+    const picked = e.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    const stored = picked ? await readFileForRecord(picked) : null;
+    if (picked && !stored) return;
+    const fileName = picked?.name || docUploadForm.name.trim() || `GR_Doc_${Date.now()}.pdf`;
     const newDoc = {
       id: documents.length + 1,
       name: fileName,
-      size: `${(Math.random() * 1.2 + 0.3).toFixed(1)} MB`,
+      ...(stored ? { dataUrl: stored.dataUrl } : {}),
+      size: stored?.size ?? "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
     };
     setDocuments([newDoc, ...documents]);
@@ -242,21 +247,7 @@ function GoodsReceiptPage() {
   };
 
   const handleDownloadDocument = (fileName: string) => {
-    try {
-      const dummyContent = `MAGNERTIA ERP - GOODS RECEIPT ATTACHMENT\nGR Number: GR-2026-000421\nPO Reference: PO-2026-000152\nVendor: ElectroMax Solutions Pvt. Ltd.\nFile: ${fileName}\nGenerated: ${new Date().toISOString()}\nStatus: Verified Inward Document\n\n[Authenticated via Magnertia ECM Gateway]`;
-      const blob = new Blob([dummyContent], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName.endsWith(".pdf") || fileName.endsWith(".xlsx") ? fileName : `${fileName}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success(`Downloaded '${fileName}'`);
-    } catch {
-      toast.info(`Downloading '${fileName}'...`);
-    }
+    void downloadAttachment(documents.find((d) => d.name === fileName) ?? fileName, "Goods Receipt");
   };
 
   const handleDeleteDocument = (id: number, name: string) => {
@@ -709,7 +700,7 @@ function GoodsReceiptPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Goods receipt recorded successfully!");
+                    savePageForm("Save & Inward Items");
                     setShowNewGrModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -771,7 +762,7 @@ function GoodsReceiptPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("GRN-2026-00084 generated and inventory posted!");
+                    savePageForm("Confirm & Post to Inventory");
                     setShowGrnModal(false);
                   }}
                   className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"

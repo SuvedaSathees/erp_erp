@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { exportVisibleTables } from "@/lib/recordExport";
 
+import { dateRangeOptions } from "@/lib/dateRanges";
 export interface QualityReportItem {
   label: string;
   onClick: () => void;
@@ -65,7 +66,7 @@ export function QualityModuleHeaderCard({
   moreActions = [],
   extraActions,
 }: QualityModuleHeaderCardProps) {
-  const [internalDateRange, setInternalDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [internalDateRange, setInternalDateRange] = useState(() => dateRangeOptions()[0].range);
   const dateRange = controlledDateRange || internalDateRange;
 
   const handleDateSelect = (range: string, label: string) => {
@@ -176,36 +177,11 @@ export function QualityModuleHeaderCard({
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 text-xs">
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Sep 2026 - 30 Sep 2026", "Current Month: Sep 2026")
-                }
-                className="cursor-pointer"
-              >
-                September 2026 (Current Month)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Aug 2026 - 31 Aug 2026", "Previous Month: Aug 2026")
-                }
-                className="cursor-pointer"
-              >
-                August 2026 (Previous Month)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleDateSelect("01 Jul 2026 - 30 Sep 2026", "Q3 2026")}
-                className="cursor-pointer"
-              >
-                Q3 2026 (Quarter-to-Date)
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  handleDateSelect("01 Apr 2026 - 31 Mar 2027", "Fiscal Year 2026-27")
-                }
-                className="cursor-pointer"
-              >
-                FY 2026-27 (Full Fiscal Year)
-              </DropdownMenuItem>
+              {dateRangeOptions().map((o) => (
+                <DropdownMenuItem key={o.range} onClick={() => handleDateSelect(o.range, o.name)} className="cursor-pointer">
+                  {o.label}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 

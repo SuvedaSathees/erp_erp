@@ -120,7 +120,7 @@ export function ApprovalManagementPage() {
     approvalScope: "",
     reviewFindings: "",
     // Section 4
-    approvalOwner: "Karthik Subramanian (Regulatory Head)",
+    approvalOwner: "Regulatory Head",
     nextAction: "Submit homologation dossier and testing certificates",
     internalNotes: "Required under Central EV safety norms for autonomous wireless power transfer.",
   };

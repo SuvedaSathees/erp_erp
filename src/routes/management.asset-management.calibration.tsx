@@ -56,10 +56,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { openPageViewer } from "@/lib/pageActions";
+import { openPageViewer, refreshPageData, savePageForm } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { dateRangeOptions } from "@/lib/dateRanges";
 export const Route = createFileRoute("/management/asset-management/calibration")({
   head: () => ({
     meta: [
@@ -138,7 +139,7 @@ function CalibrationFormPage() {
   const [activeCalib, setActiveCalib] = useState<CalibrationItem>(EMPTY_CALIBRATION);
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const handleExportCsv = () => {
@@ -171,7 +172,7 @@ function CalibrationFormPage() {
     setIsRefreshing(true);
     setTimeout(() => {
       setIsRefreshing(false);
-      toast.success("ISO/IEC 17025 metrology calibration register synchronized!");
+      void refreshPageData(undefined);
     }, 600);
   };
 
@@ -255,18 +256,11 @@ function CalibrationFormPage() {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56 text-xs">
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Sep 2026 - 30 Sep 2026"); toast.success("Selected Current Month: Sep 2026"); }}>
-                    September 2026 (Current Month)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Aug 2026 - 31 Aug 2026"); toast.success("Selected Previous Month: Aug 2026"); }}>
-                    August 2026 (Previous Month)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Jul 2026 - 30 Sep 2026"); toast.success("Selected Q3 2026"); }}>
-                    Q3 2026 (Quarter-to-Date)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Apr 2026 - 31 Mar 2027"); toast.success("Selected Fiscal Year 2026-27"); }}>
-                    FY 2026-27 (Full Fiscal Year)
-                  </DropdownMenuItem>
+                  {dateRangeOptions().map((o) => (
+                    <DropdownMenuItem key={o.range} onClick={() => setDateRange(o.range)}>
+                      {o.label}
+                    </DropdownMenuItem>
+                  ))}
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -1289,7 +1283,7 @@ function CalibrationFormPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsNewCalibOpen(false);
-                toast.success("New calibration record logged and scheduled successfully!");
+                savePageForm("New calibration record logged and scheduled");
               }}
               className="space-y-3 text-xs pt-1"
             >

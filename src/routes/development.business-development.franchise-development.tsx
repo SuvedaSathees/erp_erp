@@ -67,7 +67,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for submission", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Logged", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup Selector", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -824,9 +824,9 @@ function FranchiseDevelopmentPageForm() {
             <div id="sec-partner-dev" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Users className="h-4 w-4 text-purple-600" /> Franchise Partner Development
+                  <Users className="h-4 w-4 text-sky-600" /> Franchise Partner Development
                 </h3>
-                <span className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-sky-600 flex items-center gap-1">
                   Partner Score: <strong>{formData.partnerReadinessScore}/100</strong> <MAICWBadge type="C" />
                 </span>
               </div>
@@ -1017,7 +1017,7 @@ function FranchiseDevelopmentPageForm() {
             <div id="sec-legal-compliance" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Scale className="h-4 w-4 text-purple-600" /> Legal & Compliance Governance
+                  <Scale className="h-4 w-4 text-sky-600" /> Legal & Compliance Governance
                 </h3>
                 <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                   Compliance Score: <strong>{formData.complianceScore}/100</strong> <MAICWBadge type="C" />

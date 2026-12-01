@@ -68,6 +68,7 @@ import {
 } from "recharts";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { savePageForm } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/crm-management/lead-management")({
   head: () => ({
     meta: [
@@ -623,7 +624,7 @@ function LeadManagementPage() {
                   RS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Rahul Sharma</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">Sales Manager</div>
                 </div>
               </div>
@@ -1197,7 +1198,7 @@ function LeadManagementPage() {
                 <button
                   onClick={() => {
                     setIsActivityModalOpen(false);
-                    showNotification("Activity logged successfully!");
+                    savePageForm("Save Activity");
                   }}
                   className="px-4 py-1.5 text-xs bg-primary text-white font-bold rounded shadow-xs"
                 >

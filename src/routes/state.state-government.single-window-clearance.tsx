@@ -32,6 +32,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/single-window-clearance")({
   head: () => ({
     meta: [
@@ -276,7 +277,7 @@ function SingleWindowClearancePage() {
   };
 
   const handlePreview = () => {
-    toast.info(`Previewing Clearance: ${clearanceType} (${officialStatus})`);
+    openPageViewer("Preview Record");
   };
 
   return (

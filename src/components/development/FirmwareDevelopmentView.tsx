@@ -294,7 +294,7 @@ export function FirmwareDevelopmentNewPage({
                     View Layered Architecture
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setReportModalOpen(true)}>
-                    <FileText className="h-4 w-4 mr-2 text-purple-500" />
+                    <FileText className="h-4 w-4 mr-2 text-sky-500" />
                     Download Executive Report
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setSystemLogModalOpen(true)}>
@@ -628,7 +628,7 @@ export function FirmwareDevelopmentNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Box className="h-4 w-4 text-purple-600" />
+                    <Box className="h-4 w-4 text-sky-600" />
                     Firmware Modules &amp; Subsystems
                   </CardTitle>
                   <span className="text-xs font-semibold text-muted-foreground">

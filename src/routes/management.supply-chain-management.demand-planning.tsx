@@ -86,7 +86,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { openPageViewer } from "@/lib/pageActions";
+import { openPageViewer, savePageForm, openPageFiles } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/supply-chain-management/demand-planning")({
@@ -409,7 +409,7 @@ const APPROVAL_WORKFLOW_DATA = [
   {
     level: 3,
     role: "Supply Chain Review",
-    approver: "Rajesh Rao (Supply Head)",
+    approver: "Supply Head",
     department: "Supply Chain Ops",
     decision: "Material Feasibility Confirmed",
     comments: "Supplier BOM capacity explosion checked; 8 critical items flagged for safety buffers.",
@@ -419,7 +419,7 @@ const APPROVAL_WORKFLOW_DATA = [
   {
     level: 4,
     role: "Finance Review",
-    approver: "Sunita Verma (CFO Office)",
+    approver: "CFO Office",
     department: "Corporate Finance",
     decision: "Under Active Evaluation",
     comments: "Reviewing Q3 operating margins and inventory carrying liability.",
@@ -523,9 +523,7 @@ function DemandPlanningPage() {
       setAiConfidence(94);
       setForecastAccuracy(93.8);
       setMape(6.9);
-      toast.success("AI Neural Forecasting Engine completed analysis across 10 demand signal streams!", {
-        description: "Forecast confidence raised to 94% with optimized seasonal factors.",
-      });
+      savePageForm("Demand forecast run requested", undefined, "Demand forecast run requested — recorded in the activity log. Automated runs aren't connected yet.");
     }, 2400);
   };
 
@@ -881,7 +879,7 @@ function DemandPlanningPage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => toast.info("Consensus review notes: Commercial & Operations sign-off scheduled for 28 Mar 2026.")}
+                onClick={() => openPageViewer("Review Meeting Notes")}
                 className="h-6 text-xs text-primary"
               >
                 Review Meeting Notes
@@ -906,7 +904,7 @@ function DemandPlanningPage() {
               <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <button
                 type="button"
-                onClick={() => toast.info("56 Products Planned across EV Fast Chargers, Battery Packs, and Inverters.")}
+                onClick={() => openPageViewer("Details")}
                 className="text-[11px] text-blue-600 hover:underline font-semibold mt-1 inline-flex items-center gap-0.5"
               >
                 View Details <ChevronRight className="h-2.5 w-2.5" />
@@ -926,7 +924,7 @@ function DemandPlanningPage() {
               <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <button
                 type="button"
-                onClick={() => toast.info("Total Forecast Value: ₹ 246.85 Cr across FY 2026-27.")}
+                onClick={() => openPageViewer("Total Forecast Value")}
                 className="text-[11px] text-emerald-600 hover:underline font-semibold mt-1 inline-flex items-center gap-0.5"
               >
                 View Details <ChevronRight className="h-2.5 w-2.5" />
@@ -946,7 +944,7 @@ function DemandPlanningPage() {
               <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <button
                 type="button"
-                onClick={() => toast.info("10 Active Demand Signals monitored via ERP telematics and CRM pipelines.")}
+                onClick={() => openPageViewer("Active Signals")}
                 className="text-[11px] text-sky-600 hover:underline font-semibold mt-1 inline-flex items-center gap-0.5"
               >
                 Active Signals <ChevronRight className="h-2.5 w-2.5" />
@@ -966,7 +964,7 @@ function DemandPlanningPage() {
               <div className="text-2xl font-bold font-mono tracking-tight text-foreground">—</div>
               <button
                 type="button"
-                onClick={() => toast.info("12 Pending Adjustments submitted by regional sales heads.")}
+                onClick={() => openPageViewer("Pending Review")}
                 className="text-[11px] text-amber-600 hover:underline font-semibold mt-1 inline-flex items-center gap-0.5"
               >
                 Pending Review <ChevronRight className="h-2.5 w-2.5" />
@@ -1214,7 +1212,7 @@ function DemandPlanningPage() {
                   <span>10 active signals</span>
                   <button
                     type="button"
-                    onClick={() => toast.info("10 active signals monitored across market, competitor, and channel indicators.")}
+                    onClick={() => openPageViewer("View All Signals")}
                     className="text-primary font-semibold hover:underline inline-flex items-center gap-0.5"
                   >
                     View All Signals <ArrowRight className="h-3 w-3" />
@@ -1597,7 +1595,7 @@ function DemandPlanningPage() {
               size="sm"
               onClick={() => {
                 setShowUploadModal(false);
-                toast.success("Historical records uploaded and parsed into Data Collection pipeline.");
+                openPageFiles("Upload & Ingest");
               }}
             >
               Upload & Ingest

@@ -271,7 +271,7 @@ ${record.reviewers.map((r) => `${r.role}: ${r.person} - ${r.status} (${r.date ||
               <DialogTitle className="flex items-center gap-2 text-base font-bold">
                 {activeDetailsModal === "capability" && <Gauge className="h-5 w-5 text-emerald-600" />}
                 {activeDetailsModal === "quality" && <CheckCircle2 className="h-5 w-5 text-blue-600" />}
-                {activeDetailsModal === "equipment" && <ShieldCheck className="h-5 w-5 text-purple-600" />}
+                {activeDetailsModal === "equipment" && <ShieldCheck className="h-5 w-5 text-sky-600" />}
                 {activeDetailsModal === "capability" && "Statistical Process Capability (Cp/Cpk)"}
                 {activeDetailsModal === "quality" && "Quality Verification & Defect Analysis"}
                 {activeDetailsModal === "equipment" && "Equipment Qualification & Tooling Readiness"}

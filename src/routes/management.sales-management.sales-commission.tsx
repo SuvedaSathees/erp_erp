@@ -108,7 +108,7 @@ function SalesCommissionComponent() {
   const netPayable = grossEarned - tdsDeduction;
 
   const handlePrint = () => {
-    toast.success("Printing Official Commission Settlement Slip for Priya Sharma (EMP-001)...");
+    toast.success("Printing Official Commission Settlement Slip for EMP-001...");
     window.print();
   };
 
@@ -291,7 +291,7 @@ function SalesCommissionComponent() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                   <div>
                     <span className="text-slate-400 block text-[11px]">Sales Executive</span>
-                    <span className="font-bold text-slate-800">Priya Sharma</span>
+                    <span className="font-bold text-slate-800">—</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[11px]">Employee ID</span>
@@ -757,7 +757,7 @@ function SalesCommissionComponent() {
 
             <div className="p-6 space-y-4 text-xs text-slate-700">
               <p className="leading-relaxed">
-                You are submitting the September 2026 sales commission dossier for <strong>Priya Sharma (EMP-001)</strong> for final disbursement sign-off.
+                You are submitting the September 2026 sales commission dossier for <strong>EMP-001</strong> for final disbursement sign-off.
               </p>
 
               <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1.5 font-medium">

@@ -376,9 +376,9 @@ export const CommunicationOperationsLedgerWidget = memo(function CommunicationOp
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-foreground">
                     {item.type === "Email" && <Mail className="h-3 w-3 text-blue-500" />}
                     {item.type === "Chat" && <MessageSquare className="h-3 w-3 text-emerald-500" />}
-                    {item.type === "Video Meeting" && <Video className="h-3 w-3 text-purple-500" />}
+                    {item.type === "Video Meeting" && <Video className="h-3 w-3 text-sky-500" />}
                     {item.type === "Notification" && <Bell className="h-3 w-3 text-amber-500" />}
-                    {item.type === "Announcement" && <Megaphone className="h-3 w-3 text-violet-500" />}
+                    {item.type === "Announcement" && <Megaphone className="h-3 w-3 text-sky-500" />}
                     {item.type}
                   </span>
                 </td>

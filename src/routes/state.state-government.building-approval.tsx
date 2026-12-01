@@ -32,6 +32,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/building-approval")({
   head: () => ({
     meta: [
@@ -293,7 +294,7 @@ function BuildingApprovalPage() {
   };
 
   const handlePreview = () => {
-    toast.info(`Previewing Building Approval: ${siteAddress} (${applicationStatus})`);
+    openPageViewer("Preview Record");
   };
 
   return (

@@ -59,9 +59,10 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { openPageFiles, logPageAction, openPageViewer, refreshPageData } from "@/lib/pageActions";
+import { openPageFiles, logPageAction, openPageViewer, refreshPageData, savePageForm } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { dateRangeOptions } from "@/lib/dateRanges";
 // HMR verified: all Lucide icons defined
 
 export const Route = createFileRoute("/management/asset-management/fixed-assets")({
@@ -157,7 +158,7 @@ function FixedAssetsFormPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedStatus, setSelectedStatus] = useState("All");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const handleExportCsv = () => {
@@ -188,7 +189,7 @@ function FixedAssetsFormPage() {
     setIsRefreshing(true);
     setTimeout(() => {
       setIsRefreshing(false);
-      toast.success("Fixed Assets register synchronized with General Ledger!");
+      void refreshPageData(undefined);
     }, 600);
   };
 
@@ -337,18 +338,11 @@ function FixedAssetsFormPage() {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56 text-xs">
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Sep 2026 - 30 Sep 2026"); toast.success("Selected Current Month: Sep 2026"); }}>
-                    September 2026 (Current Month)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Aug 2026 - 31 Aug 2026"); toast.success("Selected Previous Month: Aug 2026"); }}>
-                    August 2026 (Previous Month)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Jul 2026 - 30 Sep 2026"); toast.success("Selected Q3 2026"); }}>
-                    Q3 2026 (Quarter-to-Date)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => { setDateRange("01 Apr 2026 - 31 Mar 2027"); toast.success("Selected Fiscal Year 2026-27"); }}>
-                    FY 2026-27 (Full Fiscal Year)
-                  </DropdownMenuItem>
+                  {dateRangeOptions().map((o) => (
+                    <DropdownMenuItem key={o.range} onClick={() => setDateRange(o.range)}>
+                      {o.label}
+                    </DropdownMenuItem>
+                  ))}
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -1578,7 +1572,7 @@ function FixedAssetsFormPage() {
                   size="sm"
                   onClick={() => {
                     setIsTransferOpen(false);
-                    toast.success(`Transfer initiated for ${activeAsset.id}. Approval sent to Plant Manager.`);
+                    savePageForm("Submit Transfer");
                   }}
                   className="bg-[#0B3B7B] hover:bg-[#082B5B] text-white"
                 >
@@ -1644,7 +1638,7 @@ function FixedAssetsFormPage() {
                   className="w-full"
                   onClick={() => {
                     setIsVerifyOpen(false);
-                    toast.success(`Asset ${activeAsset.id} marked physically verified for Q3 2026.`);
+                    savePageForm("Confirm Physical Audit");
                   }}
                 >
                   Confirm Physical Audit

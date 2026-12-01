@@ -446,12 +446,12 @@ export function generateReportsByCategory(
   return apiRequest(
     `/api/financial/analytics/reports/category-split?fy=${query.fiscalYear}`,
     () => [
-      { name: "Financial Statements", count: 9, percentage: 37.5, color: "#8B5CF6" },
+      { name: "Financial Statements", count: 9, percentage: 37.5, color: "#0EA5E9" },
       { name: "Management Reports", count: 6, percentage: 25.0, color: "#EC4899" },
       { name: "Cash Flow Reports", count: 4, percentage: 16.67, color: "#10B981" },
       { name: "Budget Reports", count: 3, percentage: 12.5, color: "#F59E0B" },
       { name: "Tax Reports", count: 2, percentage: 8.33, color: "#EF4444" },
-      { name: "Custom Reports", count: 2, percentage: 8.33, color: "#8B5CF6" },
+      { name: "Custom Reports", count: 2, percentage: 8.33, color: "#0EA5E9" },
     ],
   );
 }
@@ -473,7 +473,7 @@ export function generateTaxLiabilityByType(
     { name: "TDS - Salaries", value: 1250000, percentage: 9.73, color: "#10B981" },
     { name: "TDS - Contractors", value: 680000, percentage: 5.29, color: "#EF4444" },
     { name: "VAT", value: 980000, percentage: 7.63, color: "#F59E0B" },
-    { name: "Others", value: 2785760, percentage: 21.7, color: "#8B5CF6" },
+    { name: "Others", value: 2785760, percentage: 21.7, color: "#0EA5E9" },
   ]);
 }
 
@@ -641,7 +641,7 @@ export function generateSalesChannelProfitability(
       { name: "Distributors", value: 2910000, percentage: 17.89, color: "#14B8A6" },
       { name: "Online Sales", value: 1630000, percentage: 18.17, color: "#10B981" },
       { name: "Retail Partners", value: 980000, percentage: 16.25, color: "#F59E0B" },
-      { name: "Others", value: 480000, percentage: 15.32, color: "#8B5CF6" },
+      { name: "Others", value: 480000, percentage: 15.32, color: "#0EA5E9" },
     ],
   );
 }
@@ -724,7 +724,7 @@ export function generateActivitiesByModule(
     { name: "Accounts Receivable", value: 1988, percentage: 15.95, color: "#10B981" },
     { name: "Cash & Bank", value: 1512, percentage: 12.14, color: "#F59E0B" },
     { name: "Budgeting", value: 1124, percentage: 9.02, color: "#EF4444" },
-    { name: "Tax Management", value: 824, percentage: 6.62, color: "#8B5CF6" },
+    { name: "Tax Management", value: 824, percentage: 6.62, color: "#0EA5E9" },
     { name: "Others", value: 2015, percentage: 16.2, color: "#6B7280" },
   ]);
 }

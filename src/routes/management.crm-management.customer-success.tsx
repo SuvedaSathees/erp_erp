@@ -49,6 +49,7 @@ import {
 } from "lucide-react";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip } from "recharts";
 
+import { savePageState, openPageViewer, savePageForm } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/crm-management/customer-success")({
   head: () => ({
     meta: [
@@ -241,7 +242,7 @@ function CustomerSuccessPage() {
   };
 
   const handleSaveSuccess = () => {
-    showNotification(`Customer Success Record ${success.successNumber} saved successfully!`);
+    void savePageState(`Customer Success Record ${success.successNumber} saved`);
   };
 
   return (
@@ -297,7 +298,7 @@ function CustomerSuccessPage() {
                   NK
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Neha Kapoor</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">CS Lead</div>
                 </div>
               </div>
@@ -759,7 +760,7 @@ function CustomerSuccessPage() {
                           <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                             Recent Engagements
                           </h3>
-                          <button onClick={() => showNotification("Viewing All Engagements...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("Viewing All Engagements")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                             View All
                           </button>
                         </div>
@@ -792,7 +793,7 @@ function CustomerSuccessPage() {
                           <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                             Open Success Actions
                           </h3>
-                          <button onClick={() => showNotification("Viewing All Actions...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("Viewing All Actions")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                             View All
                           </button>
                         </div>
@@ -877,7 +878,7 @@ function CustomerSuccessPage() {
                           <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                             Upcoming Renewal
                           </h3>
-                          <button onClick={() => showNotification("Viewing Renewal Pipeline...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("View Pipeline")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                             View Pipeline
                           </button>
                         </div>
@@ -914,7 +915,7 @@ function CustomerSuccessPage() {
                           <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                             Customer Advocacy & Referrals
                           </h3>
-                          <button onClick={() => showNotification("Managing Customer Advocacy...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("Manage")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                             Manage
                           </button>
                         </div>
@@ -959,7 +960,7 @@ function CustomerSuccessPage() {
                     <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                       Success Summary
                     </h3>
-                    <button onClick={() => showNotification("Opening Customer Success Dashboard...")} className="text-[10px] font-semibold text-primary hover:underline cursor-pointer">
+                    <button onClick={() => openPageViewer("View Dashboard")} className="text-[10px] font-semibold text-primary hover:underline cursor-pointer">
                       View Dashboard
                     </button>
                   </div>
@@ -1041,14 +1042,14 @@ function CustomerSuccessPage() {
                       <span className="font-semibold text-slate-800">Log Risk</span>
                     </button>
                     <button
-                      onClick={() => showNotification("Follow-up action item added to client success plan.")}
+                      onClick={() => savePageForm("Follow-up action item added to client success plan")}
                       className="p-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1.5 text-xs font-medium text-slate-700 transition-all cursor-pointer hover:border-emerald-300"
                     >
                       <CheckSquare className="h-4 w-4 text-emerald-600" />
                       <span className="font-semibold text-slate-800">Add Action</span>
                     </button>
                     <button
-                      onClick={() => showNotification("QBR document attachment window ready.")}
+                      onClick={() => openPageViewer("QBR document attachment window ready")}
                       className="p-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1.5 text-xs font-medium text-slate-700 transition-all cursor-pointer hover:border-blue-300"
                     >
                       <Paperclip className="h-4 w-4 text-primary" />

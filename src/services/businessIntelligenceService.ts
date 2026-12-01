@@ -170,7 +170,7 @@ export const BI_REVENUE_BY_PRODUCT: BiRevenueByProduct[] = [
   { name: "DC Fast Chargers", percentage: 22, revenue: "₹2.81 Cr", color: "#EC4899" },
   { name: "AC Wall Chargers", percentage: 15, revenue: "₹1.92 Cr", color: "#10B981" },
   { name: "CaaS Services", percentage: 12, revenue: "₹1.53 Cr", color: "#F59E0B" },
-  { name: "AMC Maintenance", percentage: 8, revenue: "₹1.02 Cr", color: "#8B5CF6" },
+  { name: "AMC Maintenance", percentage: 8, revenue: "₹1.02 Cr", color: "#0EA5E9" },
   { name: "Royalty & Software", percentage: 4, revenue: "₹0.51 Cr", color: "#6366F1" },
   { name: "Advertising", percentage: 1, revenue: "₹0.15 Cr", color: "#14B8A6" },
 ];

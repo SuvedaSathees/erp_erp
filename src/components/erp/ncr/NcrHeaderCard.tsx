@@ -11,6 +11,7 @@ import {
 import { NcrRecord, NcrPriority, NcrSource, NcrStatus } from "@/services/ncrTypes";
 import { toast } from "sonner";
 
+import { openPageViewer } from "@/lib/pageActions";
 interface NcrHeaderCardProps {
   record: NcrRecord;
   onChange: (updates: Partial<NcrRecord>) => void;
@@ -89,9 +90,7 @@ export function NcrHeaderCard({ record, onChange }: NcrHeaderCardProps) {
             <button
               type="button"
               onClick={() =>
-                toast.info(`Opening linked record ${record.sourceReference}`, {
-                  description: "Redirecting to In-Process Inspection details.",
-                })
+                openPageViewer(`Opening linked record ${record.sourceReference}`)
               }
               className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-blue-600 hover:text-blue-800 transition-colors"
               title="Open linked inspection"

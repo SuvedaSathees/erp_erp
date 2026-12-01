@@ -481,6 +481,7 @@ export function PlmPage({
   // Action: Export Full Dossier (.TXT)
   const handleExportDossier = () => {
     if (!rec) return;
+
     const content = `====================================================================
 PRODUCT LIFECYCLE MANAGEMENT (PLM) DIGITAL THREAD DOSSIER
 ====================================================================
@@ -544,6 +545,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
       ...rec.lifecycleTimeline.map((m) => [m.id, m.title, m.date, m.completed ? "Completed" : "Pending"]),
     ];
     const csvContent = csvRows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
+
     triggerBrowserDownload(`${rec.plmId}_milestone_timeline.csv`, csvContent, "text/csv;charset=utf-8");
     void exportPageReport("Milestone Timeline", "csv");
   };
@@ -1601,10 +1603,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
                         <button
                           type="button"
                           onClick={() => {
-                            triggerBrowserDownload(
-                              att.name,
-                              `=======================================================\nDOCUMENT: ${att.name}\nTYPE: ${att.type}\nSIZE: ${att.size}\nSECURITY HASH SHA-256: 4f7b2c9a1d8e3f6a5b2c7d1e0f9a8b4c\nPRODUCT BASELINE: ${rec.configurationBaseline}\nPROJECT: ${rec.plmProjectName} (${rec.plmId})\n=======================================================`
-                            );
                             void downloadAttachment(att);
                           }}
                           className="p-1 text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"
@@ -1974,10 +1972,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               variant="outline"
               onClick={() => {
                 if (selectedAttachment) {
-                  triggerBrowserDownload(
-                    selectedAttachment.name,
-                    `=======================================================\nDOCUMENT: ${selectedAttachment.name}\nINTEGRITY SHA-256: 4f7b2c9a1d8e3f6a5b2c7d1e0f9a8b4c2e6d1a9b8c7d6e5f4a3b2c1d0e9f8a7b\nBASELINE: ${rec.configurationBaseline}\nPROJECT: ${rec.plmProjectName} (${rec.plmId})\n=======================================================`
-                  );
                   void downloadAttachment(selectedAttachment);
                 }
               }}
@@ -2149,10 +2143,6 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               size="sm"
               variant="outline"
               onClick={() => {
-                triggerBrowserDownload(
-                  "ai_lifecycle_assessment_report.txt",
-                  `=======================================================\nAI LIFECYCLE REPORT: ${rec.productName}\nSCORE: ${rec.aiLifecycleScore}/100\nPREDICTED LIFESPAN: 5.2 Years\nRELIABILITY: ${rec.aiReliabilityForecast}\nRECOMMENDATIONS: ${rec.aiImprovementSuggestions}\n=======================================================`
-                );
                 void exportPageReport("AI Lifecycle Report", "pdf");
               }}
               className="gap-1 cursor-pointer"

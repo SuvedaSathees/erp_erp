@@ -21,6 +21,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/corporations")({
   head: () => ({
     meta: [
@@ -953,7 +954,7 @@ function CorporationsPage() {
                   <button
                     type="button"
                     onClick={() =>
-                      toast.info("Preview loaded: Government Corporation record details verified")
+                      openPageViewer("Preview Record")
                     }
                     className="flex-1 rounded-lg border border-input bg-background py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
                   >

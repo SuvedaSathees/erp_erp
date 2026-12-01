@@ -365,7 +365,7 @@ function DashboardAnalyticsPage() {
               <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                 Compliance Tracking
               </span>
-              <span className="rounded-md bg-purple-100 px-2.5 py-1 text-xs font-semibold text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+              <span className="rounded-md bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                 Management Reporting
               </span>
             </div>

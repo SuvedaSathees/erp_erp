@@ -68,6 +68,7 @@ import {
 } from "recharts";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { emailPageReport, openPageViewer, savePageForm } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/crm-management/contact-management")({
   head: () => ({
     meta: [
@@ -532,7 +533,7 @@ function ContactManagementPage() {
                   RS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Rahul Sharma</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">Sales Manager</div>
                 </div>
               </div>
@@ -1272,14 +1273,14 @@ function ContactManagementPage() {
                         <span>Add Activity</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Opening Email Composer...")}
+                        onClick={() => void emailPageReport("Page Report")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Mail className="h-4 w-4 text-emerald-600" />
                         <span>Send Email</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Opening Meeting Scheduler...")}
+                        onClick={() => openPageViewer("Opening Meeting Scheduler")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Calendar className="h-4 w-4 text-primary" />
@@ -1392,7 +1393,7 @@ function ContactManagementPage() {
                 <button
                   onClick={() => {
                     setIsActivityModalOpen(false);
-                    showNotification("Contact Activity logged!");
+                    savePageForm("Save Activity");
                   }}
                   className="px-4 py-1.5 text-xs bg-primary text-white font-bold rounded shadow-xs"
                 >

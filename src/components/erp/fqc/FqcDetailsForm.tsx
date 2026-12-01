@@ -11,6 +11,7 @@ import {
 import { FqcRecord } from "@/services/fqcTypes";
 import { toast } from "sonner";
 
+import { openPageViewer } from "@/lib/pageActions";
 interface FqcDetailsFormProps {
   record: FqcRecord;
   onChange: (updates: Partial<FqcRecord>) => void;
@@ -18,9 +19,7 @@ interface FqcDetailsFormProps {
 
 export function FqcDetailsForm({ record, onChange }: FqcDetailsFormProps) {
   const handleScanBarcode = () => {
-    toast.info("Barcode Scanner Initialized", {
-      description: `Scanned Serial Range: ${record.serialRange} (50 units verified).`,
-    });
+    openPageViewer("Barcode Scanner Initialized");
   };
 
   return (

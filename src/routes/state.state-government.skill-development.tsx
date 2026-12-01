@@ -32,6 +32,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/skill-development")({
   head: () => ({
     meta: [
@@ -300,9 +301,7 @@ function SkillDevelopmentPage() {
   };
 
   const handlePreview = () => {
-    toast.info(
-      `Previewing Skill Agency: ${officialAgencyName || "Untitled Agency"} (${workflowStatus})`
-    );
+    openPageViewer("Preview Record");
   };
 
   return (

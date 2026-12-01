@@ -136,7 +136,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
-import { discardPageChanges, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
+import { discardPageChanges, savePageForm, openPageForm, openPageViewer, openPageFiles } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
@@ -420,7 +420,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Vehicle Status</Label>
-                    <span className="text-[9px] bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 px-1 rounded font-mono">W</span>
+                    <span className="text-[9px] bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 px-1 rounded font-mono">W</span>
                   </div>
                   <Badge className="h-8 w-full justify-center text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                     {vehicleStatus}
@@ -529,13 +529,13 @@ function FleetPage() {
                   </div>
 
                   {/* Idle */}
-                  <div className="p-3 rounded-lg border border-border/80 bg-background/50 hover:border-purple-500/40 transition-colors">
-                    <div className="flex justify-center mb-1 text-purple-500">
+                  <div className="p-3 rounded-lg border border-border/80 bg-background/50 hover:border-sky-500/40 transition-colors">
+                    <div className="flex justify-center mb-1 text-sky-500">
                       <Clock className="h-4 w-4" />
                     </div>
                     <span className="text-[10px] text-muted-foreground font-medium block">Idle</span>
                     <div className="text-lg font-bold text-foreground mt-0.5">—</div>
-                    <span className="text-[9px] text-purple-600 dark:text-purple-400 font-medium block">—</span>
+                    <span className="text-[9px] text-sky-600 dark:text-sky-400 font-medium block">—</span>
                   </div>
 
                   {/* Unavailable */}
@@ -849,7 +849,7 @@ function FleetPage() {
                       MS
                     </div>
                     <div>
-                      <h4 className="font-bold text-sm text-foreground">Manpreet Singh</h4>
+                      <h4 className="font-bold text-sm text-foreground">—</h4>
                       <span className="text-[11px] text-muted-foreground font-mono">ID: DRV-00078 · Heavy Vehicle (HMV)</span>
                       <div className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
                         <Phone className="h-3 w-3 text-primary" /> +91 98112 33490
@@ -1223,9 +1223,9 @@ function FleetPage() {
                     {/* 3. Plan Trip */}
                     <button
                       onClick={() => setShowPlanTripModal(true)}
-                      className="flex flex-col items-center justify-center p-3 rounded-lg border border-border hover:border-purple-500 hover:bg-purple-50/30 dark:hover:bg-purple-950/20 transition-all text-center group"
+                      className="flex flex-col items-center justify-center p-3 rounded-lg border border-border hover:border-sky-500 hover:bg-sky-50/30 dark:hover:bg-sky-950/20 transition-all text-center group"
                     >
-                      <Navigation className="h-5 w-5 text-purple-600 mb-1.5 group-hover:scale-110 transition-transform" />
+                      <Navigation className="h-5 w-5 text-sky-600 mb-1.5 group-hover:scale-110 transition-transform" />
                       <span className="text-[11px] font-medium text-foreground">Plan Trip</span>
                     </button>
 
@@ -1313,7 +1313,7 @@ function FleetPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowAllocateModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-blue-600 text-white" onClick={() => { setShowAllocateModal(false); toast.success("Vehicle allocated to trip"); }}>
+            <Button size="sm" className="bg-blue-600 text-white" onClick={() => { setShowAllocateModal(false); savePageForm("Confirm Allocation"); }}>
               Confirm Allocation
             </Button>
           </DialogFooter>
@@ -1345,7 +1345,7 @@ function FleetPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowAssignDriverModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-indigo-600 text-white" onClick={() => { setShowAssignDriverModal(false); toast.success("Driver assigned successfully"); }}>
+            <Button size="sm" className="bg-indigo-600 text-white" onClick={() => { setShowAssignDriverModal(false); savePageForm("Assign Driver"); }}>
               Assign Driver
             </Button>
           </DialogFooter>
@@ -1377,7 +1377,7 @@ function FleetPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowPlanTripModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-purple-600 text-white" onClick={() => { setShowPlanTripModal(false); toast.success("Trip created & ready for dispatch"); }}>
+            <Button size="sm" className="bg-sky-600 text-white" onClick={() => { setShowPlanTripModal(false); savePageForm("Generate Trip"); }}>
               Generate Trip
             </Button>
           </DialogFooter>
@@ -1457,7 +1457,7 @@ function FleetPage() {
               className="bg-amber-600 hover:bg-amber-700 text-white"
               onClick={() => {
                 setShowFuelEntryModal(false);
-                toast.success("Fuel entry saved & mileage recalculated");
+                savePageForm("Save Fuel Record");
               }}
             >
               Save Fuel Record
@@ -1490,7 +1490,7 @@ function FleetPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowMaintenanceModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-orange-600 text-white" onClick={() => { setShowMaintenanceModal(false); toast.success("Maintenance Work Order WO-2026-088 created"); }}>
+            <Button size="sm" className="bg-orange-600 text-white" onClick={() => { setShowMaintenanceModal(false); savePageForm("Create Work Order"); }}>
               Create Work Order
             </Button>
           </DialogFooter>
@@ -1516,7 +1516,7 @@ function FleetPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowInspectionModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-teal-600 text-white" onClick={() => { setShowInspectionModal(false); toast.success("Inspection passed & vehicle cleared for dispatch"); }}>
+            <Button size="sm" className="bg-teal-600 text-white" onClick={() => { setShowInspectionModal(false); savePageForm("Sign & Pass Inspection"); }}>
               Sign & Pass Inspection
             </Button>
           </DialogFooter>
@@ -1547,7 +1547,7 @@ function FleetPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowDocumentsModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-rose-600 text-white" onClick={() => { setShowDocumentsModal(false); toast.success("Document uploaded & validity updated"); }}>
+            <Button size="sm" className="bg-rose-600 text-white" onClick={() => { setShowDocumentsModal(false); openPageFiles("Save Document"); }}>
               Save Document
             </Button>
           </DialogFooter>
@@ -1607,7 +1607,7 @@ function FleetPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowAddVehicleModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-blue-600 text-white" onClick={() => { setShowAddVehicleModal(false); toast.success("Vehicle registered into fleet database"); }}>
+            <Button size="sm" className="bg-blue-600 text-white" onClick={() => { setShowAddVehicleModal(false); savePageForm("Register Vehicle"); }}>
               Register Vehicle
             </Button>
           </DialogFooter>

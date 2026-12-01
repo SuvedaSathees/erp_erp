@@ -145,6 +145,7 @@ import { discardPageChanges, savePageForm, openPageForm, openPageViewer } from "
 import { openAssistant } from "@/lib/assistant";
 import { useViewer } from "@/lib/viewer";
 
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute("/management/supply-chain-management/packaging-management")({
   head: () => ({
     meta: [
@@ -448,7 +449,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Status</Label>
-                    <span className="text-[9px] bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 px-1 rounded font-mono">W</span>
+                    <span className="text-[9px] bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 px-1 rounded font-mono">W</span>
                   </div>
                   <Badge className="h-8 w-full justify-center text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                     {status}
@@ -1356,10 +1357,10 @@ function PackagingPage() {
                   {/* 4. Print Labels */}
                   <button
                     onClick={() => setShowPrintLabelModal(true)}
-                    className="flex flex-col items-center justify-center p-3 rounded-xl border border-border/70 bg-background/50 hover:border-purple-500 hover:bg-purple-500/5 hover:shadow-xs transition-all text-center group cursor-pointer"
+                    className="flex flex-col items-center justify-center p-3 rounded-xl border border-border/70 bg-background/50 hover:border-sky-500 hover:bg-sky-500/5 hover:shadow-xs transition-all text-center group cursor-pointer"
                   >
-                    <div className="h-8 w-8 rounded-lg bg-purple-500/10 flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
-                      <Printer className="h-4 w-4 text-purple-600" />
+                    <div className="h-8 w-8 rounded-lg bg-sky-500/10 flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
+                      <Printer className="h-4 w-4 text-sky-600" />
                     </div>
                     <span className="text-[11px] font-medium text-foreground">Print Labels</span>
                   </button>
@@ -1437,7 +1438,7 @@ function PackagingPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowPlanModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-blue-600 text-white" onClick={() => { setShowPlanModal(false); toast.success("Packaging plan updated"); }}>
+            <Button size="sm" className="bg-blue-600 text-white" onClick={() => { setShowPlanModal(false); savePageForm("Save Plan"); }}>
               Save Plan
             </Button>
           </DialogFooter>
@@ -1467,7 +1468,7 @@ function PackagingPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowIssueModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-emerald-600 text-white" onClick={() => { setShowIssueModal(false); toast.success("Materials issued to Line 2"); }}>
+            <Button size="sm" className="bg-emerald-600 text-white" onClick={() => { setShowIssueModal(false); savePageForm("Confirm Issue"); }}>
               Confirm Issue
             </Button>
           </DialogFooter>
@@ -1493,7 +1494,7 @@ function PackagingPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowStartPackingModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-indigo-600 text-white" onClick={() => { setShowStartPackingModal(false); toast.success("25 units logged to packed inventory"); }}>
+            <Button size="sm" className="bg-indigo-600 text-white" onClick={() => { setShowStartPackingModal(false); savePageForm("Save Output"); }}>
               Save Output
             </Button>
           </DialogFooter>
@@ -1523,7 +1524,7 @@ function PackagingPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowPrintLabelModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-purple-600 text-white" onClick={() => { setShowPrintLabelModal(false); toast.success("50 Labels sent to Zebra Thermal Printer"); }}>
+            <Button size="sm" className="bg-sky-600 text-white" onClick={() => { setShowPrintLabelModal(false); void exportPageReport("Send to Printer", "pdf", "page"); }}>
               Send to Printer
             </Button>
           </DialogFooter>
@@ -1549,7 +1550,7 @@ function PackagingPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowQualityModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-teal-600 text-white" onClick={() => { setShowQualityModal(false); toast.success("Quality inspection approved & stamped"); }}>
+            <Button size="sm" className="bg-teal-600 text-white" onClick={() => { setShowQualityModal(false); savePageForm("Approve QA"); }}>
               Approve QA
             </Button>
           </DialogFooter>
@@ -1588,7 +1589,7 @@ function PackagingPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowPalletizeModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-amber-600 text-white" onClick={() => { setShowPalletizeModal(false); toast.success("Pallet PAL-2026-0091 created"); }}>
+            <Button size="sm" className="bg-amber-600 text-white" onClick={() => { setShowPalletizeModal(false); savePageForm("Complete Pallet"); }}>
               Complete Pallet
             </Button>
           </DialogFooter>
@@ -1619,7 +1620,7 @@ function PackagingPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={() => setShowCostModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-rose-600 text-white" onClick={() => { setShowCostModal(false); toast.success("Cost entry added to job ledger"); }}>
+            <Button size="sm" className="bg-rose-600 text-white" onClick={() => { setShowCostModal(false); savePageForm("Save Expense"); }}>
               Save Expense
             </Button>
           </DialogFooter>

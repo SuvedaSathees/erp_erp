@@ -51,6 +51,7 @@ import {
   NotificationMaster,
 } from "@/services/communicationManagementService";
 
+import { savePageForm, openPageViewer } from "@/lib/pageActions";
 // Shown when no notification has been set up yet.
 const EMPTY_NOTIFICATION: NotificationMaster = {
   id: "",
@@ -140,11 +141,10 @@ function NotificationsManagementPage() {
         <CommunicationSubmoduleHeader
           icon={Bell}
           title="Notifications Management"
-          code="NTF-2026-001"
           version="v1.0"
           status="Active"
           onSave={() => showToast("Notification rules saved to Communication Vault")}
-          onSubmit={() => showToast("Notification registered and triggers activated")}
+          onSubmit={() => savePageForm("Notification registered and triggers activated")}
           onGenerateReport={() => showToast("Exporting Delivery SLA report")}
           moreActions={[
             {
@@ -219,7 +219,7 @@ function NotificationsManagementPage() {
 
             {/* 6. Scheduled */}
             <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
                 <Calendar className="h-5 w-5" />
               </div>
               <div>
@@ -610,7 +610,7 @@ function NotificationsManagementPage() {
             <h4 className="font-bold text-slate-900 text-xs">Quick Actions</h4>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
               <button
-                onClick={() => showToast("Create New Notification Dialog")}
+                onClick={() => openPageViewer("Create New Notification Dialog")}
                 className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-100 flex items-center gap-2 text-left"
               >
                 <Plus className="h-4 w-4 text-blue-600 shrink-0" />
@@ -621,7 +621,7 @@ function NotificationsManagementPage() {
               </button>
 
               <button
-                onClick={() => showToast("Design message template")}
+                onClick={() => openPageViewer("Design message template")}
                 className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-100 flex items-center gap-2 text-left"
               >
                 <FileText className="h-4 w-4 text-emerald-600 shrink-0" />
@@ -632,7 +632,7 @@ function NotificationsManagementPage() {
               </button>
 
               <button
-                onClick={() => showToast("Set trigger conditions")}
+                onClick={() => openPageViewer("Set trigger conditions")}
                 className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-100 flex items-center gap-2 text-left"
               >
                 <Sliders className="h-4 w-4 text-amber-600 shrink-0" />
@@ -643,10 +643,10 @@ function NotificationsManagementPage() {
               </button>
 
               <button
-                onClick={() => showToast("Track delivery status logs")}
+                onClick={() => openPageViewer("Track delivery status logs")}
                 className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-100 flex items-center gap-2 text-left"
               >
-                <Layers className="h-4 w-4 text-purple-600 shrink-0" />
+                <Layers className="h-4 w-4 text-sky-600 shrink-0" />
                 <div>
                   <div className="font-bold text-slate-900 text-xs">View Delivery Logs</div>
                   <div className="text-[10px] text-slate-400">Track delivery status</div>
@@ -654,7 +654,7 @@ function NotificationsManagementPage() {
               </button>
 
               <button
-                onClick={() => showToast("View analytics report")}
+                onClick={() => openPageViewer("View analytics report")}
                 className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-100 flex items-center gap-2 text-left"
               >
                 <ArrowUpRight className="h-4 w-4 text-teal-600 shrink-0" />

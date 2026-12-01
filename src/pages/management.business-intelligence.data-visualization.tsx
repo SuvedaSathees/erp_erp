@@ -59,7 +59,8 @@ import {
 import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
-import { exportRecords } from "@/lib/recordExport";
+import { exportRecords, exportPageReport } from "@/lib/recordExport";
+import { savePageForm, openPageViewer } from "@/lib/pageActions";
 const DV_TABS = [
   "Dashboard",
   "Visualization Library",
@@ -149,7 +150,7 @@ export function DataVisualizationPage({
   };
 
   const handleApplyConfig = () => {
-    showToast(`Chart settings applied: ${chartTitle} (${selectedChartType.toUpperCase()})`);
+    savePageForm(`Chart settings applied: ${chartTitle} (${selectedChartType.toUpperCase()})`);
   };
 
   // Sessions Trend multi-line data
@@ -177,7 +178,6 @@ export function DataVisualizationPage({
         <BiSubmoduleHeader
           icon={BarChart2}
           title="Data Visualization"
-          code="DV-STU-2026-001"
           badge="Enterprise Design"
           subtitle="Create, explore, customize, and share interactive visualizations, KPI scorecards, telemetry heatmaps, and executive dashboards."
           primaryActionLabel="+ New Visualization"
@@ -240,7 +240,7 @@ export function DataVisualizationPage({
                   <option>Last 30 Days</option>
                 </select>
                 <button
-                  onClick={() => showToast("Edit mode activated for EV Charging Overview canvas.")}
+                  onClick={() => savePageForm("Edit")}
                   className="rounded border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-muted cursor-pointer"
                 >
                   Edit
@@ -282,7 +282,7 @@ export function DataVisualizationPage({
                       <span className="h-2 w-2 rounded-full bg-emerald-500" /> DC Fast
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-full bg-purple-500" /> Wireless
+                      <span className="h-2 w-2 rounded-full bg-sky-500" /> Wireless
                     </span>
                   </div>
                 </div>
@@ -295,7 +295,7 @@ export function DataVisualizationPage({
                       <Tooltip />
                       <Line type="monotone" dataKey="ac" stroke="#3B82F6" strokeWidth={2} dot={{ r: 2 }} />
                       <Line type="monotone" dataKey="dcFast" stroke="#10B981" strokeWidth={2} dot={{ r: 2 }} />
-                      <Line type="monotone" dataKey="wireless" stroke="#8B5CF6" strokeWidth={2} dot={{ r: 2 }} />
+                      <Line type="monotone" dataKey="wireless" stroke="#0EA5E9" strokeWidth={2} dot={{ r: 2 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -396,7 +396,7 @@ export function DataVisualizationPage({
                       <Tooltip />
                       <Bar dataKey="ac" stackId="a" fill="#3B82F6" />
                       <Bar dataKey="dcFast" stackId="a" fill="#10B981" />
-                      <Bar dataKey="wireless" stackId="a" fill="#8B5CF6" />
+                      <Bar dataKey="wireless" stackId="a" fill="#0EA5E9" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -524,7 +524,7 @@ export function DataVisualizationPage({
               {/* Preview & Apply Buttons */}
               <div className="flex gap-2 pt-2">
                 <button
-                  onClick={() => showToast("Preview rendering updated in canvas.")}
+                  onClick={() => openPageViewer("Preview")}
                   className="flex-1 rounded border border-border bg-background py-1.5 text-xs font-semibold hover:bg-muted cursor-pointer"
                 >
                   Preview
@@ -549,7 +549,7 @@ export function DataVisualizationPage({
               <div className="flex items-center justify-between pb-2 border-b border-border">
                 <h3 className="text-xs font-bold text-foreground">Data Sources</h3>
                 <button
-                  onClick={() => showToast("Connecting to new data source...")}
+                  onClick={() => openPageViewer("Add Source")}
                   className="text-[10px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
                 >
                   + Add Source
@@ -625,7 +625,7 @@ export function DataVisualizationPage({
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Visualizations & Dashboards</h3>
               <button
-                onClick={() => showToast("Viewing entire visualization registry.")}
+                onClick={() => openPageViewer("Viewing entire visualization registry")}
                 className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -672,7 +672,7 @@ export function DataVisualizationPage({
                           <Edit className="h-3 w-3" />
                         </button>
                         <button
-                          onClick={() => showToast(`Exported ${item.name} as PDF.`)}
+                          onClick={() => void exportPageReport(undefined, "pdf", "page")}
                           className="hover:text-foreground cursor-pointer"
                         >
                           <Download className="h-3 w-3" />

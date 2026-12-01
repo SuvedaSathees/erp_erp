@@ -3,6 +3,7 @@ import { FileText, Download, Link2, Upload, X } from "lucide-react";
 import type { AttachmentItem } from "@/lib/automation-development/types";
 import { toast } from "sonner";
 
+import { uploadPageFiles } from "@/lib/pageActions";
 interface AutomationAttachmentsCardProps {
   attachments: AttachmentItem[];
   onUploadAttachment?: (file: File) => void;
@@ -21,7 +22,7 @@ export const AutomationAttachmentsCard: React.FC<AutomationAttachmentsCardProps>
       if (onUploadAttachment) {
         onUploadAttachment(file);
       } else {
-        toast.success(`Uploaded ${file.name}`);
+        void uploadPageFiles([file], "Attachment");
       }
     }
   };

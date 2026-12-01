@@ -41,6 +41,8 @@ import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 import { mockESGProgram } from "@/services/sustainabilityManagementService";
 
+import { savePageForm, openPageViewer, savePageState } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 function ESGManagementPage() {
   const { data: dbRecord } = useQuery({
     queryKey: ["sustainability-management", "record"],
@@ -95,7 +97,6 @@ function ESGManagementPage() {
         <SustainabilitySubmoduleHeader
           icon={Leaf}
           title="ESG"
-          code="ESG-2026-001"
           programName="Sustainable Growth 2030"
           version="v1.0"
           status="Active"
@@ -165,7 +166,7 @@ function ESGManagementPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Governance Compliance</span>
-              <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                 <Shield className="h-4 w-4" />
               </div>
             </div>
@@ -237,7 +238,7 @@ function ESGManagementPage() {
                 <div className="flex gap-1.5">
                   <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">E</span>
                   <span className="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">S</span>
-                  <span className="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px]">G</span>
+                  <span className="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[10px]">G</span>
                 </div>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
@@ -316,12 +317,12 @@ function ESGManagementPage() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-purple-50/60 border border-purple-200">
+              <div className="p-3.5 rounded-xl bg-sky-50/60 border border-sky-200">
                 <div className="relative inline-flex items-center justify-center">
-                  <div className="text-3xl font-extrabold text-purple-700">—</div>
+                  <div className="text-3xl font-extrabold text-sky-700">—</div>
                 </div>
-                <div className="text-xs font-semibold text-purple-900 mt-2 flex items-center justify-center gap-1">
-                  <Shield className="h-3 w-3 text-purple-600" /> Governance
+                <div className="text-xs font-semibold text-sky-900 mt-2 flex items-center justify-center gap-1">
+                  <Shield className="h-3 w-3 text-sky-600" /> Governance
                 </div>
               </div>
             </div>
@@ -354,11 +355,11 @@ function ESGManagementPage() {
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Compliance Rate</span>
-                  <span className="font-semibold text-purple-700">—</span>
+                  <span className="font-semibold text-sky-700">—</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Audit Findings Closed</span>
-                  <span className="font-semibold text-purple-700">—</span>
+                  <span className="font-semibold text-sky-700">—</span>
                 </div>
               </div>
             </div>
@@ -413,7 +414,7 @@ function ESGManagementPage() {
             <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-3">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Upcoming ESG Activities</h4>
-                <button onClick={() => showToast("Full calendar opened.")} className="text-[10px] text-emerald-600 font-semibold hover:underline">
+                <button onClick={() => openPageViewer("View All")} className="text-[10px] text-emerald-600 font-semibold hover:underline">
                   View All
                 </button>
               </div>
@@ -429,7 +430,7 @@ function ESGManagementPage() {
                       <div className="text-[10px] text-slate-500">10:00 AM - 11:30 AM</div>
                     </div>
                   </div>
-                  <button onClick={() => showToast("Joined Quarterly ESG Review")} className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">
+                  <button onClick={() => openPageViewer("Join")} className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">
                     Join
                   </button>
                 </div>
@@ -444,7 +445,7 @@ function ESGManagementPage() {
                       <div className="text-[10px] text-slate-500">09:00 AM - 05:00 PM</div>
                     </div>
                   </div>
-                  <button onClick={() => showToast("Supplier ESG audit details displayed.")} className="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-medium">
+                  <button onClick={() => openPageViewer("Supplier ESG audit details displayed")} className="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-medium">
                     View
                   </button>
                 </div>
@@ -459,7 +460,7 @@ function ESGManagementPage() {
                       <div className="text-[10px] text-slate-500">All Sites</div>
                     </div>
                   </div>
-                  <button onClick={() => showToast("GHG Data Submission portal opened.")} className="px-2.5 py-1 rounded bg-teal-600 hover:bg-teal-700 text-white text-[10px] font-bold">
+                  <button onClick={() => void savePageState("GHG Data Submission portal opened")} className="px-2.5 py-1 rounded bg-teal-600 hover:bg-teal-700 text-white text-[10px] font-bold">
                     Submit
                   </button>
                 </div>
@@ -488,7 +489,7 @@ function ESGManagementPage() {
                     <div style={{ height: `${point.val1}%` }} className="w-1.5 bg-emerald-500 rounded-t" title={`Energy: ${point.val1}`} />
                     <div style={{ height: `${point.val2}%` }} className="w-1.5 bg-teal-500 rounded-t" title={`GHG: ${point.val2}`} />
                     <div style={{ height: `${point.val3}%` }} className="w-1.5 bg-blue-500 rounded-t" title={`Water: ${point.val3}`} />
-                    <div style={{ height: `${point.val4}%` }} className="w-1.5 bg-purple-500 rounded-t" title={`Recycling: ${point.val4}%`} />
+                    <div style={{ height: `${point.val4}%` }} className="w-1.5 bg-sky-500 rounded-t" title={`Recycling: ${point.val4}%`} />
                   </div>
                   <span className="text-[10px] text-slate-500 font-medium">{point.m}</span>
                 </div>
@@ -499,7 +500,7 @@ function ESGManagementPage() {
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-500" /> Energy</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-teal-500" /> GHG Emissions</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-500" /> Water Usage</span>
-              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-purple-500" /> Waste Recycling</span>
+              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-sky-500" /> Waste Recycling</span>
             </div>
           </div>
 
@@ -548,7 +549,7 @@ function ESGManagementPage() {
           <div className="lg:col-span-3 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">ESG Risks</h3>
-              <button onClick={() => showToast("Opened Enterprise ESG Risk Register.")} className="text-xs text-emerald-600 font-semibold hover:underline">
+              <button onClick={() => openPageViewer("View All")} className="text-xs text-emerald-600 font-semibold hover:underline">
                 View All
               </button>
             </div>
@@ -579,7 +580,7 @@ function ESGManagementPage() {
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-slate-900">Data Privacy Breach</span>
-                  <span className="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">G</span>
+                  <span className="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">G</span>
                 </div>
                 <div className="flex items-center justify-between mt-1 text-[11px] text-slate-500">
                   <span className="text-red-600 font-semibold">Priority: High</span>
@@ -596,16 +597,16 @@ function ESGManagementPage() {
           <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h3 className="text-sm font-bold text-slate-900">Recent Activities</h3>
-              <button onClick={() => showToast("Displaying all 140 activity logs.")} className="text-xs text-emerald-600 font-semibold hover:underline">
+              <button onClick={() => openPageViewer("Details")} className="text-xs text-emerald-600 font-semibold hover:underline">
                 View All
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
               <div className="flex items-start gap-2.5">
-                <div className="h-6 w-6 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-[10px] shrink-0">PS</div>
+                <div className="h-6 w-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-[10px] shrink-0">PS</div>
                 <div>
-                  <p className="text-slate-700"><strong>Priya Sharma</strong> uploaded document <span className="text-emerald-700 font-medium">Sustainability_Policy_v2.0.pdf</span></p>
+                  <p className="text-slate-700"><strong>—</strong> uploaded document <span className="text-emerald-700 font-medium">Sustainability_Policy_v2.0.pdf</span></p>
                   <span className="text-[10px] text-slate-400">2 hours ago</span>
                 </div>
               </div>
@@ -632,7 +633,7 @@ function ESGManagementPage() {
           <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h3 className="text-sm font-bold text-slate-900">ESG Reports</h3>
-              <button onClick={() => showToast("Opening ESG Reports Repository.")} className="text-xs text-emerald-600 font-semibold hover:underline">
+              <button onClick={() => openPageViewer("Opening ESG Reports Repository")} className="text-xs text-emerald-600 font-semibold hover:underline">
                 View All
               </button>
             </div>
@@ -643,7 +644,7 @@ function ESGManagementPage() {
                   <div className="font-semibold text-slate-900">ESG Annual Report</div>
                   <div className="text-[10px] text-slate-500">FY 2026 &bull; In Progress</div>
                 </div>
-                <button onClick={() => showToast("Downloading ESG Annual Report preview.")} className="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-medium">
+                <button onClick={() => void exportPageReport(undefined, "pdf", "page")} className="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-medium">
                   View
                 </button>
               </div>
@@ -653,7 +654,7 @@ function ESGManagementPage() {
                   <div className="font-semibold text-slate-900">BRSR Report (India)</div>
                   <div className="text-[10px] text-slate-500">FY 2026 &bull; Draft</div>
                 </div>
-                <button onClick={() => showToast("Opening SEBI BRSR disclosure form.")} className="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-medium">
+                <button onClick={() => openPageViewer("Opening SEBI BRSR disclosure form")} className="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-medium">
                   View
                 </button>
               </div>
@@ -663,7 +664,7 @@ function ESGManagementPage() {
                   <div className="font-semibold text-slate-900">GHG Emissions Report</div>
                   <div className="text-[10px] text-slate-500">Q2 2026 &bull; Completed</div>
                 </div>
-                <button onClick={() => showToast("Downloading GHG Emissions Report.")} className="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-medium">
+                <button onClick={() => void exportPageReport(undefined, "pdf", "page")} className="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-medium">
                   View
                 </button>
               </div>
@@ -736,7 +737,7 @@ function ESGManagementPage() {
               <button
                 onClick={() => {
                   setShowProgramModal(false);
-                  showToast("New ESG program registered successfully.");
+                  savePageForm("Create Program");
                 }}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
               >
@@ -785,7 +786,7 @@ function ESGManagementPage() {
               <button
                 onClick={() => {
                   setShowAddKPIModal(false);
-                  showToast("ESG KPI metric reading recorded and verified.");
+                  savePageForm("Submit Reading");
                 }}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
               >
@@ -833,7 +834,7 @@ function ESGManagementPage() {
               <button
                 onClick={() => {
                   setShowGenerateReportModal(false);
-                  showToast("ESG Disclosure Report generated and ready for download.");
+                  void exportPageReport("Generate & Download", "pdf", "page");
                 }}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
               >
@@ -889,7 +890,7 @@ function ESGManagementPage() {
               <button
                 onClick={() => {
                   setShowCreateInitiativeModal(false);
-                  showToast("New ESG Initiative logged and assigned to task pipeline.");
+                  savePageForm("Create Initiative");
                 }}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
               >
@@ -943,7 +944,7 @@ function ESGManagementPage() {
               <button
                 onClick={() => {
                   setShowRecordMeetingModal(false);
-                  showToast("Committee minutes and resolutions recorded into governance archive.");
+                  savePageForm("Record Minutes");
                 }}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
               >
@@ -1000,7 +1001,7 @@ function ESGManagementPage() {
               <button
                 onClick={() => {
                   setShowUploadEvidenceModal(false);
-                  showToast("Evidence dossier uploaded and linked to ISAE 3000 audit trail.");
+                  void exportPageReport("Upload & Verify", "pdf", "page");
                 }}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
               >
@@ -1054,7 +1055,7 @@ function ESGManagementPage() {
               <button
                 onClick={() => {
                   setShowLogRiskModal(false);
-                  showToast("ESG risk registered and added to corporate risk heat map.");
+                  savePageForm("Log Risk");
                 }}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
               >

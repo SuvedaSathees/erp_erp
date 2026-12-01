@@ -158,7 +158,6 @@ function LessonsLearnedPage() {
         <KnowledgeSubmoduleHeader
           icon={Lightbulb}
           title="Lessons Learned"
-          code="LL-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Operational Insights. Root Cause Prevention. Continuous Improvement."
@@ -248,7 +247,7 @@ function LessonsLearnedPage() {
           {/* 5. Times Reused */}
           <div className="bg-card border border-border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
-              <div className="p-2 rounded-lg bg-purple-600 text-white">
+              <div className="p-2 rounded-lg bg-sky-600 text-white">
                 <Share2 className="h-4 w-4" />
               </div>
               <div className="text-right">
@@ -809,10 +808,10 @@ function LessonsLearnedPage() {
               </div>
 
               {/* Section 12: AI Insights (Col span 3) */}
-              <div className="lg:col-span-3 bg-linear-to-br from-purple-500/5 to-transparent rounded-xl border border-purple-500/20 p-4 shadow-2xs space-y-2 flex flex-col justify-between">
+              <div className="lg:col-span-3 bg-linear-to-br from-sky-500/5 to-transparent rounded-xl border border-sky-500/20 p-4 shadow-2xs space-y-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-1.5 pb-1 border-b border-border">
-                    <div className="p-1 rounded bg-purple-600 text-white">
+                    <div className="p-1 rounded bg-sky-600 text-white">
                       <Sparkles className="h-3 w-3" />
                     </div>
                     <h2 className="text-sm font-bold text-foreground">12. AI Insights</h2>
@@ -821,7 +820,7 @@ function LessonsLearnedPage() {
                   <div className="space-y-1.5 mt-1 text-xs">
                     {LESSON_AI_INSIGHTS.slice(0, 3).map((insight, idx) => (
                       <div key={idx} className="flex items-start gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-purple-600 mt-1 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-sky-600 mt-1 shrink-0" />
                         <span className="text-muted-foreground text-[10px] leading-tight">{insight}</span>
                       </div>
                     ))}

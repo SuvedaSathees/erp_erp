@@ -54,6 +54,7 @@ import {
 } from "lucide-react";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis } from "recharts";
 
+import { savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/crm-management/loyalty-management")({
   head: () => ({
     meta: [
@@ -225,7 +226,7 @@ function LoyaltyManagementPage() {
   };
 
   const handleSaveLoyalty = () => {
-    showNotification(`Loyalty Record ${loyalty.loyaltyNumber} saved successfully!`);
+    void savePageState(`Loyalty Record ${loyalty.loyaltyNumber} saved`);
   };
 
   return (
@@ -282,7 +283,7 @@ function LoyaltyManagementPage() {
                   RS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Rahul Sharma</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">CRM Manager</div>
                 </div>
               </div>
@@ -559,7 +560,7 @@ function LoyaltyManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           4. Recent Activity
                         </h3>
-                        <button onClick={() => showNotification("Viewing All Activity...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("Viewing All Activity")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View All
                         </button>
                       </div>
@@ -703,7 +704,7 @@ function LoyaltyManagementPage() {
                         <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                           8. Transactions Ledger
                         </h3>
-                        <button onClick={() => showNotification("Viewing Full Ledger...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("View Full Ledger")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View Full Ledger
                         </button>
                       </div>
@@ -744,7 +745,7 @@ function LoyaltyManagementPage() {
                         <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                           9. Redemption History
                         </h3>
-                        <button onClick={() => showNotification("Viewing All Redemptions...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("View All Redemptions")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View All Redemptions
                         </button>
                       </div>
@@ -812,7 +813,7 @@ function LoyaltyManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           11. Referral Summary
                         </h3>
-                        <button onClick={() => showNotification("Viewing Referral Details...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("Viewing Referral Details")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View Details
                         </button>
                       </div>
@@ -888,7 +889,7 @@ function LoyaltyManagementPage() {
                     <div className="space-y-2">
                       <div className="p-2 bg-slate-50 rounded-lg border border-slate-200 flex justify-between items-center">
                         <span className="text-[10px] text-slate-500 font-semibold">Primary Contact</span>
-                        <span className="font-bold text-slate-800 text-xs">Amit Verma</span>
+                        <span className="font-bold text-slate-800 text-xs">—</span>
                       </div>
 
                       <div className="p-2 bg-slate-50 rounded-lg border border-slate-200 flex justify-between items-center">

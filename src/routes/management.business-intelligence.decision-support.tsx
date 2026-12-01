@@ -60,7 +60,10 @@ import {
 import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
-import { exportRecords } from "@/lib/recordExport";
+import { exportRecords, exportPageReport } from "@/lib/recordExport";
+import { dateRangeOptions } from "@/lib/dateRanges";
+import { askAssistantFn } from "@/lib/assistantFns.server";
+import { openPageViewer, savePageForm, refreshPageData } from "@/lib/pageActions";
 export const Route = createFileRoute(
   "/management/business-intelligence/decision-support"
 )({
@@ -96,7 +99,7 @@ const PAGE_DATASET = { DSS_KPIS, DSS_RECENT_DECISIONS, DSS_OPTIONS, DSS_RISKS, D
 function DecisionSupportPage() {
   const { DSS_KPIS, DSS_RECENT_DECISIONS, DSS_OPTIONS, DSS_RISKS, DSS_ACTIONS, impactData, forecastDemandData } = useModuleDataset("business-intelligence.decision-support", "Decision Support", PAGE_DATASET);
   const [selectedBu, setSelectedBu] = useState("All Business Units");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [activeDecisionTab, setActiveDecisionTab] = useState<string>("Overview");
   const [selectedDecision, setSelectedDecision] = useState<DecisionRecord>(DSS_RECENT_DECISIONS[0]);
   const [dssList, setDssList] = usePersistentState<DecisionRecord[]>("business-intelligence.decision-support", "Decision Support", "DSS_RECENT_DECISIONS", DSS_RECENT_DECISIONS);
@@ -107,9 +110,7 @@ function DecisionSupportPage() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // AI Assistant prompt state
-  const [aiQuestion, setAiQuestion] = useState(
-    "What is the best option to expand EV charging network?"
-  );
+  const [aiQuestion, setAiQuestion] = useState("");
   const [aiResponse, setAiResponse] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
@@ -118,14 +119,24 @@ function DecisionSupportPage() {
     setTimeout(() => setToastMsg(null), 3000);
   };
 
-  const handleAnalyzeDecision = () => {
+  // Ask the ERP's AI assistant about the decisions recorded on this page.
+  const handleAnalyzeDecision = async () => {
+    const question = aiQuestion.trim();
+    if (!question) {
+      setAiResponse("Type a question about your decisions first.");
+      return;
+    }
     setIsAnalyzing(true);
-    setTimeout(() => {
+    try {
+      const decisions = dssList.map((d) => ({ topic: d.topic, area: d.businessArea, priority: d.priority, status: d.status }));
+      const text = `Decision support question: ${question}\n\nDecisions recorded on the Decision Support page (JSON): ${JSON.stringify(decisions)}\nAnswer briefly from this information only; say so if it is not enough.`;
+      const res = await askAssistantFn({ data: { history: "[]", content: JSON.stringify([{ type: "text", text }]) } });
+      setAiResponse(res.ok ? res.reply : res.error);
+    } catch {
+      setAiResponse("The AI assistant couldn't be reached. Please try again.");
+    } finally {
       setIsAnalyzing(false);
-      setAiResponse(
-        "AI Evaluation: Option B (Hybrid Model) delivers the optimal risk-to-reward ratio with 2.4x ROI in 3 years. It cuts capital expenditure by 33% via local franchise co-investment while retaining 67% recurring high-margin telemetry software margins."
-      );
-    }, 450);
+    }
   };
 
   const handleCreateDecision = (e: React.FormEvent) => {
@@ -172,7 +183,6 @@ function DecisionSupportPage() {
         <BiSubmoduleHeader
           icon={Sparkles}
           title="Decision Support"
-          code="BI-DSS-2026-001"
           badge="Strategic Sign-Off"
           subtitle="Prescriptive decision engineering, scenario optimization, multi-criteria risk mitigation, and board governance."
           primaryActionLabel="+ New Decision"
@@ -212,7 +222,7 @@ function DecisionSupportPage() {
           <div className="flex items-center justify-between pb-3">
             <h3 className="text-xs font-bold text-foreground">Decision Support Workflow</h3>
             <button
-              onClick={() => showToast("Displaying complete decision governance lifecycle.")}
+              onClick={() => openPageViewer("View Workflow")}
               className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
             >
               View Workflow &rarr;
@@ -255,7 +265,7 @@ function DecisionSupportPage() {
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Recent Decisions</h3>
               <button
-                onClick={() => showToast("Opening full decision registry.")}
+                onClick={() => openPageViewer("Opening full decision registry")}
                 className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -301,7 +311,7 @@ function DecisionSupportPage() {
                           "rounded-full px-2 py-0.5 text-[9px] font-semibold",
                           d.status === "In Progress" && "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400",
                           d.status === "Pending Approval" && "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400",
-                          d.status === "Analysis" && "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400",
+                          d.status === "Analysis" && "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-400",
                           d.status === "Draft" && "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
                         )}
                       >
@@ -324,7 +334,7 @@ function DecisionSupportPage() {
                 </h4>
               </div>
               <button
-                onClick={() => showToast(`Editing decision ${selectedDecision?.id}...`)}
+                onClick={() => openPageViewer("Edit")}
                 className="rounded border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-muted cursor-pointer"
               >
                 Edit
@@ -386,13 +396,13 @@ function DecisionSupportPage() {
             {/* Actions button */}
             <div className="flex gap-2 pt-2 border-t border-border">
               <button
-                onClick={() => showToast(`Approved decision ${selectedDecision?.id}. Action pipeline unlocked.`)}
+                onClick={() => savePageForm("Approve Decision")}
                 className="flex-1 rounded bg-emerald-600 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
               >
                 Approve Decision
               </button>
               <button
-                onClick={() => showToast(`Decision ${selectedDecision?.id} returned for further risk analysis.`)}
+                onClick={() => savePageForm("Request Analysis")}
                 className="flex-1 rounded border border-border bg-background py-1.5 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
               >
                 Request Analysis
@@ -407,9 +417,6 @@ function DecisionSupportPage() {
                 <Sparkles className="h-4 w-4 text-blue-600" />
                 <h3 className="text-xs font-bold text-foreground">AI Decision Assistant</h3>
               </div>
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
-                High Confidence 92%
-              </span>
             </div>
 
             {/* Prompt input */}
@@ -418,6 +425,8 @@ function DecisionSupportPage() {
                 type="text"
                 value={aiQuestion}
                 onChange={(e) => setAiQuestion(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && void handleAnalyzeDecision()}
+                placeholder="e.g. Which open decision should we close first?"
                 className="flex-1 rounded border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-hidden"
               />
               <button
@@ -431,36 +440,17 @@ function DecisionSupportPage() {
 
             {/* AI Recommendation Summary Box */}
             <div className="rounded-lg border border-blue-500/30 bg-blue-50/30 p-3 text-xs leading-relaxed text-foreground dark:bg-blue-950/30 space-y-2">
-              <p className="font-semibold text-blue-700 dark:text-blue-300">
-                Option B (Hybrid Model - Owned + Franchise) is recommended.
-              </p>
-              <div className="space-y-1 text-[11px] text-muted-foreground">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-                  <span>Expected ROI: 2.4x in 3 years</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-                  <span>Peak demand corridor: Chennai, Coimbatore, Madurai</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-                  <span>Lower CAPEX with co-investment franchise structure</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-                  <span>Risk Level: Medium</span>
-                </div>
-              </div>
-              {aiResponse && (
-                <div className="mt-2 pt-2 border-t border-border/60 text-[11px] text-foreground">
-                  {aiResponse}
-                </div>
+              {aiResponse ? (
+                <div className="whitespace-pre-wrap text-[11px] text-foreground">{aiResponse}</div>
+              ) : (
+                <p className="text-[11px] text-muted-foreground">
+                  Ask a question and the AI assistant answers from the decisions recorded on this page.
+                </p>
               )}
             </div>
 
             <button
-              onClick={() => showToast("Opening full multi-scenario decision dossier.")}
+              onClick={() => void exportPageReport("View Full Analysis", "pdf", "page")}
               className="w-full rounded border border-border bg-background py-1.5 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
             >
               View Full Analysis
@@ -515,7 +505,7 @@ function DecisionSupportPage() {
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Option Comparison</h3>
               <button
-                onClick={() => showToast("Recalculating option matrix scores...")}
+                onClick={() => void refreshPageData("Refresh Scores")}
                 className="text-[10px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 Refresh Scores
@@ -573,7 +563,7 @@ function DecisionSupportPage() {
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Key Risks</h3>
               <button
-                onClick={() => showToast("Opening complete risk matrix.")}
+                onClick={() => openPageViewer("Opening complete risk matrix")}
                 className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -615,7 +605,7 @@ function DecisionSupportPage() {
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Recommended Actions</h3>
               <button
-                onClick={() => showToast("Navigating to executive action ledger.")}
+                onClick={() => openPageViewer("Navigating to executive action ledger")}
                 className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -658,7 +648,7 @@ function DecisionSupportPage() {
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <h3 className="text-xs font-bold text-foreground">Expected vs Actual Outcome</h3>
               <button
-                onClick={() => showToast("Showing post-decision benefit realization details.")}
+                onClick={() => openPageViewer("Showing post-decision benefit realization details")}
                 className="text-[11px] font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View Details

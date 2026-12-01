@@ -9,6 +9,7 @@ import {
 import { NcrAiInsight } from "@/services/ncrTypes";
 import { toast } from "sonner";
 
+import { openPageViewer } from "@/lib/pageActions";
 interface NcrAiInsightsCardProps {
   insights: NcrAiInsight[];
 }
@@ -29,9 +30,7 @@ export function NcrAiInsightsCard({ insights }: NcrAiInsightsCardProps) {
         <button
           type="button"
           onClick={() =>
-            toast.info("AI Root Cause & Recurrence Engine", {
-              description: "Pattern detection model trained on 14,000+ historical quality events.",
-            })
+            openPageViewer("AI Root Cause & Recurrence Engine")
           }
           className="text-xs text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1 cursor-pointer transition-colors"
         >

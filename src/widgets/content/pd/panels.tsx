@@ -221,11 +221,11 @@ export const PdTechStackMixWidget = memo(function PdTechStackMixWidget() {
         <div className="flex items-center justify-between pb-3 border-b border-border">
           <div>
             <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-purple-500" /> Engineering Discipline Breakdown
+              <Cpu className="h-4 w-4 text-sky-500" /> Engineering Discipline Breakdown
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">Resource distribution across hardware, software & firmware.</p>
           </div>
-          <span className="rounded-md bg-purple-500/10 px-2 py-0.5 text-[11px] font-bold text-purple-600 dark:text-purple-400">
+          <span className="rounded-md bg-sky-500/10 px-2 py-0.5 text-[11px] font-bold text-sky-600 dark:text-sky-400">
             114 Modules
           </span>
         </div>
@@ -808,8 +808,8 @@ const PD_SUBMODULES: PdSubmoduleItem[] = [
     desc: "Detailed engineering specifications & acceptance criteria",
     path: "/development/product-development/prd",
     icon: Package,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Specs",
     category: "strategy-architecture",
     score: 98,
@@ -922,8 +922,8 @@ const PD_SUBMODULES: PdSubmoduleItem[] = [
     desc: "Edge telemetry, MQTT message queues & digital twins",
     path: "/development/product-development/iot-development",
     icon: Activity,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Telemetry",
     category: "electronics-embedded",
     score: 94,
@@ -1008,8 +1008,8 @@ const PD_SUBMODULES: PdSubmoduleItem[] = [
     desc: "Design system tokens, touch display interfaces & interaction flow",
     path: "/development/product-development/ui-ux-development",
     icon: Palette,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Design Tokens",
     category: "software-digital",
     score: 96,
@@ -1094,8 +1094,8 @@ const PD_SUBMODULES: PdSubmoduleItem[] = [
     desc: "Release gate approval, version stamping & change management",
     path: "/development/product-development/product-release-management",
     icon: Rocket,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Gates",
     category: "validation-lifecycle",
     score: 98,

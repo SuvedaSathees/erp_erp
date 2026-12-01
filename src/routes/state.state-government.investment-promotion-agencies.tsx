@@ -32,6 +32,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/investment-promotion-agencies")({
   head: () => ({
     meta: [
@@ -296,7 +297,7 @@ function InvestmentPromotionAgenciesPage() {
   };
 
   const handlePreview = () => {
-    toast.info(`Previewing Agency: ${officialAgencyName || "Untitled Agency"} (${workflowStatus})`);
+    openPageViewer("Preview Record");
   };
 
   return (

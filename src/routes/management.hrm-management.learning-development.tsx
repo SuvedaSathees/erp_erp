@@ -107,7 +107,8 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageFiles, openQuickActions, logPageAction, savePageState } from "@/lib/pageActions";
+import { openPageFiles, openQuickActions, logPageAction, savePageState, savePageForm } from "@/lib/pageActions";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 
 export const Route = createFileRoute("/management/hrm-management/learning-development")({
   head: () => ({
@@ -275,7 +276,7 @@ function LearningDevelopmentPage() {
               <User className="h-3.5 w-3.5 text-primary" />
               <div>
                 <div className="text-[10px] text-muted-foreground">Trainer</div>
-                <div className="font-semibold text-slate-900">Arun Kumar</div>
+                <div className="font-semibold text-slate-900">—</div>
               </div>
             </div>
 
@@ -874,7 +875,7 @@ function LearningDevelopmentPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsNominationModalOpen(false);
-                toast.success("Training program created and scheduled.");
+                savePageForm("Training program created and scheduled");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -901,8 +902,7 @@ function LearningDevelopmentPage() {
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">Trainer</label>
                   <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
-                    <option>Arun Kumar</option>
-                    <option>Dr. Arvind Rao</option>
+                    <TeamMemberOptions />
                   </select>
                 </div>
               </div>
@@ -985,7 +985,7 @@ function LearningDevelopmentPage() {
                   type="button"
                   onClick={() => {
                     setIsAttendanceModalOpen(false);
-                    toast.success("Attendance roster synchronized.");
+                    savePageForm("Save Attendance");
                   }}
                   className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold cursor-pointer"
                 >
@@ -1019,15 +1019,14 @@ function LearningDevelopmentPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsAssessmentModalOpen(false);
-                toast.success("Assessment score recorded.");
+                savePageForm("Assessment score recorded");
               }}
               className="space-y-3.5 text-xs"
             >
               <div>
                 <label className="block font-semibold text-slate-700 mb-1">Participant *</label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
-                  <option>EMP-000125 - Sankaranarayanan R</option>
-                  <option>EMP-000128 - Priya Nair</option>
+                  <TeamMemberOptions />
                 </select>
               </div>
 

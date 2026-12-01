@@ -117,7 +117,8 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
-import { openPageForm, refreshPageData } from "@/lib/pageActions";
+import { openPageForm, refreshPageData, openPageViewer, savePageForm } from "@/lib/pageActions";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 
 export const Route = createFileRoute("/management/supply-chain-management/warehouse")({
   head: () => ({
@@ -362,7 +363,7 @@ function WarehousePage() {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => toast.info("Warehouse operational telemetry & KPIs active.")}
+              onClick={() => openPageViewer("Warehouse operational telemetry & KPIs active")}
               className="h-8 gap-1.5 font-medium text-xs"
             >
               <Gauge className="h-3.5 w-3.5 text-blue-600" />
@@ -385,7 +386,7 @@ function WarehousePage() {
                   <Package className="h-3.5 w-3.5 text-blue-600" /> Create Putaway Task
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowPickModal(true)} className="gap-2 text-xs cursor-pointer">
-                  <ClipboardList className="h-3.5 w-3.5 text-purple-600" /> Generate Pick List
+                  <ClipboardList className="h-3.5 w-3.5 text-sky-600" /> Generate Pick List
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowTransferModal(true)} className="gap-2 text-xs cursor-pointer">
                   <ArrowLeftRight className="h-3.5 w-3.5 text-amber-600" /> Inter-Warehouse Transfer
@@ -486,9 +487,7 @@ function WarehousePage() {
                     onChange={(e) => setManager(e.target.value)}
                     className="mt-1 w-full rounded-md border border-input bg-background px-2 py-1 text-xs font-medium text-foreground"
                   >
-                    <option>Rajesh Varma</option>
-                    <option>Ashok Mehta</option>
-                    <option>Anita Desai</option>
+                    <TeamMemberOptions current={manager} />
                   </select>
                 </div>
 
@@ -611,8 +610,8 @@ function WarehousePage() {
                 </div>
 
                 {/* 3. Usable Area */}
-                <div className="p-3 rounded-lg border bg-purple-50/40 dark:bg-purple-950/20 border-purple-100 flex items-start gap-2.5">
-                  <div className="p-2 rounded-md bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300">
+                <div className="p-3 rounded-lg border bg-sky-50/40 dark:bg-sky-950/20 border-sky-100 flex items-start gap-2.5">
+                  <div className="p-2 rounded-md bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300">
                     <Boxes className="h-4 w-4" />
                   </div>
                   <div>
@@ -738,13 +737,13 @@ function WarehousePage() {
                     </div>
 
                     {/* Reserved Stock */}
-                    <div className="p-2.5 rounded-lg border bg-purple-500/10 border-purple-200">
-                      <div className="flex items-center gap-1.5 text-purple-800 dark:text-purple-300 text-[10px] font-medium">
-                        <Tag className="h-3 w-3 text-purple-600" />
+                    <div className="p-2.5 rounded-lg border bg-sky-500/10 border-sky-200">
+                      <div className="flex items-center gap-1.5 text-sky-800 dark:text-sky-300 text-[10px] font-medium">
+                        <Tag className="h-3 w-3 text-sky-600" />
                         <span>Reserved Stock</span>
                       </div>
-                      <div className="text-base font-bold font-mono text-purple-600 mt-1">—</div>
-                      <span className="text-[10px] text-purple-700">Units</span>
+                      <div className="text-base font-bold font-mono text-sky-600 mt-1">—</div>
+                      <span className="text-[10px] text-sky-700">Units</span>
                     </div>
 
                     {/* Inventory Value */}
@@ -760,7 +759,7 @@ function WarehousePage() {
                     {/* Inbound Today */}
                     <div className="p-2.5 rounded-lg border bg-muted/20">
                       <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-medium">
-                        <ArrowDownToLine className="h-3 w-3 text-purple-500" />
+                        <ArrowDownToLine className="h-3 w-3 text-sky-500" />
                         <span>Inbound Today</span>
                       </div>
                       <div className="text-base font-bold font-mono text-foreground mt-1">—</div>
@@ -885,10 +884,10 @@ function WarehousePage() {
 
                     <div className="flex items-center justify-between p-1.5 rounded-md hover:bg-muted/40 transition-colors">
                       <div className="flex items-center gap-2">
-                        <ClipboardList className="h-3.5 w-3.5 text-purple-500" />
+                        <ClipboardList className="h-3.5 w-3.5 text-sky-500" />
                         <span className="text-muted-foreground">Pending Picking</span>
                       </div>
-                      <Badge variant="outline" className="font-mono font-bold text-xs text-purple-600 border-purple-200">—</Badge>
+                      <Badge variant="outline" className="font-mono font-bold text-xs text-sky-600 border-sky-200">—</Badge>
                     </div>
 
                     <div className="flex items-center justify-between p-1.5 rounded-md hover:bg-muted/40 transition-colors">
@@ -1138,7 +1137,7 @@ function WarehousePage() {
               size="sm"
               onClick={() => {
                 setShowNewWarehouseModal(false);
-                toast.success("New Warehouse successfully created and registered.");
+                savePageForm("Save Warehouse");
               }}
             >
               Save Warehouse
@@ -1192,7 +1191,7 @@ function WarehousePage() {
               size="sm"
               onClick={() => {
                 setShowInboundModal(false);
-                toast.success("Inbound vehicle logged. Dock 01 allocated for unloading.");
+                savePageForm("Confirm Gate Entry");
               }}
             >
               Confirm Gate Entry
@@ -1236,7 +1235,7 @@ function WarehousePage() {
               size="sm"
               onClick={() => {
                 setShowPutawayModal(false);
-                toast.success("Putaway task generated and dispatched to handheld terminal.");
+                savePageForm("Generate Putaway Task");
               }}
             >
               Generate Putaway Task
@@ -1280,7 +1279,7 @@ function WarehousePage() {
               size="sm"
               onClick={() => {
                 setShowPickModal(false);
-                toast.success("Pick list generated and assigned to picker.");
+                savePageForm("Release Pick Wave");
               }}
             >
               Release Pick Wave
@@ -1334,7 +1333,7 @@ function WarehousePage() {
               size="sm"
               onClick={() => {
                 setShowTransferModal(false);
-                toast.success("Inter-Warehouse Transfer TRF-2026-0045 created.");
+                savePageForm("Submit Transfer");
               }}
             >
               Submit Transfer
@@ -1373,7 +1372,7 @@ function WarehousePage() {
               size="sm"
               onClick={() => {
                 setShowStockCountModal(false);
-                toast.success("Cycle count sheet generated. Bin locations frozen.");
+                savePageForm("Start Cycle Count");
               }}
             >
               Start Cycle Count

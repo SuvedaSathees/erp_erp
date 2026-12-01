@@ -64,7 +64,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for governance & research validation", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
     A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
     I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600 dark:text-purple-400" },
+    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
   };
 
@@ -499,7 +499,7 @@ function MarketResearchManagementPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="card-soft p-4 border-border/80 space-y-2">
                 <span className="font-bold text-foreground text-sm flex items-center gap-1.5">
-                  <Sparkles className="h-4 w-4 text-purple-600" /> Depot Hands-Free Mandate
+                  <Sparkles className="h-4 w-4 text-sky-600" /> Depot Hands-Free Mandate
                 </span>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Transit authorities in NCR, Maharashtra, and Tamil Nadu are planning tenders with zero-manual-touch charging clauses by 2027.

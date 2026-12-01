@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PlayCircle, Sparkles, CheckCircle2, ShieldCheck } from "lucide-react";
-import { toast } from "sonner";
+import { logPageAction } from "@/lib/pageActions";
 
 interface CreateAnalysisModalProps {
   open: boolean;
@@ -27,8 +27,6 @@ interface CreateAnalysisModalProps {
     process: string;
     plant: string;
     sampleSize: number;
-    defectRate: number;
-    fpy: number;
   }) => void;
 }
 
@@ -49,26 +47,16 @@ export function CreateAnalysisModal({
     e.preventDefault();
     setIsLoading(true);
 
-    setTimeout(() => {
+    // No inspection feed is connected yet, so the run is recorded as a request (no figures are made up).
+    void logPageAction("Quality analysis requested", {
+      kind: "request",
+      details: { Title: title, Process: process, Plant: plant, "Sample size": sampleSize, Shift: shift, Standard: standard },
+      message: `"${title}" — analysis request recorded in the activity log. Results appear once inspection data is recorded.`,
+    }).finally(() => {
       setIsLoading(false);
       onOpenChange(false);
-
-      const fpy = +(93 + Math.random() * 4).toFixed(1);
-      const defectRate = +(1.8 + Math.random() * 1.2).toFixed(1);
-
-      onAnalysisCreated?.({
-        title,
-        process,
-        plant,
-        sampleSize: parseInt(sampleSize, 10) || 100,
-        defectRate,
-        fpy,
-      });
-
-      toast.success("Quality Analysis Run Completed", {
-        description: `Generated telemetry for "${title}" (${sampleSize} units). FPY: ${fpy}%, Defect Rate: ${defectRate}%.`,
-      });
-    }, 700);
+      onAnalysisCreated?.({ title, process, plant, sampleSize: parseInt(sampleSize, 10) || 0 });
+    });
   };
 
   return (

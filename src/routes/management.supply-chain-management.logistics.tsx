@@ -271,7 +271,7 @@ function LogisticsPage() {
                   <Plus className="h-3.5 w-3.5 text-blue-600" /> New Shipment
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowPlanRouteModal(true)} className="gap-2 text-xs cursor-pointer">
-                  <Navigation className="h-3.5 w-3.5 text-purple-600" /> Plan & Optimize Route
+                  <Navigation className="h-3.5 w-3.5 text-sky-600" /> Plan & Optimize Route
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowAssignVehicleModal(true)} className="gap-2 text-xs cursor-pointer">
                   <Truck className="h-3.5 w-3.5 text-emerald-600" /> Allocate Vehicle & Driver
@@ -937,7 +937,7 @@ function LogisticsPage() {
               size="sm"
               onClick={() => {
                 setShowNewShipmentModal(false);
-                toast.success("Shipment SHP-2026-001249 registered.");
+                savePageForm("Create Shipment");
               }}
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
@@ -977,7 +977,7 @@ function LogisticsPage() {
               size="sm"
               onClick={() => {
                 setShowPlanRouteModal(false);
-                toast.success("Fastest Route locked into Driver navigation.");
+                savePageForm("Apply Route");
               }}
             >
               Apply Route
@@ -1019,7 +1019,7 @@ function LogisticsPage() {
               size="sm"
               onClick={() => {
                 setShowAssignVehicleModal(false);
-                toast.success("Vehicle & Driver allocated successfully.");
+                savePageForm("Confirm Allocation");
               }}
             >
               Confirm Allocation
@@ -1058,7 +1058,7 @@ function LogisticsPage() {
               size="sm"
               onClick={() => {
                 setShowPodModal(false);
-                toast.success("e-POD verified and saved. Shipment status marked Delivered.");
+                savePageForm("Verify POD");
               }}
               className="bg-emerald-600 hover:bg-emerald-700 text-white"
             >

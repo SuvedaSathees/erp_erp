@@ -59,8 +59,10 @@ import {
 import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
-import { exportRecords } from "@/lib/recordExport";
+import { exportRecords, exportPageReport } from "@/lib/recordExport";
 
+import { dateRangeOptions } from "@/lib/dateRanges";
+import { openPageViewer } from "@/lib/pageActions";
 // Shown when nothing has been entered yet.
 const EMPTY_BI_KPI_MONITORING_RECORD: BiKpiMonitoringRecord = {
   id: "",
@@ -130,7 +132,7 @@ function KpiMonitoringPage() {
   const { BI_KPI_MONITORING_RECORDS, statusDistribution, categoryData, trendData, topPerforming, kpisAtRisk, recentAlerts } = useModuleDataset("business-intelligence.kpi-monitoring", "KPI Monitoring", PAGE_DATASET);
   const [activeWorkspaceTab, setActiveWorkspaceTab] = useState<string>("Basic Details");
   const [selectedBu, setSelectedBu] = useState("All Business Units");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [selectedKpi, setSelectedKpi] = useState<BiKpiMonitoringRecord>(
     BI_KPI_MONITORING_RECORDS[0]
   );
@@ -213,7 +215,6 @@ function KpiMonitoringPage() {
         <BiSubmoduleHeader
           icon={Target}
           title="KPI Monitoring"
-          code="BI-KPI-2026-001"
           badge="Real-time Telemetry"
           subtitle="Track enterprise performance indicators, monitor deviation thresholds, and drive continuous accountability across all operations."
           primaryActionLabel="+ Add New KPI"
@@ -285,7 +286,7 @@ function KpiMonitoringPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Measurements Due</span>
-              <div className="rounded-md bg-purple-50 p-1.5 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
+              <div className="rounded-md bg-sky-50 p-1.5 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400">
                 <Clock className="h-4 w-4" />
               </div>
             </div>
@@ -403,7 +404,7 @@ function KpiMonitoringPage() {
             <div className="flex items-center justify-between pb-2">
               <h3 className="text-sm font-semibold text-foreground">KPI by Category</h3>
               <button
-                onClick={() => showToast("Viewing full categorical breakdown across all domains.")}
+                onClick={() => openPageViewer("Viewing full categorical breakdown across all domains")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -441,7 +442,7 @@ function KpiMonitoringPage() {
                 <p className="text-xs text-muted-foreground">Exceeding strategic targets (Click to inspect)</p>
               </div>
               <button
-                onClick={() => showToast("Showing full high-performance benchmark register.")}
+                onClick={() => openPageViewer("Showing full high-performance benchmark register")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -487,7 +488,7 @@ function KpiMonitoringPage() {
                 <p className="text-xs text-muted-foreground">Adverse deviation & threshold breach (Click to inspect)</p>
               </div>
               <button
-                onClick={() => showToast("Displaying all 32 warning & critical KPI exceptions.")}
+                onClick={() => openPageViewer("Details")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -542,7 +543,7 @@ function KpiMonitoringPage() {
                 <p className="text-xs text-muted-foreground">Automated trigger dispatch</p>
               </div>
               <button
-                onClick={() => showToast("Opening centralized threshold alert dispatch stream.")}
+                onClick={() => openPageViewer("Opening centralized threshold alert dispatch stream")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All
@@ -552,7 +553,7 @@ function KpiMonitoringPage() {
               {recentAlerts.map((a, idx) => (
                 <div
                   key={idx}
-                  onClick={() => showToast(`Alert detail: ${a.kpi} - ${a.msg}`)}
+                  onClick={() => openPageViewer(`Alert detail`)}
                   className="flex items-center justify-between rounded-lg border border-border/70 bg-muted/20 p-2 text-xs hover:bg-muted/40 cursor-pointer transition-all"
                 >
                   <div>
@@ -600,13 +601,13 @@ function KpiMonitoringPage() {
                 Back to KPI List
               </button>
               <button
-                onClick={() => showToast(`Editing metadata & formula for ${selectedKpi.name}...`)}
+                onClick={() => openPageViewer("Edit KPI")}
                 className="rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
               >
                 Edit KPI
               </button>
               <button
-                onClick={() => showToast(`Exported ${selectedKpi.name} specification dossier (PDF).`)}
+                onClick={() => void exportPageReport(undefined, "pdf", "page")}
                 className="rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
               >
                 Export

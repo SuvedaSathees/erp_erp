@@ -4,6 +4,7 @@ import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/comp
 import type { AttachmentItem } from "@/lib/mass-production-readiness/types";
 import { toast } from "sonner";
 
+import { uploadPageFiles } from "@/lib/pageActions";
 interface MassProductionAttachmentsCardProps {
   attachments: AttachmentItem[];
   onJumpToAttachmentsTab?: () => void;
@@ -23,7 +24,7 @@ export const MassProductionAttachmentsCard: React.FC<MassProductionAttachmentsCa
       if (onUploadAttachment) {
         onUploadAttachment(file);
       } else {
-        toast.success(`Uploaded ${file.name}`);
+        void uploadPageFiles([file], "Attachment");
       }
     }
   };

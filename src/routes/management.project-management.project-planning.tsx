@@ -68,7 +68,7 @@ import {
   type ProjectPlanningRecord,
   type WbsElement,
 } from "@/services/projectPlanningService";
-import { logPageAction, emailPageReport, savePageState } from "@/lib/pageActions";
+import { logPageAction, emailPageReport, savePageState, refreshPageData } from "@/lib/pageActions";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 export const Route = createFileRoute("/management/project-management/project-planning")({
@@ -123,7 +123,7 @@ function ProjectPlanningPage() {
     setTimeout(() => {
       setIsRefreshing(false);
       setRecord({ ...INITIAL_PLANNING_RECORD });
-      toast.success("Project plan synchronized with central server baseline.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -140,8 +140,9 @@ function ProjectPlanningPage() {
         ...prev,
         lastUpdated: nowFormatted,
       }));
-      toast.success("Critical path and schedule float recalculated!", {
-        description: "Critical Path: 42 Days | Total Float: 6 Days | Variance: 0.0% (On Schedule)",
+      void logPageAction("Critical path recalculation requested", {
+        kind: "request",
+        message: "Critical path recalculation requested — recorded in the activity log. The schedule engine isn't connected yet.",
       });
     }, 500);
   };

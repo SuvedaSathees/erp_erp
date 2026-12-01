@@ -224,11 +224,11 @@ export const RiTechMixWidget = memo(function RiTechMixWidget() {
         <div className="flex items-center justify-between pb-3 border-b border-border">
           <div>
             <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-purple-500" /> Technology Stream Allocation
+              <Cpu className="h-4 w-4 text-sky-500" /> Technology Stream Allocation
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">Research focus across hardware, CAE, cloud, and cybersecurity.</p>
           </div>
-          <span className="rounded-md bg-purple-500/10 px-2 py-0.5 text-[11px] font-bold text-purple-600 dark:text-purple-400">
+          <span className="rounded-md bg-sky-500/10 px-2 py-0.5 text-[11px] font-bold text-sky-600 dark:text-sky-400">
             129 Modules
           </span>
         </div>
@@ -785,8 +785,8 @@ const RI_SUBMODULES: RiSubmoduleItem[] = [
     desc: "REST/gRPC interfaces, OCPP 2.0.1 compliance & developer APIs",
     path: "/development/research-innovation/api-development/new",
     icon: ExternalLink,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "APIs",
     category: "cyber-cloud",
     score: 99,
@@ -915,8 +915,8 @@ const RI_SUBMODULES: RiSubmoduleItem[] = [
     desc: "Stamping dies, injection molds & tooling life tracking",
     path: "/development/research-innovation/tooling-development/new",
     icon: Wrench,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Dies/Molds",
     category: "tooling-mfg",
     score: 97,
@@ -985,8 +985,8 @@ const RI_SUBMODULES: RiSubmoduleItem[] = [
     desc: "Line utilization, shift patterns & bottleneck modeling",
     path: "/development/research-innovation/capacity-planning/new",
     icon: BarChart3,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Throughput",
     category: "tooling-mfg",
     score: 91,
@@ -1043,8 +1043,8 @@ const RI_SUBMODULES: RiSubmoduleItem[] = [
     desc: "PPAP submission packages, dimensional runs & warrants",
     path: "/development/research-innovation/process-validation/new",
     icon: ShieldCheck,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "PPAP",
     category: "quality-release",
     score: 98,
@@ -1127,8 +1127,8 @@ const RI_SUBMODULES: RiSubmoduleItem[] = [
     desc: "Multi-disciplinary release gates & commercial signoffs",
     path: "/development/research-innovation/product-release-management/new",
     icon: Rocket,
-    color: "text-purple-600 dark:text-purple-400",
-    bg: "bg-purple-500/10",
+    color: "text-sky-600 dark:text-sky-400",
+    bg: "bg-sky-500/10",
     tag: "Release Gate",
     category: "quality-release",
     score: 98,

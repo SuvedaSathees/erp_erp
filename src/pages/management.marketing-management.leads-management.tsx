@@ -64,7 +64,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
-import { savePageState, logPageAction } from "@/lib/pageActions";
+import { savePageState, logPageAction, savePageForm } from "@/lib/pageActions";
 
 type MAICW = "M" | "A" | "I" | "C" | "W";
 
@@ -73,7 +73,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for governance & qualification", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
     A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
     I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600 dark:text-purple-400" },
+    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
   };
 
@@ -110,7 +110,7 @@ const LEADS_BY_SOURCE_DATA = [
   { name: "Google Ads", value: 28, color: "#2563eb" },
   { name: "Website", value: 22, color: "#0d9488" },
   { name: "LinkedIn", value: 15, color: "#06b6d4" },
-  { name: "Events", value: 12, color: "#9333ea" },
+  { name: "Events", value: 12, color: "#0284c7" },
   { name: "Email", value: 8, color: "#db2777" },
   { name: "Partner", value: 7, color: "#ea580c" },
   { name: "Referral", value: 5, color: "#f59e0b" },
@@ -567,9 +567,7 @@ export function LeadGenerationPage() {
                   size="sm"
                   onClick={() => {
                     setShowLaunchModal(false);
-                    toast.success("Campaign launched successfully!", {
-                      description: "Lead capture channels and routing webhooks activated.",
-                    });
+                    savePageForm("Confirm & Launch");
                   }}
                 >
                   Confirm & Launch
@@ -626,9 +624,7 @@ export function LeadGenerationPage() {
                   size="sm"
                   onClick={() => {
                     setShowAddLeadModal(false);
-                    toast.success("Lead created successfully!", {
-                      description: "Assigned ID LD-2026-1086 with initial score 65.",
-                    });
+                    savePageForm("Save Lead");
                   }}
                 >
                   Save Lead

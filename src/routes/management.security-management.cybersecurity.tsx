@@ -102,7 +102,6 @@ function CybersecurityPage() {
         <SecuritySubmoduleHeader
           icon={ShieldAlert}
           title="Cybersecurity Management"
-          code="CYB-2026-001"
           badge="Active"
           subtitle="Proactive threat hunting, real-time perimeter surveillance, automated incident containment, and cyber resilience assurance across all systems."
           bannerQuote="Secure People. Secure Systems. Secure Tomorrow."
@@ -151,7 +150,7 @@ function CybersecurityPage() {
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Security Incidents</span>
-              <div className="h-7 w-7 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+              <div className="h-7 w-7 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                 <Radio className="h-4 w-4" />
               </div>
             </div>
@@ -597,7 +596,7 @@ function CybersecurityPage() {
                             inc.status === "Investigating" && "bg-amber-500/10 text-amber-600",
                             inc.status === "Open" && "bg-rose-500/10 text-rose-600",
                             inc.status === "Contained" && "bg-emerald-500/10 text-emerald-600",
-                            inc.status === "Resolved" && "bg-purple-500/10 text-purple-600"
+                            inc.status === "Resolved" && "bg-sky-500/10 text-sky-600"
                           )}
                         >
                           {inc.status}
@@ -643,7 +642,7 @@ function CybersecurityPage() {
                   <span className="font-bold text-foreground">—</span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-purple-500 rounded-full" style={{ width: "0%" }} />
+                  <div className="h-full bg-sky-500 rounded-full" style={{ width: "0%" }} />
                 </div>
               </div>
               <div>

@@ -168,7 +168,6 @@ function SurveillanceManagementPage() {
         <SecuritySubmoduleHeader
           icon={Camera}
           title="Surveillance Management"
-          code="SUR-2026-001"
           status="Active"
           subtitle="High-definition video telemetry, AI optical tripwires, retention compliance, camera status diagnostics, and SOC video wall integration."
           slogan="Monitor. Detect. Respond. Secure Facilities."
@@ -212,7 +211,7 @@ function SurveillanceManagementPage() {
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
             <span className="text-[11px] font-medium text-slate-500">Under Maintenance</span>
-            <div className="text-xl font-bold text-purple-600 mt-1">—</div>
+            <div className="text-xl font-bold text-sky-600 mt-1">—</div>
                       </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">

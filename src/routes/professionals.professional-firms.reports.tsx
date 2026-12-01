@@ -27,7 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { ProfessionalFirmsTabBar } from "@/components/erp/ProfessionalFirmsTabBar";
 import { cn } from "@/lib/utils";
-import { refreshPageData, logPageAction } from "@/lib/pageActions";
+import { refreshPageData, logPageAction, openPageViewer } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/professionals/professional-firms/reports")({
   head: () => ({
@@ -125,7 +125,7 @@ export function ProfessionalFirmsReportsPage() {
           <div className="bg-card border rounded-xl p-4 shadow-sm space-y-1">
             <div className="flex items-center justify-between text-muted-foreground text-xs">
               <span>Monthly Retainers</span>
-              <IndianRupee className="w-4 h-4 text-purple-600" />
+              <IndianRupee className="w-4 h-4 text-sky-600" />
             </div>
             <div className="text-2xl font-bold text-foreground">—</div>
             <div className="text-[11px] text-muted-foreground">Across 13 categories</div>
@@ -246,7 +246,7 @@ export function ProfessionalFirmsReportsPage() {
                     <td className="p-2.5 text-center font-mono">{c.rating} / 5.0</td>
                     <td className="p-2.5 text-right">
                       <button
-                        onClick={() => toast.info(`Viewing analytics for ${c.name}`)}
+                        onClick={() => openPageViewer(`Viewing analytics for ${c.name}`)}
                         className="p-1 text-muted-foreground hover:text-blue-600 rounded transition-colors"
                       >
                         <ChevronRight className="w-4 h-4" />

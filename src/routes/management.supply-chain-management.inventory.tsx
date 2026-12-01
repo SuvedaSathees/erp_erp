@@ -104,7 +104,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
-import { openPageViewer } from "@/lib/pageActions";
+import { openPageViewer, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/management/supply-chain-management/inventory")({
   head: () => ({
@@ -304,7 +304,7 @@ function InventoryPage() {
               onClick={() => setShowTransferModal(true)}
               className="h-8 gap-1.5 font-semibold text-xs"
             >
-              <ArrowLeftRight className="h-3.5 w-3.5 text-purple-600" />
+              <ArrowLeftRight className="h-3.5 w-3.5 text-sky-600" />
               <span>Transfer</span>
             </Button>
 
@@ -432,7 +432,7 @@ function InventoryPage() {
               <span>Batch & Serial Tracked: Active (NABL Certified)</span>
               <button
                 type="button"
-                onClick={() => toast.info("Serial Registry: 2,800 units active with barcode/QR tracking.")}
+                onClick={() => openPageViewer("View Serial Registry")}
                 className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
               >
                 View Serial Registry <ArrowRight className="h-3 w-3" />
@@ -460,12 +460,12 @@ function InventoryPage() {
                 </div>
 
                 {/* Reserved Stock */}
-                <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-200">
-                  <span className="text-[10px] text-purple-800 dark:text-purple-300 uppercase font-semibold block">Reserved Stock</span>
-                  <div className="text-lg font-bold font-mono text-purple-600 mt-0.5">
+                <div className="p-2.5 rounded-lg bg-sky-500/10 border border-sky-200">
+                  <span className="text-[10px] text-sky-800 dark:text-sky-300 uppercase font-semibold block">Reserved Stock</span>
+                  <div className="text-lg font-bold font-mono text-sky-600 mt-0.5">
                     {reservedStock.toLocaleString()} <span className="text-[10px] font-normal">{uom}</span>
                   </div>
-                  <span className="text-[10px] text-purple-700 font-medium block mt-0.5">Allocated to Orders</span>
+                  <span className="text-[10px] text-sky-700 font-medium block mt-0.5">Allocated to Orders</span>
                 </div>
 
                 {/* On-Hand Stock */}
@@ -538,7 +538,7 @@ function InventoryPage() {
               <span>Valuation: ₹ 2,45,87,000 (Average Unit Cost: ₹ 87,800)</span>
               <button
                 type="button"
-                onClick={() => toast.info("FIFO Valuation: 2,800 units at weighted avg unit cost ₹ 87,800.")}
+                onClick={() => openPageViewer("Cost Ledger")}
                 className="text-primary font-semibold hover:underline"
               >
                 Cost Ledger →
@@ -567,10 +567,10 @@ function InventoryPage() {
             </div>
           </div>
 
-          <div className="card-soft p-3.5 flex flex-col justify-between border-l-4 border-l-purple-600 hover:shadow-md transition-shadow">
+          <div className="card-soft p-3.5 flex flex-col justify-between border-l-4 border-l-sky-600 hover:shadow-md transition-shadow">
             <span className="text-xs font-medium text-muted-foreground">Reserved Stock</span>
             <div className="mt-2">
-              <div className="text-2xl font-bold font-mono tracking-tight text-purple-600">—</div>
+              <div className="text-2xl font-bold font-mono tracking-tight text-sky-600">—</div>
               <span className="text-[11px] text-muted-foreground block mt-0.5">Allocated to Active Orders</span>
             </div>
           </div>
@@ -626,7 +626,7 @@ function InventoryPage() {
                               <span>{row.warehouse}</span>
                             </td>
                             <td className="py-2.5 text-right font-mono font-semibold text-emerald-600">{row.available.toLocaleString()}</td>
-                            <td className="py-2.5 text-right font-mono text-purple-600">{row.reserved.toLocaleString()}</td>
+                            <td className="py-2.5 text-right font-mono text-sky-600">{row.reserved.toLocaleString()}</td>
                             <td className="py-2.5 text-right font-mono font-bold text-foreground">{row.onHand.toLocaleString()}</td>
                             <td className="py-2.5 text-right font-mono text-cyan-600">{row.inTransit.toLocaleString()}</td>
                             <td className="py-2.5 text-right font-mono font-medium text-foreground">{row.value}</td>
@@ -635,7 +635,7 @@ function InventoryPage() {
                         <tr className="border-t-2 font-bold bg-muted/20">
                           <td className="py-2.5 font-bold text-foreground">Total</td>
                           <td className="py-2.5 text-right font-mono text-emerald-600">—</td>
-                          <td className="py-2.5 text-right font-mono text-purple-600">—</td>
+                          <td className="py-2.5 text-right font-mono text-sky-600">—</td>
                           <td className="py-2.5 text-right font-mono text-primary font-bold">—</td>
                           <td className="py-2.5 text-right font-mono text-cyan-600">—</td>
                           <td className="py-2.5 text-right font-mono font-bold text-foreground">—</td>
@@ -707,7 +707,7 @@ function InventoryPage() {
                   <span>Reorder compliance: 94.2%</span>
                   <button
                     type="button"
-                    onClick={() => toast.info("Inventory turnover ratio: 6.8x. Carrying cost: 18.4%.")}
+                    onClick={() => openPageViewer("View Anomaly Insights")}
                     className="text-primary font-semibold hover:underline"
                   >
                     View Anomaly Insights →
@@ -757,7 +757,7 @@ function InventoryPage() {
                 <div className="mt-3 pt-3 border-t text-xs">
                   <button
                     type="button"
-                    onClick={() => toast.info("Replenishment rules active: Auto-trigger PR when on-hand <= Reorder point.")}
+                    onClick={() => openPageViewer("Manage Replenishment Rules")}
                     className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
                   >
                     Manage Replenishment Rules <ArrowRight className="h-3 w-3" />
@@ -1080,7 +1080,7 @@ function InventoryPage() {
               size="sm"
               onClick={() => {
                 setShowAdjustmentModal(false);
-                toast.success("Adjustment submitted for Plant Controller approval.");
+                savePageForm("Submit Adjustment");
               }}
             >
               Submit Adjustment
@@ -1118,7 +1118,7 @@ function InventoryPage() {
               size="sm"
               onClick={() => {
                 setShowCountModal(false);
-                toast.success("Physical count cycle initiated. Stock movement freeze active.");
+                savePageForm("Start Count Sheet");
               }}
             >
               Start Count Sheet
@@ -1176,7 +1176,7 @@ function InventoryPage() {
               size="sm"
               onClick={() => {
                 setShowNewItemModal(false);
-                toast.success("New Item Master created and registered.");
+                savePageForm("Save Item");
               }}
             >
               Save Item

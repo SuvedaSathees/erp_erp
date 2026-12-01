@@ -70,6 +70,7 @@ import {
 } from "recharts";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { openPageViewer, savePageForm, emailPageReport } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/crm-management/opportunity-management")({
   head: () => ({
     meta: [
@@ -459,7 +460,7 @@ function OpportunityManagementPage() {
                   RS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Rahul Sharma</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">Sales Manager</div>
                 </div>
               </div>
@@ -734,7 +735,7 @@ function OpportunityManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           3. Opportunity Value
                         </h3>
-                        <button onClick={() => showNotification("Viewing Value Details...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("View Value Details")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View Value Details
                         </button>
                       </div>
@@ -784,7 +785,7 @@ function OpportunityManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           4. Contacts Involved
                         </h3>
-                        <button onClick={() => showNotification("Viewing All Contacts...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("View All Contacts")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View All Contacts
                         </button>
                       </div>
@@ -839,7 +840,7 @@ function OpportunityManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           5. Qualification Summary
                         </h3>
-                        <button onClick={() => showNotification("Viewing Qualification Details...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("View Qualification Details")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View Qualification Details
                         </button>
                       </div>
@@ -904,7 +905,7 @@ function OpportunityManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           6. Top Competitors
                         </h3>
-                        <button onClick={() => showNotification("Viewing Competition Analysis...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("View Competition Analysis")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View Competition Analysis
                         </button>
                       </div>
@@ -952,7 +953,7 @@ function OpportunityManagementPage() {
                           <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                             7. Next Steps
                           </h3>
-                          <button onClick={() => showNotification("Viewing All Follow-ups...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("View All Follow-ups")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                             View All Follow-ups
                           </button>
                         </div>
@@ -999,7 +1000,7 @@ function OpportunityManagementPage() {
                           <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                             8. Risk & Strategy
                           </h3>
-                          <button onClick={() => showNotification("Viewing Risk Details...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("View Risk Details")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                             View Risk Details
                           </button>
                         </div>
@@ -1076,7 +1077,7 @@ function OpportunityManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           10. Win / Loss Summary
                         </h3>
-                        <button onClick={() => showNotification("Viewing Opportunity Analytics...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("View Analytics")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View Analytics
                         </button>
                       </div>
@@ -1225,35 +1226,35 @@ function OpportunityManagementPage() {
                         <span>Add Activity</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Meeting invite generated for " + formState.accountName)}
+                        onClick={() => savePageForm(`Meeting invite generated for ${formState.accountName}`)}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Calendar className="h-4 w-4 text-primary" />
                         <span>Schedule</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Email drafted to " + formState.accountName)}
+                        onClick={() => void emailPageReport("Page Report")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Mail className="h-4 w-4 text-emerald-600" />
                         <span>Send Email</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Draft proposal QT-2024-0091 created from opportunity deal.")}
+                        onClick={() => savePageForm("Request")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <FileText className="h-4 w-4 text-blue-600" />
                         <span>Proposal</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Note added to deal timeline.")}
+                        onClick={() => savePageForm("Note added to deal timeline")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <CheckSquare className="h-4 w-4 text-amber-600" />
                         <span>Add Note</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Document attachment window ready.")}
+                        onClick={() => openPageViewer("Document attachment window ready")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Paperclip className="h-4 w-4 text-primary" />

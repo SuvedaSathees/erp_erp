@@ -64,11 +64,12 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import { emailPageReport, savePageState } from "@/lib/pageActions";
+import { emailPageReport, savePageState, openPageViewer, savePageForm, refreshPageData } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { useViewer } from "@/lib/viewer";
+import { dateRangeOptions } from "@/lib/dateRanges";
 export interface TimeEntryItem {
   id: string;
   date: string;
@@ -200,7 +201,7 @@ function TimeTrackingFormPage() {
       setIsRefreshing(false);
       handleClearFilters();
       setSelectedIds([]);
-      toast.success("Timesheets, approvals, and actual hours refreshed from ERP core.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -333,7 +334,7 @@ function TimeTrackingFormPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "PRJ-2026-0195_Time_Entries.csv");
+    link.setAttribute("download", "Project_Time_Entries.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -343,10 +344,9 @@ function TimeTrackingFormPage() {
   const handleExportDossier = () => {
     const dossier = `=====================================================
 PROJECT TIMESHEET & LABOUR AUDIT DOSSIER
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
 Generated: ${new Date().toLocaleString()}
 Active Entries Logged: ${entries.length}
-Total Hours Recorded: 1,248.5 h | Billable: 1,032.0 h (82.7%)
+Total Hours Recorded: ${entries.reduce((t, e) => t + e.hours, 0).toFixed(1)} h | Billable: ${entries.filter((e) => e.billable).reduce((t, e) => t + e.hours, 0).toFixed(1)} h
 =====================================================
 
 TIME ENTRIES REGISTER:
@@ -367,7 +367,7 @@ ${entries
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "PRJ-2026-0195_Timesheet_Dossier.txt";
+    a.download = "Project_Timesheet_Dossier.txt";
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Timesheet Dossier (.TXT) downloaded.");
@@ -636,7 +636,7 @@ ${entries
                   Date Range
                 </span>
                 <div className="h-8 px-2 flex items-center justify-between font-medium text-xs bg-slate-50 dark:bg-slate-800 rounded-md border border-input mt-0.5">
-                  <span className="truncate">01 Sep 2026 - 30 Sep 2026</span>
+                  <span className="truncate">{dateRangeOptions()[0].range}</span>
                   <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0 ml-1" />
                 </div>
               </div>
@@ -755,7 +755,7 @@ ${entries
 
             {/* 3. Planned Hours */}
             <div
-              onClick={() => toast.info("Project baseline planned effort: 1,360.0h across 24 WBS deliverables.")}
+              onClick={() => openPageViewer("Project baseline planned effort")}
               className="bg-white dark:bg-slate-900 border border-border/80 rounded-xl p-3.5 shadow-2xs flex items-center justify-between cursor-pointer transition-all hover:border-amber-500/60 hover:shadow-xs"
             >
               <div>
@@ -1632,7 +1632,7 @@ ${entries
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">Project:</label>
-                  <Input value="PRJ-2026-0195" readOnly className="h-8 text-xs font-mono bg-muted" />
+                  <Input value="—" readOnly className="h-8 text-xs font-mono bg-muted" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">WBS Element:</label>
@@ -2041,8 +2041,8 @@ ${entries
             <DialogHeader>
               <DialogTitle className="text-sm font-bold flex items-center gap-2">
                 <Clock className="h-4 w-4 text-primary" />
-                My Weekly Timesheet — Arun Kumar (Week 36)
-              </DialogTitle>
+ My Weekly Timesheet — Week 36
+ </DialogTitle>
               <DialogDescription className="text-xs">
                 Review weekly logged hours, daily totals, and timesheet submission status.
               </DialogDescription>
@@ -2089,7 +2089,7 @@ ${entries
                 size="sm"
                 onClick={() => {
                   setIsMyTimesheetOpen(false);
-                  toast.success("Week 36 Timesheet submitted for manager approval.");
+                  savePageForm("Submit Timesheet");
                 }}
                 className="bg-primary text-white font-semibold"
               >
@@ -2122,11 +2122,11 @@ ${entries
               </div>
               <div className="divide-y text-[11px]">
                 <div className="py-2 flex justify-between">
-                  <span>01-Sep 18:04: Biometric punch validated for Arun Kumar</span>
+                  <span>01-Sep 18:04: Biometric punch validated</span>
                   <span className="text-emerald-600 font-bold">MATCH (8.0h)</span>
                 </div>
                 <div className="py-2 flex justify-between">
-                  <span>02-Sep 18:32: Manufacturing press system login for Vikram Varma</span>
+                  <span>02-Sep 18:32: Manufacturing press system login</span>
                   <span className="text-emerald-600 font-bold">MATCH (8.5h)</span>
                 </div>
                 <div className="py-2 flex justify-between">
@@ -2134,7 +2134,7 @@ ${entries
                   <span className="text-emerald-600 font-bold">MATCH (7.0h)</span>
                 </div>
                 <div className="py-2 flex justify-between">
-                  <span>04-Sep 18:15: Surface mount cleanroom access for Vikram Varma</span>
+                  <span>04-Sep 18:15: Surface mount cleanroom access</span>
                   <span className="text-emerald-600 font-bold">MATCH (9.0h)</span>
                 </div>
               </div>
@@ -2179,8 +2179,8 @@ ${entries
                 </div>
               </div>
               <p className="text-muted-foreground text-[11px]">
-                AI Recommendation: Suresh Kumar (CAD Design) has logged +1.0h overtime. Effort is justified by the upcoming 20 Sep 2026 Design Freeze gate.
-              </p>
+ AI Recommendation: CAD Design has logged +1.0h overtime. Effort is justified by the upcoming 20 Sep 2026 Design Freeze gate.
+ </p>
             </div>
             <DialogFooter>
               <Button size="sm" onClick={() => setIsAnomalyOpen(false)}>

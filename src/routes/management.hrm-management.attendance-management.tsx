@@ -184,7 +184,7 @@ function AttendanceManagementPage() {
     }
     setIsRegularizationModalOpen(false);
     setRegReason("");
-    toast.success("Attendance regularization request submitted to Arun Kumar for approval");
+    toast.success("Attendance regularization request submitted for approval");
   };
 
   return (

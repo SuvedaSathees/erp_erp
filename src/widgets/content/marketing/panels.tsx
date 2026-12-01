@@ -377,11 +377,11 @@ export const AIMarketingIntelligenceWidget = memo(function AIMarketingIntelligen
   const insights = data?.aiInsights ?? [];
 
   return (
-    <div className="card-soft flex h-full flex-col justify-between p-5 border-purple-500/20 bg-gradient-to-br from-card via-card to-purple-500/5">
+    <div className="card-soft flex h-full flex-col justify-between p-5 border-sky-500/20 bg-gradient-to-br from-card via-card to-sky-500/5">
       <CardHeader
         title={instance.customTitle ?? "AI Campaign Intelligence & Optimization"}
         right={
-          <Badge className="bg-purple-600 text-white hover:bg-purple-700 text-xs gap-1 shadow-sm">
+          <Badge className="bg-sky-600 text-white hover:bg-sky-700 text-xs gap-1 shadow-sm">
             <Sparkles className="h-3 w-3" /> AI Powered +
           </Badge>
         }
@@ -390,7 +390,7 @@ export const AIMarketingIntelligenceWidget = memo(function AIMarketingIntelligen
         {insights.map((item) => (
           <div
             key={item.id}
-            className="flex items-start gap-2.5 rounded-lg border border-border/60 bg-card/80 p-2.5 text-xs transition-colors hover:border-purple-500/30"
+            className="flex items-start gap-2.5 rounded-lg border border-border/60 bg-card/80 p-2.5 text-xs transition-colors hover:border-sky-500/30"
           >
             <span
               className={cn(
@@ -398,7 +398,7 @@ export const AIMarketingIntelligenceWidget = memo(function AIMarketingIntelligen
                 item.type === "positive" && "bg-emerald-500",
                 item.type === "info" && "bg-blue-500",
                 item.type === "warning" && "bg-amber-500",
-                item.type === "action" && "bg-purple-500",
+                item.type === "action" && "bg-sky-500",
               )}
             />
             <div className="flex-1">
@@ -409,10 +409,10 @@ export const AIMarketingIntelligenceWidget = memo(function AIMarketingIntelligen
         ))}
       </div>
       <div className="mt-3 pt-3 border-t border-border/60 flex items-center justify-between text-xs">
-        <span className="text-purple-600 font-semibold flex items-center gap-1">
+        <span className="text-sky-600 font-semibold flex items-center gap-1">
           <Zap className="h-3.5 w-3.5" /> 3 Auto-Optimizations Ready
         </span>
-        <Button size="sm" variant="outline" className="h-7 text-xs border-purple-500/30 text-purple-600 hover:bg-purple-500/10">
+        <Button size="sm" variant="outline" className="h-7 text-xs border-sky-500/30 text-sky-600 hover:bg-sky-500/10">
           Apply Suggested Actions
         </Button>
       </div>

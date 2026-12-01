@@ -26,7 +26,7 @@ export function getScoreBand(score: number): { label: ScoreBand; colorClass: str
     return { label: "Very Good", colorClass: "text-blue-700 bg-blue-100 dark:bg-blue-950 dark:text-blue-300", ringColor: "#2563eb" };
   }
   if (score >= 60) {
-    return { label: "Good", colorClass: "text-purple-700 bg-purple-100 dark:bg-purple-950 dark:text-purple-300", ringColor: "#9333ea" };
+    return { label: "Good", colorClass: "text-sky-700 bg-sky-100 dark:bg-sky-950 dark:text-sky-300", ringColor: "#0284c7" };
   }
   if (score >= 40) {
     return { label: "Fair", colorClass: "text-amber-700 bg-amber-100 dark:bg-amber-950 dark:text-amber-300", ringColor: "#f59e0b" };

@@ -350,7 +350,7 @@ export function ElectronicsDesignNewPage({
                     View System Block Diagram
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setReportModalOpen(true)}>
-                    <FileText className="h-4 w-4 mr-2 text-purple-500" />
+                    <FileText className="h-4 w-4 mr-2 text-sky-500" />
                     Download Executive Report
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setSystemLogModalOpen(true)}>
@@ -673,7 +673,7 @@ export function ElectronicsDesignNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Box className="h-4 w-4 text-purple-600" />
+                    <Box className="h-4 w-4 text-sky-600" />
                     Component Selection &amp; MCU Specifications
                   </CardTitle>
                   <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-semibold">

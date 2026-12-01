@@ -67,7 +67,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for submission", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Logged", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup Selector", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -832,9 +832,9 @@ function FundraisingDevelopmentPageForm() {
             <div id="sec-investor-targeting" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Users className="h-4 w-4 text-purple-600" /> Investor Targeting & Shortlisting
+                  <Users className="h-4 w-4 text-sky-600" /> Investor Targeting & Shortlisting
                 </h3>
-                <span className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-sky-600 flex items-center gap-1">
                   Investor Readiness: <strong>{formData.investorReadinessScore}/100</strong> <MAICWBadge type="C" />
                 </span>
               </div>
@@ -911,7 +911,7 @@ function FundraisingDevelopmentPageForm() {
                   </label>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {formData.geographicFocus.map((geo) => (
-                      <span key={geo} className="rounded-md bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 text-[11px] font-bold text-purple-600">
+                      <span key={geo} className="rounded-md bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 text-[11px] font-bold text-sky-600">
                         {geo}
                       </span>
                     ))}
@@ -1121,7 +1121,7 @@ function FundraisingDevelopmentPageForm() {
             <div id="sec-governance" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Scale className="h-4 w-4 text-purple-600" /> Compliance & Statutory Governance
+                  <Scale className="h-4 w-4 text-sky-600" /> Compliance & Statutory Governance
                 </h3>
                 <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                   Governance Score: <strong>{formData.governanceScore}/100</strong> <MAICWBadge type="C" />
@@ -1484,7 +1484,7 @@ function FundraisingDevelopmentPageForm() {
 
               <div className="rounded-xl border border-border bg-card p-4 space-y-2">
                 <h4 className="font-bold text-foreground flex items-center gap-2">
-                  <Coins className="h-4 w-4 text-purple-600" /> Fund Allocation & Capital Efficiency
+                  <Coins className="h-4 w-4 text-sky-600" /> Fund Allocation & Capital Efficiency
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
                   Allocating 45% to production scaling extends operating runway to 28 months, ensuring positive operating cash flow before Series C.

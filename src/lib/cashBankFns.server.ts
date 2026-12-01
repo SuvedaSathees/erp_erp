@@ -16,6 +16,17 @@ async function getPrisma() {
   return mod.prisma;
 }
 
+/** Bank account names ("Operating A/c — HDFC Bank"), for "pay from" dropdowns. */
+export const listBankAccountNamesFn = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    const prisma = await getPrisma();
+    const rows = await prisma.bankAccount.findMany({ select: { name: true }, orderBy: { name: "asc" } });
+    return { success: true as const, data: [...new Set(rows.map((r) => r.name))] };
+  } catch (err) {
+    return { success: false as const, error: (err as Error).message };
+  }
+});
+
 function shapeBankAccount(a: any): BankAccount {
   const reconStatusMap: Record<string, "Reconciled" | "Partially Reconciled" | "Not Reconciled"> = {
     Reconciled: "Reconciled",

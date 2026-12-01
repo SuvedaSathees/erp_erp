@@ -23,6 +23,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/scheme-discovery")({
   head: () => ({
     meta: [
@@ -210,9 +211,7 @@ function SchemeDiscoveryPage() {
   };
 
   const handlePreview = () => {
-    toast.info("Incentive Scheme Record Preview", {
-      description: `Scheme: ${schemeName || "Not entered"} | Requested: ₹ ${requestedBenefit || "—"} | Status: ${applicationStatus}`,
-    });
+    openPageViewer("Preview Record");
   };
 
   const handleReset = () => {
@@ -273,7 +272,7 @@ function SchemeDiscoveryPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border bg-card p-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-purple-100 px-2 py-0.5 text-xs font-semibold text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+              <span className="rounded-md bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
                 Funding & Grants
               </span>
               <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-950 dark:text-amber-300">
@@ -304,7 +303,7 @@ function SchemeDiscoveryPage() {
         </div>
 
         {/* Informative Guidance Banner */}
-        <div className="rounded-xl border border-purple-200 bg-purple-50/50 p-4 text-xs text-purple-950 dark:border-purple-900/40 dark:bg-purple-950/20 dark:text-purple-200">
+        <div className="rounded-xl border border-sky-200 bg-sky-50/50 p-4 text-xs text-sky-950 dark:border-sky-900/40 dark:bg-sky-950/20 dark:text-sky-200">
           <p>
             This interactive form helps Magnertia Private Limited track government grants, startup
             incentives, manufacturing subsidies, R&D support, capital subsidies, interest
@@ -885,7 +884,7 @@ function SchemeDiscoveryPage() {
                   </span>
                   Internal Scheme Readiness Checklist
                 </h3>
-                <div className="text-xs font-bold text-purple-700 dark:text-purple-400">
+                <div className="text-xs font-bold text-sky-700 dark:text-sky-400">
                   Readiness progress: {readinessCheckedCount} / {SCHEME_READINESS_CHECKLIST.length}
                 </div>
               </div>
@@ -897,7 +896,7 @@ function SchemeDiscoveryPage() {
                     className={cn(
                       "flex items-start gap-2.5 rounded-lg border p-2.5 text-xs cursor-pointer transition-colors",
                       readinessChecked[idx]
-                        ? "border-purple-500/40 bg-purple-50/50 dark:bg-purple-950/20 text-foreground font-medium"
+                        ? "border-sky-500/40 bg-sky-50/50 dark:bg-sky-950/20 text-foreground font-medium"
                         : "border-border text-muted-foreground hover:bg-accent/40"
                     )}
                   >
@@ -905,7 +904,7 @@ function SchemeDiscoveryPage() {
                       type="checkbox"
                       checked={!!readinessChecked[idx]}
                       onChange={() => toggleReadiness(idx)}
-                      className="mt-0.5 rounded border-border text-purple-600 focus:ring-purple-500"
+                      className="mt-0.5 rounded border-border text-sky-600 focus:ring-sky-500"
                     />
                     <span>{item}</span>
                   </label>
@@ -1113,7 +1112,7 @@ function SchemeDiscoveryPage() {
               </div>
 
               {/* Recommended incentive discovery shortlist */}
-              <div className="rounded-lg border border-purple-200 bg-purple-50/50 dark:border-purple-900/30 dark:bg-purple-950/20 p-3 text-[11px] space-y-2">
+              <div className="rounded-lg border border-sky-200 bg-sky-50/50 dark:border-sky-900/30 dark:bg-sky-950/20 p-3 text-[11px] space-y-2">
                 <div className="font-bold text-foreground">
                   Recommended incentive discovery shortlist:
                 </div>

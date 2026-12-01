@@ -57,7 +57,7 @@ import {
   Cell,
 } from "recharts";
 import { exportRecords, recordToRows, exportPageReport } from "@/lib/recordExport";
-import { openPageViewer } from "@/lib/pageActions";
+import { openPageViewer, emailPageReport } from "@/lib/pageActions";
 
 export interface ComplianceReportDefinition {
   id: string;
@@ -305,7 +305,7 @@ function ComplianceReportsPage() {
       return;
     }
     setIsShareModalOpen(false);
-    toast.success(`Report package shared successfully with ${shareEmail}`);
+    void emailPageReport("Send Access Link");
     setShareEmail("");
   };
 
@@ -364,7 +364,7 @@ function ComplianceReportsPage() {
                   2 renewals due in 60d
                 </span>
               </div>
-              <div className="h-10 w-10 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-500">
+              <div className="h-10 w-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-500">
                 <FileText className="h-5 w-5" />
               </div>
             </CardContent>

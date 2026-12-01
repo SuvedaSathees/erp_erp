@@ -94,6 +94,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { savePageForm, openPageFiles } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/supply-chain-management/supply-planning")({
   head: () => ({
     meta: [
@@ -281,9 +282,7 @@ function SupplyPlanningPage() {
       setPlannedReceipt(74500);
       setSupplyReadiness(89.2);
       setCriticalShortages(5);
-      toast.success("Supply Planning Engine completed net requirement netting!", {
-        description: "Procurement orders balanced and capacity feasibility verified.",
-      });
+      savePageForm("Net requirement run requested", undefined, "Net requirement run requested — recorded in the activity log. Automated runs aren't connected yet.");
     }, 2200);
   };
 
@@ -295,9 +294,7 @@ function SupplyPlanningPage() {
       setIsOptimizing(false);
       setSupplyReadiness(91.4);
       setCriticalShortages(2);
-      toast.success("AI Supply Optimization Engine resolved 6 critical bottleneck constraints!", {
-        description: "Optimal mix calculated across inventory, procurement, and production.",
-      });
+      savePageForm("Supply optimisation run requested", undefined, "Supply optimisation run requested — recorded in the activity log. Automated runs aren't connected yet.");
     }, 2400);
   };
 
@@ -624,7 +621,7 @@ function SupplyPlanningPage() {
                   <Badge variant="outline" className="text-[11px] font-medium bg-blue-50 text-blue-700 border-blue-200 cursor-pointer hover:bg-blue-100">
                     Partially Approved
                   </Badge>
-                  <Badge variant="outline" className="text-[11px] font-medium bg-purple-50 text-purple-700 border-purple-200 cursor-pointer hover:bg-purple-100">
+                  <Badge variant="outline" className="text-[11px] font-medium bg-sky-50 text-sky-700 border-sky-200 cursor-pointer hover:bg-sky-100">
                     Superseded
                   </Badge>
                   <Badge variant="outline" className="text-[11px] font-medium bg-slate-50 text-slate-700 border-slate-200 cursor-pointer hover:bg-slate-100">
@@ -701,15 +698,15 @@ function SupplyPlanningPage() {
           </div>
 
           {/* 4. Supply Readiness */}
-          <div className="card-soft p-3 flex flex-col justify-between border-l-4 border-l-purple-500 hover:shadow-md transition-shadow">
+          <div className="card-soft p-3 flex flex-col justify-between border-l-4 border-l-sky-500 hover:shadow-md transition-shadow">
             <div className="flex items-start justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Supply Readiness</span>
-              <div className="grid h-6 w-6 place-items-center rounded-md bg-purple-500/10 text-purple-600">
+              <div className="grid h-6 w-6 place-items-center rounded-md bg-sky-500/10 text-sky-600">
                 <CheckCircle2 className="h-3 w-3" />
               </div>
             </div>
             <div className="mt-2">
-              <div className="text-xl font-bold font-mono tracking-tight text-purple-600">
+              <div className="text-xl font-bold font-mono tracking-tight text-sky-600">
                 {supplyReadiness}%
               </div>
               <span className="text-[10px] font-semibold text-emerald-600 block mt-0.5">Target 85%</span>
@@ -1223,7 +1220,7 @@ function SupplyPlanningPage() {
               size="sm"
               onClick={() => {
                 setShowUploadModal(false);
-                toast.success("Inventory stock levels updated into Netting Engine.");
+                openPageFiles("Upload & Ingest");
               }}
             >
               Upload & Ingest

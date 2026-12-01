@@ -260,7 +260,7 @@ export function PrdFormPage({
                   </Badge>
                   <StatusBadge status={record.status} />
                   {record.linkedSystemDesignId && (
-                    <Badge variant="secondary" className="font-mono text-[11px] font-semibold bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/60 flex items-center gap-1">
+                    <Badge variant="secondary" className="font-mono text-[11px] font-semibold bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200/60 flex items-center gap-1">
                       <Cpu className="h-3 w-3" /> System Design: {record.linkedSystemDesignId}
                     </Badge>
                   )}
@@ -597,7 +597,7 @@ export function PrdFormPage({
                 </div>
                 <div className="p-2 rounded bg-card border text-center">
                   <span className="text-[10px] text-muted-foreground block">AI Confidence</span>
-                  <span className="font-bold text-purple-600">{activeAiQuality.aiConfidenceScore}%</span>
+                  <span className="font-bold text-sky-600">{activeAiQuality.aiConfidenceScore}%</span>
                 </div>
               </div>
 
@@ -977,7 +977,7 @@ export function PrdFormPage({
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Cpu className="h-5 w-5 text-purple-500" />
+              <Cpu className="h-5 w-5 text-sky-500" />
               <span>Linked System Design Project</span>
             </DialogTitle>
             <DialogDescription>
@@ -988,7 +988,7 @@ export function PrdFormPage({
           </DialogHeader>
           <div className="space-y-3 text-xs pt-2">
             {record.linkedSystemDesignId ? (
-              <div className="p-3 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-700 dark:text-purple-300 font-medium">
+              <div className="p-3 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-700 dark:text-sky-300 font-medium">
                 ✓ System Design Project <span className="font-bold">{record.linkedSystemDesignId}</span> initiated. Proceeding to System Architecture & API schema design.
               </div>
             ) : (

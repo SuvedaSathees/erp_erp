@@ -54,8 +54,9 @@ import {
   Legend,
 } from "recharts";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageForm, refreshPageData, savePageState } from "@/lib/pageActions";
+import { openPageForm, refreshPageData, savePageState, savePageForm } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
+import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 
 export const Route = createFileRoute("/management/sales-management/sales-planning")({
   head: () => ({
@@ -379,9 +380,7 @@ function SalesPlanningPage() {
                     Sales Manager <span className="text-rose-500">*</span> <span className="text-primary font-mono text-[10px]">[M]</span>
                   </label>
                   <select defaultValue="" className="w-full text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-800 focus:ring-1 focus:ring-primary focus:border-primary">
-                    <option>Arun Kumar</option>
-                    <option>Ramesh Iyer</option>
-                    <option>Kavita Shah</option>
+                    <TeamMemberOptions />
                   </select>
                 </div>
 
@@ -389,9 +388,8 @@ function SalesPlanningPage() {
                   <label className="text-[11px] font-medium text-muted-foreground block mb-1">
                     Sales Director <span className="text-primary font-mono text-[10px]">[C]</span>
                   </label>
-                  <select defaultValue="Priya S" className="w-full text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-800 focus:ring-1 focus:ring-primary focus:border-primary">
-                    <option>Priya S</option>
-                    <option>Vikram Verma</option>
+                  <select defaultValue="" className="w-full text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-800 focus:ring-1 focus:ring-primary focus:border-primary">
+                    <TeamMemberOptions />
                   </select>
                 </div>
 
@@ -1365,7 +1363,7 @@ function SalesPlanningPage() {
               <div className="flex items-center gap-3 p-2 rounded-lg bg-slate-50">
                 <span className="h-6 w-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px]">1</span>
                 <div>
-                  <p className="font-semibold text-slate-900">Plan Prepared by Arun Kumar (Sales Planner)</p>
+                  <p className="font-semibold text-slate-900">Plan Prepared by Sales Planner</p>
                   <p className="text-[10px] text-muted-foreground">01-Apr-2026 09:30 AM • Status: Draft Ready</p>
                 </div>
               </div>
@@ -1439,7 +1437,7 @@ function SalesPlanningPage() {
                 <button
                   onClick={() => {
                     setIsEditObjectivesOpen(false);
-                    toast.success("Objectives updated successfully.");
+                    savePageForm("Save Changes");
                   }}
                   className="px-3.5 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary/90"
                 >
@@ -1499,7 +1497,7 @@ function SalesPlanningPage() {
                 <button
                   onClick={() => {
                     setIsEditScopeOpen(false);
-                    toast.success("Planning scope updated successfully.");
+                    savePageForm("Save Changes");
                   }}
                   className="px-3.5 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary/90"
                 >
@@ -1526,8 +1524,8 @@ function SalesPlanningPage() {
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs space-y-1">
                 <p className="font-semibold text-slate-800">Review Matrix:</p>
                 <p className="text-muted-foreground">• Sales Director: Priya S (Commercial validation)</p>
-                <p className="text-muted-foreground">• Operations Head: Vikram Verma (Capacity feasibility)</p>
-                <p className="text-muted-foreground">• Finance Controller: Ramesh Iyer (Margin & Budget clearance)</p>
+                <p className="text-muted-foreground">• Operations Head: Capacity feasibility</p>
+                <p className="text-muted-foreground">• Finance Controller: Margin & Budget clearance</p>
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button

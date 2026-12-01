@@ -105,7 +105,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageFiles, openQuickActions, savePageState } from "@/lib/pageActions";
+import { openPageFiles, openQuickActions, savePageState, savePageForm } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/hrm-management/expense-claims")({
@@ -601,7 +601,7 @@ function ExpenseClaimsPage() {
                   {[
                     { step: "1", title: "Claim Created", date: "28 May 2024", by: "by Employee", done: true },
                     { step: "2", title: "Submitted", date: "28 May 2024", by: "by Employee", done: true },
-                    { step: "3", title: "Manager Approved", date: "29 May 2024", by: "by Arun Kumar", done: true },
+                    { step: "3", title: "Manager Approved", date: "29 May 2024", by: "", done: true },
                     { step: "4", title: "Policy Validated", date: "29 May 2024", by: "by HR Dept", done: true },
                     { step: "5", title: "Finance Review", date: "30 May 2024", by: "by Finance Team", active: true },
                     { step: "6", title: "Final Signoff", date: "Pending", by: "", future: true },
@@ -645,7 +645,7 @@ function ExpenseClaimsPage() {
                   <div className="p-3 rounded-lg border border-emerald-200 bg-emerald-50/40 flex items-center justify-between">
                     <div>
                       <div className="font-bold text-emerald-950">Level 1: Reporting Manager</div>
-                      <div className="text-[11px] text-emerald-800">Arun Kumar • Engineering Manager</div>
+                      <div className="text-[11px] text-emerald-800">Engineering Manager</div>
                       <div className="text-[10px] text-emerald-700 font-mono mt-0.5">Approved on 29 May 2024, 11:30 AM</div>
                     </div>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-xs">
@@ -656,7 +656,7 @@ function ExpenseClaimsPage() {
                   <div className="p-3 rounded-lg border border-emerald-200 bg-emerald-50/40 flex items-center justify-between">
                     <div>
                       <div className="font-bold text-emerald-950">Level 2: HR Policy Compliance</div>
-                      <div className="text-[11px] text-emerald-800">Deepa Nair • HR Administration</div>
+                      <div className="text-[11px] text-emerald-800">HR Administration</div>
                       <div className="text-[10px] text-emerald-700 font-mono mt-0.5">Validated on 29 May 2024, 12:45 PM</div>
                     </div>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-xs">
@@ -758,7 +758,7 @@ function ExpenseClaimsPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsAddExpenseModalOpen(false);
-                toast.success("Expense item added to claim.");
+                savePageForm("Expense item added to claim");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -848,7 +848,7 @@ function ExpenseClaimsPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsUploadReceiptModalOpen(false);
-                toast.success("Receipt uploaded and OCR validated.");
+                openPageFiles("Receipt uploaded and OCR validated");
               }}
               className="space-y-3.5 text-xs"
             >
@@ -915,7 +915,7 @@ function ExpenseClaimsPage() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setIsAddNoteModalOpen(false);
-                toast.success("Note added to claim.");
+                savePageForm("Note added to claim");
               }}
               className="space-y-3.5 text-xs"
             >

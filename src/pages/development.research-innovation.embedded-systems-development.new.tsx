@@ -355,7 +355,7 @@ export function EmbeddedDevelopmentNewPage({
                     View SoC Memory Map
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setReportModalOpen(true)}>
-                    <FileText className="h-4 w-4 mr-2 text-purple-500" />
+                    <FileText className="h-4 w-4 mr-2 text-sky-500" />
                     Download Executive Report
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setSystemLogModalOpen(true)}>
@@ -687,7 +687,7 @@ export function EmbeddedDevelopmentNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Layers className="h-4 w-4 text-purple-600" />
+                    <Layers className="h-4 w-4 text-sky-600" />
                     Layered Firmware &amp; Middleware Architecture
                   </CardTitle>
                   <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-semibold">
@@ -875,7 +875,7 @@ export function EmbeddedDevelopmentNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Box className="h-4 w-4 text-purple-600" />
+                    <Box className="h-4 w-4 text-sky-600" />
                     Embedded Functional Modules
                   </CardTitle>
                   <span className="text-xs font-semibold text-muted-foreground">
@@ -963,7 +963,7 @@ export function EmbeddedDevelopmentNewPage({
                     <span className="text-muted-foreground block font-semibold mb-1">Cybersecurity Standards</span>
                     <div className="flex flex-wrap gap-1.5 p-1 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-border min-h-[36px] items-center">
                       {formInput.cybersecurityStandards.map((std, i) => (
-                        <span key={i} className="bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded text-[11px] font-bold">
+                        <span key={i} className="bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded text-[11px] font-bold">
                           {std}
                         </span>
                       ))}

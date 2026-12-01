@@ -56,6 +56,8 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
+import { dateRangeOptions } from "@/lib/dateRanges";
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute(
   "/management/business-intelligence/executive-dashboard"
 )({
@@ -78,7 +80,7 @@ const PAGE_DATASET = { BI_OVERVIEW_DATA };
 function ExecutiveDashboardPage() {
   const { BI_OVERVIEW_DATA } = useModuleDataset("business-intelligence.executive-dashboard", "Executive Dashboard", PAGE_DATASET);
   const [selectedFacility, setSelectedFacility] = useState("All Facilities");
-  const [dateRange, setDateRange] = useState("01 Sep 2026 - 30 Sep 2026");
+  const [dateRange, setDateRange] = useState(() => dateRangeOptions()[0].range);
   const [aiTab, setAiTab] = useState<"insights" | "recommendations" | "forecast">("insights");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [showNewDirectiveModal, setShowNewDirectiveModal] = useState(false);
@@ -168,7 +170,6 @@ function ExecutiveDashboardPage() {
         <BiSubmoduleHeader
           icon={Activity}
           title="Executive Dashboard"
-          code="BI-EXD-2026-001"
           badge="Live Monitoring"
           subtitle="Consolidated enterprise command center integrating strategy, finance, operations, commercial, supply chain, risk, quality, and cognitive intelligence."
           primaryActionLabel="+ New Strategic Directive"
@@ -238,7 +239,7 @@ function ExecutiveDashboardPage() {
           <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Sales Pipeline</span>
-              <div className="rounded-md bg-purple-50 p-1.5 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
+              <div className="rounded-md bg-sky-50 p-1.5 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400">
                 <TrendingUp className="h-4 w-4" />
               </div>
             </div>
@@ -320,7 +321,7 @@ function ExecutiveDashboardPage() {
                 <p className="text-xs text-muted-foreground">Monthly revenue, gross margin, and EBITDA comparison</p>
               </div>
               <button
-                onClick={() => showToast("Opening monthly revenue and EBITDA breakdown ledger.")}
+                onClick={() => openPageViewer("Opening monthly revenue and EBITDA breakdown ledger")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View Details &rarr;
@@ -356,7 +357,7 @@ function ExecutiveDashboardPage() {
                 <p className="text-xs text-muted-foreground">₹12.8 Cr Total Revenue</p>
               </div>
               <button
-                onClick={() => showToast("Opening product-line SKU margin analysis.")}
+                onClick={() => openPageViewer("Opening product-line SKU margin analysis")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 Details &rarr;
@@ -408,7 +409,7 @@ function ExecutiveDashboardPage() {
                 <p className="text-xs text-muted-foreground">Deal conversion velocity</p>
               </div>
               <button
-                onClick={() => showToast("Opening conversion velocity & pipeline stage breakdown.")}
+                onClick={() => openPageViewer("Funnel")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 Funnel &rarr;
@@ -584,7 +585,7 @@ function ExecutiveDashboardPage() {
                 <p className="text-xs text-muted-foreground">Enterprise exposure by Likelihood & Impact</p>
               </div>
               <button
-                onClick={() => showToast("Opening enterprise 5x5 risk assessment matrix.")}
+                onClick={() => openPageViewer("Matrix")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 Matrix &rarr;
@@ -618,7 +619,7 @@ function ExecutiveDashboardPage() {
                 <p className="text-xs text-muted-foreground">Accountable operational task tracker (Click to toggle)</p>
               </div>
               <button
-                onClick={() => showToast("Navigating to executive action ledger.")}
+                onClick={() => openPageViewer("Navigating to executive action ledger")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All &rarr;
@@ -673,7 +674,7 @@ function ExecutiveDashboardPage() {
           <div className="rounded-xl border border-border bg-card p-5 shadow-xs">
             <div className="flex items-center justify-between pb-3">
               <div className="flex items-center gap-2">
-                <div className="rounded-lg bg-purple-600 p-1.5 text-white">
+                <div className="rounded-lg bg-sky-600 p-1.5 text-white">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <div>
@@ -706,7 +707,7 @@ function ExecutiveDashboardPage() {
               {BI_OVERVIEW_DATA.aiInsights.slice(0, 4).map((item) => (
                 <div
                   key={item.id}
-                  onClick={() => showToast(`AI Signal: ${item.text}`)}
+                  onClick={() => openPageViewer(`AI Signal`)}
                   className="flex items-start gap-2 rounded-lg border border-border/70 bg-muted/20 p-2.5 text-xs hover:bg-muted/40 cursor-pointer transition-all"
                 >
                   <span
@@ -765,7 +766,7 @@ function ExecutiveDashboardPage() {
                 <p className="text-xs text-muted-foreground">Executive councils & management sessions</p>
               </div>
               <button
-                onClick={() => showToast("Viewing full executive calendar and meeting minutes.")}
+                onClick={() => openPageViewer("Viewing full executive calendar and meeting minutes")}
                 className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400 cursor-pointer"
               >
                 View All &rarr;
@@ -790,7 +791,7 @@ function ExecutiveDashboardPage() {
                       m.type === "Executive" && "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
                       m.type === "Project" && "bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300",
                       m.type === "Security" && "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
-                      m.type === "Management" && "bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300"
+                      m.type === "Management" && "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300"
                     )}
                   >
                     {m.type}

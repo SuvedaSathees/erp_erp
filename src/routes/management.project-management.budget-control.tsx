@@ -63,7 +63,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import { emailPageReport, savePageState, openPageFiles } from "@/lib/pageActions";
+import { emailPageReport, savePageState, openPageFiles, openPageViewer, savePageForm, refreshPageData } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 export interface WbsBudgetChildItem {
@@ -193,14 +193,14 @@ function BudgetControlFormPage() {
     setTimeout(() => {
       setIsRefreshing(false);
       handleClearFilters();
-      toast.success("Budget baseline, PO commitments and actuals refreshed from SAP/ERP.");
+      void refreshPageData();
     }, 450);
   };
 
   const handleCreateBudgetSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const total = Number(newDirectCost) + Number(newIndirectCost) + Number(newContingency);
-    toast.success(`Project Budget baseline created: ₹ ${total.toFixed(2)} L (Draft V1.1)`);
+    savePageForm("Request");
     setIsCreateBudgetOpen(false);
   };
 
@@ -309,7 +309,7 @@ function BudgetControlFormPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "PRJ-2026-0195_Budget_Register.csv";
+    link.download = "Project_Budget_Register.csv";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -319,7 +319,6 @@ function BudgetControlFormPage() {
   const handleExportDossier = () => {
     const text = `=====================================================
 PROJECT BUDGET CONTROL & FINANCIAL DOSSIER
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
 Baseline ID: BL-2026-001 | Version: V1.0 Original (Locked)
 Generated: ${new Date().toLocaleString()}
 =====================================================
@@ -356,7 +355,7 @@ ${wbsBudgets
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "PRJ-2026-0195_Budget_Dossier.txt";
+    link.download = "Project_Budget_Dossier.txt";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Budget Dossier (.TXT) downloaded.");
@@ -1554,7 +1553,7 @@ ${wbsBudgets
                     </p>
                     <button
                       type="button"
-                      onClick={() => toast.info("Impact analysis: 3 engineering change orders contributed ₹2.1 L.")}
+                      onClick={() => openPageViewer("View Engineering Change Impact Analysis")}
                       className="text-[10px] text-primary font-bold hover:underline block cursor-pointer"
                     >
                       View Engineering Change Impact Analysis →
@@ -1791,14 +1790,14 @@ ${wbsBudgets
                 Create Project Budget Baseline
               </DialogTitle>
               <DialogDescription className="text-xs">
-                Set approved baseline cost categories and contingency for PRJ-2026-0195.
+                Set approved baseline cost categories and contingency for this project.
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreateBudgetSubmit} className="space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">Project:</label>
-                  <Input value="PRJ-2026-0195" readOnly className="h-8 text-xs font-mono bg-muted" />
+                  <Input value="—" readOnly className="h-8 text-xs font-mono bg-muted" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">Financial Year:</label>

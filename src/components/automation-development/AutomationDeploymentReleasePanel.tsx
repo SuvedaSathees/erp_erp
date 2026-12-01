@@ -79,7 +79,7 @@ export const AutomationDeploymentReleasePanel: React.FC<AutomationDeploymentRele
         {/* Action 2: Register Automation Assets */}
         <div className="p-3 bg-background border border-border rounded-lg space-y-2 flex flex-col justify-between">
           <div className="flex items-center gap-2">
-            <Wrench className="w-4 h-4 text-purple-500" />
+            <Wrench className="w-4 h-4 text-sky-500" />
             <span className="font-bold text-foreground">Register Assets</span>
           </div>
           <p className="text-[11px] text-muted-foreground">Create hardware asset records in Maintenance Management.</p>
@@ -91,7 +91,7 @@ export const AutomationDeploymentReleasePanel: React.FC<AutomationDeploymentRele
             <button
               disabled={!isAuthorized}
               onClick={() => onFireAction("registerAutomationAssets")}
-              className="w-full py-1.5 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white font-semibold rounded text-xs transition-colors cursor-pointer"
+              className="w-full py-1.5 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-semibold rounded text-xs transition-colors cursor-pointer"
             >
               Register Assets
             </button>

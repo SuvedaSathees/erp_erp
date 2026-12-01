@@ -47,6 +47,7 @@ import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { scoreBand } from "@/lib/formCompletion";
+import { openPageFiles } from "@/lib/pageActions";
 export const Route = createFileRoute(
   "/development/business-development/customer-discovery",
 )({
@@ -61,7 +62,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Log", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Field", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -620,9 +621,9 @@ function CustomerDiscoveryPageForm() {
           <div id="sec-research-activities" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                <FileSearch className="h-4 w-4 text-purple-600" /> Customer Research Activities
+                <FileSearch className="h-4 w-4 text-sky-600" /> Customer Research Activities
               </h3>
-              <span className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+              <span className="text-xs font-semibold text-sky-600 flex items-center gap-1">
                 Research Readiness: <strong>{formData.researchReadinessScore}/100</strong> <MAICWBadge type="C" />
               </span>
             </div>
@@ -1109,7 +1110,7 @@ function CustomerDiscoveryPageForm() {
                 type="button"
                 onClick={() => {
                   setIsUploadModalOpen(false);
-                  toast.success("File Uploaded", { description: "Discovery artifact has been attached." });
+                  openPageFiles("Upload File");
                 }}
                 className="rounded-lg bg-primary px-4 py-2 font-bold text-white hover:bg-primary/90 cursor-pointer"
               >

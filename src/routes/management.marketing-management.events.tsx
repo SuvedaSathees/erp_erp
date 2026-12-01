@@ -51,7 +51,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for event compliance & governance", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
     A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
     I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600 dark:text-purple-400" },
+    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
   };
 
@@ -315,8 +315,8 @@ function EventsManagementPage() {
                   { step: "4", title: "Registered", status: "500 Regs", color: "border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
                   { step: "5", title: "Confirmed", status: "420 Confirmed", color: "border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
                   { step: "6", title: "Reminder (T-2)", status: "Scheduled", color: "border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400" },
-                  { step: "7", title: "Check-In (QR)", status: "Ready", color: "border-purple-500 bg-purple-500/10 text-purple-600 dark:text-purple-400" },
-                  { step: "8", title: "Attended", status: "380 Attended", color: "border-purple-500 bg-purple-500/10 text-purple-600 dark:text-purple-400" },
+                  { step: "7", title: "Check-In (QR)", status: "Ready", color: "border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400" },
+                  { step: "8", title: "Attended", status: "380 Attended", color: "border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400" },
                   { step: "9", title: "Post-Event SLA", status: "CRM Ready", color: "border-slate-500 bg-muted text-muted-foreground" },
                 ].map((s, idx) => (
                   <div key={idx} className={cn("rounded-lg border p-2.5 text-center transition-all", s.color)}>

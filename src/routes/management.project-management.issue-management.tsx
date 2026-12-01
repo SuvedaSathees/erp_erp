@@ -68,7 +68,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import { emailPageReport, savePageState, openPageViewer } from "@/lib/pageActions";
+import { emailPageReport, savePageState, openPageViewer, savePageForm, refreshPageData } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 export interface IssueItem {
@@ -220,7 +220,7 @@ function IssueManagementFormPage() {
       setIsRefreshing(false);
       setSelectedIssue(EMPTY_ISSUE);
       handleClearFilters();
-      toast.success("Issues and corrective action status refreshed from ERP.");
+      void refreshPageData();
     }, 450);
   };
 
@@ -282,7 +282,7 @@ function IssueManagementFormPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "PRJ-2026-0195_Issue_Register.csv";
+    link.download = "Project_Issue_Register.csv";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Issue register exported to CSV.");
@@ -291,7 +291,6 @@ function IssueManagementFormPage() {
   const handleExportDossier = () => {
     const text = `=====================================================
 PROJECT ISSUE MANAGEMENT DOSSIER
-Project: Smart EV Charging Infrastructure (PRJ-2026-0195)
 Generated: ${new Date().toLocaleString()}
 =====================================================
 
@@ -323,7 +322,7 @@ ${issues
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "PRJ-2026-0195_Issue_Dossier.txt";
+    link.download = "Project_Issue_Dossier.txt";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Issue Dossier (.TXT) downloaded.");
@@ -1595,7 +1594,7 @@ ${issues
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">Project:</label>
-                  <Input value="PRJ-2026-0195" readOnly className="h-8 text-xs font-mono bg-muted" />
+                  <Input value="—" readOnly className="h-8 text-xs font-mono bg-muted" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">Category:</label>
@@ -1869,7 +1868,7 @@ ${issues
                 size="sm"
                 onClick={() => {
                   setIsAddActionOpen(false);
-                  toast.success(`Corrective action logged for ${selectedIssue.id}`);
+                  savePageForm("Save Action");
                 }}
                 className="bg-primary text-white font-semibold"
               >
@@ -2038,7 +2037,7 @@ ${issues
                 size="sm"
                 onClick={() => {
                   setIsLessonsLearnedOpen(false);
-                  toast.success("Lesson learned published to PMO knowledge base.");
+                  savePageForm("Publish Lesson");
                 }}
                 className="bg-primary text-white font-semibold"
               >

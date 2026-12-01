@@ -60,6 +60,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
+import { openPageViewer, savePageForm } from "@/lib/pageActions";
 const PREDICTIVE_TABS = [
   "Dashboard",
   "Use Cases",
@@ -152,7 +153,7 @@ export function PredictiveAnalyticsPage({
   const handleSaveParams = (e: React.FormEvent) => {
     e.preventDefault();
     setShowEditParamsModal(false);
-    showToast("Prediction parameters updated and model re-calibrated.");
+    savePageForm("Prediction parameters updated and model re-calibrated");
   };
 
   // 30-Day EV Charging Demand Forecast Data (Sep 1 to Sep 30)
@@ -171,7 +172,6 @@ export function PredictiveAnalyticsPage({
         <BiSubmoduleHeader
           icon={Target}
           title="Predictive Analytics"
-          code="PA-DEV-2026-001"
           badge="Automated Inference"
           subtitle="Enterprise predictive intelligence engine, machine learning model registry, demand forecasting, and drift telemetry."
           primaryActionLabel="+ New Use Case"
@@ -224,13 +224,13 @@ export function PredictiveAnalyticsPage({
           <div
             onClick={() => {
               setActiveTab("Training & Validation");
-              showToast("Validation accuracy across active models is 92.3%.");
+              void 0;
             }}
             className="rounded-xl border border-border bg-card p-4 shadow-xs cursor-pointer hover:border-primary/50 transition-all"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Avg. Model Accuracy</span>
-              <div className="rounded-md bg-purple-50 p-1.5 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
+              <div className="rounded-md bg-sky-50 p-1.5 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400">
                 <CheckCircle className="h-4 w-4" />
               </div>
             </div>
@@ -241,7 +241,7 @@ export function PredictiveAnalyticsPage({
           <div
             onClick={() => {
               setActiveTab("Predictions");
-              showToast("Total inferences served: 1.8M.");
+              void 0;
             }}
             className="rounded-xl border border-border bg-card p-4 shadow-xs cursor-pointer hover:border-primary/50 transition-all"
           >
@@ -272,7 +272,7 @@ export function PredictiveAnalyticsPage({
           <div
             onClick={() => {
               setActiveTab("Monitoring");
-              showToast("2 models flagged for potential prediction drift.");
+              void 0;
             }}
             className="rounded-xl border border-border bg-card p-4 shadow-xs cursor-pointer hover:border-primary/50 transition-all"
           >
@@ -387,7 +387,7 @@ export function PredictiveAnalyticsPage({
           {/* Prediction Insights (AI) (3 cols) */}
           <div className="rounded-xl border border-border bg-card p-5 shadow-xs lg:col-span-3">
             <div className="flex items-center gap-1.5 pb-3">
-              <Sparkles className="h-4 w-4 text-purple-600" />
+              <Sparkles className="h-4 w-4 text-sky-600" />
               <h3 className="text-sm font-bold text-foreground">Prediction Insights (AI)</h3>
             </div>
             <div className="space-y-2.5 text-[11px]">
@@ -602,7 +602,7 @@ export function PredictiveAnalyticsPage({
                 {predictions.map((p) => (
                   <tr
                     key={p.id}
-                    onClick={() => showToast(`Prediction ${p.id}: ${p.predictedValue} with ${p.confidence} confidence`)}
+                    onClick={() => openPageViewer(`Prediction ${p.id}`)}
                     className="hover:bg-muted/30 cursor-pointer"
                   >
                     <td className="py-2 text-[10px] font-mono text-muted-foreground">{p.id}</td>
@@ -670,7 +670,7 @@ export function PredictiveAnalyticsPage({
               {alerts.map((a) => (
                 <div
                   key={a.id}
-                  onClick={() => showToast(`Alert ${a.id}: ${a.alert}`)}
+                  onClick={() => openPageViewer(`Alert ${a.id}`)}
                   className="flex items-center justify-between rounded-lg border border-border/70 bg-muted/20 p-2 text-xs cursor-pointer hover:bg-muted/40 transition-colors"
                 >
                   <div>

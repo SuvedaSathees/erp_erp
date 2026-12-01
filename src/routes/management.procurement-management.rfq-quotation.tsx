@@ -65,9 +65,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { logPageAction, savePageState, emailPageReport } from "@/lib/pageActions";
+import { logPageAction, savePageState, emailPageReport, savePageForm, readFileForRecord } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { VendorOptions } from "@/components/erp/VendorOptions";
+import { downloadAttachment } from "@/lib/recordExport";
 // Request for Quotation (RFQ) Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/rfq-quotation")({
   head: () => ({
@@ -328,14 +330,18 @@ function RfqQuotationPage() {
     user: "",
   });
 
-  const handleUploadDocument = (e: React.FormEvent) => {
+  const handleUploadDocument = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fileName = docUploadForm.name.trim() || `RFQ_Doc_${Date.now()}.pdf`;
+    const picked = e.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    const stored = picked ? await readFileForRecord(picked) : null;
+    if (picked && !stored) return;
+    const fileName = picked?.name || docUploadForm.name.trim() || `RFQ_Doc_${Date.now()}.pdf`;
     const newDoc = {
       id: documentsList.length + 1,
       name: fileName,
+      ...(stored ? { dataUrl: stored.dataUrl } : {}),
       type: docUploadForm.type,
-      size: `${(Math.random() * 2 + 0.4).toFixed(1)} MB`,
+      size: stored?.size ?? "",
       user: docUploadForm.user || "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
     };
@@ -346,26 +352,12 @@ function RfqQuotationPage() {
   };
 
   const handleDownloadDocument = (fileName: string) => {
-    try {
-      const dummyContent = `MAGNERTIA ERP - RFQ ATTACHMENT DOSSIER\nRFQ Ref: RFQ-2026-000089\nFile Name: ${fileName}\nGenerated: ${new Date().toISOString()}\nStatus: Verified Document\n\n[Content authenticated via Magnertia ECM Gateway]`;
-      const blob = new Blob([dummyContent], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName.endsWith(".pdf") || fileName.endsWith(".xlsx") ? fileName : `${fileName}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success(`Downloaded '${fileName}'`);
-    } catch {
-      toast.info(`Downloading '${fileName}'...`);
-    }
+    void downloadAttachment(documentsList.find((d) => d.name === fileName) ?? fileName, "RFQ / Quotation");
   };
 
   // Record Quotation Form State
   const [newQuoteForm, setNewQuoteForm] = useState({
-    supplierName: "Schneider Electric India Pvt Ltd",
+    supplierName: "",
     quoteNumber: "",
     subtotal: 0,
     discount: 0,
@@ -465,7 +457,7 @@ function RfqQuotationPage() {
   const handleIssueRfq = () => { void emailPageReport("Request for Quotation"); };
 
   const handleCreatePo = () => {
-    toast.success("Purchase Order PO-2026-000412 created successfully from awarded quote!");
+    savePageForm("Confirm & Release Purchase Order");
     setShowPoModal(false);
   };
 
@@ -1039,7 +1031,7 @@ function RfqQuotationPage() {
                       Evaluated for RFQ-2026-000089
                     </span>
                   </div>
-                  <h4 className="text-base font-extrabold text-foreground">ElectroMax Solutions Pvt. Ltd.</h4>
+                  <h4 className="text-base font-extrabold text-foreground">—</h4>
                   <p className="text-xs text-muted-foreground">
                     Lowest qualified landed cost at <strong>—</strong> with 92.4% technical score and Net 45 days payment terms.
                   </p>
@@ -1071,7 +1063,7 @@ function RfqQuotationPage() {
                       <span className="rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-black">
                         RANK #1 (L1)
                       </span>
-                      <div className="font-bold text-foreground text-sm mt-1">ElectroMax Solutions</div>
+                      <div className="font-bold text-foreground text-sm mt-1">—</div>
                     </div>
                     <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">
                       Preferred
@@ -1108,7 +1100,7 @@ function RfqQuotationPage() {
                       <span className="rounded bg-muted text-muted-foreground px-2 py-0.5 text-[10px] font-bold">
                         RANK #2 (L2)
                       </span>
-                      <div className="font-bold text-foreground text-sm mt-1">PowerGrid Components</div>
+                      <div className="font-bold text-foreground text-sm mt-1">—</div>
                     </div>
                     <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold text-blue-600">
                       Alternate
@@ -1145,7 +1137,7 @@ function RfqQuotationPage() {
                       <span className="rounded bg-muted text-muted-foreground px-2 py-0.5 text-[10px] font-bold">
                         RANK #3 (L3)
                       </span>
-                      <div className="font-bold text-foreground text-sm mt-1">VoltTech Engineers</div>
+                      <div className="font-bold text-foreground text-sm mt-1">—</div>
                     </div>
                     <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-[10px] font-bold text-slate-600">
                       Reserve
@@ -1379,7 +1371,7 @@ function RfqQuotationPage() {
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
                 <div className="p-3 rounded-lg border border-emerald-500/40 bg-emerald-500/5">
                   <div className="text-[11px] text-muted-foreground">Recommended Supplier</div>
-                  <div className="text-sm font-bold text-foreground mt-0.5">ElectroMex Solutions Pvt. Ltd.</div>
+                  <div className="text-sm font-bold text-foreground mt-0.5">—</div>
                   <div className="text-[10px] text-emerald-600 font-bold">Rank #1 (QCBS Score 92.4%)</div>
                 </div>
 
@@ -1397,7 +1389,7 @@ function RfqQuotationPage() {
 
                 <div className="p-3 rounded-lg border border-border/60 bg-muted/20">
                   <div className="text-[11px] text-muted-foreground">Backup Alternative</div>
-                  <div className="text-sm font-bold text-foreground mt-0.5">PowerGrid Components</div>
+                  <div className="text-sm font-bold text-foreground mt-0.5">—</div>
                   <div className="text-[10px] text-muted-foreground">Rank #2 (Score 88.6%)</div>
                 </div>
               </div>
@@ -1405,7 +1397,7 @@ function RfqQuotationPage() {
               <div className="space-y-2 text-xs">
                 <div className="font-bold text-foreground">Recommendation Justification Note:</div>
                 <p className="text-muted-foreground leading-relaxed bg-muted/20 p-3 rounded-lg border border-border">
-                  ElectroMex Solutions Pvt. Ltd. emerged as the L1 lowest evaluated and technically qualified bidder with a consolidated QCBS score of 92.4%. Through Round 1 commercial negotiations, unit price was brought down from ₹4,08,500 to ₹3,86,000 yielding ₹99,000 (20.4%) total savings against original PR budget sanction. Delivery timeline is guaranteed at 14 calendar days with 24 months replacement warranty and Net 60 days credit term. Committee recommends immediate release of Purchase Order.
+                  Nothing recorded yet.
                 </p>
               </div>
             </div>
@@ -1559,7 +1551,7 @@ function RfqQuotationPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("New RFQ drafted successfully!");
+                    savePageForm("Save & Configure Suppliers");
                     setShowNewRfqModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -1590,10 +1582,7 @@ function RfqQuotationPage() {
                 <div>
                   <label className="text-muted-foreground font-medium block mb-1">Select Supplier from Master</label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
-                    <option>Schneider Electric India Pvt Ltd</option>
-                    <option>ABB Power & Automation</option>
-                    <option>L&T Electrical & Automation</option>
-                    <option>Siemens India Ltd</option>
+                    <VendorOptions />
                   </select>
                 </div>
 
@@ -1618,7 +1607,7 @@ function RfqQuotationPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Vendor invitation dispatched.");
+                    savePageForm("Send Invitation");
                     setShowInviteSupplierModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -1656,7 +1645,7 @@ function RfqQuotationPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Awarded Vendor:</span>
-                    <strong className="text-foreground">ElectroMex Solutions Pvt. Ltd.</strong>
+                    <strong className="text-foreground">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Total PO Value:</span>
@@ -1907,12 +1896,7 @@ function RfqQuotationPage() {
                       onChange={(e) => setNewQuoteForm({ ...newQuoteForm, supplierName: e.target.value })}
                       className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer"
                     >
-                      <option>Schneider Electric India Pvt Ltd</option>
-                      <option>ABB Power & Automation</option>
-                      <option>L&T Electrical & Automation</option>
-                      <option>ElectroMex Solutions Pvt. Ltd.</option>
-                      <option>PowerGrid Components</option>
-                      <option>Siemens India Ltd</option>
+                      <VendorOptions current={newQuoteForm.supplierName} />
                     </select>
                   </div>
 

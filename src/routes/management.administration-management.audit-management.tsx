@@ -20,6 +20,8 @@ import {
   RefreshCw,
 } from "lucide-react";
 
+import { savePageState } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute("/management/administration-management/audit-management")({
   head: () => ({
     meta: [
@@ -36,8 +38,8 @@ export const Route = createFileRoute("/management/administration-management/audi
 // --- Data & Mock Definitions ---
 
 const CHANGE_DETAILS_DATA = [
-  { id: "CHG-1", field: "Assigned Role", label: "Executive Role Title", type: "SecurityRole", prev: "Principal Enterprise Architect", next: "Chief Technology Officer", changeType: "Role Upgrade", by: "Rajeev Malhotra (CEO)", time: "15 Apr 2024 10:15:32 AM" },
-  { id: "CHG-2", field: "Data Access Scope", label: "Permission Boundary", type: "SecurityScope", prev: "Division Level (Engineering)", next: "Enterprise Scope (Global)", changeType: "Scope Elevation", by: "Rajeev Malhotra (CEO)", time: "15 Apr 2024 10:15:32 AM" },
+  { id: "CHG-1", field: "Assigned Role", label: "Executive Role Title", type: "SecurityRole", prev: "Principal Enterprise Architect", next: "Chief Technology Officer", changeType: "Role Upgrade", by: "CEO", time: "15 Apr 2024 10:15:32 AM" },
+  { id: "CHG-2", field: "Data Access Scope", label: "Permission Boundary", type: "SecurityScope", prev: "Division Level (Engineering)", next: "Enterprise Scope (Global)", changeType: "Scope Elevation", by: "CEO", time: "15 Apr 2024 10:15:32 AM" },
 ];
 
 const AUDIT_TIMELINE_DATA: { id: string; time: string; type: string; action: string; by: string; module: string; record: string; status: string; desc: string; badge: string }[] = [];
@@ -154,7 +156,7 @@ function AuditManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Print layout generated.")}
+              onClick={() => void exportPageReport(undefined, "pdf", "page")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5 text-foreground" />
@@ -162,7 +164,7 @@ function AuditManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Audit record saved to immutable repository.")}
+              onClick={() => void savePageState("Audit record saved to immutable repository")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -483,7 +485,7 @@ function AuditManagementPage() {
                       AV
                     </div>
                     <div>
-                      <span className="font-bold text-foreground block text-[11px]">Amit Verma</span>
+                      <span className="font-bold text-foreground block text-[11px]">—</span>
                       <span className="text-[9px] text-muted-foreground block">Finance Executive</span>
                     </div>
                   </div>
@@ -839,7 +841,7 @@ function AuditManagementPage() {
                   type="button"
                   onClick={() => {
                     setShowExportModal(false);
-                    showNotification("Audit trail exported successfully.");
+                    void exportPageReport("Download Log Archive", "pdf", "page");
                   }}
                   className="px-4 py-1.5 rounded-lg bg-primary text-primary-foreground font-bold text-xs shadow-xs hover:bg-primary/90"
                 >
@@ -860,7 +862,7 @@ function AuditManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

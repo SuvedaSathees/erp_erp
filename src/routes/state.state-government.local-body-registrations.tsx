@@ -23,6 +23,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/local-body-registrations")({
   head: () => ({
     meta: [
@@ -222,9 +223,7 @@ function LocalTaxRegistrationsPage() {
   };
 
   const handlePreview = () => {
-    toast.info("Local Tax Record Preview", {
-      description: `Entity: ${legalEntity} | Tax: ${taxType} | FY: ${financialYear} | Status: ${paymentStatus}`,
-    });
+    openPageViewer("Preview Record");
   };
 
   const handleReset = () => {

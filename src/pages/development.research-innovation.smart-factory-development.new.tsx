@@ -320,7 +320,7 @@ Recommendation: ${record.recommendation}
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="font-bold text-foreground">Annual Energy Optimization</span>
-                <div className="mt-1 text-xl font-black text-purple-600">—</div>
+                <div className="mt-1 text-xl font-black text-sky-600">—</div>
                 <span className="text-[10px] text-muted-foreground">Peak shaving active</span>
               </div>
               <div className="rounded-lg border border-border p-3">

@@ -116,6 +116,8 @@ import {
   type ApplicablePolicySOP,
 } from "@/services/internalComplianceService";
 
+import { savePageState, savePageForm } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute(
   "/management/risk-management/internal-compliance"
 )({
@@ -245,10 +247,7 @@ function InternalCompliancePage() {
 
   // Submit workflow handler
   const handleSubmit = () => {
-    toast({
-      title: "Internal Compliance Submitted",
-      description: `Dispatched ${activeRecord.id} to Internal Audit Committee & Process Head.`,
-    });
+    void savePageState("Internal Compliance Submitted");
   };
 
   // Add Evidence Submit
@@ -329,10 +328,7 @@ function InternalCompliancePage() {
   const handleAddExceptionSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsAddExceptionOpen(false);
-    toast({
-      title: "Policy Exception Logged",
-      description: `Temporary exception requested. Compensating control logged.`,
-    });
+    savePageForm("Policy Exception Logged");
   };
 
   // Export CSV Handler for current report
@@ -376,7 +372,7 @@ function InternalCompliancePage() {
     { name: "IT & Cyber", count: 7, fill: "#336B9F" },
     { name: "Quality", count: 6, fill: "#729FC9" },
     { name: "Finance", count: 5, fill: "#10B981" },
-    { name: "HR", count: 4, fill: "#8B5CF6" },
+    { name: "HR", count: 4, fill: "#0EA5E9" },
     { name: "Operations", count: 4, fill: "#F59E0B" },
   ];
 
@@ -497,10 +493,7 @@ function InternalCompliancePage() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={() => {
-                    toast({
-                      title: "SOD Conflict Scan Complete",
-                      description: "Zero unmitigated Segregation of Duties conflicts found across ERP users.",
-                    });
+                    savePageForm("Run Automated SOD Scan");
                   }}
                 >
                   <ShieldCheck className="h-3.5 w-3.5 mr-2 text-emerald-600" /> Run Automated SOD Scan
@@ -587,9 +580,9 @@ function InternalCompliancePage() {
           </Card>
 
           {/* Widget 5: Open Actions */}
-          <Card className="p-3.5 border-border/80 shadow-2xs bg-card flex flex-col justify-between hover:border-purple-300 transition-colors">
+          <Card className="p-3.5 border-border/80 shadow-2xs bg-card flex flex-col justify-between hover:border-sky-300 transition-colors">
             <div className="flex items-center justify-between">
-              <div className="h-8 w-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                 <FileCheck className="h-4 w-4" />
               </div>
               <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-0.5">
@@ -861,7 +854,7 @@ function InternalCompliancePage() {
                           <span className="text-[9px] text-red-500 font-bold">(M)</span>
                         </Label>
                         <div className="relative mt-1">
-                          <span className="absolute left-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-purple-600 text-[10px] font-bold text-white flex items-center justify-center">
+                          <span className="absolute left-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-sky-600 text-[10px] font-bold text-white flex items-center justify-center">
                             {activeRecord.complianceCoordinatorAvatar}
                           </span>
                           <Input
@@ -1329,7 +1322,7 @@ function InternalCompliancePage() {
                         className="h-7 justify-start text-[11px] font-medium px-2 hover:bg-primary/10 hover:text-primary gap-1.5"
                         onClick={() => setIsAddExceptionOpen(true)}
                       >
-                        <AlertTriangle className="h-3.5 w-3.5 text-purple-600" />
+                        <AlertTriangle className="h-3.5 w-3.5 text-sky-600" />
                         Add Exception
                       </Button>
                       <Button
@@ -1699,10 +1692,7 @@ function InternalCompliancePage() {
                       applicablePolicies: [...activeRecord.applicablePolicies, newReq],
                     };
                     setActiveRecord(updated);
-                    toast({
-                      title: "Policy Requirement Added",
-                      description: "New governance requirement linked successfully.",
-                    });
+                    savePageForm("Link Requirement");
                   }}
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -1769,10 +1759,7 @@ function InternalCompliancePage() {
                       controls: [...activeRecord.controls, newCtrl],
                     };
                     setActiveRecord(updated);
-                    toast({
-                      title: "Control Activated",
-                      description: "New preventive control registered in internal matrix.",
-                    });
+                    savePageForm("Add Control Point");
                   }}
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -1814,10 +1801,7 @@ function InternalCompliancePage() {
                             : c
                         );
                         setActiveRecord({ ...activeRecord, controls: updatedControls });
-                        toast({
-                          title: "Control State Cycled",
-                          description: `${ctrl.id} status updated.`,
-                        });
+                        savePageForm("Control State Cycled");
                       }}
                       className="cursor-pointer"
                     >
@@ -1920,10 +1904,7 @@ function InternalCompliancePage() {
                   size="sm"
                   className="h-8 text-xs font-semibold gap-1.5 bg-blue-600 hover:bg-blue-700 text-white"
                   onClick={() => {
-                    toast({
-                      title: "Assessment Initialized",
-                      description: "Q2 2026 self-assessment docket generated for process owner.",
-                    });
+                    savePageForm("Initiate Self-Assessment");
                   }}
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -2035,7 +2016,7 @@ function InternalCompliancePage() {
                 </div>
                 <Button
                   size="sm"
-                  className="h-8 text-xs font-semibold gap-1.5 bg-purple-600 hover:bg-purple-700 text-white"
+                  className="h-8 text-xs font-semibold gap-1.5 bg-sky-600 hover:bg-sky-700 text-white"
                   onClick={() => setIsCreateActionOpen(true)}
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -2068,10 +2049,7 @@ function InternalCompliancePage() {
                             : a
                         );
                         setActiveRecord({ ...activeRecord, openActions: updated });
-                        toast({
-                          title: "Action Updated",
-                          description: `${act.id} marked as ${act.status === "Open" ? "Closed" : "Open"}.`,
-                        });
+                        savePageForm("Action Updated");
                       }}
                       className="cursor-pointer"
                     >
@@ -2151,10 +2129,7 @@ function InternalCompliancePage() {
                   size="sm"
                   className="h-7 text-xs font-semibold"
                   onClick={() => {
-                    toast({
-                      title: "Download Started",
-                      description: "POL-PROC-2026-SIGNED.pdf saved to downloads.",
-                    });
+                    void exportPageReport(undefined, "pdf", "page");
                   }}
                 >
                   <Download className="h-3.5 w-3.5 mr-1" />
@@ -2897,7 +2872,7 @@ function InternalCompliancePage() {
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="text-sm font-bold flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-purple-600" />
+                <AlertTriangle className="h-4 w-4 text-sky-600" />
                 Log Policy & DOA Exception
               </DialogTitle>
               <DialogDescription className="text-xs">
@@ -2963,7 +2938,7 @@ function InternalCompliancePage() {
                 <Button
                   type="submit"
                   size="sm"
-                  className="h-8 text-xs bg-purple-600 hover:bg-purple-700 text-white font-bold"
+                  className="h-8 text-xs bg-sky-600 hover:bg-sky-700 text-white font-bold"
                 >
                   Approve Exception
                 </Button>
@@ -3127,10 +3102,7 @@ function InternalCompliancePage() {
                   className="h-8 text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold"
                   onClick={() => {
                     setIsGenerateReportModalOpen(false);
-                    toast({
-                      title: "Governance Dossier Generated",
-                      description: `Package Magnertia_Internal_Governance_${reportDateRange.replace(/\s+/g, "_")}.pdf ready for download.`,
-                    });
+                    void exportPageReport("Generate & Download Package", "pdf", "page");
                   }}
                 >
                   Generate & Download Package

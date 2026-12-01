@@ -30,7 +30,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 
 import { cn } from "@/lib/utils";
-import { savePageState } from "@/lib/pageActions";
+import { savePageState, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute("/state/state-government/license-permit-management")({
   head: () => ({
@@ -179,11 +179,17 @@ export function LicenseManagementPage() {
   };
 
   const handleAddToRegister = () => {
-    toast.success("License entry staged in active compliance register.");
+    savePageForm("Add to Register");
   };
 
   const handleCopyRegister = () => {
-    toast.success("Full register table format copied to clipboard.");
+    const text = Array.from(document.querySelectorAll<HTMLTableRowElement>("main table tr"))
+      .map((tr) => Array.from(tr.cells).map((c) => c.innerText.trim()).join("\t"))
+      .join("\n");
+    if (!text.trim()) return void toast.info("There is no register table on this page to copy yet.");
+    void navigator.clipboard
+      ?.writeText(text)
+      .then(() => toast.success("Register copied to the clipboard."), () => toast.error("Couldn't copy the register."));
   };
 
   return (

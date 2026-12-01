@@ -42,6 +42,7 @@ import {
 } from "lucide-react";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/administration-management/document-control-management")({
   head: () => ({
     meta: [
@@ -186,7 +187,7 @@ function DocumentControlManagementPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => showNotification("Document preview viewer opened.")}
+              onClick={() => openPageViewer("Preview Document")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5 text-primary" />
@@ -194,7 +195,7 @@ function DocumentControlManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("New version draft v1.3 created.")}
+              onClick={() => savePageForm("Create Version")}
               className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5 text-emerald-600" />
@@ -202,7 +203,7 @@ function DocumentControlManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Document Master record saved successfully.")}
+              onClick={() => void savePageState("Document Master record saved")}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
@@ -210,7 +211,7 @@ function DocumentControlManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("Submitted for Compliance & Management Approval.")}
+              onClick={() => void savePageState("Submit for Approval")}
               className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white shadow-xs hover:bg-emerald-700 transition-colors cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
@@ -779,10 +780,10 @@ function DocumentControlManagementPage() {
                   </thead>
                   <tbody className="divide-y divide-border/50 text-[11px]">
                     {[
-                      { time: "15 Apr 2024, 10:30 AM", user: "Amit Verma (Publish Lead)", act: "Published revision v1.2 to production portal", ver: "v1.2", status: "Verified SHA-256" },
+                      { time: "15 Apr 2024, 10:30 AM", user: "Publish Lead", act: "Published revision v1.2 to production portal", ver: "v1.2", status: "Verified SHA-256" },
                       { time: "12 Apr 2024, 04:15 PM", user: "Anita Deshmukh (Compliance)", act: "Approved legal compliance review stage", ver: "v1.2", status: "Verified SHA-256" },
-                      { time: "10 Apr 2024, 02:00 PM", user: "Vikram Singh (Author)", act: "Drafted minor updates to financial approval limits", ver: "v1.2", status: "Verified SHA-256" },
-                      { time: "01 Jan 2024, 09:00 AM", user: "Rahul Sharma (Admin)", act: "Published baseline version v1.0", ver: "v1.0", status: "Verified SHA-256" },
+                      { time: "10 Apr 2024, 02:00 PM", user: "Author", act: "Drafted minor updates to financial approval limits", ver: "v1.2", status: "Verified SHA-256" },
+                      { time: "01 Jan 2024, 09:00 AM", user: "Admin", act: "Published baseline version v1.0", ver: "v1.0", status: "Verified SHA-256" },
                     ].map((log, idx) => (
                       <tr key={idx} className="hover:bg-muted/30 transition-colors">
                         <td className="py-2 px-2 font-mono text-muted-foreground">{log.time}</td>
@@ -918,7 +919,7 @@ function DocumentControlManagementPage() {
             <span className="text-rose-500 font-bold">W</span> (Workflow)
           </div>
           <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">Amit Verma</span> | Created By: <span className="font-sans font-semibold text-foreground">Amit Verma</span>
+            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
           </div>
         </div>
       </div>

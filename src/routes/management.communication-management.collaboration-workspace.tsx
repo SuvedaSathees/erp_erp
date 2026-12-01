@@ -52,6 +52,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { useViewer, initials } from "@/lib/viewer";
+import { savePageState, openPageViewer, openPageFiles, savePageForm } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/communication-management/collaboration-workspace")({
   head: () => ({
     meta: [
@@ -162,11 +163,10 @@ function CollaborationWorkspacePage() {
         <CommunicationSubmoduleHeader
           icon={FolderKanban}
           title={MOCK_WORKSPACE_DETAILS.name || "Collaboration Workspace"}
-          code="WSP-2026-001"
           version="v1.0"
           status={MOCK_WORKSPACE_DETAILS.status || "Active"}
           onSave={() => showToast("Workspace state synchronized")}
-          onSubmit={() => showToast("Workspace deliverables submitted for milestone review")}
+          onSubmit={() => void savePageState("Workspace deliverables submitted for milestone review")}
           onGenerateReport={() => showToast("Exporting Workspace execution summary")}
           moreActions={[
             {
@@ -221,7 +221,7 @@ function CollaborationWorkspacePage() {
 
             {/* 4. Upcoming Meetings */}
             <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
                 <Calendar className="h-5 w-5" />
               </div>
               <div>
@@ -263,7 +263,7 @@ function CollaborationWorkspacePage() {
                 <div className="flex items-center justify-between pb-1 border-b">
                   <h4 className="font-bold text-slate-900">Workspace Details</h4>
                   <button
-                    onClick={() => showToast("Edit Workspace Details")}
+                    onClick={() => openPageViewer("Edit")}
                     className="text-blue-600 hover:underline flex items-center gap-1 font-semibold text-[11px]"
                   >
                     <Edit2 className="h-3 w-3" /> Edit
@@ -383,37 +383,37 @@ function CollaborationWorkspacePage() {
                 <h4 className="font-bold text-slate-900 pb-1 border-b">Quick Actions</h4>
                 <div className="grid grid-cols-2 gap-2">
                   <button
-                    onClick={() => showToast("Create Task Dialog")}
+                    onClick={() => openPageViewer("Create Task")}
                     className="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
                     <CheckSquare className="h-3.5 w-3.5 text-blue-600" /> Create Task
                   </button>
                   <button
-                    onClick={() => showToast("Schedule Meeting Dialog")}
+                    onClick={() => openPageViewer("Schedule Meeting")}
                     className="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
                     <Calendar className="h-3.5 w-3.5 text-emerald-600" /> Schedule Meeting
                   </button>
                   <button
-                    onClick={() => showToast("Document Upload Dialog")}
+                    onClick={() => openPageFiles("Upload Document")}
                     className="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
                     <Upload className="h-3.5 w-3.5 text-blue-600" /> Upload Document
                   </button>
                   <button
-                    onClick={() => showToast("Start New Discussion")}
+                    onClick={() => openPageViewer("Start Discussion")}
                     className="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
                     <MessageSquare className="h-3.5 w-3.5 text-amber-600" /> Start Discussion
                   </button>
                   <button
-                    onClick={() => showToast("Create Workspace Poll")}
+                    onClick={() => openPageViewer("Create Poll")}
                     className="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
-                    <BarChart2 className="h-3.5 w-3.5 text-purple-600" /> Create Poll
+                    <BarChart2 className="h-3.5 w-3.5 text-sky-600" /> Create Poll
                   </button>
                   <button
-                    onClick={() => showToast("Share Status Update")}
+                    onClick={() => openPageViewer("Share Update")}
                     className="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1.5 font-medium text-slate-700 text-[11px]"
                   >
                     <Share2 className="h-3.5 w-3.5 text-teal-600" /> Share Update
@@ -447,35 +447,35 @@ function CollaborationWorkspacePage() {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => showToast("Attaching Media")}
+                      onClick={() => openPageFiles("Photo/Video")}
                       className="flex items-center gap-1 text-slate-600 hover:text-slate-900 font-medium px-2 py-1"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-emerald-600" /> Photo/Video
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("Attaching Document")}
+                      onClick={() => openPageFiles("Document")}
                       className="flex items-center gap-1 text-slate-600 hover:text-slate-900 font-medium px-2 py-1"
                     >
                       <FileText className="h-3.5 w-3.5 text-blue-600" /> Document
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("Creating Poll")}
+                      onClick={() => savePageForm("Poll")}
                       className="flex items-center gap-1 text-slate-600 hover:text-slate-900 font-medium px-2 py-1"
                     >
                       <BarChart2 className="h-3.5 w-3.5 text-amber-600" /> Poll
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("Linking Meeting")}
+                      onClick={() => openPageViewer("Meeting")}
                       className="flex items-center gap-1 text-slate-600 hover:text-slate-900 font-medium px-2 py-1"
                     >
-                      <Calendar className="h-3.5 w-3.5 text-purple-600" /> Meeting
+                      <Calendar className="h-3.5 w-3.5 text-sky-600" /> Meeting
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("Tag People")}
+                      onClick={() => openPageViewer("Tag People")}
                       className="flex items-center gap-1 text-slate-600 hover:text-slate-900 font-medium px-2 py-1"
                     >
                       <Users className="h-3.5 w-3.5 text-slate-500" /> Tag People
@@ -523,7 +523,7 @@ function CollaborationWorkspacePage() {
                   <div key={post.id} className="bg-white rounded-xl border border-slate-200/80 shadow-xs p-5 space-y-4">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-full bg-linear-to-br from-purple-600 to-indigo-700 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                        <div className="h-10 w-10 rounded-full bg-linear-to-br from-sky-600 to-indigo-700 text-white font-bold text-xs flex items-center justify-center shrink-0">
                           {post.authorAvatar}
                         </div>
                         <div>
@@ -636,7 +636,7 @@ function CollaborationWorkspacePage() {
                         <span>Like</span>
                       </button>
                       <button
-                        onClick={() => showToast("Opening discussion thread")}
+                        onClick={() => openPageViewer("Opening discussion thread")}
                         className="p-2 rounded-lg hover:bg-slate-50 flex items-center justify-center gap-1.5"
                       >
                         <MessageSquare className="h-4 w-4" />
@@ -650,7 +650,7 @@ function CollaborationWorkspacePage() {
                         <span>Share</span>
                       </button>
                       <button
-                        onClick={() => showToast("Saved to project bookmarks")}
+                        onClick={() => void savePageState("Saved to project bookmarks")}
                         className="p-2 rounded-lg hover:bg-slate-50 flex items-center justify-center gap-1.5"
                       >
                         <Bookmark className="h-4 w-4" />
@@ -669,7 +669,7 @@ function CollaborationWorkspacePage() {
                 <div className="flex items-center justify-between pb-1 border-b">
                   <h4 className="font-bold text-slate-900 text-xs">Upcoming Meetings</h4>
                   <button
-                    onClick={() => showToast("Viewing All Scheduled Meetings")}
+                    onClick={() => openPageViewer("Viewing All Scheduled Meetings")}
                     className="text-blue-600 font-semibold text-[11px] hover:underline"
                   >
                     View All
@@ -688,7 +688,7 @@ function CollaborationWorkspacePage() {
                         </div>
                       </div>
                       <button
-                        onClick={() => showToast(`Joining ${m.title}...`)}
+                        onClick={() => openPageViewer("Join")}
                         className="px-3 py-1 rounded bg-blue-600 text-white font-bold text-[10px] hover:bg-blue-700 shrink-0 transition cursor-pointer"
                       >
                         Join
@@ -705,7 +705,7 @@ function CollaborationWorkspacePage() {
                   <div className="flex items-center gap-2">
                     <button className="text-blue-600 font-semibold text-[11px] hover:underline">View All</button>
                     <button
-                      onClick={() => showToast("New Task Dialog")}
+                      onClick={() => openPageViewer("New Task")}
                       className="px-2 py-0.5 rounded bg-blue-600 text-white font-bold text-[10px] hover:bg-blue-700"
                     >
                       + New Task
@@ -764,7 +764,7 @@ function CollaborationWorkspacePage() {
                   <div className="flex items-center gap-2">
                     <button className="text-blue-600 font-semibold text-[11px] hover:underline">View All</button>
                     <button
-                      onClick={() => showToast("File Upload Dialog")}
+                      onClick={() => openPageFiles("Upload")}
                       className="text-blue-600 font-semibold text-[11px] hover:underline"
                     >
                       + Upload

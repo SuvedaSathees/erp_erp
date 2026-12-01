@@ -67,7 +67,7 @@ import {
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
-import { openPageFiles, savePageState } from "@/lib/pageActions";
+import { openPageFiles, savePageState, savePageForm } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 export const Route = createFileRoute("/management/procurement-management/tender-management")({
@@ -246,7 +246,7 @@ function TenderManagementPage() {
   };
 
   const handleCreateContract = () => {
-    toast.success("Contract & Purchase Order generated for ElectroMex Solutions Pvt. Ltd.!");
+    savePageForm("Confirm Contract Execution");
     setShowContractModal(false);
   };
 
@@ -706,15 +706,15 @@ function TenderManagementPage() {
                     <tr>
                       <th className="py-3 px-4 w-48 bg-muted/70">Evaluation Parameter</th>
                       <th className="py-3 px-4 text-center bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 border-x border-border">
-                        <div>ElectroMax Solutions</div>
+                        <div>—</div>
                         <div className="text-[10px] font-normal text-muted-foreground">(Bidder A - L1 Recommended)</div>
                       </th>
                       <th className="py-3 px-4 text-center border-r border-border">
-                        <div>PowerGrid Components</div>
+                        <div>—</div>
                         <div className="text-[10px] font-normal text-muted-foreground">(Bidder B - L2)</div>
                       </th>
                       <th className="py-3 px-4 text-center">
-                        <div>VoltTech Engineers</div>
+                        <div>—</div>
                         <div className="text-[10px] font-normal text-muted-foreground">(Bidder C - L3)</div>
                       </th>
                     </tr>
@@ -761,7 +761,7 @@ function TenderManagementPage() {
                   <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs space-y-2 mt-3">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-emerald-800 dark:text-emerald-200">Recommended Vendor:</span>
-                      <strong className="text-emerald-700 dark:text-emerald-300 font-extrabold text-sm">ElectroMax Solutions</strong>
+                      <strong className="text-emerald-700 dark:text-emerald-300 font-extrabold text-sm">—</strong>
                     </div>
                     <div className="flex items-center justify-between text-muted-foreground">
                       <span>Evaluated Award Value:</span>
@@ -960,7 +960,7 @@ function TenderManagementPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("New tender created successfully!");
+                    savePageForm("Save & Configure BOQ");
                     setShowNewTenderModal(false);
                   }}
                   className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 cursor-pointer"
@@ -994,7 +994,7 @@ function TenderManagementPage() {
                 <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 space-y-1">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Awarded Bidder (L1):</span>
-                    <strong className="text-foreground">ElectroMex Solutions Pvt. Ltd.</strong>
+                    <strong className="text-foreground">—</strong>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Contract Number:</span>

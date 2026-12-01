@@ -658,7 +658,7 @@ export function ProductStrategyFormPage({
                 <Card id="sec-portfolio" className="border-border/80 shadow-xs bg-card overflow-hidden rounded-xl">
                   <CardHeader className="pb-3 border-b border-border/50 bg-slate-50/50 dark:bg-slate-900/50">
                     <div className="flex items-center gap-2.5">
-                      <div className="h-8 w-8 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20 shadow-2xs">
+                      <div className="h-8 w-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/20 shadow-2xs">
                         <Layers className="h-4 w-4" />
                       </div>
                       <div>

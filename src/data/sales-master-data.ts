@@ -78,7 +78,7 @@ export const SALES_CHANNELS_MASTER = [
   { id: "CH-02", name: "Direct Enterprise & CPO", share: "30%", defaultMargin: "32.0%", color: "#22C55E" },
   { id: "CH-03", name: "Master Distributors", share: "18%", defaultMargin: "20.0%", color: "#0284C7" },
   { id: "CH-04", name: "Govt / GeM Tenders", share: "8%", defaultMargin: "35.0%", color: "#F59E0B" },
-  { id: "CH-05", name: "Global Exports", share: "4%", defaultMargin: "38.0%", color: "#8B5CF6" },
+  { id: "CH-05", name: "Global Exports", share: "4%", defaultMargin: "38.0%", color: "#0EA5E9" },
 ];
 
 export const SALES_REGIONS_MASTER = [

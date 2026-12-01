@@ -25,6 +25,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/missions")({
   head: () => ({
     meta: [
@@ -234,9 +235,7 @@ function MissionsPage() {
   };
 
   const handlePreview = () => {
-    toast.info("Mission Record Preview", {
-      description: `Mission: ${missionName || "Not entered"} | Progress: ${progress}% | Status: ${workflowStatus}`,
-    });
+    openPageViewer("Preview Record");
   };
 
   const handleReset = () => {

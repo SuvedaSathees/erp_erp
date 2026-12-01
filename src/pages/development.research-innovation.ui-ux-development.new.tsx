@@ -94,7 +94,7 @@ import {
 import { cn } from "@/lib/utils";
 import { AppShell } from "@/components/erp/AppShell";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, savePageForm } from "@/lib/pageActions";
 
 /* ===========================================================================
    Browser File Download Helper
@@ -319,11 +319,13 @@ export function UiUxDevelopmentNewPage({
 
   const handleDownloadDoc = (doc: { label: string; filename: string; size?: string }) => {
     const content = `UI/UX SPECIFICATION ARTIFACT\n\nTitle: ${doc.label}\nFile: ${doc.filename}\nSize: ${doc.size || "Standard"}\nProject: ${record.uiUxProjectName} (${record.uiUxDevelopmentId})\nDesign System: ${record.designSystemVersion || "Magnertia Design System (v3.2)"}\nStatus: Approved Engineering Baseline v2.1.0\nExport Date: ${new Date().toISOString()}`;
+
     triggerBrowserDownload((doc.filename || "uiux_spec").replace(/\.[^/.]+$/, "") + ".txt", content, "text/plain");
     void downloadAttachment(doc);
   };
 
   const handleExportReport = () => {
+
     const content = `=====================================================
 UI/UX DEVELOPMENT SPECIFICATION: ${record.uiUxProjectName}
 =====================================================
@@ -367,54 +369,6 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
   };
 
   const handleExportTokensJson = () => {
-    const tokens = {
-      name: "Magnertia EV Design Tokens",
-      version: "3.2.0",
-      color: {
-        brand: {
-          primary: "#0284c7",
-          secondary: "#059669",
-          accent: "#9333ea",
-          neutral: "#0f172a",
-        },
-        semantic: {
-          success: "#10b981",
-          warning: "#f59e0b",
-          error: "#ef4444",
-          info: "#3b82f6",
-        },
-      },
-      typography: {
-        fontFamily: {
-          heading: "Poppins, sans-serif",
-          body: "Inter, sans-serif",
-          mono: "JetBrains Mono, monospace",
-        },
-        fontSize: {
-          xs: "0.75rem",
-          sm: "0.875rem",
-          base: "1rem",
-          lg: "1.125rem",
-          xl: "1.25rem",
-          "2xl": "1.5rem",
-          "3xl": "1.875rem",
-        },
-      },
-      spacing: {
-        1: "0.25rem",
-        2: "0.5rem",
-        3: "0.75rem",
-        4: "1rem",
-        6: "1.5rem",
-        8: "2rem",
-      },
-      accessibility: {
-        standard: "WCAG 2.2 AA",
-        minimumContrast: "4.5:1",
-        focusRing: "2px solid #0284c7",
-      },
-    };
-    triggerBrowserDownload("magnertia_design_tokens_v3.2.json", JSON.stringify(tokens, null, 2), "application/json");
     void exportPageReport("Design Tokens", "json");
   };
 
@@ -732,7 +686,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                       <Download className="mr-2 h-4 w-4 text-primary" /> Export Dossier (.TXT)
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={handleExportTokensJson} className="cursor-pointer">
-                      <FileCode className="mr-2 h-4 w-4 text-purple-600" /> Export Tokens JSON
+                      <FileCode className="mr-2 h-4 w-4 text-sky-600" /> Export Tokens JSON
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => copyToClipboard(JSON.stringify(record, null, 2), "Record JSON")} className="cursor-pointer">
                       <Copy className="mr-2 h-4 w-4" /> Copy Raw JSON
@@ -936,7 +890,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                         <Badge key={platform} variant="secondary" className="px-3 py-1 text-xs gap-1 font-medium">
                           {platform === "Web App" && <Monitor className="h-3 w-3 text-blue-500" />}
                           {platform === "Android" && <Smartphone className="h-3 w-3 text-emerald-500" />}
-                          {platform === "iOS" && <Smartphone className="h-3 w-3 text-purple-500" />}
+                          {platform === "iOS" && <Smartphone className="h-3 w-3 text-sky-500" />}
                           {platform}
                         </Badge>
                       ))}
@@ -1000,7 +954,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="p-2 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                      <div className="p-2 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
                         <Layers className="w-4 h-4" />
                       </div>
                       <h3 className="font-bold text-sm text-foreground">Information Architecture</h3>
@@ -1022,7 +976,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                     }}
                     className="w-full text-xs font-semibold gap-1.5 cursor-pointer hover:bg-muted"
                   >
-                    <FolderTreeIcon className="w-3.5 h-3.5 text-purple-600" />
+                    <FolderTreeIcon className="w-3.5 h-3.5 text-sky-600" />
                     View Sitemap & Hierarchy
                   </Button>
                 </div>
@@ -1435,7 +1389,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-border/80">
               <div>
                 <h2 className="text-base font-bold flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-purple-600" />
+                  <Layers className="h-4 w-4 text-sky-600" />
                   Information Architecture & Sitemap Hierarchy (25 Pages)
                 </h2>
                 <p className="text-xs text-muted-foreground">
@@ -1855,7 +1809,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
               <CardHeader className="p-4 sm:p-5 pb-3 border-b border-border/40 flex flex-row items-center justify-between">
                 <div>
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <UserCheck className="h-4 w-4 text-purple-600" />
+                    <UserCheck className="h-4 w-4 text-sky-600" />
                     Multi-Disciplinary Design Review & Sign-Off Board
                   </CardTitle>
                   <CardDescription className="text-xs">
@@ -1874,7 +1828,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                   <Button
                     size="sm"
                     onClick={() => setIsReviewDecisionOpen(true)}
-                    className="h-7 text-xs gap-1.5 cursor-pointer bg-purple-600 hover:bg-purple-700 text-white font-semibold"
+                    className="h-7 text-xs gap-1.5 cursor-pointer bg-sky-600 hover:bg-sky-700 text-white font-semibold"
                   >
                     <UserCheck className="h-3.5 w-3.5" /> Sign-off / Record Decision
                   </Button>
@@ -1909,7 +1863,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                               "px-2 py-0.5 rounded-full text-[10px] font-bold border transition-all cursor-pointer",
                               isApproved && "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30",
                               isCond && "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30",
-                              isPending && "bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30",
+                              isPending && "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30",
                               isRejected && "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30"
                             )}
                             title="Click to cycle decision"
@@ -2049,7 +2003,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
           <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle className="text-sm font-bold flex items-center gap-2">
-                <UserCheck className="h-4 w-4 text-purple-600" />
+                <UserCheck className="h-4 w-4 text-sky-600" />
                 Executive UI/UX Review Sign-off
               </DialogTitle>
               <DialogDescription className="text-xs">
@@ -2095,7 +2049,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                 size="sm"
                 onClick={handleReviewDecisionSubmit}
                 disabled={reviewDecisionMutation.isPending}
-                className="h-8 text-xs bg-purple-600 hover:bg-purple-700 text-white cursor-pointer font-semibold"
+                className="h-8 text-xs bg-sky-600 hover:bg-sky-700 text-white cursor-pointer font-semibold"
               >
                 {reviewDecisionMutation.isPending ? "Submitting..." : "Confirm & Sign Off"}
               </Button>
@@ -2225,7 +2179,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
                 size="sm"
                 onClick={() => {
                   setIsEditObjectivesOpen(false);
-                  toast.success("Updated project objectives & business goals.");
+                  savePageForm("Save Changes");
                 }}
                 className="h-8 text-xs bg-primary text-white cursor-pointer"
               >
@@ -2472,7 +2426,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
               <p className="text-emerald-400 font-bold">=== MAGNERTIA DESIGN TOKENS V3.2 ===</p>
               <p>--color-primary: #0284c7;</p>
               <p>--color-secondary: #059669;</p>
-              <p>--color-accent: #9333ea;</p>
+              <p>--color-accent: #0284c7;</p>
               <p>--font-heading: 'Poppins', sans-serif;</p>
               <p>--font-body: 'Inter', sans-serif;</p>
               <p>--wcag-contrast-ratio: 4.5:1 (Passed AA);</p>
@@ -2543,7 +2497,7 @@ ${(record.reviewers || []).map((r) => `${r.role}: ${r.person} - ${r.decision} ($
             <DialogContent className="max-w-md">
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2 text-sm font-bold">
-                  <FolderTreeIcon className="h-4 w-4 text-purple-600" />
+                  <FolderTreeIcon className="h-4 w-4 text-sky-600" />
                   {selectedSitemapPage.title}
                 </DialogTitle>
                 <DialogDescription className="text-xs font-mono">

@@ -602,7 +602,7 @@ export function ProductRoadmapFormPage({
               <div className="card-soft p-5 bg-card border border-border/80 rounded-xl space-y-4 shadow-sm">
                 <div className="flex items-center justify-between border-b border-border/50 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <Sparkles className="h-4 w-4 text-purple-600" />
+                    <Sparkles className="h-4 w-4 text-sky-600" />
                     <h3 className="text-base font-bold text-foreground">Top Features ({formInput.features.length})</h3>
                   </div>
                   <button type="button" onClick={() => setActiveTab("features")} className="text-xs font-semibold text-primary hover:underline">
@@ -1242,7 +1242,7 @@ export function ProductRoadmapFormPage({
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-2 text-xs pt-2">
-            <p className="text-muted-foreground">• 2024-04-26: Submitted for Executive Review by Vikram Sharma.</p>
+            <p className="text-muted-foreground">• 2024-04-26: Submitted for Executive Review.</p>
             <p className="text-muted-foreground">• 2024-04-24: Risk Assessment score calculated (32/100).</p>
             <p className="text-muted-foreground">• 2024-04-22: Roadmap Planning stage completed.</p>
           </div>
@@ -1257,7 +1257,7 @@ export function ProductRoadmapFormPage({
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Layers className="h-5 w-5 text-purple-500" />
+              <Layers className="h-5 w-5 text-sky-500" />
               <span>Workflow History</span>
             </DialogTitle>
           </DialogHeader>

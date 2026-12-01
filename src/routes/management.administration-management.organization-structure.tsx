@@ -40,6 +40,8 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { savePageState } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute("/management/administration-management/organization-structure")({
   head: () => ({
     meta: [
@@ -294,7 +296,7 @@ function OrganizationStructurePage() {
 
               <button
                 type="button"
-                onClick={() => showNotification("Organization Structure record saved.")}
+                onClick={() => void savePageState("Organization Structure record saved")}
                 className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-blue-700 transition-colors cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
@@ -652,7 +654,7 @@ function OrganizationStructurePage() {
                     <span className="text-primary font-bold">RM</span>
                   </div>
                   <div className="min-w-0">
-                    <h5 className="text-xs font-bold text-foreground truncate">Rajeev Malhotra</h5>
+                    <h5 className="text-xs font-bold text-foreground truncate">—</h5>
                     <p className="text-[11px] text-muted-foreground truncate">Chief Executive Officer</p>
                   </div>
                 </div>
@@ -675,7 +677,7 @@ function OrganizationStructurePage() {
                       <div className="h-7 w-7 rounded-full bg-amber-500/20 text-amber-700 mx-auto flex items-center justify-center font-bold text-[10px] mb-1">
                         AV
                       </div>
-                      <h6 className="text-[11px] font-bold text-foreground truncate">Anita Verma</h6>
+                      <h6 className="text-[11px] font-bold text-foreground truncate">—</h6>
                       <p className="text-[9px] text-muted-foreground truncate">Chief Financial Officer</p>
                     </div>
 
@@ -710,7 +712,7 @@ function OrganizationStructurePage() {
                       <div className="h-7 w-7 rounded-full bg-emerald-500/20 text-emerald-700 mx-auto flex items-center justify-center font-bold text-[10px] mb-1">
                         SI
                       </div>
-                      <h6 className="text-[11px] font-bold text-foreground truncate">Sandeep Iyer</h6>
+                      <h6 className="text-[11px] font-bold text-foreground truncate">—</h6>
                       <p className="text-[9px] text-muted-foreground truncate">Chief Operating Officer</p>
                     </div>
 
@@ -745,7 +747,7 @@ function OrganizationStructurePage() {
                       <div className="h-7 w-7 rounded-full bg-blue-500/20 text-blue-700 mx-auto flex items-center justify-center font-bold text-[10px] mb-1">
                         VS
                       </div>
-                      <h6 className="text-[11px] font-bold text-foreground truncate">Vikram Singh</h6>
+                      <h6 className="text-[11px] font-bold text-foreground truncate">—</h6>
                       <p className="text-[9px] text-muted-foreground truncate">Chief Technology Officer</p>
                     </div>
 
@@ -780,7 +782,7 @@ function OrganizationStructurePage() {
                       <div className="h-7 w-7 rounded-full bg-rose-500/20 text-rose-700 mx-auto flex items-center justify-center font-bold text-[10px] mb-1">
                         MN
                       </div>
-                      <h6 className="text-[11px] font-bold text-foreground truncate">Meera Nair</h6>
+                      <h6 className="text-[11px] font-bold text-foreground truncate">—</h6>
                       <p className="text-[9px] text-muted-foreground truncate">Chief HR Officer</p>
                     </div>
 
@@ -815,7 +817,7 @@ function OrganizationStructurePage() {
                       <div className="h-7 w-7 rounded-full bg-orange-500/20 text-orange-700 mx-auto flex items-center justify-center font-bold text-[10px] mb-1">
                         AM
                       </div>
-                      <h6 className="text-[11px] font-bold text-foreground truncate">Arjun Mehta</h6>
+                      <h6 className="text-[11px] font-bold text-foreground truncate">—</h6>
                       <p className="text-[9px] text-muted-foreground truncate">Chief Sales Officer</p>
                     </div>
 
@@ -878,7 +880,7 @@ function OrganizationStructurePage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => showNotification("Org Chart downloaded.")}
+                  onClick={() => void exportPageReport(undefined, "pdf", "page")}
                   className="p-1.5 rounded-lg border border-border bg-background hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer shadow-2xs"
                   title="Download Chart"
                 >
@@ -1003,7 +1005,7 @@ function OrganizationStructurePage() {
                   <button
                     type="button"
                     onClick={() => {
-                      showNotification(`Unit '${selectedUnit.name}' properties updated successfully.`);
+                      void savePageState("Save Unit Changes");
                     }}
                     className="w-full py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-bold hover:bg-primary/90 cursor-pointer shadow-xs transition-colors"
                   >
@@ -1309,7 +1311,7 @@ function OrganizationStructurePage() {
           </div>
           <div className="flex items-center gap-4">
             <span>Last Modified: 15 May 2024 11:30 AM</span>
-            <span>Created By: Rahul Sharma</span>
+            <span>Created By: —</span>
           </div>
         </div>
       </div>

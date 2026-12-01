@@ -50,6 +50,7 @@ import {
 } from "recharts";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { openPageViewer, openPageFiles } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/crm-management/sales-pipeline-management")({
   head: () => ({
     meta: [
@@ -264,7 +265,7 @@ function SalesPipelineManagementPage() {
                   VS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Vikram Singh</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">Sales Director</div>
                 </div>
               </div>
@@ -541,7 +542,7 @@ function SalesPipelineManagementPage() {
                       <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                         4. Top Opportunities in Pipeline
                       </h3>
-                      <button onClick={() => showNotification("Viewing All Opportunities...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                      <button onClick={() => openPageViewer("View All Opportunities")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                         View All Opportunities
                       </button>
                     </div>
@@ -638,7 +639,7 @@ function SalesPipelineManagementPage() {
                       <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                         6. Recent Pipeline Activities
                       </h3>
-                      <button onClick={() => showNotification("Viewing All Activities...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                      <button onClick={() => openPageViewer("View All Activities")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                         View All Activities
                       </button>
                     </div>
@@ -692,7 +693,7 @@ function SalesPipelineManagementPage() {
                       <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                         7. Pipeline by Owner
                       </h3>
-                      <button onClick={() => showNotification("Viewing Detailed Report...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                      <button onClick={() => openPageViewer("View Detailed Report")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                         View Detailed Report
                       </button>
                     </div>
@@ -801,7 +802,7 @@ function SalesPipelineManagementPage() {
                     </div>
 
                     <button
-                      onClick={() => showNotification("Viewing Pipeline Analytics...")}
+                      onClick={() => openPageViewer("Viewing Pipeline Analytics")}
                       className="w-full py-2.5 bg-primary hover:bg-primary/90 text-white font-bold text-xs rounded-lg shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
                       <BarChart3 className="h-4 w-4" />
@@ -887,7 +888,7 @@ function SalesPipelineManagementPage() {
                 <button
                   onClick={() => {
                     setIsImportOpen(false);
-                    showNotification("Pipeline opportunities imported successfully!");
+                    openPageFiles("Start Import");
                   }}
                   className="px-4 py-1.5 text-xs bg-primary text-white font-bold rounded shadow-xs"
                 >

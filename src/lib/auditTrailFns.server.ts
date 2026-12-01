@@ -11,13 +11,13 @@ const MODULE_COLORS: Record<string, string> = {
   "Accounts Receivable": "#10B981",
   "Cash & Bank": "#F59E0B",
   "Tax Management": "#EC4899",
-  "Fixed Assets": "#8B5CF6",
+  "Fixed Assets": "#0EA5E9",
   "Budgeting": "#06B6D4",
   "Cost Centers": "#F97316",
   "Jig Development": "#6366F1",
   "Factory Layout": "#14B8A6",
   "Capacity Planning": "#84CC16",
-  "Work Instructions": "#A855F7",
+  "Work Instructions": "#0EA5E9",
   "SOP Management": "#E11D48",
 };
 

@@ -38,7 +38,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { SalesManagementTabBar } from "@/components/erp/SalesManagementTabBar";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
-import { emailPageReport } from "@/lib/pageActions";
+import { emailPageReport, savePageForm } from "@/lib/pageActions";
 
 export const Route = createFileRoute(
   "/management/sales-management/sales-orders"
@@ -201,7 +201,7 @@ function SalesOrdersComponent() {
     setStepperSteps((prev) =>
       prev.map((s) => (s.id === 4 ? { ...s, status: "completed" } : s.id === 5 ? { ...s, status: "current" } : s))
     );
-    toast.success("Warehouse Pick List WH-PK-891 created & assigned to Coimbatore Regional Depot team!");
+    savePageForm("Request");
   };
 
   const filteredItems = items.filter((item) =>

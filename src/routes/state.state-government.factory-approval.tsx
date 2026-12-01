@@ -24,6 +24,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/factory-approval")({
   head: () => ({
     meta: [
@@ -237,9 +238,7 @@ function FactoryApprovalPage() {
   };
 
   const handlePreview = () => {
-    toast.info("Factory Approval Record Preview", {
-      description: `Factory: ${company} | Activity: ${manufacturingActivity} | Status: ${applicationStatus}`,
-    });
+    openPageViewer("Preview Record");
   };
 
   const handleReset = () => {

@@ -68,6 +68,7 @@ export const SERVER_FN_ACCESS: Record<string, string> = {
   "trainingMaterialsFns.server.ts": "knowledge",
   "valuePropositionFns.server.ts": "business-development",
   "vendorEcosystemFns.server.ts": "business-development",
+  "vendorFns.server.ts": "procurement",
   "vendorRiskFns.server.ts": "risk-compliance",
   "wikiFns.server.ts": "knowledge",
 };

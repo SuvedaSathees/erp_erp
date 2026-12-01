@@ -375,7 +375,7 @@ export const ComplianceFilingsPanel = memo(function ComplianceFilingsPanel() {
               ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
               : filing.status === "Pending Review"
               ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
-              : "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20";
+              : "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20";
 
           return (
             <div

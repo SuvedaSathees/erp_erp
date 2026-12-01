@@ -39,6 +39,8 @@ import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 import { mockWaterManagement } from "@/services/sustainabilityManagementService";
 
+import { savePageForm, openPageViewer } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 function WaterManagementPage() {
   const { data: dbRecord } = useQuery({
     queryKey: ["sustainability-management", "record"],
@@ -84,7 +86,6 @@ function WaterManagementPage() {
         <SustainabilitySubmoduleHeader
           icon={Droplet}
           title="Water Management"
-          code="WM-2026-001"
           programName="Zero Liquid Discharge & Circular Water"
           version="v1.0"
           status="Active"
@@ -154,7 +155,7 @@ function WaterManagementPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Water Intensity</span>
-              <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                 <Activity className="h-4 w-4" />
               </div>
             </div>
@@ -226,7 +227,7 @@ function WaterManagementPage() {
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
                 <span className="text-slate-500">Water Owner:</span>
-                <span className="text-slate-900 font-semibold">Arun Kumar</span>
+                <span className="text-slate-900 font-semibold">—</span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
                 <span className="text-slate-500">Coordinator:</span>
@@ -286,7 +287,7 @@ function WaterManagementPage() {
           <div className="lg:col-span-3 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">Water Source Mix (FY 2026)</h3>
             <div className="py-2 flex flex-col items-center justify-center">
-              <div className="h-24 w-24 rounded-full border-6 border-blue-500 border-t-teal-400 border-r-emerald-500 border-b-purple-500 flex flex-col items-center justify-center">
+              <div className="h-24 w-24 rounded-full border-6 border-blue-500 border-t-teal-400 border-r-emerald-500 border-b-sky-500 flex flex-col items-center justify-center">
                 <span className="text-xs font-bold text-slate-900">—</span>
                 <span className="text-[9px] text-slate-500">ML Intake</span>
               </div>
@@ -310,7 +311,7 @@ function WaterManagementPage() {
                 <strong className="text-slate-900">—</strong>
               </div>
               <div className="flex justify-between text-slate-700 p-1 rounded bg-slate-50 border border-slate-100">
-                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-purple-500" /> Treated WW</span>
+                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-sky-500" /> Treated WW</span>
                 <strong className="text-slate-900">—</strong>
               </div>
             </div>
@@ -323,7 +324,7 @@ function WaterManagementPage() {
           <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h3 className="text-sm font-bold text-slate-900">Recent Water Data</h3>
-              <button onClick={() => showToast("Opened full water logs ledger.")} className="text-xs text-blue-600 font-semibold hover:underline">
+              <button onClick={() => openPageViewer("View All")} className="text-xs text-blue-600 font-semibold hover:underline">
                 View All
               </button>
             </div>
@@ -423,21 +424,21 @@ function WaterManagementPage() {
             <div className="relative h-44 w-full rounded-xl bg-slate-50 border border-slate-200 overflow-hidden flex items-center justify-center p-4">
               <div className="grid grid-cols-3 gap-3 w-full text-center text-xs">
                 <div
-                  onClick={() => { setSelectedMeterPin("WM-PL-001"); showToast("Main Plant Water Meter: 125.4 m3 (Normal)"); }}
+                  onClick={() => { setSelectedMeterPin("WM-PL-001"); void 0; }}
                   className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-emerald-500 cursor-pointer transition-all"
                 >
                   <div className="text-emerald-700 font-bold">Main Plant</div>
                   <div className="text-[10px] text-slate-500 font-mono">—</div>
                 </div>
                 <div
-                  onClick={() => { setSelectedMeterPin("WM-ETP-001"); showToast("ETP Recycling Unit: 52.1 m3 (Active Recirculation)"); }}
+                  onClick={() => { setSelectedMeterPin("WM-ETP-001"); void 0; }}
                   className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-blue-500 cursor-pointer transition-all"
                 >
                   <div className="text-blue-700 font-bold">ETP Plant</div>
                   <div className="text-[10px] text-slate-500 font-mono">—</div>
                 </div>
                 <div
-                  onClick={() => { setSelectedMeterPin("WM-RD-001"); showToast("R&D Block Cooling Loop: 24.8 m3 (Normal)"); }}
+                  onClick={() => { setSelectedMeterPin("WM-RD-001"); void 0; }}
                   className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-cyan-500 cursor-pointer transition-all"
                 >
                   <div className="text-cyan-700 font-bold">R&D Block</div>
@@ -465,7 +466,7 @@ function WaterManagementPage() {
               </div>
               <div className="space-y-2 text-xs text-center">
                 <div className="p-1.5 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-900 font-semibold">Consumed: 2.16 ML</div>
-                <div className="p-1.5 rounded-lg bg-purple-50 border border-purple-200 text-purple-900 font-semibold">Discharge: 0.62 ML</div>
+                <div className="p-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 font-semibold">Discharge: 0.62 ML</div>
                 <div className="p-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-semibold">Losses: 0.10 ML</div>
               </div>
             </div>
@@ -480,7 +481,7 @@ function WaterManagementPage() {
                   <div className="font-semibold text-slate-900">Water_Management_Report_FY2026.pdf</div>
                   <div className="text-[10px] text-slate-500">2.4 MB &bull; 28 Sep 2026</div>
                 </div>
-                <button onClick={() => showToast("Downloading Water Report PDF.")} className="p-1 text-slate-500 hover:text-blue-600">
+                <button onClick={() => void exportPageReport(undefined, "pdf", "page")} className="p-1 text-slate-500 hover:text-blue-600">
                   <Download className="h-4 w-4" />
                 </button>
               </div>
@@ -489,7 +490,7 @@ function WaterManagementPage() {
                   <div className="font-semibold text-slate-900">Water_Quality_Test_Report.pdf</div>
                   <div className="text-[10px] text-slate-500">1.8 MB &bull; 26 Sep 2026</div>
                 </div>
-                <button onClick={() => showToast("Downloading Quality Report.")} className="p-1 text-slate-500 hover:text-blue-600">
+                <button onClick={() => void exportPageReport(undefined, "pdf", "page")} className="p-1 text-slate-500 hover:text-blue-600">
                   <Download className="h-4 w-4" />
                 </button>
               </div>
@@ -534,7 +535,7 @@ function WaterManagementPage() {
               <button
                 onClick={() => {
                   setShowAddWaterModal(false);
-                  showToast("Water reading logged and balance updated.");
+                  savePageForm("Save Reading");
                 }}
                 className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
               >
@@ -584,7 +585,7 @@ function WaterManagementPage() {
               <button
                 onClick={() => {
                   setShowReportModal(false);
-                  showToast("Water Management Report generated and downloaded.");
+                  void exportPageReport("Generate & Download", "pdf", "page");
                 }}
                 className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
               >

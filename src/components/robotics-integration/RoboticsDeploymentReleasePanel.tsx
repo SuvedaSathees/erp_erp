@@ -79,7 +79,7 @@ export const RoboticsDeploymentReleasePanel: React.FC<RoboticsDeploymentReleaseP
         {/* Action 2: Register Robotic Assets */}
         <div className="p-3 bg-background border border-border rounded-lg space-y-2 flex flex-col justify-between">
           <div className="flex items-center gap-2">
-            <Wrench className="w-4 h-4 text-purple-500" />
+            <Wrench className="w-4 h-4 text-sky-500" />
             <span className="font-bold text-foreground">2. Register Robotic Assets</span>
           </div>
           <p className="text-[11px] text-muted-foreground">Register robot, EOAT, vision in Maintenance with PM plan.</p>
@@ -91,7 +91,7 @@ export const RoboticsDeploymentReleasePanel: React.FC<RoboticsDeploymentReleaseP
             <button
               disabled={!isAuthorized}
               onClick={() => onFireAction("registerRoboticAssets")}
-              className="w-full py-1.5 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white font-semibold rounded text-xs transition-colors"
+              className="w-full py-1.5 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-semibold rounded text-xs transition-colors"
             >
               Register Assets & PM
             </button>

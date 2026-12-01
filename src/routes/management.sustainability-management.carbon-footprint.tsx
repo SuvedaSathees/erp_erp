@@ -41,6 +41,8 @@ import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 import { mockCarbonFootprint } from "@/services/sustainabilityManagementService";
 
+import { savePageForm } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 function CarbonFootprintPage() {
   const { data: dbRecord } = useQuery({
     queryKey: ["sustainability-management", "record"],
@@ -85,7 +87,6 @@ function CarbonFootprintPage() {
         <SustainabilitySubmoduleHeader
           icon={Cloud}
           title="Carbon Footprint"
-          code="CF-2026-001"
           programName="Corporate GHG Accounting"
           version="v1.0"
           status="Active"
@@ -137,7 +138,7 @@ function CarbonFootprintPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Scope 2 (Energy)</span>
-              <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                 <Zap className="h-4 w-4" />
               </div>
             </div>
@@ -242,7 +243,7 @@ function CarbonFootprintPage() {
                   <label className="text-slate-500 text-[11px]">Carbon Owner</label>
                   <div className="flex items-center gap-1.5 p-1.5 bg-slate-50 border border-slate-200 rounded">
                     <span className="w-4 h-4 rounded-full bg-emerald-600 text-[9px] flex items-center justify-center text-white">AK</span>
-                    <span className="text-slate-800 font-medium">Arun Kumar</span>
+                    <span className="text-slate-800 font-medium">—</span>
                   </div>
                 </div>
                 <div>
@@ -291,8 +292,8 @@ function CarbonFootprintPage() {
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
                 <span className="text-slate-700">Business Travel: <strong>—</strong></span>
               </div>
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-purple-50/60 border border-purple-100">
-                <span className="w-2.5 h-2.5 rounded-full bg-purple-600 shrink-0" />
+              <div className="flex items-center gap-2 p-2 rounded-lg bg-sky-50/60 border border-sky-100">
+                <span className="w-2.5 h-2.5 rounded-full bg-sky-600 shrink-0" />
                 <span className="text-slate-700">Waste & Other: <strong>—</strong></span>
               </div>
             </div>
@@ -378,7 +379,7 @@ function CarbonFootprintPage() {
               <h3 className="text-sm font-bold text-slate-900">Emission Trend (tCO₂e)</h3>
               <div className="flex gap-2 text-[10px]">
                 <span className="text-blue-600 font-semibold">&bull; Scope 1</span>
-                <span className="text-purple-600 font-semibold">&bull; Scope 2</span>
+                <span className="text-sky-600 font-semibold">&bull; Scope 2</span>
                 <span className="text-amber-600 font-semibold">&bull; Scope 3</span>
                 <span className="text-emerald-700 font-bold">&bull; Total</span>
               </div>
@@ -389,7 +390,7 @@ function CarbonFootprintPage() {
                 <div key={p.year} className="flex-1 flex flex-col items-center gap-1.5">
                   <div className="w-full flex items-end justify-center gap-1 h-32">
                     <div style={{ height: `${(p.s1 / 1600) * 100}%` }} className="w-1.5 bg-blue-500 rounded-t" title={`Scope 1: ${p.s1}`} />
-                    <div style={{ height: `${(p.s2 / 1600) * 100}%` }} className="w-1.5 bg-purple-500 rounded-t" title={`Scope 2: ${p.s2}`} />
+                    <div style={{ height: `${(p.s2 / 1600) * 100}%` }} className="w-1.5 bg-sky-500 rounded-t" title={`Scope 2: ${p.s2}`} />
                     <div style={{ height: `${(p.s3 / 1600) * 100}%` }} className="w-1.5 bg-amber-500 rounded-t" title={`Scope 3: ${p.s3}`} />
                     <div style={{ height: `${(p.tot / 1600) * 100}%` }} className="w-2.5 bg-emerald-600 rounded-t" title={`Total: ${p.tot}`} />
                   </div>
@@ -433,7 +434,7 @@ function CarbonFootprintPage() {
                   <div className="font-semibold text-slate-900">Carbon_Footprint_Methodology_v2.0.pdf</div>
                   <div className="text-[10px] text-slate-500">2.4 MB &bull; 10 Sep 2026</div>
                 </div>
-                <button onClick={() => showToast("Downloading Carbon Methodology PDF.")} className="p-1 text-slate-500 hover:text-emerald-600">
+                <button onClick={() => void exportPageReport(undefined, "pdf", "page")} className="p-1 text-slate-500 hover:text-emerald-600">
                   <Download className="h-4 w-4" />
                 </button>
               </div>
@@ -442,7 +443,7 @@ function CarbonFootprintPage() {
                   <div className="font-semibold text-slate-900">Emission_Factor_Master.xlsx</div>
                   <div className="text-[10px] text-slate-500">1.1 MB &bull; 05 Sep 2026</div>
                 </div>
-                <button onClick={() => showToast("Downloading Emission Factor dataset.")} className="p-1 text-slate-500 hover:text-emerald-600">
+                <button onClick={() => void exportPageReport(undefined, "pdf", "page")} className="p-1 text-slate-500 hover:text-emerald-600">
                   <Download className="h-4 w-4" />
                 </button>
               </div>
@@ -528,7 +529,7 @@ function CarbonFootprintPage() {
               <button
                 onClick={() => {
                   setShowAddEmissionModal(false);
-                  showToast("Activity data logged and emission converted to CO2e.");
+                  savePageForm("Calculate & Save");
                 }}
                 className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold"
               >

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 
+import { openPageViewer } from "@/lib/pageActions";
 interface DefectSlice {
   label: string;
   percentage: number;
@@ -37,9 +38,7 @@ export function NcrDefectCategoryDonutCard() {
         <button
           type="button"
           onClick={() =>
-            toast.info("Defect Category Pareto Breakdown", {
-              description: "Showing historical defect category distribution across all active lots.",
-            })
+            openPageViewer("Defect Category Pareto Breakdown")
           }
           className="text-xs text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1 cursor-pointer transition-colors"
         >

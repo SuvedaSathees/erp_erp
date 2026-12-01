@@ -319,7 +319,7 @@ function QualityPlanningPage() {
 
                     <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border text-xs">
                       <span className="text-muted-foreground text-[11px]">
-                        Engineering Lead: <strong>Dr. Arun Varma</strong> • Review Cycle: REV 2.1
+                        Engineering Lead: <strong>—</strong> • Review Cycle: REV 2.1
                       </span>
                       <Button
                         size="sm"

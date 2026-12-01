@@ -144,7 +144,7 @@ function MassProductionReadinessNewPage() {
                     Line: <span className="font-bold text-foreground">Line-02</span>
                   </div>
                   <div>
-                    Pilot OEE: <span className="font-bold text-purple-600">—</span>
+                    Pilot OEE: <span className="font-bold text-sky-600">—</span>
                   </div>
                   <div>
                     Pilot FPY: <span className="font-bold text-emerald-600">—</span>

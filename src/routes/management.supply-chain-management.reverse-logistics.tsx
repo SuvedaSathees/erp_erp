@@ -319,7 +319,7 @@ function ReverseLogisticsPage() {
                   Schedule Pickup
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowReceivingModal(true)}>
-                  <Warehouse className="h-3.5 w-3.5 mr-2 text-purple-600" />
+                  <Warehouse className="h-3.5 w-3.5 mr-2 text-sky-600" />
                   Record Warehouse Receipt
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowInspectionModal(true)}>
@@ -499,7 +499,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Return Status</Label>
-                    <span className="text-[9px] bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 px-1 rounded font-mono">W</span>
+                    <span className="text-[9px] bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 px-1 rounded font-mono">W</span>
                   </div>
                   <Badge className="h-8 w-full justify-center text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-300 dark:border-amber-800">
                     {status}
@@ -792,7 +792,7 @@ function ReverseLogisticsPage() {
                                 "px-1.5 py-0.5 rounded text-[10px] font-bold",
                                 item.condition === "A" && "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
                                 item.condition === "B" && "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-                                item.condition === "C" && "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300"
+                                item.condition === "C" && "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300"
                               )}>
                                 {item.condition}
                               </span>
@@ -1050,7 +1050,7 @@ function ReverseLogisticsPage() {
                         <span className="font-semibold text-foreground">—</span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5">
-                        <div className="bg-purple-500 h-1.5 rounded-full" style={{ width: "0%" }} />
+                        <div className="bg-sky-500 h-1.5 rounded-full" style={{ width: "0%" }} />
                       </div>
                     </div>
 
@@ -1180,7 +1180,7 @@ function ReverseLogisticsPage() {
                       className="h-16 flex flex-col items-center justify-center gap-1 text-[10px] p-1 text-center hover:border-primary hover:text-primary transition-all"
                       onClick={() => setShowReceivingModal(true)}
                     >
-                      <Warehouse className="h-4 w-4 text-purple-600" />
+                      <Warehouse className="h-4 w-4 text-sky-600" />
                       <span>Record Receipt</span>
                     </Button>
 
@@ -1386,7 +1386,7 @@ function ReverseLogisticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowRequestModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("Return Request created!"); setShowRequestModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Create Request"); setShowRequestModal(false); }}>
               Create Request
             </Button>
           </DialogFooter>
@@ -1415,7 +1415,7 @@ function ReverseLogisticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowAuthorizeModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("RMA Authorized & Released to Carrier!"); setShowAuthorizeModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Authorize RMA"); setShowAuthorizeModal(false); }}>
               Authorize RMA
             </Button>
           </DialogFooter>
@@ -1447,7 +1447,7 @@ function ReverseLogisticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowPickupModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("Pickup scheduled successfully!"); setShowPickupModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Schedule Pickup"); setShowPickupModal(false); }}>
               Schedule Pickup
             </Button>
           </DialogFooter>
@@ -1483,7 +1483,7 @@ function ReverseLogisticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowReceivingModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("Receipt recorded into warehouse registry!"); setShowReceivingModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Save Receipt"); setShowReceivingModal(false); }}>
               Save Receipt
             </Button>
           </DialogFooter>
@@ -1515,7 +1515,7 @@ function ReverseLogisticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowInspectionModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("Inspection grade recorded!"); setShowInspectionModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Save Grading"); setShowInspectionModal(false); }}>
               Save Grading
             </Button>
           </DialogFooter>
@@ -1546,7 +1546,7 @@ function ReverseLogisticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowDispositionModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("Disposition routing order dispatched!"); setShowDispositionModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Confirm Disposition"); setShowDispositionModal(false); }}>
               Confirm Disposition
             </Button>
           </DialogFooter>
@@ -1576,7 +1576,7 @@ function ReverseLogisticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowRepairModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("Repair Work Order generated!"); setShowRepairModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Create Work Order"); setShowRepairModal(false); }}>
               Create Work Order
             </Button>
           </DialogFooter>
@@ -1606,7 +1606,7 @@ function ReverseLogisticsPage() {
           </div>
           <DialogFooter>
             <Button size="sm" variant="outline" onClick={() => setShowCreditModal(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => { toast.success("Credit Note CN-2026-007512 posted to Accounts Receivable!"); setShowCreditModal(false); }}>
+            <Button size="sm" onClick={() => { savePageForm("Post Credit Note"); setShowCreditModal(false); }}>
               Post Credit Note
             </Button>
           </DialogFooter>

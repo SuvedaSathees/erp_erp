@@ -57,7 +57,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for governance & measurement", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
     A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
     I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600 dark:text-purple-400" },
+    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
   };
 
@@ -295,8 +295,8 @@ function MarketingAnalyticsPage() {
                 </div>
 
                 <div className="p-4 rounded-xl border border-border/70 bg-card space-y-1">
-                  <div className="text-[11px] font-bold text-purple-600 uppercase">4. Sales Pipeline SQL</div>
-                  <div className="text-2xl font-black text-purple-600 font-mono">—</div>
+                  <div className="text-[11px] font-bold text-sky-600 uppercase">4. Sales Pipeline SQL</div>
+                  <div className="text-2xl font-black text-sky-600 font-mono">—</div>
                   <div className="text-[10px] text-emerald-600 font-semibold">38.7% SQL Conversion</div>
                 </div>
 
@@ -341,7 +341,7 @@ function MarketingAnalyticsPage() {
               <div className="card-soft p-4 lg:col-span-4 border-border/80 flex flex-col justify-between">
                 <div>
                   <h4 className="font-bold text-sm text-foreground mb-2 flex items-center gap-1.5">
-                    <Sparkles className="h-4 w-4 text-purple-600" />
+                    <Sparkles className="h-4 w-4 text-sky-600" />
                     AI Q4 Predictive Run Rate
                   </h4>
                   <p className="text-xs text-muted-foreground leading-relaxed">

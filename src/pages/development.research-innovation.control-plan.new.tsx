@@ -276,7 +276,7 @@ ${record.reviewers.map((r) => `${r.role}: ${r.person} - ${r.status} (${r.date ||
               <DialogTitle className="flex items-center gap-2 text-base font-bold">
                 {activeDetailsModal === "inspection" && <Sliders className="h-5 w-5 text-blue-600" />}
                 {activeDetailsModal === "process" && <ShieldCheck className="h-5 w-5 text-emerald-600" />}
-                {activeDetailsModal === "quality" && <CheckCircle2 className="h-5 w-5 text-purple-600" />}
+                {activeDetailsModal === "quality" && <CheckCircle2 className="h-5 w-5 text-sky-600" />}
                 {activeDetailsModal === "inspection" && "Inspection & Monitoring Specifications"}
                 {activeDetailsModal === "process" && "Shop Floor Process Control & Poka-Yoke"}
                 {activeDetailsModal === "quality" && "Quality Verification & PPAP Readiness"}

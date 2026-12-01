@@ -341,7 +341,7 @@ export const CATEGORY_BAR_DATA: CategoryDistributionItem[] = [
   { category: "Legal", count: 5, color: "#ef4444" },
   { category: "Environmental", count: 4, color: "#14b8a6" },
   { category: "Customer", count: 3, color: "#f43f5e" },
-  { category: "Internal", count: 2, color: "#8b5cf6" },
+  { category: "Internal", count: 2, color: "#0ea5e9" },
 ];
 
 // Section 12: AI Compliance Insights

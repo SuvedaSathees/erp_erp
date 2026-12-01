@@ -72,6 +72,8 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { savePageForm } from "@/lib/pageActions";
+import { VendorOptions } from "@/components/erp/VendorOptions";
 export const Route = createFileRoute("/management/procurement-management/vendor-evaluation")({
   head: () => ({
     meta: [
@@ -107,68 +109,6 @@ interface VendorOpenPO {
 
 // --- INITIAL MASTER DATA ---
 
-const EVALUATION_VENDORS = [
-  {
-    id: "SUP-000184",
-    name: "ElectroMax Solutions Pvt. Ltd.",
-    code: "EMS-184",
-    score: 88.5,
-    tier: "Preferred Supplier (Tier 1)",
-    badge: "Verified Supplier",
-    qualityScore: 92,
-    qualityPpm: "142 PPM",
-    otifScore: 88,
-    otifPercent: "94.8%",
-    priceScore: 85,
-    priceSavings: "-3.2% vs Benchmark",
-    complianceScore: 95,
-  },
-  {
-    id: "SUP-00131",
-    name: "PowerGrid Components",
-    code: "PGC-131",
-    score: 84.2,
-    tier: "Approved Supplier (Tier 2)",
-    badge: "Audited Supplier",
-    qualityScore: 89,
-    qualityPpm: "210 PPM",
-    otifScore: 95,
-    otifPercent: "97.2%",
-    priceScore: 82,
-    priceSavings: "+1.1% vs Benchmark",
-    complianceScore: 90,
-  },
-  {
-    id: "SUP-00241",
-    name: "VoltTech Engineers",
-    code: "VTE-241",
-    score: 81.0,
-    tier: "Under Observation",
-    badge: "Probationary",
-    qualityScore: 95,
-    qualityPpm: "98 PPM",
-    otifScore: 75,
-    otifPercent: "82.4%",
-    priceScore: 78,
-    priceSavings: "+4.5% vs Benchmark",
-    complianceScore: 92,
-  },
-  {
-    id: "SUP-00095",
-    name: "Schneider Electric India Pvt Ltd",
-    code: "SEI-095",
-    score: 94.0,
-    tier: "Strategic Partner (Tier 1)",
-    badge: "Global Partner",
-    qualityScore: 98,
-    qualityPpm: "45 PPM",
-    otifScore: 96,
-    otifPercent: "98.5%",
-    priceScore: 91,
-    priceSavings: "-5.0% vs Benchmark",
-    complianceScore: 99,
-  },
-];
 
 const INITIAL_VENDOR_HEADER = {
   vendorName: "",
@@ -280,36 +220,11 @@ function VendorEvaluationPage() {
                 </div>
                 <div className="flex items-center gap-2.5 mt-0.5">
                   <select
-                    value={vendor.supplierCode}
-                    onChange={(e) => {
-                      const selected = EVALUATION_VENDORS.find((v) => v.code === e.target.value);
-                      if (selected) {
-                        setVendor({
-                          ...vendor,
-                          vendorName: selected.name,
-                          supplierId: selected.id,
-                          supplierCode: selected.code,
-                          overallScore: selected.score,
-                          classification: selected.tier,
-                          vendorBadge: selected.badge,
-                          qualityScore: selected.qualityScore,
-                          qualityPpm: selected.qualityPpm,
-                          otifScore: selected.otifScore,
-                          otifPercent: selected.otifPercent,
-                          priceScore: selected.priceScore,
-                          priceSavings: selected.priceSavings,
-                          complianceScore: selected.complianceScore,
-                        });
-                        toast.success(`Loaded evaluation dossier for ${selected.name}`);
-                      }
-                    }}
+                    value={vendor.vendorName}
+                    onChange={(e) => setVendor({ ...vendor, vendorName: e.target.value })}
                     className="text-lg font-extrabold tracking-tight text-foreground bg-transparent border border-border/60 rounded-lg px-2 py-0.5 cursor-pointer hover:border-primary focus:outline-hidden"
                   >
-                    {EVALUATION_VENDORS.map((v) => (
-                      <option key={v.code} value={v.code} className="bg-card text-foreground font-medium text-sm">
-                        {v.name} ({v.code})
-                      </option>
-                    ))}
+                    <VendorOptions current={vendor.vendorName} />
                   </select>
                   <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                     {vendor.vendorBadge}
@@ -335,7 +250,7 @@ function VendorEvaluationPage() {
                 </div>
                 <div className="flex items-center justify-end gap-0.5 text-amber-500 text-xs mt-0.5">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                    <Star key={i} className={`h-3.5 w-3.5 text-amber-500 ${i < Math.round((Number(vendor.overallScore) || 0) / 20) ? "fill-amber-500" : ""}`} />
                   ))}
                 </div>
               </div>
@@ -393,7 +308,6 @@ function VendorEvaluationPage() {
                 <ShieldCheck className="h-5 w-5" />
                 <span className="text-xs font-bold text-foreground">Quality Performance</span>
               </div>
-              <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600">Grade A</span>
             </div>
             <div>
               <div className="text-2xl font-black text-foreground font-mono">{vendor.qualityScore}%</div>
@@ -411,7 +325,6 @@ function VendorEvaluationPage() {
                 <Truck className="h-5 w-5" />
                 <span className="text-xs font-bold text-foreground">Delivery (OTIF SLA)</span>
               </div>
-              <span className="rounded bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-bold text-blue-600">On Target</span>
             </div>
             <div>
               <div className="text-2xl font-black text-foreground font-mono">{vendor.otifPercent}</div>
@@ -429,7 +342,6 @@ function VendorEvaluationPage() {
                 <Percent className="h-5 w-5" />
                 <span className="text-xs font-bold text-foreground">Price Competitiveness</span>
               </div>
-              <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-600">Cost Saver</span>
             </div>
             <div>
               <div className="text-2xl font-black text-foreground font-mono">{vendor.priceScore}%</div>
@@ -447,7 +359,6 @@ function VendorEvaluationPage() {
                 <AlertTriangle className="h-5 w-5" />
                 <span className="text-xs font-bold text-foreground">Corrective Actions (CAPA)</span>
               </div>
-              <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold text-primary">Active</span>
             </div>
             <div>
               <div className="text-xl font-black text-foreground font-mono">{vendor.capaSummary}</div>
@@ -534,7 +445,7 @@ function VendorEvaluationPage() {
                       <td className="p-3 text-center font-mono">—</td>
                       <td></td>
                       <td className="p-3 text-right text-emerald-700 dark:text-emerald-300 font-mono font-black text-sm">—</td>
-                      <td className="p-3 text-center font-bold text-emerald-700 dark:text-emerald-300">PREFERRED VENDOR</td>
+                      <td className="p-3 text-center font-bold text-emerald-700 dark:text-emerald-300">—</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -774,7 +685,7 @@ function VendorEvaluationPage() {
                 </div>
 
                 <div className="text-[11px] text-muted-foreground">
-                  Evaluation committee has cleared ElectroMax Solutions Pvt. Ltd. for large-scale enterprise contracts and priority RFQs.
+                  Nothing recorded yet.
                 </div>
               </div>
 
@@ -789,7 +700,7 @@ function VendorEvaluationPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    toast.success("Classification locked and vendor notified!");
+                    savePageForm("Confirm Classification");
                     setShowScoreModal(false);
                   }}
                   className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"

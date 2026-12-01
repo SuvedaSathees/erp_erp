@@ -47,6 +47,8 @@ import {
 } from "lucide-react";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip } from "recharts";
 
+import { savePageState, openPageViewer, savePageForm, openPageFiles } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute("/management/crm-management/customer-support")({
   head: () => ({
     meta: [
@@ -310,7 +312,7 @@ function CustomerSupportPage() {
   };
 
   const handleSaveTicket = () => {
-    showNotification(`Support Ticket ${ticket.ticketNumber} saved successfully!`);
+    void savePageState(`Support Ticket ${ticket.ticketNumber} saved`);
   };
 
   return (
@@ -365,7 +367,7 @@ function CustomerSupportPage() {
                   RS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Rahul Sharma</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">Support Manager</div>
                 </div>
               </div>
@@ -635,7 +637,7 @@ function CustomerSupportPage() {
                       </div>
                       <div className="bg-white p-2 rounded border border-blue-200">
                         <span className="text-slate-500 block text-[10px]">Technician Assigned</span>
-                        <span className="font-bold text-blue-700">Vikram Singh (L2)</span>
+                        <span className="font-bold text-blue-700">L2</span>
                       </div>
                       <div className="bg-white p-2 rounded border border-blue-200">
                         <span className="text-slate-500 block text-[10px]">Spare Part Status</span>
@@ -829,7 +831,7 @@ function CustomerSupportPage() {
                       <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                         6. Recent Activities
                       </h3>
-                      <button onClick={() => showNotification("Viewing All Activities...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                      <button onClick={() => openPageViewer("View All Activities")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                         View All Activities
                       </button>
                     </div>
@@ -948,7 +950,7 @@ function CustomerSupportPage() {
                           <span className="font-bold text-amber-700">In Progress</span>
                         </div>
                         <button
-                          onClick={() => showNotification("Marking Ticket as Resolved...")}
+                          onClick={() => savePageForm("Resolve Ticket")}
                           className="w-full mt-2 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded shadow-xs cursor-pointer"
                         >
                           Resolve Ticket
@@ -969,11 +971,11 @@ function CustomerSupportPage() {
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-slate-500 font-semibold">Client Acceptance</span>
-                          <span className="font-bold text-slate-900">Ankit Verma (Digital Sign)</span>
+                          <span className="font-bold text-slate-900">Digital Sign</span>
                         </div>
                         <div className="flex items-center justify-between">
                           <span className="text-slate-500 font-semibold">Field Engineer</span>
-                          <span className="font-semibold text-blue-700">Vikram Singh (L2 Certified)</span>
+                          <span className="font-semibold text-blue-700">L2 Certified</span>
                         </div>
                         <div className="bg-white p-2 rounded border border-slate-200 space-y-1">
                           <div className="text-[10px] font-bold text-slate-500 uppercase">QA Checklist: 4/4 Passed</div>
@@ -1086,35 +1088,35 @@ function CustomerSupportPage() {
 
                     <div className="grid grid-cols-3 gap-2">
                       <button
-                        onClick={() => showNotification("Ticket assigned to Senior Diagnostics Engineer.")}
+                        onClick={() => savePageForm("Ticket assigned to Senior Diagnostics Engineer")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <UserPlus className="h-4 w-4 text-blue-600" />
                         <span>Assign Ticket</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Activity logged into support thread.")}
+                        onClick={() => savePageForm("Activity logged into support thread")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Calendar className="h-4 w-4 text-primary" />
                         <span>Add Activity</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Document upload window active.")}
+                        onClick={() => openPageFiles("Document upload window active")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Paperclip className="h-4 w-4 text-primary" />
                         <span>Upload Doc</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Field service visit booked for customer site.")}
+                        onClick={() => savePageForm("Field service visit booked for customer site")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <Wrench className="h-4 w-4 text-amber-600" />
                         <span>Schedule Visit</span>
                       </button>
                       <button
-                        onClick={() => showNotification("Follow-up task created in maintenance queue.")}
+                        onClick={() => savePageForm("Follow-up task created in maintenance queue")}
                         className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-center flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-slate-700 transition-all cursor-pointer"
                       >
                         <CheckSquare className="h-4 w-4 text-slate-600" />
@@ -1136,7 +1138,7 @@ function CustomerSupportPage() {
                       <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                         Linked Documents
                       </h3>
-                      <button onClick={() => showNotification("Viewing All Documents...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                      <button onClick={() => openPageViewer("Viewing All Documents")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                         View All
                       </button>
                     </div>
@@ -1149,7 +1151,7 @@ function CustomerSupportPage() {
                             <div className="text-[10px] text-slate-400">{doc.date}</div>
                           </div>
                           <button
-                            onClick={() => showNotification(`Downloading ${doc.name}...`)}
+                            onClick={() => void exportPageReport(undefined, "pdf", "page")}
                             className="text-primary hover:text-primary/80 p-1 cursor-pointer"
                           >
                             <Download className="h-4 w-4" />

@@ -33,6 +33,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/environmental-clearance")({
   head: () => ({
     meta: [
@@ -358,7 +359,7 @@ function EnvironmentalClearancePage() {
   };
 
   const handlePreview = () => {
-    toast.info(`Previewing Environmental Record: ${projectDescription} (${applicationStatus})`);
+    openPageViewer("Preview Record");
   };
 
   return (

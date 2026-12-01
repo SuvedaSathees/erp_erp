@@ -209,7 +209,7 @@ export function JigAttachmentManager({
               <div className="p-3 rounded-lg border border-border bg-slate-50 dark:bg-slate-800 flex items-center justify-between">
                 <div>
                   <span className="font-bold text-foreground block">Version v1.2 (Current Active)</span>
-                  <span className="text-[11px] text-muted-foreground">Uploaded by Rahul Sharma on 18 Jun 2024</span>
+                  <span className="text-[11px] text-muted-foreground">Uploaded on 18 Jun 2024</span>
                 </div>
                 <Badge className="bg-emerald-600 text-white text-[10px]">Active</Badge>
               </div>
@@ -217,7 +217,7 @@ export function JigAttachmentManager({
               <div className="p-3 rounded-lg border border-border bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between opacity-75">
                 <div>
                   <span className="font-semibold text-foreground block">Version v1.1 (Superseded)</span>
-                  <span className="text-[11px] text-muted-foreground">Uploaded by Rahul Sharma on 10 Jun 2024</span>
+                  <span className="text-[11px] text-muted-foreground">Uploaded on 10 Jun 2024</span>
                 </div>
                 <Badge variant="outline" className="text-[10px]">Archived</Badge>
               </div>
@@ -225,7 +225,7 @@ export function JigAttachmentManager({
               <div className="p-3 rounded-lg border border-border bg-slate-50/50 dark:bg-slate-800/40 flex items-center justify-between opacity-75">
                 <div>
                   <span className="font-semibold text-foreground block">Version v1.0 (Initial Draft)</span>
-                  <span className="text-[11px] text-muted-foreground">Uploaded by Rahul Sharma on 05 Jun 2024</span>
+                  <span className="text-[11px] text-muted-foreground">Uploaded on 05 Jun 2024</span>
                 </div>
                 <Badge variant="outline" className="text-[10px]">Archived</Badge>
               </div>

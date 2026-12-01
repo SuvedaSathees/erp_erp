@@ -12,10 +12,11 @@ import type { LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { exportPageReport } from "@/lib/recordExport";
 
+import { refreshPageData, savePageState } from "@/lib/pageActions";
 export interface KnowledgeSubmoduleHeaderProps {
   icon: LucideIcon;
   title?: string;
-  code: string;
+  code?: string;
   version?: string;
   status?: string;
   subtitle?: string;
@@ -55,7 +56,7 @@ export function KnowledgeSubmoduleHeader({
     if (onSave) {
       onSave();
     } else {
-      toast.success(`${title} record saved to Knowledge Vault!`);
+      void savePageState(`Save ${title}`);
     }
   };
 
@@ -63,7 +64,7 @@ export function KnowledgeSubmoduleHeader({
     if (onSubmit) {
       onSubmit();
     } else {
-      toast.success(`${title} (${code}) dispatched to Knowledge Review Board!`);
+      void savePageState(`Submit ${title}`, { kind: "request" });
     }
   };
 
@@ -71,7 +72,7 @@ export function KnowledgeSubmoduleHeader({
     if (onGenerateReport) {
       onGenerateReport();
     } else {
-      toast.success(`Generating executive compliance audit report for ${title}...`);
+      void exportPageReport(`${title} Report`, "pdf", "page");
     }
   };
 
@@ -94,9 +95,11 @@ export function KnowledgeSubmoduleHeader({
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
             {status}
           </span>
-          <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-900">
-            {code}
-          </span>
+          {code && (
+            <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-900">
+              {code}
+            </span>
+          )}
           <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
             {version}
           </span>
@@ -164,7 +167,7 @@ export function KnowledgeSubmoduleHeader({
                     type="button"
                     onClick={() => {
                       setShowMoreActions(false);
-                      toast.success("Printing controlled summary sheet...");
+                      void exportPageReport(undefined, "pdf", "page");
                     }}
                     className="w-full px-3.5 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center gap-2 cursor-pointer font-medium"
                   >
@@ -186,7 +189,7 @@ export function KnowledgeSubmoduleHeader({
                     type="button"
                     onClick={() => {
                       setShowMoreActions(false);
-                      toast.success("Syncing with enterprise knowledge vault...");
+                      void refreshPageData(undefined);
                     }}
                     className="w-full px-3.5 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center gap-2 cursor-pointer font-medium"
                   >

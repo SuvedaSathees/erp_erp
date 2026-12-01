@@ -152,7 +152,6 @@ function TemplatesPage() {
         <KnowledgeSubmoduleHeader
           icon={Layers}
           title="Templates Management"
-          code="TMP-2026-001"
           version="v1.0"
           status="Active"
           subtitle="Controlled Document Blueprints. Standardize Forms. Ensure Quality."
@@ -236,7 +235,7 @@ function TemplatesPage() {
           {/* 5. Times Used */}
           <div className="bg-card border border-border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
-              <div className="p-2 rounded-lg bg-purple-600 text-white">
+              <div className="p-2 rounded-lg bg-sky-600 text-white">
                 <Users className="h-4 w-4" />
               </div>
               <div className="text-right">
@@ -472,7 +471,7 @@ function TemplatesPage() {
                         RS
                       </span>
                       <span className="text-[11px] font-medium text-foreground">Ramesh</span>
-                      <span className="w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center ml-1">
+                      <span className="w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center ml-1">
                         PS
                       </span>
                       <span className="text-[11px] font-medium text-foreground">Priya</span>
@@ -790,7 +789,7 @@ function TemplatesPage() {
                       <div className="text-[9px] text-muted-foreground font-semibold">Ack (94%)</div>
                     </div>
                     <div className="p-2 rounded-lg bg-muted/40 border border-border">
-                      <div className="text-lg font-bold text-purple-600">—</div>
+                      <div className="text-lg font-bold text-sky-600">—</div>
                       <div className="text-[9px] text-muted-foreground font-semibold">Total Usage</div>
                     </div>
                   </div>
@@ -898,16 +897,16 @@ function TemplatesPage() {
               </div>
 
               {/* Section 10: AI Template Insights (Col span 4) */}
-              <div className="lg:col-span-4 bg-linear-to-br from-purple-500/5 to-transparent rounded-xl border border-purple-500/20 p-4 shadow-2xs space-y-3 flex flex-col justify-between">
+              <div className="lg:col-span-4 bg-linear-to-br from-sky-500/5 to-transparent rounded-xl border border-sky-500/20 p-4 shadow-2xs space-y-3 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-2 border-b border-border">
                     <div className="flex items-center gap-1.5">
-                      <div className="p-1 rounded bg-purple-600 text-white">
+                      <div className="p-1 rounded bg-sky-600 text-white">
                         <Sparkles className="h-3.5 w-3.5" />
                       </div>
                       <h2 className="text-sm font-bold text-foreground">10. AI Template Insights</h2>
                     </div>
-                    <button onClick={handleSave} className="text-[11px] text-purple-600 font-semibold cursor-pointer">
+                    <button onClick={handleSave} className="text-[11px] text-sky-600 font-semibold cursor-pointer">
                       View Insights
                     </button>
                   </div>
@@ -915,7 +914,7 @@ function TemplatesPage() {
                   <div className="space-y-1.5 mt-2 text-xs">
                     {TEMPLATE_AI_INSIGHTS.map((item, idx) => (
                       <div key={idx} className="flex items-start gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-purple-600 mt-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-sky-600 mt-1.5 shrink-0" />
                         <span className="text-muted-foreground text-[11px] leading-tight">{item}</span>
                       </div>
                     ))}

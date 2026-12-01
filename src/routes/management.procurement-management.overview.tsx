@@ -594,7 +594,7 @@ function ProcurementOverviewPage() {
                     Lead Time Delivery Risk
                   </div>
                   <p className="text-muted-foreground text-[10px] leading-relaxed">
-                    PowerGrid Components has +6 days delay risk due to port congestion. Secondary allocation recommended.
+                    Nothing recorded yet.
                   </p>
                 </div>
 

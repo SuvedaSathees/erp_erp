@@ -390,7 +390,7 @@ export const AssetAiIntelligenceWidget = memo(function AssetAiIntelligenceWidget
     <div className="card-soft flex h-full flex-col justify-between overflow-hidden p-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400 flex items-center justify-center shrink-0">
+          <div className="h-10 w-10 rounded-xl bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400 flex items-center justify-center shrink-0">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
@@ -402,7 +402,7 @@ export const AssetAiIntelligenceWidget = memo(function AssetAiIntelligenceWidget
             </p>
           </div>
         </div>
-        <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-300 dark:bg-purple-950 dark:text-purple-300 text-xs font-mono self-start sm:self-auto">
+        <Badge variant="outline" className="bg-sky-50 text-sky-700 border-sky-300 dark:bg-sky-950 dark:text-sky-300 text-xs font-mono self-start sm:self-auto">
           AI Engine Active
         </Badge>
       </div>

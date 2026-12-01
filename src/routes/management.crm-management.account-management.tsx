@@ -37,6 +37,7 @@ import {
   Phone,
 } from "lucide-react";
 
+import { savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/crm-management/account-management")({
   head: () => ({
     meta: [
@@ -175,7 +176,7 @@ function AccountManagementPage() {
   };
 
   const handleSaveAccount = () => {
-    showNotification(`Account ${account.accountName} (${account.accountNumber}) saved successfully!`);
+    void savePageState(`Account ${account.accountName} (${account.accountNumber}) saved`);
   };
 
   return (
@@ -232,7 +233,7 @@ function AccountManagementPage() {
                   VS
                 </div>
                 <div className="text-left hidden sm:block whitespace-nowrap">
-                  <div className="text-xs font-semibold text-slate-800 leading-none">Vikram Singh</div>
+                  <div className="text-xs font-semibold text-slate-800 leading-none">—</div>
                   <div className="text-[10px] text-slate-500">VP, Sales</div>
                 </div>
               </div>
@@ -618,7 +619,7 @@ function AccountManagementPage() {
                           <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider whitespace-nowrap">
                             5. Activities
                           </h3>
-                          <button onClick={() => showNotification("Viewing All Activities...")} className="text-[10px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("Viewing All Activities")} className="text-[10px] font-semibold text-primary hover:underline cursor-pointer">
                             View All
                           </button>
                         </div>
@@ -647,7 +648,7 @@ function AccountManagementPage() {
                       <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                         6. Contracts & Renewals
                       </h3>
-                      <button onClick={() => showNotification("Viewing All Contracts...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                      <button onClick={() => openPageViewer("View All Contracts")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                         View All Contracts
                       </button>
                     </div>
@@ -688,7 +689,7 @@ function AccountManagementPage() {
                       <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                         7. Support Summary
                       </h3>
-                      <button onClick={() => showNotification("Viewing All Support Tickets...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                      <button onClick={() => openPageViewer("View All Tickets")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                         View All Tickets
                       </button>
                     </div>
@@ -733,7 +734,7 @@ function AccountManagementPage() {
                           8. Key Contacts
                         </h3>
                         <button
-                          onClick={() => showNotification("Viewing All Contacts...")}
+                          onClick={() => openPageViewer("View All Contacts")}
                           className="text-[11px] font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           View All Contacts
@@ -805,7 +806,7 @@ function AccountManagementPage() {
                           <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                             9. Loyalty & Engagement
                           </h3>
-                          <button onClick={() => showNotification("Viewing Loyalty Details...")} className="text-[10px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("Viewing Loyalty Details")} className="text-[10px] font-semibold text-primary hover:underline cursor-pointer">
                             Details
                           </button>
                         </div>
@@ -835,7 +836,7 @@ function AccountManagementPage() {
                           <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                             10. Renewal & Expansion
                           </h3>
-                          <button onClick={() => showNotification("Viewing Renewal Pipeline...")} className="text-[10px] font-semibold text-primary hover:underline cursor-pointer">
+                          <button onClick={() => openPageViewer("Pipeline")} className="text-[10px] font-semibold text-primary hover:underline cursor-pointer">
                             Pipeline
                           </button>
                         </div>
@@ -865,7 +866,7 @@ function AccountManagementPage() {
                         <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                           11. Documents
                         </h3>
-                        <button onClick={() => showNotification("Viewing All Documents...")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+                        <button onClick={() => openPageViewer("Viewing All Documents")} className="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
                           View All
                         </button>
                       </div>
@@ -909,22 +910,22 @@ function AccountManagementPage() {
                       </h3>
 
                       <div className="grid grid-cols-3 gap-2">
-                        <button onClick={() => showNotification("Add Contact...")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                        <button onClick={() => openPageViewer("Add Contact")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
                           + Add Contact
                         </button>
-                        <button onClick={() => showNotification("Log Activity...")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                        <button onClick={() => openPageViewer("Log Activity")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
                           + Log Activity
                         </button>
-                        <button onClick={() => showNotification("Create Opportunity...")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                        <button onClick={() => openPageViewer("Opportunity")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
                           + Opportunity
                         </button>
-                        <button onClick={() => showNotification("Create Order...")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                        <button onClick={() => openPageViewer("Create Order")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
                           + Create Order
                         </button>
-                        <button onClick={() => showNotification("Create Contract...")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                        <button onClick={() => openPageViewer("Contract")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
                           + Contract
                         </button>
-                        <button onClick={() => showNotification("Create Ticket...")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                        <button onClick={() => openPageViewer("Create Ticket")} className="p-2 bg-white border border-slate-200 rounded text-center text-[10px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
                           + Create Ticket
                         </button>
                       </div>

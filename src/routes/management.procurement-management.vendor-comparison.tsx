@@ -67,9 +67,11 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { savePageState, logPageAction } from "@/lib/pageActions";
+import { savePageState, logPageAction, readFileForRecord } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { VendorOptions } from "@/components/erp/VendorOptions";
+import { downloadAttachment } from "@/lib/recordExport";
 // Vendor Comparison & Multi-Criteria Evaluation Module · Magnertia ERP
 export const Route = createFileRoute("/management/procurement-management/vendor-comparison")({
   head: () => ({
@@ -243,14 +245,18 @@ function VendorComparisonPage() {
     toast.success(`Formal Procurement Award Sanction issued for ${vendorName}!`);
   };
 
-  const handleUploadDocument = (e: React.FormEvent) => {
+  const handleUploadDocument = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fileName = docUploadForm.name.trim() || `Comparison_Doc_${Date.now()}.pdf`;
+    const picked = e.currentTarget.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    const stored = picked ? await readFileForRecord(picked) : null;
+    if (picked && !stored) return;
+    const fileName = picked?.name || docUploadForm.name.trim() || `Comparison_Doc_${Date.now()}.pdf`;
     const newDoc = {
       id: documents.length + 1,
       name: fileName,
+      ...(stored ? { dataUrl: stored.dataUrl } : {}),
       type: docUploadForm.type,
-      size: `${(Math.random() * 1.5 + 0.4).toFixed(1)} MB`,
+      size: stored?.size ?? "",
       uploadedBy: docUploadForm.uploadedBy || "",
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
     };
@@ -261,21 +267,7 @@ function VendorComparisonPage() {
   };
 
   const handleDownloadDocument = (fileName: string) => {
-    try {
-      const dummyContent = `MAGNERTIA ERP - VENDOR COMPARISON ATTACHMENT\nComparison Ref: VCMP-2026-000074\nFile Name: ${fileName}\nGenerated: ${new Date().toISOString()}\nStatus: Verified Document\n\n[Content authenticated via Magnertia ECM Gateway]`;
-      const blob = new Blob([dummyContent], { type: "text/plain;charset=utf-8" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName.endsWith(".pdf") || fileName.endsWith(".xlsx") ? fileName : `${fileName}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      toast.success(`Downloaded '${fileName}'`);
-    } catch {
-      toast.info(`Downloading '${fileName}'...`);
-    }
+    void downloadAttachment(documents.find((d) => d.name === fileName) ?? fileName, "Vendor Comparison");
   };
 
   const handleDeleteDocument = (id: number, name: string) => {
@@ -625,7 +617,7 @@ function VendorComparisonPage() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-base font-extrabold text-foreground">Recommended Vendor: VoltTech Engineers (Vendor C)</h3>
+                      <h3 className="text-base font-extrabold text-foreground">Recommended Vendor: —</h3>
                       <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-black text-emerald-700 dark:text-emerald-300">
                         Rank #1 (Score: 91.5)
                       </span>
@@ -636,7 +628,7 @@ function VendorComparisonPage() {
 
                 <button
                   type="button"
-                  onClick={() => handleAwardVendor("VoltTech Engineers")}
+                  onClick={() => handleAwardVendor("")}
                   className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 cursor-pointer inline-flex items-center gap-1.5"
                 >
                   <CheckCircle2 className="h-4 w-4" /> Approve & Confirm Award
@@ -766,7 +758,7 @@ function VendorComparisonPage() {
               <div className="space-y-3 text-xs">
                 <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1.5">
                   <div className="font-bold text-emerald-800 dark:text-emerald-200 text-sm">
-                    Recommended Supplier: Vendor C (VoltTech Engineers)
+                    Recommended Supplier: —
                   </div>
                   <p className="text-foreground leading-relaxed">
                     Although Vendor C is ₹ 55,000 higher than the lowest bidder (Vendor B), it provides significant strategic advantages:
@@ -824,7 +816,7 @@ function VendorComparisonPage() {
 
                 <div className="p-3 bg-slate-50 rounded border border-slate-200">
                   <div className="font-bold text-slate-700">Evaluation Outcome</div>
-                  <div className="mt-1 font-semibold text-emerald-800">Winner: Vendor C (VoltTech Engineers)</div>
+                  <div className="mt-1 font-semibold text-emerald-800">Winner: —</div>
                   <div className="text-slate-500">Weighted Score: 91.5 / 100 · Overall Rank: #1</div>
                   <div className="text-slate-500">Method: Weighted Scoring (QCBS)</div>
                 </div>
@@ -1154,9 +1146,7 @@ function VendorComparisonPage() {
                       onChange={(e) => setRecommendForm({ ...recommendForm, winner: e.target.value })}
                       className="w-full rounded-lg border border-border bg-background p-2.5 text-foreground font-bold cursor-pointer"
                     >
-                      <option>VoltTech Engineers (Vendor C - Highest QCBS Score 91.5)</option>
-                      <option>PowerGrid Components (Vendor B - Lowest Price L1)</option>
-                      <option>ElectroMax Solutions (Vendor A - Balanced Score 87.8)</option>
+                      <VendorOptions current={recommendForm.winner} />
                     </select>
                   </div>
 

@@ -103,7 +103,6 @@ function PhysicalSecurityPage() {
         <SecuritySubmoduleHeader
           icon={Shield}
           title="Physical Security"
-          code="PS-2026-001"
           badge="Active"
           subtitle="Plant-wide access zones, perimeter intrusion sensors, automated security patrol schedules, and physical site barrier protection."
           bannerQuote="Secure People. Secure Facilities. Secure Assets. A Safer Tomorrow."
@@ -165,7 +164,7 @@ function PhysicalSecurityPage() {
           <div className="rounded-xl border border-border bg-card p-3.5 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground truncate">Contractors On-Site</span>
-              <div className="h-7 w-7 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
+              <div className="h-7 w-7 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
                 <UserCheck className="h-4 w-4" />
               </div>
             </div>
@@ -722,7 +721,7 @@ function PhysicalSecurityPage() {
                   <span className="flex items-center gap-1 font-semibold text-emerald-600">
                     <CheckCircle2 className="h-3 w-3" /> Draft
                   </span>
-                  <span className="text-muted-foreground text-[10px]">26 Sep 2026 Arun Kumar</span>
+                  <span className="text-muted-foreground text-[10px]">26 Sep 2026 —</span>
                 </div>
                 <div className="flex justify-between items-center text-[11px]">
                   <span className="flex items-center gap-1 font-semibold text-emerald-600">
@@ -732,7 +731,7 @@ function PhysicalSecurityPage() {
                 </div>
                 <div className="flex justify-between items-center text-[11px] bg-primary/10 p-1.5 rounded-lg text-primary font-bold">
                   <span>● Active (Current)</span>
-                  <span className="text-[10px]">28 Sep 2026 Priya Sharma</span>
+                  <span className="text-[10px]">28 Sep 2026 —</span>
                 </div>
               </div>
             </div>

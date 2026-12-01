@@ -76,7 +76,7 @@ const perspectives = [
     name: "Learning & Growth",
     ach: 0,
     weight: 0,
-    color: "bg-purple-500",
+    color: "bg-sky-500",
   },
   {
     name: "Innovation & Technology",
@@ -135,7 +135,7 @@ function BalancedScorecardPage() {
         {/* Top Header Card */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-b pb-4">
           <div className="flex items-center gap-3.5">
-            <div className="h-12 w-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400 shadow-sm">
+            <div className="h-12 w-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-sky-400 shadow-sm">
               <Award className="h-6 w-6" />
             </div>
             <div>
@@ -266,9 +266,9 @@ function BalancedScorecardPage() {
               </div>
 
               {/* Learning & Growth */}
-              <div className="p-2.5 rounded-lg border bg-purple-500/5 border-purple-500/20 space-y-1.5">
+              <div className="p-2.5 rounded-lg border bg-sky-500/5 border-sky-500/20 space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-purple-700 dark:text-purple-400 text-[11px]">
+                  <span className="font-bold text-sky-700 dark:text-sky-400 text-[11px]">
                     Learning & Growth (15%)
                   </span>
                 </div>

@@ -38,6 +38,7 @@ import {
   MOCK_AUDIENCE_RECIPIENTS,
 } from "@/services/communicationManagementService";
 
+import { savePageState, openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/communication-management/announcements")({
   head: () => ({
     meta: [
@@ -96,11 +97,10 @@ function AnnouncementsManagementPage() {
         <CommunicationSubmoduleHeader
           icon={Megaphone}
           title="Enterprise Announcements"
-          code="ANN-2026-001"
           version="v1.0"
           status="Active"
           onSave={() => showToast("Announcement Draft Saved to Communication Vault")}
-          onSubmit={() => showToast("Submitted for Multi-Level Review & Approval")}
+          onSubmit={() => void savePageState("Submitted for Multi-Level Review & Approval")}
           onGenerateReport={() => showToast("Generating acknowledgement compliance report")}
           moreActions={[
             {
@@ -372,7 +372,7 @@ function AnnouncementsManagementPage() {
                       <span className="h-5 w-5 rounded-full bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center">
                         AK
                       </span>
-                      <span className="truncate text-slate-800 text-[11px] font-medium">Arun Kumar</span>
+                      <span className="truncate text-slate-800 text-[11px] font-medium">—</span>
                     </div>
                   </div>
 
@@ -451,17 +451,17 @@ function AnnouncementsManagementPage() {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => showToast("Loaded Policy Announcement Template")}
+                      onClick={() => openPageViewer("Use Template")}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-2 py-1 rounded"
                     >
                       Use Template
                     </button>
                     <button
                       type="button"
-                      onClick={() => showToast("AI Draft Assistant enhanced announcement text")}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-1 rounded"
+                      onClick={() => openPageViewer("AI Assist")}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 bg-sky-50 px-2 py-1 rounded"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-purple-600" /> AI Assist
+                      <Sparkles className="h-3.5 w-3.5 text-sky-600" /> AI Assist
                     </button>
                   </div>
                 </div>

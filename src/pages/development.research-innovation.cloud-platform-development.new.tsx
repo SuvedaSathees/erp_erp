@@ -104,6 +104,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { cn } from "@/lib/utils";
 import { downloadAttachment } from "@/lib/recordExport";
 
+import { savePageForm, openPageFiles } from "@/lib/pageActions";
 /* ===========================================================================
    Circular Score Gauge Component
    =========================================================================== */
@@ -243,9 +244,7 @@ export function CloudPlatformDevelopmentNewPage({
       setIsScaling(false);
       setNodeCount((prev) => prev + 4);
       setPodCount((prev) => prev + 32);
-      toast.success("Kubernetes cluster autoscaled!", {
-        description: `Nodes scaled to ${nodeCount + 4} (Capacity: 600K users)`,
-      });
+      savePageForm("Cluster scale-out requested", undefined, "Cluster scale-out requested — recorded in the activity log. Automated runs aren't connected yet.");
       setIsScaleClusterModalOpen(false);
     }, 800);
   };
@@ -294,7 +293,7 @@ export function CloudPlatformDevelopmentNewPage({
                     record.workflowStatus === "Approved"
                       ? "bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold"
                       : record.workflowStatus === "In Review"
-                      ? "bg-purple-50 text-purple-700 border border-purple-200 font-semibold"
+                      ? "bg-sky-50 text-sky-700 border border-sky-200 font-semibold"
                       : "bg-amber-50 text-amber-700 border border-amber-200 font-semibold"
                   }
                 >
@@ -344,7 +343,7 @@ export function CloudPlatformDevelopmentNewPage({
                     <ShieldCheck className="h-3.5 w-3.5 mr-2 text-emerald-600" /> Run Security & IAM Scan
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setIsIacModalOpen(true)}>
-                    <FileCode className="h-3.5 w-3.5 mr-2 text-purple-600" /> View Terraform IaC Specs
+                    <FileCode className="h-3.5 w-3.5 mr-2 text-sky-600" /> View Terraform IaC Specs
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => window.print()}>
@@ -609,7 +608,7 @@ export function CloudPlatformDevelopmentNewPage({
                     <CardTitle className="text-sm font-bold">Security, Identity & Governance</CardTitle>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge className="bg-purple-600 text-white font-mono text-xs">
+                    <Badge className="bg-sky-600 text-white font-mono text-xs">
                       Security: {record.securityConfig.securityScore}/100
                     </Badge>
                     <Button size="sm" variant="outline" onClick={() => setIsSecurityAuditModalOpen(true)} className="gap-1 text-xs h-7">
@@ -800,10 +799,10 @@ export function CloudPlatformDevelopmentNewPage({
               <CardHeader className="pb-3 border-b border-border/60">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-purple-600" />
+                    <Sparkles className="h-5 w-5 text-sky-600" />
                     <CardTitle className="text-sm font-bold">AI Cloud Platform Assessment & FinOps</CardTitle>
                   </div>
-                  <Badge className="bg-purple-600 text-white font-mono text-xs">
+                  <Badge className="bg-sky-600 text-white font-mono text-xs">
                     AI Score: {record.aiAssessment.overallAiScore}/100
                   </Badge>
                 </div>
@@ -814,8 +813,8 @@ export function CloudPlatformDevelopmentNewPage({
                   "Upgrade Kubernetes cluster nodes to v1.29 for enhanced security patch level.",
                   "Implement Redis Cluster read-replicas in secondary Availability Zone.",
                 ].map((insight, idx) => (
-                  <div key={idx} className="p-2.5 rounded-lg border border-purple-100 dark:border-purple-900/50 bg-purple-50/40 dark:bg-purple-950/20 flex items-start gap-2">
-                    <Sparkles className="h-4 w-4 text-purple-600 shrink-0 mt-0.5" />
+                  <div key={idx} className="p-2.5 rounded-lg border border-sky-100 dark:border-sky-900/50 bg-sky-50/40 dark:bg-sky-950/20 flex items-start gap-2">
+                    <Sparkles className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
                     <span className="text-slate-800 dark:text-slate-200 font-medium leading-snug">{insight}</span>
                   </div>
                 ))}
@@ -1057,7 +1056,7 @@ export function CloudPlatformDevelopmentNewPage({
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <FileCode className="h-5 w-5 text-purple-600" />
+                <FileCode className="h-5 w-5 text-sky-600" />
                 Terraform HCL Infrastructure Specs
               </DialogTitle>
               <DialogDescription>
@@ -1136,7 +1135,7 @@ export function CloudPlatformDevelopmentNewPage({
                 size="sm"
                 onClick={() => {
                   setIsUploadOpen(false);
-                  toast.success("File uploaded successfully!");
+                  openPageFiles("File uploaded");
                 }}
               >
                 Done

@@ -65,7 +65,7 @@ function MAICWBadge({ type }: { type: MAICW }) {
     M: { label: "M", desc: "Mandatory Field - Required for submission", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600" },
     A: { label: "A", desc: "Auto-generated / System Logged", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600" },
     I: { label: "I", desc: "Input / Master Lookup Selector", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600" },
-    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-purple-500/10 border-purple-500/30", text: "text-purple-600" },
+    C: { label: "C", desc: "Calculated Formula Field", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600" },
     W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600" },
   };
 
@@ -830,7 +830,7 @@ function PartnershipDevelopmentPageForm() {
                   </label>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {formData.globalPresence.map((gp) => (
-                      <span key={gp} className="rounded-md bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 text-[11px] font-bold text-purple-600">
+                      <span key={gp} className="rounded-md bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 text-[11px] font-bold text-sky-600">
                         {gp}
                       </span>
                     ))}
@@ -843,9 +843,9 @@ function PartnershipDevelopmentPageForm() {
             <div id="sec-partner-evaluation" className="rounded-xl border border-border bg-card p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <Star className="h-4 w-4 text-purple-600" /> Partnership Evaluation & Due Diligence
+                  <Star className="h-4 w-4 text-sky-600" /> Partnership Evaluation & Due Diligence
                 </h3>
-                <span className="text-xs font-semibold text-purple-600 flex items-center gap-1">
+                <span className="text-xs font-semibold text-sky-600 flex items-center gap-1">
                   Evaluation Score: <strong>{formData.evaluationScore}/100</strong> <MAICWBadge type="C" />
                 </span>
               </div>
@@ -1132,7 +1132,7 @@ function PartnershipDevelopmentPageForm() {
 
                 <div className="rounded-lg border border-border bg-muted/20 p-2.5">
                   <span className="text-[11px] text-muted-foreground font-medium block">Strategic Value Score <MAICWBadge type="C" /></span>
-                  <span className="text-base font-bold text-purple-600 font-mono mt-0.5 block">—</span>
+                  <span className="text-base font-bold text-sky-600 font-mono mt-0.5 block">—</span>
                 </div>
               </div>
             </div>
@@ -1382,7 +1382,7 @@ function PartnershipDevelopmentPageForm() {
               <div className="border border-border p-4 rounded-xl space-y-1">
                 <h4 className="font-bold text-foreground">2. Commercial & Governance Structure</h4>
                 <p className="text-muted-foreground"><strong>Model:</strong> Revenue Sharing (15% share for 5 years) | <strong>Investment:</strong> —</p>
-                <p className="text-muted-foreground mt-1"><strong>Governance:</strong> Joint committee established (Rahul Sharma, Anita Verma, John Miller).</p>
+                <p className="text-muted-foreground mt-1"><strong>Governance:</strong> Joint committee established.</p>
               </div>
 
               <div className="border border-border p-4 rounded-xl space-y-1">

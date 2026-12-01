@@ -58,6 +58,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
+import { openPageViewer } from "@/lib/pageActions";
 const DW_TABS = [
   "Overview",
   "Project Details",
@@ -155,7 +156,6 @@ export function DataWarehouseDevelopmentPage({
         <BiSubmoduleHeader
           icon={Database}
           title="Data Warehouse Development"
-          code="DW-DEV-2026-001"
           badge="Production Lakehouse"
           subtitle="Enterprise lakehouse architecture, multi-source ingestion, dimensional star schemas, ETL/ELT pipelines, and data governance."
           primaryActionLabel="+ New Warehouse Project"
@@ -208,7 +208,7 @@ export function DataWarehouseDevelopmentPage({
           <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Total Data Volume</span>
-              <div className="rounded-md bg-purple-50 p-1.5 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
+              <div className="rounded-md bg-sky-50 p-1.5 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400">
                 <HardDrive className="h-4 w-4" />
               </div>
             </div>
@@ -282,7 +282,7 @@ export function DataWarehouseDevelopmentPage({
                 <p className="text-xs text-muted-foreground">End-to-end analytical ingestion, modeling, and BI serving flow</p>
               </div>
               <button
-                onClick={() => showToast("Warehouse schema flow visualizer opened.")}
+                onClick={() => openPageViewer("Edit Flow")}
                 className="rounded border border-border bg-background px-2.5 py-1 text-xs font-semibold hover:bg-muted cursor-pointer"
               >
                 Edit Flow
@@ -459,7 +459,7 @@ export function DataWarehouseDevelopmentPage({
                   {DW_MILESTONES.map((m) => (
                     <tr
                       key={m.id}
-                      onClick={() => showToast(`Milestone ${m.name} is ${m.status}`)}
+                      onClick={() => openPageViewer(`Milestone ${m.name} is ${m.status}`)}
                       className="hover:bg-muted/30 cursor-pointer"
                     >
                       <td className="py-1.5 text-[10px] text-muted-foreground">{m.id}</td>
@@ -703,7 +703,7 @@ export function DataWarehouseDevelopmentPage({
           <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 text-purple-600" />
+                <Sparkles className="h-4 w-4 text-sky-600" />
                 <h3 className="text-xs font-bold text-foreground">AI Warehouse Intelligence</h3>
               </div>
               <div className="flex rounded border border-border bg-muted/40 p-0.5 text-[9px]">
@@ -752,7 +752,7 @@ export function DataWarehouseDevelopmentPage({
                     <span>Schedule ERP sync at 01:00 UTC instead of 02:00 UTC to minimize resource contention.</span>
                   </div>
                   <div className="flex items-start gap-2 rounded bg-muted/20 p-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-purple-500 mt-1 shrink-0" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-500 mt-1 shrink-0" />
                     <span>Pre-aggregate monthly revenue rollups in Data Mart for instantaneous executive reporting.</span>
                   </div>
                 </>

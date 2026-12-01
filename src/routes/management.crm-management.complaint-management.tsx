@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { emailPageReport } from "@/lib/pageActions";
 export const Route = createFileRoute("/management/crm-management/complaint-management")({
   head: () => ({
     meta: [
@@ -161,7 +162,7 @@ function ComplaintManagementPage() {
             </button>
 
             <button
-              onClick={() => showNotification("CAPA report emailed to " + formState.customerName)}
+              onClick={() => void emailPageReport("Page Report")}
               className="h-8 px-3 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 rounded-md border border-slate-300 shadow-2xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Mail className="h-3.5 w-3.5 text-blue-600" />

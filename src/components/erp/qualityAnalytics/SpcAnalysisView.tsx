@@ -4,6 +4,7 @@ import { Gauge, CheckCircle2, AlertTriangle, TrendingUp, Info } from "lucide-rea
 import { SpcParameterItem } from "@/services/qualityAnalyticsTypes";
 import { toast } from "sonner";
 
+import { openPageViewer } from "@/lib/pageActions";
 interface SpcAnalysisViewProps {
   parameters: SpcParameterItem[];
 }
@@ -42,7 +43,7 @@ export function SpcAnalysisView({ parameters }: SpcAnalysisViewProps) {
                 return (
                   <tr
                     key={idx}
-                    onClick={() => toast.info(`Parameter "${p.parameter}": Cp=${p.cp.toFixed(2)}, Cpk=${p.cpk.toFixed(2)} (${p.status})`)}
+                    onClick={() => openPageViewer(`Parameter "${p.parameter}"`)}
                     className="hover:bg-muted/30 transition-colors cursor-pointer"
                   >
                     <td className="py-2.5 px-4 font-sans font-semibold text-foreground">

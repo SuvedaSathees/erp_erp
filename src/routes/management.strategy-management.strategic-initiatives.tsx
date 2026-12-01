@@ -208,8 +208,8 @@ function StrategicInitiativesPage() {
                 </p>
               </div>
 
-              <div className="p-2.5 rounded-lg border bg-purple-500/5 border-purple-500/20">
-                <div className="flex items-center gap-1.5 text-purple-600 font-bold text-[11px]">
+              <div className="p-2.5 rounded-lg border bg-sky-500/5 border-sky-500/20">
+                <div className="flex items-center gap-1.5 text-sky-600 font-bold text-[11px]">
                   <CheckCircle2 className="h-3.5 w-3.5" /> Projects / Actions
                 </div>
                 <p className="text-[10px] text-muted-foreground mt-1 leading-tight">

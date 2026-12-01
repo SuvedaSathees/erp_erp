@@ -112,7 +112,7 @@ export function AuditManagementPage() {
     // Section 2
     auditStatus: "Draft",
     priority: "Medium",
-    leadAuditor: "Dr. Ananya Sharma (Lead Auditor)",
+    leadAuditor: "Lead Auditor",
     responsibleDepartment: "Legal & Compliance",
     plannedDate: "",
     startDate: "",

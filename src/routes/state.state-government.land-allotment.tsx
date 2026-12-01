@@ -32,6 +32,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
+import { openPageViewer } from "@/lib/pageActions";
 export const Route = createFileRoute("/state/state-government/land-allotment")({
   head: () => ({
     meta: [
@@ -241,7 +242,7 @@ function LandAllotmentPage() {
   };
 
   const handlePreview = () => {
-    toast.info(`Previewing Land Application: ${preferredLocation} (${applicationStatus})`);
+    openPageViewer("Preview Application");
   };
 
   return (

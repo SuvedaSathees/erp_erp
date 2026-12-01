@@ -97,7 +97,7 @@ import type {
   CertificationAuditEntry,
 } from "@/services/types";
 import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
-import { logPageAction } from "@/lib/pageActions";
+import { logPageAction, savePageForm } from "@/lib/pageActions";
 
 export function CertificationReadinessFormPage(props: { breadcrumb?: string; tabs?: ReactNode } = {}) {
   return <CertificationReadinessNewPage {...props} />;
@@ -700,7 +700,7 @@ export function CertificationReadinessNewPage({
                           <Upload className="h-3.5 w-3.5 mr-2 text-blue-600" /> Upload Document
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => setIsGapModalOpen(true)} className="cursor-pointer">
-                          <Scale className="h-3.5 w-3.5 mr-2 text-purple-600" /> Run Gap Analysis
+                          <Scale className="h-3.5 w-3.5 mr-2 text-sky-600" /> Run Gap Analysis
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => setIsLabModalOpen(true)} className="cursor-pointer">
                           <Building className="h-3.5 w-3.5 mr-2 text-indigo-600" /> Schedule Lab Booking
@@ -788,7 +788,7 @@ export function CertificationReadinessNewPage({
                   </div>
                   <div>
                     <span className="text-muted-foreground block text-[10px]">Regulatory Authority</span>
-                    <span className="font-semibold text-purple-600 dark:text-purple-400 truncate block">
+                    <span className="font-semibold text-sky-600 dark:text-sky-400 truncate block">
                       {(safeRecord.regulatoryAuthorities || []).join(", ")}
                     </span>
                   </div>
@@ -850,7 +850,7 @@ export function CertificationReadinessNewPage({
                       <span className="text-slate-500 dark:text-slate-400 block text-[11px] font-medium mb-1">Regulatory Authorities:</span>
                       <div className="flex gap-2 flex-wrap">
                         {["BIS", "IEC", "CE", "FCC"].map((auth) => (
-                          <span key={auth} className="inline-flex items-center px-2.5 py-1 rounded-md bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 font-bold text-xs">
+                          <span key={auth} className="inline-flex items-center px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 font-bold text-xs">
                             {auth}
                           </span>
                         ))}
@@ -1025,10 +1025,6 @@ export function CertificationReadinessNewPage({
                           <button
                             type="button"
                             onClick={() => {
-                              triggerBrowserDownload(
-                                doc.file,
-                                `=======================================================\nDOCUMENT: ${doc.name}\nFILE: ${doc.file}\nSIZE: ${doc.size}\nRECORD: ${safeRecord.certificationReadinessId}\nPRODUCT: ${safeRecord.linkedProductId}\nSTATUS: Verified for Laboratory Submission\n=======================================================`
-                              );
                               void downloadAttachment(doc);
                             }}
                             className="p-1 text-slate-500 hover:text-blue-600 transition-colors cursor-pointer"
@@ -1255,11 +1251,11 @@ export function CertificationReadinessNewPage({
               <CardHeader className="pb-3 border-b border-border/60">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-purple-600" />
+                    <Sparkles className="h-4 w-4 text-sky-600" />
                     <CardTitle className="text-sm font-bold">AI Compliance Assessment</CardTitle>
                   </div>
-                  <Badge className="bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300 gap-1 border-purple-200 font-semibold text-xs">
-                    <Sparkles className="h-3 w-3 text-purple-600" />
+                  <Badge className="bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 gap-1 border-sky-200 font-semibold text-xs">
+                    <Sparkles className="h-3 w-3 text-sky-600" />
                     AI Score: 89/100
                   </Badge>
                 </div>
@@ -1291,10 +1287,10 @@ export function CertificationReadinessNewPage({
                       <span className="font-semibold text-slate-700 dark:text-slate-300 w-1/3">
                         Prediction
                       </span>
-                      <span className="text-purple-600 dark:text-purple-400 font-bold flex-1">
+                      <span className="text-sky-600 dark:text-sky-400 font-bold flex-1">
                         High Probability
                       </span>
-                      <Sparkles className="h-4 w-4 text-purple-500 shrink-0 ml-2" />
+                      <Sparkles className="h-4 w-4 text-sky-500 shrink-0 ml-2" />
                     </div>
 
                     <div className="flex items-center justify-between rounded-lg border border-amber-200/80 dark:border-amber-900/40 p-2.5 bg-amber-50/40 dark:bg-amber-950/20">
@@ -1309,8 +1305,8 @@ export function CertificationReadinessNewPage({
                   </div>
 
                   {/* AI Graphic Card */}
-                  <div className="md:col-span-3 flex flex-col items-center justify-center rounded-xl bg-gradient-to-b from-purple-50 to-blue-50 dark:from-slate-800 dark:to-slate-900 border border-purple-200/60 dark:border-slate-700 p-4 text-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-600 text-white font-bold shadow-sm mb-2">
+                  <div className="md:col-span-3 flex flex-col items-center justify-center rounded-xl bg-gradient-to-b from-sky-50 to-blue-50 dark:from-slate-800 dark:to-slate-900 border border-sky-200/60 dark:border-slate-700 p-4 text-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sky-600 text-white font-bold shadow-sm mb-2">
                       AI
                     </div>
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Compliance Predictor</span>
@@ -1468,7 +1464,7 @@ export function CertificationReadinessNewPage({
                     </div>
                     <div className="p-3 rounded-lg border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs">
                       <span className="text-[11px] text-muted-foreground block font-medium">Accreditation Body</span>
-                      <span className="text-sm font-extrabold text-purple-600 dark:text-purple-400 font-mono mt-0.5 block">TÜV Rheinland</span>
+                      <span className="text-sm font-extrabold text-sky-600 dark:text-sky-400 font-mono mt-0.5 block">TÜV Rheinland</span>
                     </div>
                     <div className="p-3 rounded-lg border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs">
                       <span className="text-[11px] text-muted-foreground block font-medium">Submission Probability</span>
@@ -1531,10 +1527,6 @@ export function CertificationReadinessNewPage({
                         <button
                           type="button"
                           onClick={() => {
-                            triggerBrowserDownload(
-                              att.name,
-                              `=======================================================\nATTACHMENT: ${att.name}\nTYPE: ${att.type}\nSIZE: ${att.size}\nRECORD: ${safeRecord.certificationReadinessId}\nPRODUCT: ${safeRecord.linkedProductId}\nSTATUS: Verified Master Dossier\n=======================================================`
-                            );
                             void downloadAttachment(att);
                           }}
                           className="p-1 text-slate-500 hover:text-blue-600 transition-colors shrink-0 cursor-pointer"
@@ -1689,7 +1681,7 @@ export function CertificationReadinessNewPage({
                   <div className="md:col-span-8 grid grid-cols-2 gap-y-3 gap-x-6">
                     <div>
                       <span className="text-muted-foreground block font-medium text-[10px]">Created By</span>
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">Rahul Sharma</span>
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block font-medium text-[10px]">Created Date</span>
@@ -1697,7 +1689,7 @@ export function CertificationReadinessNewPage({
                     </div>
                     <div>
                       <span className="text-muted-foreground block font-medium text-[10px]">Last Modified By</span>
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">Ananya Iyer</span>
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">—</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block font-medium text-[10px]">Last Modified Date</span>
@@ -1899,9 +1891,7 @@ export function CertificationReadinessNewPage({
                 size="sm"
                 onClick={() => {
                   setIsLabModalOpen(false);
-                  toast.success("Lab window booked successfully!", {
-                    description: "Formal booking confirmation sent to coordinator.",
-                  });
+                  savePageForm("Confirm Booking");
                 }}
                 className="bg-indigo-600 text-white text-xs font-bold cursor-pointer"
               >
@@ -2040,10 +2030,6 @@ export function CertificationReadinessNewPage({
                   size="sm"
                   className="bg-blue-600 hover:bg-blue-700 text-white gap-1.5"
                   onClick={() => {
-                    triggerBrowserDownload(
-                      selectedDocPreview.file || selectedDocPreview.name,
-                      `DOCUMENT: ${selectedDocPreview.name}\nRECORD: ${safeRecord.certificationReadinessId}\nPRODUCT: ${safeRecord.linkedProductId}\nSTATUS: Verified Dossier\n=======================================================`
-                    );
                     void downloadAttachment(selectedDocPreview);
                   }}
                 >

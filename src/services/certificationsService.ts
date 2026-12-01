@@ -339,7 +339,7 @@ export const CATEGORY_BREAKDOWN = [
   { name: "Safety", value: 3, color: "#06b6d4" },
   { name: "Environmental", value: 2, color: "#10b981" },
   { name: "Product", value: 4, color: "#f59e0b" },
-  { name: "Cybersecurity", value: 2, color: "#8b5cf6" },
+  { name: "Cybersecurity", value: 2, color: "#0ea5e9" },
   { name: "Others", value: 1, color: "#ec4899" },
 ];
 

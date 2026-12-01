@@ -352,7 +352,7 @@ export function MobileDevelopmentNewPage({
                     Preview UI Mockups
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setReportModalOpen(true)}>
-                    <FileText className="h-4 w-4 mr-2 text-purple-500" />
+                    <FileText className="h-4 w-4 mr-2 text-sky-500" />
                     Download Executive Report
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setSystemLogModalOpen(true)}>
@@ -661,10 +661,10 @@ export function MobileDevelopmentNewPage({
               <Card className="border-border bg-white dark:bg-slate-900 shadow-2xs">
                 <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <Palette className="h-4 w-4 text-purple-600" />
+                    <Palette className="h-4 w-4 text-sky-600" />
                     UI / UX Design &amp; Theme System
                   </CardTitle>
-                  <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200 text-xs font-bold">
+                  <Badge variant="outline" className="bg-sky-50 text-sky-700 border-sky-200 text-xs font-bold">
                     UI Readiness: {formInput.uiReadinessScore}%
                   </Badge>
                 </CardHeader>

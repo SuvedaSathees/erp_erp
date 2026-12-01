@@ -148,10 +148,10 @@ function ExecutiveOverviewPage() {
           <div className="bg-card border rounded-xl p-3 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-medium text-muted-foreground">Net Profit</span>
-              <Award className="h-4 w-4 text-purple-600" />
+              <Award className="h-4 w-4 text-sky-600" />
             </div>
             <div className="text-xl font-bold text-foreground mt-1">—</div>
-            <span className="text-[10px] text-purple-600 font-semibold flex items-center gap-0.5 mt-0.5">
+            <span className="text-[10px] text-sky-600 font-semibold flex items-center gap-0.5 mt-0.5">
               <ArrowUpRight className="h-3 w-3" /> 32% vs Q2
             </span>
           </div>

@@ -95,6 +95,8 @@ import {
   ComplianceGapItem,
 } from "@/services/complianceRiskService";
 
+import { openPageFiles, refreshPageData, openPageViewer, savePageForm } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 export const Route = createFileRoute(
   "/management/risk-management/compliance-risk",
 )({
@@ -324,10 +326,7 @@ function ComplianceRiskPage() {
               size="sm"
               className="h-8 gap-1.5 text-xs font-medium shrink-0"
               onClick={() => {
-                toast({
-                  title: "Import Statutory Feed",
-                  description: "Connecting to MCA / BIS / GSTN regulatory schemas...",
-                });
+                openPageFiles("Import");
               }}
             >
               <Upload className="h-3.5 w-3.5" />
@@ -380,10 +379,7 @@ function ComplianceRiskPage() {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
-                    toast({
-                      title: "Statutory Portal Sync",
-                      description: "Active sync with Ministry of Corporate Affairs (MCA) and BIS portals initiated.",
-                    });
+                    void refreshPageData("Sync Statutory Portals");
                   }}
                 >
                   <Upload className="h-3.5 w-3.5 mr-2 text-blue-600" /> Sync Statutory Portals
@@ -557,15 +553,15 @@ function ComplianceRiskPage() {
               {/* Card 6: Open Compliance Gaps */}
               <Card className="p-3 border-border/80 shadow-2xs bg-card flex flex-col justify-between">
                 <div className="flex items-center justify-between">
-                  <div className="h-8 w-8 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center">
                     <Gavel className="h-4 w-4" />
                   </div>
                   <div className="text-right">
                     <div className="flex items-end gap-0.5 mt-0.5 justify-end h-3">
-                      <span className="w-1 bg-purple-300 rounded-t h-1" />
-                      <span className="w-1 bg-purple-400 rounded-t h-2" />
-                      <span className="w-1 bg-purple-500 rounded-t h-2.5" />
-                      <span className="w-1 bg-purple-600 rounded-t h-3" />
+                      <span className="w-1 bg-sky-300 rounded-t h-1" />
+                      <span className="w-1 bg-sky-400 rounded-t h-2" />
+                      <span className="w-1 bg-sky-500 rounded-t h-2.5" />
+                      <span className="w-1 bg-sky-600 rounded-t h-3" />
                     </div>
                   </div>
                 </div>
@@ -732,7 +728,7 @@ function ComplianceRiskPage() {
                           Risk Owner
                         </span>
                         <div className="flex items-center gap-1.5 border border-border/60 rounded px-2 py-1 bg-muted/20">
-                          <span className="h-4 w-4 rounded-full bg-purple-600 text-white font-bold text-[9px] flex items-center justify-center shrink-0">
+                          <span className="h-4 w-4 rounded-full bg-sky-600 text-white font-bold text-[9px] flex items-center justify-center shrink-0">
                             {activeRisk.riskOwnerAvatar || "PS"}
                           </span>
                           <span className="font-semibold text-foreground truncate text-[11px]">
@@ -869,16 +865,16 @@ function ComplianceRiskPage() {
                       </div>
 
                       {/* Reputation Impact */}
-                      <div className="p-2.5 rounded-lg border border-border/60 bg-purple-500/5 flex items-center justify-between">
+                      <div className="p-2.5 rounded-lg border border-border/60 bg-sky-500/5 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className="h-7 w-7 rounded bg-purple-500/10 text-purple-600 flex items-center justify-center">
+                          <div className="h-7 w-7 rounded bg-sky-500/10 text-sky-600 flex items-center justify-center">
                             <Shield className="h-3.5 w-3.5" />
                           </div>
                           <div>
                             <div className="text-[10px] text-muted-foreground font-medium">
                               Reputation Impact
                             </div>
-                            <div className="text-xs font-bold text-purple-600">
+                            <div className="text-xs font-bold text-sky-600">
                               {activeRisk.impacts.reputationImpact}
                             </div>
                           </div>
@@ -1374,12 +1370,12 @@ function ComplianceRiskPage() {
                 <div>
                   <div className="flex items-center justify-between border-b border-border/60 pb-2 mb-2.5">
                     <div className="flex items-center gap-1.5">
-                      <Sparkles className="h-4 w-4 text-purple-600" />
+                      <Sparkles className="h-4 w-4 text-sky-600" />
                       <h2 className="text-sm font-bold text-foreground">
                         AI Compliance Insights
                       </h2>
                     </div>
-                    <Badge className="bg-purple-600 text-white font-bold text-[10px] px-2 py-0.5">
+                    <Badge className="bg-sky-600 text-white font-bold text-[10px] px-2 py-0.5">
                       AI Powered
                     </Badge>
                   </div>
@@ -1653,10 +1649,7 @@ function ComplianceRiskPage() {
                   size="sm"
                   className="h-8 gap-1.5 text-xs font-semibold"
                   onClick={() => {
-                    toast({
-                      title: "Add Requirement",
-                      description: "Opening regulatory mapping dialogue...",
-                    });
+                    openPageViewer("Link New Requirement");
                   }}
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -1748,10 +1741,7 @@ function ComplianceRiskPage() {
                   size="sm"
                   className="h-8 gap-1.5 text-xs font-semibold"
                   onClick={() => {
-                    toast({
-                      title: "Compliance Calendar Sync",
-                      description: "Synchronized 7 pending statutory milestones with Outlook/Google Calendar.",
-                    });
+                    void refreshPageData("Sync Compliance Calendar");
                   }}
                 >
                   <Calendar className="h-3.5 w-3.5" />
@@ -1930,7 +1920,7 @@ function ComplianceRiskPage() {
                                   : f.maicw === "A"
                                     ? "bg-blue-500"
                                     : f.maicw === "I"
-                                      ? "bg-purple-500"
+                                      ? "bg-sky-500"
                                       : f.maicw === "C"
                                         ? "bg-amber-500"
                                         : "bg-emerald-500",
@@ -1972,7 +1962,7 @@ function ComplianceRiskPage() {
               {/* Open Compliance Gaps */}
               <div className="mb-6">
                 <h3 className="text-sm font-bold text-foreground mb-2.5 flex items-center gap-2">
-                  <Gavel className="h-4 w-4 text-purple-600" />
+                  <Gavel className="h-4 w-4 text-sky-600" />
                   Active Compliance Gaps (18 Open)
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1980,7 +1970,7 @@ function ComplianceRiskPage() {
                     <Card key={gap.id} className="p-3.5 border-border/60 bg-muted/10">
                       <div className="flex items-start justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded">
+                          <span className="font-mono text-xs font-bold text-sky-600 bg-sky-500/10 px-2 py-0.5 rounded">
                             {gap.id}
                           </span>
                           <Badge variant="outline" className="text-[10px]">
@@ -2095,10 +2085,7 @@ function ComplianceRiskPage() {
                   size="sm"
                   className="h-8 gap-1.5 text-xs font-semibold"
                   onClick={() => {
-                    toast({
-                      title: "Add Treatment Action",
-                      description: "Opening CAPA action modal...",
-                    });
+                    openPageViewer("Add Action Item");
                   }}
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -2398,10 +2385,7 @@ function ComplianceRiskPage() {
                         size="sm"
                         className="h-7 text-xs"
                         onClick={() => {
-                          toast({
-                            title: `Generating ${rep.name}`,
-                            description: "Compiling statutory audit dossier...",
-                          });
+                          savePageForm("Preview");
                         }}
                       >
                         Preview
@@ -2410,10 +2394,7 @@ function ComplianceRiskPage() {
                         size="sm"
                         className="h-7 text-xs bg-blue-600 text-white hover:bg-blue-700"
                         onClick={() => {
-                          toast({
-                            title: "Report Exported",
-                            description: `Saved ${rep.name}.pdf to downloads.`,
-                          });
+                          void exportPageReport(undefined, "pdf", "page");
                         }}
                       >
                         Export PDF
@@ -2749,7 +2730,7 @@ function ComplianceRiskPage() {
                 <span className="font-bold text-foreground">
                   DPDP Act Rules & Consent Management Implementation Guidelines
                 </span>
-                <Badge className="bg-purple-500/10 text-purple-600 text-[10px]">
+                <Badge className="bg-sky-500/10 text-sky-600 text-[10px]">
                   Statutory Rule
                 </Badge>
               </div>
@@ -2782,7 +2763,7 @@ function ComplianceRiskPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="text-base font-bold flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-purple-600" />
+              <Sparkles className="h-4 w-4 text-sky-600" />
               Automated AI Compliance Health Check
             </DialogTitle>
           </DialogHeader>
@@ -2810,10 +2791,7 @@ function ComplianceRiskPage() {
               className="bg-primary text-primary-foreground"
               onClick={() => {
                 setIsComplianceCheckModalOpen(false);
-                toast({
-                  title: "Compliance Health Index",
-                  description: "Current enterprise compliance posture is 94.2% compliant.",
-                });
+                savePageForm("Acknowledge & Close");
               }}
             >
               Acknowledge & Close

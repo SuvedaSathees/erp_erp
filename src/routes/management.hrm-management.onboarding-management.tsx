@@ -638,9 +638,9 @@ function OnboardingManagementPage() {
               {[
                 { title: "Day 1: Corporate Induction & Leadership Overview", time: "10:00 AM - 01:00 PM", trainer: "HR & Leadership Team", status: "Completed" },
                 { title: "Day 2: IT Security, GDPR & Intellectual Property Policies", time: "11:00 AM - 01:00 PM", trainer: "IT Security Officer", status: "Completed" },
-                { title: "Day 3: EV Architecture & BMS System Deep Dive", time: "02:00 PM - 05:00 PM", trainer: "Arun Kumar (Engineering Lead)", status: "In Progress" },
+                { title: "Day 3: EV Architecture & BMS System Deep Dive", time: "02:00 PM - 05:00 PM", trainer: "Engineering Lead", status: "In Progress" },
                 { title: "Day 4: Factory Floor Safety & ESD Protocols Certification", time: "10:30 AM - 12:30 PM", trainer: "EHS Manager", status: "Scheduled" },
-                { title: "Day 5: Agile Sprint Rhythms & Code Review Standards", time: "03:00 PM - 04:30 PM", trainer: "Karthik Subramanian (Buddy)", status: "Scheduled" },
+                { title: "Day 5: Agile Sprint Rhythms & Code Review Standards", time: "03:00 PM - 04:30 PM", trainer: "Buddy", status: "Scheduled" },
               ].map((sess) => (
                 <div key={sess.title} className="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50/40">
                   <div>

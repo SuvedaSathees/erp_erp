@@ -11,6 +11,7 @@ import {
 import { FqcRecord } from "@/services/fqcTypes";
 import { toast } from "sonner";
 
+import { savePageForm } from "@/lib/pageActions";
 interface FqcQualityCertificateCardProps {
   record: FqcRecord;
   onIssueCertificate?: () => void;
@@ -212,7 +213,7 @@ Digital Seal: Cryptographically Verified
         size="sm"
         onClick={() => {
           if (onIssueCertificate) onIssueCertificate();
-          else toast.success(`Certificate ${cert.certificateNo} validated for dispatch`);
+          else savePageForm(`Validate certificate ${cert.certificateNo} for dispatch`);
         }}
         className="w-full h-8 text-xs font-semibold border-blue-200 dark:border-blue-900 text-primary dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/40"
       >

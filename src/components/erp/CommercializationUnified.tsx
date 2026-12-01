@@ -71,6 +71,7 @@ import type {
   CommercializationStatus,
 } from "@/services/types";
 
+import { savePageForm } from "@/lib/pageActions";
 function formatCurrency(val: number): string {
   if (!val || isNaN(val)) return "₹ 0";
   return new Intl.NumberFormat("en-IN", {
@@ -1054,7 +1055,7 @@ Review Notes: ${form.reviewComments || "Executive committee launch review."}
               size="sm"
               onClick={() => {
                 setShowScheduleModal(false);
-                toast.success("Commercialization Launch review scheduled!");
+                savePageForm("Confirm Schedule");
               }}
               className="bg-primary text-white"
             >

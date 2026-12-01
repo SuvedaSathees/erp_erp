@@ -51,6 +51,8 @@ import { WidgetBand } from "@/widgets/components/WidgetBand";
 import { cn } from "@/lib/utils";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { openPageViewer } from "@/lib/pageActions";
+import { exportPageReport } from "@/lib/recordExport";
 interface WasteRecord {
   id: string;
   manifestNo: string;
@@ -150,7 +152,6 @@ function WasteManagementPage() {
         <SustainabilitySubmoduleHeader
           icon={Trash2}
           title="Waste Management"
-          code="WM-2026-001"
           programName="Zero Waste to Landfill (ZWTL)"
           version="v1.0"
           status="Active"
@@ -234,7 +235,7 @@ function WasteManagementPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Waste Intensity</span>
-              <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
                 <Scale className="h-4 w-4" />
               </div>
             </div>
@@ -296,7 +297,7 @@ function WasteManagementPage() {
 
               <div>
                 <span className="text-slate-400 block text-[11px]">Program Owner</span>
-                <span className="font-semibold text-slate-800">Dr. Vikram Patel (EHS Head)</span>
+                <span className="font-semibold text-slate-800">EHS Head</span>
               </div>
 
               <div>
@@ -318,7 +319,7 @@ function WasteManagementPage() {
             </div>
 
             <button
-              onClick={() => showToast("Waste Master configuration opened.")}
+              onClick={() => openPageViewer("Edit Master Properties")}
               className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors mt-2"
             >
               Edit Master Properties
@@ -501,7 +502,7 @@ function WasteManagementPage() {
               </div>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => showToast("Exporting waste manifest register...")}
+                  onClick={() => void exportPageReport(undefined, "pdf", "page")}
                   className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs"
                 >
                   <Download className="h-3.5 w-3.5" /> Export
@@ -600,9 +601,9 @@ function WasteManagementPage() {
                   <div className="text-[11px] text-blue-700">Replaced 12,000 single-use wooden pallets</div>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-purple-50/60 border border-purple-200/70">
-                  <div className="font-bold text-purple-900">On-site Solder Dross Re-smelting</div>
-                  <div className="text-[11px] text-purple-700">Recovers 1.4 t of tin-silver alloy per quarter</div>
+                <div className="p-2.5 rounded-lg bg-sky-50/60 border border-sky-200/70">
+                  <div className="font-bold text-sky-900">On-site Solder Dross Re-smelting</div>
+                  <div className="text-[11px] text-sky-700">Recovers 1.4 t of tin-silver alloy per quarter</div>
                 </div>
               </div>
             </div>

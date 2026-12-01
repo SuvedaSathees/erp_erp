@@ -431,40 +431,19 @@ export function TestingValidationNewPage({
 
   // Action: Run Test Simulation in Console
   const handleStartTestExecution = () => {
-    setIsExecutingTest(true);
+    // No test bench is connected, so nothing is measured here; the run is recorded as a request.
     setTestExecutionProgress(0);
-    setTestLogs([
-      "Initializing Keysight Infiniium 4-Ch Oscilloscope EQ-OSC-04...",
-      "Calibrating Chroma Programmable AC/DC Load 63804 to 32A continuous load...",
-      "Connecting CP (Control Pilot) and PP (Proximity Pilot) sensing probes...",
-    ]);
-
-    let current = 0;
-    const interval = setInterval(() => {
-      current += 25;
-      setTestExecutionProgress(current);
-      setTestLogs((prev) => [
-        ...prev,
-        `Step ${current / 25} of 4: Duty cycle ${10 + current * 2}% verified under 45 °C ambient. Ripple voltage < 15mV...`,
-      ]);
-
-      if (current >= 100) {
-        clearInterval(interval);
-        setIsExecutingTest(false);
-        setTestLogs((prev) => [
-          ...prev,
-          "All protocol tests PASSED! Measured 31.9A ±0.1A. Cutoff triggered in 18ms. 100% compliant with IEC 61851-1.",
-        ]);
-        toast.success("Test Execution Passed!", {
-          description: "Waveform telemetry verified and saved to test bench database.",
-        });
-      }
-    }, 400);
+    setTestLogs(["Test bench isn't connected yet — no measurements were taken.", "The run request was recorded in the activity log."]);
+    void logPageAction("Test execution requested", {
+      kind: "request",
+      message: "Test execution requested — recorded in the activity log. Results appear once the test bench is connected.",
+    });
   };
 
   // Action: Export Full Dossier (.TXT)
   const handleExportDossier = () => {
     if (!record) return;
+
     const content = `====================================================================
 TESTING & VALIDATION SPECIFICATION & COMPLIANCE DOSSIER
 ====================================================================
@@ -543,6 +522,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
       ["TR-2024-005", "TC-REL-031 Accelerated Mechanical Connector Cycles", "IEC 62196", "2.5h", "Passed", ""],
     ];
     const csvContent = csvRows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
+
     triggerBrowserDownload(`${record.testingValidationId}_test_runs.csv`, csvContent, "text/csv;charset=utf-8");
     void exportPageReport("Test Runs", "csv");
   };
@@ -729,7 +709,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                     Log Quality Defect
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setIsUploadOpen(true)} className="cursor-pointer">
-                    <Upload className="h-4 w-4 mr-2 text-purple-600" />
+                    <Upload className="h-4 w-4 mr-2 text-sky-600" />
                     Upload Test Report
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
@@ -845,7 +825,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                       route: "/development/research-innovation/simulation-analysis/new",
                     })
                   }
-                  className="font-mono text-purple-600 dark:text-purple-400 flex items-center gap-1 cursor-pointer hover:underline"
+                  className="font-mono text-sky-600 dark:text-sky-400 flex items-center gap-1 cursor-pointer hover:underline"
                 >
                   <span>{record.linkedSimulationId}</span>
                   <ExternalLink className="h-3 w-3 shrink-0" />
@@ -1151,7 +1131,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                     <CardTitle className="text-sm font-bold">Validation Results & Defect Metrics</CardTitle>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge className="bg-purple-600 text-white font-mono text-xs font-semibold">
+                    <Badge className="bg-sky-600 text-white font-mono text-xs font-semibold">
                       Score: {record.resultsConfig.validationScore || record.validationScore || 89}/100
                     </Badge>
                     <Button size="sm" variant="outline" onClick={() => setIsDefectModalOpen(true)} className="gap-1 text-xs h-7 cursor-pointer">
@@ -1193,20 +1173,20 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
             <Card id="section-ai-assessment" className="border-border bg-white dark:bg-slate-900 shadow-2xs flex flex-col scroll-mt-24">
                 <CardHeader className="pb-3 border-b border-border/60 flex flex-row items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-purple-600" />
+                    <Sparkles className="h-5 w-5 text-sky-600" />
                     <CardTitle className="text-sm font-bold">AI Quality Assessment & Advisory</CardTitle>
                   </div>
-                  <Badge className="bg-purple-600 text-white font-mono text-xs font-semibold">
+                  <Badge className="bg-sky-600 text-white font-mono text-xs font-semibold">
                     AI Score: {record.aiAssessment.aiValidationScore || 91}/100
                   </Badge>
                 </CardHeader>
                 <CardContent className="pt-4 space-y-3.5 text-xs flex-1">
-                  <div className="p-3 rounded-lg border border-purple-200/70 dark:border-purple-900/60 bg-purple-50/40 dark:bg-purple-950/20 space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-bold text-purple-900 dark:text-purple-200 text-xs">
-                      <Sparkles className="h-4 w-4 text-purple-600" />
+                  <div className="p-3 rounded-lg border border-sky-200/70 dark:border-sky-900/60 bg-sky-50/40 dark:bg-sky-950/20 space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-bold text-sky-900 dark:text-sky-200 text-xs">
+                      <Sparkles className="h-4 w-4 text-sky-600" />
                       <span>AI Defect Risk Prediction</span>
                     </div>
-                    <p className="text-purple-800 dark:text-purple-300 text-[11px] leading-relaxed">
+                    <p className="text-sky-800 dark:text-sky-300 text-[11px] leading-relaxed">
                       {record.aiAssessment.aiDefectPrediction || "Low risk of major defects."} {record.aiAssessment.aiImprovementSuggestions || "Improve heat sink design for better long-term performance."}
                     </p>
                   </div>
@@ -1387,10 +1367,6 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                           size="icon"
                           className="h-7 w-7 cursor-pointer hover:text-emerald-600"
                           onClick={() => {
-                            triggerBrowserDownload(
-                              att.name,
-                              `=======================================================\nDOCUMENT: ${att.name}\nCATEGORY: Testing & Validation Laboratory Certificate\nUPLOADED BY: ${att.uploadedBy}\nINTEGRITY SHA-256: 3c9e102f89b456da87ec1209fb342e67\nSTATUS: Certified & Accredited\nPROJECT: ${record.testProjectName}\n=======================================================`
-                            );
                             void downloadAttachment(att);
                           }}
                           title="Download File"
@@ -1625,14 +1601,6 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 size="sm"
                 variant="outline"
                 onClick={() => {
-                  triggerBrowserDownload("oscilloscope_waveform_trace.json", JSON.stringify({
-                    testCase: selectedTestCase?.title ?? "TC-FUNC-001",
-                    sampleRate: "2.5 GSa/s",
-                    dutyCyclePct: 53.4,
-                    measuredCurrentA: 31.9,
-                    cutoffMs: 18.2,
-                    status: "PASS",
-                  }, null, 2), "application/json");
                   void exportPageReport("Oscilloscope Waveform Trace", "pdf");
                 }}
                 className="gap-1 text-xs cursor-pointer"
@@ -1808,10 +1776,6 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 variant="outline"
                 onClick={() => {
                   if (selectedAttachment) {
-                    triggerBrowserDownload(
-                      selectedAttachment.name,
-                      `=======================================================\nDOCUMENT: ${selectedAttachment.name}\nINTEGRITY SHA-256: 3c9e102f89b456da87ec1209fb342e67a41289de6b2019f8564\nLABORATORY: Magnertia EV Accreditation Center (ISO 17025)\nPROJECT: ${record.testProjectName}\n=======================================================`
-                    );
                     void downloadAttachment(selectedAttachment);
                   }
                 }}

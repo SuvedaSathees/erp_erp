@@ -443,7 +443,7 @@ export function KPIWidgetCard({
   value,
   children,
   className,
-  actionsPosition = "left",
+  actionsPosition = "right",
 }: KPIWidgetCardProps) {
   const withinWidget = useContext(WithinWidgetContext);
 
@@ -646,7 +646,11 @@ export function KPIWidgetCard({
         data-kpi-known={known ? "1" : "0"}
         className={cn(
           "relative border transition-all duration-150 ease-in-out group",
-          showActions && "cursor-pointer group/kpiact",
+          showActions && "cursor-pointer",
+          // The button bar sits on the right edge; widen the padding there on hover
+          // so the card's text and icon move clear of it instead of being covered.
+          showActions && "transition-[padding] duration-200",
+          showActions && hovered && (actionsPosition === "left" ? "!pl-10" : "!pr-10"),
           borderHoverClass,
           className,
         )}

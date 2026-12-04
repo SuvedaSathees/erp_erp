@@ -147,6 +147,7 @@ export const WidgetShell = memo(function WidgetShell({
 
   if (!def) return null;
 
+  const compactBar = instance.size === "sm" || def.category === "kpi";
   const borderHoverClass =
     hovered && !editing
       ? "border-[#0A3C75] shadow-md -translate-y-0.5 scale-[1.005]"
@@ -192,8 +193,8 @@ export const WidgetShell = memo(function WidgetShell({
           onToggleDashboard={handleToggleDashboard}
           onToggleOverview={handleToggleOverview}
           onTogglePin={handleTogglePin}
-          position={instance.size === "sm" || def.category === "kpi" ? "left" : "top-right"}
-          size={instance.size === "sm" || def.category === "kpi" ? "small" : "normal"}
+          position={compactBar ? "right" : "top-right"}
+          size={compactBar ? "small" : "normal"}
         />
       )}
 
@@ -201,7 +202,17 @@ export const WidgetShell = memo(function WidgetShell({
           cards sharing a row stay equal height exactly as they did before. */}
       <WithinWidgetContext.Provider value={true}>
         <WidgetErrorBoundary widgetTitle={def.title}>
-          <div className="h-full [&>*]:h-full">{children}</div>
+          <div
+            className={cn(
+              "h-full [&>*]:h-full",
+              // Small cards: the button bar sits on the right edge, so the card's own
+              // padding widens on hover and its text and icon move clear of it.
+              compactBar && "[&>*]:transition-[padding] [&>*]:duration-200",
+              compactBar && hovered && !editing && "[&>*]:!pr-10",
+            )}
+          >
+            {children}
+          </div>
         </WidgetErrorBoundary>
       </WithinWidgetContext.Provider>
       {overlay}

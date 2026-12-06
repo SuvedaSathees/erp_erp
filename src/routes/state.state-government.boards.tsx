@@ -21,6 +21,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/boards")({
   head: () => ({
     meta: [
@@ -312,7 +313,7 @@ function BoardsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Company / Legal Entity *
+                    Company / Legal Entity<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -323,7 +324,7 @@ function BoardsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    State / Union Territory *
+                    State / Union Territory<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -337,7 +338,7 @@ function BoardsPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Official Board Name *
+                    Official Board Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -348,7 +349,7 @@ function BoardsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Board Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Board Type<RequiredMark /></label>
                   <input
                     type="text"
                     value={boardType}
@@ -371,7 +372,7 @@ function BoardsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Jurisdiction *</label>
+                  <label className="text-xs font-semibold text-foreground">Jurisdiction<RequiredMark /></label>
                   <input
                     type="text"
                     value={jurisdiction}
@@ -408,7 +409,7 @@ function BoardsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Parent / Administrative Department *
+                    Parent / Administrative Department<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -535,7 +536,7 @@ function BoardsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Information Source *</label>
+                  <label className="text-xs font-semibold text-foreground">Information Source<RequiredMark /></label>
                   <select
                     value={sourceType}
                     onChange={(e) => setSourceType(e.target.value)}
@@ -548,7 +549,7 @@ function BoardsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Verification Status *</label>
+                  <label className="text-xs font-semibold text-foreground">Verification Status<RequiredMark /></label>
                   <select
                     value={verificationStatus}
                     onChange={(e) => setVerificationStatus(e.target.value)}
@@ -619,7 +620,7 @@ function BoardsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Matter / Project / Programme *
+                    Matter / Project / Programme<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -670,7 +671,7 @@ function BoardsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Internal Relationship Owner *
+                    Internal Relationship Owner<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -710,7 +711,7 @@ function BoardsPage() {
 
               <div>
                 <label className="text-xs font-semibold text-foreground">
-                  Objective / Requested Action *
+                  Objective / Requested Action<RequiredMark />
                 </label>
                 <textarea
                   rows={2}

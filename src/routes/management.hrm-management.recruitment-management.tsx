@@ -74,6 +74,7 @@ import { downloadAttachment, exportPageReport } from "@/lib/recordExport";
 import { savePageForm, logPageAction, openPageForm, openPageFiles, savePageState } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/hrm-management/recruitment-management")({
   head: () => ({
     meta: [
@@ -1111,7 +1112,7 @@ function RecruitmentManagementPage() {
 
             <form onSubmit={handleCreateCandidate} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Candidate Full Name *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Candidate Full Name<RequiredMark /></label>
                 <input
                   type="text"
                   required

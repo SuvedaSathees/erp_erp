@@ -34,6 +34,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/litigation-tracking")({
   head: () => ({
@@ -237,7 +238,7 @@ export function LitigationTrackingPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Legal Entity *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.legalEntity}
@@ -246,7 +247,7 @@ export function LitigationTrackingPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal Case ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal Case ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.caseId}
@@ -284,7 +285,7 @@ export function LitigationTrackingPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Case Title / Parties *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Case Title / Parties<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.caseTitle}
@@ -313,7 +314,7 @@ export function LitigationTrackingPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Official Case Number *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Official Case Number<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.officialCaseNumber}
@@ -351,7 +352,7 @@ export function LitigationTrackingPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Next Hearing Date *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Next Hearing Date<RequiredMark /></label>
                   <input
                     type="date"
                     value={form.nextHearingDate}

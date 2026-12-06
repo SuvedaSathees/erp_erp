@@ -99,6 +99,7 @@ import { exportPageReport } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/hrm-management/attendance-management")({
   head: () => ({
     meta: [
@@ -1093,7 +1094,7 @@ function AttendanceManagementPage() {
 
             <form onSubmit={handleAddPunch} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Punch Type *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Punch Type<RequiredMark /></label>
                 <select
                   value={punchType}
                   onChange={(e) => setPunchType(e.target.value as PunchRecord["type"])}
@@ -1107,7 +1108,7 @@ function AttendanceManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Time (HH:MM) *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Time (HH:MM)<RequiredMark /></label>
                 <input
                   type="time"
                   required
@@ -1157,7 +1158,7 @@ function AttendanceManagementPage() {
 
             <form onSubmit={handleApplyRegularization} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Request Type *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Request Type<RequiredMark /></label>
                 <select
                   value={regType}
                   onChange={(e) => setRegType(e.target.value)}
@@ -1172,7 +1173,7 @@ function AttendanceManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Reason / Justification *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Reason / Justification<RequiredMark /></label>
                 <textarea
                   rows={3}
                   required

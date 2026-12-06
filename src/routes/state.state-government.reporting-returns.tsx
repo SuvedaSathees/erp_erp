@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/reporting-returns")({
   head: () => ({
@@ -271,7 +272,7 @@ export function ReportingReturnsPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Legal Entity *</label>
+                    <label className="text-xs font-semibold text-foreground">Legal Entity<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.legalEntity}
@@ -280,7 +281,7 @@ export function ReportingReturnsPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Report Record ID *</label>
+                    <label className="text-xs font-semibold text-foreground">Report Record ID<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.reportRecordId}
@@ -289,7 +290,7 @@ export function ReportingReturnsPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Report Type *</label>
+                    <label className="text-xs font-semibold text-foreground">Report Type<RequiredMark /></label>
                     <select
                       value={form.reportType}
                       onChange={(e) => setForm({ ...form, reportType: e.target.value })}
@@ -312,7 +313,7 @@ export function ReportingReturnsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Report / Return Name *</label>
+                    <label className="text-xs font-semibold text-foreground">Report / Return Name<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. GSTR-3B / Factory Annual Return Form 21"
@@ -418,7 +419,7 @@ export function ReportingReturnsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Filing / Submission Due Date *</label>
+                    <label className="text-xs font-semibold text-foreground">Filing / Submission Due Date<RequiredMark /></label>
                     <input
                       type="date"
                       value={form.filingDueDate}

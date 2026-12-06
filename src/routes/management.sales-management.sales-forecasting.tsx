@@ -47,6 +47,7 @@ import { exportPageReport } from "@/lib/recordExport";
 import { savePageForm, discardPageChanges, openPageViewer, openPageFiles } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/sales-management/sales-forecasting")({
   head: () => ({
     meta: [
@@ -260,7 +261,7 @@ function SalesForecastingPage() {
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3">
                   <div>
-                    <label className="text-[11px] text-muted-foreground block mb-1">Forecast No. *</label>
+                    <label className="text-[11px] text-muted-foreground block mb-1">Forecast No.<RequiredMark /></label>
                     <input
                       type="text"
                       disabled
@@ -490,7 +491,7 @@ function SalesForecastingPage() {
               <div className="lg:col-span-8 bg-white border border-border/80 rounded-xl p-4 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 mb-3 border-b border-border/60 gap-2">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xs font-bold text-slate-900">Forecast Details (MAICW Section 11)</h3>
+                    <h3 className="text-xs font-bold text-slate-900">Forecast Details</h3>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-mono">
                       {filteredLines.length} Lines
                     </span>
@@ -654,7 +655,7 @@ function SalesForecastingPage() {
               {/* Forecast vs Target Table (4 cols) */}
               <div className="lg:col-span-4 bg-white border border-border/80 rounded-xl p-4 shadow-xs">
                 <h3 className="text-xs font-bold text-slate-900 pb-1.5 border-b border-border/60 mb-2">
-                  Forecast vs Target (MAICW Section 20)
+                  Forecast vs Target
                 </h3>
                 <table className="w-full text-left text-xs">
                   <thead>
@@ -730,7 +731,7 @@ function SalesForecastingPage() {
               </div>
               <form onSubmit={handleAddLine} className="space-y-3 text-xs">
                 <div>
-                  <label className="block text-slate-600 mb-1 font-medium">Product / SKU Name *</label>
+                  <label className="block text-slate-600 mb-1 font-medium">Product / SKU Name<RequiredMark /></label>
                   <input
                     type="text"
                     required
@@ -741,7 +742,7 @@ function SalesForecastingPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-600 mb-1 font-medium">Territory *</label>
+                    <label className="block text-slate-600 mb-1 font-medium">Territory<RequiredMark /></label>
                     <select
                       value={newLine.territory}
                       onChange={(e) => setNewLine({ ...newLine, territory: e.target.value })}
@@ -756,7 +757,7 @@ function SalesForecastingPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-600 mb-1 font-medium">Sales Channel *</label>
+                    <label className="block text-slate-600 mb-1 font-medium">Sales Channel<RequiredMark /></label>
                     <select
                       value={newLine.channel}
                       onChange={(e) => setNewLine({ ...newLine, channel: e.target.value })}

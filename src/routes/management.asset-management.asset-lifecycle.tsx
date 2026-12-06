@@ -63,6 +63,7 @@ import { logPageAction, openPageViewer, refreshPageData, savePageForm } from "@/
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { dateRangeOptions } from "@/lib/dateRanges";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/asset-management/asset-lifecycle")({
   head: () => ({
     meta: [
@@ -1292,7 +1293,7 @@ function AssetLifecycleFormPage() {
             >
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Asset Name *</Label>
+                  <Label className="text-[11px]">Asset Name<RequiredMark /></Label>
                   <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">

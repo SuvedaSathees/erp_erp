@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import type { IqcRecord, IqcDocument } from "@/services/iqcTypes";
 import { toast } from "sonner";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface IqcDispositionCardProps {
   record: IqcRecord;
@@ -367,7 +368,7 @@ Verified Status: Digitally Archived in Secure Repository
 
           <form onSubmit={handleUploadSubmit} className="space-y-3 pt-2 text-xs">
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Document Name *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Document Name<RequiredMark /></Label>
               <Input
                 value={docName}
                 onChange={(e) => setDocName(e.target.value)}

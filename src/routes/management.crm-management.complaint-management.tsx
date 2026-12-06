@@ -25,6 +25,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { emailPageReport } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/complaint-management")({
   head: () => ({
     meta: [
@@ -193,7 +194,7 @@ function ComplaintManagementPage() {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
               <div>
-                <label className="text-muted-foreground block font-medium">Customer Account *</label>
+                <label className="text-muted-foreground block font-medium">Customer Account<RequiredMark /></label>
                 <input
                   type="text"
                   value={formState.customerName}
@@ -203,7 +204,7 @@ function ComplaintManagementPage() {
               </div>
 
               <div>
-                <label className="text-muted-foreground block font-medium">Contact Person *</label>
+                <label className="text-muted-foreground block font-medium">Contact Person<RequiredMark /></label>
                 <input
                   type="text"
                   value={formState.contactPerson}
@@ -223,7 +224,7 @@ function ComplaintManagementPage() {
               </div>
 
               <div>
-                <label className="text-muted-foreground block font-medium">Assigned Lead Engineer *</label>
+                <label className="text-muted-foreground block font-medium">Assigned Lead Engineer<RequiredMark /></label>
                 <input
                   type="text"
                   value={formState.assignedEngineer}
@@ -233,7 +234,7 @@ function ComplaintManagementPage() {
               </div>
 
               <div>
-                <label className="text-muted-foreground block font-medium">Severity *</label>
+                <label className="text-muted-foreground block font-medium">Severity<RequiredMark /></label>
                 <select
                   value={formState.severity}
                   onChange={(e) => setFormState({ ...formState, severity: e.target.value as any })}
@@ -247,7 +248,7 @@ function ComplaintManagementPage() {
               </div>
 
               <div>
-                <label className="text-muted-foreground block font-medium">Investigation Status *</label>
+                <label className="text-muted-foreground block font-medium">Investigation Status<RequiredMark /></label>
                 <select
                   value={formState.status}
                   onChange={(e) => setFormState({ ...formState, status: e.target.value as any })}
@@ -488,18 +489,7 @@ function ComplaintManagementPage() {
         </div>
 
         {/* Footer Classification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Complaint Workflow Version 2.4 · Magnertia Quality & Support Core
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

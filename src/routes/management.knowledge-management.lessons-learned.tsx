@@ -71,6 +71,7 @@ import {
   type LessonRecord,
   type ActionItem,
 } from "@/services/lessonsLearnedService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/lessons-learned")({
   head: () => ({
@@ -389,7 +390,7 @@ function LessonsLearnedPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Lesson Title *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Lesson Title<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.lessonTitle}
@@ -399,7 +400,7 @@ function LessonsLearnedPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Lesson Type *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Lesson Type<RequiredMark /></label>
                     <select
                       value={formData.lessonType}
                       onChange={(e) => setFormData({ ...formData, lessonType: e.target.value as any })}
@@ -412,7 +413,7 @@ function LessonsLearnedPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Knowledge Category *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Knowledge Category<RequiredMark /></label>
                     <select
                       value={formData.knowledgeCategory}
                       onChange={(e) => setFormData({ ...formData, knowledgeCategory: e.target.value as any })}
@@ -473,7 +474,7 @@ function LessonsLearnedPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Lesson Owner *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Lesson Owner<RequiredMark /></label>
                     <div className="flex items-center gap-1.5 mt-1 px-2 py-1 rounded-lg border border-border bg-muted/20">
                       <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
                         RS
@@ -541,7 +542,7 @@ function LessonsLearnedPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">What Happened? *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">What Happened?<RequiredMark /></label>
                     <div className="mt-0.5 p-2 rounded-lg bg-muted/20 border border-border text-foreground text-[11px]">
                       {formData.whatHappened}
                     </div>
@@ -848,7 +849,7 @@ function LessonsLearnedPage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-muted-foreground">Lesson Title *</label>
+                  <label className="font-semibold text-muted-foreground">Lesson Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Inrush Current Overheating in Inverter Stage"

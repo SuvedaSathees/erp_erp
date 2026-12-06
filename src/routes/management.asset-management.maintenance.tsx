@@ -61,6 +61,7 @@ import { exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { dateRangeOptions } from "@/lib/dateRanges";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/asset-management/maintenance")({
   head: () => ({
     meta: [
@@ -1191,7 +1192,7 @@ function MaintenanceFormPage() {
             >
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Asset / Equipment *</Label>
+                  <Label className="text-[11px]">Asset / Equipment<RequiredMark /></Label>
                   <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">

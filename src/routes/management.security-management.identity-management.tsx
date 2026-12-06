@@ -59,6 +59,7 @@ import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/
 import { readFieldsNear } from "@/lib/formCapture";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
 import { savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/security-management/identity-management")({
   head: () => ({
     meta: [
@@ -653,7 +654,7 @@ function IdentityManagementPage() {
               <div className="space-y-3 text-xs max-h-[70vh] overflow-y-auto pr-1">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-semibold text-foreground">Legal Full Name *</label>
+                    <label className="font-semibold text-foreground">Legal Full Name<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. John Mathew"
@@ -661,7 +662,7 @@ function IdentityManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-semibold text-foreground">Identity Type *</label>
+                    <label className="font-semibold text-foreground">Identity Type<RequiredMark /></label>
                     <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs">
                       <option>Employee</option>
                       <option>Contractor</option>
@@ -674,7 +675,7 @@ function IdentityManagementPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-semibold text-foreground">Department *</label>
+                    <label className="font-semibold text-foreground">Department<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="Production / Engineering"
@@ -682,7 +683,7 @@ function IdentityManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-semibold text-foreground">Primary Location *</label>
+                    <label className="font-semibold text-foreground">Primary Location<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="Plant 2 - Coimbatore"
@@ -692,7 +693,7 @@ function IdentityManagementPage() {
                 </div>
 
                 <div>
-                  <label className="font-semibold text-foreground">Email Address *</label>
+                  <label className="font-semibold text-foreground">Email Address<RequiredMark /></label>
                   <input
                     type="email"
                     placeholder="name@magnertia.com"

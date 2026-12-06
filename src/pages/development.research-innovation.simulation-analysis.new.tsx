@@ -98,6 +98,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { logPageAction, savePageForm, refreshPageData } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 /* ===========================================================================
    Helper: Browser File Download Generator
@@ -1793,7 +1794,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
             </DialogHeader>
             <form onSubmit={handleUploadSubmit} className="space-y-3 py-2 text-xs">
               <div>
-                <label className="font-semibold block mb-1 text-foreground">File Name *</label>
+                <label className="font-semibold block mb-1 text-foreground">File Name<RequiredMark /></label>
                 <Input
                   value={uploadName}
                   onChange={(e) => setUploadName(e.target.value)}
@@ -1850,7 +1851,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
             </DialogHeader>
             <form onSubmit={handleAddReviewer} className="space-y-3 py-2 text-xs">
               <div>
-                <label className="font-semibold block mb-1 text-foreground">Reviewer Full Name *</label>
+                <label className="font-semibold block mb-1 text-foreground">Reviewer Full Name<RequiredMark /></label>
                 <Input
                   value={newReviewerName}
                   onChange={(e) => setNewReviewerName(e.target.value)}
@@ -1860,7 +1861,7 @@ ${record.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.pers
                 />
               </div>
               <div>
-                <label className="font-semibold block mb-1 text-foreground">Engineering Role *</label>
+                <label className="font-semibold block mb-1 text-foreground">Engineering Role<RequiredMark /></label>
                 <Input
                   value={newReviewerRole}
                   onChange={(e) => setNewReviewerRole(e.target.value)}

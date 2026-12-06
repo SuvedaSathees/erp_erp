@@ -22,6 +22,7 @@ import {
 
 import { savePageState } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/audit-management")({
   head: () => ({
     meta: [
@@ -141,7 +142,7 @@ function AuditManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Cross-ERP Immutable Accountability & Forensic Audit Engine
+                Classification · Cross-ERP Immutable Accountability & Forensic Audit Engine
               </p>
             </div>
           </div>
@@ -188,7 +189,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Audit ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -201,7 +202,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Audit Number</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -213,8 +214,8 @@ function AuditManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Event ID *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>Event ID<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -226,8 +227,8 @@ function AuditManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Event Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Event Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={auditMaster.eventType}
@@ -242,8 +243,8 @@ function AuditManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Event Category *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Event Category<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={auditMaster.eventCategory}
@@ -258,8 +259,8 @@ function AuditManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Module *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Module<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={auditMaster.module}
@@ -273,7 +274,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Submodule</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={auditMaster.submodule}
@@ -287,7 +288,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Business Function</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={auditMaster.businessFunction}
@@ -301,7 +302,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Transaction Type</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={auditMaster.transactionType}
@@ -315,7 +316,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Record Type</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={auditMaster.recordType}
@@ -329,7 +330,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Record ID</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -341,8 +342,8 @@ function AuditManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Action *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Action<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={auditMaster.action}
@@ -357,8 +358,8 @@ function AuditManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={auditMaster.status}
@@ -372,8 +373,8 @@ function AuditManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Severity *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Severity<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={auditMaster.severity}
@@ -389,7 +390,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Timestamp</span>
-                  <span className="text-[10px] font-bold text-blue-600 bg-primary/10 px-1 rounded">C</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -402,7 +403,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Source</span>
-                  <span className="text-[10px] font-bold text-blue-600 bg-primary/10 px-1 rounded">C</span>
+                  
                 </label>
                 <select
                   value={auditMaster.source}
@@ -416,7 +417,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>IP Address</span>
-                  <span className="text-[10px] font-bold text-blue-600 bg-primary/10 px-1 rounded">C</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -429,7 +430,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Request ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -442,7 +443,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Session ID</span>
-                  <span className="text-[10px] font-bold text-blue-600 bg-primary/10 px-1 rounded">C</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -455,7 +456,7 @@ function AuditManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Correlation ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -853,18 +854,7 @@ function AuditManagementPage() {
         )}
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

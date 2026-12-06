@@ -279,16 +279,12 @@ function SalesPlanningPage() {
                   <div>
                     <h3 className="text-sm font-bold font-display text-slate-900 flex items-center gap-2">
                       Sales Plan Header
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                        MAICW Core
-                      </span>
+                      
                     </h3>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-                    MAICW Classified
-                  </span>
+                  
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 mt-3.5">
@@ -948,7 +944,7 @@ function SalesPlanningPage() {
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Historical Sales Analysis (MAICW Section 4)</h3>
+                <h3 className="text-base font-bold text-slate-900">Historical Sales Analysis</h3>
                 <p className="text-xs text-muted-foreground">Traceable to ERP Sales Orders, Invoices, Delivery Challans, and Returns history.</p>
               </div>
               <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary font-mono">
@@ -983,7 +979,7 @@ function SalesPlanningPage() {
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Sales Forecast Engine (MAICW Section 5 & 19)</h3>
+                <h3 className="text-base font-bold text-slate-900">Sales Forecast Engine</h3>
                 <p className="text-xs text-muted-foreground">Machine learning & statistical models combined with CRM Pipeline and Customer Forecasts.</p>
               </div>
               <button
@@ -1016,7 +1012,7 @@ function SalesPlanningPage() {
 
         {/* Section 4: Targets Hierarchy */}
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Target Hierarchy & Quota Allocation (MAICW Section 6 & 13)</h3>
+            <h3 className="text-base font-bold text-slate-900">Target Hierarchy & Quota Allocation</h3>
             <p className="text-xs text-muted-foreground">Company Target (₹50 Cr) → BU → Region → Territory → Channel → Salesperson Quota.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="p-3 border rounded-lg">
@@ -1041,7 +1037,7 @@ function SalesPlanningPage() {
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-border/60 pb-3">
             <div>
-              <h3 className="text-base font-bold text-slate-900">Strategic Sales Initiatives & Capex Programs (MAICW Section 8 & 9)</h3>
+              <h3 className="text-base font-bold text-slate-900">Strategic Sales Initiatives & Capex Programs</h3>
               <p className="text-xs text-muted-foreground">Four high-impact growth pillars powering the ₹50.0 Cr Annual Operating Plan (AOP).</p>
             </div>
             <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-mono">
@@ -1112,7 +1108,7 @@ function SalesPlanningPage() {
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-border/60 pb-3">
             <div>
-              <h3 className="text-base font-bold text-slate-900">Commercial Execution & Submodule Governance (MAICW Section 11 & 12)</h3>
+              <h3 className="text-base font-bold text-slate-900">Commercial Execution & Submodule Governance</h3>
               <p className="text-xs text-muted-foreground">Direct execution channels connected to dedicated Sales Management operational submodules.</p>
             </div>
             <span className="text-xs font-semibold text-muted-foreground">Unified Sales Architecture</span>
@@ -1213,7 +1209,7 @@ function SalesPlanningPage() {
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-border/60">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Sales Budget & Resource Planning (MAICW Section 15 & 16)</h3>
+                <h3 className="text-base font-bold text-slate-900">Sales Budget & Resource Planning</h3>
                 <p className="text-xs text-muted-foreground">Comprehensive budget expenditure heads, headcount readiness, CAC, and ROI metrics.</p>
               </div>
               <button
@@ -1312,7 +1308,7 @@ function SalesPlanningPage() {
 
         {/* Section 9: Risks */}
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Sales Risk Assessment & Mitigation (MAICW Section 18)</h3>
+            <h3 className="text-base font-bold text-slate-900">Sales Risk Assessment & Mitigation</h3>
             <div className="space-y-2 text-xs">
               <div className="p-3 border-l-4 border-rose-500 bg-slate-50 rounded-r-lg flex justify-between items-center">
                 <div>
@@ -1333,7 +1329,7 @@ function SalesPlanningPage() {
 
         {/* Section 10: Attachments */}
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Document Attachments & ERP Traceability (MAICW Section 23 & 24)</h3>
+            <h3 className="text-base font-bold text-slate-900">Document Attachments & ERP Traceability</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="p-3 border border-border rounded-lg flex items-center justify-between">
                 <div>
@@ -1358,7 +1354,7 @@ function SalesPlanningPage() {
 
         {/* Section 11: History */}
         <div className="bg-white border border-border/80 rounded-xl p-5 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Plan Revision & Approval Board (MAICW Section 21 & 22)</h3>
+            <h3 className="text-base font-bold text-slate-900">Plan Revision & Approval Board</h3>
             <div className="space-y-3 text-xs">
               <div className="flex items-center gap-3 p-2 rounded-lg bg-slate-50">
                 <span className="h-6 w-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px]">1</span>

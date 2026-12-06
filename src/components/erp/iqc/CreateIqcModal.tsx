@@ -20,6 +20,7 @@ import {
 import { Sparkles, CheckCircle2, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import type { IqcRecord } from "@/services/iqcTypes";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface CreateIqcModalProps {
   open: boolean;
@@ -154,7 +155,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* Date */}
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Inspection Date *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Inspection Date<RequiredMark /></Label>
               <Input
                 value={formData.inspectionDate}
                 onChange={(e) => setFormData({ ...formData, inspectionDate: e.target.value })}
@@ -164,7 +165,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* GRN Number */}
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">GRN Number *</Label>
+              <Label className="text-[11px] font-medium text-foreground">GRN Number<RequiredMark /></Label>
               <Input
                 value={formData.grnNumber}
                 onChange={(e) => setFormData({ ...formData, grnNumber: e.target.value })}
@@ -176,7 +177,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* Purchase Order */}
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Purchase Order *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Purchase Order<RequiredMark /></Label>
               <Input
                 value={formData.purchaseOrder}
                 onChange={(e) => setFormData({ ...formData, purchaseOrder: e.target.value })}
@@ -188,7 +189,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* Supplier */}
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Supplier Name *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Supplier Name<RequiredMark /></Label>
               <Input
                 value={formData.supplier}
                 onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
@@ -209,7 +210,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* Material / Item */}
             <div className="space-y-1 sm:col-span-2">
-              <Label className="text-[11px] font-medium text-foreground">Material / Item Name *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Material / Item Name<RequiredMark /></Label>
               <Input
                 value={formData.materialItem}
                 onChange={(e) => setFormData({ ...formData, materialItem: e.target.value })}
@@ -230,7 +231,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* Batch / Lot */}
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Batch / Lot No. *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Batch / Lot No.<RequiredMark /></Label>
               <Input
                 value={formData.batchLotNo}
                 onChange={(e) => setFormData({ ...formData, batchLotNo: e.target.value })}
@@ -241,7 +242,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* Received Qty */}
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Received Quantity (Nos) *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Received Quantity (Nos)<RequiredMark /></Label>
               <Input
                 type="number"
                 value={formData.receivedQty}
@@ -253,7 +254,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* Sample Qty */}
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Inspection Sample Qty *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Inspection Sample Qty<RequiredMark /></Label>
               <Input
                 type="number"
                 value={formData.inspectionQty}
@@ -298,7 +299,7 @@ export const CreateIqcModal: React.FC<CreateIqcModalProps> = ({
 
             {/* Inspector */}
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Assigned Inspector *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Assigned Inspector<RequiredMark /></Label>
               <Input
                 value={formData.inspector}
                 onChange={(e) => setFormData({ ...formData, inspector: e.target.value })}

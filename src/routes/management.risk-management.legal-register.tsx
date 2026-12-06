@@ -548,9 +548,7 @@ function LegalRegisterManagementPage() {
                   <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                     <span>1. Legal Requirement Information</span>
                   </h2>
-                  <span className="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
-                    MAICW Classified
-                  </span>
+                  
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">

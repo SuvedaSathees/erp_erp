@@ -72,6 +72,7 @@ import type {
   DashboardQuery,
 } from "@/services/types";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/finance/assets")({
   head: () => ({
@@ -1584,7 +1585,7 @@ function FixedAssetsPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Asset Name *
+                  Asset Name<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1598,7 +1599,7 @@ function FixedAssetsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Category *
+                    Category<RequiredMark />
                   </label>
                   <select
                     value={newAssetInput.category}
@@ -1620,7 +1621,7 @@ function FixedAssetsPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Location *
+                    Location<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1636,7 +1637,7 @@ function FixedAssetsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Purchase Date *
+                    Purchase Date<RequiredMark />
                   </label>
                   <input
                     type="date"
@@ -1650,7 +1651,7 @@ function FixedAssetsPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Acquisition Cost (₹) *
+                    Acquisition Cost (₹)<RequiredMark />
                   </label>
                   <input
                     type="number"
@@ -1746,7 +1747,7 @@ function FixedAssetsPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Select Asset *
+                  Select Asset<RequiredMark />
                 </label>
                 <select
                   required
@@ -1767,7 +1768,7 @@ function FixedAssetsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Transfer Date *
+                    Transfer Date<RequiredMark />
                   </label>
                   <input
                     type="date"
@@ -1781,7 +1782,7 @@ function FixedAssetsPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Destination Location *
+                    Destination Location<RequiredMark />
                   </label>
                   <select
                     value={transferInput.destinationLocation}
@@ -1799,7 +1800,7 @@ function FixedAssetsPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Authorized By *
+                  Authorized By<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1841,7 +1842,7 @@ function FixedAssetsPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Select Asset *
+                  Select Asset<RequiredMark />
                 </label>
                 <select
                   required
@@ -1864,7 +1865,7 @@ function FixedAssetsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Disposal Date *
+                    Disposal Date<RequiredMark />
                   </label>
                   <input
                     type="date"
@@ -1897,7 +1898,7 @@ function FixedAssetsPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Reason / Notes *
+                  Reason / Notes<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1940,7 +1941,7 @@ function FixedAssetsPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Select Asset *
+                  Select Asset<RequiredMark />
                 </label>
                 <select
                   required
@@ -1961,7 +1962,7 @@ function FixedAssetsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Revaluation Date *
+                    Revaluation Date<RequiredMark />
                   </label>
                   <input
                     type="date"
@@ -1975,7 +1976,7 @@ function FixedAssetsPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    New Market Value (₹) *
+                    New Market Value (₹)<RequiredMark />
                   </label>
                   <input
                     type="number"
@@ -1995,7 +1996,7 @@ function FixedAssetsPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Reason for Revaluation *
+                  Reason for Revaluation<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -2053,7 +2054,7 @@ function FixedAssetsPage() {
             <div className="grid gap-3">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Select Execution Method *
+                  Select Execution Method<RequiredMark />
                 </label>
                 <select
                   value={depInput.method}
@@ -2066,7 +2067,7 @@ function FixedAssetsPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Executed By *
+                  Executed By<RequiredMark />
                 </label>
                 <input
                   type="text"

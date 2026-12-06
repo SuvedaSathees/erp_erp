@@ -117,6 +117,7 @@ import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
 import { savePageForm, refreshPageData, openQuickActions, openPageViewer } from "@/lib/pageActions";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/supply-chain-management/material-planning")({
   head: () => ({
@@ -328,14 +329,14 @@ function MaterialPlanningPage() {
               {/* Form Fields Grid */}
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3.5 text-xs">
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Material Plan Number *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Material Plan Number<RequiredMark /></span>
                   <div className="mt-1 font-mono font-bold text-foreground py-1 border rounded-md px-2 bg-muted/20">
                     {planNumber}
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Plan Name *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Plan Name<RequiredMark /></span>
                   <Input
                     value={planName}
                     onChange={(e) => setPlanName(e.target.value)}
@@ -344,7 +345,7 @@ function MaterialPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Planning Type *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Planning Type<RequiredMark /></span>
                   <select
                     value={planningType}
                     onChange={(e) => setPlanningType(e.target.value)}
@@ -359,7 +360,7 @@ function MaterialPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Planning Period *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Planning Period<RequiredMark /></span>
                   <div className="mt-1 flex items-center gap-1.5 border rounded-md px-2 py-1 bg-background text-foreground h-7 font-mono text-[11px]">
                     <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                     <span>{planningPeriod}</span>
@@ -367,7 +368,7 @@ function MaterialPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Demand Reference *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Demand Reference<RequiredMark /></span>
                   <select
                     value={demandRef}
                     onChange={(e) => setDemandRef(e.target.value)}
@@ -424,7 +425,7 @@ function MaterialPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Plant / Facility *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Plant / Facility<RequiredMark /></span>
                   <select
                     value={plant}
                     onChange={(e) => setPlant(e.target.value)}
@@ -437,7 +438,7 @@ function MaterialPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Planner *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Planner<RequiredMark /></span>
                   <select
                     value={planner}
                     onChange={(e) => setPlanner(e.target.value)}

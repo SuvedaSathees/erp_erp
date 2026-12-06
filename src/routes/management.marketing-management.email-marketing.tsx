@@ -41,6 +41,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { logPageAction, openPageForm, savePageState, emailPageReport, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute(
   "/management/marketing-management/email-marketing"
@@ -60,28 +61,8 @@ export const Route = createFileRoute(
 
 type MAICW = "M" | "A" | "I" | "C" | "W";
 
-function MAICWBadge({ type }: { type: MAICW }) {
-  const meta: Record<MAICW, { label: string; desc: string; bg: string; text: string }> = {
-    M: { label: "M", desc: "Mandatory Field - Required for governance & launch", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
-    A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
-    I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
-    W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
-  };
-
-  const item = meta[type];
-  return (
-    <span
-      title={item.desc}
-      className={cn(
-        "inline-flex h-4 w-4 items-center justify-center rounded-full border text-[9px] font-bold cursor-help transition-transform hover:scale-110 shrink-0 select-none",
-        item.bg,
-        item.text
-      )}
-    >
-      {item.label}
-    </span>
-  );
+function MAICWBadge(props: { type?: string; code?: string; tooltip?: string; className?: string }) {
+  return (props.type ?? props.code) === "M" ? <RequiredMark /> : null;
 }
 
 const EMAIL_TABS = [

@@ -50,6 +50,7 @@ import {
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip } from "recharts";
 
 import { savePageState, openPageViewer, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/customer-success")({
   head: () => ({
     meta: [
@@ -326,7 +327,7 @@ function CustomerSuccessPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 text-xs">
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Success Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Success Number<RequiredMark /></label>
               <input
                 type="text"
                 value={success.successNumber}
@@ -336,7 +337,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Customer *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Customer<RequiredMark /></label>
               <input
                 type="text"
                 value={success.customerName}
@@ -346,7 +347,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Customer Segment *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Customer Segment<RequiredMark /></label>
               <input
                 type="text"
                 value={success.customerSegment}
@@ -356,7 +357,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Customer Tier *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Customer Tier<RequiredMark /></label>
               <select
                 value={success.customerTier}
                 onChange={(e) => handleInputChange("customerTier", e.target.value as any)}
@@ -369,7 +370,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Success Status *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Success Status<RequiredMark /></label>
               <select
                 value={success.status}
                 onChange={(e) => handleInputChange("status", e.target.value as any)}
@@ -386,7 +387,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Success Manager *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Success Manager<RequiredMark /></label>
               <div className="flex items-center gap-2 h-8 px-2 bg-white border border-slate-300 rounded">
                 <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[10px]">
                   RS
@@ -396,7 +397,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Start Date *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Start Date<RequiredMark /></label>
               <input
                 type="text"
                 value={success.startDate}
@@ -406,7 +407,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Review Date *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Review Date<RequiredMark /></label>
               <input
                 type="text"
                 value={success.reviewDate}
@@ -446,7 +447,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Account Owner *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Account Owner<RequiredMark /></label>
               <div className="flex items-center gap-2 h-8 px-2 bg-white border border-slate-300 rounded">
                 <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[10px]">
                   NK
@@ -456,7 +457,7 @@ function CustomerSuccessPage() {
             </div>
 
             <div className="col-span-1 lg:col-span-2">
-              <label className="block text-slate-500 font-semibold mb-1">Customer Objective *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Customer Objective<RequiredMark /></label>
               <input
                 type="text"
                 value={success.customerObjective}
@@ -1074,7 +1075,7 @@ function CustomerSuccessPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Customer Account *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Customer Account<RequiredMark /></label>
                   <input id="new-cs-cust" type="text" placeholder="e.g. Acme Automation Pvt. Ltd." className="w-full h-8 px-2 border rounded text-xs" />
                 </div>
                 <div>

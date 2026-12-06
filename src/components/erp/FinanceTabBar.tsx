@@ -99,7 +99,7 @@ export function FinanceTabBar() {
       {/* Navigation Scrollable Wrapper */}
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         className="flex w-full gap-4 overflow-x-auto scroll-smooth py-2 px-1 [&::-webkit-scrollbar]:hidden"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >

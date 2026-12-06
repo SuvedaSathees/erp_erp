@@ -69,6 +69,7 @@ import { savePageState, savePageForm, readFileForRecord } from "@/lib/pageAction
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { VendorOptions } from "@/components/erp/VendorOptions";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Vendor Quotation Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/vendor-quotation")({
   head: () => ({
@@ -683,7 +684,7 @@ function VendorQuotationPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Vendor *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Vendor<RequiredMark /></label>
                   <input
                     type="text"
                     defaultValue=""
@@ -692,7 +693,7 @@ function VendorQuotationPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Vendor Quote Reference No *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Vendor Quote Reference No<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -710,7 +711,7 @@ function VendorQuotationPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Quote Validity Date *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Quote Validity Date<RequiredMark /></label>
                   <input
                     type="date"
                     
@@ -903,7 +904,7 @@ function VendorQuotationPage() {
 
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">
@@ -1032,7 +1033,7 @@ function VendorQuotationPage() {
               <form onSubmit={handleConfirmEvaluation} className="space-y-4 text-xs">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Assigned Sourcing Reviewer *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Assigned Sourcing Reviewer<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1057,7 +1058,7 @@ function VendorQuotationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Target Evaluation Due Date *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Target Evaluation Due Date<RequiredMark /></label>
                     <input
                       type="date"
                       required
@@ -1081,7 +1082,7 @@ function VendorQuotationPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="text-muted-foreground font-medium block mb-1">Evaluation Routing & Committee Remarks *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Evaluation Routing & Committee Remarks<RequiredMark /></label>
                     <textarea
                       rows={3}
                       required
@@ -1138,7 +1139,7 @@ function VendorQuotationPage() {
               <form onSubmit={handleCreateNewQuote} className="space-y-4 text-xs">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Vendor Name *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Vendor Name<RequiredMark /></label>
                     <select
                       value={newQuoteForm.vendor}
                       onChange={(e) => setNewQuoteForm({ ...newQuoteForm, vendor: e.target.value })}
@@ -1149,7 +1150,7 @@ function VendorQuotationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">RFQ Reference Number *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">RFQ Reference Number<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1160,7 +1161,7 @@ function VendorQuotationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Supplier Quotation Ref No *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Supplier Quotation Ref No<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1171,7 +1172,7 @@ function VendorQuotationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Quotation Date *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Quotation Date<RequiredMark /></label>
                     <input
                       type="date"
                       required
@@ -1182,7 +1183,7 @@ function VendorQuotationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Gross Quotation Value (₹) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Gross Quotation Value (₹)<RequiredMark /></label>
                     <input
                       type="number"
                       required

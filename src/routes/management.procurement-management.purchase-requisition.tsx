@@ -59,6 +59,7 @@ import { openPageForm, logPageAction, savePageState, savePageForm, readFileForRe
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Purchase Requisition Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/purchase-requisition")({
   head: () => ({
@@ -1215,7 +1216,7 @@ function PurchaseRequisitionPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Requisition Title *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Requisition Title<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -1224,7 +1225,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Requester Employee *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Requester Employee<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -1233,7 +1234,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Department *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Department<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>Engineering</option>
                     <option>Production</option>
@@ -1244,7 +1245,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Cost Center *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Cost Center<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -1253,7 +1254,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Priority Level *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Priority Level<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>High</option>
                     <option>Critical</option>
@@ -1263,7 +1264,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Required Delivery Date *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Required Delivery Date<RequiredMark /></label>
                   <input
                     type="date"
                     
@@ -1272,7 +1273,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-muted-foreground font-medium block mb-1">Business Justification *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Business Justification<RequiredMark /></label>
                   <textarea
                     rows={2}
                     
@@ -1323,7 +1324,7 @@ function PurchaseRequisitionPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div className="sm:col-span-2">
-                  <label className="text-muted-foreground font-medium block mb-1">Item / Service Name *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Item / Service Name<RequiredMark /></label>
                   <input
                     id="new-item-name"
                     type="text"
@@ -1345,7 +1346,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">UOM *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">UOM<RequiredMark /></label>
                   <select id="new-item-uom" className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>Nos</option>
                     <option>Set</option>
@@ -1356,7 +1357,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Quantity *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Quantity<RequiredMark /></label>
                   <input
                     id="new-item-qty"
                     type="number"
@@ -1366,7 +1367,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Est. Unit Price (₹) *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Est. Unit Price (₹)<RequiredMark /></label>
                   <input
                     id="new-item-price"
                     type="number"
@@ -1463,7 +1464,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Parameter Name *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Parameter Name<RequiredMark /></label>
                   <input
                     id="spec-param"
                     type="text"
@@ -1473,7 +1474,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Required Value *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Required Value<RequiredMark /></label>
                   <input
                     id="spec-val"
                     type="text"
@@ -1778,7 +1779,7 @@ function PurchaseRequisitionPage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Cancellation Reason Code *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Cancellation Reason Code<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>Requirement No Longer Needed</option>
                     <option>Budget Not Approved</option>
@@ -1851,7 +1852,7 @@ function PurchaseRequisitionPage() {
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 {/* File Dropzone Picker */}
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">
@@ -1883,7 +1884,7 @@ function PurchaseRequisitionPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Document Type *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Document Type<RequiredMark /></label>
                     <select
                       value={docUploadForm.docType}
                       onChange={(e) => setDocUploadForm({ ...docUploadForm, docType: e.target.value })}
@@ -1991,7 +1992,7 @@ function PurchaseRequisitionPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Additional Amount (₹) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Additional Amount (₹)<RequiredMark /></label>
                     <input
                       type="number"
                       required
@@ -2003,7 +2004,7 @@ function PurchaseRequisitionPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Business Justification *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Business Justification<RequiredMark /></label>
                   <textarea
                     rows={2}
                     required

@@ -65,7 +65,7 @@ export function ProjectManagementTabBar() {
       const activeTabEl = container.querySelector<HTMLElement>("[data-active='true']");
       if (activeTabEl) {
         activeTabEl.scrollIntoView({
-          behavior: "smooth",
+          behavior: "instant",
           inline: "center",
           block: "nearest",
         });
@@ -138,7 +138,7 @@ export function ProjectManagementTabBar() {
       {/* Navigation Scrollable Container */}
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUpOrLeave}

@@ -69,7 +69,7 @@ export function SalesManagementTabBar() {
 
       if (activeRect.left < containerRect.left || activeRect.right > containerRect.right) {
         activeEl.scrollIntoView({
-          behavior: "smooth",
+          behavior: "instant",
           block: "nearest",
           inline: "center",
         });
@@ -164,7 +164,7 @@ export function SalesManagementTabBar() {
       {/* Tabs container */}
       <div
         ref={scrollContainerRef}
-        onWheel={onWheel}
+
         onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}
         onMouseUp={stopDragging}

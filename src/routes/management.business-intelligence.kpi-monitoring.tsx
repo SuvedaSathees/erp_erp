@@ -63,6 +63,7 @@ import { exportRecords, exportPageReport } from "@/lib/recordExport";
 
 import { dateRangeOptions } from "@/lib/dateRanges";
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Shown when nothing has been entered yet.
 const EMPTY_BI_KPI_MONITORING_RECORD: BiKpiMonitoringRecord = {
   id: "",
@@ -777,7 +778,7 @@ function KpiMonitoringPage() {
               </div>
               <form onSubmit={handleCreateKpi} className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-foreground">KPI Name *</label>
+                  <label className="font-semibold text-foreground">KPI Name<RequiredMark /></label>
                   <input
                     type="text"
                     required

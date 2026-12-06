@@ -71,6 +71,7 @@ import { exportPageReport, exportRecords, recordToRows, formatFrom } from "@/lib
 import { refreshPageData, logPageAction, savePageForm, emailPageReport } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/sustainability-management/reports"
 )({
@@ -1159,7 +1160,7 @@ function SustainabilityReportsPage() {
             </DialogHeader>
             <form onSubmit={handleCreateSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="font-semibold text-foreground">Report Title *</label>
+                <label className="font-semibold text-foreground">Report Title<RequiredMark /></label>
                 <input
                   type="text"
                   required
@@ -1333,7 +1334,7 @@ function SustainabilityReportsPage() {
               </div>
 
               <div>
-                <label className="font-semibold text-foreground">Recipient Emails *</label>
+                <label className="font-semibold text-foreground">Recipient Emails<RequiredMark /></label>
                 <input
                   type="text"
                   required
@@ -1391,7 +1392,7 @@ function SustainabilityReportsPage() {
               </div>
 
               <div>
-                <label className="font-semibold text-foreground">Share With (Email / Team) *</label>
+                <label className="font-semibold text-foreground">Share With (Email / Team)<RequiredMark /></label>
                 <input
                   type="text"
                   required

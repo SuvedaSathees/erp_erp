@@ -35,6 +35,7 @@ import {
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { openPageViewer, savePageState } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/branch-management")({
   head: () => ({
     meta: [
@@ -125,7 +126,7 @@ function BranchManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Code: <span className="font-mono font-bold text-foreground">{branchMaster.branchCode}</span> | Currency: <span className="font-mono text-foreground">{branchMaster.currency}</span>
+                Classification · Code: <span className="font-mono font-bold text-foreground">{branchMaster.branchCode}</span> | Currency: <span className="font-mono text-foreground">{branchMaster.currency}</span>
               </p>
             </div>
           </div>
@@ -179,7 +180,7 @@ function BranchManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Branch ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -191,8 +192,8 @@ function BranchManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Branch Code *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>Branch Code<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -204,8 +205,8 @@ function BranchManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Branch Name *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Branch Name<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -217,8 +218,8 @@ function BranchManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Legal Entity *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Legal Entity<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={branchMaster.legalEntity}
@@ -232,8 +233,8 @@ function BranchManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Parent Org *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Parent Org<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -245,8 +246,8 @@ function BranchManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Branch Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Branch Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={branchMaster.branchType}
@@ -263,8 +264,8 @@ function BranchManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Branch Head *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Branch Head<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={branchMaster.branchHead}
@@ -277,8 +278,8 @@ function BranchManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={branchMaster.branchStatus}
@@ -641,7 +642,7 @@ function BranchManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Branch Code *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Branch Code<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. BR-MUM-005"
@@ -652,7 +653,7 @@ function BranchManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Branch Name *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Branch Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Mumbai Regional Hub"
@@ -748,18 +749,7 @@ function BranchManagementPage() {
         )}
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

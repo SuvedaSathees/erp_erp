@@ -38,6 +38,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/contact-directory")({
   head: () => ({
@@ -256,7 +257,7 @@ export function ContactDirectoryPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Contact ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Contact ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.contactId}
@@ -279,7 +280,7 @@ export function ContactDirectoryPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Contact Person / Primary Name *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Contact Person / Primary Name<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.primaryName}
@@ -297,7 +298,7 @@ export function ContactDirectoryPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Organisation *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Organisation<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.organisation}

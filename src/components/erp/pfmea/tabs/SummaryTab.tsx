@@ -23,7 +23,7 @@ export const SummaryTab: React.FC<SummaryTabProps> = ({
       <div className="bg-card p-4 rounded-lg border border-border flex justify-between items-center">
         <div>
           <h2 className="text-base font-bold text-foreground">
-            MAICW Executive PFMEA Summary & Production Release Recommendation
+            Executive PFMEA Summary & Production Release Recommendation
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             Consolidates function readiness, process validation, open high-risk RPN items, and AI health metrics.

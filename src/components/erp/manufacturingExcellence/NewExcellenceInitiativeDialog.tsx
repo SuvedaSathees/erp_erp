@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Award, Plus } from "lucide-react";
 import type { InitiativeCategory } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface NewExcellenceInitiativeDialogProps {
   open: boolean;
@@ -86,7 +87,7 @@ export const NewExcellenceInitiativeDialog: React.FC<NewExcellenceInitiativeDial
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 py-2 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <label className="text-xs font-semibold text-foreground">Initiative Title *</label>
+            <label className="text-xs font-semibold text-foreground">Initiative Title<RequiredMark /></label>
             <Input
               required
               value={title}
@@ -97,7 +98,7 @@ export const NewExcellenceInitiativeDialog: React.FC<NewExcellenceInitiativeDial
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-foreground">Initiative Number *</label>
+            <label className="text-xs font-semibold text-foreground">Initiative Number<RequiredMark /></label>
             <Input
               required
               value={number}

@@ -33,6 +33,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
 import { refreshPageData } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute(
   "/management/marketing-management/marketing-analytics"
@@ -52,28 +53,8 @@ export const Route = createFileRoute(
 
 type MAICW = "M" | "A" | "I" | "C" | "W";
 
-function MAICWBadge({ type }: { type: MAICW }) {
-  const meta: Record<MAICW, { label: string; desc: string; bg: string; text: string }> = {
-    M: { label: "M", desc: "Mandatory Field - Required for governance & measurement", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
-    A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
-    I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
-    W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
-  };
-
-  const item = meta[type];
-  return (
-    <span
-      title={item.desc}
-      className={cn(
-        "inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border text-[8.5px] font-bold cursor-help shrink-0 select-none ml-1",
-        item.bg,
-        item.text
-      )}
-    >
-      {item.label}
-    </span>
-  );
+function MAICWBadge(props: { type?: string; code?: string; tooltip?: string; className?: string }) {
+  return (props.type ?? props.code) === "M" ? <RequiredMark /> : null;
 }
 
 const TABS = [
@@ -120,7 +101,7 @@ function MarketingAnalyticsPage() {
                   onClick={() => setShowMaicwLegend(!showMaicwLegend)}
                   className="h-6 text-[11px] px-2 text-muted-foreground hover:text-foreground cursor-pointer"
                 >
-                  <Info className="h-3.5 w-3.5 mr-1 text-primary" /> MAICW Standards
+                  <Info className="h-3.5 w-3.5 mr-1 text-primary" /> Standards
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground mt-1 font-medium">

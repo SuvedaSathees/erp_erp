@@ -14,7 +14,7 @@ export const ActivityHistoryTab: React.FC<ActivityHistoryTabProps> = ({
       {/* System Information Master Grid */}
       <div className="bg-card p-4 rounded-lg border border-border text-xs space-y-4">
         <h2 className="text-sm font-bold text-foreground pb-2 border-b border-border flex items-center gap-2">
-          <Database className="w-4 h-4 text-primary" /> System Information & Audit Governance (MAICW System Log)
+          <Database className="w-4 h-4 text-primary" /> System Information & Audit Governance
         </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">

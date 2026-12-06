@@ -64,7 +64,7 @@ export function SustainabilityManagementTabBar() {
     const activeEl = container.querySelector<HTMLElement>("[data-active='true']");
     if (activeEl) {
       activeEl.scrollIntoView({
-        behavior: "smooth",
+        behavior: "instant",
         block: "nearest",
         inline: "center",
       });
@@ -138,7 +138,7 @@ export function SustainabilityManagementTabBar() {
       {/* Draggable / Scrollable container */}
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}
         onMouseUp={onMouseUpOrLeave}

@@ -24,6 +24,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/local-body-registrations")({
   head: () => ({
     meta: [
@@ -347,7 +348,7 @@ function LocalTaxRegistrationsPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Legal Entity / Applicant *
+                    Legal Entity / Applicant<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -387,7 +388,7 @@ function LocalTaxRegistrationsPage() {
                   />
                 </div>
                 <div className="sm:col-span-3">
-                  <label className="text-xs font-semibold text-foreground">Premises Address *</label>
+                  <label className="text-xs font-semibold text-foreground">Premises Address<RequiredMark /></label>
                   <textarea
                     rows={2}
                     value={premisesAddress}
@@ -546,7 +547,7 @@ function LocalTaxRegistrationsPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Tax / Registration Type *
+                    Tax / Registration Type<RequiredMark />
                   </label>
                   <select
                     value={taxType}

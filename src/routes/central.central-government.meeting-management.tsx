@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/meeting-management")({
   head: () => ({
@@ -222,7 +223,7 @@ export function MeetingManagementPage() {
             <h3 className="text-base font-bold text-foreground">1. Meeting Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -240,7 +241,7 @@ export function MeetingManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Meeting Title / Subject *</label>
+                <label className="text-xs font-medium text-muted-foreground">Meeting Title / Subject<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Stakeholder Consultation on EV Inductive Wireless Charging Subsidies"
@@ -250,7 +251,7 @@ export function MeetingManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Meeting Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Meeting Type<RequiredMark /></label>
                 <select
                   value={form.meetingType}
                   onChange={(e) => setForm({ ...form, meetingType: e.target.value })}
@@ -262,7 +263,7 @@ export function MeetingManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Government Authority / Organization *</label>
+                <label className="text-xs font-medium text-muted-foreground">Government Authority / Organization<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.authority}
@@ -280,7 +281,7 @@ export function MeetingManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Meeting Mode *</label>
+                <label className="text-xs font-medium text-muted-foreground">Meeting Mode<RequiredMark /></label>
                 <select
                   value={form.meetingMode}
                   onChange={(e) => setForm({ ...form, meetingMode: e.target.value })}
@@ -314,7 +315,7 @@ export function MeetingManagementPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Meeting Date *</label>
+                <label className="text-xs font-medium text-muted-foreground">Meeting Date<RequiredMark /></label>
                 <input
                   type="date"
                   value={form.meetingDate}
@@ -323,7 +324,7 @@ export function MeetingManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Business Priority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Business Priority<RequiredMark /></label>
                 <select
                   value={form.priority}
                   onChange={(e) => setForm({ ...form, priority: e.target.value })}

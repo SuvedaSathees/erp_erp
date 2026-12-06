@@ -150,6 +150,7 @@ import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { discardPageChanges, savePageForm, openPageForm, openPageViewer } from "@/lib/pageActions";
 import { useViewer } from "@/lib/viewer";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/supply-chain-management/reverse-logistics")({
   head: () => ({
@@ -370,7 +371,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Return Number</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value={returnNumber} readOnly className="h-8 text-xs font-mono font-medium bg-muted/30" />
                 </div>
@@ -378,7 +379,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Return Date</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <div className="relative">
                     <Input
@@ -393,7 +394,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Return Type</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={returnType}
@@ -419,7 +420,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Priority</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={priority}
@@ -436,7 +437,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Business Unit</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={businessUnit}
@@ -451,7 +452,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Return Source</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={returnSource}
@@ -467,7 +468,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Return Destination</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={returnDestination}
@@ -483,7 +484,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Reverse Logistics Manager</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <Input value={manager} onChange={(e) => setManager(e.target.value)} className="h-8 text-xs" />
                 </div>
@@ -491,7 +492,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Return Logistics ID</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value="RLID-0004821" readOnly className="h-8 text-xs bg-muted/30 font-mono" />
                 </div>
@@ -499,7 +500,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Return Status</Label>
-                    <span className="text-[9px] bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 px-1 rounded font-mono">W</span>
+                    
                   </div>
                   <Badge className="h-8 w-full justify-center text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-300 dark:border-amber-800">
                     {status}
@@ -509,7 +510,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Created By</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value={signedInName} readOnly className="h-8 text-xs bg-muted/30" />
                 </div>
@@ -517,7 +518,7 @@ function ReverseLogisticsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Last Updated</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value="26 Apr 2026 03:15 PM" readOnly className="h-8 text-xs bg-muted/30 font-mono" />
                 </div>

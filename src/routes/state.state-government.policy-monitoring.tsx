@@ -34,6 +34,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/policy-monitoring")({
   head: () => ({
@@ -242,7 +243,7 @@ export function PolicyMonitoringPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal Policy ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal Policy ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.policyId}
@@ -281,7 +282,7 @@ export function PolicyMonitoringPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Policy Title *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Policy Title<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.policyTitle}
@@ -306,7 +307,7 @@ export function PolicyMonitoringPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Ministry / Issuing Authority *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Ministry / Issuing Authority<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.issuingAuthority}

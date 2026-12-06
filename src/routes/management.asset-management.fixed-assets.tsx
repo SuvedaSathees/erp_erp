@@ -63,6 +63,7 @@ import { openPageFiles, logPageAction, openPageViewer, refreshPageData, savePage
 import { exportPageReport } from "@/lib/recordExport";
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { dateRangeOptions } from "@/lib/dateRanges";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // HMR verified: all Lucide icons defined
 
 export const Route = createFileRoute("/management/asset-management/fixed-assets")({
@@ -1143,7 +1144,7 @@ function FixedAssetsFormPage() {
             <form onSubmit={handleCreateAsset} className="space-y-4 text-xs pt-1">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Asset Name *</Label>
+                  <Label className="text-[11px]">Asset Name<RequiredMark /></Label>
                   <Input
                     required
                     value={newAsset.name}
@@ -1152,7 +1153,7 @@ function FixedAssetsFormPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Asset Category *</Label>
+                  <Label className="text-[11px]">Asset Category<RequiredMark /></Label>
                   <Select
                     value={newAsset.category}
                     onValueChange={(val) => setNewAsset({ ...newAsset, category: val })}

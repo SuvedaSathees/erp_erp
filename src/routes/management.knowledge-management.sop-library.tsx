@@ -66,6 +66,7 @@ import {
   type RelatedDocumentItem,
   type SOPRevisionItem,
 } from "@/services/sopLibraryService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/sop-library")({
   head: () => ({
@@ -430,7 +431,7 @@ function SOPLibraryPage() {
                   </div>
 
                   <div className="col-span-2">
-                    <label className="text-[10px] font-semibold text-muted-foreground">Organization *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Organization<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.organization}
@@ -440,7 +441,7 @@ function SOPLibraryPage() {
                   </div>
 
                   <div className="col-span-2">
-                    <label className="text-[10px] font-semibold text-muted-foreground">SOP Title *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">SOP Title<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.sopTitle}
@@ -460,7 +461,7 @@ function SOPLibraryPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">SOP Type *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">SOP Type<RequiredMark /></label>
                     <select
                       value={formData.sopType}
                       onChange={(e) => setFormData({ ...formData, sopType: e.target.value as any })}
@@ -476,7 +477,7 @@ function SOPLibraryPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">SOP Category *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">SOP Category<RequiredMark /></label>
                     <select
                       value={formData.sopCategory}
                       onChange={(e) => setFormData({ ...formData, sopCategory: e.target.value as any })}
@@ -492,7 +493,7 @@ function SOPLibraryPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Effective Date *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Effective Date<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.effectiveDate}
@@ -501,7 +502,7 @@ function SOPLibraryPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Review Date *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Review Date<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.reviewDate}
@@ -511,7 +512,7 @@ function SOPLibraryPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Department *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Department<RequiredMark /></label>
                     <select
                       value={formData.department}
                       onChange={(e) => setFormData({ ...formData, department: e.target.value })}
@@ -525,7 +526,7 @@ function SOPLibraryPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Process *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Process<RequiredMark /></label>
                     <select
                       value={formData.process}
                       onChange={(e) => setFormData({ ...formData, process: e.target.value })}
@@ -548,7 +549,7 @@ function SOPLibraryPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">SOP Owner *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">SOP Owner<RequiredMark /></label>
                     <div className="flex items-center gap-2 mt-1 px-2.5 py-1.5 rounded-lg border border-border bg-muted/20">
                       <span className="w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center">
                         PS
@@ -1016,7 +1017,7 @@ function SOPLibraryPage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-muted-foreground">SOP Title *</label>
+                  <label className="font-semibold text-muted-foreground">SOP Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Dielectric Withstand Test for EV Inverters"

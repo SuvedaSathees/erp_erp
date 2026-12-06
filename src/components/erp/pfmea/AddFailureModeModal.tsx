@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X, Plus, ShieldAlert } from "lucide-react";
 import type { PfmeaFailureMode, ActionPriority } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface AddFailureModeModalProps {
   isOpen: boolean;
@@ -80,7 +81,7 @@ export const AddFailureModeModal: React.FC<AddFailureModeModalProps> = ({
               />
             </div>
             <div className="col-span-2">
-              <label className="block font-semibold text-muted-foreground mb-1">Process Step *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Process Step<RequiredMark /></label>
               <input
                 type="text"
                 required
@@ -93,7 +94,7 @@ export const AddFailureModeModal: React.FC<AddFailureModeModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-muted-foreground mb-1">Potential Failure Mode *</label>
+            <label className="block font-semibold text-muted-foreground mb-1">Potential Failure Mode<RequiredMark /></label>
             <input
               type="text"
               required

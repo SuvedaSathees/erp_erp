@@ -32,7 +32,7 @@ export const StructureTab: React.FC<StructureTabProps> = ({
             BOM Engineering Structure & Part Attributes
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
-            MAICW Controlled Product Structure Tree with Assembly Leveling, Reference Designators, and Completeness Scoring.
+            Controlled Product Structure Tree with Assembly Leveling, Reference Designators, and Completeness Scoring.
           </p>
         </div>
         <button

@@ -64,6 +64,7 @@ import { exportRecords, exportPageReport } from "@/lib/recordExport";
 import { dateRangeOptions } from "@/lib/dateRanges";
 import { askAssistantFn } from "@/lib/assistantFns.server";
 import { openPageViewer, savePageForm, refreshPageData } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/business-intelligence/decision-support"
 )({
@@ -689,7 +690,7 @@ function DecisionSupportPage() {
               </div>
               <form onSubmit={handleCreateDecision} className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-foreground">Decision Topic *</label>
+                  <label className="font-semibold text-foreground">Decision Topic<RequiredMark /></label>
                   <input
                     type="text"
                     required

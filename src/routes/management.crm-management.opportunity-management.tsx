@@ -71,6 +71,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { openPageViewer, savePageForm, emailPageReport } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/opportunity-management")({
   head: () => ({
     meta: [
@@ -488,7 +489,7 @@ function OpportunityManagementPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Opportunity Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Opportunity Number<RequiredMark /></label>
               <input
                 type="text"
                 value={formState.opportunityNumber}
@@ -553,7 +554,7 @@ function OpportunityManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Account / Customer *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Account / Customer<RequiredMark /></label>
               <input
                 type="text"
                 value={formState.accountName}
@@ -1285,15 +1286,15 @@ function OpportunityManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Opportunity Name *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Opportunity Name<RequiredMark /></label>
                   <input id="new-opp-name" type="text" placeholder="e.g. SCADA Upgrade Line 2" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Account Name *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Account Name<RequiredMark /></label>
                   <input id="new-opp-account" type="text" placeholder="e.g. Acme Automation Pvt. Ltd." className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Estimated Value (INR) *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Estimated Value (INR)<RequiredMark /></label>
                   <input id="new-opp-value" type="number" placeholder="5000000" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
               </div>

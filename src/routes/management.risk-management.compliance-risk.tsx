@@ -97,6 +97,7 @@ import {
 
 import { openPageFiles, refreshPageData, openPageViewer, savePageForm } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/risk-management/compliance-risk",
 )({
@@ -625,7 +626,7 @@ function ComplianceRiskPage() {
                     <div className="grid grid-cols-3 gap-2">
                       <div>
                         <span className="text-muted-foreground font-medium block">
-                          Risk Title *
+                          Risk Title<RequiredMark />
                         </span>
                         <div
                           className="font-semibold text-foreground truncate border border-border/60 rounded px-2 py-1 bg-muted/20"
@@ -636,7 +637,7 @@ function ComplianceRiskPage() {
                       </div>
                       <div>
                         <span className="text-muted-foreground font-medium block">
-                          Compliance Domain *
+                          Compliance Domain<RequiredMark />
                         </span>
                         <div className="font-semibold text-foreground truncate border border-border/60 rounded px-2 py-1 bg-muted/20">
                           {activeRisk.complianceDomain}
@@ -644,7 +645,7 @@ function ComplianceRiskPage() {
                       </div>
                       <div>
                         <span className="text-muted-foreground font-medium block">
-                          Requirement *
+                          Requirement<RequiredMark />
                         </span>
                         <div className="font-semibold text-foreground truncate border border-border/60 rounded px-2 py-1 bg-muted/20">
                           {activeRisk.requirementName}
@@ -1890,7 +1891,7 @@ function ComplianceRiskPage() {
               {/* MAICW Controlled Field Taxonomy */}
               <div className="mt-6">
                 <h3 className="text-sm font-bold text-foreground mb-2">
-                  Section 1: MAICW Controlled Form Field Governance
+                  Section 1: Controlled Form Field Governance
                 </h3>
                 <div className="overflow-x-auto rounded-lg border border-border/60">
                   <table className="w-full text-xs">
@@ -1898,8 +1899,9 @@ function ComplianceRiskPage() {
                       <tr className="border-b border-border/60 text-muted-foreground text-left">
                         <th className="py-2 px-3 font-semibold">Field</th>
                         <th className="py-2 px-3 font-semibold">Type</th>
-                        <th className="py-2 px-3 font-semibold text-center">MAICW</th>
-                        <th className="py-2 px-3 font-semibold">Description</th>
+                        
+                        <th className="py-2 px-3 font-semibold text-center">Required</th>
+<th className="py-2 px-3 font-semibold">Description</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border/40">
@@ -1911,24 +1913,7 @@ function ComplianceRiskPage() {
                           <td className="py-1.5 px-3 text-muted-foreground">
                             {f.type}
                           </td>
-                          <td className="py-1.5 px-3 text-center">
-                            <span
-                              className={cn(
-                                "h-5 w-5 rounded-full text-[10px] font-bold inline-flex items-center justify-center text-white",
-                                f.maicw === "M"
-                                  ? "bg-red-500"
-                                  : f.maicw === "A"
-                                    ? "bg-blue-500"
-                                    : f.maicw === "I"
-                                      ? "bg-sky-500"
-                                      : f.maicw === "C"
-                                        ? "bg-amber-500"
-                                        : "bg-emerald-500",
-                              )}
-                            >
-                              {f.maicw}
-                            </span>
-                          </td>
+                          <td className="py-1.5 px-3 text-center">{f.maicw === "M" ? <RequiredMark /> : null}</td>
                           <td className="py-1.5 px-3 text-muted-foreground text-[11px]">
                             {f.description}
                           </td>
@@ -2421,7 +2406,7 @@ function ComplianceRiskPage() {
 
           <div className="grid grid-cols-2 gap-3 py-2 text-xs">
             <div className="col-span-2 space-y-1">
-              <Label className="text-xs font-bold">Risk Title *</Label>
+              <Label className="text-xs font-bold">Risk Title<RequiredMark /></Label>
               <Input
                 value={formData.title}
                 onChange={(e) =>
@@ -2455,7 +2440,7 @@ function ComplianceRiskPage() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs font-bold">Requirement Name *</Label>
+              <Label className="text-xs font-bold">Requirement Name<RequiredMark /></Label>
               <Input
                 value={formData.requirementName}
                 onChange={(e) =>
@@ -2570,7 +2555,7 @@ function ComplianceRiskPage() {
 
           <div className="grid grid-cols-2 gap-3 py-2 text-xs">
             <div className="col-span-2 space-y-1">
-              <Label className="text-xs font-bold">Risk Title *</Label>
+              <Label className="text-xs font-bold">Risk Title<RequiredMark /></Label>
               <Input
                 placeholder="e.g. Non-compliance with Battery Waste Management Rules"
                 value={formData.title}
@@ -2581,7 +2566,7 @@ function ComplianceRiskPage() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs font-bold">Compliance Domain *</Label>
+              <Label className="text-xs font-bold">Compliance Domain<RequiredMark /></Label>
               <Select
                 value={formData.complianceDomain}
                 onValueChange={(val: ComplianceDomain) =>

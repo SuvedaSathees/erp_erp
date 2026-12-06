@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/audit-management")({
   head: () => ({
@@ -229,7 +230,7 @@ export function AuditManagementPage() {
             <h3 className="text-base font-bold text-foreground">1. Audit Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -247,7 +248,7 @@ export function AuditManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Audit Name / Title *</label>
+                <label className="text-xs font-medium text-muted-foreground">Audit Name / Title<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. BIS IS 17017 Manufacturing Quality Compliance Audit"
@@ -257,7 +258,7 @@ export function AuditManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Audit Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Audit Type<RequiredMark /></label>
                 <select
                   value={form.auditType}
                   onChange={(e) => setForm({ ...form, auditType: e.target.value })}
@@ -269,7 +270,7 @@ export function AuditManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Jurisdiction / Audit Authority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Jurisdiction / Audit Authority<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.jurisdiction}
@@ -297,7 +298,7 @@ export function AuditManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Covered Site / Facility *</label>
+                <label className="text-xs font-medium text-muted-foreground">Covered Site / Facility<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.coveredSite}
@@ -318,7 +319,7 @@ export function AuditManagementPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Audit Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Audit Status<RequiredMark /></label>
                 <select
                   value={form.auditStatus}
                   onChange={(e) => setForm({ ...form, auditStatus: e.target.value })}

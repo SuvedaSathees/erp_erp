@@ -37,6 +37,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/dashboard-analytics")({
   head: () => ({
@@ -267,7 +268,7 @@ export function StateDashboardAnalyticsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Dashboard ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Dashboard ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.dashboardId}
@@ -287,7 +288,7 @@ export function StateDashboardAnalyticsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Dashboard Name *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Dashboard Name<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.dashboardName}

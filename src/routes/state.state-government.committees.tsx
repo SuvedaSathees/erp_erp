@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/committees")({
   head: () => ({
@@ -177,7 +178,7 @@ export function CommitteesPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="font-medium text-foreground block mb-1">Company / Legal Entity *</label>
+                    <label className="font-medium text-foreground block mb-1">Company / Legal Entity<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.company}
@@ -187,7 +188,7 @@ export function CommitteesPage() {
                   </div>
 
                   <div>
-                    <label className="font-medium text-foreground block mb-1">State / Union Territory *</label>
+                    <label className="font-medium text-foreground block mb-1">State / Union Territory<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.state}
@@ -197,7 +198,7 @@ export function CommitteesPage() {
                   </div>
 
                   <div>
-                    <label className="font-medium text-foreground block mb-1">Official Committee Name *</label>
+                    <label className="font-medium text-foreground block mb-1">Official Committee Name<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.officialName}

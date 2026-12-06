@@ -75,6 +75,7 @@ import { savePageState, savePageForm, readFileForRecord } from "@/lib/pageAction
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { VendorOptions } from "@/components/erp/VendorOptions";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Invoice Verification & 3-Way Match Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/invoice-verification")({
   head: () => ({
@@ -902,7 +903,7 @@ function InvoiceVerificationPage() {
 
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">
@@ -1004,7 +1005,7 @@ function InvoiceVerificationPage() {
               <form onSubmit={handleCreateVerification} className="space-y-4 text-xs">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label className="text-muted-foreground font-medium block mb-1">Vendor / Supplier Name *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Vendor / Supplier Name<RequiredMark /></label>
                     <select
                       value={newVerificationForm.vendor}
                       onChange={(e) => setNewVerificationForm({ ...newVerificationForm, vendor: e.target.value })}
@@ -1015,7 +1016,7 @@ function InvoiceVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Vendor Invoice Number *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Vendor Invoice Number<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1026,7 +1027,7 @@ function InvoiceVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Vendor Invoice Date *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Vendor Invoice Date<RequiredMark /></label>
                     <input
                       type="date"
                       required
@@ -1037,7 +1038,7 @@ function InvoiceVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Linked Purchase Order *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Linked Purchase Order<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1048,7 +1049,7 @@ function InvoiceVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Linked Goods Receipt (GRN) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Linked Goods Receipt (GRN)<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1073,7 +1074,7 @@ function InvoiceVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Total Invoice Gross Amount (₹) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Total Invoice Gross Amount (₹)<RequiredMark /></label>
                     <input
                       type="number"
                       step="0.01"
@@ -1175,7 +1176,7 @@ function InvoiceVerificationPage() {
               <form onSubmit={handleConfirmApproval} className="space-y-4 text-xs">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label className="text-muted-foreground font-medium block mb-1">Approval Decision *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Approval Decision<RequiredMark /></label>
                     <select
                       value={approvalForm.decision}
                       onChange={(e) => setApprovalForm({ ...approvalForm, decision: e.target.value })}
@@ -1188,7 +1189,7 @@ function InvoiceVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Disbursement Payment Method *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Disbursement Payment Method<RequiredMark /></label>
                     <select
                       value={approvalForm.paymentMethod}
                       onChange={(e) => setApprovalForm({ ...approvalForm, paymentMethod: e.target.value })}
@@ -1202,7 +1203,7 @@ function InvoiceVerificationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Payment Due Date *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Payment Due Date<RequiredMark /></label>
                     <input
                       type="date"
                       required
@@ -1224,7 +1225,7 @@ function InvoiceVerificationPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="text-muted-foreground font-medium block mb-1">Approval Comments & Audit Note *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Approval Comments & Audit Note<RequiredMark /></label>
                     <textarea
                       rows={3}
                       required

@@ -54,7 +54,7 @@ export function CrmManagementTabBar() {
       const activeRight = activeEl.getBoundingClientRect().right;
 
       if (activeLeft < containerLeft || activeRight > containerRight) {
-        activeEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        activeEl.scrollIntoView({ behavior: "instant", block: "nearest", inline: "center" });
       }
     }
 

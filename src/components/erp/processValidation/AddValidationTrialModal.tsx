@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { X, Plus, Activity } from "lucide-react";
 import type { ValidationTrialRunSummary } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface AddValidationTrialModalProps {
   isOpen: boolean;
@@ -67,7 +68,7 @@ export const AddValidationTrialModal: React.FC<AddValidationTrialModalProps> = (
 
         <form onSubmit={handleSubmit} className="p-4 space-y-3">
           <div>
-            <label className="block font-semibold text-muted-foreground mb-1">Total Parts Produced *</label>
+            <label className="block font-semibold text-muted-foreground mb-1">Total Parts Produced<RequiredMark /></label>
             <input
               type="number"
               required
@@ -83,7 +84,7 @@ export const AddValidationTrialModal: React.FC<AddValidationTrialModalProps> = (
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Conforming (Good) *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Conforming (Good)<RequiredMark /></label>
               <input
                 type="number"
                 required
@@ -97,7 +98,7 @@ export const AddValidationTrialModal: React.FC<AddValidationTrialModalProps> = (
               />
             </div>
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Non-Conforming (Defects) *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Non-Conforming (Defects)<RequiredMark /></label>
               <input
                 type="number"
                 required

@@ -37,6 +37,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/alerts-notifications")({
   head: () => ({
@@ -239,7 +240,7 @@ export function StateAlertsNotificationsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Alert ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Alert ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.alertId}
@@ -259,7 +260,7 @@ export function StateAlertsNotificationsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Alert Name *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Alert Name<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.alertName}
@@ -284,7 +285,7 @@ export function StateAlertsNotificationsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Responsible Authority *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Responsible Authority<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.govAuthority}
@@ -351,7 +352,7 @@ export function StateAlertsNotificationsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Relevant Due Date / Event Date *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Relevant Due Date / Event Date<RequiredMark /></label>
                   <input
                     type="date"
                     value={form.relevantDueDate}

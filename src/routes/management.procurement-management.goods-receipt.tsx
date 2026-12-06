@@ -78,6 +78,7 @@ import { savePageState, savePageForm, readFileForRecord } from "@/lib/pageAction
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Goods Receipt (GRN) Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/goods-receipt")({
   head: () => ({
@@ -653,7 +654,7 @@ function GoodsReceiptPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Purchase Order *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Purchase Order<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -662,7 +663,7 @@ function GoodsReceiptPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Delivery Challan No *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Delivery Challan No<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -671,7 +672,7 @@ function GoodsReceiptPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Receiving Warehouse *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Receiving Warehouse<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>Main Warehouse (Bay 4)</option>
                     <option>Plant 2 Inward Dock</option>
@@ -680,7 +681,7 @@ function GoodsReceiptPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Vehicle / Transporter LR *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Vehicle / Transporter LR<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -878,7 +879,7 @@ function GoodsReceiptPage() {
 
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">

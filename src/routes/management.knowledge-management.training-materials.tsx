@@ -77,6 +77,7 @@ import {
   type TrainingFileItem,
   type TargetAudienceItem,
 } from "@/services/trainingMaterialsService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/training-materials")({
   head: () => ({
@@ -1094,7 +1095,7 @@ function TrainingMaterialsManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">Course / Material Title *</label>
+                  <label className="font-semibold text-slate-700">Course / Material Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. EVSE High-Voltage Testing Procedures"
@@ -1147,7 +1148,7 @@ function TrainingMaterialsManagementPage() {
               </div>
               <div className="space-y-2 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">Learning Objective Statement *</label>
+                  <label className="font-semibold text-slate-700">Learning Objective Statement<RequiredMark /></label>
                   <input
                     type="text"
                     value={newObjText}
@@ -1207,7 +1208,7 @@ function TrainingMaterialsManagementPage() {
               </div>
               <div className="space-y-2 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">File Name *</label>
+                  <label className="font-semibold text-slate-700">File Name<RequiredMark /></label>
                   <input
                     type="text"
                     value={uploadFileName}

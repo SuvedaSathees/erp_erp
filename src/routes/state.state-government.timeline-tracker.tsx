@@ -36,6 +36,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/timeline-tracker")({
   head: () => ({
@@ -247,7 +248,7 @@ export function TimelineTrackerPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Project ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Project ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.projectId}
@@ -256,7 +257,7 @@ export function TimelineTrackerPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Milestone ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Milestone ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.milestoneId}
@@ -268,7 +269,7 @@ export function TimelineTrackerPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Project Name *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Project Name<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.projectName}
@@ -303,7 +304,7 @@ export function TimelineTrackerPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Task / Activity *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Task / Activity<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.taskActivity}

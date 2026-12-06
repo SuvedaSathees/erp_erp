@@ -95,6 +95,7 @@ import {
 import { AppShell } from "@/components/erp/AppShell";
 import { ComplianceTabBar } from "@/components/erp/ComplianceTabBar";
 import { openPageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/risk-management/certifications")({
   component: CertificationsManagementPage,
@@ -1802,7 +1803,7 @@ function CertificationsManagementPage() {
                 <div className="flex items-center gap-2">
                   <Award className="w-5 h-5 text-blue-600" />
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                    Certification Scheme & Standard Details (MAICW)
+                    Certification Scheme & Standard Details
                   </h2>
                 </div>
                 <button
@@ -1820,7 +1821,7 @@ function CertificationsManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Certification Record ID (A)
+                    Certification Record ID
                   </label>
                   <input
                     type="text"
@@ -1831,7 +1832,7 @@ function CertificationsManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Certification Code (A)
+                    Certification Code
                   </label>
                   <input
                     type="text"
@@ -1842,7 +1843,7 @@ function CertificationsManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Standard & Official Title (M)
+                    Standard & Official Title<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1856,7 +1857,7 @@ function CertificationsManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs pt-2">
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Certification Body (M)
+                    Certification Body<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1867,7 +1868,7 @@ function CertificationsManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Accreditation Board (M)
+                    Accreditation Board<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1878,7 +1879,7 @@ function CertificationsManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Initial Issue Date (M)
+                    Initial Issue Date<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1889,7 +1890,7 @@ function CertificationsManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Valid Until (M)
+                    Valid Until<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1902,7 +1903,7 @@ function CertificationsManagementPage() {
 
               <div className="pt-2">
                 <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1 text-xs">
-                  Certified Facilities Scope & Product Lines (M)
+                  Certified Facilities Scope & Product Lines<RequiredMark />
                 </label>
                 <textarea
                   rows={3}

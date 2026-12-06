@@ -91,6 +91,7 @@ import {
 import { AppShell } from "@/components/erp/AppShell";
 import { ComplianceTabBar } from "@/components/erp/ComplianceTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/risk-management/licenses")({
   component: LicensesManagementPage,
@@ -1704,7 +1705,7 @@ function LicensesManagementPage() {
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-blue-600" />
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                    License Specification & Statutory Master (MAICW)
+                    License Specification & Statutory Master
                   </h2>
                 </div>
                 <button
@@ -1722,7 +1723,7 @@ function LicensesManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    License Identifier (A)
+                    License Identifier
                   </label>
                   <input
                     type="text"
@@ -1733,7 +1734,7 @@ function LicensesManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Statutory License Code (A)
+                    Statutory License Code
                   </label>
                   <input
                     type="text"
@@ -1744,7 +1745,7 @@ function LicensesManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    License Official Title (M)
+                    License Official Title<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1758,7 +1759,7 @@ function LicensesManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs pt-2">
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Issuing Authority (M)
+                    Issuing Authority<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1769,7 +1770,7 @@ function LicensesManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    License Category (M)
+                    License Category<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1780,7 +1781,7 @@ function LicensesManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Issue Date (M)
+                    Issue Date<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1791,7 +1792,7 @@ function LicensesManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Expiry Date (M)
+                    Expiry Date<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1804,7 +1805,7 @@ function LicensesManagementPage() {
 
               <div className="pt-2">
                 <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1 text-xs">
-                  Authorized Operating Scope & Permitted Commercial Activities (M)
+                  Authorized Operating Scope & Permitted Commercial Activities<RequiredMark />
                 </label>
                 <textarea
                   rows={3}

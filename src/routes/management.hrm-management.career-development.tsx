@@ -111,6 +111,7 @@ import {
 import { toast } from "sonner";
 import { exportPageReport } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, openPageHistory, openPageViewer, logPageAction, savePageState, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/hrm-management/career-development")({
   head: () => ({
@@ -981,7 +982,7 @@ function CareerDevelopmentPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Career Path *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Career Path<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Engineering Leadership Path</option>
                   <option>Technical Specialist / Architect Path</option>
@@ -1055,7 +1056,7 @@ function CareerDevelopmentPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Milestone Title *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Milestone Title<RequiredMark /></label>
                 <input
                   type="text"
                   required
@@ -1065,7 +1066,7 @@ function CareerDevelopmentPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Target Date *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Target Date<RequiredMark /></label>
                 <input
                   type="date"
                   required

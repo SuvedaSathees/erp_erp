@@ -110,6 +110,7 @@ import {
 import { toast } from "sonner";
 import { exportPageReport, exportRecords, recordToRows } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, refreshPageData, logPageAction, savePageState, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/hrm-management/payroll-management")({
   head: () => ({
@@ -967,7 +968,7 @@ function PayrollManagementPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Payroll Period *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Payroll Period<RequiredMark /></label>
                 <select className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>May 2024 (01 May 2024 - 31 May 2024)</option>
                   <option>Jun 2024 (01 Jun 2024 - 30 Jun 2024)</option>
@@ -975,7 +976,7 @@ function PayrollManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Payroll Group *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Payroll Group<RequiredMark /></label>
                 <select className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Monthly Salaried (125 Employees)</option>
                   <option>Contract Staff (24 Employees)</option>
@@ -1029,7 +1030,7 @@ function PayrollManagementPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Employee *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Employee<RequiredMark /></label>
                 <select className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>EMP-000125 - Sankaranarayanan R</option>
                   <option>—</option>
@@ -1037,7 +1038,7 @@ function PayrollManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Advance Amount (₹) *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Advance Amount (₹)<RequiredMark /></label>
                 <input
                   type="number"
                   required

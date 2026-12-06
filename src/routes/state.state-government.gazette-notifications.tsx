@@ -33,6 +33,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/gazette-notifications")({
   head: () => ({
@@ -241,7 +242,7 @@ export function GazetteNotificationsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal Record ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal Record ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.recordId}
@@ -280,7 +281,7 @@ export function GazetteNotificationsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Notification / Gazette Title *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Notification / Gazette Title<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.notificationTitle}
@@ -336,7 +337,7 @@ export function GazetteNotificationsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Notification / G.O. Number *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Notification / G.O. Number<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.notificationNumber}

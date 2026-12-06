@@ -25,6 +25,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { emailPageReport } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/customer-feedback")({
   head: () => ({
     meta: [
@@ -191,7 +192,7 @@ function CustomerFeedbackPage() {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
               <div>
-                <label className="text-muted-foreground block font-medium">Customer Account *</label>
+                <label className="text-muted-foreground block font-medium">Customer Account<RequiredMark /></label>
                 <input
                   type="text"
                   value={formState.customerName}
@@ -201,7 +202,7 @@ function CustomerFeedbackPage() {
               </div>
 
               <div>
-                <label className="text-muted-foreground block font-medium">Respondent *</label>
+                <label className="text-muted-foreground block font-medium">Respondent<RequiredMark /></label>
                 <input
                   type="text"
                   value={formState.contactPerson}
@@ -470,18 +471,7 @@ function CustomerFeedbackPage() {
         </div>
 
         {/* Footer Classification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Feedback Analytics v3.1 · Magnertia Customer Intelligence Core
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

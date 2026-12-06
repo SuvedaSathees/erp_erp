@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Sparkles, Plus } from "lucide-react";
 import type { SmartFactoryLevel, Industry40Maturity } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface NewSmartFactoryDialogProps {
   open: boolean;
@@ -76,7 +77,7 @@ export const NewSmartFactoryDialog: React.FC<NewSmartFactoryDialogProps> = ({
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 py-2 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <label className="text-xs font-semibold text-foreground">Project Title *</label>
+            <label className="text-xs font-semibold text-foreground">Project Title<RequiredMark /></label>
             <Input
               required
               value={title}
@@ -87,7 +88,7 @@ export const NewSmartFactoryDialog: React.FC<NewSmartFactoryDialogProps> = ({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-foreground">Project Number *</label>
+            <label className="text-xs font-semibold text-foreground">Project Number<RequiredMark /></label>
             <Input
               required
               value={projectNumber}

@@ -93,6 +93,7 @@ import {
 } from "@/services/complianceReportingService";
 import { AppShell } from "@/components/erp/AppShell";
 import { ComplianceTabBar } from "@/components/erp/ComplianceTabBar";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export default function ComplianceReportingManagementPage() {
   // Navigation tabs state
@@ -570,9 +571,7 @@ export default function ComplianceReportingManagementPage() {
                     <h2 className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
                       1. Statutory Compliance Information
                     </h2>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
-                      MAICW CLASSIFICATION
-                    </span>
+                    
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                     ID: <strong className="font-mono font-bold text-slate-900 dark:text-white">{formData.reportId || "STAT-2026-001"}</strong>
@@ -584,7 +583,7 @@ export default function ComplianceReportingManagementPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Report ID <span className="text-blue-600 font-bold ml-0.5">(A)</span>
+                        Report ID 
                       </label>
                       <input
                         type="text"
@@ -595,7 +594,7 @@ export default function ComplianceReportingManagementPage() {
                     </div>
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Report Number * <span className="text-blue-600 font-bold ml-0.5">(A)</span>
+                        Report Number<RequiredMark /> 
                       </label>
                       <input
                         type="text"
@@ -606,7 +605,7 @@ export default function ComplianceReportingManagementPage() {
                     </div>
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Report Title * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Report Title<RequiredMark /> <RequiredMark />
                       </label>
                       <input
                         type="text"
@@ -621,7 +620,7 @@ export default function ComplianceReportingManagementPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Report Type * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Report Type<RequiredMark /> <RequiredMark />
                       </label>
                       <select
                         value={formData.reportType}
@@ -639,7 +638,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Report Domain / Category * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Report Domain / Category<RequiredMark /> <RequiredMark />
                       </label>
                       <select
                         value={formData.reportCategory}
@@ -659,7 +658,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Compliance Requirement / Policy * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Compliance Requirement / Policy<RequiredMark /> <RequiredMark />
                       </label>
                       <div className="relative">
                         <input
@@ -677,7 +676,7 @@ export default function ComplianceReportingManagementPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Business Function / Org * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Business Function / Org<RequiredMark /> <RequiredMark />
                       </label>
                       <select
                         value={formData.organization}
@@ -690,7 +689,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Department * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Department<RequiredMark /> <RequiredMark />
                       </label>
                       <select
                         value={formData.department}
@@ -707,7 +706,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Process * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Process<RequiredMark /> <RequiredMark />
                       </label>
                       <input
                         type="text"
@@ -722,7 +721,7 @@ export default function ComplianceReportingManagementPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Control / Filing Owner * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Control / Filing Owner<RequiredMark /> <RequiredMark />
                       </label>
                       <div className="relative">
                         <span className="absolute left-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
@@ -744,7 +743,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Compliance Coordinator / Reviewer * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Compliance Coordinator / Reviewer<RequiredMark /> <RequiredMark />
                       </label>
                       <div className="relative">
                         <span className="absolute left-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
@@ -766,7 +765,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Effective / Report Date * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Effective / Report Date<RequiredMark /> <RequiredMark />
                       </label>
                       <div className="relative">
                         <input
@@ -784,7 +783,7 @@ export default function ComplianceReportingManagementPage() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Review Date * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Review Date<RequiredMark /> <RequiredMark />
                       </label>
                       <div className="relative">
                         <input
@@ -799,7 +798,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Due Date * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Due Date<RequiredMark /> <RequiredMark />
                       </label>
                       <div className="relative">
                         <input
@@ -814,7 +813,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Status * <span className="text-blue-600 font-bold ml-0.5">(W)</span>
+                        Status<RequiredMark /> 
                       </label>
                       <div className="relative">
                         <span
@@ -842,7 +841,7 @@ export default function ComplianceReportingManagementPage() {
 
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-                        Priority * <span className="text-red-500 font-bold ml-0.5">(M)</span>
+                        Priority<RequiredMark /> <RequiredMark />
                       </label>
                       <select
                         value={formData.priority}

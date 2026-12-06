@@ -42,6 +42,7 @@ import { cn } from "@/lib/utils";
 
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/security-management/reports")({
   component: SecurityReportsPage,
 });
@@ -552,7 +553,7 @@ function SecurityReportsPage() {
               <form onSubmit={handleCreateReport} className="p-6 space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Report Title *
+                    Report Title<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -567,7 +568,7 @@ function SecurityReportsPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Security Submodule *
+                      Security Submodule<RequiredMark />
                     </label>
                     <select
                       value={newSubmodule}
@@ -588,7 +589,7 @@ function SecurityReportsPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Frequency *
+                      Frequency<RequiredMark />
                     </label>
                     <select
                       value={newFrequency}
@@ -612,7 +613,7 @@ function SecurityReportsPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Default Format *
+                      Default Format<RequiredMark />
                     </label>
                     <select
                       value={newFormat}
@@ -631,7 +632,7 @@ function SecurityReportsPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Confidentiality *
+                      Confidentiality<RequiredMark />
                     </label>
                     <select
                       value={newConfidentiality}

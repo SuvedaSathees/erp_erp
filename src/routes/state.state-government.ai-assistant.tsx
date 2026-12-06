@@ -37,6 +37,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 import { askAssistant } from "@/lib/assistant";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/ai-assistant")({
   head: () => ({
@@ -274,7 +275,7 @@ Answer as ${form.outputFormat}, ${form.levelOfDetail}, in ${form.responseLanguag
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Assistant ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Assistant ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.assistantId}
@@ -351,7 +352,7 @@ Answer as ${form.outputFormat}, ${form.levelOfDetail}, in ${form.responseLanguag
                 2. Government Query & Business Context
               </h2>
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Primary Question / Instruction *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Primary Question / Instruction<RequiredMark /></label>
                 <textarea
                   rows={3}
                   value={form.primaryQuestion}

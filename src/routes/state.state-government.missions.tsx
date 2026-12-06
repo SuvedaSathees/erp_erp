@@ -26,6 +26,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/missions")({
   head: () => ({
     meta: [
@@ -351,7 +352,7 @@ function MissionsPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Company / Legal Entity *
+                    Company / Legal Entity<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -362,7 +363,7 @@ function MissionsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    State / Union Territory *
+                    State / Union Territory<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -372,7 +373,7 @@ function MissionsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Mission Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Mission Type<RequiredMark /></label>
                   <select
                     value={missionType}
                     onChange={(e) => setMissionType(e.target.value)}
@@ -390,7 +391,7 @@ function MissionsPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Official Mission Name *
+                    Official Mission Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -435,7 +436,7 @@ function MissionsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Jurisdiction *</label>
+                  <label className="text-xs font-semibold text-foreground">Jurisdiction<RequiredMark /></label>
                   <select
                     value={jurisdiction}
                     onChange={(e) => setJurisdiction(e.target.value)}
@@ -564,7 +565,7 @@ function MissionsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Information Source *
+                    Information Source<RequiredMark />
                   </label>
                   <select
                     value={informationSource}
@@ -584,7 +585,7 @@ function MissionsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Verification Status *
+                    Verification Status<RequiredMark />
                   </label>
                   <select
                     value={verificationStatus}
@@ -640,7 +641,7 @@ function MissionsPage() {
               <div className="grid gap-4 sm:grid-cols-2 pt-2">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Engagement Purpose *
+                    Engagement Purpose<RequiredMark />
                   </label>
                   <select
                     value={engagementPurpose}
@@ -677,7 +678,7 @@ function MissionsPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Opportunity / Proposed Project *
+                    Opportunity / Proposed Project<RequiredMark />
                   </label>
                   <textarea
                     rows={2}
@@ -785,7 +786,7 @@ function MissionsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Internal Owner *</label>
+                  <label className="text-xs font-semibold text-foreground">Internal Owner<RequiredMark /></label>
                   <input
                     type="text"
                     value={internalOwner}

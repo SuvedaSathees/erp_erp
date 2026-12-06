@@ -44,6 +44,7 @@ import {
 } from "lucide-react";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/customer-orders-management")({
   head: () => ({
     meta: [
@@ -335,7 +336,7 @@ function CustomerOrdersManagementPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 text-xs">
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Order Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Order Number<RequiredMark /></label>
               <input
                 type="text"
                 value={order.orderNumber}
@@ -395,7 +396,7 @@ function CustomerOrdersManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Customer PO Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Customer PO Number<RequiredMark /></label>
               <input
                 type="text"
                 value={order.poNumber}
@@ -405,7 +406,7 @@ function CustomerOrdersManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Customer PO Date *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Customer PO Date<RequiredMark /></label>
               <input
                 type="date"
                 value={order.poDate}
@@ -457,7 +458,7 @@ function CustomerOrdersManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Sales Owner *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Sales Owner<RequiredMark /></label>
               <div className="flex items-center gap-2 h-8 px-2 bg-white border border-slate-300 rounded">
                 <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[10px]">
                   RS
@@ -467,7 +468,7 @@ function CustomerOrdersManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Requested Delivery Date *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Requested Delivery Date<RequiredMark /></label>
               <input
                 type="date"
                 value={order.requestedDeliveryDate}
@@ -507,7 +508,7 @@ function CustomerOrdersManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Currency *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Currency<RequiredMark /></label>
               <select
                 value={order.currency}
                 onChange={(e) => handleInputChange("currency", e.target.value)}
@@ -1159,7 +1160,7 @@ function CustomerOrdersManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Amount Received (INR) *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Amount Received (INR)<RequiredMark /></label>
                   <input id="rec-pay-amt" type="number" className="w-full h-8 border rounded text-xs px-2 font-bold text-slate-900" />
                 </div>
                 <div>

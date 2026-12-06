@@ -29,6 +29,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/government-correspondence")({
   head: () => ({
@@ -277,7 +278,7 @@ export function GovernmentCorrespondencePage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Legal Entity *</label>
+                    <label className="text-xs font-semibold text-foreground">Legal Entity<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.legalEntity}
@@ -286,7 +287,7 @@ export function GovernmentCorrespondencePage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Correspondence ID *</label>
+                    <label className="text-xs font-semibold text-foreground">Correspondence ID<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.correspondenceId}
@@ -295,7 +296,7 @@ export function GovernmentCorrespondencePage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Direction *</label>
+                    <label className="text-xs font-semibold text-foreground">Direction<RequiredMark /></label>
                     <select
                       value={form.direction}
                       onChange={(e) => setForm({ ...form, direction: e.target.value })}
@@ -313,7 +314,7 @@ export function GovernmentCorrespondencePage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Correspondence Category *</label>
+                    <label className="text-xs font-semibold text-foreground">Correspondence Category<RequiredMark /></label>
                     <select
                       value={form.category}
                       onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -327,7 +328,7 @@ export function GovernmentCorrespondencePage() {
                     </select>
                   </div>
                   <div className="md:col-span-2">
-                    <label className="text-xs font-semibold text-foreground">Subject / Letter Title *</label>
+                    <label className="text-xs font-semibold text-foreground">Subject / Letter Title<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. Application for Industrial Subsidy & Capital Grant under TN EV Policy"
@@ -355,7 +356,7 @@ export function GovernmentCorrespondencePage() {
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="text-xs font-semibold text-foreground">Department / Government Organisation *</label>
+                    <label className="text-xs font-semibold text-foreground">Department / Government Organisation<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. Guidance Tamil Nadu / TANGEDCO / StartupTN"

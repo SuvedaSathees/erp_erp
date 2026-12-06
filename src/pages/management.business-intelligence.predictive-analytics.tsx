@@ -61,6 +61,7 @@ import { cn } from "@/lib/utils";
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
 import { openPageViewer, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 const PREDICTIVE_TABS = [
   "Dashboard",
   "Use Cases",
@@ -712,7 +713,7 @@ export function PredictiveAnalyticsPage({
 
               <form onSubmit={handleCreateUseCase} className="mt-4 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Use Case Name *</label>
+                  <label className="text-xs font-semibold text-foreground">Use Case Name<RequiredMark /></label>
                   <input
                     type="text"
                     required

@@ -70,6 +70,7 @@ import { logPageAction, savePageState, emailPageReport, savePageForm, readFileFo
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { VendorOptions } from "@/components/erp/VendorOptions";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Request for Quotation (RFQ) Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/rfq-quotation")({
   head: () => ({
@@ -1493,7 +1494,7 @@ function RfqQuotationPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">RFQ Title *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">RFQ Title<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -1511,7 +1512,7 @@ function RfqQuotationPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">RFQ Type *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">RFQ Type<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>Material RFQ</option>
                     <option>Service RFQ</option>
@@ -1522,7 +1523,7 @@ function RfqQuotationPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Quotation Due Date *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Quotation Due Date<RequiredMark /></label>
                   <input
                     type="datetime-local"
                     
@@ -1587,7 +1588,7 @@ function RfqQuotationPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Contact Email *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Contact Email<RequiredMark /></label>
                   <input
                     type="email"
                     
@@ -1787,7 +1788,7 @@ function RfqQuotationPage() {
 
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">
@@ -1890,7 +1891,7 @@ function RfqQuotationPage() {
               <form onSubmit={handleRecordQuotation} className="space-y-3.5 text-xs">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Invited Supplier *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Invited Supplier<RequiredMark /></label>
                     <select
                       value={newQuoteForm.supplierName}
                       onChange={(e) => setNewQuoteForm({ ...newQuoteForm, supplierName: e.target.value })}
@@ -1914,7 +1915,7 @@ function RfqQuotationPage() {
 
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Basic Subtotal (₹) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Basic Subtotal (₹)<RequiredMark /></label>
                     <input
                       type="number"
                       required
@@ -1957,7 +1958,7 @@ function RfqQuotationPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Lead Time (Days) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Lead Time (Days)<RequiredMark /></label>
                     <input
                       type="number"
                       required

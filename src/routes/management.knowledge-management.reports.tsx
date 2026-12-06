@@ -43,6 +43,7 @@ import {
   CONTROLLED_KNOWLEDGE_REPORTS,
   type ControlledKnowledgeReport,
 } from "@/services/knowledgeManagementReportsService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/reports")({
   head: () => ({
@@ -514,7 +515,7 @@ function KnowledgeReportsPage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">Report Title *</label>
+                  <label className="font-semibold text-slate-700">Report Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Cross-Plant SOP Compliance SLA Ledger"

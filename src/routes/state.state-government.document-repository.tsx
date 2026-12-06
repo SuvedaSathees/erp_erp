@@ -36,6 +36,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/document-repository")({
   head: () => ({
@@ -241,7 +242,7 @@ export function DocumentRepositoryPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Legal Entity *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.legalEntity}
@@ -250,7 +251,7 @@ export function DocumentRepositoryPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Document ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Document ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.documentId}
@@ -289,7 +290,7 @@ export function DocumentRepositoryPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Document Title *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Document Title<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.documentTitle}
@@ -348,7 +349,7 @@ export function DocumentRepositoryPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="md:col-span-2">
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">File Name *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">File Name<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.fileName}
@@ -439,7 +440,7 @@ export function DocumentRepositoryPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Version *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Version<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.version}
@@ -524,7 +525,7 @@ export function DocumentRepositoryPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Document Owner *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Document Owner<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.documentOwner}

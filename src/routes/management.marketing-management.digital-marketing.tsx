@@ -35,6 +35,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { savePageState, logPageAction } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute(
   "/management/marketing-management/digital-marketing"
@@ -54,28 +55,8 @@ export const Route = createFileRoute(
 
 type MAICW = "M" | "A" | "I" | "C" | "W";
 
-function MAICWBadge({ type }: { type: MAICW }) {
-  const meta: Record<MAICW, { label: string; desc: string; bg: string; text: string }> = {
-    M: { label: "M", desc: "Mandatory Field - Required for governance & launch", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
-    A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
-    I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
-    W: { label: "W", desc: "Workflow Stage Gate Controlled", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
-  };
-
-  const item = meta[type];
-  return (
-    <span
-      title={item.desc}
-      className={cn(
-        "inline-flex h-4 w-4 items-center justify-center rounded-full border text-[9px] font-bold cursor-help transition-transform hover:scale-110 shrink-0 select-none",
-        item.bg,
-        item.text
-      )}
-    >
-      {item.label}
-    </span>
-  );
+function MAICWBadge(props: { type?: string; code?: string; tooltip?: string; className?: string }) {
+  return (props.type ?? props.code) === "M" ? <RequiredMark /> : null;
 }
 
 const DIGITAL_TABS = [
@@ -110,120 +91,7 @@ function DigitalMarketingManagementPage() {
     >
       <div className="space-y-4 pb-12">
         {/* Top Header Card Matching Reference Pattern */}
-        <div className="card-soft p-4 sm:p-5 border-border/80">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
-                  Digital Marketing
-                </h1>
-                <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-3 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-                  Active
-                </span>
-                <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-0.5 text-xs font-mono font-bold text-foreground/80 border border-border">
-                  —
-                </span>
-                <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
-                  v1.0
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowMaicwLegend(!showMaicwLegend)}
-                  className="h-6 text-[11px] px-2 text-muted-foreground hover:text-foreground"
-                >
-                  <Info className="h-3.5 w-3.5 mr-1 text-primary" /> MAICW Standards
-                </Button>
-              </div>
-              <p className="mt-1 text-sm font-medium text-muted-foreground">
-                Drive Digital. Generate Leads. Power Growth.
-              </p>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleSave}
-                className="gap-1.5 text-xs font-semibold shadow-xs"
-              >
-                <Save className="h-3.5 w-3.5" /> Save
-              </Button>
-              <Button
-                variant="default"
-                size="sm"
-                onClick={handleSubmitApproval}
-                className="gap-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
-              >
-                <Check className="h-3.5 w-3.5" /> Submit for Approval
-              </Button>
-              <Button
-                size="sm"
-                onClick={handleLaunch}
-                className="gap-1.5 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm"
-              >
-                <Rocket className="h-3.5 w-3.5" /> Launch
-              </Button>
-            </div>
-          </div>
-
-          {/* MAICW Legend Dropdown */}
-          {showMaicwLegend && (
-            <div className="mt-4 rounded-xl border border-border/80 bg-muted/30 p-3.5 text-xs transition-all">
-              <div className="font-semibold text-foreground flex items-center gap-1.5 mb-2">
-                <ShieldCheck className="h-4 w-4 text-primary" />
-                Enterprise MAICW Governance Classification
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="M" />
-                  <span className="text-muted-foreground"><strong>M</strong>: Mandatory</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="A" />
-                  <span className="text-muted-foreground"><strong>A</strong>: Auto / System</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="I" />
-                  <span className="text-muted-foreground"><strong>I</strong>: Master Lookup</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="C" />
-                  <span className="text-muted-foreground"><strong>C</strong>: Calculated</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="W" />
-                  <span className="text-muted-foreground"><strong>W</strong>: Workflow Gate</span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* 4 Focused Sub-Tabs Strip (No repeating inner Overview) */}
-          <div className="mt-4 border-t border-border/80 pt-1">
-            <div className="flex items-center gap-1 overflow-x-auto scrollbar-none py-1 select-none">
-              {DIGITAL_TABS.map((t) => {
-                const isActive = activeTab === t.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setActiveTab(t.id)}
-                    className={cn(
-                      "shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
-                      isActive
-                        ? "bg-primary text-primary-foreground shadow-xs"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                    )}
-                  >
-                    {t.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        
 
         {/* TAB 1: SEO & KEYWORDS (Default Operational View) */}
         {activeTab === "seo" && (

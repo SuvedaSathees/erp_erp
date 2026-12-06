@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/renewal-management")({
   head: () => ({
@@ -258,7 +259,7 @@ export function RenewalManagementPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Legal Entity *</label>
+                    <label className="text-xs font-semibold text-foreground">Legal Entity<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.legalEntity}
@@ -267,7 +268,7 @@ export function RenewalManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Renewal Record ID *</label>
+                    <label className="text-xs font-semibold text-foreground">Renewal Record ID<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.renewalRecordId}
@@ -276,7 +277,7 @@ export function RenewalManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Renewal Item Type *</label>
+                    <label className="text-xs font-semibold text-foreground">Renewal Item Type<RequiredMark /></label>
                     <select
                       value={form.renewalItemType}
                       onChange={(e) => setForm({ ...form, renewalItemType: e.target.value })}
@@ -290,7 +291,7 @@ export function RenewalManagementPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Renewal Item Name *</label>
+                    <label className="text-xs font-semibold text-foreground">Renewal Item Name<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. Factory License / ARAI EVSE Certificate"
@@ -365,7 +366,7 @@ export function RenewalManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Expiry / Renewal Deadline *</label>
+                    <label className="text-xs font-semibold text-foreground">Expiry / Renewal Deadline<RequiredMark /></label>
                     <input
                       type="date"
                       value={form.expiryDeadline}

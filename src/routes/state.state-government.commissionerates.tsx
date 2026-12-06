@@ -23,6 +23,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/commissionerates")({
   head: () => ({
     meta: [
@@ -267,7 +268,7 @@ function CommissioneratesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity *</label>
+                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={company}
@@ -276,7 +277,7 @@ function CommissioneratesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">State / Union Territory *</label>
+                  <label className="text-xs font-semibold text-foreground">State / Union Territory<RequiredMark /></label>
                   <select
                     value={state}
                     onChange={(e) => setState(e.target.value)}
@@ -293,7 +294,7 @@ function CommissioneratesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Commissionerate Name *</label>
+                  <label className="text-xs font-semibold text-foreground">Commissionerate Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Commissionerate of Commercial Taxes"
@@ -303,7 +304,7 @@ function CommissioneratesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Parent Administrative Department *</label>
+                  <label className="text-xs font-semibold text-foreground">Parent Administrative Department<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Commercial Taxes and Registration Department"
@@ -316,7 +317,7 @@ function CommissioneratesPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Office / Organizational Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Office / Organizational Type<RequiredMark /></label>
                   <select
                     value={officeType}
                     onChange={(e) => setOfficeType(e.target.value)}
@@ -329,7 +330,7 @@ function CommissioneratesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Jurisdiction *</label>
+                  <label className="text-xs font-semibold text-foreground">Jurisdiction<RequiredMark /></label>
                   <select
                     value={jurisdiction}
                     onChange={(e) => setJurisdiction(e.target.value)}
@@ -355,7 +356,7 @@ function CommissioneratesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Business Relevance *</label>
+                  <label className="text-xs font-semibold text-foreground">Business Relevance<RequiredMark /></label>
                   <input
                     type="text"
                     value={businessRelevance}
@@ -478,7 +479,7 @@ function CommissioneratesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Information Source *</label>
+                  <label className="text-xs font-semibold text-foreground">Information Source<RequiredMark /></label>
                   <select
                     value={infoSource}
                     onChange={(e) => setInfoSource(e.target.value)}
@@ -491,7 +492,7 @@ function CommissioneratesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Verification Status *</label>
+                  <label className="text-xs font-semibold text-foreground">Verification Status<RequiredMark /></label>
                   <select
                     value={verificationStatus}
                     onChange={(e) => setVerificationStatus(e.target.value)}
@@ -594,7 +595,7 @@ function CommissioneratesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Internal Relationship Owner *</label>
+                  <label className="text-xs font-semibold text-foreground">Internal Relationship Owner<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Head of Regulatory & Tax Affairs"

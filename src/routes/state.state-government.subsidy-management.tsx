@@ -24,6 +24,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/subsidy-management")({
   head: () => ({
     meta: [
@@ -308,7 +309,7 @@ function SubsidyManagementPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold text-foreground">Legal Entity *</label>
+                  <label className="text-xs font-semibold text-foreground">Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={legalEntity}
@@ -332,7 +333,7 @@ function SubsidyManagementPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Subsidy / Scheme Name *
+                    Subsidy / Scheme Name<RequiredMark />
                   </label>
                   <input
                     type="text"

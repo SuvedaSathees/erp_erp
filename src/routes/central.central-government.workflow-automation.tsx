@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/workflow-automation")({
   head: () => ({
@@ -213,7 +214,7 @@ export function WorkflowAutomationPage() {
             <h3 className="text-base font-bold text-foreground">1. Workflow Identification & Routing</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -231,7 +232,7 @@ export function WorkflowAutomationPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Workflow Name *</label>
+                <label className="text-xs font-medium text-muted-foreground">Workflow Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Central Authority Notice Escalation and Task Routing Rule"
@@ -250,7 +251,7 @@ export function WorkflowAutomationPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Trigger Event *</label>
+                <label className="text-xs font-medium text-muted-foreground">Trigger Event<RequiredMark /></label>
                 <select
                   value={form.triggerEvent}
                   onChange={(e) => setForm({ ...form, triggerEvent: e.target.value })}
@@ -263,7 +264,7 @@ export function WorkflowAutomationPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Primary Action *</label>
+                <label className="text-xs font-medium text-muted-foreground">Primary Action<RequiredMark /></label>
                 <select
                   value={form.primaryAction}
                   onChange={(e) => setForm({ ...form, primaryAction: e.target.value })}
@@ -276,7 +277,7 @@ export function WorkflowAutomationPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Assigned Owner / Role *</label>
+                <label className="text-xs font-medium text-muted-foreground">Assigned Owner / Role<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.assignedOwner}

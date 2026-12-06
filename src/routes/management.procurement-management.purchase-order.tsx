@@ -74,6 +74,7 @@ import { savePageState, emailPageReport, savePageForm, readFileForRecord } from 
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Purchase Order Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/purchase-order")({
   head: () => ({
@@ -761,7 +762,7 @@ function PurchaseOrderPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Vendor *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Vendor<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -770,7 +771,7 @@ function PurchaseOrderPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Source RFQ / Tender *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Source RFQ / Tender<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -779,7 +780,7 @@ function PurchaseOrderPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Payment Terms *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Payment Terms<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>30% Advance, 70% on Delivery</option>
                     <option>Net 30 Days</option>
@@ -789,7 +790,7 @@ function PurchaseOrderPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Required Delivery Date *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Required Delivery Date<RequiredMark /></label>
                   <input
                     type="date"
                     
@@ -855,7 +856,7 @@ function PurchaseOrderPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Receipt Date *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Receipt Date<RequiredMark /></label>
                   <input
                     type="date"
                     
@@ -863,7 +864,7 @@ function PurchaseOrderPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Vendor Challan / Delivery Note # *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Vendor Challan / Delivery Note #<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -871,7 +872,7 @@ function PurchaseOrderPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Receiving Warehouse / Location *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Receiving Warehouse / Location<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>WH-01 Central Engineering Warehouse (Pune)</option>
                     <option>WH-02 EV Assembly Plant (Chakan)</option>
@@ -1070,7 +1071,7 @@ function PurchaseOrderPage() {
 
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">

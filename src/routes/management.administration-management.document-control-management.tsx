@@ -43,6 +43,7 @@ import {
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/document-control-management")({
   head: () => ({
     meta: [
@@ -180,7 +181,7 @@ function DocumentControlManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Controlled Document Architecture & Compliance Lifecycle
+                Classification · Controlled Document Architecture & Compliance Lifecycle
               </p>
             </div>
           </div>
@@ -235,7 +236,7 @@ function DocumentControlManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Document ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -247,8 +248,8 @@ function DocumentControlManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Document Number *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>Document Number<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -260,8 +261,8 @@ function DocumentControlManagementPage() {
 
               <div className="sm:col-span-2">
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Document Title *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Document Title<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -273,8 +274,8 @@ function DocumentControlManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Document Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Document Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={docMaster.docType}
@@ -291,8 +292,8 @@ function DocumentControlManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Document Category *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Document Category<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={docMaster.docCategory}
@@ -309,8 +310,8 @@ function DocumentControlManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Module *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Module<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={docMaster.module}
@@ -326,7 +327,7 @@ function DocumentControlManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Submodule</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={docMaster.submodule}
@@ -341,7 +342,7 @@ function DocumentControlManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Process</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={docMaster.process}
@@ -355,8 +356,8 @@ function DocumentControlManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Process Owner *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Process Owner<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={docMaster.processOwner}
@@ -369,8 +370,8 @@ function DocumentControlManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Department *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Department<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={docMaster.department}
@@ -385,7 +386,7 @@ function DocumentControlManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Branch</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={docMaster.branch}
@@ -399,8 +400,8 @@ function DocumentControlManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Document Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Document Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={docMaster.docStatus}
@@ -417,8 +418,8 @@ function DocumentControlManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Effective Date *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Effective Date<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="date"
@@ -431,7 +432,7 @@ function DocumentControlManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Expiry Date</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  
                 </label>
                 <input
                   type="date"
@@ -444,7 +445,7 @@ function DocumentControlManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Current Version</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -457,8 +458,8 @@ function DocumentControlManagementPage() {
 
             <div>
               <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                <span>Document Description *</span>
-                <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                <span>Document Description<RequiredMark /></span>
+                
               </label>
               <textarea
                 rows={2}
@@ -820,7 +821,7 @@ function DocumentControlManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Document Number *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Document Number<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. FIN-POL-006"
@@ -831,7 +832,7 @@ function DocumentControlManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Document Title *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Document Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Capital Expenditure Governance Policy"
@@ -910,18 +911,7 @@ function DocumentControlManagementPage() {
         )}
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

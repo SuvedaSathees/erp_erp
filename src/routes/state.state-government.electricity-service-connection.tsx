@@ -24,6 +24,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/electricity-service-connection")({
   head: () => ({
     meta: [
@@ -335,7 +336,7 @@ function ElectricityServiceConnectionPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Legal Entity / Applicant *
+                    Legal Entity / Applicant<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -354,7 +355,7 @@ function ElectricityServiceConnectionPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">District *</label>
+                  <label className="text-xs font-semibold text-foreground">District<RequiredMark /></label>
                   <input
                     type="text"
                     value={district}
@@ -448,7 +449,7 @@ function ElectricityServiceConnectionPage() {
                 </div>
                 <div className="sm:col-span-3">
                   <label className="text-xs font-semibold text-foreground">
-                    Full Service Address *
+                    Full Service Address<RequiredMark />
                   </label>
                   <textarea
                     rows={2}
@@ -475,7 +476,7 @@ function ElectricityServiceConnectionPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Proposed Connected Load *
+                    Proposed Connected Load<RequiredMark />
                   </label>
                   <input
                     type="text"

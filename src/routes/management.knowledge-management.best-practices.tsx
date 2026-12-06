@@ -78,6 +78,7 @@ import {
   type PerformanceImpactItem,
   type PracticeActionItem,
 } from "@/services/bestPracticesService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/best-practices")({
   head: () => ({
@@ -1435,7 +1436,7 @@ function BestPracticesManagementPage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">Practice Title *</label>
+                  <label className="font-semibold text-slate-700">Practice Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g., Closed-Loop Robotic Solder Inspection"

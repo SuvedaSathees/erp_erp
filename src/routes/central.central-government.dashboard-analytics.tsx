@@ -28,6 +28,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
 import { logPageAction } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/dashboard-analytics")({
   head: () => ({
@@ -402,7 +403,7 @@ function DashboardAnalyticsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity *</label>
+                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={company}
@@ -411,7 +412,7 @@ function DashboardAnalyticsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Dashboard Name *</label>
+                  <label className="text-xs font-semibold text-foreground">Dashboard Name<RequiredMark /></label>
                   <input
                     type="text"
                     value={dashboardName}
@@ -434,7 +435,7 @@ function DashboardAnalyticsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Dashboard Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Dashboard Type<RequiredMark /></label>
                   <select
                     value={dashboardType}
                     onChange={(e) => setDashboardType(e.target.value)}
@@ -460,7 +461,7 @@ function DashboardAnalyticsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Primary Audience *</label>
+                  <label className="text-xs font-semibold text-foreground">Primary Audience<RequiredMark /></label>
                   <select
                     value={primaryAudience}
                     onChange={(e) => setPrimaryAudience(e.target.value)}
@@ -496,7 +497,7 @@ function DashboardAnalyticsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Reporting Period *</label>
+                  <label className="text-xs font-semibold text-foreground">Reporting Period<RequiredMark /></label>
                   <select
                     value={reportingPeriod}
                     onChange={(e) => setReportingPeriod(e.target.value)}
@@ -802,7 +803,7 @@ function DashboardAnalyticsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Access Policy *</label>
+                <label className="text-xs font-semibold text-foreground">Access Policy<RequiredMark /></label>
                 <select
                   value={accessPolicy}
                   onChange={(e) => setAccessPolicy(e.target.value)}

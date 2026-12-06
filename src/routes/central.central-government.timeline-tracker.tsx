@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/timeline-tracker")({
   head: () => ({
@@ -202,7 +203,7 @@ export function TimelineTrackerPage() {
             <h3 className="text-base font-bold text-foreground">1. Timeline Identification & Dates</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -220,7 +221,7 @@ export function TimelineTrackerPage() {
                 />
               </div>
               <div className="md:col-span-2">
-                <label className="text-xs font-medium text-muted-foreground">Timeline / Activity Title *</label>
+                <label className="text-xs font-medium text-muted-foreground">Timeline / Activity Title<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Commercial Wireless EVSE Grid Interconnection & Type Approval Tracker"
@@ -257,7 +258,7 @@ export function TimelineTrackerPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Target Completion / Deadline *</label>
+                <label className="text-xs font-medium text-muted-foreground">Target Completion / Deadline<RequiredMark /></label>
                 <input
                   type="date"
                   value={form.targetDeadline}
@@ -275,7 +276,7 @@ export function TimelineTrackerPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Priority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Priority<RequiredMark /></label>
                 <select
                   value={form.priority}
                   onChange={(e) => setForm({ ...form, priority: e.target.value })}

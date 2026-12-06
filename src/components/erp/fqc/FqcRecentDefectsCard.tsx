@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/select";
 import { FqcDefect } from "@/services/fqcTypes";
 import { toast } from "sonner";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface FqcRecentDefectsCardProps {
   defects: FqcDefect[];
@@ -178,7 +179,7 @@ export function FqcRecentDefectsCard({
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">Defect Description *</Label>
+              <Label className="text-xs">Defect Description<RequiredMark /></Label>
               <Input
                 value={newDefect.description || ""}
                 onChange={(e) => setNewDefect({ ...newDefect, description: e.target.value })}

@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/approval-management")({
   head: () => ({
@@ -223,7 +224,7 @@ export function ApprovalManagementPage() {
             <h3 className="text-base font-bold text-foreground">1. Approval Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -241,7 +242,7 @@ export function ApprovalManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Approval / Clearance Name *</label>
+                <label className="text-xs font-medium text-muted-foreground">Approval / Clearance Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Wireless EVSE High-Power Induction Homologation Clearance"
@@ -251,7 +252,7 @@ export function ApprovalManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Approval Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Approval Type<RequiredMark /></label>
                 <select
                   value={form.approvalType}
                   onChange={(e) => setForm({ ...form, approvalType: e.target.value })}
@@ -264,7 +265,7 @@ export function ApprovalManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Approval Category *</label>
+                <label className="text-xs font-medium text-muted-foreground">Approval Category<RequiredMark /></label>
                 <select
                   value={form.approvalCategory}
                   onChange={(e) => setForm({ ...form, approvalCategory: e.target.value })}
@@ -276,7 +277,7 @@ export function ApprovalManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Issuing Authority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Issuing Authority<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.issuingAuthority}
@@ -295,7 +296,7 @@ export function ApprovalManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Covered Entity / Project / Site *</label>
+                <label className="text-xs font-medium text-muted-foreground">Covered Entity / Project / Site<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.coveredEntity}
@@ -316,7 +317,7 @@ export function ApprovalManagementPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Applicability Assessment *</label>
+                <label className="text-xs font-medium text-muted-foreground">Applicability Assessment<RequiredMark /></label>
                 <select
                   value={form.applicability}
                   onChange={(e) => setForm({ ...form, applicability: e.target.value })}
@@ -329,7 +330,7 @@ export function ApprovalManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Approval Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Approval Status<RequiredMark /></label>
                 <select
                   value={form.approvalStatus}
                   onChange={(e) => setForm({ ...form, approvalStatus: e.target.value })}

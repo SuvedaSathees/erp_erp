@@ -37,6 +37,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/approval-matrix-management")({
   head: () => ({
     meta: [
@@ -196,7 +197,7 @@ function ApprovalMatrixManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Central Approval Workflow Governance Engine
+                Classification · Central Approval Workflow Governance Engine
               </p>
             </div>
           </div>
@@ -251,7 +252,7 @@ function ApprovalMatrixManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Matrix ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -263,8 +264,8 @@ function ApprovalMatrixManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Matrix Code *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>Matrix Code<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -276,8 +277,8 @@ function ApprovalMatrixManagementPage() {
 
               <div className="sm:col-span-2">
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Matrix Name *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Matrix Name<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -289,8 +290,8 @@ function ApprovalMatrixManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Matrix Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Matrix Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={matrixMaster.matrixType}
@@ -307,8 +308,8 @@ function ApprovalMatrixManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Matrix Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Matrix Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={matrixMaster.matrixStatus}
@@ -324,8 +325,8 @@ function ApprovalMatrixManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Module *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Module<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={matrixMaster.module}
@@ -341,8 +342,8 @@ function ApprovalMatrixManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Submodule *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Submodule<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={matrixMaster.submodule}
@@ -356,8 +357,8 @@ function ApprovalMatrixManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Transaction Type *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Transaction Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={matrixMaster.transactionType}
@@ -372,8 +373,8 @@ function ApprovalMatrixManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Organization Scope *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Organization Scope<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={matrixMaster.orgScope}
@@ -391,7 +392,7 @@ function ApprovalMatrixManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Priority</span>
-                  <span className="text-[10px] font-bold text-blue-600 bg-primary/10 px-1 rounded">C</span>
+                  
                 </label>
                 <input
                   type="number"
@@ -403,8 +404,8 @@ function ApprovalMatrixManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Effective From *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Effective From<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="date"
@@ -417,7 +418,7 @@ function ApprovalMatrixManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Effective To</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  
                 </label>
                 <input
                   type="date"
@@ -430,7 +431,7 @@ function ApprovalMatrixManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Version</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -443,7 +444,7 @@ function ApprovalMatrixManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Created By</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -456,8 +457,8 @@ function ApprovalMatrixManagementPage() {
 
             <div>
               <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                <span>Description *</span>
-                <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                <span>Description<RequiredMark /></span>
+                
               </label>
               <textarea
                 rows={2}
@@ -815,7 +816,7 @@ function ApprovalMatrixManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Level Name *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Level Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Managing Director Sign-off"
@@ -889,18 +890,7 @@ function ApprovalMatrixManagementPage() {
         )}
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

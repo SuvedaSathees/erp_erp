@@ -123,6 +123,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
 import { discardPageChanges, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/supply-chain-management/logistics")({
   head: () => ({
@@ -373,7 +374,7 @@ function LogisticsPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Shipment Date *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Shipment Date<RequiredMark /></span>
                   <div className="mt-1 flex items-center gap-1.5 border rounded-md px-2 py-1 bg-background text-foreground h-7 font-mono text-[11px]">
                     <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                     <span>{shipmentDate}</span>
@@ -381,7 +382,7 @@ function LogisticsPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Dispatch Date *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Dispatch Date<RequiredMark /></span>
                   <div className="mt-1 flex items-center gap-1.5 border rounded-md px-2 py-1 bg-background text-foreground h-7 font-mono text-[11px]">
                     <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                     <span>{dispatchDate}</span>
@@ -389,7 +390,7 @@ function LogisticsPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Expected Delivery Date *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Expected Delivery Date<RequiredMark /></span>
                   <div className="mt-1 flex items-center gap-1.5 border rounded-md px-2 py-1 bg-background text-foreground h-7 font-mono text-[11px]">
                     <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                     <span>{expectedDeliveryDate}</span>
@@ -405,7 +406,7 @@ function LogisticsPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Source Warehouse *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Source Warehouse<RequiredMark /></span>
                   <select
                     value={sourceWarehouse}
                     onChange={(e) => setSourceWarehouse(e.target.value)}
@@ -418,7 +419,7 @@ function LogisticsPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Destination *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Destination<RequiredMark /></span>
                   <select
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
@@ -431,7 +432,7 @@ function LogisticsPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Customer / Project *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Customer / Project<RequiredMark /></span>
                   <select
                     value={customerProject}
                     onChange={(e) => setCustomerProject(e.target.value)}
@@ -1037,7 +1038,7 @@ function LogisticsPage() {
           </DialogHeader>
           <div className="space-y-3 text-xs py-2">
             <div>
-              <Label className="text-xs">Recipient Representative Name *</Label>
+              <Label className="text-xs">Recipient Representative Name<RequiredMark /></Label>
               <Input placeholder="e.g. Suresh Nair (Site Store Manager)" className="mt-1 text-xs" />
             </div>
             <div>

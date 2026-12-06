@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/renewal-management")({
   head: () => ({
@@ -228,7 +229,7 @@ export function RenewalManagementPage() {
             <h3 className="text-base font-bold text-foreground">1. Renewal Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -246,7 +247,7 @@ export function RenewalManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Renewal Name / Title *</label>
+                <label className="text-xs font-medium text-muted-foreground">Renewal Name / Title<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Annual BIS Product Mark License Renewal"
@@ -256,7 +257,7 @@ export function RenewalManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Renewal Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Renewal Type<RequiredMark /></label>
                 <select
                   value={form.renewalType}
                   onChange={(e) => setForm({ ...form, renewalType: e.target.value })}
@@ -268,7 +269,7 @@ export function RenewalManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Issuing Authority / Organization *</label>
+                <label className="text-xs font-medium text-muted-foreground">Issuing Authority / Organization<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.issuingAuthority}
@@ -286,7 +287,7 @@ export function RenewalManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Covered Site / Facility *</label>
+                <label className="text-xs font-medium text-muted-foreground">Covered Site / Facility<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.coveredSite}
@@ -316,7 +317,7 @@ export function RenewalManagementPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Renewal Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Renewal Status<RequiredMark /></label>
                 <select
                   value={form.renewalStatus}
                   onChange={(e) => setForm({ ...form, renewalStatus: e.target.value })}
@@ -330,7 +331,7 @@ export function RenewalManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Business Priority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Business Priority<RequiredMark /></label>
                 <select
                   value={form.priority}
                   onChange={(e) => setForm({ ...form, priority: e.target.value })}
@@ -343,7 +344,7 @@ export function RenewalManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Current Expiry / Valid-Until Date *</label>
+                <label className="text-xs font-medium text-muted-foreground">Current Expiry / Valid-Until Date<RequiredMark /></label>
                 <input
                   type="date"
                   value={form.currentExpiryDate}

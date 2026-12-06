@@ -74,6 +74,7 @@ import { toast } from "sonner";
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { savePageForm } from "@/lib/pageActions";
 import { VendorOptions } from "@/components/erp/VendorOptions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/procurement-management/vendor-evaluation")({
   head: () => ({
     meta: [
@@ -788,7 +789,7 @@ function VendorEvaluationPage() {
 
               <form onSubmit={handleCreateCapTicket} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Issue Description & Root Cause *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Issue Description & Root Cause<RequiredMark /></label>
                   <textarea
                     rows={3}
                     required

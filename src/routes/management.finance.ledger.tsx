@@ -90,6 +90,7 @@ import type {
 } from "@/services/types";
 import { exportPageReport } from "@/lib/recordExport";
 import { useViewer } from "@/lib/viewer";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/finance/ledger")({
   head: () => ({ meta: [{ title: "General Ledger · Magnertia" }] }),
@@ -1006,7 +1007,7 @@ function GeneralLedgerPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                  Account Code *
+                  Account Code<RequiredMark />
                 </label>
                 <input
                   required
@@ -1018,7 +1019,7 @@ function GeneralLedgerPage() {
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                  Account Type *
+                  Account Type<RequiredMark />
                 </label>
                 <select
                   value={newAccountInput.type}
@@ -1037,7 +1038,7 @@ function GeneralLedgerPage() {
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                Account Name *
+                Account Name<RequiredMark />
               </label>
               <input
                 required
@@ -1048,7 +1049,7 @@ function GeneralLedgerPage() {
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                Account Group *
+                Account Group<RequiredMark />
               </label>
               <input
                 required

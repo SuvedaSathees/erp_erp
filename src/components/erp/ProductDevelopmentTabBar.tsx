@@ -101,7 +101,7 @@ export function ProductDevelopmentTabBar() {
       const activeEl = container.querySelector('[data-active="true"]');
       if (activeEl) {
         activeEl.scrollIntoView({
-          behavior: "smooth",
+          behavior: "instant",
           block: "nearest",
           inline: "center",
         });
@@ -143,7 +143,7 @@ export function ProductDevelopmentTabBar() {
 
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         className="no-scrollbar flex items-center gap-1 overflow-x-auto px-2 pt-2 scroll-smooth"
       >
         {PRODUCT_DEVELOPMENT_TABS.map((tab) => {

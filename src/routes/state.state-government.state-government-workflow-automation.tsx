@@ -36,6 +36,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/state-government-workflow-automation")({
   head: () => ({
@@ -237,7 +238,7 @@ export function StateGovernmentWorkflowAutomationPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Workflow ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Workflow ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.workflowId}
@@ -248,7 +249,7 @@ export function StateGovernmentWorkflowAutomationPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Workflow Name *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Workflow Name<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.workflowName}
@@ -282,7 +283,7 @@ export function StateGovernmentWorkflowAutomationPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Government Authority / Department *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Government Authority / Department<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.governmentAuthority}

@@ -23,7 +23,7 @@ export const SummaryTab: React.FC<SummaryTabProps> = ({
       <div className="bg-card p-4 rounded-lg border border-border flex justify-between items-center">
         <div>
           <h2 className="text-base font-bold text-foreground">
-            MAICW Executive Validation Summary & Recommendation
+            Executive Validation Summary & Recommendation
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             Consolidates capability scores, validation scores, production readiness scores, and AI health scores for executive production release.

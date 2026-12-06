@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/document-repository")({
   head: () => ({
@@ -220,7 +221,7 @@ export function DocumentRepositoryPage() {
             <h3 className="text-base font-bold text-foreground">1. Document Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -238,7 +239,7 @@ export function DocumentRepositoryPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Document Title *</label>
+                <label className="text-xs font-medium text-muted-foreground">Document Title<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. BIS IS 17017 Certificate of Conformity for 100kW EVSE"
@@ -248,7 +249,7 @@ export function DocumentRepositoryPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Document Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Document Type<RequiredMark /></label>
                 <select
                   value={form.documentType}
                   onChange={(e) => setForm({ ...form, documentType: e.target.value })}
@@ -260,7 +261,7 @@ export function DocumentRepositoryPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Issuing Authority / Source *</label>
+                <label className="text-xs font-medium text-muted-foreground">Issuing Authority / Source<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.issuingAuthority}
@@ -332,7 +333,7 @@ export function DocumentRepositoryPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Verification Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Verification Status<RequiredMark /></label>
                 <select
                   value={form.verificationStatus}
                   onChange={(e) => setForm({ ...form, verificationStatus: e.target.value })}
@@ -363,7 +364,7 @@ export function DocumentRepositoryPage() {
             <h3 className="text-base font-bold text-foreground">3. Storage, Access & Retention</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Confidentiality Classification *</label>
+                <label className="text-xs font-medium text-muted-foreground">Confidentiality Classification<RequiredMark /></label>
                 <select
                   value={form.confidentiality}
                   onChange={(e) => setForm({ ...form, confidentiality: e.target.value })}
@@ -376,7 +377,7 @@ export function DocumentRepositoryPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Access Permission *</label>
+                <label className="text-xs font-medium text-muted-foreground">Access Permission<RequiredMark /></label>
                 <select
                   value={form.accessPermission}
                   onChange={(e) => setForm({ ...form, accessPermission: e.target.value })}

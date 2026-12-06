@@ -108,6 +108,7 @@ import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, savePageState, savePageForm } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/hrm-management/expense-claims")({
   head: () => ({
     meta: [
@@ -763,7 +764,7 @@ function ExpenseClaimsPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Expense Category *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Expense Category<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Internet & Mobile Allowance</option>
                   <option>Office Supplies & Workstation Ergonomics</option>
@@ -776,7 +777,7 @@ function ExpenseClaimsPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Merchant / Vendor *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Merchant / Vendor<RequiredMark /></label>
                 <input
                   type="text"
                   required
@@ -796,7 +797,7 @@ function ExpenseClaimsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Amount (₹) *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Amount (₹)<RequiredMark /></label>
                   <input
                     type="number"
                     required
@@ -853,7 +854,7 @@ function ExpenseClaimsPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Receipt File (PDF, JPG, PNG) *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Receipt File (PDF, JPG, PNG)<RequiredMark /></label>
                 <input
                   type="file"
                   required
@@ -920,7 +921,7 @@ function ExpenseClaimsPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Note Content *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Note Content<RequiredMark /></label>
                 <textarea
                   rows={3}
                   required

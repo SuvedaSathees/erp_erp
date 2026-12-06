@@ -39,6 +39,7 @@ import {
 } from "@/services/communicationManagementService";
 
 import { savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/communication-management/announcements")({
   head: () => ({
     meta: [
@@ -367,7 +368,7 @@ function AnnouncementsManagementPage() {
                   </div>
 
                   <div>
-                    <label className="font-semibold text-slate-700 block mb-1">Owner *</label>
+                    <label className="font-semibold text-slate-700 block mb-1">Owner<RequiredMark /></label>
                     <div className="flex items-center gap-1.5 p-1.5 rounded-lg border border-slate-300 bg-white">
                       <span className="h-5 w-5 rounded-full bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center">
                         AK
@@ -390,7 +391,7 @@ function AnnouncementsManagementPage() {
                 {/* Dates & Status */}
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs pt-1">
                   <div>
-                    <label className="font-semibold text-slate-700 block mb-1">Effective Date *</label>
+                    <label className="font-semibold text-slate-700 block mb-1">Effective Date<RequiredMark /></label>
                     <input
                       type="date"
                       defaultValue={announcement.effectiveDate}
@@ -692,11 +693,11 @@ function AnnouncementsManagementPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-slate-500 block mb-1 text-[11px]">Publish Date *</label>
+                    <label className="text-slate-500 block mb-1 text-[11px]">Publish Date<RequiredMark /></label>
                     <input type="date" className="w-full rounded-lg border border-slate-300 p-1.5 text-xs" />
                   </div>
                   <div>
-                    <label className="text-slate-500 block mb-1 text-[11px]">Publish Time *</label>
+                    <label className="text-slate-500 block mb-1 text-[11px]">Publish Time<RequiredMark /></label>
                     <input type="time" className="w-full rounded-lg border border-slate-300 p-1.5 text-xs" />
                   </div>
                 </div>

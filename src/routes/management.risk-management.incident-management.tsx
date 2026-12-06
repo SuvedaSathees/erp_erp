@@ -97,6 +97,7 @@ import {
 
 import { savePageForm, openPageViewer, openPageFiles } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/risk-management/incident-management",
 )({
@@ -1950,7 +1951,7 @@ function IncidentManagementPage() {
 
           <div className="grid grid-cols-2 gap-3 py-2 text-xs">
             <div className="col-span-2 space-y-1">
-              <Label className="text-xs font-bold">Incident Title *</Label>
+              <Label className="text-xs font-bold">Incident Title<RequiredMark /></Label>
               <Input
                 value={formData.title}
                 onChange={(e) =>
@@ -2108,7 +2109,7 @@ function IncidentManagementPage() {
 
           <div className="grid grid-cols-2 gap-3 py-2 text-xs">
             <div className="col-span-2 space-y-1">
-              <Label className="text-xs font-bold">Incident Title *</Label>
+              <Label className="text-xs font-bold">Incident Title<RequiredMark /></Label>
               <Input
                 placeholder="e.g. Robot arm weld fault at station 4"
                 value={formData.title}
@@ -2119,7 +2120,7 @@ function IncidentManagementPage() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs font-bold">Incident Type *</Label>
+              <Label className="text-xs font-bold">Incident Type<RequiredMark /></Label>
               <Select
                 value={formData.type}
                 onValueChange={(val: IncidentType) =>
@@ -2140,7 +2141,7 @@ function IncidentManagementPage() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs font-bold">Department *</Label>
+              <Label className="text-xs font-bold">Department<RequiredMark /></Label>
               <Input
                 placeholder="e.g. Production"
                 value={formData.department}

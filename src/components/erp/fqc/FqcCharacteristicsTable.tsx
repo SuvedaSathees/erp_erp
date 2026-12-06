@@ -20,6 +20,7 @@ import {
 import { FqcCharacteristic } from "@/services/fqcTypes";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface FqcCharacteristicsTableProps {
   characteristics: FqcCharacteristic[];
@@ -318,7 +319,7 @@ export function FqcCharacteristicsTable({
 
           <div className="space-y-3 py-2 text-xs">
             <div className="space-y-1">
-              <Label className="text-xs">Characteristic Name *</Label>
+              <Label className="text-xs">Characteristic Name<RequiredMark /></Label>
               <Input
                 value={newChar.characteristic || ""}
                 onChange={(e) => setNewChar({ ...newChar, characteristic: e.target.value })}
@@ -359,7 +360,7 @@ export function FqcCharacteristicsTable({
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">Specification & Tolerance *</Label>
+              <Label className="text-xs">Specification & Tolerance<RequiredMark /></Label>
               <Input
                 value={newChar.specification || ""}
                 onChange={(e) => setNewChar({ ...newChar, specification: e.target.value })}

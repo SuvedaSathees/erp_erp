@@ -74,6 +74,7 @@ import { openPageViewer, logPageAction, openPageFiles, savePageForm } from "@/li
 import { downloadAttachment } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/procurement-management/supplier-portal")({
   head: () => ({
     meta: [
@@ -1066,7 +1067,7 @@ function SupplierPortalPage() {
 
             <div className="grid gap-3 sm:grid-cols-2 text-xs">
               <div>
-                <label className="text-muted-foreground font-medium block mb-1">Target RFQ *</label>
+                <label className="text-muted-foreground font-medium block mb-1">Target RFQ<RequiredMark /></label>
                 <input
                   type="text"
                   
@@ -1075,7 +1076,7 @@ function SupplierPortalPage() {
               </div>
 
               <div>
-                <label className="text-muted-foreground font-medium block mb-1">Quoted Net Value (INR) *</label>
+                <label className="text-muted-foreground font-medium block mb-1">Quoted Net Value (INR)<RequiredMark /></label>
                 <input
                   type="text"
                   
@@ -1249,7 +1250,7 @@ function SupplierPortalPage() {
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="text-muted-foreground font-medium block mb-1">Query Category *</label>
+                <label className="text-muted-foreground font-medium block mb-1">Query Category<RequiredMark /></label>
                 <select className="w-full rounded-lg border border-border bg-background p-2 font-semibold">
                   <option>Payment & UTR Reconciliation</option>
                   <option>Delivery & Inward Dock Appointment</option>
@@ -1259,7 +1260,7 @@ function SupplierPortalPage() {
               </div>
 
               <div>
-                <label className="text-muted-foreground font-medium block mb-1">Description *</label>
+                <label className="text-muted-foreground font-medium block mb-1">Description<RequiredMark /></label>
                 <textarea
                   rows={3}
                   

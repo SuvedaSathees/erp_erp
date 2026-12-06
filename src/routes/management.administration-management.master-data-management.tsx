@@ -50,6 +50,7 @@ import {
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { savePageForm, savePageState } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/master-data-management")({
   head: () => ({
     meta: [
@@ -202,7 +203,7 @@ function MasterDataManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Enterprise Master Repository & Data Governance Engine
+                Classification · Enterprise Master Repository & Data Governance Engine
               </p>
             </div>
           </div>
@@ -257,7 +258,7 @@ function MasterDataManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Master Data ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -269,8 +270,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Master Code *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>Master Code<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -282,8 +283,8 @@ function MasterDataManagementPage() {
 
               <div className="sm:col-span-2">
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Master Name *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Master Name<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -295,8 +296,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Master Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Master Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={masterData.masterType}
@@ -313,8 +314,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Master Category *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Master Category<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={masterData.masterCategory}
@@ -330,8 +331,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Module *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Module<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={masterData.module}
@@ -347,7 +348,7 @@ function MasterDataManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Submodule</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={masterData.submodule}
@@ -361,7 +362,7 @@ function MasterDataManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Business Function</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={masterData.businessFunction}
@@ -374,8 +375,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Organization *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Organization<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={masterData.organization}
@@ -388,8 +389,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Data Owner *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Data Owner<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={masterData.dataOwner}
@@ -402,8 +403,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Data Steward *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Data Steward<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={masterData.dataSteward}
@@ -416,8 +417,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={masterData.status}
@@ -432,8 +433,8 @@ function MasterDataManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Effective From *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Effective From<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="date"
@@ -446,7 +447,7 @@ function MasterDataManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Effective To</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  
                 </label>
                 <input
                   type="date"
@@ -459,7 +460,7 @@ function MasterDataManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Version</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -472,8 +473,8 @@ function MasterDataManagementPage() {
               {/* Description Box */}
               <div className="sm:col-span-2">
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Description *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Description<RequiredMark /></span>
+                  
                 </label>
                 <textarea
                   rows={2}
@@ -858,7 +859,7 @@ function MasterDataManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Field Label *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Field Label<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Credit Rating Score"
@@ -869,7 +870,7 @@ function MasterDataManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Attribute Code *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Attribute Code<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. CREDIT_SCORE"
@@ -937,18 +938,7 @@ function MasterDataManagementPage() {
 
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

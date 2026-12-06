@@ -25,6 +25,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { logPageAction } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/development/manufacturing-development/six-sigma-projects/")({
   component: SixSigmaProjectsPage,
@@ -638,7 +639,7 @@ ${projects
 
               <form onSubmit={handleLaunchProject} className="space-y-4 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-semibold block mb-1">Project Title *</label>
+                  <label className="text-muted-foreground font-semibold block mb-1">Project Title<RequiredMark /></label>
                   <input
                     type="text"
                     required
@@ -666,7 +667,7 @@ ${projects
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-semibold block mb-1">Project Lead (Belt) *</label>
+                    <label className="text-muted-foreground font-semibold block mb-1">Project Lead (Belt)<RequiredMark /></label>
                     <input
                       type="text"
                       required

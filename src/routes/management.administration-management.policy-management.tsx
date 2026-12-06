@@ -46,6 +46,7 @@ import {
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/policy-management")({
   head: () => ({
     meta: [
@@ -183,7 +184,7 @@ function PolicyManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Organizational Policy Governance & Compliance Architecture
+                Classification · Organizational Policy Governance & Compliance Architecture
               </p>
             </div>
           </div>
@@ -238,7 +239,7 @@ function PolicyManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Policy ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -250,8 +251,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Number *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>Policy Number<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -263,8 +264,8 @@ function PolicyManagementPage() {
 
               <div className="sm:col-span-2">
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Title *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Policy Title<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -276,8 +277,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Policy Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={policyMaster.policyType}
@@ -294,8 +295,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Category *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Policy Category<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={policyMaster.policyCategory}
@@ -310,8 +311,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Module *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Module<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={policyMaster.module}
@@ -326,7 +327,7 @@ function PolicyManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Process</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={policyMaster.process}
@@ -339,8 +340,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Department *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Department<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={policyMaster.department}
@@ -353,8 +354,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Owner *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Policy Owner<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={policyMaster.policyOwner}
@@ -367,8 +368,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Administrator *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Policy Administrator<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={policyMaster.policyAdmin}
@@ -381,8 +382,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Policy Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={policyMaster.policyStatus}
@@ -399,8 +400,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Effective Date *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Effective Date<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="date"
@@ -412,8 +413,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Review Date *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Review Date<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="date"
@@ -426,7 +427,7 @@ function PolicyManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Expiry Date</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  
                 </label>
                 <input
                   type="date"
@@ -439,7 +440,7 @@ function PolicyManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Current Version</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -453,8 +454,8 @@ function PolicyManagementPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Description *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Policy Description<RequiredMark /></span>
+                  
                 </label>
                 <textarea
                   rows={2}
@@ -466,8 +467,8 @@ function PolicyManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Policy Objective *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Policy Objective<RequiredMark /></span>
+                  
                 </label>
                 <textarea
                   rows={2}
@@ -828,7 +829,7 @@ function PolicyManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Policy Number *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Policy Number<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. FIN-POL-008"
@@ -839,7 +840,7 @@ function PolicyManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Policy Title *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Policy Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Fixed Asset Depreciation & Governance Policy"
@@ -918,18 +919,7 @@ function PolicyManagementPage() {
         )}
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

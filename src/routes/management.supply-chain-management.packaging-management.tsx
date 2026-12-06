@@ -146,6 +146,7 @@ import { openAssistant } from "@/lib/assistant";
 import { useViewer } from "@/lib/viewer";
 
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/supply-chain-management/packaging-management")({
   head: () => ({
     meta: [
@@ -315,9 +316,7 @@ function PackagingPage() {
                   </h3>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Badge variant="outline" className="text-[10px] font-mono text-muted-foreground">
-                    MAICW Enabled
-                  </Badge>
+                  
                   <Button
                     variant="ghost"
                     size="icon"
@@ -333,7 +332,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Packaging Number</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value={pkgNumber} readOnly className="h-8 text-xs font-mono font-medium bg-muted/30" />
                 </div>
@@ -341,7 +340,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Packaging Type</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={pkgType}
@@ -362,7 +361,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Packaging Date</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <Input type="date" value={pkgDate} onChange={(e) => setPkgDate(e.target.value)} className="h-8 text-xs" />
                 </div>
@@ -370,7 +369,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Priority</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={priority}
@@ -387,7 +386,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Business Unit</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={businessUnit}
@@ -402,7 +401,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Source Warehouse</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={sourceWarehouse}
@@ -417,7 +416,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Packaging Location</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={pkgLocation}
@@ -433,7 +432,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Supervisor</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <Input value={pkgSupervisor} onChange={(e) => setPkgSupervisor(e.target.value)} className="h-8 text-xs" />
                 </div>
@@ -441,7 +440,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Packaging ID</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value={pkgId} readOnly className="h-8 text-xs font-mono font-medium bg-muted/30" />
                 </div>
@@ -449,7 +448,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Status</Label>
-                    <span className="text-[9px] bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 px-1 rounded font-mono">W</span>
+                    
                   </div>
                   <Badge className="h-8 w-full justify-center text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                     {status}
@@ -459,7 +458,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Created By</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value={signedInName} readOnly className="h-8 text-xs bg-muted/30" />
                 </div>
@@ -467,7 +466,7 @@ function PackagingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Last Updated</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value="26 Apr 2026 02:35 PM" readOnly className="h-8 text-xs bg-muted/30 font-mono" />
                 </div>

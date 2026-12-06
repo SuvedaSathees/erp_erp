@@ -60,6 +60,7 @@ import {
 } from "recharts";
 import { logPageAction } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/procurement-management/overview")({
   head: () => ({
@@ -692,7 +693,7 @@ function ProcurementOverviewPage() {
 
               <form onSubmit={handleCreatePR} className="space-y-3 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Requisition Title *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Requisition Title<RequiredMark /></label>
                   <input
                     type="text"
                     required
@@ -736,7 +737,7 @@ function ProcurementOverviewPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Estimated Value (₹) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Estimated Value (₹)<RequiredMark /></label>
                     <input
                       type="number"
                       required

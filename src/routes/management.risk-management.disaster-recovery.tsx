@@ -94,6 +94,7 @@ import {
 
 import { savePageState, openPageViewer, refreshPageData, savePageForm, openPageFiles } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/risk-management/disaster-recovery",
 )({
@@ -500,7 +501,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        DR Code *
+                        DR Code<RequiredMark />
                       </span>
                       <Input
                         value={activePlan.drCode}
@@ -510,7 +511,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        DR Plan Name *
+                        DR Plan Name<RequiredMark />
                       </span>
                       <Input
                         value={activePlan.planName}
@@ -524,7 +525,7 @@ function DisasterRecoveryPage() {
                   <div className="grid grid-cols-3 gap-2">
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        DR Type *
+                        DR Type<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center bg-muted/20 text-foreground font-medium text-xs">
                         {activePlan.drType}
@@ -532,7 +533,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Business Function *
+                        Business Function<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center bg-muted/20 text-foreground font-medium text-xs">
                         {activePlan.businessFunction}
@@ -540,7 +541,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Department *
+                        Department<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center bg-muted/20 text-foreground font-medium text-xs">
                         {activePlan.department}
@@ -552,7 +553,7 @@ function DisasterRecoveryPage() {
                   <div className="grid grid-cols-3 gap-2">
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        IT Service *
+                        IT Service<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center bg-muted/20 text-foreground font-medium text-xs truncate">
                         {activePlan.itService}
@@ -560,7 +561,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Application *
+                        Application<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center bg-muted/20 text-foreground font-medium text-xs truncate">
                         {activePlan.application}
@@ -568,7 +569,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        System Owner *
+                        System Owner<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center gap-1.5 bg-muted/20 text-foreground font-medium text-xs">
                         <span className="h-4 w-4 rounded-full bg-blue-600 text-white text-[9px] flex items-center justify-center font-bold">
@@ -583,7 +584,7 @@ function DisasterRecoveryPage() {
                   <div className="grid grid-cols-3 gap-2">
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        DR Owner *
+                        DR Owner<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center gap-1.5 bg-muted/20 text-foreground font-medium text-xs">
                         <span className="h-4 w-4 rounded-full bg-sky-600 text-white text-[9px] flex items-center justify-center font-bold">
@@ -594,7 +595,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Recovery Coordinator *
+                        Recovery Coordinator<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center gap-1.5 bg-muted/20 text-foreground font-medium text-xs">
                         <span className="h-4 w-4 rounded-full bg-indigo-600 text-white text-[9px] flex items-center justify-center font-bold">
@@ -607,7 +608,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Primary Site *
+                        Primary Site<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center bg-muted/20 text-foreground font-medium text-xs truncate">
                         {activePlan.primarySite}
@@ -619,7 +620,7 @@ function DisasterRecoveryPage() {
                   <div className="grid grid-cols-4 gap-2 pt-1">
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Effective Date *
+                        Effective Date<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center justify-between bg-muted/20 text-foreground font-medium text-xs">
                         <span>{activePlan.effectiveDate}</span>
@@ -628,7 +629,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Review Date *
+                        Review Date<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center justify-between bg-muted/20 text-foreground font-medium text-xs">
                         <span>{activePlan.reviewDate}</span>
@@ -659,7 +660,7 @@ function DisasterRecoveryPage() {
                   <div className="grid grid-cols-4 gap-2 pt-1">
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Status *
+                        Status<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center gap-1.5 bg-emerald-500/10 text-emerald-600 font-semibold text-xs">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -668,7 +669,7 @@ function DisasterRecoveryPage() {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Priority *
+                        Priority<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center gap-1.5 bg-red-500/10 text-red-600 font-bold text-xs">
                         <span className="h-2 w-2 rounded-full bg-red-500" />
@@ -723,7 +724,7 @@ function DisasterRecoveryPage() {
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <span className="text-muted-foreground block text-[11px]">
-                          Primary Scenario *
+                          Primary Scenario<RequiredMark />
                         </span>
                         <div className="h-7 px-2 border rounded-md flex items-center bg-muted/20 text-foreground font-medium text-xs">
                           {activePlan.primaryDisasterScenario}
@@ -992,7 +993,7 @@ function DisasterRecoveryPage() {
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <span className="text-muted-foreground block text-[11px]">
-                        Strategy Type *
+                        Strategy Type<RequiredMark />
                       </span>
                       <div className="h-7 px-2 border rounded-md flex items-center bg-muted/20 text-foreground font-medium text-xs">
                         {activePlan.strategyType}
@@ -2163,7 +2164,7 @@ function DisasterRecoveryPage() {
           <div className="space-y-3 py-2 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs font-bold">DR Plan Name *</Label>
+                <Label className="text-xs font-bold">DR Plan Name<RequiredMark /></Label>
                 <Input
                   value={formData.planName}
                   onChange={(e) =>
@@ -2173,7 +2174,7 @@ function DisasterRecoveryPage() {
                 />
               </div>
               <div>
-                <Label className="text-xs font-bold">DR Code *</Label>
+                <Label className="text-xs font-bold">DR Code<RequiredMark /></Label>
                 <Input
                   value={formData.drCode}
                   onChange={(e) =>
@@ -2186,7 +2187,7 @@ function DisasterRecoveryPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs font-bold">Primary Site *</Label>
+                <Label className="text-xs font-bold">Primary Site<RequiredMark /></Label>
                 <Input
                   value={formData.primarySite}
                   onChange={(e) =>
@@ -2196,7 +2197,7 @@ function DisasterRecoveryPage() {
                 />
               </div>
               <div>
-                <Label className="text-xs font-bold">DR Site *</Label>
+                <Label className="text-xs font-bold">DR Site<RequiredMark /></Label>
                 <Input
                   value={formData.drSite}
                   onChange={(e) =>
@@ -2300,7 +2301,7 @@ function DisasterRecoveryPage() {
 
           <div className="space-y-3 py-2 text-xs">
             <div>
-              <Label className="text-xs font-bold">IT Service Name *</Label>
+              <Label className="text-xs font-bold">IT Service Name<RequiredMark /></Label>
               <Input
                 placeholder="e.g., Fleet Telematics Service"
                 value={newService.itService}
@@ -2311,7 +2312,7 @@ function DisasterRecoveryPage() {
               />
             </div>
             <div>
-              <Label className="text-xs font-bold">Application Covered *</Label>
+              <Label className="text-xs font-bold">Application Covered<RequiredMark /></Label>
               <Input
                 placeholder="e.g., IoT Telematics Engine v2"
                 value={newService.application}
@@ -2525,7 +2526,7 @@ function DisasterRecoveryPage() {
             </div>
 
             <div>
-              <Label className="text-xs font-bold">Select Active Incident *</Label>
+              <Label className="text-xs font-bold">Select Active Incident<RequiredMark /></Label>
               <Select
                 value={selectedIncidentToLink}
                 onValueChange={setSelectedIncidentToLink}
@@ -2548,7 +2549,7 @@ function DisasterRecoveryPage() {
             </div>
 
             <div>
-              <Label className="text-xs font-bold">Linkage Type *</Label>
+              <Label className="text-xs font-bold">Linkage Type<RequiredMark /></Label>
               <Select defaultValue="Disaster Trigger Event">
                 <SelectTrigger className="h-8 text-xs mt-1">
                   <SelectValue />

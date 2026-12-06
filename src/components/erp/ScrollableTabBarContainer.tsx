@@ -56,7 +56,7 @@ export function ScrollableTabBarContainer({
         container.querySelector(".border-primary");
       if (activeEl) {
         activeEl.scrollIntoView({
-          behavior: "smooth",
+          behavior: "instant",
           block: "nearest",
           inline: "center",
         });
@@ -101,7 +101,7 @@ export function ScrollableTabBarContainer({
 
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         className={cn("no-scrollbar flex items-center gap-1 overflow-x-auto px-3 scroll-smooth", containerClassName)}
       >
         {children}

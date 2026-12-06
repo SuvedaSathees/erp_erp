@@ -68,7 +68,7 @@ export function BrandingManagementPage() {
                   onClick={() => setShowMaicwLegend(!showMaicwLegend)}
                   className="h-6 text-[11px] px-2 text-muted-foreground hover:text-foreground cursor-pointer"
                 >
-                  <Info className="h-3.5 w-3.5 mr-1 text-primary" /> MAICW Standards
+                  <Info className="h-3.5 w-3.5 mr-1 text-primary" /> Standards
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground mt-1 font-medium">

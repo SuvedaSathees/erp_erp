@@ -58,6 +58,7 @@ import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/
 import { readFieldsNear } from "@/lib/formCapture";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
 import { savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/security-management/cybersecurity")({
   head: () => ({
     meta: [
@@ -759,7 +760,7 @@ function CybersecurityPage() {
 
               <div className="space-y-3 text-xs max-h-[70vh] overflow-y-auto pr-1">
                 <div>
-                  <label className="font-semibold text-foreground">Asset Name *</label>
+                  <label className="font-semibold text-foreground">Asset Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. EV Charging Station Controller - PCS-03"
@@ -768,7 +769,7 @@ function CybersecurityPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-semibold text-foreground">Asset Type *</label>
+                    <label className="font-semibold text-foreground">Asset Type<RequiredMark /></label>
                     <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs">
                       <option>EVSE</option>
                       <option>Server</option>
@@ -779,7 +780,7 @@ function CybersecurityPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="font-semibold text-foreground">Criticality *</label>
+                    <label className="font-semibold text-foreground">Criticality<RequiredMark /></label>
                     <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs">
                       <option>Critical</option>
                       <option>High</option>

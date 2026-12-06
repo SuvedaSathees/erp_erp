@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 
 import { savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/account-management")({
   head: () => ({
     meta: [
@@ -261,7 +262,7 @@ function AccountManagementPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Account Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Account Number<RequiredMark /></label>
               <input
                 type="text"
                 value={account.accountNumber}
@@ -271,7 +272,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Account Name *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Account Name<RequiredMark /></label>
               <input
                 type="text"
                 value={account.accountName}
@@ -281,7 +282,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Account Type *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Account Type<RequiredMark /></label>
               <select
                 value={account.accountType}
                 onChange={(e) => handleInputChange("accountType", e.target.value)}
@@ -297,7 +298,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Account Status *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Account Status<RequiredMark /></label>
               <select
                 value={account.status}
                 onChange={(e) => handleInputChange("status", e.target.value)}
@@ -313,7 +314,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Account Category *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Account Category<RequiredMark /></label>
               <select
                 value={account.accountCategory}
                 onChange={(e) => handleInputChange("accountCategory", e.target.value)}
@@ -326,7 +327,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Industry *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Industry<RequiredMark /></label>
               <input
                 type="text"
                 value={account.industry}
@@ -396,7 +397,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Country *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Country<RequiredMark /></label>
               <input
                 type="text"
                 value={account.country}
@@ -406,7 +407,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">State *</label>
+              <label className="block text-slate-500 font-semibold mb-1">State<RequiredMark /></label>
               <input
                 type="text"
                 value={account.state}
@@ -416,7 +417,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">City *</label>
+              <label className="block text-slate-500 font-semibold mb-1">City<RequiredMark /></label>
               <input
                 type="text"
                 value={account.city}
@@ -426,7 +427,7 @@ function AccountManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Account Owner *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Account Owner<RequiredMark /></label>
               <div className="flex items-center gap-2 h-8 px-2 bg-white border border-slate-300 rounded">
                 <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[10px]">
                   VS
@@ -1029,7 +1030,7 @@ function AccountManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Account Name *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Account Name<RequiredMark /></label>
                   <input id="new-acc-name" type="text" placeholder="e.g. Acme Automation Pvt. Ltd." className="w-full h-8 px-2 border rounded text-xs" />
                 </div>
                 <div>

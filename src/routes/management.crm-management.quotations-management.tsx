@@ -41,6 +41,7 @@ import {
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { savePageState, openPageViewer, savePageForm, emailPageReport } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/quotations-management")({
   head: () => ({
     meta: [
@@ -328,7 +329,7 @@ function QuotationsManagementPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Quotation Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Quotation Number<RequiredMark /></label>
               <input
                 type="text"
                 value={quotation.quotationNumber}
@@ -388,7 +389,7 @@ function QuotationsManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Valid Until *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Valid Until<RequiredMark /></label>
               <input
                 type="date"
                 value={quotation.validUntil}
@@ -440,7 +441,7 @@ function QuotationsManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Currency *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Currency<RequiredMark /></label>
               <select
                 value={quotation.currency}
                 onChange={(e) => handleInputChange("currency", e.target.value)}
@@ -453,7 +454,7 @@ function QuotationsManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Sales Owner *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Sales Owner<RequiredMark /></label>
               <div className="flex items-center gap-2 h-8 px-2 bg-white border border-slate-300 rounded">
                 <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[10px]">
                   RS
@@ -1059,7 +1060,7 @@ function QuotationsManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Product / Service Name *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Product / Service Name<RequiredMark /></label>
                   <input id="add-prod-name" type="text" placeholder="e.g. Servo Motor 5KW" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div>
@@ -1068,11 +1069,11 @@ function QuotationsManagementPage() {
                 </div>
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Quantity *</label>
+                    <label className="block font-semibold text-slate-700 mb-1">Quantity<RequiredMark /></label>
                     <input id="add-prod-qty" type="number" className="w-full h-8 px-3 border rounded text-xs" />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Unit Price (₹) *</label>
+                    <label className="block font-semibold text-slate-700 mb-1">Unit Price (₹)<RequiredMark /></label>
                     <input id="add-prod-price" type="number" placeholder="25000" className="w-full h-8 px-3 border rounded text-xs" />
                   </div>
                   <div>
@@ -1134,7 +1135,7 @@ function QuotationsManagementPage() {
                   This will duplicate quotation <strong className="text-slate-900">{quotation.quotationNumber}</strong> as Revision V2 for commercial adjustments.
                 </p>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Reason for Revision *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Reason for Revision<RequiredMark /></label>
                   <textarea rows={2} placeholder="Customer requested 5% additional discount on PLC units" className="w-full p-2 border rounded text-xs" />
                 </div>
               </div>

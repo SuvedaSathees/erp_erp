@@ -95,6 +95,7 @@ import { cn } from "@/lib/utils";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { savePageForm, openPageFiles } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/supply-chain-management/supply-planning")({
   head: () => ({
     meta: [
@@ -434,7 +435,7 @@ function SupplyPlanningPage() {
 
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3.5 text-xs">
                 <div className="sm:col-span-2">
-                  <span className="text-[11px] text-muted-foreground block font-medium">Plan Name *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Plan Name<RequiredMark /></span>
                   <Input
                     value={planName}
                     onChange={(e) => setPlanName(e.target.value)}
@@ -443,7 +444,7 @@ function SupplyPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Planning Period *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Planning Period<RequiredMark /></span>
                   <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-foreground py-1.5 px-2 rounded-md border bg-background">
                     <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                     <span className="truncate">{planningPeriod}</span>
@@ -451,7 +452,7 @@ function SupplyPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Planning Horizon *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Planning Horizon<RequiredMark /></span>
                   <select
                     value={planningHorizon}
                     onChange={(e) => setPlanningHorizon(e.target.value)}
@@ -464,7 +465,7 @@ function SupplyPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Plan Type *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Plan Type<RequiredMark /></span>
                   <select
                     value={planType}
                     onChange={(e) => setPlanType(e.target.value)}
@@ -484,7 +485,7 @@ function SupplyPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse / Location *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse / Location<RequiredMark /></span>
                   <select
                     value={warehouseLocation}
                     onChange={(e) => setWarehouseLocation(e.target.value)}
@@ -499,7 +500,7 @@ function SupplyPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Demand Plan Reference *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Demand Plan Reference<RequiredMark /></span>
                   <div className="mt-1 flex items-center justify-between py-1 px-2 rounded-md border bg-background">
                     <span className="font-mono font-semibold text-primary">{demandPlanRef}</span>
                     <Link
@@ -526,7 +527,7 @@ function SupplyPlanningPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Planner *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Planner<RequiredMark /></span>
                   <select
                     value={planner}
                     onChange={(e) => setPlanner(e.target.value)}

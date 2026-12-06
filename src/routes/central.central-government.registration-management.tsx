@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/registration-management")({
   head: () => ({
@@ -225,7 +226,7 @@ export function RegistrationManagementPage() {
             <h3 className="text-base font-bold text-foreground">1. Registration Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -243,7 +244,7 @@ export function RegistrationManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Registration Name *</label>
+                <label className="text-xs font-medium text-muted-foreground">Registration Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. DPIIT Startup Recognition Certificate"
@@ -253,7 +254,7 @@ export function RegistrationManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Registration Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Registration Type<RequiredMark /></label>
                 <select
                   value={form.registrationType}
                   onChange={(e) => setForm({ ...form, registrationType: e.target.value })}
@@ -266,7 +267,7 @@ export function RegistrationManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Registration Category *</label>
+                <label className="text-xs font-medium text-muted-foreground">Registration Category<RequiredMark /></label>
                 <select
                   value={form.registrationCategory}
                   onChange={(e) => setForm({ ...form, registrationCategory: e.target.value })}
@@ -278,7 +279,7 @@ export function RegistrationManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Issuing Authority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Issuing Authority<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.issuingAuthority}
@@ -297,7 +298,7 @@ export function RegistrationManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Entity / Facility Scope *</label>
+                <label className="text-xs font-medium text-muted-foreground">Entity / Facility Scope<RequiredMark /></label>
                 <select
                   value={form.entityScope}
                   onChange={(e) => setForm({ ...form, entityScope: e.target.value })}
@@ -321,7 +322,7 @@ export function RegistrationManagementPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Applicability Assessment *</label>
+                <label className="text-xs font-medium text-muted-foreground">Applicability Assessment<RequiredMark /></label>
                 <select
                   value={form.applicability}
                   onChange={(e) => setForm({ ...form, applicability: e.target.value })}
@@ -334,7 +335,7 @@ export function RegistrationManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Registration Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Registration Status<RequiredMark /></label>
                 <select
                   value={form.registrationStatus}
                   onChange={(e) => setForm({ ...form, registrationStatus: e.target.value })}

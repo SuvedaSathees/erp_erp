@@ -20,6 +20,7 @@ import {
 import { ShieldCheck, Plus, CheckCircle2 } from "lucide-react";
 import { ComplianceRecord, ComplianceCategory, ComplianceType, RiskLevel } from "@/services/complianceTypes";
 import { toast } from "sonner";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface CreateComplianceModalProps {
   open: boolean;
@@ -86,7 +87,7 @@ export function CreateComplianceModal({
         <form onSubmit={handleSubmit} className="p-5 space-y-4 text-xs">
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold text-foreground">
-              Requirement Title / Standard Clause *
+              Requirement Title / Standard Clause<RequiredMark />
             </Label>
             <Input
               value={title}
@@ -99,7 +100,7 @@ export function CreateComplianceModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-foreground">Standard / Law Reference *</Label>
+              <Label className="text-xs font-semibold text-foreground">Standard / Law Reference<RequiredMark /></Label>
               <Input
                 value={standardRef}
                 onChange={(e) => setStandardRef(e.target.value)}
@@ -122,7 +123,7 @@ export function CreateComplianceModal({
 
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-foreground">Category *</Label>
+              <Label className="text-xs font-semibold text-foreground">Category<RequiredMark /></Label>
               <Select value={category} onValueChange={(v: ComplianceCategory) => setCategory(v)}>
                 <SelectTrigger className="h-9 text-xs">
                   <SelectValue />

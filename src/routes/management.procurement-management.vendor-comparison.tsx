@@ -72,6 +72,7 @@ import { savePageState, logPageAction, readFileForRecord } from "@/lib/pageActio
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { VendorOptions } from "@/components/erp/VendorOptions";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Vendor Comparison & Multi-Criteria Evaluation Module · Magnertia ERP
 export const Route = createFileRoute("/management/procurement-management/vendor-comparison")({
   head: () => ({
@@ -895,7 +896,7 @@ function VendorComparisonPage() {
 
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">
@@ -997,7 +998,7 @@ function VendorComparisonPage() {
               <form onSubmit={handleCreateNewComparison} className="space-y-4 text-xs">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Source Procurement Type *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Source Procurement Type<RequiredMark /></label>
                     <select
                       value={newComparisonForm.sourceType}
                       onChange={(e) => setNewComparisonForm({ ...newComparisonForm, sourceType: e.target.value })}
@@ -1011,7 +1012,7 @@ function VendorComparisonPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Source Reference Number *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Source Reference Number<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1022,7 +1023,7 @@ function VendorComparisonPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="text-muted-foreground font-medium block mb-1">Requirement / Project Title *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Requirement / Project Title<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1047,7 +1048,7 @@ function VendorComparisonPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Estimated Budget Value (₹) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Estimated Budget Value (₹)<RequiredMark /></label>
                     <input
                       type="number"
                       required
@@ -1140,7 +1141,7 @@ function VendorComparisonPage() {
               <form onSubmit={handleConfirmAwardRecommendation} className="space-y-4 text-xs">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label className="text-muted-foreground font-medium block mb-1">Selected Awardee Vendor *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Selected Awardee Vendor<RequiredMark /></label>
                     <select
                       value={recommendForm.winner}
                       onChange={(e) => setRecommendForm({ ...recommendForm, winner: e.target.value })}
@@ -1151,7 +1152,7 @@ function VendorComparisonPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Agreed Final Contract Value (₹) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Agreed Final Contract Value (₹)<RequiredMark /></label>
                     <input
                       type="number"
                       required
@@ -1162,7 +1163,7 @@ function VendorComparisonPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Target PO Issuance Date *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Target PO Issuance Date<RequiredMark /></label>
                     <input
                       type="date"
                       required
@@ -1173,7 +1174,7 @@ function VendorComparisonPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Sanctioning Authority *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Sanctioning Authority<RequiredMark /></label>
                     <input
                       type="text"
                       required
@@ -1197,7 +1198,7 @@ function VendorComparisonPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="text-muted-foreground font-medium block mb-1">Recommendation Remarks & Audit Note *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Recommendation Remarks & Audit Note<RequiredMark /></label>
                     <textarea
                       rows={3}
                       required

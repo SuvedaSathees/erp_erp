@@ -101,6 +101,7 @@ import {
   type ProjectRiskRecord,
 } from "@/services/projectRiskService";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/risk-management/project-risk")({
   head: () => ({
@@ -1640,10 +1641,10 @@ function ProjectRiskPage() {
             <Card className="border-border/80 shadow-2xs">
               <CardHeader className="p-4 border-b border-border/40">
                 <CardTitle className="text-sm font-bold text-foreground">
-                  Project Risk Form — MAICW Classification Master (Section 1)
+                  Project Risk Form — Classification Master (Section 1)
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Field taxonomy: Mandatory (M), Automated (A), Input (I), Controlled (C), Workflow (W).
+                  Each field and its control rule. Required fields are marked *
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-0 overflow-x-auto">
@@ -1652,8 +1653,9 @@ function ProjectRiskPage() {
                     <tr>
                       <th className="p-3">Field Name</th>
                       <th className="p-3">Data Type</th>
-                      <th className="p-3 text-center">MAICW</th>
-                      <th className="p-3">Classification & ERP Control Rule</th>
+                      
+                      <th className="p-3 text-center">Required</th>
+<th className="p-3">Control Rule</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1661,22 +1663,7 @@ function ProjectRiskPage() {
                       <tr key={f.field} className="border-b border-border/20 hover:bg-muted/30">
                         <td className="p-3 font-semibold text-foreground">{f.field}</td>
                         <td className="p-3 font-mono text-muted-foreground">{f.type}</td>
-                        <td className="p-3 text-center">
-                          <span
-                            className={cn(
-                              "px-2 py-0.5 rounded text-[10px] font-black font-mono",
-                              f.maicw === "M"
-                                ? "bg-blue-500/10 text-blue-600 border border-blue-200"
-                                : f.maicw === "A"
-                                  ? "bg-sky-500/10 text-sky-600 border border-sky-200"
-                                  : f.maicw === "W"
-                                    ? "bg-emerald-500/10 text-emerald-600 border border-emerald-200"
-                                    : "bg-amber-500/10 text-amber-600 border border-amber-200",
-                            )}
-                          >
-                            {f.maicw}
-                          </span>
-                        </td>
+                        <td className="p-3 text-center">{f.maicw === "M" ? <RequiredMark /> : null}</td>
                         <td className="p-3 text-muted-foreground">{f.description}</td>
                       </tr>
                     ))}
@@ -1718,7 +1705,7 @@ function ProjectRiskPage() {
           </DialogHeader>
           <div className="space-y-3 py-2">
             <div>
-              <label className="text-[11px] font-semibold text-muted-foreground">Risk Title *</label>
+              <label className="text-[11px] font-semibold text-muted-foreground">Risk Title<RequiredMark /></label>
               <Input
                 value={activeRisk.title}
                 onChange={(e) => setActiveRisk({ ...activeRisk, title: e.target.value })}
@@ -1776,7 +1763,7 @@ function ProjectRiskPage() {
           </DialogHeader>
           <div className="space-y-3 py-2">
             <div>
-              <label className="text-[11px] font-semibold text-muted-foreground">Risk Title *</label>
+              <label className="text-[11px] font-semibold text-muted-foreground">Risk Title<RequiredMark /></label>
               <Input id="new-prj-title" placeholder="e.g. PCB fabrication delay from European foundry" className="h-8 text-xs mt-1" />
             </div>
             <div className="grid grid-cols-2 gap-2">

@@ -69,6 +69,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/lead-management")({
   head: () => ({
     meta: [
@@ -641,7 +642,7 @@ function LeadManagementPage() {
                 <div className="h-3 w-3 rounded-full bg-primary" />
                 <h2 className="text-sm font-bold text-slate-900 tracking-wide uppercase">1. Lead Master</h2>
               </div>
-              <span className="text-xs font-medium text-slate-400">MAICW Controlled CRM Record</span>
+              
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -1076,15 +1077,15 @@ function LeadManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Lead Name *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Lead Name<RequiredMark /></label>
                   <input id="new-lead-name" type="text" placeholder="e.g. Apex Engineering Ltd" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Contact Person *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Contact Person<RequiredMark /></label>
                   <input id="new-lead-contact" type="text" placeholder="e.g. Rajesh Gupta" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Email *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Email<RequiredMark /></label>
                   <input id="new-lead-email" type="email" placeholder="rajesh@apexeng.com" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
               </div>

@@ -70,6 +70,7 @@ import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { openPageFiles, savePageState, savePageForm } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/procurement-management/tender-management")({
   head: () => ({
     meta: [
@@ -900,7 +901,7 @@ function TenderManagementPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div className="sm:col-span-2">
-                  <label className="text-muted-foreground font-medium block mb-1">Tender Title *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Tender Title<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -909,7 +910,7 @@ function TenderManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Tender Type *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Tender Type<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>Material Tender</option>
                     <option>Service Tender</option>
@@ -920,7 +921,7 @@ function TenderManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Tender Method *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Tender Method<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>Open Tender</option>
                     <option>Limited Tender</option>
@@ -931,7 +932,7 @@ function TenderManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Estimated Tender Value (₹) *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Estimated Tender Value (₹)<RequiredMark /></label>
                   <input
                     type="number"
                     defaultValue={4850000}
@@ -940,7 +941,7 @@ function TenderManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Bid Submission Deadline *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Bid Submission Deadline<RequiredMark /></label>
                   <input
                     type="datetime-local"
                     

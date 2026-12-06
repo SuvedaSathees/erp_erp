@@ -42,6 +42,7 @@ import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { savePageState } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/organization-structure")({
   head: () => ({
     meta: [
@@ -389,7 +390,7 @@ function OrganizationStructurePage() {
             {/* Row 2: Org Name, Org Code, Legal Entity, Parent Org, Org Type, Org Level */}
             <div className="grid gap-3.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Organization Name *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Organization Name<RequiredMark /></label>
                 <input
                   type="text"
                   value={masterForm.orgName}
@@ -399,7 +400,7 @@ function OrganizationStructurePage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Organization Code *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Organization Code<RequiredMark /></label>
                 <input
                   type="text"
                   value={masterForm.orgCode}
@@ -409,7 +410,7 @@ function OrganizationStructurePage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Legal Entity *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Legal Entity<RequiredMark /></label>
                 <select
                   value={masterForm.legalEntity}
                   onChange={(e) => setMasterForm({ ...masterForm, legalEntity: e.target.value })}
@@ -433,7 +434,7 @@ function OrganizationStructurePage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Organization Type *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Organization Type<RequiredMark /></label>
                 <select
                   value={masterForm.orgType}
                   onChange={(e) => setMasterForm({ ...masterForm, orgType: e.target.value })}
@@ -446,7 +447,7 @@ function OrganizationStructurePage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Organization Level *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Organization Level<RequiredMark /></label>
                 <select
                   value={masterForm.orgLevel}
                   onChange={(e) => setMasterForm({ ...masterForm, orgLevel: e.target.value })}
@@ -461,7 +462,7 @@ function OrganizationStructurePage() {
             {/* Row 3: Org Head, Operating Model, Business Unit Count, Function Count, Dept Count, Total Employees */}
             <div className="grid gap-3.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Organization Head *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Organization Head<RequiredMark /></label>
                 <select
                   value={masterForm.orgHead}
                   onChange={(e) => setMasterForm({ ...masterForm, orgHead: e.target.value })}
@@ -472,7 +473,7 @@ function OrganizationStructurePage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Operating Model *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Operating Model<RequiredMark /></label>
                 <select
                   value={masterForm.operatingModel}
                   onChange={(e) => setMasterForm({ ...masterForm, operatingModel: e.target.value })}
@@ -1301,19 +1302,7 @@ function OrganizationStructurePage() {
         {/* ========================================================================= */}
         {/* FOOTER STRIP (MAICW Legend & Audit Metadata)                              */}
         {/* ========================================================================= */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div className="flex items-center gap-4">
-            <span>Last Modified: 15 May 2024 11:30 AM</span>
-            <span>Created By: —</span>
-          </div>
-        </div>
+        
       </div>
 
       {/* --- VALIDATION MODAL --- */}
@@ -1454,7 +1443,7 @@ function OrganizationStructurePage() {
 
             <div className="space-y-3">
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Unit Code *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Unit Code<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. BU-DIGITAL"
@@ -1465,7 +1454,7 @@ function OrganizationStructurePage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Business Unit Name *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Business Unit Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Digital & AI Business"
@@ -1591,7 +1580,7 @@ function OrganizationStructurePage() {
 
             <div className="space-y-3">
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Committee Code *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Committee Code<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. COMM-SEC-07"
@@ -1602,7 +1591,7 @@ function OrganizationStructurePage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Committee Name *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Committee Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Cyber Defense & Risk Steering Committee"
@@ -1717,7 +1706,7 @@ function OrganizationStructurePage() {
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Job Level *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Job Level<RequiredMark /></label>
                   <select
                     value={newPositionForm.level}
                     onChange={(e) => setNewPositionForm({ ...newPositionForm, level: e.target.value })}
@@ -1735,7 +1724,7 @@ function OrganizationStructurePage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Grade Band *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Grade Band<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. P-03"
@@ -1747,7 +1736,7 @@ function OrganizationStructurePage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Designation / Role Title *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Designation / Role Title<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Senior Cloud DevOps Engineer"
@@ -1855,7 +1844,7 @@ function OrganizationStructurePage() {
 
             <div className="space-y-3">
               <div>
-                <label className="text-[11px] font-medium text-muted-foreground block">Entity Legal Name *</label>
+                <label className="text-[11px] font-medium text-muted-foreground block">Entity Legal Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Magnertia Japan K.K."

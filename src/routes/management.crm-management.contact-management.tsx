@@ -69,6 +69,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { emailPageReport, openPageViewer, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/contact-management")({
   head: () => ({
     meta: [
@@ -548,7 +549,7 @@ function ContactManagementPage() {
               <div className="h-3 w-3 rounded-full bg-primary" />
               <h2 className="text-sm font-bold text-slate-900 tracking-wide uppercase">1. Contact Master</h2>
             </div>
-            <span className="text-xs font-medium text-slate-400">MAICW Controlled Record</span>
+            
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -749,7 +750,7 @@ function ContactManagementPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-xs">
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Primary Email *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Primary Email<RequiredMark /></label>
                           <input
                             type="email"
                             value={formState.primaryEmail}
@@ -776,7 +777,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Mobile *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Mobile<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.mobile}
@@ -803,7 +804,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Preferred Contact Method *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Preferred Contact Method<RequiredMark /></label>
                           <select
                             value={formState.preferredContactMethod}
                             onChange={(e) => handleInputChange("preferredContactMethod", e.target.value)}
@@ -836,7 +837,7 @@ function ContactManagementPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-xs">
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Organization *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Organization<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.orgName}
@@ -845,7 +846,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Organization Type *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Organization Type<RequiredMark /></label>
                           <select
                             value={formState.orgType}
                             onChange={(e) => handleInputChange("orgType", e.target.value)}
@@ -858,7 +859,7 @@ function ContactManagementPage() {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Designation *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Designation<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.designation}
@@ -876,7 +877,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Decision-Making Role *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Decision-Making Role<RequiredMark /></label>
                           <select
                             value={formState.decisionMakingRole}
                             onChange={(e) => handleInputChange("decisionMakingRole", e.target.value)}
@@ -891,7 +892,7 @@ function ContactManagementPage() {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Relationship Type *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Relationship Type<RequiredMark /></label>
                           <select
                             value={formState.relationshipType}
                             onChange={(e) => handleInputChange("relationshipType", e.target.value)}
@@ -917,7 +918,7 @@ function ContactManagementPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-xs">
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Address Type *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Address Type<RequiredMark /></label>
                           <select
                             value={formState.addressType}
                             onChange={(e) => handleInputChange("addressType", e.target.value)}
@@ -930,7 +931,7 @@ function ContactManagementPage() {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Address Line 1 *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Address Line 1<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.addressLine1}
@@ -939,7 +940,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">City *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">City<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.city}
@@ -948,7 +949,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">State *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">State<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.state}
@@ -957,7 +958,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Postal Code *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Postal Code<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.postalCode}
@@ -986,7 +987,7 @@ function ContactManagementPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-xs">
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Industry *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Industry<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.industry}
@@ -1004,7 +1005,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Market Segment *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Market Segment<RequiredMark /></label>
                           <input
                             type="text"
                             value={formState.marketSegment}
@@ -1013,7 +1014,7 @@ function ContactManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Priority *</label>
+                          <label className="block text-slate-500 font-semibold text-[11px] mb-0.5">Priority<RequiredMark /></label>
                           <select
                             value={formState.priority}
                             onChange={(e) => handleInputChange("priority", e.target.value as any)}
@@ -1312,20 +1313,20 @@ function ContactManagementPage() {
               <div className="space-y-3 text-xs">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">First Name *</label>
+                    <label className="block font-semibold text-slate-700 mb-1">First Name<RequiredMark /></label>
                     <input id="new-fname" type="text" placeholder="e.g. Suresh" className="w-full h-8 px-3 border rounded text-xs" />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Last Name *</label>
+                    <label className="block font-semibold text-slate-700 mb-1">Last Name<RequiredMark /></label>
                     <input id="new-lname" type="text" placeholder="e.g. Mehta" className="w-full h-8 px-3 border rounded text-xs" />
                   </div>
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Organization *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Organization<RequiredMark /></label>
                   <input id="new-org" type="text" placeholder="e.g. Magnetron Industries" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Email *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Email<RequiredMark /></label>
                   <input id="new-email" type="email" placeholder="suresh@magnetron.com" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
               </div>

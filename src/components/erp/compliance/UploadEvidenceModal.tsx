@@ -19,6 +19,7 @@ import {
 import { FileUp, Upload, CheckCircle2, FileText } from "lucide-react";
 import { ComplianceEvidenceItem } from "@/services/complianceTypes";
 import { toast } from "sonner";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface UploadEvidenceModalProps {
   open: boolean;
@@ -76,7 +77,7 @@ export function UploadEvidenceModal({
         <form onSubmit={handleSubmit} className="p-5 space-y-4 text-xs">
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold text-foreground">
-              Document Title *
+              Document Title<RequiredMark />
             </Label>
             <Input
               value={documentTitle}
@@ -89,7 +90,7 @@ export function UploadEvidenceModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-foreground">Document Reference / ID *</Label>
+              <Label className="text-xs font-semibold text-foreground">Document Reference / ID<RequiredMark /></Label>
               <Input
                 value={documentRef}
                 onChange={(e) => setDocumentRef(e.target.value)}

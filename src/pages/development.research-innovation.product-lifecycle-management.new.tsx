@@ -85,6 +85,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 /* ===========================================================================
    Browser Download Helper
@@ -1914,7 +1915,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               </select>
             </div>
             <div>
-              <label className="font-semibold block mb-1">File Name *</label>
+              <label className="font-semibold block mb-1">File Name<RequiredMark /></label>
               <Input
                 placeholder="e.g. bom_configuration_v1.2.zip"
                 value={uploadFileName}
@@ -2223,7 +2224,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
           </DialogHeader>
           <form onSubmit={handleAddReviewer} className="space-y-3 py-2 text-xs">
             <div>
-              <label className="font-semibold block mb-1">Reviewer Full Name *</label>
+              <label className="font-semibold block mb-1">Reviewer Full Name<RequiredMark /></label>
               <Input
                 value={newReviewerName}
                 onChange={(e) => setNewReviewerName(e.target.value)}
@@ -2233,7 +2234,7 @@ ${rec.reviewers.map((r, i) => `${i + 1}. [${r.decision}] ${r.role} - ${r.person}
               />
             </div>
             <div>
-              <label className="font-semibold block mb-1">Executive Role *</label>
+              <label className="font-semibold block mb-1">Executive Role<RequiredMark /></label>
               <Input
                 value={newReviewerRole}
                 onChange={(e) => setNewReviewerRole(e.target.value)}

@@ -65,6 +65,7 @@ import { exportPageReport } from "@/lib/recordExport";
 import { savePageState } from "@/lib/pageActions";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/hrm-management/workforce-planning")({
   head: () => ({
     meta: [
@@ -1445,7 +1446,7 @@ function WorkforcePlanningPage() {
 
             <form onSubmit={handleAddNewHiring} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Job Role Name *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Job Role Name<RequiredMark /></label>
                 <input
                   type="text"
                   required
@@ -1550,7 +1551,7 @@ function WorkforcePlanningPage() {
 
             <form onSubmit={handleAddNewDemand} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Demand Driver Name *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Demand Driver Name<RequiredMark /></label>
                 <input
                   type="text"
                   required

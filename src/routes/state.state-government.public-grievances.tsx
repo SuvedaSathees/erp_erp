@@ -34,6 +34,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/public-grievances")({
   head: () => ({
@@ -229,7 +230,7 @@ export function PublicGrievancesPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Company / Legal Entity *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Company / Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.legalEntity}
@@ -238,7 +239,7 @@ export function PublicGrievancesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Grievance Reference ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Grievance Reference ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.grievanceRefId}
@@ -417,7 +418,7 @@ export function PublicGrievancesPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Grievance Description *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Grievance Description<RequiredMark /></label>
                 <textarea
                   rows={3}
                   value={form.grievanceDescription}

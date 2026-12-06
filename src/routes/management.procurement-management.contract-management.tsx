@@ -73,6 +73,7 @@ import { openPageForm, savePageState, savePageForm, readFileForRecord } from "@/
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Contract Management Module · Procurement Management
 export const Route = createFileRoute("/management/procurement-management/contract-management")({
   head: () => ({
@@ -690,7 +691,7 @@ function ContractManagementPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Contract Title *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Contract Title<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -699,7 +700,7 @@ function ContractManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Contract Type *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Contract Type<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>Supply Agreement</option>
                     <option>Annual Maintenance Contract (AMC)</option>
@@ -709,7 +710,7 @@ function ContractManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Vendor / Contracting Party *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Vendor / Contracting Party<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -718,7 +719,7 @@ function ContractManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Total Contract Value (INR) *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Total Contract Value (INR)<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -946,7 +947,7 @@ function ContractManagementPage() {
 
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">

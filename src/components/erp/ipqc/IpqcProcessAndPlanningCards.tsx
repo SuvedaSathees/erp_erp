@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { IpqcRecord } from "@/services/ipqcTypes";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface IpqcProcessAndPlanningCardsProps {
   record: IpqcRecord;
@@ -38,7 +39,7 @@ export const IpqcProcessAndPlanningCards: React.FC<IpqcProcessAndPlanningCardsPr
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs min-w-0">
           <div className="space-y-1.5 min-w-0">
             <Label className="text-xs text-muted-foreground font-medium">
-              Process *
+              Process<RequiredMark />
             </Label>
             <Select
               value={record.process}
@@ -57,7 +58,7 @@ export const IpqcProcessAndPlanningCards: React.FC<IpqcProcessAndPlanningCardsPr
 
           <div className="space-y-1.5 min-w-0">
             <Label className="text-xs text-muted-foreground font-medium">
-              Process Step *
+              Process Step<RequiredMark />
             </Label>
             <Select
               value={record.processStep}
@@ -207,7 +208,7 @@ export const IpqcProcessAndPlanningCards: React.FC<IpqcProcessAndPlanningCardsPr
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs min-w-0">
           <div className="space-y-1.5 min-w-0">
             <Label className="text-xs text-muted-foreground font-medium">
-              Inspection Plan *
+              Inspection Plan<RequiredMark />
             </Label>
             <Select
               value={record.inspectionPlan}
@@ -225,7 +226,7 @@ export const IpqcProcessAndPlanningCards: React.FC<IpqcProcessAndPlanningCardsPr
 
           <div className="space-y-1.5 min-w-0">
             <Label className="text-xs text-muted-foreground font-medium">
-              Inspection Type *
+              Inspection Type<RequiredMark />
             </Label>
             <Select
               value={record.inspectionType}
@@ -247,7 +248,7 @@ export const IpqcProcessAndPlanningCards: React.FC<IpqcProcessAndPlanningCardsPr
 
           <div className="space-y-1.5 min-w-0">
             <Label className="text-xs text-muted-foreground font-medium">
-              Inspection Frequency *
+              Inspection Frequency<RequiredMark />
             </Label>
             <Select
               value={record.inspectionFrequency}

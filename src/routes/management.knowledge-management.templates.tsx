@@ -63,6 +63,7 @@ import {
   type StandardStructureItem,
   type RequiredFieldItem,
 } from "@/services/templatesService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/templates")({
   head: () => ({
@@ -386,7 +387,7 @@ function TemplatesPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Template Name *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Template Name<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.templateName}
@@ -396,7 +397,7 @@ function TemplatesPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Template Type *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Template Type<RequiredMark /></label>
                     <select
                       value={formData.templateType}
                       onChange={(e) => setFormData({ ...formData, templateType: e.target.value as any })}
@@ -409,7 +410,7 @@ function TemplatesPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Category *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Category<RequiredMark /></label>
                     <select
                       value={formData.templateCategory}
                       onChange={(e) => setFormData({ ...formData, templateCategory: e.target.value as any })}
@@ -442,7 +443,7 @@ function TemplatesPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Department *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Department<RequiredMark /></label>
                     <select
                       value={formData.department}
                       onChange={(e) => setFormData({ ...formData, department: e.target.value })}
@@ -454,7 +455,7 @@ function TemplatesPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Process *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Process<RequiredMark /></label>
                     <select
                       value={formData.process}
                       onChange={(e) => setFormData({ ...formData, process: e.target.value })}
@@ -498,7 +499,7 @@ function TemplatesPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Effective Date *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Effective Date<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.effectiveDate}
@@ -507,7 +508,7 @@ function TemplatesPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Review Date *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Review Date<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.reviewDate}
@@ -943,7 +944,7 @@ function TemplatesPage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-muted-foreground">Template Name *</label>
+                  <label className="font-semibold text-muted-foreground">Template Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. PPAP Part Submission Warrant Template"

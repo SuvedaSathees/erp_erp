@@ -25,6 +25,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/local-bodies")({
   head: () => ({
     meta: [
@@ -267,7 +268,7 @@ function LocalBodiesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity *</label>
+                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={company}
@@ -276,7 +277,7 @@ function LocalBodiesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">State / Union Territory *</label>
+                  <label className="text-xs font-semibold text-foreground">State / Union Territory<RequiredMark /></label>
                   <select
                     value={state}
                     onChange={(e) => setState(e.target.value)}
@@ -293,7 +294,7 @@ function LocalBodiesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">District *</label>
+                  <label className="text-xs font-semibold text-foreground">District<RequiredMark /></label>
                   <select
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
@@ -309,7 +310,7 @@ function LocalBodiesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Locality / Town / Village *</label>
+                  <label className="text-xs font-semibold text-foreground">Locality / Town / Village<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Namakkal Town / Paramathi / Mohanur"
@@ -322,7 +323,7 @@ function LocalBodiesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Official Local Body Name *</label>
+                  <label className="text-xs font-semibold text-foreground">Official Local Body Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Namakkal Municipality / Tiruchengode Municipality"
@@ -332,7 +333,7 @@ function LocalBodiesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Local Body Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Local Body Type<RequiredMark /></label>
                   <select
                     value={bodyType}
                     onChange={(e) => setBodyType(e.target.value)}
@@ -350,7 +351,7 @@ function LocalBodiesPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Jurisdiction *</label>
+                  <label className="text-xs font-semibold text-foreground">Jurisdiction<RequiredMark /></label>
                   <select
                     value={jurisdiction}
                     onChange={(e) => setJurisdiction(e.target.value)}
@@ -396,7 +397,7 @@ function LocalBodiesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Business Relevance *</label>
+                  <label className="text-xs font-semibold text-foreground">Business Relevance<RequiredMark /></label>
                   <input
                     type="text"
                     value={businessRelevance}
@@ -485,7 +486,7 @@ function LocalBodiesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Information Source *</label>
+                  <label className="text-xs font-semibold text-foreground">Information Source<RequiredMark /></label>
                   <select
                     value={sourceType}
                     onChange={(e) => setSourceType(e.target.value)}
@@ -498,7 +499,7 @@ function LocalBodiesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Verification Status *</label>
+                  <label className="text-xs font-semibold text-foreground">Verification Status<RequiredMark /></label>
                   <select
                     value={verificationStatus}
                     onChange={(e) => setVerificationStatus(e.target.value)}
@@ -565,7 +566,7 @@ function LocalBodiesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Matter / Project / Scheme *</label>
+                  <label className="text-xs font-semibold text-foreground">Matter / Project / Scheme<RequiredMark /></label>
                   <input
                     type="text"
                     value={matter}
@@ -600,7 +601,7 @@ function LocalBodiesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Internal Relationship Owner *</label>
+                  <label className="text-xs font-semibold text-foreground">Internal Relationship Owner<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Municipal Liaison Lead"
@@ -612,7 +613,7 @@ function LocalBodiesPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Objective / Requested Action *</label>
+                <label className="text-xs font-semibold text-foreground">Objective / Requested Action<RequiredMark /></label>
                 <textarea
                   rows={2}
                   placeholder="Road cutting permission / municipal parking bay EV charger installation / trade license enquiry..."

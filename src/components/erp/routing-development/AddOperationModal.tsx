@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X, Plus, GitCommit } from "lucide-react";
 import type { RoutingOperation } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface AddOperationModalProps {
   isOpen: boolean;
@@ -62,7 +63,7 @@ export const AddOperationModal: React.FC<AddOperationModalProps> = ({
         <form onSubmit={handleSubmit} className="p-4 space-y-4 text-xs">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Operation No. *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Operation No.<RequiredMark /></label>
               <input
                 type="text"
                 required
@@ -84,7 +85,7 @@ export const AddOperationModal: React.FC<AddOperationModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-muted-foreground mb-1">Operation Name *</label>
+            <label className="block font-semibold text-muted-foreground mb-1">Operation Name<RequiredMark /></label>
             <input
               type="text"
               required
@@ -97,7 +98,7 @@ export const AddOperationModal: React.FC<AddOperationModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Work Centre *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Work Centre<RequiredMark /></label>
               <input
                 type="text"
                 required
@@ -108,7 +109,7 @@ export const AddOperationModal: React.FC<AddOperationModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Machine / Station *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Machine / Station<RequiredMark /></label>
               <input
                 type="text"
                 required

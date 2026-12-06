@@ -77,6 +77,7 @@ import type {
   DashboardQuery,
 } from "@/services/types";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/finance/reports")({
   head: () => ({
@@ -1348,7 +1349,7 @@ function ReportsPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Report Name *
+                  Report Name<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1361,7 +1362,7 @@ function ReportsPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Description *
+                  Description<RequiredMark />
                 </label>
                 <textarea
                   required
@@ -1434,7 +1435,7 @@ function ReportsPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Select Report *
+                  Select Report<RequiredMark />
                 </label>
                 <select
                   value={newScheduleInput.reportId}
@@ -1495,7 +1496,7 @@ function ReportsPage() {
 
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Recipients (emails comma-separated) *
+                  Recipients (emails comma-separated)<RequiredMark />
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -1537,7 +1538,7 @@ function ReportsPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Select Report *
+                  Select Report<RequiredMark />
                 </label>
                 <select
                   value={newShareInput.reportId}
@@ -1558,7 +1559,7 @@ function ReportsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Share Target (Emails / Users) *
+                    Share Target (Emails / Users)<RequiredMark />
                   </label>
                   <div className="relative">
                     <User className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />

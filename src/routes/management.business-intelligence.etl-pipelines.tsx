@@ -61,6 +61,7 @@ import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetSe
 import { exportRecords } from "@/lib/recordExport";
 import { dateRangeOptions } from "@/lib/dateRanges";
 import { savePageForm, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/business-intelligence/etl-pipelines"
 )({
@@ -851,7 +852,7 @@ function EtlPipelinesPage() {
 
               <form onSubmit={handleCreatePipeline} className="mt-4 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Pipeline Name *</label>
+                  <label className="text-xs font-semibold text-foreground">Pipeline Name<RequiredMark /></label>
                   <Input
                     required
                     placeholder="e.g. Supplier Quality Metric Stream"
@@ -894,7 +895,7 @@ function EtlPipelinesPage() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Target Warehouse Table *</label>
+                  <label className="text-xs font-semibold text-foreground">Target Warehouse Table<RequiredMark /></label>
                   <Input
                     required
                     placeholder="e.g. dw_supplier.fct_quality_scores"

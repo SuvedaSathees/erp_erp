@@ -114,6 +114,7 @@ import {
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { savePageState, refreshPageData, savePageForm, openPageViewer } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/risk-management/regulatory-compliance"
 )({
@@ -752,9 +753,7 @@ function RegulatoryCompliancePage() {
                     <CardTitle className="text-sm font-bold flex items-center justify-between">
                       <span className="flex items-center gap-2">
                         <span>1. Compliance Information Summary</span>
-                        <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded">
-                          MAICW Classification
-                        </span>
+                        
                       </span>
                       <span className="text-xs font-normal text-muted-foreground">
                         Record ID: <strong className="text-foreground">{activeRecord.id}</strong>
@@ -916,7 +915,7 @@ function RegulatoryCompliancePage() {
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {[
-                  { id: "regulatory-details", title: "Regulatory Details", count: "19 Fields", icon: FileText, color: "text-blue-600 bg-blue-500/10", desc: "MAICW classified legal attributes" },
+                  { id: "regulatory-details", title: "Regulatory Details", count: "19 Fields", icon: FileText, color: "text-blue-600 bg-blue-500/10", desc: "classified legal attributes" },
                   { id: "obligations", title: "Obligations", count: "Monthly Due", icon: Clock, color: "text-amber-600 bg-amber-500/10", desc: "Statutory deadlines & frequencies" },
                   { id: "controls-evidence", title: "Controls & Evidence", count: `${activeRecord.controls.length} Ctl / ${activeRecord.evidence.length} Evd`, icon: ShieldCheck, color: "text-emerald-600 bg-emerald-500/10", desc: "Internal controls & hashed proofs" },
                   { id: "filings", title: "Filings & Submissions", count: `${filingsList.length} Filings`, icon: Send, color: "text-sky-600 bg-sky-500/10", desc: "Statutory returns & ARN tracker" },
@@ -1039,7 +1038,7 @@ function RegulatoryCompliancePage() {
                     Regulatory Details & Statutory Master
                   </CardTitle>
                   <CardDescription className="text-xs">
-                    Comprehensive legal and regulatory parameters classified under MAICW enterprise rules.
+                    Comprehensive legal and regulatory parameters classified under enterprise rules.
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1054,22 +1053,22 @@ function RegulatoryCompliancePage() {
               <CardContent className="p-4 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance ID (A)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance ID</Label>
                     <Input readOnly value={activeRecord.id} className="h-8 text-xs font-mono font-bold bg-muted/40 mt-1" />
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance Code * (A)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance Code<RequiredMark /></Label>
                     <Input value={activeRecord.complianceCode} onChange={(e) => setActiveRecord({ ...activeRecord, complianceCode: e.target.value })} className="h-8 text-xs font-medium mt-1" />
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance Name * (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance Name<RequiredMark /><RequiredMark /></Label>
                     <Input value={activeRecord.complianceName} onChange={(e) => setActiveRecord({ ...activeRecord, complianceName: e.target.value })} className="h-8 text-xs font-medium mt-1" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance Type (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance Type<RequiredMark /></Label>
                     <Select value={activeRecord.complianceType} onValueChange={(val: any) => setActiveRecord({ ...activeRecord, complianceType: val })}>
                       <SelectTrigger className="h-8 text-xs mt-1"><SelectValue /></SelectTrigger>
                       <SelectContent>
@@ -1082,33 +1081,33 @@ function RegulatoryCompliancePage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Regulatory Domain (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Regulatory Domain<RequiredMark /></Label>
                     <Input value={activeRecord.regulatoryDomain} onChange={(e) => setActiveRecord({ ...activeRecord, regulatoryDomain: e.target.value })} className="h-8 text-xs mt-1" />
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Governing Authority (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Governing Authority<RequiredMark /></Label>
                     <Input value={activeRecord.regulatoryAuthority} onChange={(e) => setActiveRecord({ ...activeRecord, regulatoryAuthority: e.target.value })} className="h-8 text-xs mt-1" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Lead Owner (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Lead Owner<RequiredMark /></Label>
                     <Input value={activeRecord.complianceOwner} onChange={(e) => setActiveRecord({ ...activeRecord, complianceOwner: e.target.value })} className="h-8 text-xs mt-1" />
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance Coordinator (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Compliance Coordinator<RequiredMark /></Label>
                     <Input value={activeRecord.complianceCoordinator} onChange={(e) => setActiveRecord({ ...activeRecord, complianceCoordinator: e.target.value })} className="h-8 text-xs mt-1" />
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Regulation Reference (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Regulation Reference<RequiredMark /></Label>
                     <Input value={activeRecord.regulation} onChange={(e) => setActiveRecord({ ...activeRecord, regulation: e.target.value })} className="h-8 text-xs mt-1" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Status (W)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Status</Label>
                     <Select value={activeRecord.status} onValueChange={(val: any) => setActiveRecord({ ...activeRecord, status: val })}>
                       <SelectTrigger className="h-8 text-xs mt-1"><SelectValue /></SelectTrigger>
                       <SelectContent>
@@ -1121,7 +1120,7 @@ function RegulatoryCompliancePage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Priority (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Priority<RequiredMark /></Label>
                     <Select value={activeRecord.priority} onValueChange={(val: any) => setActiveRecord({ ...activeRecord, priority: val })}>
                       <SelectTrigger className="h-8 text-xs mt-1"><SelectValue /></SelectTrigger>
                       <SelectContent>
@@ -1133,11 +1132,11 @@ function RegulatoryCompliancePage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Effective Date (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Effective Date<RequiredMark /></Label>
                     <Input value={activeRecord.effectiveDate} onChange={(e) => setActiveRecord({ ...activeRecord, effectiveDate: e.target.value })} className="h-8 text-xs mt-1" />
                   </div>
                   <div>
-                    <Label className="text-[11px] font-semibold text-muted-foreground">Due Date (M)</Label>
+                    <Label className="text-[11px] font-semibold text-muted-foreground">Due Date<RequiredMark /></Label>
                     <Input value={activeRecord.dueDate} onChange={(e) => setActiveRecord({ ...activeRecord, dueDate: e.target.value })} className="h-8 text-xs mt-1 font-semibold text-red-600" />
                   </div>
                 </div>
@@ -2364,7 +2363,7 @@ function RegulatoryCompliancePage() {
             </DialogHeader>
             <form onSubmit={handleAddEvidence} className="space-y-3 py-2 text-xs">
               <div>
-                <Label className="text-[11px] font-semibold">Document Title / Reference *</Label>
+                <Label className="text-[11px] font-semibold">Document Title / Reference<RequiredMark /></Label>
                 <Input
                   required
                   placeholder="e.g. GSTR-3B Signed Filing Acknowledgement Mar 2026"
@@ -2526,7 +2525,7 @@ function RegulatoryCompliancePage() {
             </DialogHeader>
             <form onSubmit={handleCreateAction} className="space-y-3 py-2 text-xs">
               <div>
-                <Label className="text-[11px] font-semibold">Action Description *</Label>
+                <Label className="text-[11px] font-semibold">Action Description<RequiredMark /></Label>
                 <Textarea
                   required
                   rows={2}
@@ -2598,7 +2597,7 @@ function RegulatoryCompliancePage() {
             </DialogHeader>
             <form onSubmit={handleScheduleInspection} className="space-y-3 py-2 text-xs">
               <div>
-                <Label className="text-[11px] font-semibold">Inspecting Authority / Agency *</Label>
+                <Label className="text-[11px] font-semibold">Inspecting Authority / Agency<RequiredMark /></Label>
                 <Input
                   required
                   placeholder="e.g. State Pollution Control Board, Factory Inspectorate"
@@ -2660,7 +2659,7 @@ function RegulatoryCompliancePage() {
             </DialogHeader>
             <form onSubmit={handleUploadAttachment} className="space-y-3 py-2 text-xs">
               <div>
-                <Label className="text-[11px] font-semibold">Document Title / File Name *</Label>
+                <Label className="text-[11px] font-semibold">Document Title / File Name<RequiredMark /></Label>
                 <Input
                   required
                   placeholder="e.g. PCB_Consent_To_Operate_Renewal_2026.pdf"
@@ -2767,7 +2766,7 @@ function RegulatoryCompliancePage() {
               <div className="p-3 rounded-lg bg-muted/40 border border-border space-y-1.5 text-[11px]">
                 <div className="font-semibold text-foreground">Included Sections:</div>
                 <div className="grid grid-cols-2 gap-1 text-muted-foreground text-[10px]">
-                  <span>✓ 1. Form MAICW Master</span>
+                  <span>✓ 1. Form Master</span>
                   <span>✓ 2. 5×5 Risk Matrix Heatmap</span>
                   <span>✓ 3. 24 Controlled Registers</span>
                   <span>✓ 4. Section 44 KPI Master</span>

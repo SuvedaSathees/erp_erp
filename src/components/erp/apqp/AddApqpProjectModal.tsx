@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Layers, Sparkles, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import type { ApqpFormInput } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface AddApqpProjectModalProps {
   isOpen: boolean;
@@ -121,7 +122,7 @@ export const AddApqpProjectModal: React.FC<AddApqpProjectModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-3 pt-2 text-xs">
           <div className="space-y-1">
             <Label className="text-[11px] font-medium text-foreground">
-              APQP Project Name *
+              APQP Project Name<RequiredMark />
             </Label>
             <Input
               value={apqpProjectName}
@@ -135,7 +136,7 @@ export const AddApqpProjectModal: React.FC<AddApqpProjectModalProps> = ({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label className="text-[11px] font-medium text-foreground">
-                APQP Number *
+                APQP Number<RequiredMark />
               </Label>
               <Input
                 value={apqpNumber}
@@ -146,7 +147,7 @@ export const AddApqpProjectModal: React.FC<AddApqpProjectModalProps> = ({
             </div>
             <div className="space-y-1">
               <Label className="text-[11px] font-medium text-foreground">
-                Product Revision *
+                Product Revision<RequiredMark />
               </Label>
               <Input
                 value={productRevision}
@@ -159,7 +160,7 @@ export const AddApqpProjectModal: React.FC<AddApqpProjectModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Product *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Product<RequiredMark /></Label>
               <Input
                 value={product}
                 onChange={(e) => setProduct(e.target.value)}
@@ -169,7 +170,7 @@ export const AddApqpProjectModal: React.FC<AddApqpProjectModalProps> = ({
             </div>
             <div className="space-y-1">
               <Label className="text-[11px] font-medium text-foreground">
-                Customer Name *
+                Customer Name<RequiredMark />
               </Label>
               <Input
                 value={customer}

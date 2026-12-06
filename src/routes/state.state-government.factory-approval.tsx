@@ -25,6 +25,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/factory-approval")({
   head: () => ({
     meta: [
@@ -360,7 +361,7 @@ function FactoryApprovalPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Company / Legal Entity *
+                    Company / Legal Entity<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -480,7 +481,7 @@ function FactoryApprovalPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">District *</label>
+                  <label className="text-xs font-semibold text-foreground">District<RequiredMark /></label>
                   <input
                     type="text"
                     value={district}
@@ -530,7 +531,7 @@ function FactoryApprovalPage() {
                 </div>
                 <div className="sm:col-span-3">
                   <label className="text-xs font-semibold text-foreground">
-                    Full Factory Address *
+                    Full Factory Address<RequiredMark />
                   </label>
                   <textarea
                     rows={2}
@@ -557,7 +558,7 @@ function FactoryApprovalPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Nature of Manufacturing Activity *
+                    Nature of Manufacturing Activity<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -707,7 +708,7 @@ function FactoryApprovalPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Application Type *
+                    Application Type<RequiredMark />
                   </label>
                   <select
                     value={applicationType}

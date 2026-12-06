@@ -25,6 +25,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
 import { logPageAction } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/alerts-notifications")({
   head: () => ({
@@ -264,7 +265,7 @@ function AlertsNotificationsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity *</label>
+                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={company}
@@ -273,7 +274,7 @@ function AlertsNotificationsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Alert Name *</label>
+                  <label className="text-xs font-semibold text-foreground">Alert Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Statutory Environmental Return Q3 Deadline"
@@ -296,7 +297,7 @@ function AlertsNotificationsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Alert Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Alert Type<RequiredMark /></label>
                   <select
                     value={alertType}
                     onChange={(e) => setAlertType(e.target.value)}
@@ -312,7 +313,7 @@ function AlertsNotificationsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Source Module *</label>
+                  <label className="text-xs font-semibold text-foreground">Source Module<RequiredMark /></label>
                   <select
                     value={sourceModule}
                     onChange={(e) => setSourceModule(e.target.value)}
@@ -331,7 +332,7 @@ function AlertsNotificationsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Severity / Priority *</label>
+                  <label className="text-xs font-semibold text-foreground">Severity / Priority<RequiredMark /></label>
                   <select
                     value={severity}
                     onChange={(e) => setSeverity(e.target.value)}
@@ -368,7 +369,7 @@ function AlertsNotificationsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Trigger Event *</label>
+                  <label className="text-xs font-semibold text-foreground">Trigger Event<RequiredMark /></label>
                   <select
                     value={triggerEvent}
                     onChange={(e) => setTriggerEvent(e.target.value)}
@@ -462,7 +463,7 @@ function AlertsNotificationsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Recipient Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Recipient Type<RequiredMark /></label>
                   <select
                     value={recipientType}
                     onChange={(e) => setRecipientType(e.target.value)}
@@ -498,7 +499,7 @@ function AlertsNotificationsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Notification Channels *</label>
+                <label className="text-xs font-semibold text-foreground">Notification Channels<RequiredMark /></label>
                 <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {[
                     "In-App Notification",
@@ -553,7 +554,7 @@ function AlertsNotificationsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Notification Message *</label>
+                <label className="text-xs font-semibold text-foreground">Notification Message<RequiredMark /></label>
                 <textarea
                   rows={3}
                   value={message}

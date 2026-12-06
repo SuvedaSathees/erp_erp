@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { IpqcRecord } from "@/services/ipqcTypes";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface IpqcDetailsFormProps {
   record: IpqcRecord;
@@ -57,7 +58,7 @@ export const IpqcDetailsForm: React.FC<IpqcDetailsFormProps> = ({ record, onChan
         {/* Inspection Date */}
         <div className="space-y-1.5 min-w-0">
           <Label className="text-xs text-muted-foreground font-medium">
-            Inspection Date & Time *
+            Inspection Date & Time<RequiredMark />
           </Label>
           <div className="relative min-w-0">
             <Input
@@ -72,7 +73,7 @@ export const IpqcDetailsForm: React.FC<IpqcDetailsFormProps> = ({ record, onChan
         {/* Production Order */}
         <div className="space-y-1.5 min-w-0">
           <Label className="text-xs text-muted-foreground font-medium">
-            Production Order *
+            Production Order<RequiredMark />
           </Label>
           <Select
             value={record.productionOrder}
@@ -92,7 +93,7 @@ export const IpqcDetailsForm: React.FC<IpqcDetailsFormProps> = ({ record, onChan
         {/* Work Order */}
         <div className="space-y-1.5 min-w-0">
           <Label className="text-xs text-muted-foreground font-medium">
-            Work Order *
+            Work Order<RequiredMark />
           </Label>
           <Select
             value={record.workOrder}
@@ -112,7 +113,7 @@ export const IpqcDetailsForm: React.FC<IpqcDetailsFormProps> = ({ record, onChan
         {/* Product */}
         <div className="space-y-1.5 min-w-0">
           <Label className="text-xs text-muted-foreground font-medium">
-            Product *
+            Product<RequiredMark />
           </Label>
           <Select
             value={record.product}
@@ -144,7 +145,7 @@ export const IpqcDetailsForm: React.FC<IpqcDetailsFormProps> = ({ record, onChan
         {/* Batch / Lot No */}
         <div className="space-y-1.5 min-w-0">
           <Label className="text-xs text-muted-foreground font-medium">
-            Batch / Lot No. *
+            Batch / Lot No.<RequiredMark />
           </Label>
           <Select
             value={record.batchLotNo}
@@ -164,7 +165,7 @@ export const IpqcDetailsForm: React.FC<IpqcDetailsFormProps> = ({ record, onChan
         {/* Operation No */}
         <div className="space-y-1.5 min-w-0">
           <Label className="text-xs text-muted-foreground font-medium">
-            Operation No. *
+            Operation No.<RequiredMark />
           </Label>
           <Select
             value={record.operationNo}
@@ -205,7 +206,7 @@ export const IpqcDetailsForm: React.FC<IpqcDetailsFormProps> = ({ record, onChan
         {/* Work Center */}
         <div className="space-y-1.5 min-w-0">
           <Label className="text-xs text-muted-foreground font-medium">
-            Work Center *
+            Work Center<RequiredMark />
           </Label>
           <Select
             value={record.workCenter}
@@ -265,7 +266,7 @@ export const IpqcDetailsForm: React.FC<IpqcDetailsFormProps> = ({ record, onChan
         {/* Inspector */}
         <div className="space-y-1.5 min-w-0">
           <Label className="text-xs text-muted-foreground font-medium">
-            Lead Inspector *
+            Lead Inspector<RequiredMark />
           </Label>
           <Select
             value={record.inspector}

@@ -58,7 +58,7 @@ export function ExecutiveManagementTabBar() {
       const containerRect = container.getBoundingClientRect();
       const activeRect = activeEl.getBoundingClientRect();
       if (activeRect.left < containerRect.left || activeRect.right > containerRect.right) {
-        activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        activeEl.scrollIntoView({ behavior: "instant", inline: "center", block: "nearest" });
       }
     }
   }, [pathname]);

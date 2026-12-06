@@ -140,6 +140,7 @@ import { discardPageChanges, savePageForm, openPageForm, openPageViewer, openPag
 import { openAssistant } from "@/lib/assistant";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/supply-chain-management/fleet-management")({
   head: () => ({
     meta: [
@@ -314,9 +315,7 @@ function FleetPage() {
                   </h3>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Badge variant="outline" className="text-[10px] font-mono text-muted-foreground">
-                    MAICW Enabled
-                  </Badge>
+                  
                   <Button
                     variant="ghost"
                     size="icon"
@@ -332,7 +331,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Fleet ID</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value={fleetId} readOnly className="h-8 text-xs font-mono font-medium bg-muted/30" />
                 </div>
@@ -340,7 +339,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Vehicle ID</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Input value={vehicleId} readOnly className="h-8 text-xs font-mono font-medium bg-muted/30" />
                 </div>
@@ -348,7 +347,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Vehicle Number</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <Input
                     value={vehicleNumber}
@@ -360,7 +359,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Fleet Category</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={fleetCategory}
@@ -379,7 +378,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Ownership Type</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={ownershipType}
@@ -397,7 +396,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Business Unit</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <select
                     value={businessUnit}
@@ -412,7 +411,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Fleet Manager</Label>
-                    <span className="text-[9px] bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1 rounded font-mono">M</span>
+                    <RequiredMark />
                   </div>
                   <Input value={fleetManager} onChange={(e) => setFleetManager(e.target.value)} className="h-8 text-xs" />
                 </div>
@@ -420,7 +419,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Vehicle Status</Label>
-                    <span className="text-[9px] bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 px-1 rounded font-mono">W</span>
+                    
                   </div>
                   <Badge className="h-8 w-full justify-center text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                     {vehicleStatus}
@@ -430,7 +429,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">GPS Status</Label>
-                    <span className="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1 rounded font-mono">A</span>
+                    
                   </div>
                   <Badge variant="outline" className="h-8 w-full justify-center text-xs font-semibold text-emerald-600 border-emerald-300 dark:border-emerald-800">
                     {gpsStatus}
@@ -440,7 +439,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Priority</Label>
-                    <span className="text-[9px] bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 px-1 rounded font-mono">C</span>
+                    
                   </div>
                   <select
                     value={priority}
@@ -456,7 +455,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Registration Date</Label>
-                    <span className="text-[9px] bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 px-1 rounded font-mono">C</span>
+                    
                   </div>
                   <Input type="date" value={regDate} onChange={(e) => setRegDate(e.target.value)} className="h-8 text-xs" />
                 </div>
@@ -464,7 +463,7 @@ function FleetPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <Label className="text-muted-foreground font-medium text-[11px]">Insurance Valid Till</Label>
-                    <span className="text-[9px] bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 px-1 rounded font-mono">C</span>
+                    
                   </div>
                   <Input type="date" value={insuranceDate} onChange={(e) => setInsuranceDate(e.target.value)} className="h-8 text-xs" />
                 </div>

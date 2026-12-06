@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { WidgetPage } from "@/widgets/components/WidgetPage";
 import { toast } from "sonner";
 import { Plus, X } from "lucide-react";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute(
   "/management/quality-management/overview",
@@ -98,7 +99,7 @@ function QualityDashboardOverviewPage() {
 
               <form onSubmit={handleCreateIncident} className="space-y-3 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Defect / Incident Title *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Defect / Incident Title<RequiredMark /></label>
                   <input
                     type="text"
                     required
@@ -142,7 +143,7 @@ function QualityDashboardOverviewPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Part / Lot Number *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Part / Lot Number<RequiredMark /></label>
                     <input
                       type="text"
                       required

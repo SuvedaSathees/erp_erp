@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { PageActionsHost } from "@/components/erp/PageActionsHost";
+import { installSmoothTabScroll } from "@/lib/smoothTabScroll";
 import { AssistantPanel } from "@/components/erp/AssistantPanel";
 import { AgentPanel } from "@/components/erp/AgentPanel";
 import { WidgetManager } from "@/widgets/components/WidgetCustomizer";
@@ -177,6 +178,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Mouse wheel over a tab bar slides it smoothly (one listener for every tab bar).
+  useEffect(() => installSmoothTabScroll(), []);
   // The sign-in page gets a bare shell: nothing on it may load ERP data before sign-in.
   if (ruleForPath(pathname).kind === "public") {
     return (

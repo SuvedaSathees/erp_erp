@@ -72,6 +72,7 @@ import type {
   DashboardQuery,
 } from "@/services/types";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/finance/budgeting")({
   head: () => ({
@@ -1549,7 +1550,7 @@ function BudgetingPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Budget Name *
+                  Budget Name<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1563,7 +1564,7 @@ function BudgetingPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Total Allocation (₹) *
+                    Total Allocation (₹)<RequiredMark />
                   </label>
                   <input
                     type="number"
@@ -1626,7 +1627,7 @@ function BudgetingPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Parent Budget Version *
+                  Parent Budget Version<RequiredMark />
                 </label>
                 <select
                   value={newVersionInput.parentVersionId}
@@ -1644,7 +1645,7 @@ function BudgetingPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Revision Name *
+                  Revision Name<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1660,7 +1661,7 @@ function BudgetingPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    New Total Budget (₹) *
+                    New Total Budget (₹)<RequiredMark />
                   </label>
                   <input
                     type="number"

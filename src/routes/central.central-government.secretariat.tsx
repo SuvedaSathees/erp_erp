@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/secretariat")({
   head: () => ({
@@ -195,7 +196,7 @@ export function SecretariatPage() {
           <h3 className="text-base font-bold text-foreground">1. Record Identification</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+              <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
               <input
                 type="text"
                 value={form.company}
@@ -204,7 +205,7 @@ export function SecretariatPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Secretariat / Government Office *</label>
+              <label className="text-xs font-medium text-muted-foreground">Secretariat / Government Office<RequiredMark /></label>
               <input
                 type="text"
                 value={form.centralOffice}
@@ -213,7 +214,7 @@ export function SecretariatPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Record Type *</label>
+              <label className="text-xs font-medium text-muted-foreground">Record Type<RequiredMark /></label>
               <select
                 value={form.recordType}
                 onChange={(e) => setForm({ ...form, recordType: e.target.value })}
@@ -237,7 +238,7 @@ export function SecretariatPage() {
               />
             </div>
             <div className="md:col-span-2">
-              <label className="text-xs font-medium text-muted-foreground">Subject / Matter Title *</label>
+              <label className="text-xs font-medium text-muted-foreground">Subject / Matter Title<RequiredMark /></label>
               <input
                 type="text"
                 placeholder="e.g. Representation for Integration of Autonomous Wireless EVSE in National Highways Infrastructure"
@@ -254,7 +255,7 @@ export function SecretariatPage() {
           <h3 className="text-base font-bold text-foreground">2. Department & Official Directory</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Department / Administrative Wing *</label>
+              <label className="text-xs font-medium text-muted-foreground">Department / Administrative Wing<RequiredMark /></label>
               <input
                 type="text"
                 placeholder="e.g. Ministry of Heavy Industries / Auto & EV Division"
@@ -264,7 +265,7 @@ export function SecretariatPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Responsible ERP Owner *</label>
+              <label className="text-xs font-medium text-muted-foreground">Responsible ERP Owner<RequiredMark /></label>
               <input
                 type="text"
                 value={form.responsibleOwner}
@@ -320,7 +321,7 @@ export function SecretariatPage() {
           <h3 className="text-base font-bold text-foreground">3. Representation & Government Request</h3>
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Purpose / Background *</label>
+              <label className="text-xs font-medium text-muted-foreground">Purpose / Background<RequiredMark /></label>
               <textarea
                 rows={3}
                 placeholder="Explain background context, company capabilities, technological advantages, and operational facts."

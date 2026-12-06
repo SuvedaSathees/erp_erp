@@ -123,6 +123,7 @@ import {
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, openPageForm, savePageState, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/hrm-management/employee-welfare")({
   head: () => ({
@@ -863,7 +864,7 @@ function EmployeeWelfarePage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Welfare Program *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Welfare Program<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Medical Assistance Program</option>
                   <option>Emergency Financial Assistance</option>
@@ -874,7 +875,7 @@ function EmployeeWelfarePage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Requested Amount (₹) *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Requested Amount (₹)<RequiredMark /></label>
                   <input
                     type="number"
                     required
@@ -893,7 +894,7 @@ function EmployeeWelfarePage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Need Description *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Need Description<RequiredMark /></label>
                 <textarea
                   rows={2}
                   required
@@ -950,7 +951,7 @@ function EmployeeWelfarePage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Follow-Up Date *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Follow-Up Date<RequiredMark /></label>
                 <input
                   type="date"
                   required
@@ -1015,7 +1016,7 @@ function EmployeeWelfarePage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Confidential Note *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Confidential Note<RequiredMark /></label>
                 <textarea
                   rows={3}
                   required

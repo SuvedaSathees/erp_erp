@@ -51,6 +51,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { openPageViewer, openPageFiles } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/sales-pipeline-management")({
   head: () => ({
     meta: [
@@ -293,7 +294,7 @@ function SalesPipelineManagementPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Pipeline Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Pipeline Number<RequiredMark /></label>
               <input
                 type="text"
                 value={formState.pipelineNumber}
@@ -395,7 +396,7 @@ function SalesPipelineManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Pipeline Owner *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Pipeline Owner<RequiredMark /></label>
               <div className="flex items-center gap-2 h-8 px-2 bg-white border border-slate-300 rounded">
                 <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[10px]">
                   RS
@@ -405,7 +406,7 @@ function SalesPipelineManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Start Date *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Start Date<RequiredMark /></label>
               <input
                 type="date"
                 value={formState.startDate}
@@ -415,7 +416,7 @@ function SalesPipelineManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">End Date *</label>
+              <label className="block text-slate-500 font-semibold mb-1">End Date<RequiredMark /></label>
               <input
                 type="date"
                 value={formState.endDate}
@@ -425,7 +426,7 @@ function SalesPipelineManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Currency *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Currency<RequiredMark /></label>
               <select
                 value={formState.currency}
                 onChange={(e) => handleInputChange("currency", e.target.value)}
@@ -824,11 +825,11 @@ function SalesPipelineManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Pipeline Name *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Pipeline Name<RequiredMark /></label>
                   <input id="new-pipe-name" type="text" placeholder="e.g. Q3 FY 2024 Pipeline" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Pipeline Type *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Pipeline Type<RequiredMark /></label>
                   <select id="new-pipe-type" className="w-full h-8 px-3 border rounded text-xs">
                     <option value="Enterprise Sales">Enterprise Sales</option>
                     <option value="New Business">New Business</option>

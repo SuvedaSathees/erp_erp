@@ -61,6 +61,7 @@ import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/
 import { readFieldsNear } from "@/lib/formCapture";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
 import { savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/security-management/information-security")({
   head: () => ({
     meta: [
@@ -422,7 +423,7 @@ function InformationSecurityPage() {
                   />
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Asset Name *</span>
+                  <span className="text-muted-foreground">Asset Name<RequiredMark /></span>
                   <input
                     type="text"
                     value={formData.assetName}
@@ -476,7 +477,7 @@ function InformationSecurityPage() {
               </h4>
               <div className="space-y-1.5">
                 <div>
-                  <span className="text-muted-foreground">Business Owner *</span>
+                  <span className="text-muted-foreground">Business Owner<RequiredMark /></span>
                   <input
                     type="text"
                     value={formData.businessOwner}
@@ -485,7 +486,7 @@ function InformationSecurityPage() {
                   />
                 </div>
                 <div>
-                  <span className="text-muted-foreground">System Owner *</span>
+                  <span className="text-muted-foreground">System Owner<RequiredMark /></span>
                   <input
                     type="text"
                     value={formData.systemOwner}
@@ -494,7 +495,7 @@ function InformationSecurityPage() {
                   />
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Process Owner *</span>
+                  <span className="text-muted-foreground">Process Owner<RequiredMark /></span>
                   <input
                     type="text"
                     value={formData.processOwner}
@@ -544,7 +545,7 @@ function InformationSecurityPage() {
               </h4>
               <div className="space-y-1.5">
                 <div>
-                  <span className="text-muted-foreground">Applicable Framework *</span>
+                  <span className="text-muted-foreground">Applicable Framework<RequiredMark /></span>
                   <div className="mt-1 flex flex-wrap gap-1">
                     {formData.applicableFramework.map((f) => (
                       <span key={f} className="rounded-md bg-primary/10 text-primary px-2 py-0.5 text-[10px] font-semibold">
@@ -788,7 +789,7 @@ function InformationSecurityPage() {
 
               <div className="space-y-3 text-xs max-h-[70vh] overflow-y-auto pr-1">
                 <div>
-                  <label className="font-semibold text-foreground">Information Asset Name *</label>
+                  <label className="font-semibold text-foreground">Information Asset Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Wireless Charging Firmware Repository"
@@ -797,7 +798,7 @@ function InformationSecurityPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-semibold text-foreground">Information Type *</label>
+                    <label className="font-semibold text-foreground">Information Type<RequiredMark /></label>
                     <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs">
                       <option>Firmware / Source Code</option>
                       <option>CAD / Mechanical Drawing</option>
@@ -807,7 +808,7 @@ function InformationSecurityPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="font-semibold text-foreground">Security Classification *</label>
+                    <label className="font-semibold text-foreground">Security Classification<RequiredMark /></label>
                     <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-semibold">
                       <option>Restricted</option>
                       <option>Confidential</option>
@@ -818,7 +819,7 @@ function InformationSecurityPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-semibold text-foreground">Asset Owner *</label>
+                    <label className="font-semibold text-foreground">Asset Owner<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. Ramesh S"
@@ -826,7 +827,7 @@ function InformationSecurityPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-semibold text-foreground">Department *</label>
+                    <label className="font-semibold text-foreground">Department<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="R&D - Electronics"

@@ -21,6 +21,7 @@ import {
 import type { IpqcCharacteristic } from "@/services/ipqcTypes";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface IpqcCharacteristicsTableProps {
   characteristics: IpqcCharacteristic[];
@@ -354,7 +355,7 @@ export const IpqcCharacteristicsTable: React.FC<IpqcCharacteristicsTableProps> =
 
           <div className="grid grid-cols-2 gap-3 text-xs py-2">
             <div className="col-span-2 space-y-1">
-              <Label className="text-[11px]">Characteristic Name *</Label>
+              <Label className="text-[11px]">Characteristic Name<RequiredMark /></Label>
               <Input
                 value={newChar.characteristic}
                 onChange={(e) => setNewChar({ ...newChar, characteristic: e.target.value })}
@@ -364,7 +365,7 @@ export const IpqcCharacteristicsTable: React.FC<IpqcCharacteristicsTableProps> =
             </div>
 
             <div className="space-y-1">
-              <Label className="text-[11px]">Specification *</Label>
+              <Label className="text-[11px]">Specification<RequiredMark /></Label>
               <Input
                 value={newChar.specification}
                 onChange={(e) => setNewChar({ ...newChar, specification: e.target.value })}

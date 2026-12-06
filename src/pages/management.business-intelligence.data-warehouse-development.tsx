@@ -59,6 +59,7 @@ import { cn } from "@/lib/utils";
 import { useModuleDataset, usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 const DW_TABS = [
   "Overview",
   "Project Details",
@@ -780,7 +781,7 @@ export function DataWarehouseDevelopmentPage({
 
               <form onSubmit={handleCreateProject} className="mt-4 space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Pipeline Name *</label>
+                  <label className="text-xs font-semibold text-foreground">Pipeline Name<RequiredMark /></label>
                   <input
                     type="text"
                     required

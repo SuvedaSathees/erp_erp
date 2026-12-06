@@ -501,9 +501,7 @@ export default function AuditComplianceManagementPage() {
               <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3.5">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                   <h2 className="text-sm font-bold text-slate-900">1. Audit Compliance Header</h2>
-                  <span className="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
-                    MAICW Controlled
-                  </span>
+                  
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">

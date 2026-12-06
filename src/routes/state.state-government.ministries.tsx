@@ -24,6 +24,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/ministries")({
   head: () => ({
     meta: [
@@ -208,7 +209,7 @@ function MinistriesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity *</label>
+                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={company}
@@ -217,7 +218,7 @@ function MinistriesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">State / Union Territory *</label>
+                  <label className="text-xs font-semibold text-foreground">State / Union Territory<RequiredMark /></label>
                   <select
                     value={state}
                     onChange={(e) => setState(e.target.value)}
@@ -233,7 +234,7 @@ function MinistriesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Ministry / State Portfolio *</label>
+                  <label className="text-xs font-semibold text-foreground">Ministry / State Portfolio<RequiredMark /></label>
                   <input
                     type="text"
                     value={portfolio}
@@ -255,7 +256,7 @@ function MinistriesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Business Relevance *</label>
+                  <label className="text-xs font-semibold text-foreground">Business Relevance<RequiredMark /></label>
                   <input
                     type="text"
                     value={businessRelevance}
@@ -344,7 +345,7 @@ function MinistriesPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Source Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Source Type<RequiredMark /></label>
                   <select
                     value={sourceType}
                     onChange={(e) => setSourceType(e.target.value)}
@@ -357,7 +358,7 @@ function MinistriesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Verification Status *</label>
+                  <label className="text-xs font-semibold text-foreground">Verification Status<RequiredMark /></label>
                   <select
                     value={verificationStatus}
                     onChange={(e) => setVerificationStatus(e.target.value)}
@@ -452,7 +453,7 @@ function MinistriesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Internal Relationship Owner *</label>
+                  <label className="text-xs font-semibold text-foreground">Internal Relationship Owner<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. VP Government Affairs"

@@ -32,6 +32,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/rti-management")({
   head: () => ({
@@ -230,7 +231,7 @@ export function RtiManagementPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal RTI Record ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal RTI Record ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.recordId}
@@ -288,7 +289,7 @@ export function RtiManagementPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Public Authority *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Public Authority<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.publicAuthority}
@@ -402,7 +403,7 @@ export function RtiManagementPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Subject of Information Request *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Subject of Information Request<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.subjectRequest}

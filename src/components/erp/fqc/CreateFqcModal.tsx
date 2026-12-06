@@ -19,6 +19,7 @@ import {
 import { FqcRecord } from "@/services/fqcTypes";
 import { toast } from "sonner";
 import { ClipboardCheck, Sparkles } from "lucide-react";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface CreateFqcModalProps {
   isOpen: boolean;
@@ -148,7 +149,7 @@ export function CreateFqcModal({
             {/* Inspection No */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Inspection Number *
+                Inspection Number<RequiredMark />
               </Label>
               <Input
                 value={formData.inspectionNo}
@@ -161,7 +162,7 @@ export function CreateFqcModal({
             {/* Inspection Date */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Inspection Date & Time *
+                Inspection Date & Time<RequiredMark />
               </Label>
               <Input
                 value={formData.inspectionDate}
@@ -174,7 +175,7 @@ export function CreateFqcModal({
             {/* Production Order */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Production Order *
+                Production Order<RequiredMark />
               </Label>
               <Input
                 value={formData.productionOrder}
@@ -188,7 +189,7 @@ export function CreateFqcModal({
             {/* Work Order */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Work Order *
+                Work Order<RequiredMark />
               </Label>
               <Input
                 value={formData.workOrder}
@@ -202,7 +203,7 @@ export function CreateFqcModal({
             {/* Product Name */}
             <div className="space-y-1 sm:col-span-2">
               <Label className="text-xs text-muted-foreground font-medium">
-                Product Name *
+                Product Name<RequiredMark />
               </Label>
               <Input
                 value={formData.product}
@@ -216,7 +217,7 @@ export function CreateFqcModal({
             {/* Product Code */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Product Code & Revision *
+                Product Code & Revision<RequiredMark />
               </Label>
               <div className="grid grid-cols-2 gap-1.5">
                 <Input
@@ -239,7 +240,7 @@ export function CreateFqcModal({
             {/* Batch / Lot No */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Batch / Lot Number *
+                Batch / Lot Number<RequiredMark />
               </Label>
               <Input
                 value={formData.batchLotNo}
@@ -253,7 +254,7 @@ export function CreateFqcModal({
             {/* Serial Range */}
             <div className="space-y-1 sm:col-span-2">
               <Label className="text-xs text-muted-foreground font-medium">
-                Serial Number Range *
+                Serial Number Range<RequiredMark />
               </Label>
               <Input
                 value={formData.serialRange}

@@ -118,6 +118,7 @@ import {
 
 import { savePageState, savePageForm } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/risk-management/internal-compliance"
 )({
@@ -664,9 +665,7 @@ function InternalCompliancePage() {
                     <CardTitle className="text-sm font-bold flex items-center justify-between">
                       <span className="flex items-center gap-2">
                         <span>1. Internal Compliance Information</span>
-                        <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded">
-                          MAICW Classification
-                        </span>
+                        
                       </span>
                       <span className="text-xs font-normal text-muted-foreground">
                         ID: <strong className="text-foreground">{activeRecord.id}</strong>
@@ -679,7 +678,7 @@ function InternalCompliancePage() {
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
                           Internal Compliance ID
-                          <span className="text-[9px] text-primary font-bold">(A)</span>
+                          
                         </Label>
                         <Input
                           readOnly
@@ -689,8 +688,8 @@ function InternalCompliancePage() {
                       </div>
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Compliance Code *
-                          <span className="text-[9px] text-primary font-bold">(A)</span>
+                          Compliance Code<RequiredMark />
+                          
                         </Label>
                         <Input
                           value={activeRecord.complianceCode}
@@ -702,8 +701,8 @@ function InternalCompliancePage() {
                       </div>
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Compliance Name *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Compliance Name<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <Input
                           value={activeRecord.complianceName}
@@ -719,8 +718,8 @@ function InternalCompliancePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Compliance Type *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Compliance Type<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <Select
                           value={activeRecord.complianceType}
@@ -743,8 +742,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Compliance Domain *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Compliance Domain<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <Select
                           value={activeRecord.complianceDomain}
@@ -769,8 +768,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Policy *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Policy<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <Input
                           value={activeRecord.policy}
@@ -786,8 +785,8 @@ function InternalCompliancePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Business Function *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Business Function<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <Input
                           value={activeRecord.businessFunction}
@@ -800,8 +799,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Department *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Department<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <Input
                           value={activeRecord.department}
@@ -814,8 +813,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Process *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Process<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <Input
                           value={activeRecord.process}
@@ -831,8 +830,8 @@ function InternalCompliancePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Control Owner *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Control Owner<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <div className="relative mt-1">
                           <span className="absolute left-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-blue-600 text-[10px] font-bold text-white flex items-center justify-center">
@@ -850,8 +849,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Compliance Coordinator *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Compliance Coordinator<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <div className="relative mt-1">
                           <span className="absolute left-2 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-sky-600 text-[10px] font-bold text-white flex items-center justify-center">
@@ -872,8 +871,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Effective Date *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Effective Date<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <div className="relative mt-1">
                           <Input
@@ -892,8 +891,8 @@ function InternalCompliancePage() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Review Date *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Review Date<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <div className="relative mt-1">
                           <Input
@@ -909,8 +908,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Due Date *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Due Date<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <div className="relative mt-1">
                           <Input
@@ -926,8 +925,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Status *
-                          <span className="text-[9px] text-primary font-bold">(W)</span>
+                          Status<RequiredMark />
+                          
                         </Label>
                         <Select
                           value={activeRecord.status}
@@ -953,8 +952,8 @@ function InternalCompliancePage() {
 
                       <div>
                         <Label className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
-                          Priority *
-                          <span className="text-[9px] text-red-500 font-bold">(M)</span>
+                          Priority<RequiredMark />
+                          <RequiredMark />
                         </Label>
                         <Select
                           value={activeRecord.priority}
@@ -2643,7 +2642,7 @@ function InternalCompliancePage() {
             </DialogHeader>
             <form onSubmit={handleAddEvidenceSubmit} className="space-y-3 py-2 text-xs">
               <div>
-                <Label className="text-[11px] font-semibold">Document Title / Reference *</Label>
+                <Label className="text-[11px] font-semibold">Document Title / Reference<RequiredMark /></Label>
                 <Input
                   required
                   placeholder="e.g. ERP Purchase Order Electronic Sign-off Log Mar 2026"
@@ -2881,7 +2880,7 @@ function InternalCompliancePage() {
             </DialogHeader>
             <form onSubmit={handleAddExceptionSubmit} className="space-y-3 py-2 text-xs">
               <div>
-                <Label className="text-[11px] font-semibold">Reason for Exception *</Label>
+                <Label className="text-[11px] font-semibold">Reason for Exception<RequiredMark /></Label>
                 <Textarea
                   rows={2}
                   required
@@ -3077,7 +3076,7 @@ function InternalCompliancePage() {
               <div className="p-3 rounded-lg bg-muted/40 border border-border space-y-1.5 text-[11px]">
                 <div className="font-semibold text-foreground">Included Governance Exhibits:</div>
                 <div className="grid grid-cols-2 gap-1 text-muted-foreground text-[10px]">
-                  <span>✓ 1. Form MAICW Master Record</span>
+                  <span>✓ 1. Form Master Record</span>
                   <span>✓ 2. Segregation of Duties Matrix</span>
                   <span>✓ 3. 19 Controlled Audit Registers</span>
                   <span>✓ 4. Section 39 KPI Master</span>

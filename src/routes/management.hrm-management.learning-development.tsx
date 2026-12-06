@@ -109,6 +109,7 @@ import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, logPageAction, savePageState, savePageForm } from "@/lib/pageActions";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/hrm-management/learning-development")({
   head: () => ({
@@ -880,7 +881,7 @@ function LearningDevelopmentPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Program Title *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Program Title<RequiredMark /></label>
                 <input
                   type="text"
                   required
@@ -1024,7 +1025,7 @@ function LearningDevelopmentPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Participant *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Participant<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <TeamMemberOptions />
                 </select>

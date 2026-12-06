@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/inspection-management")({
   head: () => ({
@@ -226,7 +227,7 @@ export function InspectionManagementPage() {
             <h3 className="text-base font-bold text-foreground">1. Inspection Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -244,7 +245,7 @@ export function InspectionManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Inspection Name / Title *</label>
+                <label className="text-xs font-medium text-muted-foreground">Inspection Name / Title<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Annual CEA High Voltage Safety Inspection"
@@ -254,7 +255,7 @@ export function InspectionManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Inspection Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Inspection Type<RequiredMark /></label>
                 <select
                   value={form.inspectionType}
                   onChange={(e) => setForm({ ...form, inspectionType: e.target.value })}
@@ -267,7 +268,7 @@ export function InspectionManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Inspection Category *</label>
+                <label className="text-xs font-medium text-muted-foreground">Inspection Category<RequiredMark /></label>
                 <select
                   value={form.inspectionCategory}
                   onChange={(e) => setForm({ ...form, inspectionCategory: e.target.value })}
@@ -279,7 +280,7 @@ export function InspectionManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Issuing Authority / Inspection Body *</label>
+                <label className="text-xs font-medium text-muted-foreground">Issuing Authority / Inspection Body<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.inspectionBody}
@@ -298,7 +299,7 @@ export function InspectionManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Covered Site / Facility *</label>
+                <label className="text-xs font-medium text-muted-foreground">Covered Site / Facility<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.coveredSite}
@@ -319,7 +320,7 @@ export function InspectionManagementPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Inspection Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Inspection Status<RequiredMark /></label>
                 <select
                   value={form.inspectionStatus}
                   onChange={(e) => setForm({ ...form, inspectionStatus: e.target.value })}

@@ -21,6 +21,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/village-panchayats")({
   head: () => ({
     meta: [
@@ -305,7 +306,7 @@ function VillagePanchayatsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Company / Legal Entity *
+                    Company / Legal Entity<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -316,7 +317,7 @@ function VillagePanchayatsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    State / Union Territory *
+                    State / Union Territory<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -329,7 +330,7 @@ function VillagePanchayatsPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">District *</label>
+                  <label className="text-xs font-semibold text-foreground">District<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="Enter district (e.g. Namakkal)"
@@ -340,7 +341,7 @@ function VillagePanchayatsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Panchayat Union / Block *
+                    Panchayat Union / Block<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -351,7 +352,7 @@ function VillagePanchayatsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Village / Locality *</label>
+                  <label className="text-xs font-semibold text-foreground">Village / Locality<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="Enter village / locality"
@@ -365,7 +366,7 @@ function VillagePanchayatsPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Village Panchayat Name *
+                    Village Panchayat Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -376,7 +377,7 @@ function VillagePanchayatsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Jurisdiction *</label>
+                  <label className="text-xs font-semibold text-foreground">Jurisdiction<RequiredMark /></label>
                   <input
                     type="text"
                     value={jurisdiction}
@@ -438,7 +439,7 @@ function VillagePanchayatsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Business Relevance *</label>
+                <label className="text-xs font-semibold text-foreground">Business Relevance<RequiredMark /></label>
                 <input
                   type="text"
                   value={businessRelevance}
@@ -522,7 +523,7 @@ function VillagePanchayatsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Information Source *</label>
+                  <label className="text-xs font-semibold text-foreground">Information Source<RequiredMark /></label>
                   <select
                     value={sourceType}
                     onChange={(e) => setSourceType(e.target.value)}
@@ -536,7 +537,7 @@ function VillagePanchayatsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Verification Status *</label>
+                  <label className="text-xs font-semibold text-foreground">Verification Status<RequiredMark /></label>
                   <select
                     value={verificationStatus}
                     onChange={(e) => setVerificationStatus(e.target.value)}
@@ -607,7 +608,7 @@ function VillagePanchayatsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Matter / Project / Scheme *
+                    Matter / Project / Scheme<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -646,7 +647,7 @@ function VillagePanchayatsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Internal Relationship Owner *
+                    Internal Relationship Owner<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -698,7 +699,7 @@ function VillagePanchayatsPage() {
 
               <div>
                 <label className="text-xs font-semibold text-foreground">
-                  Objective / Requested Action *
+                  Objective / Requested Action<RequiredMark />
                 </label>
                 <textarea
                   rows={2}

@@ -86,6 +86,7 @@ import type {
   ReconciliationStatus,
 } from "@/services/types";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/finance/cash-bank")({
   head: () => ({
@@ -1609,7 +1610,7 @@ function CashBankPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Account Name *
+                  Account Name<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1625,7 +1626,7 @@ function CashBankPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Bank Name *
+                    Bank Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1640,7 +1641,7 @@ function CashBankPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Account Type *
+                    Account Type<RequiredMark />
                   </label>
                   <select
                     value={newAccountInput.type}
@@ -1662,7 +1663,7 @@ function CashBankPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Account Number *
+                  Account Number<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1678,7 +1679,7 @@ function CashBankPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Currency *
+                    Currency<RequiredMark />
                   </label>
                   <select
                     value={newAccountInput.currency}
@@ -1695,7 +1696,7 @@ function CashBankPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Initial Balance *
+                    Initial Balance<RequiredMark />
                   </label>
                   <input
                     type="number"
@@ -1740,7 +1741,7 @@ function CashBankPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Date *
+                    Date<RequiredMark />
                   </label>
                   <input
                     type="date"
@@ -1752,7 +1753,7 @@ function CashBankPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Type *
+                    Type<RequiredMark />
                   </label>
                   <select
                     value={newTxInput.type}
@@ -1771,7 +1772,7 @@ function CashBankPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Description *
+                  Description<RequiredMark />
                 </label>
                 <input
                   type="text"
@@ -1787,7 +1788,7 @@ function CashBankPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Amount *
+                    Amount<RequiredMark />
                   </label>
                   <input
                     type="number"
@@ -1807,7 +1808,7 @@ function CashBankPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Bank Account *
+                    Bank Account<RequiredMark />
                   </label>
                   <select
                     required
@@ -1883,7 +1884,7 @@ function CashBankPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Select Bank Account *
+                  Select Bank Account<RequiredMark />
                 </label>
                 <select
                   required
@@ -1902,7 +1903,7 @@ function CashBankPage() {
 
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Statement File *
+                  Statement File<RequiredMark />
                 </label>
                 <div className="mt-1 border-2 border-dashed border-border rounded-xl px-4 py-7 flex flex-col items-center justify-center text-center bg-card hover:bg-muted/10 transition-colors relative cursor-pointer">
                   <input

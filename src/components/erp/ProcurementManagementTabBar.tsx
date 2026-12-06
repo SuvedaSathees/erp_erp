@@ -79,7 +79,7 @@ export function ProcurementManagementTabBar() {
       const activeEl = container.querySelector('[data-active="true"]');
       if (activeEl) {
         activeEl.scrollIntoView({
-          behavior: "smooth",
+          behavior: "instant",
           block: "nearest",
           inline: "center",
         });
@@ -121,7 +121,7 @@ export function ProcurementManagementTabBar() {
 
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         className="no-scrollbar flex items-center gap-2 overflow-x-auto px-2 pt-1 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         {PROCUREMENT_MANAGEMENT_TABS.map((tab) => {

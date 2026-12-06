@@ -97,6 +97,7 @@ import {
 
 import { savePageState, openPageViewer, openPageFiles, savePageForm } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/risk-management/business-continuity",
 )({
@@ -510,7 +511,7 @@ function BusinessContinuityPage() {
                       />
                     </div>
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">BCP Code *</span>
+                      <span className="text-muted-foreground block text-[11px]">BCP Code<RequiredMark /></span>
                       <Input
                         value={activePlan.bcpCode}
                         disabled
@@ -518,7 +519,7 @@ function BusinessContinuityPage() {
                       />
                     </div>
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Plan Name *</span>
+                      <span className="text-muted-foreground block text-[11px]">Plan Name<RequiredMark /></span>
                       <Input
                         value={activePlan.planName}
                         disabled
@@ -530,7 +531,7 @@ function BusinessContinuityPage() {
                   {/* Row 2: Plan Type, Business Function, Department */}
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Plan Type *</span>
+                      <span className="text-muted-foreground block text-[11px]">Plan Type<RequiredMark /></span>
                       <Select defaultValue="Site">
                         <SelectTrigger className="h-7 text-xs bg-muted/20">
                           <SelectValue />
@@ -544,7 +545,7 @@ function BusinessContinuityPage() {
                       </Select>
                     </div>
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Business Function *</span>
+                      <span className="text-muted-foreground block text-[11px]">Business Function<RequiredMark /></span>
                       <Select defaultValue="Operations">
                         <SelectTrigger className="h-7 text-xs bg-muted/20">
                           <SelectValue />
@@ -558,7 +559,7 @@ function BusinessContinuityPage() {
                       </Select>
                     </div>
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Department *</span>
+                      <span className="text-muted-foreground block text-[11px]">Department<RequiredMark /></span>
                       <Select defaultValue="Operations">
                         <SelectTrigger className="h-7 text-xs bg-muted/20">
                           <SelectValue />
@@ -575,7 +576,7 @@ function BusinessContinuityPage() {
                   {/* Row 3: Business Process, Business Unit, Location */}
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Business Process *</span>
+                      <span className="text-muted-foreground block text-[11px]">Business Process<RequiredMark /></span>
                       <Select defaultValue="Charging Station Operations">
                         <SelectTrigger className="h-7 text-xs bg-muted/20">
                           <SelectValue />
@@ -591,7 +592,7 @@ function BusinessContinuityPage() {
                       </Select>
                     </div>
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Business Unit *</span>
+                      <span className="text-muted-foreground block text-[11px]">Business Unit<RequiredMark /></span>
                       <Select defaultValue="EV Business">
                         <SelectTrigger className="h-7 text-xs bg-muted/20">
                           <SelectValue />
@@ -603,7 +604,7 @@ function BusinessContinuityPage() {
                       </Select>
                     </div>
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Location *</span>
+                      <span className="text-muted-foreground block text-[11px]">Location<RequiredMark /></span>
                       <Select defaultValue="Chennai Plant">
                         <SelectTrigger className="h-7 text-xs bg-muted/20">
                           <SelectValue />
@@ -620,7 +621,7 @@ function BusinessContinuityPage() {
                   {/* Row 4: Plan Owner, BCP Coordinator, Risk Owner */}
                   <div className="grid grid-cols-3 gap-2 pt-1 border-t border-border/40">
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Plan Owner *</span>
+                      <span className="text-muted-foreground block text-[11px]">Plan Owner<RequiredMark /></span>
                       <div className="flex items-center gap-1.5 mt-0.5 border border-border/60 rounded px-2 py-1 bg-muted/20">
                         <span className="h-4 w-4 rounded-full bg-blue-600 text-white font-bold text-[9px] flex items-center justify-center shrink-0">
                           {activePlan.planOwnerAvatar || "RS"}
@@ -631,7 +632,7 @@ function BusinessContinuityPage() {
                       </div>
                     </div>
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">BCP Coordinator *</span>
+                      <span className="text-muted-foreground block text-[11px]">BCP Coordinator<RequiredMark /></span>
                       <div className="flex items-center gap-1.5 mt-0.5 border border-border/60 rounded px-2 py-1 bg-muted/20">
                         <span className="h-4 w-4 rounded-full bg-sky-600 text-white font-bold text-[9px] flex items-center justify-center shrink-0">
                           {activePlan.bcpCoordinatorAvatar || "PS"}
@@ -657,13 +658,13 @@ function BusinessContinuityPage() {
                   {/* Row 5: Dates */}
                   <div className="grid grid-cols-4 gap-1.5 pt-1 border-t border-border/40 text-[10px]">
                     <div>
-                      <span className="text-muted-foreground block">Effective Date *</span>
+                      <span className="text-muted-foreground block">Effective Date<RequiredMark /></span>
                       <span className="font-mono font-medium text-foreground block mt-0.5">
                         {activePlan.effectiveDate}
                       </span>
                     </div>
                     <div>
-                      <span className="text-muted-foreground block">Review Date *</span>
+                      <span className="text-muted-foreground block">Review Date<RequiredMark /></span>
                       <span className="font-mono font-medium text-foreground block mt-0.5">
                         {activePlan.reviewDate}
                       </span>
@@ -685,14 +686,14 @@ function BusinessContinuityPage() {
                   {/* Row 6: Status, Priority, Version, Confidentiality */}
                   <div className="grid grid-cols-4 gap-1.5 pt-1 border-t border-border/40">
                     <div>
-                      <span className="text-muted-foreground block text-[10px]">Status *</span>
+                      <span className="text-muted-foreground block text-[10px]">Status<RequiredMark /></span>
                       <span className="font-bold text-emerald-600 flex items-center gap-1 text-[11px] mt-0.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         {activePlan.status}
                       </span>
                     </div>
                     <div>
-                      <span className="text-muted-foreground block text-[10px]">Priority *</span>
+                      <span className="text-muted-foreground block text-[10px]">Priority<RequiredMark /></span>
                       <span className="font-bold text-red-600 text-[11px] block mt-0.5">
                         ↓ {activePlan.priority}
                       </span>
@@ -732,7 +733,7 @@ function BusinessContinuityPage() {
                   </h2>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                      <span className="text-muted-foreground block text-[11px]">Primary Scenario *</span>
+                      <span className="text-muted-foreground block text-[11px]">Primary Scenario<RequiredMark /></span>
                       <Select defaultValue="Power Failure">
                         <SelectTrigger className="h-7 text-xs bg-muted/20">
                           <SelectValue />
@@ -1078,7 +1079,7 @@ function BusinessContinuityPage() {
                 </h2>
                 <div className="grid grid-cols-3 gap-2 text-xs">
                   <div>
-                    <span className="text-muted-foreground block text-[11px]">Strategy Type *</span>
+                    <span className="text-muted-foreground block text-[11px]">Strategy Type<RequiredMark /></span>
                     <Select defaultValue="Alternate Site">
                       <SelectTrigger className="h-7 text-xs bg-muted/20">
                         <SelectValue />
@@ -1303,7 +1304,7 @@ function BusinessContinuityPage() {
 
                 <div className="p-4 rounded-xl border border-border/60 bg-muted/10 space-y-3">
                   <h3 className="text-sm font-bold text-foreground">
-                    MAICW Field Taxonomy Governance (Section 1)
+                    Field Taxonomy Governance (Section 1)
                   </h3>
                   <div className="overflow-x-auto rounded border border-border/60">
                     <table className="w-full text-xs">
@@ -1311,7 +1312,9 @@ function BusinessContinuityPage() {
                         <tr className="border-b border-border/60 text-muted-foreground text-left text-[11px]">
                           <th className="py-1 px-2 font-semibold">Field</th>
                           <th className="py-1 px-2 font-semibold">Type</th>
-                          <th className="py-1 px-2 font-semibold text-center">MAICW</th>
+<th className="py-1 px-2 font-semibold text-center">Required</th>
+
+                          
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-border/30">
@@ -1319,11 +1322,7 @@ function BusinessContinuityPage() {
                           <tr key={f.field}>
                             <td className="py-1 px-2 font-medium text-foreground">{f.field}</td>
                             <td className="py-1 px-2 text-muted-foreground">{f.type}</td>
-                            <td className="py-1 px-2 text-center">
-                              <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-primary/10 text-primary">
-                                {f.maicw}
-                              </span>
-                            </td>
+                            <td className="py-1 px-2 text-center">{f.maicw === "M" ? <RequiredMark /> : null}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1774,7 +1773,7 @@ function BusinessContinuityPage() {
 
           <div className="grid grid-cols-2 gap-3 py-2 text-xs">
             <div className="col-span-2 space-y-1">
-              <Label className="text-xs font-bold">Plan Name *</Label>
+              <Label className="text-xs font-bold">Plan Name<RequiredMark /></Label>
               <Input
                 value={formData.planName}
                 onChange={(e) =>
@@ -1784,7 +1783,7 @@ function BusinessContinuityPage() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs font-bold">Business Function *</Label>
+              <Label className="text-xs font-bold">Business Function<RequiredMark /></Label>
               <Input
                 value={formData.businessFunction}
                 onChange={(e) =>
@@ -1794,7 +1793,7 @@ function BusinessContinuityPage() {
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs font-bold">Location *</Label>
+              <Label className="text-xs font-bold">Location<RequiredMark /></Label>
               <Input
                 value={formData.location}
                 onChange={(e) =>
@@ -1887,7 +1886,7 @@ function BusinessContinuityPage() {
 
           <div className="space-y-3 py-2 text-xs">
             <div>
-              <Label className="text-xs font-bold">Resource Name *</Label>
+              <Label className="text-xs font-bold">Resource Name<RequiredMark /></Label>
               <Input
                 placeholder="e.g. Inverter Testing Jig 3"
                 value={newResource.resource}
@@ -1940,7 +1939,7 @@ function BusinessContinuityPage() {
             </div>
 
             <div>
-              <Label className="text-xs font-bold">Alternate Arrangement *</Label>
+              <Label className="text-xs font-bold">Alternate Arrangement<RequiredMark /></Label>
               <Input
                 placeholder="e.g. Hosur Plant Line B"
                 value={newResource.alternate}
@@ -2045,7 +2044,7 @@ function BusinessContinuityPage() {
               Select an ongoing operational or technical incident from Incident Management to attach to this Business Continuity Plan.
             </p>
             <div>
-              <Label className="text-xs font-bold">Select Active Incident *</Label>
+              <Label className="text-xs font-bold">Select Active Incident<RequiredMark /></Label>
               <Select
                 value={selectedIncidentToLink}
                 onValueChange={setSelectedIncidentToLink}

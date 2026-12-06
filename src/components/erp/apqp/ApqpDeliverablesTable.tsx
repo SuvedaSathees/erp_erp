@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/select";
 import type { ApqpDeliverable } from "@/services/types";
 import { toast } from "sonner";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface ApqpDeliverablesTableProps {
   deliverables: ApqpDeliverable[];
@@ -282,7 +283,7 @@ export const ApqpDeliverablesTable: React.FC<ApqpDeliverablesTableProps> = ({
 
             <form onSubmit={handleSaveEdit} className="space-y-3 pt-2 text-xs">
               <div className="space-y-1">
-                <Label className="text-[11px] font-medium text-foreground">Key Deliverables *</Label>
+                <Label className="text-[11px] font-medium text-foreground">Key Deliverables<RequiredMark /></Label>
                 <Input
                   value={editingItem.keyDeliverables}
                   onChange={(e) => setEditingItem({ ...editingItem, keyDeliverables: e.target.value })}
@@ -383,7 +384,7 @@ export const ApqpDeliverablesTable: React.FC<ApqpDeliverablesTableProps> = ({
 
           <form onSubmit={handleSaveNew} className="space-y-3 pt-2 text-xs">
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Deliverables Summary *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Deliverables Summary<RequiredMark /></Label>
               <Input
                 value={newDeliverable.keyDeliverables}
                 onChange={(e) => setNewDeliverable({ ...newDeliverable, keyDeliverables: e.target.value })}

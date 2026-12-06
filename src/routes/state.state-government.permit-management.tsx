@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/permit-management")({
   head: () => ({
@@ -266,7 +267,7 @@ export function PermitManagementPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Legal Entity *</label>
+                    <label className="text-xs font-semibold text-foreground">Legal Entity<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.legalEntity}
@@ -275,7 +276,7 @@ export function PermitManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Permit Record ID *</label>
+                    <label className="text-xs font-semibold text-foreground">Permit Record ID<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.permitRecordId}
@@ -284,7 +285,7 @@ export function PermitManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Permit Category *</label>
+                    <label className="text-xs font-semibold text-foreground">Permit Category<RequiredMark /></label>
                     <select
                       value={form.permitCategory}
                       onChange={(e) => setForm({ ...form, permitCategory: e.target.value })}
@@ -298,7 +299,7 @@ export function PermitManagementPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Permit / Permission Name *</label>
+                    <label className="text-xs font-semibold text-foreground">Permit / Permission Name<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. Factory Plan Approval & Power Sanction"

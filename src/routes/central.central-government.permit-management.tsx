@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/permit-management")({
   head: () => ({
@@ -232,7 +233,7 @@ export function PermitManagementPage() {
             <h3 className="text-base font-bold text-foreground">1. Permit Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -250,7 +251,7 @@ export function PermitManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Permit / Permission Name *</label>
+                <label className="text-xs font-medium text-muted-foreground">Permit / Permission Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. High Voltage Wireless Substation Operating Permission"
@@ -260,7 +261,7 @@ export function PermitManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Permit Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Permit Type<RequiredMark /></label>
                 <select
                   value={form.permitType}
                   onChange={(e) => setForm({ ...form, permitType: e.target.value })}
@@ -273,7 +274,7 @@ export function PermitManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Permit Category *</label>
+                <label className="text-xs font-medium text-muted-foreground">Permit Category<RequiredMark /></label>
                 <select
                   value={form.permitCategory}
                   onChange={(e) => setForm({ ...form, permitCategory: e.target.value })}
@@ -285,7 +286,7 @@ export function PermitManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Issuing Authority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Issuing Authority<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.issuingAuthority}
@@ -304,7 +305,7 @@ export function PermitManagementPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Covered Site / Facility *</label>
+                <label className="text-xs font-medium text-muted-foreground">Covered Site / Facility<RequiredMark /></label>
                 <select
                   value={form.coveredSite}
                   onChange={(e) => setForm({ ...form, coveredSite: e.target.value })}
@@ -327,7 +328,7 @@ export function PermitManagementPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Applicability Assessment *</label>
+                <label className="text-xs font-medium text-muted-foreground">Applicability Assessment<RequiredMark /></label>
                 <select
                   value={form.applicability}
                   onChange={(e) => setForm({ ...form, applicability: e.target.value })}
@@ -340,7 +341,7 @@ export function PermitManagementPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Permit Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Permit Status<RequiredMark /></label>
                 <select
                   value={form.permitStatus}
                   onChange={(e) => setForm({ ...form, permitStatus: e.target.value })}

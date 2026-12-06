@@ -119,6 +119,7 @@ import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
 import { openPageForm, refreshPageData, openPageViewer, savePageForm } from "@/lib/pageActions";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/supply-chain-management/warehouse")({
   head: () => ({
@@ -439,17 +440,17 @@ function WarehousePage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse Code *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse Code<RequiredMark /></span>
                   <div className="mt-1 font-mono font-bold text-primary py-1">{warehouseCode}</div>
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse Name *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse Name<RequiredMark /></span>
                   <div className="mt-1 font-semibold text-foreground py-1 truncate">{warehouseName}</div>
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse Type *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse Type<RequiredMark /></span>
                   <select
                     value={warehouseType}
                     onChange={(e) => setWarehouseType(e.target.value)}
@@ -468,7 +469,7 @@ function WarehousePage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Business Unit *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Business Unit<RequiredMark /></span>
                   <select
                     value={businessUnit}
                     onChange={(e) => setBusinessUnit(e.target.value)}
@@ -481,7 +482,7 @@ function WarehousePage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse Manager *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Warehouse Manager<RequiredMark /></span>
                   <select
                     value={manager}
                     onChange={(e) => setManager(e.target.value)}
@@ -514,7 +515,7 @@ function WarehousePage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <span className="text-[11px] text-muted-foreground block font-medium">Location *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Location<RequiredMark /></span>
                   <div className="mt-1 flex items-center gap-1.5 text-foreground font-medium py-1">
                     <MapPin className="h-3 w-3 text-red-500 shrink-0" />
                     <span className="truncate">{location}</span>
@@ -1101,11 +1102,11 @@ function WarehousePage() {
           <div className="space-y-3 text-xs py-2">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs">Warehouse Code *</Label>
+                <Label className="text-xs">Warehouse Code<RequiredMark /></Label>
                 <Input placeholder="e.g. WH-NORTH-002" className="mt-1 font-mono text-xs" />
               </div>
               <div>
-                <Label className="text-xs">Warehouse Name *</Label>
+                <Label className="text-xs">Warehouse Name<RequiredMark /></Label>
                 <Input placeholder="e.g. North Hub" className="mt-1 text-xs" />
               </div>
             </div>
@@ -1155,7 +1156,7 @@ function WarehousePage() {
           </DialogHeader>
           <div className="space-y-3 text-xs py-2">
             <div>
-              <Label className="text-xs">Purchase Order / Transfer Order *</Label>
+              <Label className="text-xs">Purchase Order / Transfer Order<RequiredMark /></Label>
               <Input placeholder="e.g. PO-2026-0522" className="mt-1 font-mono text-xs" />
             </div>
             <div className="grid grid-cols-2 gap-3">

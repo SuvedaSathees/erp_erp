@@ -33,6 +33,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/legal-notices")({
   head: () => ({
@@ -224,7 +225,7 @@ export function LegalNoticesPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Legal Entity *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.legalEntity}
@@ -233,7 +234,7 @@ export function LegalNoticesPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal Notice ID *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Internal Notice ID<RequiredMark /></label>
                   <input
                     type="text"
                     value={form.noticeId}
@@ -301,7 +302,7 @@ export function LegalNoticesPage() {
               </div>
 
               <div>
-                <label className="text-xs font-medium text-muted-foreground block mb-1">Notice Subject *</label>
+                <label className="text-xs font-medium text-muted-foreground block mb-1">Notice Subject<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.noticeSubject}
@@ -440,7 +441,7 @@ export function LegalNoticesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground block mb-1">Response / Compliance Deadline *</label>
+                  <label className="text-xs font-medium text-muted-foreground block mb-1">Response / Compliance Deadline<RequiredMark /></label>
                   <input
                     type="date"
                     value={form.responseDeadline}

@@ -24,6 +24,7 @@ import { openPageForm } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
 
 import { dateRangeOptions } from "@/lib/dateRanges";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/marketing-management/social-media"
 )({
@@ -42,28 +43,8 @@ export const Route = createFileRoute(
 
 type MAICW = "M" | "A" | "I" | "C" | "W";
 
-function MAICWBadge({ type }: { type: MAICW }) {
-  const meta: Record<MAICW, { label: string; desc: string; bg: string; text: string }> = {
-    M: { label: "M", desc: "Mandatory Field - Required for governance & launch", bg: "bg-red-500/10 border-red-500/30", text: "text-red-600 dark:text-red-400" },
-    A: { label: "A", desc: "Auto-generated / System Controlled Identifier", bg: "bg-slate-500/10 border-slate-500/30", text: "text-slate-600 dark:text-slate-400" },
-    I: { label: "I", desc: "Information / Lookup Master Link", bg: "bg-blue-500/10 border-blue-500/30", text: "text-blue-600 dark:text-blue-400" },
-    C: { label: "C", desc: "Calculated Formula / Derived Dynamic Metric", bg: "bg-sky-500/10 border-sky-500/30", text: "text-sky-600 dark:text-sky-400" },
-    W: { label: "W", desc: "Workflow State / Human Action Trigger", bg: "bg-amber-500/10 border-amber-500/30", text: "text-amber-600 dark:text-amber-400" },
-  };
-
-  const item = meta[type];
-  return (
-    <span
-      title={item.desc}
-      className={cn(
-        "inline-flex items-center justify-center font-mono text-[10px] font-black h-4 w-4 rounded-xs border select-none cursor-help",
-        item.bg,
-        item.text
-      )}
-    >
-      {item.label}
-    </span>
-  );
+function MAICWBadge(props: { type?: string; code?: string; tooltip?: string; className?: string }) {
+  return (props.type ?? props.code) === "M" ? <RequiredMark /> : null;
 }
 
 const SOCIAL_TABS = [
@@ -94,126 +75,7 @@ function SocialMediaManagementPage() {
     >
       <div className="space-y-4 pb-12">
         {/* Top Header Card Matching Screenshot Exactly */}
-        <div className="card-soft p-4 sm:p-5 border-border/80">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
-                  Social Media
-                </h1>
-                <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-3 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-                  Active
-                </span>
-                <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-0.5 text-xs font-mono font-bold text-foreground/80 border border-border">
-                  —
-                </span>
-                <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400">
-                  v1.0
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowMaicwLegend(!showMaicwLegend)}
-                  className="h-6 text-[11px] px-2 text-muted-foreground hover:text-foreground"
-                >
-                  <Info className="h-3.5 w-3.5 mr-1 text-primary" /> MAICW Standards
-                </Button>
-              </div>
-              <p className="mt-1 text-sm font-medium text-muted-foreground">
-                Engage People. Build Community. Drive Growth.
-              </p>
-            </div>
-
-            {/* Top Controls & Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2">
-              <select
-                value={fiscalYear}
-                onChange={(e) => setFiscalYear(e.target.value)}
-                className="h-9 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground focus:outline-none"
-              >
-                <option value="FY 2026-27">FY 2026-27</option>
-                <option value="FY 2025-26">FY 2025-26</option>
-              </select>
-
-              <div className="h-9 flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-mono text-foreground">
-                <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
-                <span>{dateRange}</span>
-              </div>
-
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleNewPost}
-                className="gap-1.5 text-xs font-semibold shadow-xs"
-              >
-                <Plus className="h-3.5 w-3.5" /> New Post
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleSchedulePost}
-                className="gap-1.5 text-xs font-semibold shadow-xs"
-              >
-                <Clock className="h-3.5 w-3.5 text-primary" /> Schedule Post
-              </Button>
-            </div>
-          </div>
-
-          {/* Collapsible MAICW Legend */}
-          {showMaicwLegend && (
-            <div className="mt-4 rounded-xl border border-border bg-muted/30 p-3.5 text-xs text-muted-foreground">
-              <div className="font-bold text-foreground mb-2 flex items-center gap-1.5">
-                <Info className="h-4 w-4 text-primary" /> Master Form Field Classification (MAICW)
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="M" />
-                  <span><strong>Mandatory</strong> (Governance)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="A" />
-                  <span><strong>Auto-generated</strong> (System ID)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="I" />
-                  <span><strong>Information</strong> (Lookup master)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="C" />
-                  <span><strong>Calculated</strong> (Dynamic KPI)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MAICWBadge type="W" />
-                  <span><strong>Workflow</strong> (Action state)</span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* 4 Focused Sub-Tabs Strip (No repeating inner Overview) */}
-          <div className="mt-4 border-t border-border/80 pt-1">
-            <div className="flex items-center gap-1 overflow-x-auto scrollbar-none py-1 select-none">
-              {SOCIAL_TABS.map((t) => {
-                const isActive = activeTab === t.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setActiveTab(t.id)}
-                    className={cn(
-                      "shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
-                      isActive
-                        ? "bg-primary text-primary-foreground shadow-xs"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                    )}
-                  >
-                    {t.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        
 
         {/* TAB 1: PUBLISHING CALENDAR (Default Operational Workspace) */}
         {activeTab === "calendar" && (

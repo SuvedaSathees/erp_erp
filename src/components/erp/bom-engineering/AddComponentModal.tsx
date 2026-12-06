@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X, Plus, Package } from "lucide-react";
 import type { BomItemCategory, BomMakeBuyDecision, BomItemNode } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface AddComponentModalProps {
   isOpen: boolean;
@@ -65,7 +66,7 @@ export const AddComponentModal: React.FC<AddComponentModalProps> = ({
         <form onSubmit={handleSubmit} className="p-4 space-y-4 text-xs">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Part Number *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Part Number<RequiredMark /></label>
               <input
                 type="text"
                 required
@@ -76,7 +77,7 @@ export const AddComponentModal: React.FC<AddComponentModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Level *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Level<RequiredMark /></label>
               <input
                 type="number"
                 min={0}
@@ -89,7 +90,7 @@ export const AddComponentModal: React.FC<AddComponentModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-muted-foreground mb-1">Part Description *</label>
+            <label className="block font-semibold text-muted-foreground mb-1">Part Description<RequiredMark /></label>
             <input
               type="text"
               required
@@ -102,7 +103,7 @@ export const AddComponentModal: React.FC<AddComponentModalProps> = ({
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Quantity *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Quantity<RequiredMark /></label>
               <input
                 type="number"
                 min={1}

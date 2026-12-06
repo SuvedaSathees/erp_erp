@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/registration-management")({
   head: () => ({
@@ -271,7 +272,7 @@ export function RegistrationManagementPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Legal Entity *</label>
+                    <label className="text-xs font-semibold text-foreground">Legal Entity<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.legalEntity}
@@ -280,7 +281,7 @@ export function RegistrationManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Registration Record ID *</label>
+                    <label className="text-xs font-semibold text-foreground">Registration Record ID<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.registrationRecordId}
@@ -289,7 +290,7 @@ export function RegistrationManagementPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Registration Category *</label>
+                    <label className="text-xs font-semibold text-foreground">Registration Category<RequiredMark /></label>
                     <select
                       value={form.registrationCategory}
                       onChange={(e) => setForm({ ...form, registrationCategory: e.target.value })}
@@ -303,7 +304,7 @@ export function RegistrationManagementPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Registration Name *</label>
+                    <label className="text-xs font-semibold text-foreground">Registration Name<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. Udyam MSME / StartupTN Recognition"

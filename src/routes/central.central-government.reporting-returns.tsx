@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/reporting-returns")({
   head: () => ({
@@ -230,7 +231,7 @@ export function ReportingReturnsPage() {
             <h3 className="text-base font-bold text-foreground">1. Reporting Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -248,7 +249,7 @@ export function ReportingReturnsPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Report / Return Name *</label>
+                <label className="text-xs font-medium text-muted-foreground">Report / Return Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Annual MCA MGT-7 Return of Company Affairs"
@@ -258,7 +259,7 @@ export function ReportingReturnsPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Report / Return Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Report / Return Type<RequiredMark /></label>
                 <select
                   value={form.reportType}
                   onChange={(e) => setForm({ ...form, reportType: e.target.value })}
@@ -271,7 +272,7 @@ export function ReportingReturnsPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Issuing Authority / Department *</label>
+                <label className="text-xs font-medium text-muted-foreground">Issuing Authority / Department<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.issuingAuthority}
@@ -289,7 +290,7 @@ export function ReportingReturnsPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Covered Site / Function *</label>
+                <label className="text-xs font-medium text-muted-foreground">Covered Site / Function<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.coveredFunction}
@@ -319,7 +320,7 @@ export function ReportingReturnsPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Reporting Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Reporting Status<RequiredMark /></label>
                 <select
                   value={form.reportingStatus}
                   onChange={(e) => setForm({ ...form, reportingStatus: e.target.value })}
@@ -333,7 +334,7 @@ export function ReportingReturnsPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Reporting Frequency *</label>
+                <label className="text-xs font-medium text-muted-foreground">Reporting Frequency<RequiredMark /></label>
                 <select
                   value={form.frequency}
                   onChange={(e) => setForm({ ...form, frequency: e.target.value })}
@@ -354,7 +355,7 @@ export function ReportingReturnsPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Official Submission Deadline *</label>
+                <label className="text-xs font-medium text-muted-foreground">Official Submission Deadline<RequiredMark /></label>
                 <input
                   type="date"
                   value={form.submissionDeadline}

@@ -65,6 +65,7 @@ import { usePersistentState } from "@/services/moduleDatasetService";
 import { QuickCreateDialog } from "@/components/erp/QuickCreateDialog";
 import { exportRecords } from "@/lib/recordExport";
 import { openPageViewer, logPageAction, toggleFullscreen, openPageFiles } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/security-management/surveillance"
 )({
@@ -641,7 +642,7 @@ function SurveillanceManagementPage() {
 
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">
-                    Camera Name *
+                    Camera Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -655,7 +656,7 @@ function SurveillanceManagementPage() {
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">
-                      Camera Type *
+                      Camera Type<RequiredMark />
                     </label>
                     <select
                       value={formType}
@@ -671,7 +672,7 @@ function SurveillanceManagementPage() {
 
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">
-                      Zone *
+                      Zone<RequiredMark />
                     </label>
                     <select
                       value={formZone}

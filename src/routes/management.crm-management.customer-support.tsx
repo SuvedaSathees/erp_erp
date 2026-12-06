@@ -49,6 +49,7 @@ import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip } 
 
 import { savePageState, openPageViewer, savePageForm, openPageFiles } from "@/lib/pageActions";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/customer-support")({
   head: () => ({
     meta: [
@@ -387,7 +388,7 @@ function CustomerSupportPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Ticket Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Ticket Number<RequiredMark /></label>
               <input
                 type="text"
                 value={ticket.ticketNumber}
@@ -460,7 +461,7 @@ function CustomerSupportPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Customer *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Customer<RequiredMark /></label>
               <input
                 type="text"
                 value={ticket.customerName}
@@ -470,7 +471,7 @@ function CustomerSupportPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Contact *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Contact<RequiredMark /></label>
               <input
                 type="text"
                 value={ticket.contactPerson}
@@ -527,7 +528,7 @@ function CustomerSupportPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Support Owner *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Support Owner<RequiredMark /></label>
               <div className="flex items-center gap-2 h-8 px-2 bg-white border border-slate-300 rounded">
                 <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[10px]">
                   VS
@@ -567,7 +568,7 @@ function CustomerSupportPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Expected Resolution *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Expected Resolution<RequiredMark /></label>
               <input
                 type="text"
                 value={ticket.expectedResolution}
@@ -1175,11 +1176,11 @@ function CustomerSupportPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Ticket Subject *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Ticket Subject<RequiredMark /></label>
                   <input id="new-tkt-subj" type="text" placeholder="e.g. PLC Communication Error" className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Customer *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Customer<RequiredMark /></label>
                   <input id="new-tkt-cust" type="text" placeholder="e.g. Acme Automation Pvt. Ltd." className="w-full h-8 px-3 border rounded text-xs" />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -1246,7 +1247,7 @@ function CustomerSupportPage() {
                   Escalate ticket <strong className="text-slate-900">{ticket.ticketNumber}</strong> to Level 3 Engineering Support.
                 </p>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Reason for Escalation *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Reason for Escalation<RequiredMark /></label>
                   <textarea rows={2} placeholder="Requires Level 3 hardware engineering diagnosis" className="w-full p-2 border rounded text-xs" />
                 </div>
               </div>

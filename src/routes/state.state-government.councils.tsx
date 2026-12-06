@@ -22,6 +22,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/councils")({
   head: () => ({
     meta: [
@@ -318,7 +319,7 @@ function CouncilsPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Company / Legal Entity *
+                    Company / Legal Entity<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -329,7 +330,7 @@ function CouncilsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    State / Union Territory *
+                    State / Union Territory<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -339,7 +340,7 @@ function CouncilsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Council Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Council Type<RequiredMark /></label>
                   <input
                     type="text"
                     value={councilType}
@@ -352,7 +353,7 @@ function CouncilsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Official Council Name *
+                    Official Council Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -390,7 +391,7 @@ function CouncilsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Jurisdiction *</label>
+                  <label className="text-xs font-semibold text-foreground">Jurisdiction<RequiredMark /></label>
                   <input
                     type="text"
                     value={jurisdiction}
@@ -533,7 +534,7 @@ function CouncilsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Information Source *</label>
+                  <label className="text-xs font-semibold text-foreground">Information Source<RequiredMark /></label>
                   <select
                     value={sourceType}
                     onChange={(e) => setSourceType(e.target.value)}
@@ -546,7 +547,7 @@ function CouncilsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Verification Status *</label>
+                  <label className="text-xs font-semibold text-foreground">Verification Status<RequiredMark /></label>
                   <select
                     value={verificationStatus}
                     onChange={(e) => setVerificationStatus(e.target.value)}
@@ -598,7 +599,7 @@ function CouncilsPage() {
               <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-border">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Engagement Purpose *
+                    Engagement Purpose<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -609,7 +610,7 @@ function CouncilsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Engagement Subject *
+                    Engagement Subject<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -686,7 +687,7 @@ function CouncilsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Internal Owner *
+                    Internal Owner<RequiredMark />
                   </label>
                   <input
                     type="text"

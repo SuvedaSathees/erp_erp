@@ -68,6 +68,7 @@ import { exportRecords, recordToRows } from "@/lib/recordExport";
 import { openQuickActions, openPageForm, openPageViewer, savePageState } from "@/lib/pageActions";
 import { openAssistant } from "@/lib/assistant";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/security-management/security-audit"
 )({
@@ -649,7 +650,7 @@ function SecurityAuditPage() {
 
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">
-                      Audit Reference *
+                      Audit Reference<RequiredMark />
                     </label>
                     <input
                       type="text"
@@ -661,7 +662,7 @@ function SecurityAuditPage() {
 
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">
-                      Audit Type *
+                      Audit Type<RequiredMark />
                     </label>
                     <select
                       value={auditType}
@@ -677,7 +678,7 @@ function SecurityAuditPage() {
 
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">
-                      Audit Area *
+                      Audit Area<RequiredMark />
                     </label>
                     <select
                       value={auditArea}
@@ -695,7 +696,7 @@ function SecurityAuditPage() {
 
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">
-                      Facility *
+                      Facility<RequiredMark />
                     </label>
                     <select
                       value={facility}
@@ -711,7 +712,7 @@ function SecurityAuditPage() {
 
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">
-                      Lead Auditor *
+                      Lead Auditor<RequiredMark />
                     </label>
                     <select
                       value={leadAuditor}
@@ -961,7 +962,7 @@ function SecurityAuditPage() {
               <form onSubmit={handleCreateAudit} className="p-6 space-y-4 text-xs">
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">
-                    Audit Program Title *
+                    Audit Program Title<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -976,7 +977,7 @@ function SecurityAuditPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">
-                      Audit Area *
+                      Audit Area<RequiredMark />
                     </label>
                     <select
                       value={newAuditArea}
@@ -995,7 +996,7 @@ function SecurityAuditPage() {
 
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">
-                      Lead Auditor *
+                      Lead Auditor<RequiredMark />
                     </label>
                     <select className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
                       <TeamMemberOptions />

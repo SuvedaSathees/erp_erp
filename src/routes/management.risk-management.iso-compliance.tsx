@@ -94,6 +94,7 @@ import {
 import { AppShell } from "@/components/erp/AppShell";
 import { ComplianceTabBar } from "@/components/erp/ComplianceTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/risk-management/iso-compliance")({
   component: ISOComplianceManagementPage,
@@ -1754,7 +1755,7 @@ function ISOComplianceManagementPage() {
                 <div className="flex items-center gap-2">
                   <Award className="w-5 h-5 text-blue-600" />
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                    ISO Compliance Program Master Specification (MAICW)
+                    ISO Compliance Program Master Specification
                   </h2>
                 </div>
                 <button
@@ -1772,7 +1773,7 @@ function ISOComplianceManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    ISO Compliance Record ID (A)
+                    ISO Compliance Record ID
                   </label>
                   <input
                     type="text"
@@ -1783,7 +1784,7 @@ function ISOComplianceManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Controlled Reference Code (A)
+                    Controlled Reference Code
                   </label>
                   <input
                     type="text"
@@ -1794,7 +1795,7 @@ function ISOComplianceManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Compliance Program Title (M)
+                    Compliance Program Title<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1808,7 +1809,7 @@ function ISOComplianceManagementPage() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs pt-2">
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Standard & Edition (M)
+                    Standard & Edition<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1819,7 +1820,7 @@ function ISOComplianceManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Category (M)
+                    Category<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1830,7 +1831,7 @@ function ISOComplianceManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Management Rep (MR) (M)
+                    Management Rep (MR)<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1841,7 +1842,7 @@ function ISOComplianceManagementPage() {
                 </div>
                 <div>
                   <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                    Lead Internal Auditor (M)
+                    Lead Internal Auditor<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1854,7 +1855,7 @@ function ISOComplianceManagementPage() {
 
               <div className="pt-2">
                 <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1 text-xs">
-                  Scope of Management System (M)
+                  Scope of Management System<RequiredMark />
                 </label>
                 <textarea
                   rows={3}

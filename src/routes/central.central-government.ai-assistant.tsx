@@ -28,6 +28,7 @@ import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBa
 import { cn } from "@/lib/utils";
 import { openAssistant } from "@/lib/assistant";
 import { logPageAction } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/ai-assistant")({
   head: () => ({
@@ -346,7 +347,7 @@ Context: ${queryCategory} for ${jurisdiction}${authority ? `, authority: ${autho
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity *</label>
+                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={company}
@@ -355,7 +356,7 @@ Context: ${queryCategory} for ${jurisdiction}${authority ? `, authority: ${autho
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Assistant Name *</label>
+                  <label className="text-xs font-semibold text-foreground">Assistant Name<RequiredMark /></label>
                   <input
                     type="text"
                     value={assistantName}
@@ -378,7 +379,7 @@ Context: ${queryCategory} for ${jurisdiction}${authority ? `, authority: ${autho
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Default Jurisdiction *</label>
+                  <label className="text-xs font-semibold text-foreground">Default Jurisdiction<RequiredMark /></label>
                   <input
                     type="text"
                     value={jurisdiction}
@@ -437,7 +438,7 @@ Context: ${queryCategory} for ${jurisdiction}${authority ? `, authority: ${autho
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Enter Your Government-Related Question *</label>
+                <label className="text-xs font-semibold text-foreground">Enter Your Government-Related Question<RequiredMark /></label>
                 <textarea
                   rows={3}
                   value={question}
@@ -628,7 +629,7 @@ Context: ${queryCategory} for ${jurisdiction}${authority ? `, authority: ${autho
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Source Preference *</label>
+                <label className="text-xs font-semibold text-foreground">Source Preference<RequiredMark /></label>
                 <select
                   value={sourcePreference}
                   onChange={(e) => setSourcePreference(e.target.value)}
@@ -694,7 +695,7 @@ Context: ${queryCategory} for ${jurisdiction}${authority ? `, authority: ${autho
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Review Policy *</label>
+                <label className="text-xs font-semibold text-foreground">Review Policy<RequiredMark /></label>
                 <select
                   value={reviewPolicy}
                   onChange={(e) => setReviewPolicy(e.target.value)}

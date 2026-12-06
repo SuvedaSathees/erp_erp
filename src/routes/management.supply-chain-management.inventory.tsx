@@ -105,6 +105,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { exportPageReport } from "@/lib/recordExport";
 import { openPageViewer, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/supply-chain-management/inventory")({
   head: () => ({
@@ -361,12 +362,12 @@ function InventoryPage() {
 
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3.5 text-xs">
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Item Code *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Item Code<RequiredMark /></span>
                   <div className="mt-1 font-mono font-bold text-primary py-1">{itemCode}</div>
                 </div>
 
                 <div className="sm:col-span-2">
-                  <span className="text-[11px] text-muted-foreground block font-medium">Item Name *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Item Name<RequiredMark /></span>
                   <div className="mt-1 font-semibold text-foreground py-1 truncate">{itemName}</div>
                 </div>
 
@@ -388,7 +389,7 @@ function InventoryPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-muted-foreground block font-medium">Storage Warehouse *</span>
+                  <span className="text-[11px] text-muted-foreground block font-medium">Storage Warehouse<RequiredMark /></span>
                   <select
                     value={selectedWarehouse}
                     onChange={(e) => setSelectedWarehouse(e.target.value)}
@@ -865,7 +866,7 @@ function InventoryPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs">Quantity Received *</Label>
+                <Label className="text-xs">Quantity Received<RequiredMark /></Label>
                 <Input
                   type="number"
                   value={inQty}
@@ -875,7 +876,7 @@ function InventoryPage() {
                 />
               </div>
               <div>
-                <Label className="text-xs">Batch Number *</Label>
+                <Label className="text-xs">Batch Number<RequiredMark /></Label>
                 <Input
                   value={inBatch}
                   onChange={(e) => setInBatch(e.target.value)}
@@ -930,7 +931,7 @@ function InventoryPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs">Issue Quantity *</Label>
+                <Label className="text-xs">Issue Quantity<RequiredMark /></Label>
                 <Input
                   type="number"
                   value={outQty}
@@ -982,7 +983,7 @@ function InventoryPage() {
           <form onSubmit={handleTransferSubmit} className="space-y-3.5 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs">Source Warehouse *</Label>
+                <Label className="text-xs">Source Warehouse<RequiredMark /></Label>
                 <select
                   value={trfFrom}
                   onChange={(e) => setTrfFrom(e.target.value)}
@@ -996,7 +997,7 @@ function InventoryPage() {
               </div>
 
               <div>
-                <Label className="text-xs">Destination Warehouse *</Label>
+                <Label className="text-xs">Destination Warehouse<RequiredMark /></Label>
                 <select
                   value={trfTo}
                   onChange={(e) => setTrfTo(e.target.value)}
@@ -1012,7 +1013,7 @@ function InventoryPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs">Transfer Quantity *</Label>
+                <Label className="text-xs">Transfer Quantity<RequiredMark /></Label>
                 <Input
                   type="number"
                   value={trfQty}
@@ -1137,16 +1138,16 @@ function InventoryPage() {
           <div className="space-y-3 text-xs py-2">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs">Item Code *</Label>
+                <Label className="text-xs">Item Code<RequiredMark /></Label>
                 <Input placeholder="e.g. EVCH-120KW" className="mt-1 font-mono text-xs" />
               </div>
               <div>
-                <Label className="text-xs">UOM *</Label>
+                <Label className="text-xs">UOM<RequiredMark /></Label>
                 <Input defaultValue="Nos" className="mt-1 font-mono text-xs" />
               </div>
             </div>
             <div>
-              <Label className="text-xs">Item Name *</Label>
+              <Label className="text-xs">Item Name<RequiredMark /></Label>
               <Input placeholder="e.g. Ultra Fast 120kW DC Charger" className="mt-1 text-xs" />
             </div>
             <div className="grid grid-cols-2 gap-3">

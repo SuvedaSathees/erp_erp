@@ -71,6 +71,7 @@ import { exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { dateRangeOptions } from "@/lib/dateRanges";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/asset-management/equipment")({
   head: () => ({
     meta: [
@@ -1374,7 +1375,7 @@ function EquipmentFormPage() {
             <form onSubmit={handleCreateSubmit} className="space-y-4 text-xs pt-1">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Equipment Name *</Label>
+                  <Label className="text-[11px]">Equipment Name<RequiredMark /></Label>
                   <Input
                     required
                     value={newEq.name}
@@ -1383,7 +1384,7 @@ function EquipmentFormPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Equipment Category *</Label>
+                  <Label className="text-[11px]">Equipment Category<RequiredMark /></Label>
                   <Select
                     value={newEq.category}
                     onValueChange={(val) => setNewEq({ ...newEq, category: val })}
@@ -1682,7 +1683,7 @@ function EquipmentFormPage() {
               className="space-y-3 text-xs pt-1"
             >
               <div className="space-y-1">
-                <Label className="text-[11px]">Incident Nature / Symptom *</Label>
+                <Label className="text-[11px]">Incident Nature / Symptom<RequiredMark /></Label>
                 <Input required className="h-8 text-xs" />
               </div>
 

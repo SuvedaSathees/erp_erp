@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { ProfessionalFirmsTabBar } from "@/components/erp/ProfessionalFirmsTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/professionals/professional-firms/consultant-firms")({
   head: () => ({
@@ -196,7 +197,7 @@ export function ConsultantFirmsPage() {
                 <h4 className="text-xs font-bold text-emerald-600 uppercase tracking-wider">1. Firm Identity</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="md:col-span-2">
-                    <label className="text-xs font-medium text-muted-foreground">Consultant Firm Name *</label>
+                    <label className="text-xs font-medium text-muted-foreground">Consultant Firm Name<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="Enter consultant firm name"
@@ -206,7 +207,7 @@ export function ConsultantFirmsPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-muted-foreground">Consulting Category *</label>
+                    <label className="text-xs font-medium text-muted-foreground">Consulting Category<RequiredMark /></label>
                     <select
                       value={form.category}
                       onChange={(e) => setForm({ ...form, category: e.target.value })}

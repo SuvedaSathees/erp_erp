@@ -24,6 +24,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/water-supply-sewerage-connection")({
   head: () => ({
     meta: [
@@ -315,7 +316,7 @@ function WaterSupplyConnectionPage() {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-foreground">
-                    Company / Applicant *
+                    Company / Applicant<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -334,7 +335,7 @@ function WaterSupplyConnectionPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">District *</label>
+                  <label className="text-xs font-semibold text-foreground">District<RequiredMark /></label>
                   <input
                     type="text"
                     value={district}
@@ -426,7 +427,7 @@ function WaterSupplyConnectionPage() {
                 </div>
                 <div className="sm:col-span-3">
                   <label className="text-xs font-semibold text-foreground">
-                    Full Premises Address *
+                    Full Premises Address<RequiredMark />
                   </label>
                   <textarea
                     rows={2}

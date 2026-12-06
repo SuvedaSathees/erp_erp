@@ -19,6 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { IpqcDefect } from "@/services/ipqcTypes";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface IpqcDefectsTabProps {
   defects: IpqcDefect[];
@@ -180,7 +181,7 @@ export const IpqcDefectsTab: React.FC<IpqcDefectsTabProps> = ({ defects, onAddDe
             </div>
 
             <div className="col-span-2 space-y-1">
-              <Label className="text-[11px]">Defect Description *</Label>
+              <Label className="text-[11px]">Defect Description<RequiredMark /></Label>
               <Input
                 value={newDefect.description}
                 onChange={(e) => setNewDefect({ ...newDefect, description: e.target.value })}

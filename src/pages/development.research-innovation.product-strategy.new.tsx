@@ -87,6 +87,7 @@ import type {
   ProductStrategyRecord,
   ProductStrategyStage,
 } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 function formatCurrency(val: number): string {
   if (!val || isNaN(val)) return "₹ 0";
@@ -493,7 +494,7 @@ export function ProductStrategyFormPage({
                   </CardHeader>
                     <CardContent className="pt-4 space-y-4 text-xs">
                       <div>
-                        <label className="block text-muted-foreground font-bold mb-1">Product Vision Statement *</label>
+                        <label className="block text-muted-foreground font-bold mb-1">Product Vision Statement<RequiredMark /></label>
                         <textarea
                           rows={2}
                           value={formInput.productVision}
@@ -1413,7 +1414,7 @@ export function ProductStrategyFormPage({
 
             <div className="space-y-4 text-xs py-2">
               <div>
-                <label className="block text-muted-foreground font-bold mb-1.5">Review Decision *</label>
+                <label className="block text-muted-foreground font-bold mb-1.5">Review Decision<RequiredMark /></label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { id: "approved", label: "Approve Strategy", desc: "Release to Product Roadmap" },

@@ -24,7 +24,7 @@ export const SummaryTab: React.FC<SummaryTabProps> = ({
       <div className="bg-card p-4 rounded-lg border border-border flex justify-between items-center">
         <div>
           <h2 className="text-base font-bold text-foreground">
-            MAICW Executive APQP Summary & Recommendation
+            Executive APQP Summary & Recommendation
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             Consolidates quality planning scores across design, manufacturing, supplier, and risk vectors.

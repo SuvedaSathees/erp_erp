@@ -21,6 +21,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/municipal-corporations")({
   head: () => ({
     meta: [
@@ -305,7 +306,7 @@ function MunicipalCorporationsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Company / Legal Entity *
+                    Company / Legal Entity<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -316,7 +317,7 @@ function MunicipalCorporationsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    State / Union Territory *
+                    State / Union Territory<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -329,7 +330,7 @@ function MunicipalCorporationsPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">District *</label>
+                  <label className="text-xs font-semibold text-foreground">District<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="Enter district (e.g. Coimbatore, Chennai)"
@@ -339,7 +340,7 @@ function MunicipalCorporationsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">City / Urban Area *</label>
+                  <label className="text-xs font-semibold text-foreground">City / Urban Area<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="Enter city / urban area"
@@ -350,7 +351,7 @@ function MunicipalCorporationsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Official Municipal Corporation Name *
+                    Official Municipal Corporation Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -375,7 +376,7 @@ function MunicipalCorporationsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Jurisdiction *</label>
+                  <label className="text-xs font-semibold text-foreground">Jurisdiction<RequiredMark /></label>
                   <input
                     type="text"
                     value={jurisdiction}
@@ -435,7 +436,7 @@ function MunicipalCorporationsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Business Relevance *</label>
+                <label className="text-xs font-semibold text-foreground">Business Relevance<RequiredMark /></label>
                 <input
                   type="text"
                   value={businessRelevance}
@@ -519,7 +520,7 @@ function MunicipalCorporationsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Information Source *</label>
+                  <label className="text-xs font-semibold text-foreground">Information Source<RequiredMark /></label>
                   <select
                     value={sourceType}
                     onChange={(e) => setSourceType(e.target.value)}
@@ -533,7 +534,7 @@ function MunicipalCorporationsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Verification Status *</label>
+                  <label className="text-xs font-semibold text-foreground">Verification Status<RequiredMark /></label>
                   <select
                     value={verificationStatus}
                     onChange={(e) => setVerificationStatus(e.target.value)}
@@ -604,7 +605,7 @@ function MunicipalCorporationsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Matter / Project / Scheme *
+                    Matter / Project / Scheme<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -643,7 +644,7 @@ function MunicipalCorporationsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-foreground">
-                    Internal Relationship Owner *
+                    Internal Relationship Owner<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -695,7 +696,7 @@ function MunicipalCorporationsPage() {
 
               <div>
                 <label className="text-xs font-semibold text-foreground">
-                  Objective / Requested Action *
+                  Objective / Requested Action<RequiredMark />
                 </label>
                 <textarea
                   rows={2}

@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/state/state-government/meetings-visits")({
   head: () => ({
@@ -276,7 +277,7 @@ export function MeetingsVisitsPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Legal Entity *</label>
+                    <label className="text-xs font-semibold text-foreground">Legal Entity<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.legalEntity}
@@ -285,7 +286,7 @@ export function MeetingsVisitsPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Meeting / Visit ID *</label>
+                    <label className="text-xs font-semibold text-foreground">Meeting / Visit ID<RequiredMark /></label>
                     <input
                       type="text"
                       value={form.meetingVisitId}
@@ -294,7 +295,7 @@ export function MeetingsVisitsPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-foreground">Meeting Type *</label>
+                    <label className="text-xs font-semibold text-foreground">Meeting Type<RequiredMark /></label>
                     <select
                       value={form.meetingType}
                       onChange={(e) => setForm({ ...form, meetingType: e.target.value })}
@@ -322,7 +323,7 @@ export function MeetingsVisitsPage() {
                     </select>
                   </div>
                   <div className="md:col-span-2">
-                    <label className="text-xs font-semibold text-foreground">Meeting Title *</label>
+                    <label className="text-xs font-semibold text-foreground">Meeting Title<RequiredMark /></label>
                     <input
                       type="text"
                       placeholder="e.g. State High-Power Committee Review on EV Subsidies"

@@ -110,6 +110,7 @@ import {
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, openPageViewer, logPageAction, savePageState, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/hrm-management/competency-form")({
   head: () => ({
@@ -1010,7 +1011,7 @@ function CompetencyFormPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Competency Name *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Competency Name<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Leadership (Level 4)</option>
                   <option>Strategic Thinking (Level 4)</option>
@@ -1087,7 +1088,7 @@ function CompetencyFormPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Evidence Title *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Evidence Title<RequiredMark /></label>
                 <input
                   type="text"
                   required
@@ -1097,7 +1098,7 @@ function CompetencyFormPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Select Competency *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Select Competency<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Technical Expertise</option>
                   <option>Problem Solving</option>
@@ -1152,7 +1153,7 @@ function CompetencyFormPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Target Competency *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Target Competency<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Leadership & Team Development</option>
                   <option>Strategic Thinking</option>
@@ -1161,7 +1162,7 @@ function CompetencyFormPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Development Method *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Development Method<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Executive Mentoring</option>
                   <option>Leadership Training Workshop</option>

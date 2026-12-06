@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X, Plus, Kanban } from "lucide-react";
 import type { ControlPlanCharacteristic, ControlMethod } from "@/services/types";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface AddCharacteristicModalProps {
   isOpen: boolean;
@@ -71,7 +72,7 @@ export const AddCharacteristicModal: React.FC<AddCharacteristicModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Operation No. *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Operation No.<RequiredMark /></label>
               <input
                 type="text"
                 required
@@ -83,7 +84,7 @@ export const AddCharacteristicModal: React.FC<AddCharacteristicModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-muted-foreground mb-1">Process Step / Operation *</label>
+            <label className="block font-semibold text-muted-foreground mb-1">Process Step / Operation<RequiredMark /></label>
             <input
               type="text"
               required
@@ -96,7 +97,7 @@ export const AddCharacteristicModal: React.FC<AddCharacteristicModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Product Characteristic *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Product Characteristic<RequiredMark /></label>
               <input
                 type="text"
                 required
@@ -130,7 +131,7 @@ export const AddCharacteristicModal: React.FC<AddCharacteristicModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-muted-foreground mb-1">Specification / Tolerance *</label>
+              <label className="block font-semibold text-muted-foreground mb-1">Specification / Tolerance<RequiredMark /></label>
               <input
                 type="text"
                 required

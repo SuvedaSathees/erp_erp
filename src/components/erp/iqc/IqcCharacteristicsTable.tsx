@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import type { IqcCharacteristic } from "@/services/iqcTypes";
 import { toast } from "sonner";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface IqcCharacteristicsTableProps {
   inspectionNo: string;
@@ -326,7 +327,7 @@ export const IqcCharacteristicsTable: React.FC<IqcCharacteristicsTableProps> = (
 
           <form onSubmit={handleSaveNew} className="space-y-3 pt-2 text-xs">
             <div className="space-y-1">
-              <Label className="text-[11px] font-medium text-foreground">Characteristic Name *</Label>
+              <Label className="text-[11px] font-medium text-foreground">Characteristic Name<RequiredMark /></Label>
               <Input
                 value={newChar.characteristic}
                 onChange={(e) => setNewChar({ ...newChar, characteristic: e.target.value })}
@@ -338,7 +339,7 @@ export const IqcCharacteristicsTable: React.FC<IqcCharacteristicsTableProps> = (
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-[11px] font-medium text-foreground">Specification *</Label>
+                <Label className="text-[11px] font-medium text-foreground">Specification<RequiredMark /></Label>
                 <Input
                   value={newChar.specification}
                   onChange={(e) => setNewChar({ ...newChar, specification: e.target.value })}
@@ -360,7 +361,7 @@ export const IqcCharacteristicsTable: React.FC<IqcCharacteristicsTableProps> = (
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-[11px] font-medium text-foreground">Actual Reading *</Label>
+                <Label className="text-[11px] font-medium text-foreground">Actual Reading<RequiredMark /></Label>
                 <Input
                   value={newChar.actual}
                   onChange={(e) => setNewChar({ ...newChar, actual: e.target.value })}

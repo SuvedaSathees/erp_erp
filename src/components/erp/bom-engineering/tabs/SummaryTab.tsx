@@ -24,9 +24,7 @@ export const SummaryTab: React.FC<SummaryTabProps> = ({
       {/* Top Banner */}
       <div className="bg-card p-4 rounded-lg border border-border flex justify-between items-center">
         <div>
-          <h2 className="text-base font-bold text-foreground">
-            MAICW Executive BOM Summary & Recommendation
-          </h2>
+          
           <p className="text-xs text-muted-foreground mt-0.5">
             Consolidates readiness scores across all 5 operational vectors to recommend production release readiness.
           </p>
@@ -42,7 +40,7 @@ export const SummaryTab: React.FC<SummaryTabProps> = ({
       {/* Score Matrix Table */}
       <div className="bg-card border border-border rounded-lg shadow-sm overflow-hidden text-xs">
         <div className="p-3 border-b border-border bg-muted/20">
-          <h3 className="font-bold text-foreground">MAICW Score Audit Matrix</h3>
+          
         </div>
         <table className="w-full text-left border-collapse">
           <thead>

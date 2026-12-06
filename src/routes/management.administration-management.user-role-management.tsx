@@ -44,6 +44,7 @@ import {
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/user-role-management")({
   head: () => ({
     meta: [
@@ -179,7 +180,7 @@ function UserRoleManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Central Identity, RBAC & Security Administration
+                Classification · Central Identity, RBAC & Security Administration
               </p>
             </div>
           </div>
@@ -234,7 +235,7 @@ function UserRoleManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>User ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -246,8 +247,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>User Code *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>User Code<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -259,8 +260,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Username *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Username<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -272,8 +273,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Display Name *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Display Name<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -285,8 +286,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Employee *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Employee<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={userMaster.employee}
@@ -301,8 +302,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>User Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>User Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={userMaster.userType}
@@ -319,8 +320,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>User Category *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>User Category<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={userMaster.userCategory}
@@ -335,8 +336,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Email *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Email<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="email"
@@ -348,8 +349,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Mobile *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Mobile<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -361,8 +362,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>User Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>User Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={userMaster.userStatus}
@@ -379,8 +380,8 @@ function UserRoleManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Effective From *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Effective From<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="date"
@@ -393,7 +394,7 @@ function UserRoleManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Effective To</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  
                 </label>
                 <input
                   type="date"
@@ -907,7 +908,7 @@ function UserRoleManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">User Code *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">User Code<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. USR-DEV-006"
@@ -918,7 +919,7 @@ function UserRoleManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Full Name *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Full Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Anand Kumar"
@@ -929,7 +930,7 @@ function UserRoleManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Email Address *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Email Address<RequiredMark /></label>
                   <input
                     type="email"
                     placeholder="e.g. anand.k@magnertia.com"
@@ -1017,7 +1018,7 @@ function UserRoleManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Role Code *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Role Code<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. ROL-OPS-005"
@@ -1028,7 +1029,7 @@ function UserRoleManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Role Name *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Role Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Operations Coordinator"
@@ -1109,18 +1110,7 @@ function UserRoleManagementPage() {
         )}
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

@@ -64,6 +64,7 @@ import { exportRecords } from "@/lib/recordExport";
 import { askInline } from "@/lib/assistant";
 import { dateRangeOptions } from "@/lib/dateRanges";
 import { refreshPageData, savePageForm, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 const AI_TABS = [
   "Dashboard",
   "Use Cases",
@@ -664,7 +665,7 @@ export function AiInsightsPage({
               </div>
               <form onSubmit={handleCreateInsight} className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-foreground">Insight Title / Observation *</label>
+                  <label className="font-semibold text-foreground">Insight Title / Observation<RequiredMark /></label>
                   <input
                     type="text"
                     required

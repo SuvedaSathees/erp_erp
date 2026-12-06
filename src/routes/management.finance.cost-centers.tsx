@@ -69,6 +69,7 @@ import type {
   CostCenterHierarchyNode,
 } from "@/services/types";
 import { exportPageReport } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/finance/cost-centers")({
   head: () => ({
@@ -1129,7 +1130,7 @@ function CostCentersPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Code *
+                    Code<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1142,7 +1143,7 @@ function CostCentersPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Name *
+                    Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1158,7 +1159,7 @@ function CostCentersPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Department *
+                    Department<RequiredMark />
                   </label>
                   <select
                     value={newCcInput.department}
@@ -1176,7 +1177,7 @@ function CostCentersPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Manager *
+                    Manager<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1194,7 +1195,7 @@ function CostCentersPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Budget Allocation *
+                    Budget Allocation<RequiredMark />
                   </label>
                   <input
                     type="number"
@@ -1213,7 +1214,7 @@ function CostCentersPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Cost Center Type *
+                    Cost Center Type<RequiredMark />
                   </label>
                   <select
                     value={newCcInput.type}
@@ -1259,7 +1260,7 @@ function CostCentersPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Parent Cost Center *
+                  Parent Cost Center<RequiredMark />
                 </label>
                 <select
                   value={newSubCcInput.parentId}
@@ -1279,7 +1280,7 @@ function CostCentersPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Sub Center Code *
+                    Sub Center Code<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1294,7 +1295,7 @@ function CostCentersPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Sub Center Name *
+                    Sub Center Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1312,7 +1313,7 @@ function CostCentersPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Sub-Budget Allocation *
+                    Sub-Budget Allocation<RequiredMark />
                   </label>
                   <input
                     type="number"
@@ -1331,7 +1332,7 @@ function CostCentersPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Sub-Manager *
+                    Sub-Manager<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1371,7 +1372,7 @@ function CostCentersPage() {
             <div className="grid gap-3.5">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Select Target Cost Center *
+                  Select Target Cost Center<RequiredMark />
                 </label>
                 <select
                   value={budgetAllocationInput.costCenterId}
@@ -1390,7 +1391,7 @@ function CostCentersPage() {
 
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Budget Increase Amount (₹) *
+                  Budget Increase Amount (₹)<RequiredMark />
                 </label>
                 <input
                   type="number"
@@ -1410,7 +1411,7 @@ function CostCentersPage() {
 
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Reason for Reallocation *
+                  Reason for Reallocation<RequiredMark />
                 </label>
                 <input
                   type="text"

@@ -73,6 +73,7 @@ import {
   type TechnicalParameterItem,
   type TechnicalDocumentFileItem,
 } from "@/services/technicalLibraryService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/technical-library")({
   head: () => ({
@@ -1120,7 +1121,7 @@ function TechnicalLibraryPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">Technical Title *</label>
+                  <label className="font-semibold text-slate-700">Technical Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Inverter Topology Specification"
@@ -1187,7 +1188,7 @@ function TechnicalLibraryPage() {
               </div>
               <div className="space-y-2 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">Parameter Name *</label>
+                  <label className="font-semibold text-slate-700">Parameter Name<RequiredMark /></label>
                   <input
                     type="text"
                     value={newParamName}
@@ -1249,7 +1250,7 @@ function TechnicalLibraryPage() {
               </div>
               <div className="space-y-2 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">File Name *</label>
+                  <label className="font-semibold text-slate-700">File Name<RequiredMark /></label>
                   <input
                     type="text"
                     value={newFileName}

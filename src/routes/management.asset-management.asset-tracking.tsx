@@ -63,6 +63,7 @@ import { exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { dateRangeOptions } from "@/lib/dateRanges";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/asset-management/asset-tracking")({
   head: () => ({
     meta: [
@@ -1328,7 +1329,7 @@ function AssetTrackingDashboardPage() {
             >
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Asset ID *</Label>
+                  <Label className="text-[11px]">Asset ID<RequiredMark /></Label>
                   <Input defaultValue={activeAsset.id} required className="h-8 text-xs font-mono" />
                 </div>
                 <div className="space-y-1">
@@ -1343,7 +1344,7 @@ function AssetTrackingDashboardPage() {
                   <Input defaultValue={activeAsset.location} disabled className="h-8 text-xs bg-muted/40" />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Destination Location *</Label>
+                  <Label className="text-[11px]">Destination Location<RequiredMark /></Label>
                   <Select defaultValue="Plant 02 • Machine Shop">
                     <SelectTrigger className="h-8 text-xs">
                       <SelectValue placeholder="Destination" />

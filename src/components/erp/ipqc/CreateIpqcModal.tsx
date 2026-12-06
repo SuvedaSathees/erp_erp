@@ -19,6 +19,7 @@ import {
 import type { IpqcRecord } from "@/services/ipqcTypes";
 import { toast } from "sonner";
 import { Activity, Sparkles } from "lucide-react";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 interface CreateIpqcModalProps {
   isOpen: boolean;
@@ -133,7 +134,7 @@ export function CreateIpqcModal({
             {/* Inspection No */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Inspection Number *
+                Inspection Number<RequiredMark />
               </Label>
               <Input
                 value={formData.inspectionNo}
@@ -146,7 +147,7 @@ export function CreateIpqcModal({
             {/* Inspection Date */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Inspection Date & Time *
+                Inspection Date & Time<RequiredMark />
               </Label>
               <Input
                 value={formData.inspectionDate}
@@ -159,7 +160,7 @@ export function CreateIpqcModal({
             {/* Production Order */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Production Order *
+                Production Order<RequiredMark />
               </Label>
               <Input
                 value={formData.productionOrder}
@@ -172,7 +173,7 @@ export function CreateIpqcModal({
             {/* Work Order */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Work Order *
+                Work Order<RequiredMark />
               </Label>
               <Input
                 value={formData.workOrder}
@@ -185,7 +186,7 @@ export function CreateIpqcModal({
             {/* Product */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Product *
+                Product<RequiredMark />
               </Label>
               <Input
                 value={formData.product}
@@ -210,7 +211,7 @@ export function CreateIpqcModal({
             {/* Batch / Lot No */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Batch / Lot Number *
+                Batch / Lot Number<RequiredMark />
               </Label>
               <Input
                 value={formData.batchLotNo}
@@ -223,7 +224,7 @@ export function CreateIpqcModal({
             {/* Job Card */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Job Card *
+                Job Card<RequiredMark />
               </Label>
               <Input
                 value={formData.jobCard}
@@ -236,7 +237,7 @@ export function CreateIpqcModal({
             {/* Operation No & Name */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Operation Number *
+                Operation Number<RequiredMark />
               </Label>
               <Select
                 value={formData.operationNo}
@@ -276,7 +277,7 @@ export function CreateIpqcModal({
             {/* Work Center */}
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground font-medium">
-                Work Center *
+                Work Center<RequiredMark />
               </Label>
               <Select
                 value={formData.workCenter}

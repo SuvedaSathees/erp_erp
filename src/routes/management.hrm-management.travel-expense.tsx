@@ -111,6 +111,7 @@ import {
 import { toast } from "sonner";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { openPageFiles, openQuickActions, openPageViewer, openPageHistory, openPageForm, savePageState, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/hrm-management/travel-expense")({
   head: () => ({
@@ -1122,7 +1123,7 @@ function TravelManagementPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Destination *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Destination<RequiredMark /></label>
                 <input
                   type="text"
                   required
@@ -1153,7 +1154,7 @@ function TravelManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Purpose Category *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Purpose Category<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Client Meeting</option>
                   <option>Site Inspection</option>
@@ -1209,7 +1210,7 @@ function TravelManagementPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Expense Category *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Expense Category<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Airfare</option>
                   <option>Hotel & Lodging</option>
@@ -1220,7 +1221,7 @@ function TravelManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Amount (₹) *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Amount (₹)<RequiredMark /></label>
                 <input
                   type="number"
                   required
@@ -1276,7 +1277,7 @@ function TravelManagementPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Advance Amount (₹) *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Advance Amount (₹)<RequiredMark /></label>
                 <input
                   type="number"
                   required

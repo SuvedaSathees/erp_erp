@@ -115,6 +115,7 @@ import {
 import { toast } from "sonner";
 import { exportPageReport } from "@/lib/recordExport";
 import { openQuickActions, openPageViewer, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/hrm-management/exit-management")({
   head: () => ({
@@ -813,7 +814,7 @@ function ExitManagementPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Exit Type *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Exit Type<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Resignation</option>
                   <option>Retirement</option>
@@ -823,7 +824,7 @@ function ExitManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Primary Exit Reason *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Primary Exit Reason<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Better Opportunity</option>
                   <option>Higher Compensation</option>
@@ -901,7 +902,7 @@ function ExitManagementPage() {
               className="space-y-3.5 text-xs"
             >
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Clearance Department *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Clearance Department<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>IT & Systems</option>
                   <option>Finance & Accounts</option>
@@ -911,7 +912,7 @@ function ExitManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Sign-Off Status *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Sign-Off Status<RequiredMark /></label>
                 <select className="w-full h-9 px-2 rounded-lg border border-slate-200 text-xs focus:border-primary focus:outline-hidden bg-white">
                   <option>Completed (No Outstanding)</option>
                   <option>In Progress (Pending Handover)</option>
@@ -986,7 +987,7 @@ function ExitManagementPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Key Feedback & Reflections *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Key Feedback & Reflections<RequiredMark /></label>
                 <textarea
                   rows={3}
                   

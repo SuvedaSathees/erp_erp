@@ -63,6 +63,7 @@ import { exportPageReport } from "@/lib/recordExport";
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { dateRangeOptions } from "@/lib/dateRanges";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/asset-management/tool-management")({
   head: () => ({
     meta: [
@@ -1274,11 +1275,11 @@ function ToolManagementFormPage() {
             >
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Tool Name *</Label>
+                  <Label className="text-[11px]">Tool Name<RequiredMark /></Label>
                   <Input required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Tool Category *</Label>
+                  <Label className="text-[11px]">Tool Category<RequiredMark /></Label>
                   <Select defaultValue="Measuring Tools">
                     <SelectTrigger className="h-8 text-xs">
                       <SelectValue placeholder="Category" />
@@ -1377,7 +1378,7 @@ function ToolManagementFormPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Issued To (Employee) *</Label>
+                  <Label className="text-[11px]">Issued To (Employee)<RequiredMark /></Label>
                   <Input defaultValue="" required className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1">

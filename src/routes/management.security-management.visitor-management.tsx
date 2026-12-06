@@ -62,6 +62,7 @@ import { usePersistentState } from "@/services/moduleDatasetService";
 import { exportRecords } from "@/lib/recordExport";
 import { openPageViewer, logPageAction, openPageFiles } from "@/lib/pageActions";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute(
   "/management/security-management/visitor-management"
 )({
@@ -714,7 +715,7 @@ function VisitorManagementPage() {
               <div className="mt-4 space-y-3 text-xs">
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-700 mb-1">
-                    Visit Purpose *
+                    Visit Purpose<RequiredMark />
                   </label>
                   <select
                     value={walkinPurpose}
@@ -731,7 +732,7 @@ function VisitorManagementPage() {
 
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-700 mb-1">
-                    Host Employee *
+                    Host Employee<RequiredMark />
                   </label>
                   <select
                     value={walkinHost}
@@ -744,7 +745,7 @@ function VisitorManagementPage() {
 
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-700 mb-1">
-                    Authorized Facility & Zone *
+                    Authorized Facility & Zone<RequiredMark />
                   </label>
                   <select
                     value={walkinFacility}
@@ -840,7 +841,7 @@ function VisitorManagementPage() {
               <form onSubmit={handleCreateRequest} className="p-6 space-y-4 text-xs">
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">
-                    Visitor Full Name *
+                    Visitor Full Name<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -855,7 +856,7 @@ function VisitorManagementPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">
-                      Organization *
+                      Organization<RequiredMark />
                     </label>
                     <input
                       type="text"
@@ -869,7 +870,7 @@ function VisitorManagementPage() {
 
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">
-                      Host Employee *
+                      Host Employee<RequiredMark />
                     </label>
                     <select
                       value={newVisitorHost}
@@ -883,7 +884,7 @@ function VisitorManagementPage() {
 
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">
-                    Purpose of Visit *
+                    Purpose of Visit<RequiredMark />
                   </label>
                   <input
                     type="text"

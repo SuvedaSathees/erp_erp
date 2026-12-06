@@ -61,6 +61,7 @@ import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/
 import { readFieldsNear } from "@/lib/formCapture";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
 import { savePageForm, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/security-management/physical-security")({
   head: () => ({
     meta: [
@@ -544,7 +545,7 @@ function PhysicalSecurityPage() {
                 1. Physical Security Master
               </h4>
               <div>
-                <span className="text-muted-foreground">Physical Security ID *</span>
+                <span className="text-muted-foreground">Physical Security ID<RequiredMark /></span>
                 <input
                   type="text"
                   disabled
@@ -553,7 +554,7 @@ function PhysicalSecurityPage() {
                 />
               </div>
               <div>
-                <span className="text-muted-foreground">Reference No. *</span>
+                <span className="text-muted-foreground">Reference No.<RequiredMark /></span>
                 <input
                   type="text"
                   value={formData.referenceNo}
@@ -562,7 +563,7 @@ function PhysicalSecurityPage() {
                 />
               </div>
               <div>
-                <span className="text-muted-foreground">Organization *</span>
+                <span className="text-muted-foreground">Organization<RequiredMark /></span>
                 <input
                   type="text"
                   value={formData.organization}
@@ -571,7 +572,7 @@ function PhysicalSecurityPage() {
                 />
               </div>
               <div>
-                <span className="text-muted-foreground">Security Scope *</span>
+                <span className="text-muted-foreground">Security Scope<RequiredMark /></span>
                 <select
                   value={formData.securityScope}
                   onChange={(e) => setFormData({ ...formData, securityScope: e.target.value })}
@@ -584,7 +585,7 @@ function PhysicalSecurityPage() {
                 </select>
               </div>
               <div>
-                <span className="text-muted-foreground">Facility *</span>
+                <span className="text-muted-foreground">Facility<RequiredMark /></span>
                 <input
                   type="text"
                   value={formData.facility}
@@ -593,7 +594,7 @@ function PhysicalSecurityPage() {
                 />
               </div>
               <div>
-                <span className="text-muted-foreground">Security Manager *</span>
+                <span className="text-muted-foreground">Security Manager<RequiredMark /></span>
                 <input
                   type="text"
                   value={formData.securityManager}
@@ -618,7 +619,7 @@ function PhysicalSecurityPage() {
                 Classification & Details
               </h4>
               <div>
-                <span className="text-muted-foreground">Security Classification *</span>
+                <span className="text-muted-foreground">Security Classification<RequiredMark /></span>
                 <select
                   value={formData.securityClassification}
                   onChange={(e: any) => setFormData({ ...formData, securityClassification: e.target.value })}
@@ -630,7 +631,7 @@ function PhysicalSecurityPage() {
                 </select>
               </div>
               <div>
-                <span className="text-muted-foreground">Risk Level *</span>
+                <span className="text-muted-foreground">Risk Level<RequiredMark /></span>
                 <span className="mt-1 flex items-center gap-1.5 font-bold text-amber-600 bg-amber-500/10 px-2.5 py-1 rounded-lg">
                   ● Medium Risk
                 </span>
@@ -642,7 +643,7 @@ function PhysicalSecurityPage() {
                 </span>
               </div>
               <div>
-                <span className="text-muted-foreground">Effective From *</span>
+                <span className="text-muted-foreground">Effective From<RequiredMark /></span>
                 <input
                   type="text"
                   value={formData.effectiveFrom}
@@ -751,7 +752,7 @@ function PhysicalSecurityPage() {
 
               <div className="space-y-3 text-xs max-h-[70vh] overflow-y-auto pr-1">
                 <div>
-                  <label className="font-semibold text-foreground">Facility Name *</label>
+                  <label className="font-semibold text-foreground">Facility Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Plant 3 - Robotic Assembly & Test Track"
@@ -760,7 +761,7 @@ function PhysicalSecurityPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-semibold text-foreground">Facility Type *</label>
+                    <label className="font-semibold text-foreground">Facility Type<RequiredMark /></label>
                     <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs">
                       <option>Manufacturing Facility</option>
                       <option>R&D Laboratory</option>

@@ -61,6 +61,7 @@ import { SubmissionsPanel, makeSubmission, type Submission } from "@/components/
 import { readFieldsNear } from "@/lib/formCapture";
 import { exportRecords, recordToRows } from "@/lib/recordExport";
 import { savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/security-management/access-control")({
   head: () => ({
     meta: [
@@ -708,7 +709,7 @@ function AccessControlPage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-foreground">User / Requester *</label>
+                  <label className="font-semibold text-foreground">User / Requester<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -717,7 +718,7 @@ function AccessControlPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-semibold text-foreground">Access Type *</label>
+                    <label className="font-semibold text-foreground">Access Type<RequiredMark /></label>
                     <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs">
                       <option>Application</option>
                       <option>Data</option>
@@ -726,7 +727,7 @@ function AccessControlPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="font-semibold text-foreground">Access Scope *</label>
+                    <label className="font-semibold text-foreground">Access Scope<RequiredMark /></label>
                     <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs">
                       <option>Enterprise</option>
                       <option>Department</option>
@@ -736,7 +737,7 @@ function AccessControlPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="font-semibold text-foreground">Requested Role *</label>
+                  <label className="font-semibold text-foreground">Requested Role<RequiredMark /></label>
                   <select className="mt-1 w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs">
                     <option>Production Manager</option>
                     <option>Quality Inspector</option>
@@ -746,7 +747,7 @@ function AccessControlPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="font-semibold text-foreground">Business Justification *</label>
+                  <label className="font-semibold text-foreground">Business Justification<RequiredMark /></label>
                   <textarea
                     rows={3}
                     placeholder="State reason, business impact and expected tenure..."

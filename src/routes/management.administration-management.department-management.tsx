@@ -49,6 +49,7 @@ import {
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { savePageForm, savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/department-management")({
   head: () => ({
     meta: [
@@ -187,7 +188,7 @@ function DepartmentManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Code: <span className="font-mono font-bold text-foreground">{deptMaster.deptCode}</span> | Cost Centre: <span className="font-mono text-foreground">{deptMaster.costCentre}</span>
+                Classification · Code: <span className="font-mono font-bold text-foreground">{deptMaster.deptCode}</span> | Cost Centre: <span className="font-mono text-foreground">{deptMaster.costCentre}</span>
               </p>
             </div>
           </div>
@@ -241,7 +242,7 @@ function DepartmentManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Department ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -253,8 +254,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Department Code *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>Department Code<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -266,8 +267,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Department Name *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Department Name<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -279,8 +280,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Legal Entity *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Legal Entity<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={deptMaster.legalEntity}
@@ -294,8 +295,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Business Unit *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Business Unit<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={deptMaster.businessUnit}
@@ -310,8 +311,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Function *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Function<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={deptMaster.functionName}
@@ -327,7 +328,7 @@ function DepartmentManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Division</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={deptMaster.division}
@@ -343,7 +344,7 @@ function DepartmentManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Parent Department</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={deptMaster.parentDept}
@@ -357,8 +358,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Department Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Department Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={deptMaster.deptType}
@@ -375,8 +376,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Department Head *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Department Head<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={deptMaster.deptHead}
@@ -389,8 +390,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Location *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Location<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={deptMaster.location}
@@ -405,8 +406,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Cost Centre *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Cost Centre<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -418,8 +419,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Department Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Department Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={deptMaster.deptStatus}
@@ -436,8 +437,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Effective From *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Effective From<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="date"
@@ -450,7 +451,7 @@ function DepartmentManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Effective To</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  
                 </label>
                 <input
                   type="date"
@@ -462,8 +463,8 @@ function DepartmentManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Organization Level *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Organization Level<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={deptMaster.orgLevel}
@@ -895,7 +896,7 @@ function DepartmentManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Dept Code *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Dept Code<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. DEPT-SEC-09"
@@ -906,7 +907,7 @@ function DepartmentManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Department Name *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Department Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Cybersecurity & Compliance"
@@ -1020,7 +1021,7 @@ function DepartmentManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Position Code *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Position Code<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. POS-FIN-006"
@@ -1031,7 +1032,7 @@ function DepartmentManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Position Title *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Position Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Internal Audit Manager"
@@ -1120,18 +1121,7 @@ function DepartmentManagementPage() {
         )}
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

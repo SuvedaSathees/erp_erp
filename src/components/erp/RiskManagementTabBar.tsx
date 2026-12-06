@@ -65,7 +65,7 @@ export function RiskManagementTabBar() {
     const activeEl = container.querySelector<HTMLElement>("[data-active='true']");
     if (activeEl) {
       activeEl.scrollIntoView({
-        behavior: "smooth",
+        behavior: "instant",
         block: "nearest",
         inline: "center",
       });
@@ -154,7 +154,7 @@ export function RiskManagementTabBar() {
       {/* Tabs Container */}
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}
         onMouseUp={stopDragging}

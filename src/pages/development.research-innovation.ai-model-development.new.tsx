@@ -90,6 +90,7 @@ import { AppShell } from "@/components/erp/AppShell";
 import { cn } from "@/lib/utils";
 import { exportPageReport, downloadAttachment } from "@/lib/recordExport";
 import { logPageAction, openPageViewer, savePageForm } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export function AiModelFormPage(props: { breadcrumb?: string; tabs?: ReactNode } = {}) {
   return <AiModelDevelopmentNewPage {...props} />;
@@ -2486,7 +2487,7 @@ export function AiModelDevelopmentNewPage({
             </DialogHeader>
             <form onSubmit={handleAddAuditNote} className="space-y-3 py-2 text-xs">
               <div>
-                <label className="font-semibold block mb-1">Action Title *</label>
+                <label className="font-semibold block mb-1">Action Title<RequiredMark /></label>
                 <Input
                   placeholder="e.g. Completed Stress Test on A100 GPU"
                   value={newAuditAction}
@@ -2496,7 +2497,7 @@ export function AiModelDevelopmentNewPage({
                 />
               </div>
               <div>
-                <label className="font-semibold block mb-1">Log Details / Technical Notes *</label>
+                <label className="font-semibold block mb-1">Log Details / Technical Notes<RequiredMark /></label>
                 <Textarea
                   placeholder="Describe the milestone or review observations..."
                   value={newAuditDetails}

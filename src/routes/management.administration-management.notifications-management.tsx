@@ -52,6 +52,7 @@ import {
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
 import { emailPageReport, savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/administration-management/notifications-management")({
   head: () => ({
     meta: [
@@ -176,7 +177,7 @@ function NotificationsManagementPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                MAICW Classification · Multi-Channel Business Communication Gateway Engine
+                Classification · Multi-Channel Business Communication Gateway Engine
               </p>
             </div>
           </div>
@@ -231,7 +232,7 @@ function NotificationsManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Notification ID</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  
                 </label>
                 <input
                   type="text"
@@ -243,8 +244,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Notification Code *</span>
-                  <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1 rounded">A</span>
+                  <span>Notification Code<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -256,8 +257,8 @@ function NotificationsManagementPage() {
 
               <div className="sm:col-span-2">
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Notification Title *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Notification Title<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="text"
@@ -269,8 +270,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Notification Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Notification Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.notifType}
@@ -287,8 +288,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Notification Category *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Notification Category<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.notifCategory}
@@ -304,8 +305,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Module *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Module<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.module}
@@ -321,8 +322,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Submodule *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Submodule<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.submodule}
@@ -338,7 +339,7 @@ function NotificationsManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Business Function</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  
                 </label>
                 <select
                   value={notifMaster.businessFunction}
@@ -352,8 +353,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Event Type *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Event Type<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.eventType}
@@ -368,8 +369,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Priority *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Priority<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.priority}
@@ -384,8 +385,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Severity *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Severity<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.severity}
@@ -400,8 +401,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Owner *</span>
-                  <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-1 rounded">I</span>
+                  <span>Owner<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.owner}
@@ -414,8 +415,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Status *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Status<RequiredMark /></span>
+                  
                 </label>
                 <select
                   value={notifMaster.status}
@@ -430,8 +431,8 @@ function NotificationsManagementPage() {
 
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Effective From *</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  <span>Effective From<RequiredMark /></span>
+                  
                 </label>
                 <input
                   type="date"
@@ -444,7 +445,7 @@ function NotificationsManagementPage() {
               <div>
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
                   <span>Effective To</span>
-                  <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-1 rounded">W</span>
+                  
                 </label>
                 <input
                   type="date"
@@ -457,8 +458,8 @@ function NotificationsManagementPage() {
               {/* Description Box */}
               <div className="sm:col-span-2">
                 <label className="text-xs font-medium text-muted-foreground flex items-center justify-between">
-                  <span>Description *</span>
-                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1 rounded">M</span>
+                  <span>Description<RequiredMark /></span>
+                  
                 </label>
                 <textarea
                   rows={2}
@@ -855,7 +856,7 @@ function NotificationsManagementPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Template Code *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Template Code<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. SHIP-DISPATCH-EML"
@@ -866,7 +867,7 @@ function NotificationsManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Template Name *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Template Name<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Shipment Dispatch Notice"
@@ -891,7 +892,7 @@ function NotificationsManagementPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-medium text-muted-foreground block">Subject / Body Template *</label>
+                  <label className="text-[11px] font-medium text-muted-foreground block">Subject / Body Template<RequiredMark /></label>
                   <textarea
                     rows={3}
                     placeholder="e.g. Shipment {{shipment_id}} has been dispatched to {{customer}}."
@@ -941,18 +942,7 @@ function NotificationsManagementPage() {
         )}
 
         {/* Footer Classification & Modification Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-[11px] text-muted-foreground font-mono">
-          <div>
-            MAICW: <span className="text-blue-500 font-bold">M</span> (Mandatory) |{" "}
-            <span className="text-amber-500 font-bold">A</span> (Auto) |{" "}
-            <span className="text-emerald-500 font-bold">I</span> (Informational) |{" "}
-            <span className="text-blue-600 font-bold">C</span> (Calculated) |{" "}
-            <span className="text-rose-500 font-bold">W</span> (Workflow)
-          </div>
-          <div>
-            Last Modified: <span className="font-sans font-semibold text-foreground">—</span> by <span className="font-sans font-semibold text-foreground">—</span> | Created By: <span className="font-sans font-semibold text-foreground">—</span>
-          </div>
-        </div>
+        
       </div>
     </AppShell>
   );

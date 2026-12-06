@@ -55,6 +55,7 @@ import {
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip as RechartsTooltip, LineChart, Line, XAxis, YAxis } from "recharts";
 
 import { savePageState, openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/crm-management/loyalty-management")({
   head: () => ({
     meta: [
@@ -303,7 +304,7 @@ function LoyaltyManagementPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 text-xs">
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Loyalty Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Loyalty Number<RequiredMark /></label>
               <input
                 type="text"
                 value={loyalty.loyaltyNumber}
@@ -313,7 +314,7 @@ function LoyaltyManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Customer *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Customer<RequiredMark /></label>
               <input
                 type="text"
                 value={loyalty.customerName}
@@ -323,7 +324,7 @@ function LoyaltyManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Loyalty Program *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Loyalty Program<RequiredMark /></label>
               <input
                 type="text"
                 value={loyalty.loyaltyProgram}
@@ -333,7 +334,7 @@ function LoyaltyManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Membership Number *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Membership Number<RequiredMark /></label>
               <input
                 type="text"
                 value={loyalty.membershipNumber}
@@ -343,7 +344,7 @@ function LoyaltyManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Membership Status *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Membership Status<RequiredMark /></label>
               <select
                 value={loyalty.status}
                 onChange={(e) => handleInputChange("status", e.target.value as any)}
@@ -367,7 +368,7 @@ function LoyaltyManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Enrollment Date *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Enrollment Date<RequiredMark /></label>
               <input
                 type="text"
                 value={loyalty.enrollmentDate}
@@ -387,7 +388,7 @@ function LoyaltyManagementPage() {
             </div>
 
             <div>
-              <label className="block text-slate-500 font-semibold mb-1">Loyalty Manager *</label>
+              <label className="block text-slate-500 font-semibold mb-1">Loyalty Manager<RequiredMark /></label>
               <div className="flex items-center gap-2 h-8 px-2 bg-white border border-slate-300 rounded">
                 <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[10px]">
                   VS
@@ -959,7 +960,7 @@ function LoyaltyManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Customer Account *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Customer Account<RequiredMark /></label>
                   <input id="new-loyalty-cust" type="text" placeholder="e.g. Acme Automation Pvt. Ltd." className="w-full h-8 px-2 border rounded text-xs" />
                 </div>
                 <div>
@@ -1006,7 +1007,7 @@ function LoyaltyManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Points to Credit *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Points to Credit<RequiredMark /></label>
                   <input
                     type="number"
                     value={addPtsAmount}
@@ -1235,7 +1236,7 @@ function LoyaltyManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Campaign Title *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Campaign Title<RequiredMark /></label>
                   <input
                     type="text"
                     value={campaignTitle}

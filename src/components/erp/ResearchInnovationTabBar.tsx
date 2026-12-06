@@ -104,7 +104,7 @@ export function ResearchInnovationTabBar() {
       const activeEl = container.querySelector('[data-active="true"]');
       if (activeEl) {
         activeEl.scrollIntoView({
-          behavior: "smooth",
+          behavior: "instant",
           block: "nearest",
           inline: "center",
         });
@@ -146,7 +146,7 @@ export function ResearchInnovationTabBar() {
 
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         className="no-scrollbar flex items-center gap-1 overflow-x-auto px-2 pt-2 scroll-smooth"
       >
         {RESEARCH_INNOVATION_TABS.map((tab) => {

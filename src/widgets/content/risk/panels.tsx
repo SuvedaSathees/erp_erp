@@ -39,6 +39,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 /**
  * 1. Risk Details Panel Widget
@@ -66,13 +67,13 @@ export function RiskDetailsPanel() {
       <CardContent className="p-4 space-y-3 text-xs">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
-            <label className="text-[11px] font-semibold text-muted-foreground">Risk Title *</label>
+            <label className="text-[11px] font-semibold text-muted-foreground">Risk Title<RequiredMark /></label>
             <div className="font-semibold text-foreground truncate mt-0.5" title={risk?.title}>
               {risk?.title ?? "Supply Chain Disruption - Critical Components"}
             </div>
           </div>
           <div>
-            <label className="text-[11px] font-semibold text-muted-foreground">Risk Category *</label>
+            <label className="text-[11px] font-semibold text-muted-foreground">Risk Category<RequiredMark /></label>
             <div className="mt-0.5">
               <span className="inline-flex items-center px-2 py-0.5 rounded border border-border bg-muted/40 font-medium">
                 {risk?.category ?? "Supply Chain"}
@@ -80,7 +81,7 @@ export function RiskDetailsPanel() {
             </div>
           </div>
           <div>
-            <label className="text-[11px] font-semibold text-muted-foreground">Risk Type *</label>
+            <label className="text-[11px] font-semibold text-muted-foreground">Risk Type<RequiredMark /></label>
             <div className="mt-0.5">
               <span className="inline-flex items-center px-2 py-0.5 rounded border border-border bg-muted/40 font-medium">
                 {risk?.type ?? "Threat"}

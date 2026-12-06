@@ -71,6 +71,7 @@ import {
   type RelatedDocumentItem,
   type AccessControlRule,
 } from "@/services/documentRepositoryService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/document-repository")({
   head: () => ({
@@ -391,7 +392,7 @@ function DocumentRepositoryPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Document Number *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Document Number<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.documentNumber}
@@ -400,7 +401,7 @@ function DocumentRepositoryPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Document Title *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Document Title<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.documentTitle}
@@ -410,7 +411,7 @@ function DocumentRepositoryPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Document Type *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Document Type<RequiredMark /></label>
                     <select
                       value={formData.documentType}
                       onChange={(e) => setFormData({ ...formData, documentType: e.target.value as any })}
@@ -425,7 +426,7 @@ function DocumentRepositoryPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Document Category *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Document Category<RequiredMark /></label>
                     <select
                       value={formData.documentCategory}
                       onChange={(e) => setFormData({ ...formData, documentCategory: e.target.value as any })}
@@ -459,7 +460,7 @@ function DocumentRepositoryPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Department *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Department<RequiredMark /></label>
                     <select
                       value={formData.department}
                       onChange={(e) => setFormData({ ...formData, department: e.target.value })}
@@ -472,7 +473,7 @@ function DocumentRepositoryPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Process *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Process<RequiredMark /></label>
                     <select
                       value={formData.process}
                       onChange={(e) => setFormData({ ...formData, process: e.target.value })}
@@ -515,7 +516,7 @@ function DocumentRepositoryPage() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-muted-foreground">Effective Date *</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground">Effective Date<RequiredMark /></label>
                     <input
                       type="text"
                       value={formData.effectiveDate}
@@ -1033,7 +1034,7 @@ function DocumentRepositoryPage() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-muted-foreground">Document Title *</label>
+                  <label className="font-semibold text-muted-foreground">Document Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Battery Management System Safety Manual"

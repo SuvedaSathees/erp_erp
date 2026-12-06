@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/contact-directory")({
   head: () => ({
@@ -221,7 +222,7 @@ export function ContactDirectoryPage() {
             <h3 className="text-base font-bold text-foreground">1. Contact Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -239,7 +240,7 @@ export function ContactDirectoryPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Contact Name *</label>
+                <label className="text-xs font-medium text-muted-foreground">Contact Name<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Shri Rajesh Verma, IAS"
@@ -259,7 +260,7 @@ export function ContactDirectoryPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Contact Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Contact Type<RequiredMark /></label>
                 <select
                   value={form.contactType}
                   onChange={(e) => setForm({ ...form, contactType: e.target.value })}
@@ -271,7 +272,7 @@ export function ContactDirectoryPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Organization / Authority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Organization / Authority<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.organization}
@@ -339,7 +340,7 @@ export function ContactDirectoryPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Contact Source *</label>
+                <label className="text-xs font-medium text-muted-foreground">Contact Source<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.contactSource}
@@ -348,7 +349,7 @@ export function ContactDirectoryPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Verification Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Verification Status<RequiredMark /></label>
                 <select
                   value={form.verificationStatus}
                   onChange={(e) => setForm({ ...form, verificationStatus: e.target.value })}
@@ -369,7 +370,7 @@ export function ContactDirectoryPage() {
             <h3 className="text-base font-bold text-foreground">3. Relationship & Communication Tracking</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Relationship Status *</label>
+                <label className="text-xs font-medium text-muted-foreground">Relationship Status<RequiredMark /></label>
                 <select
                   value={form.relationshipStatus}
                   onChange={(e) => setForm({ ...form, relationshipStatus: e.target.value })}

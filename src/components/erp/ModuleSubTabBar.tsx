@@ -62,7 +62,7 @@ export function ModuleSubTabBar({ tabs }: { tabs: ModuleSubTab[] }) {
       const activeEl = container.querySelector('[data-active="true"]');
       if (activeEl) {
         activeEl.scrollIntoView({
-          behavior: "smooth",
+          behavior: "instant",
           block: "nearest",
           inline: "center",
         });
@@ -104,7 +104,7 @@ export function ModuleSubTabBar({ tabs }: { tabs: ModuleSubTab[] }) {
 
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         className="no-scrollbar flex items-center gap-1 overflow-x-auto px-3 scroll-smooth"
       >
         {tabs.map((tab) => {

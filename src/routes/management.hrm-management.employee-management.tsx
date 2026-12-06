@@ -102,6 +102,7 @@ import { exportPageReport, exportRecords, recordToRows } from "@/lib/recordExpor
 import { openPageViewer, savePageState, emailPageReport } from "@/lib/pageActions";
 
 import { TeamMemberOptions } from "@/components/erp/TeamMemberOptions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/management/hrm-management/employee-management")({
   head: () => ({
     meta: [
@@ -1152,7 +1153,7 @@ function EmployeeManagementPage() {
             <form onSubmit={handleCreateNewEmployee} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Full Legal Name *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Full Legal Name<RequiredMark /></label>
                   <input
                     type="text"
                     required
@@ -1164,7 +1165,7 @@ function EmployeeManagementPage() {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Designation / Role *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Designation / Role<RequiredMark /></label>
                   <input
                     type="text"
                     required
@@ -1176,7 +1177,7 @@ function EmployeeManagementPage() {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Department *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Department<RequiredMark /></label>
                   <select
                     value={newEmployeeForm.department}
                     onChange={(e) => setNewEmployeeForm({ ...newEmployeeForm, department: e.target.value })}
@@ -1395,7 +1396,7 @@ function EmployeeManagementPage() {
 
             <form onSubmit={handleSendEmailSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Recipient Email *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Recipient Email<RequiredMark /></label>
                 <input
                   type="email"
                   required
@@ -1593,7 +1594,7 @@ function EmployeeManagementPage() {
 
             <form onSubmit={handleSaveEditProfile} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Employee Full Name *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Employee Full Name<RequiredMark /></label>
                 <input
                   type="text"
                   required

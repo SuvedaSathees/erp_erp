@@ -69,7 +69,7 @@ export function GovernmentTabBar({ tabs, base }: { tabs: GovTab[]; base: string 
       const activeEl = container.querySelector('[data-active="true"]') as HTMLElement | null;
       if (activeEl) {
         activeEl.scrollIntoView({
-          behavior: "smooth",
+          behavior: "instant",
           block: "nearest",
           inline: "center",
         });
@@ -175,7 +175,7 @@ export function GovernmentTabBar({ tabs, base }: { tabs: GovTab[]; base: string 
 
       <div
         ref={scrollContainerRef}
-        onWheel={handleWheel}
+
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}

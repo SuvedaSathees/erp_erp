@@ -74,6 +74,7 @@ import { savePageState, savePageForm, readFileForRecord } from "@/lib/pageAction
 
 import { usePersistentState } from "@/services/moduleDatasetService";
 import { downloadAttachment } from "@/lib/recordExport";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 // Vendor Payment & Disbursement Governance Module · Magnertia ERP
 export const Route = createFileRoute("/management/procurement-management/vendor-payment")({
   head: () => ({
@@ -690,7 +691,7 @@ function VendorPaymentPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Vendor *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Vendor<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -699,7 +700,7 @@ function VendorPaymentPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Invoice Verification Ref *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Invoice Verification Ref<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -708,7 +709,7 @@ function VendorPaymentPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Payment Method *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Payment Method<RequiredMark /></label>
                   <select className="w-full rounded-lg border border-border bg-background p-2 text-foreground font-semibold cursor-pointer">
                     <option>NEFT (National Electronic Funds Transfer)</option>
                     <option>RTGS (Real Time Gross Settlement)</option>
@@ -718,7 +719,7 @@ function VendorPaymentPage() {
                 </div>
 
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Net Disbursement Amount (INR) *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Net Disbursement Amount (INR)<RequiredMark /></label>
                   <input
                     type="text"
                     
@@ -914,7 +915,7 @@ function VendorPaymentPage() {
 
               <form onSubmit={handleUploadDocument} className="space-y-3.5 text-xs">
                 <div>
-                  <label className="text-muted-foreground font-medium block mb-1">Select File *</label>
+                  <label className="text-muted-foreground font-medium block mb-1">Select File<RequiredMark /></label>
                   <div className="rounded-xl border-2 border-dashed border-border/80 bg-muted/20 p-5 text-center hover:border-primary/50 transition-colors">
                     <Upload className="h-8 w-8 mx-auto text-primary mb-2 opacity-80" />
                     <div className="font-semibold text-foreground">
@@ -1016,7 +1017,7 @@ function VendorPaymentPage() {
               <form onSubmit={handleAddAllocation} className="space-y-4 text-xs">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div className="sm:col-span-2">
-                    <label className="text-muted-foreground font-medium block mb-1">Select Verified Invoice *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Select Verified Invoice<RequiredMark /></label>
                     <select
                       value={newAllocationForm.invoiceNumber}
                       onChange={(e) => {
@@ -1076,7 +1077,7 @@ function VendorPaymentPage() {
                   </div>
 
                   <div>
-                    <label className="text-muted-foreground font-medium block mb-1">Disbursement Amount (₹) *</label>
+                    <label className="text-muted-foreground font-medium block mb-1">Disbursement Amount (₹)<RequiredMark /></label>
                     <input
                       type="number"
                       required

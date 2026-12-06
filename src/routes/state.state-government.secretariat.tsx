@@ -27,6 +27,7 @@ import { StateGovernmentTabBar } from "@/components/erp/StateGovernmentTabBar";
 import { cn } from "@/lib/utils";
 
 import { openPageViewer } from "@/lib/pageActions";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 export const Route = createFileRoute("/state/state-government/secretariat")({
   head: () => ({
     meta: [
@@ -210,7 +211,7 @@ function SecretariatPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity *</label>
+                  <label className="text-xs font-semibold text-foreground">Company / Legal Entity<RequiredMark /></label>
                   <input
                     type="text"
                     value={company}
@@ -219,7 +220,7 @@ function SecretariatPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">State / Union Territory *</label>
+                  <label className="text-xs font-semibold text-foreground">State / Union Territory<RequiredMark /></label>
                   <select
                     value={state}
                     onChange={(e) => setState(e.target.value)}
@@ -236,7 +237,7 @@ function SecretariatPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Secretariat / Government Office *</label>
+                  <label className="text-xs font-semibold text-foreground">Secretariat / Government Office<RequiredMark /></label>
                   <input
                     type="text"
                     value={office}
@@ -245,7 +246,7 @@ function SecretariatPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Record Type *</label>
+                  <label className="text-xs font-semibold text-foreground">Record Type<RequiredMark /></label>
                   <select
                     value={recordType}
                     onChange={(e) => setRecordType(e.target.value)}
@@ -262,7 +263,7 @@ function SecretariatPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Subject / Matter Title *</label>
+                <label className="text-xs font-semibold text-foreground">Subject / Matter Title<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Representation on Fast-Charging Infrastructure Grid Tariffs"
@@ -317,7 +318,7 @@ function SecretariatPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Department / Administrative Wing *</label>
+                  <label className="text-xs font-semibold text-foreground">Department / Administrative Wing<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Industries, Investment Promotion and Commerce"
@@ -327,7 +328,7 @@ function SecretariatPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-foreground">Responsible ERP Owner *</label>
+                  <label className="text-xs font-semibold text-foreground">Responsible ERP Owner<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Head of Government Affairs"
@@ -399,7 +400,7 @@ function SecretariatPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground">Purpose / Background *</label>
+                <label className="text-xs font-semibold text-foreground">Purpose / Background<RequiredMark /></label>
                 <textarea
                   rows={3}
                   placeholder="Outline the matter, background context, business case, and official context..."

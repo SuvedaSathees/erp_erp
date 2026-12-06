@@ -90,6 +90,7 @@ import {
   type ArticleStructureItem,
   type WikiMediaItem,
 } from "@/services/wikiService";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/knowledge-management/wiki")({
   head: () => ({
@@ -1089,7 +1090,7 @@ function WikiManagementPage() {
               </div>
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700">Article Title *</label>
+                  <label className="font-semibold text-slate-700">Article Title<RequiredMark /></label>
                   <input
                     type="text"
                     placeholder="e.g. Battery Management System Architecture"

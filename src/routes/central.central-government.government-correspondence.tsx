@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { CentralGovernmentTabBar } from "@/components/erp/CentralGovernmentTabBar";
 import { cn } from "@/lib/utils";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/central/central-government/government-correspondence")({
   head: () => ({
@@ -213,7 +214,7 @@ export function GovernmentCorrespondencePage() {
             <h3 className="text-base font-bold text-foreground">1. Correspondence Identification</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity *</label>
+                <label className="text-xs font-medium text-muted-foreground">Company / Legal Entity<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.legalEntity}
@@ -222,7 +223,7 @@ export function GovernmentCorrespondencePage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Correspondence Direction *</label>
+                <label className="text-xs font-medium text-muted-foreground">Correspondence Direction<RequiredMark /></label>
                 <select
                   value={form.direction}
                   onChange={(e) => setForm({ ...form, direction: e.target.value })}
@@ -233,7 +234,7 @@ export function GovernmentCorrespondencePage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Correspondence Type *</label>
+                <label className="text-xs font-medium text-muted-foreground">Correspondence Type<RequiredMark /></label>
                 <select
                   value={form.correspondenceType}
                   onChange={(e) => setForm({ ...form, correspondenceType: e.target.value })}
@@ -247,7 +248,7 @@ export function GovernmentCorrespondencePage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Issuing / Receiving Authority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Issuing / Receiving Authority<RequiredMark /></label>
                 <input
                   type="text"
                   value={form.authority}
@@ -274,7 +275,7 @@ export function GovernmentCorrespondencePage() {
                 />
               </div>
               <div className="md:col-span-2">
-                <label className="text-xs font-medium text-muted-foreground">Subject / Title *</label>
+                <label className="text-xs font-medium text-muted-foreground">Subject / Title<RequiredMark /></label>
                 <input
                   type="text"
                   placeholder="e.g. Clarification regarding High-Power Wireless EVSE Grid Interconnection Guidelines"
@@ -323,7 +324,7 @@ export function GovernmentCorrespondencePage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Business Priority *</label>
+                <label className="text-xs font-medium text-muted-foreground">Business Priority<RequiredMark /></label>
                 <select
                   value={form.priority}
                   onChange={(e) => setForm({ ...form, priority: e.target.value })}

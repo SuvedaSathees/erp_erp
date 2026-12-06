@@ -76,6 +76,7 @@ import type {
 import { exportPageReport } from "@/lib/recordExport";
 import { openPageViewer } from "@/lib/pageActions";
 import { listBankAccountNamesFn } from "@/lib/cashBankFns.server";
+import { RequiredMark } from "@/components/erp/RequiredMark";
 
 export const Route = createFileRoute("/management/finance/tax")({
   head: () => ({
@@ -1284,7 +1285,7 @@ function TaxManagementPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Tax Type *
+                    Tax Type<RequiredMark />
                   </label>
                   <select
                     value={newFilingInput.taxType}
@@ -1302,7 +1303,7 @@ function TaxManagementPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Filing Period *
+                    Filing Period<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1318,7 +1319,7 @@ function TaxManagementPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Return Amount (₹) *
+                  Return Amount (₹)<RequiredMark />
                 </label>
                 <input
                   type="number"
@@ -1360,7 +1361,7 @@ function TaxManagementPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Tax Type *
+                    Tax Type<RequiredMark />
                   </label>
                   <select
                     value={newPaymentInput.taxType}
@@ -1378,7 +1379,7 @@ function TaxManagementPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Period *
+                    Period<RequiredMark />
                   </label>
                   <input
                     type="text"
@@ -1396,7 +1397,7 @@ function TaxManagementPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Paid From Account *
+                    Paid From Account<RequiredMark />
                   </label>
                   <select
                     value={newPaymentInput.bankAccount}
@@ -1415,7 +1416,7 @@ function TaxManagementPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-muted-foreground mb-1">
-                    Amount (₹) *
+                    Amount (₹)<RequiredMark />
                   </label>
                   <input
                     type="number"
@@ -1436,7 +1437,7 @@ function TaxManagementPage() {
 
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">
-                  Transaction Ref / Challan No. *
+                  Transaction Ref / Challan No.<RequiredMark />
                 </label>
                 <input
                   type="text"

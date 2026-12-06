@@ -2,6 +2,19 @@ import { prisma } from "./prisma.server";
 import { toApiShape, fromApiShape } from "./developmentTransform";
 import { calculateScores } from "./developmentScores";
 
+/** Who to put in the activity log: the signed-in person (not a typed-in owner field), else the fallback. */
+async function actorName(fallback: string | null | undefined): Promise<string> {
+  try {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const { viewerFromHeaders } = await import("./auth.server");
+    const viewer = await viewerFromHeaders(getRequest().headers);
+    if (viewer) return viewer.name ? `${viewer.name} (${viewer.email})` : viewer.email;
+  } catch {
+    // Outside a web request (scripts, tests): fall back below.
+  }
+  return fallback || "System";
+}
+
 export async function getDevelopmentRecordFn({ data }: { data: { moduleType: string; id?: string } }) {
     const where: any = { moduleType: data.moduleType };
     if (data.id) where.id = data.id;
@@ -116,7 +129,7 @@ export async function saveDevelopmentDraftFn({ data }: { data: { moduleType: str
     await prisma.developmentActivityLog.create({
       data: {
         recordId: saved.id,
-        user: dbData.ownerName || "System",
+        user: await actorName(dbData.ownerName),
         action: existing ? "Draft Updated" : "Record Created",
         description: existing
           ? `Draft saved for ${dbData.projectName}`
@@ -141,7 +154,7 @@ export async function submitDevelopmentFn({ data }: { data: { moduleType: string
     await prisma.developmentActivityLog.create({
       data: {
         recordId: record.id,
-        user: record.ownerName,
+        user: await actorName(record.ownerName),
         action: "Submitted for Review",
         description: `${record.projectName} submitted for review`,
         prevStatus: "Draft",
@@ -185,7 +198,7 @@ export async function reviewDevelopmentFn({ data }: { data: { id: string; decisi
     await prisma.developmentActivityLog.create({
       data: {
         recordId: record.id,
-        user: data.reviewerName,
+        user: await actorName(data.reviewerName),
         action: `Review Decision: ${data.decision}`,
         description: `${data.reviewerRole} ${data.reviewerName}: ${data.decision}`,
         prevStatus: "In Review",

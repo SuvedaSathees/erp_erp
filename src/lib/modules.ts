@@ -55,8 +55,8 @@ export const moduleLabel = (key: string) => MODULES.find((m) => m.key === key)?.
 const PUBLIC_PATHS = ["/login"];
 /** Pages every signed-in person can open, whatever their modules. */
 const SIGNED_IN_PATHS = ["/home", "/no-access", "/settings", "/development"];
-/** Pages only admins can open (people & access management). */
-const ADMIN_PATHS = ["/access", "/users", "/administration/home/users", "/administration/home/roles"];
+/** Pages only admins can open (people & access management, the activity log). */
+const ADMIN_PATHS = ["/access", "/users", "/administration/home/users", "/administration/home/roles", "/activity-log"];
 
 const clean = (path: string) => {
   const p = (path.split(/[?#]/)[0] || "/").replace(/\/+$/, "");

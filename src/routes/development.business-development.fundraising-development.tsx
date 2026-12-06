@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/erp/AppShell";
 import { BusinessDevelopmentTabBar } from "@/components/erp/BusinessDevelopmentTabBar";
 import { fundraisingService } from "@/services/fundraisingService";
+import { usePersistentState } from "@/services/moduleDatasetService";
 import {
   Briefcase,
   CheckCircle2,
@@ -215,11 +216,9 @@ function FundraisingDevelopmentPageForm() {
     },
     onError: () => toast.error("Failed to save draft."),
   });
-  // Attachments State
-  const [attachments, setAttachments] = useState(formData.attachments ?? []);
-
-  // Activity History State
-  const [activityHistory, setActivityHistory] = useState(formData.activityHistory ?? []);
+  // Attachments and Activity History are stored in the database (they used to live only in this page's memory).
+  const [attachments, setAttachments] = usePersistentState<any[]>("development.business-development.fundraising-development", "Fundraising Development", "attachments", []);
+  const [activityHistory, setActivityHistory] = usePersistentState<any[]>("development.business-development.fundraising-development", "Fundraising Development", "activityHistory", []);
 
   // Calculate Overall Fundraising Readiness Score dynamically
   const computedOverallScore = useMemo(() => {

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { customerDiscoveryService } from "@/services/customerDiscoveryService";
+import { makeActivityEntry } from "@/lib/activityEntry";
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/erp/AppShell";
 import { BusinessDevelopmentTabBar } from "@/components/erp/BusinessDevelopmentTabBar";
@@ -157,14 +158,22 @@ function CustomerDiscoveryPageForm() {
   };
 
   const handleSaveDraft = () => {
-    saveDraftMutation.mutate(formData);
+    saveDraftMutation.mutate(formData, {
+      onSuccess: () =>
+        setActivityHistory((prev) => [makeActivityEntry(formData.discoveryLead, "Saved draft of Customer Discovery", "Draft Saved"), ...prev]),
+    });
   };
 
   const handleSubmitApproval = () => {
     setFormData((prev) => ({ ...prev, workflowStatus: "Submitted" }));
     saveDraftMutation.mutate(
       { ...formData, workflowStatus: "Submitted" },
-      { onSuccess: () => toast.success("Customer Discovery submitted for review.") },
+      {
+        onSuccess: () => {
+          setActivityHistory((prev) => [makeActivityEntry(formData.discoveryLead, "Submitted Customer Discovery for review", "Submitted"), ...prev]);
+          toast.success("Customer Discovery submitted for review.");
+        },
+      },
     );
   };
 

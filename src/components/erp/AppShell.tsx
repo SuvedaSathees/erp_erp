@@ -1866,6 +1866,16 @@ function SidebarFooter({ isCollapsed }: { isCollapsed: boolean }) {
             <TooltipContent side="right">Users &amp; Access</TooltipContent>
           </Tooltip>
         )}
+        {viewer?.isAdmin && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link to="/activity-log" className={iconLinkClass} aria-label="Activity Log">
+                <ScrollText className="h-[18px] w-[18px]" />
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent side="right">Activity Log</TooltipContent>
+          </Tooltip>
+        )}
         <Tooltip>
           <TooltipTrigger asChild>
             <Link to="/settings" className={iconLinkClass} aria-label="Settings">
@@ -1902,6 +1912,12 @@ function SidebarFooter({ isCollapsed }: { isCollapsed: boolean }) {
         <Link to="/access" className={linkClass}>
           <UserCog className="h-[18px] w-[18px]" />
           <span>Users &amp; Access</span>
+        </Link>
+      )}
+      {viewer?.isAdmin && (
+        <Link to="/activity-log" className={linkClass}>
+          <ScrollText className="h-[18px] w-[18px]" />
+          <span>Activity Log</span>
         </Link>
       )}
       <Link to="/settings" className={linkClass}>

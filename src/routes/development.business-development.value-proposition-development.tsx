@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { valuePropositionService } from "@/services/valuePropositionService";
+import { makeActivityEntry } from "@/lib/activityEntry";
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/erp/AppShell";
 import { BusinessDevelopmentTabBar } from "@/components/erp/BusinessDevelopmentTabBar";
@@ -220,14 +221,22 @@ function ValuePropositionDevelopmentPageForm() {
 
   const handleSaveDraft = () =>
     saveDraftMutation.mutate(formData, {
-      onSuccess: () => showToast("success", "Draft Saved", "Value Proposition draft saved successfully."),
+      onSuccess: () => {
+        setActivityHistory((prev) => [makeActivityEntry(formData.businessOwner, "Saved draft of Value Proposition", "Draft Saved"), ...prev]);
+        showToast("success", "Draft Saved", "Value Proposition draft saved successfully.");
+      },
     });
 
   const handleSubmitApproval = () => {
     updateField("workflowStatus", "Submitted");
     saveDraftMutation.mutate(
       { ...formData, workflowStatus: "Submitted" },
-      { onSuccess: () => showToast("success", "Submitted Successfully", "Value Proposition submitted for executive review.") },
+      {
+        onSuccess: () => {
+          setActivityHistory((prev) => [makeActivityEntry(formData.businessOwner, "Submitted Value Proposition for executive review", "Submitted"), ...prev]);
+          showToast("success", "Submitted Successfully", "Value Proposition submitted for executive review.");
+        },
+      },
     );
   };
 

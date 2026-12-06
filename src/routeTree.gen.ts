@@ -22,6 +22,7 @@ import { Route as LedgerRouteImport } from './routes/ledger'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as DevelopmentRouteImport } from './routes/development'
+import { Route as ActivityLogRouteImport } from './routes/activity-log'
 import { Route as AccessRouteImport } from './routes/access'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DevelopmentIndexRouteImport } from './routes/development.index'
@@ -715,6 +716,11 @@ const ExpensesRoute = ExpensesRouteImport.update({
 const DevelopmentRoute = DevelopmentRouteImport.update({
   id: '/development',
   path: '/development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivityLogRoute = ActivityLogRouteImport.update({
+  id: '/activity-log',
+  path: '/activity-log',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccessRoute = AccessRouteImport.update({
@@ -4522,6 +4528,7 @@ const DevelopmentIpDevelopmentPatentManagementNewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/access': typeof AccessRoute
+  '/activity-log': typeof ActivityLogRoute
   '/development': typeof DevelopmentRouteWithChildren
   '/expenses': typeof ExpensesRoute
   '/home': typeof HomeRoute
@@ -5166,6 +5173,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/access': typeof AccessRoute
+  '/activity-log': typeof ActivityLogRoute
   '/expenses': typeof ExpensesRoute
   '/home': typeof HomeRoute
   '/ledger': typeof LedgerRoute
@@ -5804,6 +5812,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/access': typeof AccessRoute
+  '/activity-log': typeof ActivityLogRoute
   '/development': typeof DevelopmentRouteWithChildren
   '/expenses': typeof ExpensesRoute
   '/home': typeof HomeRoute
@@ -6450,6 +6459,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/access'
+    | '/activity-log'
     | '/development'
     | '/expenses'
     | '/home'
@@ -7094,6 +7104,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/access'
+    | '/activity-log'
     | '/expenses'
     | '/home'
     | '/ledger'
@@ -7731,6 +7742,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/access'
+    | '/activity-log'
     | '/development'
     | '/expenses'
     | '/home'
@@ -8376,6 +8388,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccessRoute: typeof AccessRoute
+  ActivityLogRoute: typeof ActivityLogRoute
   DevelopmentRoute: typeof DevelopmentRouteWithChildren
   ExpensesRoute: typeof ExpensesRoute
   HomeRoute: typeof HomeRoute
@@ -8894,6 +8907,13 @@ declare module '@tanstack/react-router' {
       path: '/development'
       fullPath: '/development'
       preLoaderRoute: typeof DevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activity-log': {
+      id: '/activity-log'
+      path: '/activity-log'
+      fullPath: '/activity-log'
+      preLoaderRoute: typeof ActivityLogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/access': {
@@ -14055,6 +14075,7 @@ const ManagementHrmManagementPerformanceManagementRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccessRoute: AccessRoute,
+  ActivityLogRoute: ActivityLogRoute,
   DevelopmentRoute: DevelopmentRouteWithChildren,
   ExpensesRoute: ExpensesRoute,
   HomeRoute: HomeRoute,
